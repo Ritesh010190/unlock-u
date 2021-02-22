@@ -170,14 +170,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</ListItem>
 					</List>
 				</Box>
-				<Collapse
-					className='okr-keys-listing'
-					in={
-						okr.myGoalsDetails && okr.myGoalsDetails.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING)
-							? true
-							: okr.expand
-					}
-				>
+				<Collapse className='okr-keys-listing' in={okr.expand}>
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any) => (
 							<Box className='my-obj-listing-content kr-listing-content'>
