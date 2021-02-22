@@ -12,9 +12,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
-	const keyData = type === 2 ? kr : okr;
+	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
-	const goalType = type === 2 ? 'kr' : 'okr';
+	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -39,7 +39,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									{type === 3 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+									{okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING ? (
 										[
 											<MenuItem
 												onClick={() => {
@@ -66,7 +66,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
-													setFeedback({ open: true, type: 3 });
+													setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
 												}}
 											>
 												{t('requestOnetoOne')}
