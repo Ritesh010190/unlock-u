@@ -369,7 +369,9 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			const items = reorder(myGoalList, result.source.index, result.destination.index);
 			const data = items.map((ele: any, index: number) => {
-				return { goalObjectiveId: ele.goalObjectiveId, sequence: index };
+				const goalType = ele.assignmentTypeId === 1 ? 1 : 2;
+				const goalId = ele.assignmentTypeId === 1 ? ele.goalKeyId : ele.goalObjectiveId;
+				return { goalId, sequence: index, goalType, goalCycleId: currentCycleId };
 			});
 			props.updateSequence(data);
 			setMyGoalList(items);
@@ -776,16 +778,18 @@ export const OkrListing: React.FC<any> = (props) => {
 								{t('myGoals')}
 							</Typography>
 
-							<Box className='goal-okr-filter'>
-								<GoalOkrFilter
-									{...props}
-									t={t}
-									filterCondition={filterCondition}
-									clearAllFilter={props.clearAllFilter}
-									uncheckFilterCondition={props.uncheckFilterCondition}
-									filterList={props.filterList}
-								/>
-							</Box>
+							{!showAddGoal && (
+								<Box className='goal-okr-filter'>
+									<GoalOkrFilter
+										{...props}
+										t={t}
+										filterCondition={filterCondition}
+										clearAllFilter={props.clearAllFilter}
+										uncheckFilterCondition={props.uncheckFilterCondition}
+										filterList={props.filterList}
+									/>
+								</Box>
+							)}
 						</Fragment>
 					)}
 			</Box>
