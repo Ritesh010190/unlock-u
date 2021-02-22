@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, DragIndicator, DeleteIcon, InfoIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -10,6 +10,8 @@ import { OkrProgressBar } from './OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
 import { OkrPopperMenu } from '../OkrPopperMenu';
+import { Enums } from '../../../../config/enums';
+import { SaveAsDraft } from '../../../../config/svg/MyGoalSvg';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -32,6 +34,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showEditLoader,
 		handleAddUserClick,
 		maxObjectiveId,
+		currentCycleEndDate,
+		addNewKeyResult,
+		saveChanges,
+		handleNewKeyResultChange,
+		showSaveAndExitButton,
+		handleDeleteOkr,
 	} = props;
 
 	return (
@@ -42,13 +50,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			className={
 				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 					? 'newly-highlighted my-obj-listing-content'
-					: 'my-obj-listing-content'
+					: 'my-obj-listing-content drafted-okr-content'
 			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
-			{console.log('maxObjectiveId====>', maxObjectiveId, ' okr.goalObjectiveId  =>', okr.goalObjectiveId)}
 			<Box className='my-obj-listing-inner'>
 				<Box className='okr-head'>
 					<List component='ul'>
@@ -82,18 +89,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 									handleClick={(e) => showActionButton(e, okr, 'expand')}
 								/>
+								{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
+									<Box className='action-message-wrap'>
+										<Box className='action-message'>
+											<InfoIcon />
+											<Typography variant='body2'>Action Required</Typography>
+										</Box>
+										<Box className='draft-action-message'>
+											<InfoIcon />
+											<Typography variant='body2' className='drafted-alert'>
+												{t('saveAsDraft')}
+											</Typography>
+										</Box>
+									</Box>
+								)}
 								<OkrFieldActions
 									handleListAction={handleListAction}
 									showGoalAndKrAttribute={showGoalAndKrAttribute}
 									showEditLoader={showEditLoader}
 									okr={okr}
-									type={'okr'}
+									type={1}
 								/>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<UserAvatarGroup
-								contributorDetails={okr.contributors}
+								contributorDetails={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+										: []
+								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
@@ -104,13 +129,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									<DatePicker
+									{getMonthDate(okr.dueDate)}
+									{/* commented for now */}
+									{/* <DatePicker
+										currentCycleEndDate={currentCycleEndDate}
 										value={getMonthDate(okr.dueDate)}
-										handleDateChange={handleDateChange}
+										handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
 										name={''}
 										showLabel={false}
 										minDate={new Date()}
-										maxDate={new Date()}
+										maxDate={new Date(currentCycleEndDate)}
 										error={''}
 										helperText={''}
 										format='MMM d'
@@ -118,16 +146,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										handleKeyboardButtonClick={handleKeyboardButtonClick}
 										disableToolbar={false}
 										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+										handleEndOfMonthDateSelection={(detail: any) =>
+											handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
+										}
 										module='goal'
-									/>
+									/> */}
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} />
-							<OkrPopperMenu />
+							<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 						</ListItem>
 					</List>
 				</Box>
@@ -166,13 +196,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
 													okr={okr}
 													kr={kr}
-													type={'kr'}
+													type={2}
 												/>
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col2'>
 											<UserAvatarGroup
-												contributorDetails={kr.contributors}
+												contributorDetails={
+													kr.contributors && kr.contributors.length
+														? kr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+														: []
+												}
 												addButtonClassName='add-btn'
 												avatarClassName=''
 												isButtonVisible={false}
@@ -180,23 +214,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
 												loginUserAvatar={okr}
 											/>
-											{/**
-										<Button className='add-btn2'>
-											<AddIconSvg />
-										</Button>
-										**/}
 										</ListItem>
-
 										<ListItem className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>
-													<DatePicker
+													{getMonthDate(kr.dueDate)}
+													{/* commented for now */}
+													{/* <DatePicker
+														currentCycleEndDate={currentCycleEndDate}
 														value={getMonthDate(kr.dueDate)}
-														handleDateChange={handleDateChange}
+														handleDateChange={(date: any) => handleDateChange(date, okr, 'kr')}
 														name={''}
 														showLabel={false}
 														minDate={new Date()}
-														maxDate={new Date()}
+														maxDate={new Date(currentCycleEndDate)}
 														error={''}
 														helperText={''}
 														format='MMM d'
@@ -204,16 +235,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														handleKeyboardButtonClick={handleKeyboardButtonClick}
 														disableToolbar={false}
 														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+														handleEndOfMonthDateSelection={(detail: any) =>
+															handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'kr')
+														}
 														module='goal'
-													/>
+													/> */}
 												</Box>
-												<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
-											<OkrPopperMenu />
+											<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 										</ListItem>
 									</List>
 								</Box>
@@ -228,15 +261,56 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									rows={1}
 									placeholder='Add Key Result'
 									InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+									onChange={(e: any) => handleNewKeyResultChange(e, okr)}
 								/>
 								<OKRButton className='delete-btn' icon={<DeleteIcon />} />
 							</Box>
 						</Box>
 					)}
 					<Box className='key-result-action'>
-						<OKRButton className='add-key-btn' icon={<AddIconSvg />} text={'Add Key Result'} />
+						{/**	<OKRButton
+							className='add-key-btn'
+							handleClick={(e: any) => addNewKeyResult(e, okr)}
+							icon={<AddIconSvg />}
+							text={'Add Key Result'}
+						/> */}
 					</Box>
 				</Collapse>
+				{okr.expand && (
+					<Box className='drafted-okr-actions'>
+						{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
+							<Box>
+								<OKRButton
+									className='button-blue-text draft-btn'
+									icon={<SaveAsDraft />}
+									text={t('saveAsDraft')}
+									handleClick={(e: any) => saveChanges(e, okr, 3)}
+								/>
+								<OKRButton
+									className='button-gray-text draft-delete-btn'
+									icon={<DeleteIcon />}
+									text={'Delete Draft'}
+									handleClick={(e: any) => saveChanges(e, okr, 4)}
+								/>
+							</Box>
+						)}
+						{((showSaveAndExitButton.show && showSaveAndExitButton.id === okr.goalObjectiveId) ||
+							okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) && (
+							<Box>
+								<OKRButton
+									className='button-blue-text'
+									text={'Cancel'}
+									handleClick={(e: any) => saveChanges(e, okr, 1)}
+								/>
+								<OKRButton
+									className='button-blue-filled'
+									text={t('saveAndExitBtn')}
+									handleClick={(e: any) => saveChanges(e, okr, 2)}
+								/>
+							</Box>
+						)}
+					</Box>
+				)}
 			</Box>
 		</Box>
 	);

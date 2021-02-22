@@ -192,6 +192,8 @@ export default function Feedback(props) {
 		notificationBy,
 		resetNotificationData,
 		alignment,
+		openFeedbackType,
+		feedbackOld,
 	} = props;
 	const { t } = useTranslation();
 
@@ -209,6 +211,17 @@ export default function Feedback(props) {
 		}
 	}, [showGiveFeedback]);
 
+	useEffect(() => {
+		if (openFeedbackType === 1) {
+			console.log(props);
+			handleAskFeedback();
+		} else if (openFeedbackType === 2) {
+			handleViewFeedback();
+		} else if (openFeedbackType === 3) {
+			handleRequestOneOnOne();
+		}
+	}, [openFeedbackType]);
+
 	const handleClose = () => {
 		//	resetNotificationData();
 		//===
@@ -220,8 +233,10 @@ export default function Feedback(props) {
 	};
 
 	const handleAskFeedback = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		resetFeedback();
 		handleClose();
 		setOpenAskFeedback(true);
@@ -251,8 +266,10 @@ export default function Feedback(props) {
 	};
 
 	const handleRequestOneOnOne = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		resetFeedback();
 		handleClose();
 		// setOpenViewFeedback(false);
@@ -273,6 +290,7 @@ export default function Feedback(props) {
 				resetNotificationData();
 			} catch (err) {}
 		}
+		props.setFeedback({});
 		//=== on close right section
 		//=== reset feedback data
 	};
@@ -373,7 +391,7 @@ export default function Feedback(props) {
 
 	return (
 		<Fragment>
-			{!feedbackRedirection && (
+			{!feedbackRedirection && !feedbackOld && (
 				<FeedbackMenu
 					handleAskFeedback={handleAskFeedback}
 					handleGiveFeedback={handleGiveFeedback}

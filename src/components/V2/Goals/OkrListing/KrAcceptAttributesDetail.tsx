@@ -1,23 +1,42 @@
-import React, { Fragment, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import clone from 'clone';
-import { Box, FormLabel, ListItemAvatar, TextField, Select, Divider, MenuItem, Typography } from '@material-ui/core';
+import {
+	Box,
+	FormLabel,
+	ListItemAvatar,
+	TextField,
+	MenuItem,
+	Typography,
+	MenuList,
+	InputAdornment,
+	List,
+	ListItem,
+	Menu,
+} from '@material-ui/core';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
-import { PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-
-import { getMonthDate } from '../../../../config/utils';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import { formatDate, getCurrencyIcon, getMonthDate } from '../../../../config/utils';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { Enums } from '../../../../config/enums';
+import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
-	const { okr, goalList, durationCycleDetail } = props;
+	const {
+		okr,
+		goalList,
+		durationCycleDetail,
+		okrMasterData,
+		orphanKRData,
+		setOrphanKRData,
+		krAttrDateError,
+		setKRAttrDateError,
+		setIsAcceptKRFormUpdated,
+	} = props;
 	const keyData = clone(okr);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [krAttrDateError, setKRAttrDateError] = useState<any>({
-		error: '',
-		helperText: '',
-	});
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
 	const filterGoal =
 		goalList &&
 		clone(goalList).filter(
@@ -26,7 +45,65 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				goal.assignmentTypeId !== 1
 		);
 
-	console.log(filterGoal);
+	useEffect(() => {
+		const { metricId } = keyData;
+		if (metricId) {
+			const { metricMasters } = okrMasterData;
+			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+			const selectedCurrencyId = keyData?.currencyId ? keyData.currencyId : keyData?.currencyId;
+			let selectedCurrencyDetail: any = {};
+			const selectedMetric =
+				metricMasters && metricMasters.length
+					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+					: null;
+			if (selectedMetric && selectedMetric?.name === 'Currency') {
+				const { metricDataMaster } = selectedMetric;
+				const selectedCurrency =
+					metricDataMaster && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+						: null;
+				selectedCurrencyDetail = selectedCurrency;
+			}
+			setOrphanKRData({
+				...orphanKRData,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
+		}
+		orphanKRData?.goalObjectiveId
+			? setSelectedGoalData(filterGoal.map((item: any) => item.goalObjectiveId === orphanKRData.goalObjectiveId))
+			: setSelectedGoalData(null);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const checkNumber = (value: any) => {
+		const regexp = /^[0-9\b]+$/;
+		const regexpWithDecimal = /^(\d*\.)?\d+$/;
+		if (Boolean(keyData) && keyData.currencyId === 2) {
+			// this is for decimal
+			if (value === '' || regexpWithDecimal.test(value)) {
+				return parseFloat(!Boolean(value) ? 0 : value);
+			}
+		} else {
+			// this is for number only
+			if (value === '' || regexp.test(value)) {
+				return parseInt(!Boolean(value) ? 0 : value);
+			}
+		}
+	};
+	const handleClickListItem = (event: any) => {
+		setAnchorEl(event.currentTarget);
+	};
+	const handleMenuItemClick = (event: any, selectedGoal: any) => {
+		setSelectedGoalData(selectedGoal);
+		setOrphanKRData({ ...orphanKRData, goalObjectiveId: selectedGoal?.goalObjectiveId || 0 });
+		setIsAcceptKRFormUpdated(true);
+		setAnchorEl(null);
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
+
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
@@ -34,7 +111,12 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
-							value={keyData?.keyDescription}
+							value={orphanKRData?.keyDescription}
+							onChange={(event: any) => {
+								const { value } = event.target;
+								setOrphanKRData({ ...orphanKRData, keyDescription: value });
+								setIsAcceptKRFormUpdated(true);
+							}}
 							multiline
 							rows={2}
 							label='Key Result'
@@ -45,43 +127,63 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row date-settings'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
-							value={keyData?.startDate}
+							value={orphanKRData?.startDate}
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
+								setOrphanKRData({ ...orphanKRData, startDate: new Date(formatDate(date) || new Date()) });
+								setKRAttrDateError({ error: '', helperText: '' });
+								setIsAcceptKRFormUpdated(true);
 							}}
 							name={''}
+							disablePast={false}
 							showLabel={false}
-							minDate='Mar 31'
-							maxDate='Oct 29'
+							minDate={new Date(orphanKRData?.startDate || new Date())}
+							maxDate={new Date(orphanKRData?.dueDate || new Date())}
 							error={krAttrDateError?.error || ''}
 							helperText={krAttrDateError?.helperText || ''}
 							format='MMM d, yyyy'
 							open={openCalender}
 							disableToolbar={false}
 							durationCycleDetail={durationCycleDetail}
-							handleEndOfMonthDateSelection={(details: any) => {
+							handleEndOfMonthDateSelection={(detail: any) => {
 								setOpenCalender(false);
+								setOrphanKRData({
+									...orphanKRData,
+									startDate: new Date(formatDate(detail.endOfMonthDate) || new Date()),
+								});
+								setKRAttrDateError({ error: '', helperText: '' });
+								setIsAcceptKRFormUpdated(true);
 							}}
 							module='key-attribute'
 						/>
 						<DatePicker
 							id={'kr-contributor-due-date'}
-							value={keyData.dueDate}
+							value={orphanKRData?.dueDate}
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
+								setOrphanKRData({ ...orphanKRData, dueDate: new Date(formatDate(date) || new Date()) });
+								setKRAttrDateError({ error: '', helperText: '' });
+								setIsAcceptKRFormUpdated(true);
 							}}
 							name={''}
+							disablePast={false}
 							showLabel={true}
-							minDate='Mar 5'
-							maxDate='Mar 8'
+							minDate={new Date(orphanKRData?.startDate || new Date())}
+							maxDate={new Date(orphanKRData?.dueDate || new Date())}
 							error={''}
 							helperText={''}
 							format='MMM d, yyyy'
 							open={openCalender}
 							disableToolbar={false}
 							durationCycleDetail={durationCycleDetail}
-							handleEndOfMonthDateSelection={(details: any) => {
+							handleEndOfMonthDateSelection={(detail: any) => {
 								setOpenCalender(false);
+								setOrphanKRData({
+									...orphanKRData,
+									dueDate: new Date(formatDate(detail.endOfMonthDate) || new Date()),
+								});
+								setKRAttrDateError({ error: '', helperText: '' });
+								setIsAcceptKRFormUpdated(true);
 							}}
 							module='key-attribute'
 						/>
@@ -89,34 +191,110 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
 						<Box display='flex'>
-							<OKRButton className={`measure-btn active`} icon={<PercentageIcon />} text='Percentage' disabled={true} />
-							<Box className='kr-metrics-fileds'>
-								<Box className='kr-metrics-fileds-wrap'>
-									<TextField
-										value={keyData.currentValue || ''}
-										className='current-value'
-										label='Current'
-										placeholder='0'
-										fullWidth
-									/>
-									<Box className='matrics-field-seprator' component='span'>
-										{'/'}
+							<OKRButton
+								className={`measure-btn active`}
+								icon={
+									orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
+										<PercentageIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'Numbers' ? (
+										<NumbersIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'Currency' ? (
+										<CurrencyIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'Boolean' ? (
+										<BooleanIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'NoUnits' ? (
+										<NoUnitsIcon />
+									) : (
+										<></>
+									)
+								}
+								text={orphanKRData?.metricName || ''}
+								disabled={true}
+							/>
+							{orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
+								<></>
+							) : (
+								<Box className='kr-metrics-fileds'>
+									<Box className='kr-metrics-fileds-wrap'>
+										<TextField
+											value={orphanKRData.currentValue || '0'}
+											onChange={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												const { value } = event?.target;
+												setOrphanKRData({ ...orphanKRData, currentValue: checkNumber(value) });
+												setIsAcceptKRFormUpdated(true);
+											}}
+											className='current-value'
+											label='Current'
+											placeholder='0'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{orphanKRData?.metricName === 'Percentage' ? (
+															<PercentageIcon />
+														) : orphanKRData?.metricName === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
+														)}
+													</InputAdornment>
+												),
+											}}
+										/>
+										<Box className='matrics-field-seprator' component='span'>
+											{'/'}
+										</Box>
+										<TextField
+											value={orphanKRData.targetValue || '0'}
+											onChange={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												const { value } = event?.target;
+												setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
+												setIsAcceptKRFormUpdated(true);
+											}}
+											className='target-value'
+											label='Target'
+											placeholder='0'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{orphanKRData?.metricName === 'Percentage' ? (
+															<PercentageIcon />
+														) : orphanKRData?.metricName === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
+														)}
+													</InputAdornment>
+												),
+											}}
+										/>
 									</Box>
-									<TextField
-										value={keyData.targetValue || ''}
-										className='target-value'
-										label='Target'
-										placeholder='0'
-										fullWidth
-									/>
 								</Box>
-							</Box>
+							)}
 						</Box>
 					</Box>
 					<Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
-							value=''
+							value={orphanKRData?.krAssigneeMessage}
+							onChange={(event: any) => {
+								const { value } = event.target;
+								setOrphanKRData({ ...orphanKRData, krAssigneeMessage: value });
+								setIsAcceptKRFormUpdated(true);
+							}}
 							multiline
 							rows={2}
 							label='Message'
@@ -124,18 +302,73 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-
 					<Box className='kr-field-row add-objective-dropdown'>
 						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
-						<Select labelId='label' id='select' value={0} className='add-objective-select'>
-							<MenuItem value={0}>{'Choose an objective to add with this key result'}</MenuItem>
-							{filterGoal &&
-								filterGoal.map((item: any) => {
-									return (
-										<MenuItem className='kr-add-existing-objective' value={item.goalObjectiveId}>
-											<Box className='kr-add-objective' alignItems='flex-start'>
+						<List
+							component='ul'
+							aria-label='Device settings'
+							className='add-objective-select'
+							onClick={handleClickListItem}
+						>
+							{selectedGoalData === null ? (
+								<ListItem className='choose-txt'>
+									<Typography variant='body1'>{'Choose an Objective to add this Key Result...'}</Typography>
+								</ListItem>
+							) : (
+								<ListItem aria-haspopup='true' className='add-objective-select-list'>
+									<Box className='kr-add-objective-left'>
+										<Box className='obj-head-title'>
+											<Typography variant='h4'>{selectedGoalData?.objectiveName || ''}</Typography>
+										</Box>
+										<Box className='kr-short-info'>
+											<OKRButton
+												className='btn-grey-border'
+												text={`${
+													selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
+												} Key Result`}
+											/>
+											<Typography variant='body2'>
+												{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
+											</Typography>
+										</Box>
+									</Box>
+									<Box className='kr-add-objective-right'>
+										<ListItemAvatar>
+											<UserAvatarGroup
+												contributorDetails={
+													selectedGoalData.contributors && selectedGoalData.contributors.length
+														? selectedGoalData.contributors.filter(
+																(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
+														  )
+														: []
+												}
+												avatarClassName='contributor-people-img'
+												isButtonVisible={false}
+												isButtonDisable={true}
+												avatarGroupClassName='contributor-user-avatar'
+												loginUserAvatar={selectedGoalData}
+												max={3}
+											/>
+										</ListItemAvatar>
+									</Box>
+								</ListItem>
+							)}
+						</List>
+						<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+							<MenuItem className='kr-add-objective kr-add-existing-objective'>
+								<MenuList className='kr-add-objective-wrap-list'>
+									{filterGoal &&
+										filterGoal.map((item: any, index: any) => (
+											<MenuItem
+												className=''
+												key={item}
+												selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
+												onClick={(event: any) => handleMenuItemClick(event, item)}
+											>
 												<Box className='kr-add-objective-left'>
-													<Typography variant='h4'>{item.objectiveName}</Typography>
+													<Box className='obj-head-title'>
+														<Typography variant='h4'>{item.objectiveName}</Typography>
+													</Box>
 													<Box className='kr-short-info'>
 														<OKRButton
 															className='btn-grey-border'
@@ -149,20 +382,31 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												<Box className='kr-add-objective-right'>
 													<ListItemAvatar>
 														<UserAvatarGroup
-															contributorDetails={keyData.contributors}
+															contributorDetails={item.contributors}
 															avatarClassName='contributor-people-img'
 															isButtonVisible={false}
 															isButtonDisable={true}
 															avatarGroupClassName='contributor-user-avatar'
 															loginUserAvatar={item}
+															max={3}
 														/>
 													</ListItemAvatar>
 												</Box>
-											</Box>
-										</MenuItem>
-									);
-								})}
-						</Select>
+											</MenuItem>
+										))}
+								</MenuList>
+								<MenuList>
+									<MenuItem disabled className='create-new-object select-create-new-object'>
+										<OKRButton
+											className='create-obj-btn'
+											icon={<AddIconSvg />}
+											text={'Create New Objective to associate with.'}
+											title={'Align with Goal or Create new'}
+										/>
+									</MenuItem>
+								</MenuList>
+							</MenuItem>
+						</Menu>
 						<Typography variant='body1' className='add-objective-short-des'>
 							If you are not sure leave it as is.
 						</Typography>

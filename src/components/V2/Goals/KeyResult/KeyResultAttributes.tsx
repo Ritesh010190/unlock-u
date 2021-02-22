@@ -12,6 +12,7 @@ import {
 	Popper,
 	TextField,
 } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { formatDate } from '../../../../config/utils';
@@ -33,6 +34,7 @@ import { KrContributorList } from './KrContributorList';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -51,6 +53,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		objectiveDetail,
 		setKRAttrDateError,
 		loader,
+		t,
+		deleteContributor,
+		goalDetail,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -61,19 +66,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		imagePath: '',
 		krStatusId: 1,
 		krStatusName: 'Pending',
-		assignmentTypeId: 0,
-		keyResult: keyData?.keyDescription,
+		assignmentTypeId: 1,
+		keyResult: keyData?.keyDescription || keyAttribute?.keyDescription || '',
 		score: 0,
-		startDate: keyData.startDate,
-		dueDate: keyData.dueDate,
+		startDate: keyData.startDate || keyAttribute?.startDate,
+		dueDate: keyData.dueDate || keyAttribute?.dueDate,
 		currentValue: 0,
 		targetValue: 0,
 		message: '',
 		metricName: '',
 		currencyName: '',
 		objectiveName: objectiveDetail?.objectiveName,
+		cycleId: getLocalStorageItem('currentCycleId') || 0,
 	};
-
+	const { enqueueSnackbar } = useSnackbar();
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -97,13 +103,43 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		event: null,
 		data: { metricId: '' },
 	});
+	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 
+	useEffect(() => {
+		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+		if (showAttributeDrawer && actionType === 'editKR') {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				objectiveName: okr.objectiveName,
+				goalStatusId: okr.goalStatusId || 2,
+				cycleId: getLocalStorageItem('currentCycleId') || 0,
+			});
+		}
+	}, [goalDetail]);
 	useEffect(() => {
 		if (keyAttribute && keyAttribute.contributors) {
 			setContributorDetails(keyAttribute.contributors);
 		} else if (keyData && keyData.contributors) {
 			setContributorDetails(keyData.contributors);
 		}
+		const { metricId } = keyAttribute;
+		const { metricMasters } = okrMasterData;
+		const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+		let selectedCurrencyDetail: any = {};
+		const selectedMetric =
+			metricMasters && metricMasters.length
+				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+				: null;
+		if (selectedMetric && selectedMetric?.name === 'Currency') {
+			const { metricDataMaster } = selectedMetric;
+			const selectedCurrency =
+				metricDataMaster && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+					: null;
+			selectedCurrencyDetail = selectedCurrency;
+		}
+		setSelectedMetricDetail({ selectedMetric, selectedCurrencyDetail });
 	}, [keyAttribute, keyData]);
 
 	useEffect(() => {
@@ -192,6 +228,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 				}
 				updateMetricDetails(modalProps.event, modalProps.data);
+			} else if (modalProps.type === 'DeleteKRContributor') {
+				deleteContributorFromKR(modalProps.data);
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
@@ -330,6 +368,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		if (metricId === item.metricId) {
 			return 'active';
+		} else if (metricId === Enums.ZERO && item.metricId === Enums.FIVE) {
+			return 'active';
 		}
 
 		return item.activeButton;
@@ -373,7 +413,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser });
+				setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 				setHideDefaultButton(true);
@@ -430,12 +470,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 'Delete') {
-			const updatedContributorDetails =
-				contributorDetails && contributorDetails.length
-					? contributorDetails.filter((item: any) => item.employeeId !== contributor.employeeId)
-					: [];
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
+			setModalProps({
+				open: true,
+				type: 'DeleteKRContributor',
+				message: t('deleteKRContributor'),
+				module: 'user',
+				event,
+				data: contributor,
+			});
 		} else if (type === 'Edit') {
 			setSelectedContributorDetails({ ...contributor });
 			setAddContributorAnchorEl(null);
@@ -444,6 +486,50 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setIsButtonDisable(true);
 			setHideDefaultButton(true);
 			setIsListEnabled((prev) => !prev);
+		}
+	};
+	const deleteContributorFromKR = async (contributor: any) => {
+		const { isAddedNew, employeeId, goalId } = contributor;
+		if (isAddedNew) {
+			const updatedContributorDetails =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
+					: [];
+			setContributorDetails(updatedContributorDetails);
+			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else {
+			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
+			const response = await deleteContributor(data);
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				/** Remove Contributor from List */
+				const updatedContributorDetails =
+					contributorDetails && contributorDetails.length
+						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
+						: [];
+				setContributorDetails(updatedContributorDetails);
+				updateKeyAttrDetail('contributors', updatedContributorDetails);
+
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				// fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
 		}
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
@@ -561,25 +647,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												shrink: true,
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={
-												selectedCurrency
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{getCurrencyIcon(selectedCurrency.name)}
-																</InputAdornment>
-															),
-													  }
-													: isNoUnitOrBoolean
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
-																</InputAdornment>
-															),
-													  }
-													: {}
-											}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+															<PercentageIcon />
+														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(
+																selectedMetricDetail?.selectedCurrencyDetail?.name
+																	? selectedMetricDetail?.selectedCurrencyDetail.name
+																	: 'Dollar'
+															)
+														)}
+													</InputAdornment>
+												),
+											}}
 										/>
 										<Box className='matrics-field-seprator' component='span'>
 											{'/'}
@@ -595,25 +679,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												shrink: true,
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={
-												selectedCurrency
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{getCurrencyIcon(selectedCurrency.name)}
-																</InputAdornment>
-															),
-													  }
-													: isNoUnitOrBoolean
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
-																</InputAdornment>
-															),
-													  }
-													: {}
-											}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+															<PercentageIcon />
+														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(
+																selectedMetricDetail?.selectedCurrencyDetail?.name
+																	? selectedMetricDetail?.selectedCurrencyDetail.name
+																	: 'Dollar'
+															)
+														)}
+													</InputAdornment>
+												),
+											}}
 										/>
 									</Box>
 								) : Boolean(isBoolean) ? (

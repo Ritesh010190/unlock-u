@@ -4,11 +4,13 @@ import { EditIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
+import AutoSaveIcon from '../../../images/save.gif';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
 	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader } = props;
-	const keyData = type === 'kr' ? kr : okr;
-	const id = type === 'okr' ? okr.goalObjectiveId : keyData.goalKeyId;
+	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
+	const keyData = type === 2 ? kr : okr;
+	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
 	return (
 		<Box className='okr-field-actions'>
@@ -16,17 +18,29 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				className='edit-btn'
 				icon={<EditIcon />}
 				title={'Edit'}
-				handleClick={(e) => handleListAction(e, okr, kr, type)}
+				handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 			/>
 			<OKRButton
 				className='settings-btn'
 				icon={<SettingsIcon />}
 				title={'Attributes'}
-				handleClick={(e) => showGoalAndKrAttribute(e, okr, kr, type)}
+				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-				<OKRButton className='settings-btn' text={'...'} />
+				<img src={AutoSaveIcon} alt='...' />
 			)}
+
+			{/* Not in Scope */}
+			{/* {isAddToObjVisible ? (
+				<OKRButton
+					className='add-objective-btn'
+					icon={<AddObjectivesIcon />}
+					title={'Add to Objective'}
+					handleClick={(e: any) => props.showAddToObjective(e, okr, kr, type)}
+				/>
+			) : (
+				<></>
+			)} */}
 		</Box>
 	);
 };

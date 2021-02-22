@@ -22,27 +22,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		objectiveDetail,
 		t,
 	} = props;
-	// const contributorObject = {
-	// 	employeeId: Boolean(selectedContributorDetails) ? selectedContributorDetails.employeeId : 0,
-	// 	designation: Boolean(selectedContributorDetails) ? selectedContributorDetails.designation : '',
-	// 	firstName: Boolean(selectedContributorDetails) ? selectedContributorDetails.firstName : '',
-	// 	lastName: Boolean(selectedContributorDetails) ? selectedContributorDetails.lastName : '',
-	// 	fullName: Boolean(selectedContributorDetails) ? selectedContributorDetails.fullName : '',
-	// 	imagePath: Boolean(selectedContributorDetails) ? selectedContributorDetails.imagePath : '',
-	// 	krStatusId: 1,
-	// 	krStatusName: 'Pending',
-	// 	assignmentTypeId: 0,
-	// 	keyResult: keyData?.keyDescription,
-	// 	score: 0,
-	// 	startDate: keyData.startDate,
-	// 	dueDate: keyData.dueDate,
-	// 	currentValue: 0,
-	// 	targetValue: 0,
-	// 	message: '',
-	// 	metricName: '',
-	// 	currencyName: '',
-	// 	objectiveName: objectiveDetail?.objectiveName,
-	// };
+
 	const defaultKRDateError = { error: '', helperText: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
@@ -52,9 +32,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
-	// useEffect(() => {
-	// 	selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
-	// }, [selectedContributorDetails]);
 	useEffect(() => {
 		const { startDate, dueDate, metricId } = keyAttribute;
 		const contributorDefaultData = selectedContributorDetails ? selectedContributorDetails : krContributorDetail;
@@ -62,7 +39,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (keyData) {
 			myObj = {
 				...myObj,
-				keyResult: keyData?.keyDescription,
+				keyResult: keyData?.keyDescription || selectedContributorDetails?.keyResult,
 				startDate: getDateDifference(keyData.startDate, 'startDate'),
 				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
 			};
@@ -125,22 +102,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute, keyData, selectedContributorDetails, okrMasterData]);
-	// useEffect(() => {
-	// 	if (okrMasterData) {
-	// 		const { assignmentTypes } = okrMasterData;
-	// 		const updatedData =
-	// 			assignmentTypes && assignmentTypes.length
-	// 				? assignmentTypes.map((item: any) => {
-	// 						item.activeButton = '';
-	// 						if (item.isDefault) {
-	// 							item.activeButton = Enums.ACTIVE;
-	// 						}
-	// 						return item;
-	// 				  })
-	// 				: [];
-	// 		setKRAssignmentTypes([...updatedData]);
-	// 	}
-	// }, [okrMasterData]);
 
 	const getDateDifference = (date: any, keyName: string) => {
 		const datesDifferenceInDays = moment(new Date(krContributorDetail[keyName] || new Date())).isAfter(
@@ -285,7 +246,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				{isWithParentObjective ? (
 					<Box className='kr-field-row kr-no-edit-field'>
 						<FormLabel component='legend'>{t('objective')}</FormLabel>
-						<Typography variant='body1'>{objectiveDetail?.objectiveName}</Typography>
+						<Typography variant='body1'>
+							{objectiveDetail?.objectiveName || krContributorDetail?.objectiveName}
+						</Typography>
 					</Box>
 				) : (
 					<></>

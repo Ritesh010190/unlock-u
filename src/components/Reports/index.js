@@ -135,7 +135,7 @@ const Reports = (props) => {
 			<Box>
 				<Header callApis={callApis} />
 			</Box>
-			<div className='inner-wrapper' id='custom-scroll'>
+			<div className='wrapper-container' id='custom-scroll'>
 				<div className='reports-graph-container'>
 					{!isFullScreen && (
 						<Box display='flex'>

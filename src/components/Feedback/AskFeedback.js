@@ -47,10 +47,16 @@ export default function AskFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
+
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({
-		message: type === 'okr' || feedbackOnTypeId === 1 ? t('giveFeedbackOkr') : t('giveFeedbackKr'),
+		message:
+			type === 'okr' || feedbackOnTypeId === 1
+				? objective.assignmentTypeId !== 1
+					? t('giveFeedbackOkr')
+					: t('giveFeedbackKr')
+				: t('giveFeedbackKr'),
 		submit: false,
 		selectedUser: [],
 	});
@@ -59,7 +65,12 @@ export default function AskFeedback(props) {
 		if (isAskFeedback) {
 			setFormData({
 				...formData,
-				message: type === 'okr' || feedbackOnTypeId === 1 ? t('askFeedbackOkr') : t('askFeedbackKr'),
+				message:
+					type === 'okr' || feedbackOnTypeId === 1
+						? objective.assignmentTypeId !== 1
+							? t('askFeedbackOkr')
+							: t('askFeedbackKr')
+						: t('askFeedbackKr'),
 			});
 		} else if (requestOneOnOne) {
 			setFormData({
@@ -127,21 +138,35 @@ export default function AskFeedback(props) {
 						raisedForId: formData.employeeIds,
 						feedbackById: userDetail.employeeId,
 						feedbackOnTypeId,
-						feedbackOnId: type === 'okr' ? objective.goalObjectiveId : getSelectedKR(),
+						feedbackOnId:
+							type === 'okr'
+								? objective.assignmentTypeId === 1
+									? objective.goalKeyId
+									: objective.goalObjectiveId
+								: getSelectedKR(),
 						requestRemark: formData.message,
 					};
 					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
-					const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
+					const typeId =
+						type === 'okr'
+							? objective.assignmentTypeId === 1
+								? objective.goalKeyId
+								: objective.goalObjectiveId
+							: getSelectedKR();
 					props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, formData.employeeIds, formData.message, 2);
 				}
 			} else if (getLocalStorageItem('currentUser') || props.currentUser || keyDetails) {
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser')) || props.currentUser;
 				let feedTypeId = feedbackOnTypeId;
 				let feedbackOnId =
-					type === 'okr' || objective.feedbackOnTypeId === 1 ? objective.goalObjectiveId : getSelectedKR();
+					type === 'okr' || objective.feedbackOnTypeId === 1
+						? objective.assignmentTypeId === 1
+							? objective.goalKeyId
+							: objective.goalObjectiveId
+						: getSelectedKR();
 				let raisedForId = currentUser ? currentUser.employeeId : 0;
 
 				if (keyDetails) {
@@ -246,11 +271,11 @@ export default function AskFeedback(props) {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
-								{objectiveName}
+								{objective.assignmentTypeId !== 1 ? objectiveName : objective.keyDescription}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>
-							{type === 'okr' || feedbackOnTypeId === 1 ? (
+							{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
 								<Fragment>
 									<Button
 										variant='contained'
@@ -276,7 +301,7 @@ export default function AskFeedback(props) {
 									<ListItem>
 										<ListItemText
 											className='active-key'
-											primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
+											primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
 										/>
 									</ListItem>
 								</List>
