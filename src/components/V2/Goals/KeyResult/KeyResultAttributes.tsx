@@ -34,6 +34,7 @@ import { KrContributorList } from './KrContributorList';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -54,6 +55,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		loader,
 		t,
 		deleteContributor,
+		goalDetail,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -64,20 +66,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		imagePath: '',
 		krStatusId: 1,
 		krStatusName: 'Pending',
-		assignmentTypeId: 0,
-		keyResult: keyData?.keyDescription,
+		assignmentTypeId: 1,
+		keyResult: keyData?.keyDescription || keyAttribute?.keyDescription || '',
 		score: 0,
-		startDate: keyData.startDate,
-		dueDate: keyData.dueDate,
+		startDate: keyData.startDate || keyAttribute?.startDate,
+		dueDate: keyData.dueDate || keyAttribute?.dueDate,
 		currentValue: 0,
 		targetValue: 0,
 		message: '',
 		metricName: '',
 		currencyName: '',
 		objectiveName: objectiveDetail?.objectiveName,
+		cycleId: getLocalStorageItem('currentCycleId') || 0,
 	};
 	const { enqueueSnackbar } = useSnackbar();
-
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -102,6 +104,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		data: { metricId: '' },
 	});
 
+	useEffect(() => {
+		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+		if (showAttributeDrawer && actionType === 'editKR') {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				objectiveName: okr.objectiveName,
+				goalStatusId: okr.goalStatusId || 2,
+				cycleId: getLocalStorageItem('currentCycleId') || 0,
+			});
+		}
+	}, [goalDetail]);
 	useEffect(() => {
 		if (keyAttribute && keyAttribute.contributors) {
 			setContributorDetails(keyAttribute.contributors);
@@ -455,7 +468,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 	const deleteContributorFromKR = async (contributor: any) => {
-		const { isAddedNew, employeeId, goalKeyId } = contributor;
+		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
 			const updatedContributorDetails =
 				contributorDetails && contributorDetails.length
@@ -464,7 +477,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setContributorDetails(updatedContributorDetails);
 			updateKeyAttrDetail('contributors', updatedContributorDetails);
 		} else {
-			const data = `goalKeyId=${goalKeyId || 0}&employeeId=${employeeId}`;
+			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
 			const response = await deleteContributor(data);
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				/** Remove Contributor from List */

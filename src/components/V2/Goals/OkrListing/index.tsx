@@ -21,6 +21,7 @@ import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
+import { getUserDetails } from '../../../../config/utils';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -44,6 +45,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		keyDetailObject,
 		goalDetailObject,
 		acceptKr,
+		deleteContributor,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -330,7 +332,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onHandleCreateGoalWithKR = (event: any, keyData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		console.log(selectedGoalDetail, keyData);
 	};
 	/** End method for Add to Objective */
 
@@ -417,15 +418,17 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const showErrorMsgWithObject = (response: any) => {
-		const errorMessages = Object.values(response?.data?.messageList);
-		if (errorMessages && errorMessages.length > 0) {
-			errorMessages.forEach((item: any) =>
-				enqueueSnackbar(item, {
-					variant: 'error',
-					autoHideDuration: 5000,
-				})
-			);
-		}
+		try {
+			const errorMessages = Object.values(response?.data?.messageList);
+			if (errorMessages && errorMessages.length > 0) {
+				errorMessages.forEach((item: any) =>
+					enqueueSnackbar(item, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					})
+				);
+			}
+		} catch (e) {}
 	};
 
 	/** edit text for objective, key result and standalone */
@@ -466,7 +469,6 @@ export const OkrListing: React.FC<any> = (props) => {
 						}
 						return item;
 					});
-					console.log(updatedList);
 					setMyGoalList(updatedList);
 					setShowEditLoader({ status: '', id: 0 });
 				}
@@ -544,7 +546,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
-		console.log(event, krDetails, okrDetails);
 		setObjectiveKRDetails({ krDetails, okrDetails });
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
@@ -630,7 +631,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSaveContributorDetailClick = (event: any, contributorDetail: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		console.log(contributorDetail, objectiveKRDetails);
 		setLoader(true);
 	};
 
@@ -638,7 +638,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const newList = [...myGoalList];
 		const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
 		newList[goalListIndex] = { ...newList[goalListIndex], isNewKey: !newList[goalListIndex].isNewKey };
-		console.log(newList);
 		setMyGoalList(newList);
 	};
 
@@ -683,8 +682,36 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	};
 
-	const handleCloseObjectiveModal = (event: any, type: Number) => {
+	/** Delete objective and kr api call */
+	const handleCloseObjectiveModal = async (event: any, type: Number) => {
+		const userDetail: any = getUserDetails();
+		const dataProps = objectiveModalProps;
+		const { id } = dataProps;
+		const { employeeId } = userDetail;
+		let message = '';
 		if (type === 1) {
+			message = 'Objective';
+
+			if (dataProps.type === 1) {
+				const data = `employeeId${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const response = await props.deleteObjective(data);
+				if (response.data.status === 200) {
+					fetchOkr();
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+				} else {
+					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
+				}
+			} else {
+				message = 'Key Result';
+				const data = `goalKeyId=${id}&employeeId=${employeeId}`;
+				const response = await deleteContributor(data);
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
+					fetchOkr();
+				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+					showErrorMsgWithObject(response);
+				}
+			}
 		}
 		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
 	};
@@ -822,7 +849,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										{myGoalList && myGoalList.length > 0 ? (
 											myGoalList.map((okr: any, index: number) => (
 												<Draggable
-													key={okr.goalObjectiveId}
+													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 													draggableId={`draggable_${okr.goalObjectiveId}`}
 													index={index}
 													isDragDisabled={currentUser ? true : false}

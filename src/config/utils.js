@@ -514,3 +514,16 @@ export const getCurrencyIcon = (currencyName) => {
 			break;
 	}
 };
+
+export const getKRStatus = (statusId) => {
+	switch (statusId) {
+		case 1:
+			return 'Pending';
+		case 2:
+			return 'Accepted';
+		case 3:
+			return 'Declined';
+		default:
+			return 'Pending';
+	}
+};

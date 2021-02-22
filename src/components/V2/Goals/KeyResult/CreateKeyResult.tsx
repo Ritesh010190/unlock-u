@@ -67,10 +67,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	/** ======================================== */
 	useEffect(() => {
-		const { showAttributeDrawer, actionType, kr } = goalDetail || {};
+		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
-			console.log(goalDetail, kr);
-			setKeyAttribute(kr);
+			setKeyAttribute({
+				...kr,
+				goalStatusId: okr.goalStatusId || 2,
+			});
 			setOpenDrawer(true);
 		} else {
 			setOpenDrawer(false);
