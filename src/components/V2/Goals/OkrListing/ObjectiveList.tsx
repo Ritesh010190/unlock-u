@@ -54,8 +54,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			{...provided.dragHandleProps}
 			className={
 				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-					? 'newly-highlighted my-obj-listing-content drafted-okr-content orphen-kr-content'
-					: 'my-obj-listing-content drafted-okr-content orphen-kr-content'
+					? 'newly-highlighted my-obj-listing-content drafted-okr-content'
+					: 'my-obj-listing-content drafted-okr-content'
 			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
