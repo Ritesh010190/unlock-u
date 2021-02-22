@@ -1207,6 +1207,11 @@
 		}
 	}
 }
+.no-data-found {
+	background: rgba(0, 0, 0, 0.02);
+	padding: 2em 1em;
+	border-radius: 0.25em;
+}
 .okr-progress {
 	button {
 		padding: 0;
