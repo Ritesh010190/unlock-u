@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import { AddIconSvg, DragIndicator, DeleteIcon, InfoIcon } from '../../../../config/svg/CommonSvg';
-import DatePicker from '../../../Common/DatePicker';
+import { DragIndicator, DeleteIcon, InfoIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -54,8 +53,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			{...provided.dragHandleProps}
 			className={
 				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-					? 'newly-highlighted my-obj-listing-content'
-					: 'my-obj-listing-content drafted-okr-content'
+					? 'newly-highlighted my-obj-listing-content orphen-kr-content'
+					: 'my-obj-listing-content drafted-okr-content orphen-kr-content'
 			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
@@ -109,7 +108,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								)}
 								{okr.myGoalsDetails &&
-									okr.myGoalsDetails.find((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED) && (
+									okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING) && (
 										<OkrFieldActions
 											handleListAction={handleListAction}
 											showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -165,10 +164,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} />
-							{okr.myGoalsDetails &&
-								okr.myGoalsDetails.find((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED) && (
-									<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
-								)}
+							{okr.myGoalsDetails && okr.myGoalsDetails.find((item: any) => item.krStatusId === 0) && (
+								<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
+							)}
 						</ListItem>
 					</List>
 				</Box>
@@ -209,7 +207,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='okr-keys card-toggle'>
 												<OKRButton className='button-gray-kr ' text={'Key Result'} />
-												{kr.krStatusId === Enums.KR_STATUS_PENDING && (
+												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<Box className='action-message-wrap'>
 														<Box className='action-message'>
 															<InfoIcon />
@@ -229,11 +227,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														</Box>
 													</Box>
-												)}
-												{kr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+												) : (
 													<OkrFieldActions
 														handleListAction={handleListAction}
 														showGoalAndKrAttribute={showGoalAndKrAttribute}
+														showEditLoader={showEditLoader}
 														okr={okr}
 														kr={kr}
 														type={2}
@@ -287,9 +285,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
-											{kr.krStatusId === Enums.KR_STATUS_ACCEPTED ? (
-												<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
-											) : kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+											{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 												<OkrPopperMenu
 													okr={okr}
 													kr={kr}
@@ -300,7 +296,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													{...props}
 												/>
 											) : (
-												''
+												<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 											)}
 										</ListItem>
 									</List>

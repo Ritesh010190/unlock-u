@@ -474,8 +474,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					setShowEditLoader({ status: '', id: 0 });
 				}
 			} else if (type === 3) {
-				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
-				const data = { goalId: okr.goalKeyId, goalType: 1, description: value, dueDate: okr.dueDate };
+				setShowEditLoader({ status: 'pending', id: okr.goalKeyId });
+				const data = { goalId: okr.goalKeyId, goalType: 2, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(resp?.data?.messageList?.goal, 'success');
