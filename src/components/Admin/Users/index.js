@@ -492,7 +492,7 @@ export default function Users(props) {
 				</div>
 			)}
 
-			<div className='inner-wrapper' id='custom-scroll'>
+			<div className='wrapper-container' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='user-listing-area'>
 						{userList &&

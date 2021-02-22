@@ -120,7 +120,7 @@ export default function Login(props) {
 				setLocalStorageItem('LoginAs', 'user');
 				props.history.push(HOME);
 			}
-			//window.location.reload();
+			window.location.reload();
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);

@@ -75,7 +75,7 @@
 
 		.search-result {
 			@include flex;
-			padding: 0.875em;
+			padding: 0.625em;
 			border-bottom: 1px solid $color2Light3;
 			&:hover {
 				background: $color1Light1;

@@ -1,0 +1,32 @@
+import React, { useState } from 'react';
+import { ClickAwayListener, TextField, Box } from '@material-ui/core';
+import { OKRButton } from '../../../Common/OKRButton';
+import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+import './style.scss';
+
+export const OkrTextEdit: React.FC<any> = (props) => {
+	const { updateName, handleClickInputAway, okr, kr, goalType } = props;
+	const keyData = goalType === 2 ? kr : okr;
+	const description = goalType === 1 ? okr.objectiveName : keyData.keyDescription;
+	const [textValue, setTextValue] = useState<String>(description);
+
+	return (
+		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData)}>
+			<Box className='edit-okr-field'>
+				<TextField rows={2} multiline value={textValue} fullWidth onChange={(e) => setTextValue(e.target.value)} />
+				<Box className='edit-okr-actions'>
+					<OKRButton
+						className='edit-okr-cancel'
+						icon={<CancelIcon />}
+						handleClick={(e) => handleClickInputAway(e, okr, goalType, keyData)}
+					/>
+					<OKRButton
+						className='edit-okr-save'
+						icon={<TickIcon />}
+						handleClick={(e) => updateName(e, okr, goalType, keyData, textValue)}
+					/>
+				</Box>
+			</Box>
+		</ClickAwayListener>
+	);
+};

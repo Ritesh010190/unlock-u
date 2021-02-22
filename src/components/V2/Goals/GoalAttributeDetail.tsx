@@ -14,10 +14,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		okrMasterData,
 		durationCycleDetail,
 		currentCycleEndDate,
-		setObjectiveDetail,
 		objectiveDetail,
 		goalAttrDateError,
 		setIsSaveDisabled,
+		setGoalsAttribute,
+		goalsAttribute,
+		setGaolAttrDateError,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -31,10 +33,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							control={
 								<Switch
 									name='checkedB'
-									checked={objectiveDetail.isPrivate}
+									checked={goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate}
 									onChange={(event) => {
 										setIsSaveDisabled(false);
-										setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked });
+										setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 									}}
 								/>
 							}
@@ -52,19 +54,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						InputLabelProps={{
 							shrink: true,
 						}}
-						value={objectiveDetail.objectiveDescription}
+						value={
+							goalsAttribute.objectiveDescription
+								? goalsAttribute.objectiveDescription
+								: objectiveDetail.objectiveDescription
+						}
 						onChange={(event: any) => {
 							setIsSaveDisabled(false);
-							setObjectiveDetail({ ...objectiveDetail, objectiveDescription: event.target.value });
+							setGoalsAttribute({ ...goalsAttribute, objectiveDescription: event.target.value });
 						}}
 					/>
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
-							value={objectiveDetail.startDate}
+							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
 										new Date(formatDate(date) || new Date()),
@@ -75,11 +83,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										startDate: !datesDifferenceInDays ? formatDate(date) : item.startDate,
 									};
 								});
-								setObjectiveDetail({
-									...objectiveDetail,
-									startDate: formatDate(date),
-									myGoalsDetails: [...updatedData],
-								});
+								setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });
 							}}
 							name={''}
 							showLabel={false}
@@ -92,6 +96,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
 										new Date(formatDate(detail.endOfMonthDate) || new Date()),
@@ -102,8 +108,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										startDate: !datesDifferenceInDays ? formatDate(detail.endOfMonthDate) : item.startDate,
 									};
 								});
-								setObjectiveDetail({
-									...objectiveDetail,
+								setGoalsAttribute({
+									...goalsAttribute,
 									startDate: formatDate(detail.endOfMonthDate),
 									myGoalsDetails: [...updatedData],
 								});
@@ -112,9 +118,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
-							value={objectiveDetail.endDate}
+							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 										new Date(formatDate(date) || new Date()),
@@ -125,11 +133,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
 									};
 								});
-								setObjectiveDetail({
-									...objectiveDetail,
-									endDate: formatDate(date),
-									myGoalsDetails: [...updatedData],
-								});
+								setGoalsAttribute({ ...goalsAttribute, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
 							}}
 							name={''}
 							showLabel={true}
@@ -142,6 +146,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 										new Date(formatDate(detail.endOfMonthDate) || new Date()),
@@ -152,8 +158,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										dueDate: datesDifferenceInDays ? formatDate(detail.endOfMonthDate) : item.dueDate,
 									};
 								});
-								setObjectiveDetail({
-									...objectiveDetail,
+								setGoalsAttribute({
+									...goalsAttribute,
 									endDate: formatDate(detail.endOfMonthDate),
 									myGoalsDetails: [...updatedData],
 								});
@@ -168,7 +174,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									<Fragment key={item.goalTypeId}>
 										<OKRButton
 											className={`assign-${item?.name?.toLowerCase()} ${item.goalTypeId === 2 ? 'active' : ''}`}
-											handleClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
+											handleClick={() => setGoalsAttribute({ ...goalsAttribute, goalTypeId: item.goalTypeId })}
 											text={item.name}
 											icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 											disabled

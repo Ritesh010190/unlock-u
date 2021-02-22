@@ -1,5 +1,8 @@
+import React from 'react';
 import moment from 'moment';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import _ from 'lodash';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -24,6 +27,9 @@ export const getMonthFirstDate = () => {
 	return moment().startOf('month').format('MM/DD/YYYY');
 };
 
+export const getDifferenceBetweenDates = (date1, date2) => {
+	return moment(new Date(date1)).isSame(moment(new Date(date2)));
+};
 export const diffBetweenDates = () => {
 	const cycleEndDate = getLocalStorageItem('cycleEndDate');
 	const cycleStartDate = getLocalStorageItem('cycleStartDate');
@@ -255,8 +261,15 @@ export const isValidEmail = (email) => {
 export const getUserDetails = () => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
-	return userDetails;
+	return _.isEmpty(userDetails) ? null : userDetails;
 };
+
+export const getCurrentUserDetails = () => {
+	const currentUser = localStorage.getItem('currentUser');
+	const currentUsers = JSON.parse(currentUser || '{}');
+	return _.isEmpty(currentUsers) ? null : currentUsers;
+};
+
 export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
@@ -482,5 +495,35 @@ export const getCurrentQuarterAndYear = () => {
 			year,
 			quarterSymbol: '',
 		};
+	}
+};
+
+export const getCurrencyIcon = (currencyName) => {
+	switch (currencyName) {
+		case 'Dollar':
+			return <DollarIcon />;
+		case 'Euro':
+			return <EuroIcon />;
+		case 'Rupee':
+			return <RupeeIcon />;
+		case 'Yen':
+			return <YenIcon />;
+		case 'Pound':
+			return <PoundIcon />;
+		default:
+			break;
+	}
+};
+
+export const getKRStatus = (statusId) => {
+	switch (statusId) {
+		case 1:
+			return 'Pending';
+		case 2:
+			return 'Accepted';
+		case 3:
+			return 'Declined';
+		default:
+			return 'Pending';
 	}
 };

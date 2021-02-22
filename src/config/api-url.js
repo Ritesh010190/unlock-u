@@ -72,6 +72,11 @@ export const QUARTER_REPORT = `${OkrManagement}/Report/QuarterReport`;
 export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
 export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 export const UPDATE_OKR_SEQUENCE = `${OkrManagement}/MyGoals/UpdateSequence`;
+export const KR_CONTRIBUTORS = `${OkrManagement}/MyGoals/KrContributors`;
+export const UPDATE_GOAL_KR_NAME = `${OkrManagement}/MyGoals/GoalDescription`;
+export const UPDATE_GOAL_ATTRIBUTES = `${OkrManagement}/MyGoals/GoalObjective`;
+export const UPDATE_KR_ATTRIBUTES = `${OkrManagement}/MyGoals/GoalKey`;
+export const ACCEPT_KR = `${OkrManagement}/MyGoals/KrContributor`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

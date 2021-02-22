@@ -6,6 +6,16 @@ import { useTranslation } from 'react-i18next';
 export default function AlertDialog(props) {
 	const { message, handleCloseModal, modalOpen, module, isCancel } = props;
 	const { t } = useTranslation();
+	const getButtonText = (type) => {
+		if (module === 'createMyGoal') {
+			return type === 1 ? t('discard') : t('saveAsDraft');
+		} else if (module === 'changePassword') {
+			return type === 1 ? t('cancelBtn') : t('proceedBtn');
+		} else {
+			return type === 1 ? t('noLabel') : t('yesLabel');
+		}
+	};
+
 	return (
 		<Dialog
 			className='default-dialog'
@@ -31,10 +41,10 @@ export default function AlertDialog(props) {
 				{!isCancel ? (
 					<Fragment>
 						<Button className='button-blue-text' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-							{module === 'changePassword' ? t('cancelBtn') : t('noLabel')}
+							{getButtonText(1)}
 						</Button>
 						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-							{module === 'changePassword' ? t('proceedBtn') : t('yesLabel')}
+							{getButtonText(2)}
 						</Button>
 					</Fragment>
 				) : (

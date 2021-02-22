@@ -96,6 +96,8 @@
 .organization-logo-wrapper {
 	padding-bottom: 0.5em;
 	position: relative;
+	width: 110px;
+	height: 110px;
 	.org-logo {
 		@include flex;
 		align-items: center;

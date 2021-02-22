@@ -5,6 +5,9 @@ export enum Enums {
 	ZERO = 0,
 	ONE = 1,
 	TWO = 2,
+	THREE = 3,
+	FOUR = 4,
+	FIVE = 5,
 	/** metricId default unit */
 	NO_UNITS = 'NoUnits',
 	PERCENTAGE = 'Percentage',
@@ -30,4 +33,12 @@ export enum Enums {
 	STATUS_SERVER_ERROR = 500,
 
 	HIDE_SAVE_ANOTHER_BUTTON = 'true',
+
+	KR_STATUS_PENDING = 1, //"Pending"
+	KR_STATUS_ACCEPTED = 2, //"Accepted"
+	KR_STATUS_DECLINED = 3, //"Declined"
+
+	GOAL_STATUS_DRAFT = 1, //"DRAFT"
+	GOAL_STATUS_PUBLIC = 2, //"PUBLIC"
+	GOAL_STATUS_ARCHIVE = 3, // "ARCHIVE"
 }

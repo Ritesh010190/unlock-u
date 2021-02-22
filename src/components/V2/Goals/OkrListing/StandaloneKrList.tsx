@@ -1,0 +1,176 @@
+import React, { Fragment } from 'react';
+import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
+import DatePicker from '../../../Common/DatePicker';
+import { OKRButton } from '../../../Common/OKRButton';
+import { OkrFieldActions } from '../OkrFieldAction';
+import { getMonthDate } from '../../../../config/utils';
+import { OkrProgressBar } from './OkrProgressBar';
+import { Enums } from '../../../../config/enums';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { OkrPopperMenu } from '../OkrPopperMenu';
+import { OkrTextEdit } from './OkrTextEdit';
+
+export const StandaloneKrList: React.FC<any> = (props) => {
+	const {
+		provided,
+		showActionButton,
+		getItemStyle,
+		snapshot,
+		okr,
+		handleDateChange,
+		openCalender,
+		handleKeyboardButtonClick,
+		durationCycleDetail,
+		handleKREndOfMonthDateSelection,
+		setOpenDrawer,
+		handleListAction,
+		showGoalAndKrAttribute,
+		showEditLoader,
+		currentCycleEndDate,
+		showAddToObjective,
+		handleDeleteOkr,
+		updateTextValue,
+		handleClickInputAway,
+		updateName,
+		t,
+	} = props;
+
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, type: String) => {
+		setOpenDrawer({ open, okr, type });
+	};
+
+	return (
+		<Box
+			ref={provided.innerRef}
+			{...provided.draggableProps}
+			{...provided.dragHandleProps}
+			className='my-obj-listing'
+			key={`okr${okr.goalKeyId}`}
+			id={`myGoal${okr.goalKeyId}`}
+			onClick={(e) => showActionButton(e, okr)}
+			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
+		>
+			<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
+				<Box className='my-obj-listing-inner'>
+					<List component='ul'>
+						<ListItem className='okr-col1 okr-drag-wrap'>
+							<Box className='okr-objective'>
+								{!okr.edit ? (
+									<Box className='okr-after-edit'>
+										<Tooltip title={okr.keyDescription} arrow>
+											<Typography variant='h4'>{okr.keyDescription}</Typography>
+										</Tooltip>
+									</Box>
+								) : (
+									<Fragment>
+										<OkrTextEdit
+											updateName={updateName}
+											updateTextValue={updateTextValue}
+											handleClickInputAway={handleClickInputAway}
+											okr={okr}
+											goalType={3}
+										/>
+									</Fragment>
+								)}
+							</Box>
+							<Box className='okr-keys card-toggle'>
+								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+
+								{okr.krStatusId === Enums.KR_STATUS_PENDING && (
+									<Box className='action-message-wrap'>
+										<Box className='action-message'>
+											<InfoIcon />
+											<Typography variant='body2'>Action Required</Typography>
+										</Box>
+
+										<Box className='orphen-action-btn'>
+											<OKRButton
+												className='button-accept'
+												text={'Accept'}
+												handleClick={() => setOpenDrawer({ open: true, okr, type: 'accept' })}
+											/>
+											<OKRButton
+												className='button-decline'
+												text={'Decline'}
+												handleClick={() => setOpenDrawer({ open: true, okr, type: 'decline' })}
+											/>
+										</Box>
+									</Box>
+								)}
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+									<OkrFieldActions
+										handleListAction={handleListAction}
+										showGoalAndKrAttribute={showGoalAndKrAttribute}
+										showEditLoader={showEditLoader}
+										okr={okr}
+										type={3}
+										showAddToObjective={showAddToObjective}
+									/>
+								)}
+							</Box>
+						</ListItem>
+						<ListItem className='okr-col2'>
+							<UserAvatarGroup
+								contributorDetails={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+										: []
+								}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? false : false}
+								max={3}
+								loginUserAvatar={okr}
+							/>
+						</ListItem>
+						<ListItem className='okr-col3'>
+							<Box className='date-settings'>
+								<Box className='calender-date'>
+									{getMonthDate(okr.dueDate)}
+									{/* commented for now */}
+									{/* {okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? (
+										<DatePicker
+											currentCycleEndDate={currentCycleEndDate}
+											value={okr.dueDate}
+											handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
+											name={''}
+											showLabel={false}
+											minDate={new Date()}
+											maxDate={new Date(okr.dueDate)}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											open={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											disableToolbar={false}
+											durationCycleDetail={durationCycleDetail}
+											handleEndOfMonthDateSelection={(detail: any) =>
+												handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
+											}
+											module='goal'
+										/>
+									) : (
+										getMonthDate(okr.dueDate)
+									)} */}
+								</Box>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem className='okr-col4'>
+							<OkrProgressBar okr={okr} type={'kr'} />
+							<OkrPopperMenu
+								okr={okr}
+								type={3}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								handleAcceptDeclineClick={handleAcceptDeclineClick}
+								{...props}
+							/>
+						</ListItem>
+					</List>
+				</Box>
+			</Box>
+		</Box>
+	);
+};

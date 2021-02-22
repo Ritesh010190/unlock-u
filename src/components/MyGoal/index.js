@@ -17,7 +17,6 @@ import _ from 'lodash';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
@@ -304,7 +303,7 @@ export default function MyGoal(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = t('deleteConfirmationforAlignment', {
+		let message = t('deleteConfirmationForAlignment', {
 			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
 		});
 		if (type === 'kr') {
