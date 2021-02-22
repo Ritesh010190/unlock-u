@@ -288,11 +288,11 @@ const GlobalSearch = (props) => {
 
 										{module === 'global' && (
 											<div className='search-action'>
-												{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
+												{/* {isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
 													<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
 														{t('goalsMap')}
 													</Button>
-												)}
+												)} */}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 													{t('goals')}
 												</Button>
