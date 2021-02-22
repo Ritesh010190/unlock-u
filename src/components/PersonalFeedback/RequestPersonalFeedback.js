@@ -9,6 +9,7 @@ import { getTime, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -622,7 +623,13 @@ const RequestPersonalFeedback = (props) => {
 								</Typography>
 								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 								<Typography>{t('needToType')}</Typography>
-								<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+								<AnimatedIcon
+									className='no-record-img'
+									width='250'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
+								/>
 							</Box>
 						</Box>
 					)}

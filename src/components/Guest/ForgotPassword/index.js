@@ -10,6 +10,7 @@ import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -71,7 +72,13 @@ export default function ForgotPassword(props) {
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-							<img src={RecoverImg} className='img1' alt='' />
+							<AnimatedIcon
+								className='login-img'
+								width='420'
+								type='image/svg+xml'
+								alt='RecoverImg'
+								imagePath={RecoverImg}
+							/>
 						</div>
 					</div>
 					<div className='inner login-form-area'>
