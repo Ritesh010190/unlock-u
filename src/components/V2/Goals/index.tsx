@@ -42,6 +42,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [maxObjectiveId, setMaxObjectiveId] = useState<Number>(0);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -149,6 +150,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
+		setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
@@ -487,6 +489,8 @@ export const Goals: React.FC<any> = (props) => {
 					isGoalCreated={isGoalCreated}
 					keyDetailObject={keyDetailObject}
 					goalDetailObject={goalDetailObject}
+					setGoalDetail={setGoalDetail}
+					goalDetail={goalDetail}
 				/>
 			</Box>
 		</Box>
