@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
@@ -17,6 +17,7 @@ import { useSnackbar } from 'notistack';
 import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
+import CommonAlign from '../../MyGoal/CommonAlign';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
@@ -24,6 +25,7 @@ export const Goals: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
@@ -431,59 +433,78 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleAlignDrawerClose = () => {
+		props.resetOkr();
+		setShowAlignGoal(false);
+	};
+
 	return (
-		<Box className='wrapper-container'>
-			<PageHeader
-				{...props}
-				showAddGoalForm={showAddGoalForm}
-				t={t}
-				scrollTo={scrollTo}
-				year={year}
-				currentCycleId={currentCycleId}
-			/>
-
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 && (
-					<Dashboard
-						{...props}
-						listOkrResult={dashboardDetails}
-						listOkrStatusResult={props.listOkrStatusResult}
-						updateCheckedOption={updateCheckedOption}
-					/>
-				)}
-
-			<Box className='my-goals-area' id='myObjective'>
-				<OkrListing
+		<Fragment>
+			{showAlignGoal && (
+				<CommonAlign
+					fetchOkr={props.fetchOkr}
+					openDrawer={showAlignGoal}
+					handleDrawerClose={handleAlignDrawerClose}
+					open={showAlignGoal}
 					{...props}
-					showAddGoal={showAddGoal}
-					showAddGoalForm={showAddGoalForm}
-					currentCycleId={currentCycleId}
-					currentCycleEndDate={currentCycleEndDate}
-					fetchOkr={fetchOkr}
-					setMyGoalList={setMyGoalList}
-					myGoalList={myGoalList}
-					t={t}
-					currentUser={currentUser}
-					durationCycleDetail={durationCycleDetail}
-					year={year}
-					filterCondition={filterCondition}
-					clearAllFilter={clearAllFilter}
-					uncheckFilterCondition={uncheckFilterCondition}
-					filterList={filterList}
-					sortGoalList={sortGoalList}
-					sortingColumn={sortingColumn}
-					sortOrder={sortOrder}
-					maxObjectiveId={maxObjectiveId}
-					setIsGoalCreated={setIsGoalCreated}
-					saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-					setFormSubmit={setFormSubmit}
-					formSubmit={formSubmit}
-					isGoalCreated={isGoalCreated}
-					keyDetailObject={keyDetailObject}
-					goalDetailObject={goalDetailObject}
+					isAlign={true}
 				/>
+			)}
+
+			<Box className='wrapper-container'>
+				<PageHeader
+					{...props}
+					showAddGoalForm={showAddGoalForm}
+					setShowAlignGoal={setShowAlignGoal}
+					t={t}
+					scrollTo={scrollTo}
+					year={year}
+					currentCycleId={currentCycleId}
+				/>
+
+				{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+						<Dashboard
+							{...props}
+							listOkrResult={dashboardDetails}
+							listOkrStatusResult={props.listOkrStatusResult}
+							updateCheckedOption={updateCheckedOption}
+						/>
+					)}
+
+				<Box className='my-goals-area' id='myObjective'>
+					<OkrListing
+						{...props}
+						showAddGoal={showAddGoal}
+						showAddGoalForm={showAddGoalForm}
+						currentCycleId={currentCycleId}
+						currentCycleEndDate={currentCycleEndDate}
+						fetchOkr={fetchOkr}
+						setMyGoalList={setMyGoalList}
+						myGoalList={myGoalList}
+						t={t}
+						currentUser={currentUser}
+						durationCycleDetail={durationCycleDetail}
+						year={year}
+						filterCondition={filterCondition}
+						clearAllFilter={clearAllFilter}
+						uncheckFilterCondition={uncheckFilterCondition}
+						filterList={filterList}
+						sortGoalList={sortGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
+						maxObjectiveId={maxObjectiveId}
+						setIsGoalCreated={setIsGoalCreated}
+						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+						setFormSubmit={setFormSubmit}
+						formSubmit={formSubmit}
+						isGoalCreated={isGoalCreated}
+						keyDetailObject={keyDetailObject}
+						goalDetailObject={goalDetailObject}
+					/>
+				</Box>
 			</Box>
-		</Box>
+		</Fragment>
 	);
 };

@@ -12,7 +12,7 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, year, currentCycleId, listOkrSuccess, scrollTo } = props;
+	const { showAddGoalForm, setShowAlignGoal, listOkrResult, t, year, currentCycleId, listOkrSuccess, scrollTo } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -133,6 +133,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							anchorEl={anchorEl}
 							closePopup={closePopup}
 							{...props}
+							setShowAlignGoal={setShowAlignGoal}
 							showAddGoalForm={showAddGoalForm}
 							scrollTo={scrollTo}
 						/>
