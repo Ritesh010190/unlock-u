@@ -22,7 +22,7 @@ import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
 import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
-import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
+import WelcomeImage from '../../images/my-goal-bg.svg';
 import { SortIcon, AddIconSvg } from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
 import AlertDialog from '../Common/Dialog';
@@ -32,6 +32,7 @@ import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
 import Dashboard from '../Dashboard';
 import MainHeaderView from './MainHeaderView';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -1035,13 +1036,25 @@ export default function MyGoal(props) {
 					<div className='welcome-content'>
 						{currentUser ? (
 							<div align='center'>
-								<WelcomeImage />
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
 								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
 								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
 							</div>
 						) : (
 							<div align='center'>
-								<WelcomeImage />
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
 								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
 								<Typography>{t('myGoalNoDataMsg2')}</Typography>
 							</div>

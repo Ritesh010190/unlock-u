@@ -4,7 +4,8 @@
 	max-height: 100vh;
 	overflow: hidden;
 	.welcome-content {
-		svg {
+		svg,
+		object {
 			margin-bottom: 2em;
 		}
 	}
