@@ -5,9 +5,10 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import '../../styles/customTree.scss';
-import { PeopleImage } from '../../config/svg/PeopleSvg';
+import PeopleImage from '../../images/people-bg.svg';
 import MainHead from './MainHead';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult, resetPeople } = props;
@@ -119,7 +120,13 @@ export default function People(props) {
 										<div>
 											<div className='welcome-content'>
 												<div align='center'>
-													<PeopleImage />
+													<AnimatedIcon
+														className=''
+														width='486'
+														type='image/svg+xml'
+														alt='people'
+														imagePath={PeopleImage}
+													/>
 													<Typography variant='h2'>{t('executionOfYourGoals')}</Typography>
 													<Typography>{t('relationshipYourGoals')}</Typography>
 												</div>

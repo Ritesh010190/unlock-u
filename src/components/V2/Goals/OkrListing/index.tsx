@@ -8,7 +8,7 @@ import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
-import { ReactComponent as WelcomeImage } from '../../../../images/my-goal-bg.svg';
+import WelcomeImage from '../../../../images/my-goal-bg.svg';
 import { ObjectiveList } from './ObjectiveList';
 import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../../config/enums';
@@ -22,6 +22,7 @@ import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../..
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails } from '../../../../config/utils';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -932,13 +933,13 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Fragment>
 					) : currentUser ? (
 						<Box textAlign='center'>
-							<WelcomeImage />
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
 							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
 						</Box>
 					) : (
 						<Box textAlign='center'>
-							<WelcomeImage />
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
 						</Box>

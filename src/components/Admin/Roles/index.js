@@ -5,8 +5,9 @@ import _ from 'lodash';
 import { Typography } from '@material-ui/core';
 import MyRoleHead from './MyRoleHead';
 import RoleList from './RoleList';
-import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
+import RoleImage from '../../../images/my-role-bg.svg';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Organization(props) {
 	const [roleDetail, setRoleDetail] = useState({});
@@ -159,7 +160,7 @@ export default function Organization(props) {
 			) : props.listMasterDataSuccess && props.listRolesSuccess ? (
 				<div className='welcome-content'>
 					<div align='center'>
-						<RoleImage />
+						<AnimatedIcon className='' width='334' type='image/svg+xml' alt='RoleImage' imagePath={RoleImage} />
 						<Typography variant='h2'>{t('noRoleLabel')}</Typography>
 					</div>
 				</div>
