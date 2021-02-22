@@ -53,8 +53,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			{...provided.dragHandleProps}
 			className={
 				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-					? 'newly-highlighted my-obj-listing-content drafted-okr-content orphen-kr-content'
-					: 'my-obj-listing-content drafted-okr-content orphen-kr-content'
+					? 'newly-highlighted my-obj-listing-content drafted-okr-content'
+					: 'my-obj-listing-content drafted-okr-content'
 			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
@@ -102,7 +102,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<Box className='draft-action-message'>
 											<InfoIcon />
 											<Typography variant='body2' className='drafted-alert'>
-												{t('saveAsDraft')}
+												{t('savedAsDraft')}
 											</Typography>
 										</Box>
 									</Box>
@@ -176,7 +176,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				<Collapse className='okr-keys-listing' in={okr.expand}>
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any) => (
-							<Box className='my-obj-listing-content kr-listing-content'>
+							<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
 								<Box className='my-obj-listing-inner'>
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>

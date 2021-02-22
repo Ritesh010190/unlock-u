@@ -27,6 +27,8 @@ import Feedback from '../Feedback';
 import { HOME, USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import NotificationImage from '../../images/notification.svg';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -419,6 +421,7 @@ export default function Notification(props) {
 					}
 				>
 					<NotificationIcon />
+					<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
 				</Badge>
 			</IconButton>
 			<Drawer

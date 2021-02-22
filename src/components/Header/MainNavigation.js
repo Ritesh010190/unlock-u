@@ -6,6 +6,9 @@ import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-
 import { HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { isPermission, isModulePermission } from '../../config/utils';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import HomeGrayImage from '../../images/home-gray.svg';
+import HomeBlueImage from '../../images/home-blue.svg';
 
 export default function MainNavigation(props) {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -36,6 +39,21 @@ export default function MainNavigation(props) {
 			>
 				<Link>
 					<HomeIcon />
+					<AnimatedIcon
+						className='home-gray-hover'
+						width='22'
+						type='image/svg+xml'
+						alt='HomeImage'
+						imagePath={HomeGrayImage}
+					/>
+
+					<AnimatedIcon
+						className='home-blue-hover'
+						width='22'
+						type='image/svg+xml'
+						alt='HomeImage'
+						imagePath={HomeBlueImage}
+					/>
 				</Link>
 			</MenuItem>
 			{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
