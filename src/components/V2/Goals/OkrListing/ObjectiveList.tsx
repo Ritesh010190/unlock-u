@@ -107,16 +107,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.myGoalsDetails &&
-									okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING) && (
-										<OkrFieldActions
-											handleListAction={handleListAction}
-											showGoalAndKrAttribute={showGoalAndKrAttribute}
-											showEditLoader={showEditLoader}
-											okr={okr}
-											type={1}
-										/>
-									)}
+								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+									(okr.myGoalsDetails &&
+										okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
+									<OkrFieldActions
+										handleListAction={handleListAction}
+										showGoalAndKrAttribute={showGoalAndKrAttribute}
+										showEditLoader={showEditLoader}
+										okr={okr}
+										type={1}
+									/>
+								)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -331,7 +332,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									handleClick={(e: any) => saveChanges(e, okr, 3)}
 								/>
 								<OKRButton
-									handleClick={(e: any) => handleDeleteOkr(e, okr, '', 3)}
+									handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
 									className='button-gray-text draft-delete-btn'
 									icon={<DeleteIcon />}
 									text={'Delete Draft'}

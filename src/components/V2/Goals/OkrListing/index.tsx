@@ -661,11 +661,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
 		const keyData = type === 2 ? kr : okr;
-		const id = type === 1 || type === 3 ? okr.goalObjectiveId : keyData.goalKeyId;
-		let goalType = type === 1 || type === 3 ? 1 : 2;
+		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 || type === 5 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 3 ? t('draft') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
 		});
 
 		if (goalType === 2) {
@@ -694,7 +694,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			message = 'Objective';
 
 			if (dataProps.type === 1) {
-				const data = `employeeId${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
 					fetchOkr();
