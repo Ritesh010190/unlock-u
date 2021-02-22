@@ -6,6 +6,8 @@ export enum Enums {
 	ONE = 1,
 	TWO = 2,
 	THREE = 3,
+	FOUR = 4,
+	FIVE = 5,
 	/** metricId default unit */
 	NO_UNITS = 'NoUnits',
 	PERCENTAGE = 'Percentage',
