@@ -40,6 +40,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showSaveAndExitButton,
 		handleDeleteOkr,
 		setOpenDrawer,
+		isLocked,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, type: String) => {
@@ -53,8 +54,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			{...provided.dragHandleProps}
 			className={
 				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-					? 'newly-highlighted my-obj-listing-content drafted-okr-content orphen-kr-content'
-					: 'my-obj-listing-content drafted-okr-content orphen-kr-content'
+					? 'newly-highlighted my-obj-listing-content drafted-okr-content'
+					: 'my-obj-listing-content drafted-okr-content'
 			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
@@ -102,7 +103,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<Box className='draft-action-message'>
 											<InfoIcon />
 											<Typography variant='body2' className='drafted-alert'>
-												{t('saveAsDraft')}
+												{t('savedAsDraft')}
 											</Typography>
 										</Box>
 									</Box>
@@ -176,7 +177,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				<Collapse className='okr-keys-listing' in={okr.expand}>
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any) => (
-							<Box className='my-obj-listing-content kr-listing-content'>
+							<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
 								<Box className='my-obj-listing-inner'>
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>
@@ -224,14 +225,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 												) : (
-													<OkrFieldActions
-														handleListAction={handleListAction}
-														showGoalAndKrAttribute={showGoalAndKrAttribute}
-														showEditLoader={showEditLoader}
-														okr={okr}
-														kr={kr}
-														type={2}
-													/>
+													!isLocked && (
+														<OkrFieldActions
+															handleListAction={handleListAction}
+															showGoalAndKrAttribute={showGoalAndKrAttribute}
+															showEditLoader={showEditLoader}
+															okr={okr}
+															kr={kr}
+															type={2}
+														/>
+													)
 												)}
 											</Box>
 										</ListItem>
@@ -315,17 +318,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='key-result-action'>
-						{/**	<OKRButton
+						{!isLocked && (
+							<Fragment>
+								{/**	<OKRButton
 							className='add-key-btn'
 							handleClick={(e: any) => addNewKeyResult(e, okr)}
 							icon={<AddIconSvg />}
 							text={'Add Key Result'}
 						/> */}
+							</Fragment>
+						)}
 					</Box>
 				</Collapse>
 				{okr.expand && (
 					<Box className='drafted-okr-actions'>
-						{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
+						{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
 							<Box>
 								<OKRButton
 									className='button-blue-text draft-btn'
@@ -342,20 +349,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						)}
 						{((showSaveAndExitButton.show && showSaveAndExitButton.id === okr.goalObjectiveId) ||
-							okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) && (
-							<Box>
-								<OKRButton
-									className='button-blue-text'
-									text={'Cancel'}
-									handleClick={(e: any) => saveChanges(e, okr, 1)}
-								/>
-								<OKRButton
-									className='button-blue-filled'
-									text={t('saveAndExitBtn')}
-									handleClick={(e: any) => saveChanges(e, okr, 2)}
-								/>
-							</Box>
-						)}
+							okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
+							!isLocked && (
+								<Box>
+									<OKRButton
+										className='button-blue-text'
+										text={'Cancel'}
+										handleClick={(e: any) => saveChanges(e, okr, 1)}
+									/>
+									<OKRButton
+										className='button-blue-filled'
+										text={t('saveAndExitBtn')}
+										handleClick={(e: any) => saveChanges(e, okr, 2)}
+									/>
+								</Box>
+							)}
 					</Box>
 				)}
 			</Box>
