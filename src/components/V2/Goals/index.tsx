@@ -434,15 +434,15 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const handleAlignDrawerClose = () => {
-		props.resetOkr();
 		setShowAlignGoal(false);
+		props.updateStatus();
 	};
 
 	return (
 		<Fragment>
 			{showAlignGoal && (
 				<CommonAlign
-					fetchOkr={props.fetchOkr}
+					fetchOkr={fetchOkr}
 					openDrawer={showAlignGoal}
 					handleDrawerClose={handleAlignDrawerClose}
 					open={showAlignGoal}

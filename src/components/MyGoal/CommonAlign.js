@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { AlignObjective } from './AlignObjective';
 import { ImportObjective } from './ImportObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -11,7 +11,6 @@ export default function CommonAlign(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || new Date();
 	const [goalList, setGoalList] = useState([]);
-
 	/**
 	 * find checked values
 	 */
