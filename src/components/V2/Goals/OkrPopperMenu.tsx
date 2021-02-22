@@ -7,7 +7,7 @@ import Feedback from '../../Feedback';
 import { getUserDetails } from '../../../config/utils';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, isLocked } = props;
+	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -45,7 +45,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, 'accept');
+														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
 													}}
 													key={'accept-okr'}
 												>
@@ -56,7 +56,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, 'decline');
+														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
 													}}
 												>
 													{t('decline')}
