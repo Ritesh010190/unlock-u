@@ -53,7 +53,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			{...provided.dragHandleProps}
 			className={
 				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-					? 'newly-highlighted my-obj-listing-content orphen-kr-content'
+					? 'newly-highlighted my-obj-listing-content drafted-okr-content orphen-kr-content'
 					: 'my-obj-listing-content drafted-okr-content orphen-kr-content'
 			}
 			key={`okr${okr.goalObjectiveId}`}
@@ -163,7 +163,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'okr'} />
+							<OkrProgressBar okr={okr} type={'okr'} t={t} />
 							{okr.myGoalsDetails && okr.myGoalsDetails.find((item: any) => item.krStatusId === 0) && (
 								<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 							)}
@@ -284,7 +284,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col4'>
-											<OkrProgressBar okr={kr} type={'kr'} />
+											<OkrProgressBar okr={kr} type={'kr'} t={t} />
 											{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 												<OkrPopperMenu
 													okr={okr}
