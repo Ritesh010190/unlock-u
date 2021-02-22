@@ -332,6 +332,7 @@ body {
 		background: $color1;
 		@include border-radius(100%);
 		@include transition;
+		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $color1;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
@@ -423,6 +424,7 @@ body {
 		background: $color1;
 		@include border-radius(100%);
 		box-shadow: none;
+		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $color1;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
@@ -438,6 +440,7 @@ body {
 		background: $color1;
 		@include border-radius(100%);
 		box-shadow: none;
+		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $color1;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
