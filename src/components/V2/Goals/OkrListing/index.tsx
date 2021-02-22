@@ -47,6 +47,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		goalDetailObject,
 		acceptKr,
 		deleteContributor,
+		setGoalDetail,
+		goalDetail,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -74,7 +76,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
@@ -534,6 +535,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any) => {
+		showAddGoalForm(false);
 		if (type === 1) {
 			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
 		} else {
@@ -645,8 +647,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
+
 		if (saveType === 2 || saveType === 3) {
 			saveAndEditObjectiveAndKr(data, saveType, false);
+		} else if (saveType === 1) {
+			const newList = [...myGoalList];
+			const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+			newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+			setMyGoalList(newList);
 		}
 	};
 
@@ -880,6 +888,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleListAction={handleListAction}
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																/>
 															) : (
 																<ObjectiveList
@@ -908,6 +917,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleDeleteOkr={handleDeleteOkr}
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	{...props}
 																/>
 															)}

@@ -42,6 +42,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [maxObjectiveId, setMaxObjectiveId] = useState<Number>(0);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -148,6 +149,8 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
+		setGoalDetail({});
+		showAddGoalForm(false);
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
@@ -443,7 +446,9 @@ export const Goals: React.FC<any> = (props) => {
 				scrollTo={scrollTo}
 				year={year}
 				currentCycleId={currentCycleId}
+				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 			/>
+
 			<Box className='wrapper-container'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
@@ -485,6 +490,8 @@ export const Goals: React.FC<any> = (props) => {
 						isGoalCreated={isGoalCreated}
 						keyDetailObject={keyDetailObject}
 						goalDetailObject={goalDetailObject}
+						setGoalDetail={setGoalDetail}
+						goalDetail={goalDetail}
 					/>
 				</Box>
 			</Box>

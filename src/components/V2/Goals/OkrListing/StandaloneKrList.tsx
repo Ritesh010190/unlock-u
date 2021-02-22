@@ -33,6 +33,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		updateTextValue,
 		handleClickInputAway,
 		updateName,
+		isLocked,
 		t,
 	} = props;
 
@@ -99,7 +100,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && !isLocked && (
 									<OkrFieldActions
 										handleListAction={handleListAction}
 										showGoalAndKrAttribute={showGoalAndKrAttribute}
