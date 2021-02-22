@@ -444,6 +444,7 @@ export const Goals: React.FC<any> = (props) => {
 				scrollTo={scrollTo}
 				year={year}
 				currentCycleId={currentCycleId}
+				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 			/>
 
 			{props.listOkrResult &&
