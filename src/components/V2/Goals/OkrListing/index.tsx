@@ -8,7 +8,7 @@ import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
-import { ReactComponent as WelcomeImage } from '../../../../images/my-goal-bg.svg';
+import WelcomeImage from '../../../../images/my-goal-bg.svg';
 import { ObjectiveList } from './ObjectiveList';
 import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../../config/enums';
@@ -22,6 +22,7 @@ import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../..
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails } from '../../../../config/utils';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -473,8 +474,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					setShowEditLoader({ status: '', id: 0 });
 				}
 			} else if (type === 3) {
-				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
-				const data = { goalId: okr.goalKeyId, goalType: 1, description: value, dueDate: okr.dueDate };
+				setShowEditLoader({ status: 'pending', id: okr.goalKeyId });
+				const data = { goalId: okr.goalKeyId, goalType: 2, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(resp?.data?.messageList?.goal, 'success');
@@ -660,11 +661,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
 		const keyData = type === 2 ? kr : okr;
-		const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
-		let goalType = type === 1 ? 1 : 2;
+		const id = type === 1 || type === 3 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 || type === 3 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${goalType === 1 ? t('objective') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 3 ? t('draft') : t('keyResultTab')}`,
 		});
 
 		if (goalType === 2) {
@@ -905,6 +906,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleNewKeyResultChange={handleNewKeyResultChange}
 																	showSaveAndExitButton={showSaveAndExitButton}
 																	handleDeleteOkr={handleDeleteOkr}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
 																	{...props}
 																/>
 															)}
@@ -932,13 +935,13 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Fragment>
 					) : currentUser ? (
 						<Box textAlign='center'>
-							<WelcomeImage />
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
 							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
 						</Box>
 					) : (
 						<Box textAlign='center'>
-							<WelcomeImage />
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
 						</Box>

@@ -27,6 +27,7 @@ import { getTime, getUserName } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -954,7 +955,13 @@ const GivePersonalFeedback = (props) => {
 								</Typography>
 								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 								<Typography>{t('needToType')}</Typography>
-								<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+								<AnimatedIcon
+									className='no-record-img'
+									width='250'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
+								/>
 							</Box>
 						</Box>
 					)}

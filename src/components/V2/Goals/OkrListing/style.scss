@@ -348,17 +348,20 @@
 					margin-left: 0.3125em;
 				}
 			}
-			&:hover {
-				.action-message-wrap {
-					.draft-action-message {
-						opacity: 1;
-					}
-					.action-message {
-						opacity: 0;
-						@include transition;
+			.okr-head {
+				&:hover {
+					.action-message-wrap {
+						.draft-action-message {
+							opacity: 1;
+						}
+						.action-message {
+							opacity: 0;
+							@include transition;
+						}
 					}
 				}
 			}
+
 			.drafted-okr-actions {
 				@include flex;
 				justify-content: space-between;

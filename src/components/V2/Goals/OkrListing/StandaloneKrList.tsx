@@ -70,6 +70,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											handleClickInputAway={handleClickInputAway}
 											okr={okr}
 											goalType={3}
+											showEditLoader={showEditLoader}
 										/>
 									</Fragment>
 								)}

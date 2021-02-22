@@ -179,10 +179,14 @@ export const Goals: React.FC<any> = (props) => {
 					  }))
 					: [];
 
-				if (objective && parseInt(objective) === item.goalObjectiveId) {
+				if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
 					item.expand = true;
 				} else {
-					item.expand = isExpand;
+					if (objective && parseInt(objective) === item.goalObjectiveId) {
+						item.expand = true;
+					} else {
+						item.expand = isExpand;
+					}
 				}
 				item.noOfContributor = item.contributors.length + 1;
 				let { okrProgress } = getOkrProgressDetails({
