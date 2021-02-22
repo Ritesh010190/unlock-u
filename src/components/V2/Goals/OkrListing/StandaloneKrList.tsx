@@ -127,10 +127,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? (
+									{getMonthDate(okr.dueDate)}
+									{/* commented for now */}
+									{/* {okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? (
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
-											value={getMonthDate(okr.dueDate)}
+											value={okr.dueDate}
 											handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
 											name={''}
 											showLabel={false}
@@ -150,7 +152,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										/>
 									) : (
 										getMonthDate(okr.dueDate)
-									)}
+									)} */}
 								</Box>
 								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>

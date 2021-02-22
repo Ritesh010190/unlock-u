@@ -129,7 +129,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									<DatePicker
+									{getMonthDate(okr.dueDate)}
+									{/* commented for now */}
+									{/* <DatePicker
 										currentCycleEndDate={currentCycleEndDate}
 										value={getMonthDate(okr.dueDate)}
 										handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
@@ -148,7 +150,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
 										}
 										module='goal'
-									/>
+									/> */}
 								</Box>
 								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
@@ -216,7 +218,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<ListItem className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>
-													<DatePicker
+													{getMonthDate(kr.dueDate)}
+													{/* commented for now */}
+													{/* <DatePicker
 														currentCycleEndDate={currentCycleEndDate}
 														value={getMonthDate(kr.dueDate)}
 														handleDateChange={(date: any) => handleDateChange(date, okr, 'kr')}
@@ -235,7 +239,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'kr')
 														}
 														module='goal'
-													/>
+													/> */}
 												</Box>
 												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 											</Box>
