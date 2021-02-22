@@ -103,6 +103,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		event: null,
 		data: { metricId: '' },
 	});
+	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
@@ -121,6 +122,24 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else if (keyData && keyData.contributors) {
 			setContributorDetails(keyData.contributors);
 		}
+		const { metricId } = keyAttribute;
+		const { metricMasters } = okrMasterData;
+		const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+		let selectedCurrencyDetail: any = {};
+		const selectedMetric =
+			metricMasters && metricMasters.length
+				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+				: null;
+		if (selectedMetric && selectedMetric?.name === 'Currency') {
+			const { metricDataMaster } = selectedMetric;
+			const selectedCurrency =
+				metricDataMaster && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+					: null;
+			selectedCurrencyDetail = selectedCurrency;
+		}
+		setSelectedMetricDetail({ selectedMetric, selectedCurrencyDetail });
 	}, [keyAttribute, keyData]);
 
 	useEffect(() => {
@@ -348,6 +367,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			metricId = keyAttribute.metricId;
 		}
 		if (metricId === item.metricId) {
+			return 'active';
+		} else if (metricId === Enums.ZERO && item.metricId === Enums.FIVE) {
 			return 'active';
 		}
 
@@ -626,25 +647,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												shrink: true,
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={
-												selectedCurrency
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{getCurrencyIcon(selectedCurrency.name)}
-																</InputAdornment>
-															),
-													  }
-													: isNoUnitOrBoolean
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
-																</InputAdornment>
-															),
-													  }
-													: {}
-											}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+															<PercentageIcon />
+														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(
+																selectedMetricDetail?.selectedCurrencyDetail?.name
+																	? selectedMetricDetail?.selectedCurrencyDetail.name
+																	: 'Dollar'
+															)
+														)}
+													</InputAdornment>
+												),
+											}}
 										/>
 										<Box className='matrics-field-seprator' component='span'>
 											{'/'}
@@ -660,25 +679,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												shrink: true,
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={
-												selectedCurrency
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{getCurrencyIcon(selectedCurrency.name)}
-																</InputAdornment>
-															),
-													  }
-													: isNoUnitOrBoolean
-													? {
-															startAdornment: (
-																<InputAdornment position='start'>
-																	{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
-																</InputAdornment>
-															),
-													  }
-													: {}
-											}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+															<PercentageIcon />
+														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(
+																selectedMetricDetail?.selectedCurrencyDetail?.name
+																	? selectedMetricDetail?.selectedCurrencyDetail.name
+																	: 'Dollar'
+															)
+														)}
+													</InputAdornment>
+												),
+											}}
 										/>
 									</Box>
 								) : Boolean(isBoolean) ? (

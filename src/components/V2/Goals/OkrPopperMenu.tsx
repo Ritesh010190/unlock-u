@@ -3,11 +3,18 @@ import { ClickAwayListener, Grow, MenuItem, MenuList, Paper, Popper } from '@mat
 import { KebabIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
+import Feedback from '../../Feedback';
+import { getUserDetails } from '../../../config/utils';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
+	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+	const keyData = type === 2 ? kr : okr;
+	const goalId = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
+	const goalType = type === 2 ? 'kr' : 'okr';
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -40,10 +47,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													setOpenMenu(false);
 													handleAcceptDeclineClick(true, okr, 'accept');
 												}}
+												key={'accept-okr'}
 											>
 												{t('accept')}
 											</MenuItem>,
 											<MenuItem
+												key={'decline-okr'}
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
@@ -52,14 +61,51 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											>
 												{t('decline')}
 											</MenuItem>,
-											<MenuItem>{t('requestOnetoOne')}</MenuItem>,
+											<MenuItem
+												key={'req-one-on-one-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, type: 3 });
+												}}
+											>
+												{t('requestOnetoOne')}
+											</MenuItem>,
 										]
 									) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT ? (
 										[
-											<MenuItem>{t('requestFeedback')}</MenuItem>,
-											<MenuItem>{t('menuItemReadFeedback')}</MenuItem>,
-											<MenuItem>{t('requestOnetoOne')}</MenuItem>,
 											<MenuItem
+												key={'req-feedback-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+												}}
+											>
+												{t('requestFeedback')}
+											</MenuItem>,
+											<MenuItem
+												key={'read-feedback-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
+												}}
+											>
+												{t('menuItemReadFeedback')}
+											</MenuItem>,
+											<MenuItem
+												key={'req-one-on-one-kr-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+												}}
+											>
+												{t('requestOnetoOne')}
+											</MenuItem>,
+											<MenuItem
+												key={'delete-okr'}
 												onClick={(e: any) => {
 													setAnchorEl(null);
 													setOpenMenu(false);
@@ -71,6 +117,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										]
 									) : (
 										<MenuItem
+											key={'delete-all'}
 											onClick={(e: any) => {
 												setAnchorEl(null);
 												setOpenMenu(false);
@@ -86,6 +133,17 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={feedback.okr}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={getUserDetails()}
+					{...{ ...props, type: feedback.goalType }}
+				/>
+			)}
 		</Fragment>
 	);
 };

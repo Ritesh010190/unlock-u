@@ -6,6 +6,7 @@ import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getTime } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 const ViewPersonalFeedback = (props) => {
 	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader, feedbackData } = props;
@@ -198,7 +199,13 @@ const ViewPersonalFeedback = (props) => {
 						</Typography>
 						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 						<Typography>{t('needToType')}</Typography>
-						<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						<AnimatedIcon
+							className='no-record-img'
+							width='250'
+							type='image/svg+xml'
+							alt={t('globalSearchNoRecord')}
+							imagePath={noRecordFound}
+						/>
 					</Box>
 				</Box>
 			)}

@@ -355,7 +355,8 @@
 	.search-no-record {
 		text-align: center;
 		padding-top: 4em;
-		img {
+		img,
+		.no-record-img {
 			margin-top: 2em;
 		}
 	}

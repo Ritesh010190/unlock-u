@@ -14,6 +14,7 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Login(props) {
 	const { t } = useTranslation();
@@ -157,7 +158,7 @@ export default function Login(props) {
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
 						<ClientLogo className='client-logo' />
-						<img src={LoginImage} className='img1' alt='' />
+						<AnimatedIcon className='' width='348' type='image/svg+xml' alt='Login' imagePath={LoginImage} />
 					</div>
 				</div>
 				<div className='inner login-form-area'>
