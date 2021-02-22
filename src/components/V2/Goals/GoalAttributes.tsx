@@ -12,10 +12,13 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		durationCycleDetail,
 		currentCycleEndDate,
 		objectiveDetail,
-		setObjectiveDetail,
 		isGoalAttributeUpdated,
 		goalAttrDateError,
 		setIsSaveDisabled,
+		setGoalsAttribute,
+		goalsAttribute,
+		setGaolAttrDateError,
+		loader,
 	} = props;
 
 	return (
@@ -24,6 +27,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Objective Attributes'}
+				loader={loader}
 				children={
 					<GoalAttributeDetail
 						okrMasterData={okrMasterData}
@@ -31,9 +35,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						durationCycleDetail={durationCycleDetail}
 						currentCycleEndDate={currentCycleEndDate}
 						objectiveDetail={objectiveDetail}
-						setObjectiveDetail={setObjectiveDetail}
 						goalAttrDateError={goalAttrDateError}
 						setIsSaveDisabled={setIsSaveDisabled}
+						setGoalsAttribute={setGoalsAttribute}
+						goalsAttribute={goalsAttribute}
+						setGaolAttrDateError={setGaolAttrDateError}
 					/>
 				}
 				moreButton={<></>}

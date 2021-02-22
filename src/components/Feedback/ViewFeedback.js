@@ -177,11 +177,11 @@ export default function ViewFeedback(props) {
 				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
-							{objectiveName}
+							{objective.assignmentTypeId !== 1 ? objectiveName : objective.keyDescription}
 						</Typography>
 					</div>
 					<div className='okr-keys'>
-						{type === 'okr' || feedbackOnTypeId === 1 ? (
+						{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
 									{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
@@ -201,7 +201,7 @@ export default function ViewFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
+										primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
 									/>
 								</ListItem>
 							</List>

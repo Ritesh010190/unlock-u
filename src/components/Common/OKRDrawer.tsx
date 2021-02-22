@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { Drawer, Button, Box, Typography } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import LinearLoader from './Loader';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -18,6 +19,9 @@ interface OKRDrawerProps {
 	handleSaveClick?: (event: any) => void;
 	handleCancelClick?: (event: any) => void;
 	isSaveButtonDisabled?: boolean;
+	loader?: boolean;
+	cancelBtnText?: String;
+	saveButtonText?: String;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -32,11 +36,14 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		handleSaveClick,
 		handleCancelClick,
 		isSaveButtonDisabled,
+		loader,
+		cancelBtnText,
+		saveButtonText,
 	} = props;
 
 	return (
 		<Drawer
-			className='okr-drawer'
+			className='okr-right-panel'
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
@@ -45,31 +52,37 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />
 			</Button>
-			<Box className='okr-drawer-area'>
+			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Typography variant='h3'>{headerTitle || ''}</Typography>
 				</Box>
-				{/* Need to render children */}
-				{children}
-			</Box>
-			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-				{/* Two button will be default */}
-				{!Boolean(hideDefaultButton) ? (
-					<Fragment>
-						<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />
-						<OKRButton
-							disabled={isSaveButtonDisabled || false}
-							className='button-blue-filled'
-							text={'Save'}
-							handleClick={handleSaveClick}
-						/>
-						
-					</Fragment>
-				) : (
-					<></>
-				)}
-				{/* Add more button */}
-				{moreButton}
+				{loader && <LinearLoader />}
+				<Box className='drawer-content'>
+					{/* Need to render children */}
+					{children}
+					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						{/* Two button will be default */}
+						{!Boolean(hideDefaultButton) ? (
+							<Fragment>
+								<OKRButton
+									className='button-blue-text'
+									text={cancelBtnText || 'Cancel'}
+									handleClick={handleCancelClick}
+								/>
+								<OKRButton
+									disabled={isSaveButtonDisabled || false}
+									className='button-blue-filled'
+									text={saveButtonText || 'Save'}
+									handleClick={handleSaveClick}
+								/>
+							</Fragment>
+						) : (
+							<></>
+						)}
+						{/* Add more button */}
+						{moreButton}
+					</Box>
+				</Box>
 			</Box>
 		</Drawer>
 	);

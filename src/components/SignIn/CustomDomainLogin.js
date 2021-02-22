@@ -16,6 +16,7 @@ import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 function CustomDomainLogin() {
 	const { t } = useTranslation();
@@ -43,7 +44,7 @@ function CustomDomainLogin() {
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
-						<img src={LoginImage} alt='Login' className='img1' />
+						<AnimatedIcon className='' width='348' type='image/svg+xml' alt='Login' imagePath={LoginImage} />
 					</div>
 				</div>
 				<div className='inner login-screen'>

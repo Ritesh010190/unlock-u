@@ -1,0 +1,1007 @@
+import React, { Fragment, useCallback, useState } from 'react';
+import { Box, Typography } from '@material-ui/core';
+import clone from 'clone';
+import { useSnackbar } from 'notistack';
+import { OkrListingHead } from './OkrListHead';
+import { DurationCycleDetailProps } from '../dataTypes';
+import { GoalOkrFilter } from '../OkrFilter';
+import { CreateObjective } from '../CreateObjective';
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { NoListFound } from '../NoListFound';
+import WelcomeImage from '../../../../images/my-goal-bg.svg';
+import { ObjectiveList } from './ObjectiveList';
+import { StandaloneKrList } from './StandaloneKrList';
+import { Enums } from '../../../../config/enums';
+import { KrAcceptAttributes } from './KrAcceptAttributes';
+import { KrAddObjective } from './KrAddObjective';
+import './style.scss';
+import { SearchUserPopover } from '../SearchUserPopover';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
+import AlertDialog from '../../../Common/Dialog';
+import { KrDeclineAttributes } from './KrDeclineAttributes';
+import { getUserDetails } from '../../../../config/utils';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+
+export const OkrListing: React.FC<any> = (props) => {
+	const {
+		durationCycleDetail,
+		showAddGoal,
+		showAddGoalForm,
+		currentCycleEndDate,
+		currentCycleId,
+		year,
+		t,
+		fetchOkr,
+		myGoalList,
+		setMyGoalList,
+		currentUser,
+		filterCondition,
+		setIsGoalCreated,
+		saveAndEditObjectiveAndKr,
+		setFormSubmit,
+		formSubmit,
+		isGoalCreated,
+		keyDetailObject,
+		goalDetailObject,
+		acceptKr,
+		deleteContributor,
+	} = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const contributorObject = {
+		employeeId: 0,
+		designation: '',
+		firstName: '',
+		lastName: '',
+		fullName: '',
+		imagePath: '',
+		krStatusId: 1,
+		krStatusName: 'Pending',
+		assignmentTypeId: 0,
+		keyResult: '',
+		score: 0,
+		startDate: '',
+		dueDate: '',
+		currentValue: 0,
+		targetValue: 0,
+		message: '',
+		metricName: '',
+		currencyName: '',
+		objectiveName: '',
+	};
+	const [openCalender, setOpenCalender] = useState<boolean>(false);
+	const [openDrawer, setOpenDrawer] = useState<any>({});
+	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
+	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
+	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
+	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
+	const [loader, setLoader] = useState<boolean>(false);
+	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
+	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
+	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
+	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		id: 0,
+	});
+
+	const showActionButton = (e: any, goal: any, key: any) => {
+		const updatedList = myGoalList.map((item: any) => {
+			if (item.goalObjectiveId === goal.goalObjectiveId) {
+				if (item[key]) {
+					item[key] = false;
+				} else {
+					item[key] = true;
+				}
+			}
+			return item;
+		});
+		setMyGoalList(updatedList);
+	};
+
+	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+		if (type === 1) {
+			const updatedList = myGoalList.map((item: any) => {
+				item.edit = false;
+				item.expand = false;
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					setDataBeforeEdit(clone(goal));
+					item.edit = true;
+					item.expand = true;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (type === 2) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					item.edit = false;
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						keys.edit = false;
+						keys.expand = false;
+						if (keys.goalKeyId === keyData.goalKeyId) {
+							setDataBeforeEdit(keys);
+							keys.edit = true;
+							keys.expand = true;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (type === 3) {
+			const updatedList = myGoalList.map((item: any) => {
+				item.edit = false;
+				item.expand = false;
+				if (item.goalKeyId === goal.goalKeyId) {
+					setDataBeforeEdit(clone(goal));
+					item.edit = true;
+					item.expand = true;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		}
+	};
+
+	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
+		setOpenCalender(false);
+	};
+
+	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
+		setOpenCalender(true);
+	};
+
+	const handleDateChange = (date: any, _name: any) => {
+		setOpenCalender(false);
+	};
+
+	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			if (isAcceptKRFormUpdated) {
+				setModalProps({
+					open: true,
+					type: 'AcceptKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setIsAcceptKRFormUpdated(false);
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const apiRequest = {
+				goalKeyId: orphanKRData?.goalKeyId || 0,
+				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
+				keyDescription: orphanKRData?.keyDescription || '',
+				objectiveName: '',
+				score: orphanKRData?.score || 0,
+				startDate: orphanKRData?.startDate || new Date(),
+				dueDate: orphanKRData?.dueDate || new Date(),
+				krStatusId: Enums.KR_STATUS_ACCEPTED,
+				importedType: orphanKRData?.importedType || 0,
+				importedId: orphanKRData?.importedId || 0,
+				progress: orphanKRData?.progress || 0,
+				source: orphanKRData?.source || 0,
+				currentValue: orphanKRData?.currentValue || 0,
+				targetValue: orphanKRData?.targetValue || 0,
+				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
+				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
+				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
+				currencyId: orphanKRData?.currencyId || 0,
+				currencyCode: orphanKRData?.currencyCode || '',
+			};
+			setLoader(true);
+			setIsAcceptKRFormUpdated(false);
+			const response = await acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		}
+	};
+
+	/** handle drawer close */
+	const handleDeclineDrawerClose = async (event: any, type: String, okrDetails: any, declineMessage: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			if (declineMessage) {
+				setModalProps({
+					open: true,
+					type: 'DeclineKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const declineMessageValue = clone(declineMessage);
+			const apiRequest = {
+				...okrDetails,
+				krStatusId: Enums.KR_STATUS_DECLINED,
+				krAssigneeMessage: declineMessageValue,
+			};
+			setLoader(true);
+			const response = await acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+				showApiMsgs(response?.data?.messageList?.Result, 'success');
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				showErrorMsgWithObject(response);
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				showApiMsgs(t('goalAddedFail'), 'error');
+			}
+		}
+	};
+
+	const handleDrawerObjOpen = (event: any) => {
+		setOpenObjDrawer(true);
+	};
+
+	/** Start method for Add to Objective */
+	const handleCloseModal = (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'AddToObjective') {
+				setOpenObjDrawer(false);
+				setSelectedGoalDetail(null);
+				setLoader(false);
+			} else if (modalProps.type === 'DeclineKR') {
+				setOpenDrawer({ open: false });
+			} else if (modalProps.type === 'AcceptKR') {
+				setOpenDrawer({ open: false });
+				setIsAcceptKRFormUpdated(false);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
+
+	const handleDrawerObjClose = (event: any, type: String, keyData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			setLoader(false);
+			if (selectedGoalDetail) {
+				setModalProps({
+					open: true,
+					type: 'AddToObjective',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setOpenObjDrawer(false);
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const selectedGoal = clone(selectedGoalDetail);
+			console.log(selectedGoal, keyData);
+			setLoader(true);
+			setSelectedGoalDetail(null);
+			// setOpenObjDrawer(false);
+			// setModalProps({ open: false, type: '', message: '', module: '' });
+		}
+	};
+
+	const onHandleSelectGoal = (event: any, item: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setSelectedGoalDetail(item);
+	};
+
+	const onHandleCreateGoalWithKR = (event: any, keyData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+	};
+	/** End method for Add to Objective */
+
+	const reorder = (list: any, startIndex: number, endIndex: number) => {
+		const result = Array.from(list);
+		const [removed] = result.splice(startIndex, 1);
+		// setHighlightGoalId(removed.goalObjectiveId);
+
+		// setTimeout(() => {
+		// 	setHighlightGoalId(0);
+		// }, 3000);
+		result.splice(endIndex, 0, removed);
+		return result;
+	};
+
+	const getItemStyle = (isDragging: any, draggableStyle: any) => ({
+		// styles we need to apply on draggables
+		...draggableStyle,
+
+		...(isDragging && {
+			background: 'rgb(235,235,235)',
+		}),
+	});
+
+	const onDragEnd = (result: any) => {
+		try {
+			// dropped outside the list
+			if (!result.destination) {
+				return;
+			} else if (result.source?.index === result.destination?.index) {
+				return;
+			}
+
+			const items = reorder(myGoalList, result.source.index, result.destination.index);
+			const data = items.map((ele: any, index: number) => {
+				return { goalObjectiveId: ele.goalObjectiveId, sequence: index };
+			});
+			props.updateSequence(data);
+			setMyGoalList(items);
+		} catch (e) {}
+	};
+
+	const updateTextValue = (e: any, data: any, type: number, keyData: any) => {
+		const { value } = e.target;
+		let updatedList = [];
+
+		if (type === 3) {
+			updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === data.goalKeyId) {
+					item.keyDescription = value;
+				}
+				return item;
+			});
+		} else if (type === 2) {
+			updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === data.goalObjectiveId) {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === keyData.goalKeyId) {
+							keys.keyDescription = value;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+		} else if (type === 1) {
+			// data.objectiveName = value;
+			updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === data.goalObjectiveId) {
+					item.objectiveName = value;
+				}
+				return item;
+			});
+		}
+
+		setMyGoalList(updatedList);
+	};
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 2000,
+		});
+	};
+
+	const showErrorMsgWithObject = (response: any) => {
+		try {
+			const errorMessages = Object.values(response?.data?.messageList);
+			if (errorMessages && errorMessages.length > 0) {
+				errorMessages.forEach((item: any) =>
+					enqueueSnackbar(item, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					})
+				);
+			}
+		} catch (e) {}
+	};
+
+	/** edit text for objective, key result and standalone */
+	const updateName = async (e: any, okr: any, type: number, kr: any, value: any) => {
+		if (value && value.trim() !== '') {
+			if (type === 1) {
+				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
+				const data = { goalId: okr.goalObjectiveId, goalType: 1, description: value, dueDate: okr.dueDate };
+				const resp = await props.updateGoalAndKrName(data);
+				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					const updatedList = myGoalList.map((item: any) => {
+						if (item.goalObjectiveId === okr.goalObjectiveId) {
+							item.edit = false;
+							item.objectiveName = value;
+						}
+						return item;
+					});
+
+					setMyGoalList(updatedList);
+					setShowEditLoader({ status: '', id: 0 });
+				}
+			} else if (type === 2) {
+				setShowEditLoader({ status: 'pending', id: kr.goalKeyId });
+				const data = { goalId: kr.goalKeyId, goalType: 2, description: value, dueDate: kr.dueDate };
+				const resp = await props.updateGoalAndKrName(data);
+				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					const updatedList = myGoalList.map((item: any) => {
+						if (item.goalObjectiveId === okr.goalObjectiveId) {
+							item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+								if (keys.goalKeyId === kr.goalKeyId) {
+									keys.edit = false;
+									keys.keyDescription = value;
+								}
+								return keys;
+							});
+						}
+						return item;
+					});
+					setMyGoalList(updatedList);
+					setShowEditLoader({ status: '', id: 0 });
+				}
+			} else if (type === 3) {
+				setShowEditLoader({ status: 'pending', id: okr.goalKeyId });
+				const data = { goalId: okr.goalKeyId, goalType: 2, description: value, dueDate: okr.dueDate };
+				const resp = await props.updateGoalAndKrName(data);
+				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					const updatedList = myGoalList.map((item: any) => {
+						if (item.goalKeyId === okr.goalKeyId) {
+							item.edit = false;
+							item.keyDescription = value;
+						}
+						return item;
+					});
+
+					setMyGoalList(updatedList);
+					setShowEditLoader({ status: '', id: 0 });
+				}
+			}
+		} else {
+			showApiMsgs(t('blankValueText'), 'error');
+		}
+	};
+
+	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {
+		if (type === 1) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+					item.objectiveName = dataBeforeEdit.objectiveName;
+					item.edit = false;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (type === 2) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === okr.goalObjectiveId) {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === kr.goalKeyId) {
+							keys.keyDescription = dataBeforeEdit.keyDescription;
+							keys.edit = false;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+
+			setMyGoalList(updatedList);
+		} else if (type === 3) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalKeyId === dataBeforeEdit.goalKeyId) {
+					item.keyDescription = dataBeforeEdit.keyDescription;
+					item.edit = false;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		}
+	};
+
+	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any) => {
+		if (type === 1) {
+			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
+		} else {
+			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
+		}
+	};
+
+	const showAddToObjective = (e: any, okr: any, kr: any, type: any) => {
+		setStandAloneKRDetail({ actionType: 'assignGoal', okr, kr });
+		handleDrawerObjOpen(e);
+	};
+
+	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
+		setObjectiveKRDetails({ krDetails, okrDetails });
+		setCustomStyle(false);
+		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorOpen(true);
+	};
+
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
+			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, currentValue, targetValue } =
+				objectiveKRDetails && objectiveKRDetails.krDetails;
+			const { contributors } =
+				objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : { contributors: [] };
+			const selectedUser = selected[0];
+			const isExist =
+				contributors && contributors.length
+					? contributors.find((item: any) => item.employeeId === selectedUser.employeeId)
+					: false;
+			if (isExist) {
+				setSelectedContributorDetails(contributorObject);
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+			} else {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					...selectedUser,
+					krStatusId: krStatusId || 1,
+					krStatusName: 'Pending',
+					assignmentTypeId: assignmentTypeId || 0,
+					keyResult: keyDescription || '',
+					score: score || 0,
+					startDate: startDate || '',
+					dueDate: dueDate || '',
+					currentValue: currentValue || 0,
+					targetValue: targetValue || 0,
+					message: '',
+					metricName: '',
+					currencyName: '',
+					objectiveName: objectiveName || '',
+				});
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+				setOpenAddContributorDrawer(true);
+			}
+		} else {
+			setSelectedContributorDetails(contributorObject);
+		}
+	};
+
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+
+	const handleAddContributor = (event: any, type: String) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			setOpenAddContributorDrawer(false);
+		}
+	};
+
+	const getCurrencyIcon = (currencyName: String) => {
+		switch (currencyName) {
+			case 'Dollar':
+				return <DollarIcon />;
+			case 'Euro':
+				return <EuroIcon />;
+			case 'Rupee':
+				return <RupeeIcon />;
+			case 'Yen':
+				return <YenIcon />;
+			case 'Pound':
+				return <PoundIcon />;
+			default:
+				break;
+		}
+	};
+
+	const onSaveContributorDetailClick = (event: any, contributorDetail: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setLoader(true);
+	};
+
+	const addNewKeyResult = (event: any, okr: any) => {
+		const newList = [...myGoalList];
+		const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+		newList[goalListIndex] = { ...newList[goalListIndex], isNewKey: !newList[goalListIndex].isNewKey };
+		setMyGoalList(newList);
+	};
+
+	const saveChanges = (event: any, okr: any, saveType: number) => {
+		const data = okr;
+		data.objectiveCycleId = currentCycleId;
+		if (saveType === 2 || saveType === 3) {
+			saveAndEditObjectiveAndKr(data, saveType, false);
+		}
+	};
+
+	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
+		const value = e.target.value;
+		if (value.length >= Enums.DEFAULT_TYPE_CHAR) {
+			setShowSaveAndExitButton({ show: true, id: okr.goalObjectiveId });
+		} else {
+			setShowSaveAndExitButton({ show: false, id: okr.goalObjectiveId });
+		}
+	}, []);
+
+	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
+		const keyData = type === 2 ? kr : okr;
+		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 || type === 5 ? 1 : 2;
+
+		let message = t('deleteConfirmationForAlignment', {
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
+		});
+
+		if (goalType === 2) {
+			const findKrLength = okr.myGoalsDetails.length;
+			if (findKrLength === 1) {
+				message = t('keyAlignedObjective');
+			}
+		}
+
+		setObjectiveModalProps({
+			open: true,
+			type: goalType,
+			id,
+			message,
+		});
+	};
+
+	/** Delete objective and kr api call */
+	const handleCloseObjectiveModal = async (event: any, type: Number) => {
+		const userDetail: any = getUserDetails();
+		const dataProps = objectiveModalProps;
+		const { id } = dataProps;
+		const { employeeId } = userDetail;
+		let message = '';
+		if (type === 1) {
+			message = 'Objective';
+
+			if (dataProps.type === 1) {
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const response = await props.deleteObjective(data);
+				if (response.data.status === 200) {
+					fetchOkr();
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+				} else {
+					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
+				}
+			} else {
+				message = 'Key Result';
+				const data = `goalKeyId=${id}&employeeId=${employeeId}`;
+				const response = await deleteContributor(data);
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
+					fetchOkr();
+				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+					showErrorMsgWithObject(response);
+				}
+			}
+		}
+		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
+	};
+
+	return (
+		<Fragment>
+			{addContributorOpen ? (
+				<SearchUserPopover
+					{...props}
+					addContributorAnchorEl={addContributorAnchorEl}
+					addContributorOpen={addContributorOpen}
+					setAddContributorOpen={setAddContributorOpen}
+					setAddContributorAnchorEl={setAddContributorAnchorEl}
+					isCustomStyle={customStyle}
+					onSelectedUser={onSelectedUser}
+					handleSearchUserInputChange={handleSearchUserInputChange}
+				/>
+			) : (
+				<></>
+			)}
+			{openAddContributorDrawer ? (
+				<OKRDrawer
+					open={openAddContributorDrawer}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={'Add a Contributor'}
+					moreButton={<></>}
+					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
+					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
+					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+					hideDefaultButton={true}
+					loader={loader}
+				>
+					<AddContributorDetail
+						{...props}
+						onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						selectedContributorDetails={selectedContributorDetails}
+						getCurrencyIcon={getCurrencyIcon}
+						objectiveDetail={objectiveKRDetails.okrDetails}
+						keyAttribute={objectiveKRDetails.krDetails}
+						keyData={objectiveKRDetails.krDetails}
+					/>
+				</OKRDrawer>
+			) : (
+				<></>
+			)}
+			<Box className='my-obj-title'>
+				{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+						<Fragment>
+							<Typography variant='h3' className='home-title'>
+								{t('myGoals')}
+							</Typography>
+
+							<Box className='goal-okr-filter'>
+								<GoalOkrFilter
+									{...props}
+									t={t}
+									filterCondition={filterCondition}
+									clearAllFilter={props.clearAllFilter}
+									uncheckFilterCondition={props.uncheckFilterCondition}
+									filterList={props.filterList}
+								/>
+							</Box>
+						</Fragment>
+					)}
+			</Box>
+			{showAddGoal && props.listOkrSuccess !== 'pending' && (
+				<Fragment>
+					{props.okrMasterData && (
+						<CreateObjective
+							{...props}
+							showAddGoalForm={showAddGoalForm}
+							showAddGoal={showAddGoal}
+							durationCycleDetail={durationCycleDetail}
+							currentCycleEndDate={currentCycleEndDate}
+							currentCycleId={currentCycleId}
+							year={year}
+							t={t}
+							fetchOkr={fetchOkr}
+							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
+						/>
+					)}
+				</Fragment>
+			)}
+
+			{goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
+				<Fragment>
+					{props.okrMasterData && (
+						<CreateObjective
+							{...props}
+							durationCycleDetail={durationCycleDetail}
+							currentCycleEndDate={currentCycleEndDate}
+							currentCycleId={currentCycleId}
+							year={year}
+							t={t}
+							fetchOkr={fetchOkr}
+							goalDetail={goalDetail}
+							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
+						/>
+					)}
+				</Fragment>
+			)}
+
+			{props.listOkrResult &&
+			props.listOkrResult.myGoalOkrResponses &&
+			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+				<Fragment>
+					<OkrListingHead
+						sortGoalList={props.sortGoalList}
+						sortingColumn={props.sortingColumn}
+						sortOrder={props.sortOrder}
+					/>
+
+					<DragDropContext onDragEnd={onDragEnd}>
+						<Droppable droppableId='list'>
+							{(provided: any) => (
+								<div ref={provided.innerRef} {...provided.droppableProps}>
+									<Box className='my-obj-listing'>
+										{myGoalList && myGoalList.length > 0 ? (
+											myGoalList.map((okr: any, index: number) => (
+												<Draggable
+													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
+													draggableId={`draggable_${okr.goalObjectiveId}`}
+													index={index}
+													isDragDisabled={currentUser ? true : false}
+												>
+													{(provided: any, snapshot: any) => (
+														<Fragment>
+															{okr.assignmentTypeId === 1 ? (
+																<StandaloneKrList
+																	provided={provided}
+																	showActionButton={showActionButton}
+																	getItemStyle={getItemStyle}
+																	snapshot={snapshot}
+																	okr={okr}
+																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																	handleDateChange={handleDateChange}
+																	handleKeyboardButtonClick={handleKeyboardButtonClick}
+																	openCalender={openCalender}
+																	updateTextValue={updateTextValue}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
+																	showEditLoader={showEditLoader}
+																	t={t}
+																	{...props}
+																	showAddToObjective={showAddToObjective}
+																	handleDeleteOkr={handleDeleteOkr}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	handleListAction={handleListAction}
+																	updateName={updateName}
+																	handleClickInputAway={handleClickInputAway}
+																/>
+															) : (
+																<ObjectiveList
+																	provided={provided}
+																	showActionButton={showActionButton}
+																	getItemStyle={getItemStyle}
+																	snapshot={snapshot}
+																	okr={okr}
+																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																	handleDateChange={handleDateChange}
+																	handleKeyboardButtonClick={handleKeyboardButtonClick}
+																	openCalender={openCalender}
+																	updateTextValue={updateTextValue}
+																	handleClickInputAway={handleClickInputAway}
+																	handleListAction={handleListAction}
+																	updateName={updateName}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	showEditLoader={showEditLoader}
+																	t={t}
+																	handleAddUserClick={handleAddUserClick}
+																	maxObjectiveId={props.maxObjectiveId}
+																	addNewKeyResult={addNewKeyResult}
+																	saveChanges={saveChanges}
+																	handleNewKeyResultChange={handleNewKeyResultChange}
+																	showSaveAndExitButton={showSaveAndExitButton}
+																	handleDeleteOkr={handleDeleteOkr}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
+																	{...props}
+																/>
+															)}
+														</Fragment>
+													)}
+												</Draggable>
+											))
+										) : (
+											<Fragment>
+												<NoListFound t={t} showSkeleton={false} />
+											</Fragment>
+										)}
+									</Box>
+								</div>
+							)}
+						</Droppable>
+					</DragDropContext>
+				</Fragment>
+			) : props.listOkrSuccess === 'success' ? (
+				<Box className='welcome-content'>
+					{showAddGoal ? (
+						<Fragment>
+							<OkrListingHead />
+							<NoListFound t={t} showSkeleton={true} />
+						</Fragment>
+					) : currentUser ? (
+						<Box textAlign='center'>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+						</Box>
+					) : (
+						<Box textAlign='center'>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						</Box>
+					)}
+				</Box>
+			) : (
+				<></>
+			)}
+			{openDrawer.open && openDrawer.type === 'accept' && (
+				<KrAcceptAttributes
+					{...props}
+					loader={loader}
+					goalList={myGoalList}
+					open={openDrawer.open}
+					okr={openDrawer.okr}
+					handleDrawerClose={handleAcceptDrawerClose}
+					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
+					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
+				/>
+			)}
+			{openDrawer.open && openDrawer.type === 'decline' && (
+				<KrDeclineAttributes
+					loader={loader}
+					goalList={myGoalList}
+					open={openDrawer.open}
+					okr={openDrawer.okr}
+					handleDeclineDrawerClose={handleDeclineDrawerClose}
+				/>
+			)}
+			{openObjDrawer && (
+				<KrAddObjective
+					goalList={myGoalList}
+					open={openObjDrawer}
+					handleDrawerObjClose={handleDrawerObjClose}
+					standAloneKRDetail={standAloneKRDetail}
+					loader={loader}
+					selectedGoalDetail={selectedGoalDetail}
+					setSelectedGoalDetail={setSelectedGoalDetail}
+					onHandleSelectGoal={onHandleSelectGoal}
+					onHandleCreateGoalWithKR={onHandleCreateGoalWithKR}
+					{...props}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+
+			{objectiveModalProps.open && (
+				<AlertDialog
+					module={objectiveModalProps.module ? objectiveModalProps.module : 'goals'}
+					message={objectiveModalProps.message}
+					handleCloseModal={handleCloseObjectiveModal}
+					modalOpen={objectiveModalProps.open}
+				/>
+			)}
+		</Fragment>
+	);
+};

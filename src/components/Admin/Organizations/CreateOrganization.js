@@ -292,6 +292,9 @@ export default function CreateOrganization(props) {
 		if (selected.length > 0) {
 			setIsUpdate(true);
 			setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
+		} else {
+			setIsUpdate(true);
+			setOrgData({ ...orgData, organisationLeader: 0 });
 		}
 	};
 
@@ -369,33 +372,12 @@ export default function CreateOrganization(props) {
 												<Fragment>
 													<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
 														<FormLabel>{t('uploadLogoLabel')}</FormLabel>
-														{/*<Button className='file-btn' onClick={(event) => showImageEditor(event, true)}>
-														{t('chooseFiles')}
-													</Button>
-													 <button className='file-btn'>{t('chooseFiles')}</button>
-													<input type='file' onChange={handleFileChange} />
-													<div className='upload-logo'> */}
 														<div
 															className='organization-logo-wrapper'
 															style={{ cursor: 'pointer' }}
 															onClick={(event) => showImageEditor(event, true)}
 														>
 															{orgData.imagePath ? (
-																// <List className='file-path-wrapper'>
-																// 	{orgData.logoName && (
-																// 		<ListItem>
-																// 			{uploadedImage ? (
-																// 				<img alt='Organization Logo' src={uploadedImage} width='40' height='40' />
-																// 			) : (
-																// 				''
-																// 			)}
-																// 			<Typography variant='body2'>{orgData.logoName ? orgData.logoName : ''}</Typography>
-																// 			<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
-																// 				<CancelIcon />
-																// 			</Button>
-																// 		</ListItem>
-																// 	)}
-																// </List>
 																<img
 																	className='org-logo'
 																	src={uploadedImage ? uploadedImage : ''}

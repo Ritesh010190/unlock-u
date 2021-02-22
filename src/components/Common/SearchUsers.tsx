@@ -1,0 +1,265 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect, Fragment } from 'react';
+import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
+import { Avatar, Typography, ClickAwayListener, Box } from '@material-ui/core';
+import 'react-bootstrap-typeahead/css/Typeahead.css';
+import noRecordFound from '../../images/search-placeholder.svg';
+import '../../styles/globalSearch.scss';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { useTranslation } from 'react-i18next';
+
+export const SearchUsers: React.FC<any> = (props) => {
+	const {
+		module,
+		defaultValue,
+		getUserById,
+		defaultFocus,
+		placeHolderText,
+		customClass,
+		globalSearchPage,
+		searchEmployee,
+		updatePage,
+		onSelectedUser,
+		multiple,
+		text,
+		onInputChange,
+	} = props;
+	const { t } = useTranslation();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const ref: any = React.createRef();
+	const [defaultId, setDefaultId] = useState(false);
+	const [initial, setInitial] = useState<any>({
+		isLoading: false,
+		options: [],
+		query: '',
+		page: 1,
+		selected: [],
+		totalCount: 0,
+	});
+
+	useEffect(() => {
+		if (defaultValue && !defaultId) {
+			getUserById(`empId=${defaultValue}`).then((resp: any) => {
+				if (resp && resp.status === 200) {
+					const { data } = resp;
+					const { entity } = data;
+					setInitial({
+						isLoading: false,
+						options: [{ ...entity }],
+						query: '',
+						page: 1,
+						selected: [{ ...entity }],
+						totalCount: 1,
+					});
+				}
+			});
+		}
+	}, [defaultValue]);
+
+	useEffect(() => {
+		if (defaultFocus) {
+			ref.current.focus();
+		}
+	}, [defaultFocus]);
+
+	useEffect(() => {
+		if (ref.current && ref.current.getInput().value !== '') {
+			makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
+				const options = initial.options.concat(resp.options);
+				setInitial({
+					...initial,
+					isLoading: false,
+					options,
+					totalCount: resp.totalCount,
+				});
+			});
+		}
+	}, [globalSearchPage]);
+
+	const makeAndHandleRequest = async (query: any, page = 1) => {
+		setDefaultId(true);
+		setInitial({ ...initial, isLoading: true });
+		if (!query) {
+			query = ref.current.getInput().value;
+		}
+		const resp = await searchEmployee(query, page, 6);
+		const { entityList, paggingInfo } = resp.data;
+		let list = entityList;
+		if (module === 'myGoal') {
+			list = entityList && entityList.filter((item: any) => item.employeeId !== userDetail.employeeId);
+		}
+		if (list) {
+			const options = list;
+			return { options, totalCount: paggingInfo.totalRecords };
+		} else {
+			return { options: [], totalCount: 0 };
+		}
+	};
+
+	const getUserName = (data: any) => {
+		const { firstName, lastName } = data;
+		if (firstName && lastName) {
+			return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+		}
+		return firstName ? firstName.slice(2) : '';
+	};
+
+	const NoRecordFound = (detail: any) => {
+		const { text } = detail;
+
+		return (
+			<Box className='search-no-record'>
+				<Box className='no-record-message'>
+					<Typography variant='h1' component='h2'>
+						{t('CommonOOPS')}
+					</Typography>
+					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+					<Typography>{text}</Typography>
+					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+				</Box>
+			</Box>
+		);
+	};
+
+	const _handlePagination = (e: any, shownResults: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
+			return;
+		} else {
+			updatePage(globalSearchPage + 1);
+			const page = initial.page + 1;
+			setInitial({ ...initial, isLoading: true, page });
+		}
+	};
+
+	const _handleSearch = async (query: any) => {
+		const resp = await makeAndHandleRequest(query);
+		setInitial({
+			...initial,
+			isLoading: false,
+			options: resp.options,
+			totalCount: resp.totalCount,
+		});
+	};
+
+	const _handleInputChange = (input: any) => {
+		onInputChange(input, ref);
+		if (input === '') {
+			ref.current.clear();
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+				selected: [],
+			});
+			//	setDefaultId(0);
+		}
+		if (globalSearchPage > 1) {
+			updatePage(1);
+		}
+	};
+
+	const _handleOnChange = (selected: any) => {
+		updatePage(1);
+
+		if (module === 'myGoal') {
+			if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
+				onSelectedUser(selected, ref);
+			}
+			setInitial({ ...initial, selected });
+			if (module === 'myGoal') {
+				try {
+					ref.current.blur();
+				} catch (err) {}
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: null,
+					page: 1,
+					selected: [],
+				});
+			}
+		} else {
+			try {
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: null,
+					page: 1,
+					selected: [],
+				});
+			} catch (err) {}
+		}
+	};
+
+	const handleClickAway = (e: any) => {
+		try {
+			if (module === 'myGoal' || initial.selected.length === 0) {
+				ref.current.blur();
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: null,
+					page: 1,
+					selected: [],
+				});
+			}
+		} catch (err) {}
+	};
+
+	return (
+		<ClickAwayListener onClickAway={handleClickAway}>
+			<Box>
+				<AsyncTypeahead
+					{...initial}
+					className={Boolean(customClass) ? customClass : ''}
+					id='async-pagination'
+					multiple={multiple}
+					paginate
+					ref={ref}
+					delay={100}
+					minLength={1}
+					maxResults={5}
+					onPaginate={_handlePagination}
+					onChange={_handleOnChange}
+					onSearch={_handleSearch}
+					onInputChange={_handleInputChange}
+					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
+					emptyLabel={<NoRecordFound text={''} />}
+					selected={initial.selected}
+					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
+					renderMenuItemChildren={(option: any, props: any) => {
+						if (option.length === 0) {
+							return null;
+						}
+						return (
+							<Fragment>
+								<Box className='search-result'>
+									<Box className='search-user-img'>
+										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+									</Box>
+									<Box className='search-user-info'>
+										<Box className='user-info'>
+											<Typography key={option.employeeId}>
+												<Highlighter search={text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+											</Typography>
+											<Typography variant='body2' color='textSecondary'>
+												{option.designation}
+											</Typography>
+										</Box>
+									</Box>
+								</Box>
+							</Fragment>
+						);
+					}}
+					useCache={false}
+				/>
+			</Box>
+		</ClickAwayListener>
+	);
+};

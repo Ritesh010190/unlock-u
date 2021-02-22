@@ -27,7 +27,7 @@ export default function TermsOfUse() {
 						These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf
 						of an entity (“you”) and Infopro Learning, Inc (“we,” “us” or “our”), concerning your access to and use of
 						the{' '}
-						<a target='_blank' rel='noreferrer' href='https://unlockokr.com/'>
+						<a target='_blank' rel='noopener noreferrer' href='https://unlockokr.com/'>
 							www.unlockokr.com
 						</a>{' '}
 						website (collectively, the “Site”). You agree that by accessing the Site, you have read, understood, and

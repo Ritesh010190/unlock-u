@@ -5,7 +5,7 @@ import clone from 'clone';
 import { Typography, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
-import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import AlignmentImage from '../../images/alignment-bg.svg';
 import { CancelIcon } from '../../config/svg/Action';
 import AlignmentTree from '../ChartD3/AlignmentTree';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
@@ -15,6 +15,7 @@ import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../.
 import '../../styles/alignment.scss';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 export let prevData = [];
 export default function AlignmentMap(props) {
@@ -242,7 +243,7 @@ export default function AlignmentMap(props) {
 
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = t('deleteConfirmationforAlignment', {
+		let message = t('deleteConfirmationForAlignment', {
 			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
 		});
 		if (type === 'kr') {
@@ -559,7 +560,13 @@ export default function AlignmentMap(props) {
 						<div className='inner-wrapper' id='custom-scroll'>
 							<div className='welcome-content'>
 								<div align='center'>
-									<AlignmentImage />
+									<AnimatedIcon
+										className=''
+										width='519'
+										type='image/svg+xml'
+										alt='Alignment'
+										imagePath={AlignmentImage}
+									/>
 									<Typography variant='h2'>{t('noDataAlignmentPrimary')}</Typography>
 									<Typography>{t('noDataAlignmentSecondary')}</Typography>
 								</div>

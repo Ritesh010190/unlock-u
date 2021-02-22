@@ -14,7 +14,7 @@ import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { PageHeaderProps } from './dataTypes';
 
 export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
-	const { open, anchorEl, closePopup, showAddGoalForm } = props;
+	const { open, anchorEl, closePopup, showAddGoalForm, scrollTo } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -33,9 +33,10 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 								</ListItem>
 								<ListItem
 									className='set-new-goal'
-									onClick={() => {
+									onClick={(e) => {
 										closePopup();
 										showAddGoalForm(true);
+										scrollTo();
 									}}
 								>
 									<ListItemAvatar>

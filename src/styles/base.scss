@@ -332,16 +332,13 @@ body {
 		background: $color1;
 		@include border-radius(100%);
 		@include transition;
+		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $color1;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 		}
 		svg {
 			transition: 0.5s all;
-
-			path {
-				stroke: #ffffff;
-			}
 		}
 		&.active {
 			svg {
@@ -388,7 +385,7 @@ body {
 			height: 40px;
 			position: absolute;
 			left: 0;
-			display: flex;
+			@include flex;
 			align-items: center;
 			justify-content: center;
 			cursor: pointer;
@@ -427,15 +424,29 @@ body {
 		background: $color1;
 		@include border-radius(100%);
 		box-shadow: none;
+		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $color1;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 		}
 		svg {
 			width: 12px;
-			path {
-				stroke: $backgroundColor1;
-			}
+		}
+	}
+	.add-btn3 {
+		min-width: auto;
+		width: 40px;
+		height: 40px;
+		background: $color1;
+		@include border-radius(100%);
+		box-shadow: none;
+		@include animation(pulse 2s infinite);
+		&:hover {
+			background: $color1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		svg {
+			width: 12px;
 		}
 	}
 	.add-kr-btn {
@@ -808,7 +819,7 @@ body {
 		margin-top: 1em;
 		width: 100%;
 		padding: 0.3em 1.3em;
-		display: flex;
+		@include flex;
 		justify-content: left;
 		&:hover {
 			background: $color1;
@@ -828,337 +839,375 @@ body {
 	}
 }
 /*Global Drawer screen CSS*/
-.okr-drawer-area {
-	background-image: url(../images/feedback-bg1.svg);
-	background-repeat: repeat-x;
-	background-position: center bottom;
-	.okr-drawer-content {
-		overflow-y: auto;
-		min-height: calc(100vh - 90px);
-		max-height: calc(100vh - 90px);
-		margin: 1.3125em 3%;
-		padding-bottom: 2.625em;
-		.okr-drawer-content-inner {
-			padding: 0 7.5%;
-		}
-		.okr-objective {
-			padding-bottom: 1em;
-			.MuiTypography-body2 {
-				padding-bottom: 0.5em;
-				display: block;
+.okr-drawer {
+	z-index: 9990 !important;
+	.MuiDrawer-paper {
+		overflow: inherit;
+		width: 60%;
+	}
+	.okr-drawer-area {
+		background-image: url(../images/feedback-bg1.svg);
+		background-repeat: repeat-x;
+		background-position: center bottom;
+		.drawer-head {
+			@include flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 10%;
+			min-height: 63px;
+			border-bottom: 1px solid $color2Light1;
+			h4 {
+				color: $color3 !important;
 			}
-			.active-obj {
-				color: $color3;
+			.drawer-okr-links {
+				border: 1px solid $color9;
+				@include border-radius(6px);
+				.MuiSelect-select {
+					padding: 0.5em 1.5em 0.5em 0;
+					width: auto;
+					font-size: 0.875em;
+					&:focus {
+						background-color: transparent;
+					}
+				}
+				&:before,
+				&:after {
+					display: none;
+				}
+				.MuiSelect-icon {
+					right: 0.25em;
+				}
 			}
 		}
-		.okr-keys {
-			padding-bottom: 3em;
-			.okr-keys-cycle {
+		.okr-drawer-content {
+			overflow-y: auto;
+			min-height: calc(100vh - 90px);
+			max-height: calc(100vh - 90px);
+			margin: 1.3125em 3%;
+			padding-bottom: 2.625em;
+			.okr-drawer-content-inner {
+				padding: 0 7.5%;
+			}
+			.okr-objective {
+				padding-bottom: 1em;
+				.MuiTypography-body2 {
+					padding-bottom: 0.5em;
+					display: block;
+				}
+				.active-obj {
+					color: $color3;
+				}
+			}
+			.okr-keys {
+				padding-bottom: 3em;
+				.okr-keys-cycle {
+					.btn3 {
+						&.Mui-disabled {
+							svg {
+								path {
+									fill: rgba(0, 0, 0, 0.26);
+								}
+							}
+						}
+					}
+					@include flex;
+					align-items: center;
+					.MuiTypography-body2 {
+						margin-left: 1em;
+					}
+				}
+				.okr-key-content {
+					.contributors-avatar-group {
+						margin-right: 0.35em;
+					}
+				}
 				.btn3 {
-					&.Mui-disabled {
+					svg {
+						margin-right: 0.25em;
+						transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+						width: 10px;
+						height: 10px;
+						path {
+							fill: $backgroundColor1;
+						}
+					}
+					&.btn-collapsed {
 						svg {
-							path {
-								fill: rgba(0, 0, 0, 0.26);
+							transform: rotate(90deg);
+						}
+					}
+				}
+				ul {
+					position: relative;
+					padding: 0;
+					&::before {
+						content: '';
+						position: absolute;
+						top: 0;
+						left: 0.8em;
+						height: 100%;
+						width: 2px;
+						background: $color1;
+						border-radius: 0.25em;
+						z-index: 1;
+					}
+					li {
+						position: relative;
+						display: block;
+						padding: 1em 2em 0;
+						&::before {
+							content: '';
+							position: absolute;
+							left: 0.55em;
+							top: 1.5em;
+							width: 0.625em;
+							height: 0.625em;
+							@include border-radius(1em);
+							background: $color1;
+						}
+						.add-kr-btn {
+							position: absolute;
+							left: 0;
+						}
+						.active-key {
+							.MuiTypography-body1 {
+								color: $color3;
 							}
 						}
 					}
 				}
-				@include flex;
-				align-items: center;
-				.MuiTypography-body2 {
-					margin-left: 1em;
+				.keys-action {
+					margin-left: 0.75em;
+					button {
+						min-width: auto;
+						width: 2.5em;
+						height: 2.5em;
+						@include border-radius(100%);
+					}
+				}
+				.newly-highlighted {
+					background-color: #fff5ef !important;
+					border: 1px solid #d0cc9e;
+					@include border-radius(6px);
 				}
 			}
-			.okr-key-content {
-				.contributors-avatar-group {
-					margin-right: 0.35em;
-				}
+			.okr-drawer-form-area {
+				padding: 0.875em 0;
 			}
-			.btn3 {
-				svg {
-					margin-right: 0.25em;
-					transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-					width: 10px;
-					height: 10px;
-					path {
-						fill: $backgroundColor1;
+			.okr-form-fields {
+				.align-colleague-label {
+					@include flex;
+					padding-bottom: 0.5em;
+				}
+				.feedback-employee-search {
+					width: 100%;
+					padding-bottom: 3em;
+				}
+				.MuiFormControl-root {
+					padding-bottom: 2.625em;
+					margin: 0;
+					&.assign-contributor {
+						padding-bottom: 1em;
+					}
+					&.feedback-message {
+						padding-bottom: 0;
 					}
 				}
-				&.btn-collapsed {
-					svg {
-						transform: rotate(90deg);
+				.objective-field {
+					padding-bottom: 2em;
+					.MuiFormControl-root {
+						padding-bottom: 0;
 					}
-				}
-			}
-			ul {
-				position: relative;
-				padding: 0;
-				&::before {
-					content: '';
-					position: absolute;
-					top: 0;
-					left: 0.8em;
-					height: 100%;
-					width: 2px;
-					background: $color1;
-					border-radius: 0.25em;
-					z-index: 1;
-				}
-				li {
-					position: relative;
-					display: block;
-					padding: 1em 2em 0;
-					&::before {
-						content: '';
-						position: absolute;
-						left: 0.55em;
-						top: 1.5em;
-						width: 0.625em;
-						height: 0.625em;
-						@include border-radius(1em);
-						background: $color1;
-					}
-					.add-kr-btn {
-						position: absolute;
-						left: 0;
-					}
-					.active-key {
-						.MuiTypography-body1 {
-							color: $color3;
+					.objective-label {
+						display: flex;
+						align-items: center;
+						.MuiTypography-body2 {
+							font-style: italic;
 						}
 					}
 				}
-			}
-			.keys-action {
-				margin-left: 0.75em;
-				button {
-					min-width: auto;
-					width: 2.5em;
-					height: 2.5em;
-					@include border-radius(100%);
+				.MuiFormLabel-root {
+					position: static;
+					font-size: $textSize1;
+					transform: unset;
+					color: $color9;
+					padding-bottom: 0.5em;
 				}
-			}
-			.newly-highlighted {
-				background-color: #fff5ef !important;
-				border: 1px solid #d0cc9e;
-				@include border-radius(6px);
-			}
-		}
-		.okr-drawer-form-area {
-			padding: 0.875em 0;
-		}
-		.okr-form-fields {
-			.align-colleague-label {
-				@include flex;
-				padding-bottom: 0.5em;
-			}
-			.feedback-employee-search {
-				width: 100%;
-				padding-bottom: 3em;
-			}
-			.MuiFormControl-root {
-				padding-bottom: 2.625em;
-				margin: 0;
-				&.assign-contributor {
-					padding-bottom: 1em;
-				}
-				&.feedback-message {
-					padding-bottom: 0;
-				}
-			}
-			.objective-field {
-				padding-bottom: 2em;
-				.MuiFormControl-root {
-					padding-bottom: 0;
-				}
-				.objective-label {
-					display: flex;
-					align-items: center;
-					.MuiTypography-body2 {
-						font-style: italic;
-					}
-				}
-			}
-			.MuiFormLabel-root {
-				position: static;
-				font-size: $textSize1;
-				transform: unset;
-				color: $color9;
-				padding-bottom: 0.5em;
-			}
-			.rbt-input-main {
-				width: 100%;
-				border: none;
-				border-bottom: 1px solid $color2Light1;
-				line-height: 2.25em;
-				padding: 0 1.75em 0 1.25em;
-				font-family: $fontFamily;
-				background-color: transparent;
-				background-image: url(../images/user-icon-2.svg);
-				background-repeat: no-repeat;
-				background-position: right 0.5em center;
-				background-size: 18px;
-			}
-			.rbt-menu {
-				box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-				max-height: 330px !important;
-				max-width: 311px;
-				border-top: none;
-				z-index: 9;
-				.search-result {
-					padding: 0.875em 1em;
-					border-bottom: 1px solid $color2Light3;
-					&:hover {
-						border-radius: unset;
-					}
-				}
-			}
-			.MuiInput-root {
-				padding: 0;
-				line-height: 1.45;
-				margin: 0;
-				font-size: 1em;
-				border-bottom: 0px;
-				&::before,
-				&::after {
-					display: none;
-				}
-				input,
-				textarea {
-					border-bottom: 1px solid $color2Light1;
-					padding: 0.4375em 1.09375em;
-				}
-			}
-			.okr-form-action {
-				padding-top: 1.75em;
-				.btn5 {
-					margin-left: 1.5em;
-				}
-			}
-			.objective-cycle {
-				button {
-					border: 1px solid $color2Light1;
-					min-width: 8em;
-					padding: 0.3125em 2em;
-					&:hover {
-						background: $color1Light1;
-					}
-					&.active-cycle {
-						background: $color1Light1;
-					}
-				}
-			}
-			.due-date {
-				.MuiFormControl-root {
-					margin-right: 5em;
-					&.end-date {
-						margin-right: 0;
-					}
-					input {
-						padding: 0.5em 0;
-						font-size: 0.875em;
-					}
-				}
-			}
-			.objective-attribute {
-				@include flex;
-				justify-content: flex-end;
-				svg {
-					margin-right: 0.5em;
-				}
-				.objective-attribute-btn {
-					font-size: 0.875em;
-					padding: 0;
-					&:hover {
-						background: none;
-					}
-				}
-			}
-			.assign-contributor {
 				.rbt-input-main {
-					width: 100% !important;
-					border: none !important;
-					border-bottom: 1px solid $color2Light1 !important;
-					padding: 0 1.75em 0 1.25em !important;
-					background-color: transparent !important;
-				}
-				.rbt-input-multi.focus {
-					box-shadow: none;
+					width: 100%;
 					border: none;
+					border-bottom: 1px solid $color2Light1;
+					line-height: 2.25em;
+					padding: 0 1.75em 0 1.25em;
+					font-family: $fontFamily;
+					background-color: transparent;
+					background-image: url(../images/user-icon-2.svg);
+					background-repeat: no-repeat;
+					background-position: right 0.5em center;
+					background-size: 18px;
 				}
-			}
-		}
-		.okr-form-action {
-			padding-top: 1.5em;
-			@include flex;
-			.request-btn {
-				padding-left: 2.5em;
-				padding-right: 1em;
-				margin-left: 2.125em;
-				background-color: $backgroundColor1;
-				border-radius: 2em;
-				border: 1px solid $color2Light1;
-				background-image: url(../images/request-one-2-one.svg);
-				background-position: 1em center;
-				background-repeat: no-repeat;
-				background-size: 18px;
-			}
-		}
-		.add-kr-btn {
-			button {
-				margin-right: 0.5em;
-			}
-		}
-		.contributors-chip {
-			padding-top: 0.3em;
-			ul {
-				@include flex;
-				flex-wrap: wrap;
-				&:before {
-					display: none;
+				.rbt-menu {
+					box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+					max-height: 330px !important;
+					max-width: 311px;
+					border-top: none;
+					z-index: 9;
+					.search-result {
+						padding: 0.875em 1em;
+						border-bottom: 1px solid $color2Light3;
+						&:hover {
+							border-radius: unset;
+						}
+					}
 				}
-				li {
-					padding: 0.15em 0.25em 0.15em 2px;
-					background: $backgroundColor11;
-					width: auto;
-					border-radius: 40px;
-					overflow: hidden;
-					margin: 0 0.5em 0.5em 0;
-					@include flex;
-					&:before {
+				.MuiInput-root {
+					padding: 0;
+					line-height: 1.45;
+					margin: 0;
+					font-size: 1em;
+					border-bottom: 0px;
+					&::before,
+					&::after {
 						display: none;
 					}
-					.MuiAvatar-root {
-						margin: 2px 0;
-						width: 30px;
-						height: 30px;
+					input,
+					textarea {
+						border-bottom: 1px solid $color2Light1;
+						padding: 0.4375em 1.09375em;
 					}
-					.MuiTypography-body1 {
-						padding-left: 0.5em;
+				}
+				.okr-form-action {
+					padding-top: 1.75em;
+					.btn5 {
+						margin-left: 1.5em;
 					}
+				}
+				.objective-cycle {
 					button {
-						min-width: auto;
-						padding: 0.25em;
-						border-radius: 100%;
+						border: 1px solid $color2Light1;
+						min-width: 8em;
+						padding: 0.3125em 2em;
+						&:hover {
+							background: $color1Light1;
+						}
+						&.active-cycle {
+							background: $color1Light1;
+						}
+					}
+				}
+				.due-date {
+					.MuiFormControl-root {
+						margin-right: 5em;
+						&.end-date {
+							margin-right: 0;
+						}
+						input {
+							padding: 0.5em 0;
+							font-size: 0.875em;
+						}
+					}
+				}
+				.objective-attribute {
+					@include flex;
+					justify-content: flex-end;
+					svg {
+						margin-right: 0.5em;
+					}
+					.objective-attribute-btn {
+						font-size: 0.875em;
+						padding: 0;
 						&:hover {
 							background: none;
 						}
 					}
 				}
+				.assign-contributor {
+					.rbt-input-main {
+						width: 100% !important;
+						border: none !important;
+						border-bottom: 1px solid $color2Light1 !important;
+						padding: 0 1.75em 0 1.25em !important;
+						background-color: transparent !important;
+					}
+					.rbt-input-multi.focus {
+						box-shadow: none;
+						border: none;
+					}
+				}
+			}
+			.okr-form-action {
+				padding-top: 1.5em;
+				@include flex;
+				.request-btn {
+					padding-left: 2.5em;
+					padding-right: 1em;
+					margin-left: 2.125em;
+					background-color: $backgroundColor1;
+					border-radius: 2em;
+					border: 1px solid $color2Light1;
+					background-image: url(../images/request-one-2-one.svg);
+					background-position: 1em center;
+					background-repeat: no-repeat;
+					background-size: 18px;
+				}
+			}
+			.add-kr-btn {
+				button {
+					margin-right: 0.5em;
+				}
+			}
+			.contributors-chip {
+				padding-top: 0.3em;
+				ul {
+					@include flex;
+					flex-wrap: wrap;
+					&:before {
+						display: none;
+					}
+					li {
+						padding: 0.15em 0.25em 0.15em 2px;
+						background: $backgroundColor11;
+						width: auto;
+						border-radius: 40px;
+						overflow: hidden;
+						margin: 0 0.5em 0.5em 0;
+						@include flex;
+						&:before {
+							display: none;
+						}
+						.MuiAvatar-root {
+							margin: 2px 0;
+							width: 30px;
+							height: 30px;
+						}
+						.MuiTypography-body1 {
+							padding-left: 0.5em;
+						}
+						button {
+							min-width: auto;
+							padding: 0.25em;
+							border-radius: 100%;
+							&:hover {
+								background: none;
+							}
+						}
+					}
+				}
 			}
 		}
-	}
-	.okr-form-notes {
-		padding: 1em 0;
-		.MuiTypography-body1 {
-			font-size: $textSize2;
-			font-style: italic;
-			strong {
-				font-weight: 700;
+		.okr-form-notes {
+			padding: 1em 0;
+			.MuiTypography-body1 {
+				font-size: $textSize2;
+				font-style: italic;
+				strong {
+					font-weight: 700;
+				}
 			}
 		}
 	}
 }
+
 /*Global Contributors List CSS*/
 .contributors {
 	@include flex;
@@ -1212,6 +1261,17 @@ body {
 		&.no-contributors {
 			.contributor-list {
 				margin: 0;
+			}
+		}
+		.avatar-default {
+			width: 30px;
+			height: 30px;
+			box-shadow: -1px 0px 2px rgba(0, 0, 0, 0.1);
+			background: #ededed;
+			svg {
+				path {
+					fill: $color9Light1;
+				}
 			}
 		}
 	}
@@ -1354,7 +1414,7 @@ body {
 		background: $backgroundColor1;
 		border-radius: 100%;
 		border: 1px solid $color2Light4;
-		display: flex;
+		@include flex;
 		align-items: center;
 		margin-left: 0.75em;
 		&:hover {
@@ -1538,7 +1598,7 @@ body {
 		display: block;
 		padding: 0;
 		li {
-			display: flex;
+			@include flex;
 			padding: 0.75em 0.5em 0.75em 1em;
 		}
 	}
@@ -1641,23 +1701,124 @@ body {
 			display: none;
 		}
 	}
-}
-.okr-drawer-area {
-	background-color: $backgroundColor1;
-	.drawer-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 5em;
-		min-height: 63px;
-		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-		.MuiTypography-h3 {
-			color: $color1;
+	.button-blue-kr {
+		padding: 0 12px 0 10px;
+		color: $backgroundColor1;
+		background: $color1;
+		font-size: $textSize2;
+		line-height: 20px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.1875em;
+		@include transition;
+		&:hover {
+			background: $color1;
+			box-shadow: 6px 9px 26px $color1Light4;
+		}
+		svg {
+			@include transition-rotate;
+			margin-right: 0.25em;
+			width: 10px;
+			height: 10px;
+			path {
+				fill: $backgroundColor1;
+				stroke: $backgroundColor1;
+			}
+		}
+		&.expand {
+			svg {
+				-webkit-transform: rotate(90deg);
+				-moz-transform: rotate(90deg);
+				-o-transform: rotate(90deg);
+				-ms-transform: rotate(90deg);
+				transform: rotate(90deg);
+			}
 		}
 	}
-}
-.drawer-footer-actions {
-	padding: 0.75em 5em 0;
+	.button-gray-kr {
+		padding: 0 12px 0 10px;
+		color: $color9;
+		background: $color9Light2;
+		font-size: $textSize2;
+		line-height: 20px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.1875em;
+		@include transition;
+		&:hover {
+			background: $color9Light2;
+			box-shadow: 6px 9px 26px $color9Light1;
+		}
+		svg {
+			margin-right: 0.375em;
+		}
+	}
+	.add-key-btn {
+		border: 1px solid $color2Light1;
+		border-radius: 0.375em;
+		padding: 0.625em 1.125em;
+		color: $color1;
+		min-width: 205px;
+		justify-content: flex-start;
+		.MuiButton-label {
+			span {
+				width: 30px;
+				height: 30px;
+				background: $color1;
+				border-radius: 100%;
+				@include flex;
+				justify-content: center;
+				align-items: center;
+				margin-right: 0.9375em;
+				svg {
+					width: 12px;
+					path {
+						stroke: $backgroundColor1;
+					}
+				}
+			}
+		}
+	}
+	.button-accept {
+		height: auto;
+		width: auto;
+		line-height: 1.8em;
+		font-size: $textSize2;
+		font-weight: 700;
+		padding: 0px 0.833em;
+		text-align: center;
+		background-color: transparent;
+		border: 1px solid $color11;
+		color: $color11;
+		border-radius: 1em;
+		@include transition;
+		&.Mui-disabled {
+			border: 1px solid $color5;
+		}
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
+		}
+	}
+	.button-decline {
+		height: auto;
+		width: auto;
+		line-height: 1.8em;
+		font-size: $textSize2;
+		font-weight: 700;
+		padding: 0px 0.833em;
+		text-align: center;
+		background-color: transparent;
+		border: 1px solid $backgroundColor6;
+		color: $backgroundColor6;
+		border-radius: 1em;
+		@include transition;
+		&.Mui-disabled {
+			border: 1px solid $color5;
+		}
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
+		}
+	}
 }
 .default-dialog {
 	z-index: 9991 !important;
@@ -1680,5 +1841,100 @@ body {
 			padding: 0;
 			justify-content: flex-end;
 		}
+	}
+}
+.btn3 {
+	@include btn;
+	height: 1.667em;
+	line-height: 1.667em;
+	padding: 0 1em 0 0.75em;
+	color: $backgroundColor1;
+	background: $color1;
+	font-size: $textSize2;
+	font-weight: $fontWeightMed;
+	box-shadow: none;
+	border-radius: 0.5em;
+	@include transition;
+	&:hover {
+		background: $color1;
+		box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+	}
+	&.btn3-gray {
+		background: rgba(98, 98, 98, 0.1);
+		color: $color9;
+		&:hover {
+			background: rgba(98, 98, 98, 0.1);
+			box-shadow: 6px 9px 26px rgba(98, 98, 98, 0.5);
+		}
+	}
+}
+
+.MuiButton-root {
+	.MuiButton-label {
+		span {
+			@include flex;
+			align-items: center;
+		}
+	}
+}
+/*Search Contributor Popup css*/
+.search-contributor-popup {
+	.MuiPopover-paper {
+		width: 400px;
+		min-height: 6.65em;
+		max-height: unset;
+		padding: 2.125em 0 0 0;
+		box-shadow: 0px 10px 30px $color3Light3;
+		@include border-radius(6px);
+		overflow: hidden;
+		.search-contributor-inner {
+			position: relative;
+			@include flex;
+			align-items: center;
+			.add-btn3 {
+				position: absolute;
+				left: 1.875em;
+				top: 0;
+			}
+			.rbt-input-main {
+				padding-left: 5em;
+				border: none;
+				font-family: $fontFamily;
+				line-height: 2.5em;
+				background-color: transparent;
+			}
+			.rbt-menu {
+				width: 400px !important;
+				max-height: 216px !important;
+				background-color: transparent;
+				box-shadow: none;
+				border-top: none;
+				&:before {
+					position: absolute;
+					top: 0;
+					left: 5em;
+					width: calc(100% - 5em);
+					height: 1.4px;
+					background-color: $color2Light1;
+					content: '';
+				}
+				.dropdown-item {
+					.search-result {
+						padding-left: 1.875em;
+						border: none;
+						.search-user-info {
+							.MuiTypography-body1 {
+								font-weight: $fontWeightMed;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.welcome-content {
+	object {
+		margin-bottom: 2em;
 	}
 }
