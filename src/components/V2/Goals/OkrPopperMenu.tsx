@@ -32,7 +32,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<OKRButton className='card-menu-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			<OKRButton className='button-kebab-menu' icon={<KebabIcon />} handleClick={handleToggle} />
 			<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>

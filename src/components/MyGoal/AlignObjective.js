@@ -201,7 +201,7 @@ export const AlignObjective = (props) => {
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
-											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}_${uuid}`}>
+											<div className='contribute-okr-list' key={`okr${okr.goalObjectiveId}_${uuid}`}>
 												<List component='ul' className=''>
 													<ListItem className='import-okr-col1'>
 														<Tooltip
@@ -247,10 +247,11 @@ export const AlignObjective = (props) => {
 																	<div className='okr-keys-cycle'>
 																		<Button
 																			variant='contained'
-																			className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
+																			className={okr.expand ? 'button-blue-kr expand' : 'button-blue-kr'}
 																			onClick={(e) => handleChange(e, okr)}
 																		>
-																			{`${okr.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
+																			<RightArrowIcon />
+																			{`${okr.myGoalsDetails.length} ${t('keyResults')}`}
 																		</Button>
 																		<Typography variant='body2'>
 																			{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}

@@ -1650,6 +1650,9 @@ body {
 
 /*V2 CSS*/
 body {
+	.MuiButton-root {
+		min-width: auto;
+	}
 	.button-blue-filled {
 		margin-left: 1em;
 		min-width: 6em;
@@ -1817,6 +1820,24 @@ body {
 		}
 		&:hover {
 			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
+		}
+	}
+	.button-kebab-menu {
+		width: 30px;
+		height: 30px;
+		@include flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: -0.25em;
+		@include border-radius(100%);
+		cursor: pointer;
+		&:hover {
+			background-color: rgba(0, 0, 0, 0.04);
+		}
+		svg {
+			path {
+				stroke: none;
+			}
 		}
 	}
 }

@@ -23,7 +23,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			<Box onClick={handleToggle}>
+			<Box className='okr-progress' onClick={handleToggle}>
 				<Typography>{okr.score}%</Typography>
 				<Slider
 					value={okr.score}
