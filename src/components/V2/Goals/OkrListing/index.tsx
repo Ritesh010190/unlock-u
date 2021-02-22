@@ -194,7 +194,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				goalKeyId: orphanKRData?.goalKeyId || 0,
 				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
 				keyDescription: orphanKRData?.keyDescription || '',
-				objectiveName: '',
+				objectiveName: orphanKRData?.objectiveName || '',
 				score: orphanKRData?.score || 0,
 				startDate: orphanKRData?.startDate || new Date(),
 				dueDate: orphanKRData?.dueDate || new Date(),
@@ -1020,6 +1020,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					goalList={myGoalList}
 					open={openDrawer.open}
 					okr={openDrawer.okr}
+					KRType={openDrawer?.KRType || 'Standalone'}
+					kr={openDrawer?.kr || {}}
 					handleDrawerClose={handleAcceptDrawerClose}
 					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
 					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
@@ -1031,6 +1033,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					goalList={myGoalList}
 					open={openDrawer.open}
 					okr={openDrawer.okr}
+					KRType={openDrawer?.KRType || 'Standalone'}
+					kr={openDrawer?.kr || {}}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
 				/>
 			)}

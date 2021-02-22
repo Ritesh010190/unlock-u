@@ -5,15 +5,20 @@ import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 import './style.scss';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose, okr, loader, isAcceptKRFormUpdated, setIsAcceptKRFormUpdated } = props;
-	const keyData = clone(okr);
+	const { open, handleDrawerClose, okr, loader, isAcceptKRFormUpdated, setIsAcceptKRFormUpdated, kr, KRType } = props;
+	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 	});
 	useEffect(() => {
-		setOrphanKRData(clone(okr));
+		const objectiveData = clone(okr);
+		const myObj =
+			KRType === 'WithParent'
+				? { objectiveName: objectiveData?.objectiveName || '', goalObjectiveId: objectiveData?.goalObjectiveId }
+				: {};
+		setOrphanKRData({ ...keyData, ...myObj });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
