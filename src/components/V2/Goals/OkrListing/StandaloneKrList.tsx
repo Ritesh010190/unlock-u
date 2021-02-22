@@ -165,6 +165,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								t={t}
 								handleDeleteOkr={handleDeleteOkr}
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
+								{...props}
 							/>
 						</ListItem>
 					</List>
