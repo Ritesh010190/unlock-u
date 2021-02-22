@@ -645,8 +645,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
+
 		if (saveType === 2 || saveType === 3) {
 			saveAndEditObjectiveAndKr(data, saveType, false);
+		} else if (saveType === 1) {
+			const newList = [...myGoalList];
+			const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+			newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+			setMyGoalList(newList);
 		}
 	};
 
@@ -880,6 +886,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleListAction={handleListAction}
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																/>
 															) : (
 																<ObjectiveList
@@ -908,6 +915,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleDeleteOkr={handleDeleteOkr}
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	{...props}
 																/>
 															)}
