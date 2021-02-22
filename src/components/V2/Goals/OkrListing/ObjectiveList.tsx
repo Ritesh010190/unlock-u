@@ -102,7 +102,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<Box className='draft-action-message'>
 											<InfoIcon />
 											<Typography variant='body2' className='drafted-alert'>
-												{t('saveAsDraft')}
+												{t('savedAsDraft')}
 											</Typography>
 										</Box>
 									</Box>
