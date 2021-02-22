@@ -23,6 +23,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -49,6 +50,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		deleteContributor,
 		setGoalDetail,
 		goalDetail,
+		myArchiveGoalList,
+		showArchiveList,
+		showHideArchiveList,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -775,7 +779,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
 						<Fragment>
 							<Typography variant='h3' className='home-title'>
-								{t('myGoals')}
+								{showArchiveList ? t('archive') : t('myGoals')}
 							</Typography>
 
 							{!showAddGoal && (
@@ -859,7 +863,52 @@ export const OkrListing: React.FC<any> = (props) => {
 							{(provided: any) => (
 								<div ref={provided.innerRef} {...provided.droppableProps}>
 									<Box className='my-obj-listing'>
-										{myGoalList && myGoalList.length > 0 ? (
+										{showArchiveList &&
+											myArchiveGoalList &&
+											myArchiveGoalList.length > 0 &&
+											myArchiveGoalList.map((okr: any, index: number) => (
+												<Draggable
+													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
+													draggableId={`draggable_${okr.goalObjectiveId}`}
+													index={index}
+													isDragDisabled={currentUser ? true : false}
+												>
+													{(provided: any, snapshot: any) => (
+														<Fragment>
+															<ObjectiveList
+																provided={provided}
+																showActionButton={showActionButton}
+																getItemStyle={getItemStyle}
+																snapshot={snapshot}
+																okr={okr}
+																handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																handleDateChange={handleDateChange}
+																handleKeyboardButtonClick={handleKeyboardButtonClick}
+																openCalender={openCalender}
+																updateTextValue={updateTextValue}
+																handleClickInputAway={handleClickInputAway}
+																handleListAction={handleListAction}
+																updateName={updateName}
+																showGoalAndKrAttribute={showGoalAndKrAttribute}
+																showEditLoader={showEditLoader}
+																t={t}
+																handleAddUserClick={handleAddUserClick}
+																maxObjectiveId={props.maxObjectiveId}
+																addNewKeyResult={addNewKeyResult}
+																saveChanges={saveChanges}
+																handleNewKeyResultChange={handleNewKeyResultChange}
+																showSaveAndExitButton={showSaveAndExitButton}
+																handleDeleteOkr={handleDeleteOkr}
+																openDrawer={openDrawer}
+																setOpenDrawer={setOpenDrawer}
+																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																{...props}
+															/>
+														</Fragment>
+													)}
+												</Draggable>
+											))}
+										{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
 											myGoalList.map((okr: any, index: number) => (
 												<Draggable
 													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}

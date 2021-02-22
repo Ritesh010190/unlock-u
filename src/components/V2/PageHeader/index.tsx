@@ -12,7 +12,17 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, year, currentCycleId, listOkrSuccess, scrollTo, isLocked } = props;
+	const {
+		showAddGoalForm,
+		listOkrResult,
+		t,
+		year,
+		currentCycleId,
+		listOkrSuccess,
+		scrollTo,
+		isLocked,
+		showArchiveList,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -96,7 +106,7 @@ export const PageHeader: React.FC<any> = (props) => {
 			{listOkrSuccess === 'success' && (
 				<Fragment>
 					<Box className='content-header-left'>
-						{!currentUser && (
+						{!currentUser && !showArchiveList && (
 							<Fragment>
 								<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
 								<Typography>
