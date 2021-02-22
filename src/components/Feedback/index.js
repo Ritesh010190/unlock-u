@@ -212,7 +212,6 @@ export default function Feedback(props) {
 	}, [showGiveFeedback]);
 
 	useEffect(() => {
-		console.log(openFeedbackType);
 		if (openFeedbackType === 1) {
 			console.log(props);
 			handleAskFeedback();
