@@ -11,7 +11,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
-
 	return (
 		<Box className='okr-field-actions'>
 			<OKRButton
