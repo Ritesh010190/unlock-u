@@ -47,6 +47,7 @@ export default function AskFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
+
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({

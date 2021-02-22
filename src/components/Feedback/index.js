@@ -193,6 +193,7 @@ export default function Feedback(props) {
 		resetNotificationData,
 		alignment,
 		openFeedbackType,
+		feedbackOld,
 	} = props;
 	const { t } = useTranslation();
 
@@ -213,6 +214,7 @@ export default function Feedback(props) {
 	useEffect(() => {
 		console.log(openFeedbackType);
 		if (openFeedbackType === 1) {
+			console.log(props);
 			handleAskFeedback();
 		} else if (openFeedbackType === 2) {
 			handleViewFeedback();
@@ -289,6 +291,7 @@ export default function Feedback(props) {
 				resetNotificationData();
 			} catch (err) {}
 		}
+		props.setFeedback({});
 		//=== on close right section
 		//=== reset feedback data
 	};
@@ -389,7 +392,7 @@ export default function Feedback(props) {
 
 	return (
 		<Fragment>
-			{!feedbackRedirection && (
+			{!feedbackRedirection && !feedbackOld && (
 				<FeedbackMenu
 					handleAskFeedback={handleAskFeedback}
 					handleGiveFeedback={handleGiveFeedback}
