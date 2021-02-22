@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
@@ -146,7 +146,6 @@ export const Goals: React.FC<any> = (props) => {
 		);
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
-
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
@@ -436,7 +435,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='wrapper-container'>
+		<Fragment>
 			<PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalForm}
@@ -445,49 +444,50 @@ export const Goals: React.FC<any> = (props) => {
 				year={year}
 				currentCycleId={currentCycleId}
 			/>
+			<Box className='wrapper-container'>
+				{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+						<Dashboard
+							{...props}
+							listOkrResult={dashboardDetails}
+							listOkrStatusResult={props.listOkrStatusResult}
+							updateCheckedOption={updateCheckedOption}
+						/>
+					)}
 
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 && (
-					<Dashboard
+				<Box className='my-goals-area' id='myObjective'>
+					<OkrListing
 						{...props}
-						listOkrResult={dashboardDetails}
-						listOkrStatusResult={props.listOkrStatusResult}
-						updateCheckedOption={updateCheckedOption}
+						showAddGoal={showAddGoal}
+						showAddGoalForm={showAddGoalForm}
+						currentCycleId={currentCycleId}
+						currentCycleEndDate={currentCycleEndDate}
+						fetchOkr={fetchOkr}
+						setMyGoalList={setMyGoalList}
+						myGoalList={myGoalList}
+						t={t}
+						currentUser={currentUser}
+						durationCycleDetail={durationCycleDetail}
+						year={year}
+						filterCondition={filterCondition}
+						clearAllFilter={clearAllFilter}
+						uncheckFilterCondition={uncheckFilterCondition}
+						filterList={filterList}
+						sortGoalList={sortGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
+						maxObjectiveId={maxObjectiveId}
+						setIsGoalCreated={setIsGoalCreated}
+						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+						setFormSubmit={setFormSubmit}
+						formSubmit={formSubmit}
+						isGoalCreated={isGoalCreated}
+						keyDetailObject={keyDetailObject}
+						goalDetailObject={goalDetailObject}
 					/>
-				)}
-
-			<Box className='my-goals-area' id='myObjective'>
-				<OkrListing
-					{...props}
-					showAddGoal={showAddGoal}
-					showAddGoalForm={showAddGoalForm}
-					currentCycleId={currentCycleId}
-					currentCycleEndDate={currentCycleEndDate}
-					fetchOkr={fetchOkr}
-					setMyGoalList={setMyGoalList}
-					myGoalList={myGoalList}
-					t={t}
-					currentUser={currentUser}
-					durationCycleDetail={durationCycleDetail}
-					year={year}
-					filterCondition={filterCondition}
-					clearAllFilter={clearAllFilter}
-					uncheckFilterCondition={uncheckFilterCondition}
-					filterList={filterList}
-					sortGoalList={sortGoalList}
-					sortingColumn={sortingColumn}
-					sortOrder={sortOrder}
-					maxObjectiveId={maxObjectiveId}
-					setIsGoalCreated={setIsGoalCreated}
-					saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-					setFormSubmit={setFormSubmit}
-					formSubmit={formSubmit}
-					isGoalCreated={isGoalCreated}
-					keyDetailObject={keyDetailObject}
-					goalDetailObject={goalDetailObject}
-				/>
+				</Box>
 			</Box>
-		</Box>
+		</Fragment>
 	);
 };
