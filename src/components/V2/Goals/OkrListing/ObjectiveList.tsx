@@ -165,7 +165,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} t={t} />
-							{okr.myGoalsDetails && okr.myGoalsDetails.find((item: any) => item.krStatusId === 0) && (
+							{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+								(okr.myGoalsDetails &&
+									okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
 								<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 							)}
 						</ListItem>
