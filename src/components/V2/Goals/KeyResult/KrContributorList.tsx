@@ -3,7 +3,7 @@ import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel }
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { getMonthDate } from '../../../../config/utils';
+import { getKRStatus, getMonthDate } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRPopover } from '../../../Common/OKRPopover';
 
@@ -27,51 +27,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		setAddOpen(false);
 	}, [contributorDetails]);
 
-	const getMetricCurrencyIcon = (item: any) => {
-		let component: React.ReactNode = <></>;
-		if (item.currencyName) {
-			component = (
-				<>
-					{getCurrencyIcon(item.currencyName)}
-					{`${item.currentValue || 0}/`}
-					{getCurrencyIcon(item.currencyName)}
-					{`${item.targetValue || 0}`}
-				</>
-			);
-		} else if (item.metricName) {
-			if (item.metricName === 'Percentage') {
-				component = (
-					<>
-						{item.currentValue || 0}
-						<PercentageIcon />
-						{`/${item.targetValue || 0}`}
-						<PercentageIcon />
-					</>
-				);
-			} else if (item.metricName === 'Numbers') {
-				component = (
-					<>
-						<NumbersIcon />
-						{` ${item.currentValue || 0}/${item.targetValue || 0}`}
-					</>
-				);
-			}
-		}
-
-		return component;
-	};
-	const expandCollapseHandleClick = (event: any, item: any) => {
-		if (expandContributor) {
-			setExpandContributor(null);
-			setAddAnchorEl(null);
-			setAddOpen(false);
-		} else {
-			setExpandContributor(item);
-			setAddAnchorEl(event.currentTarget);
-			setAddOpen(true);
-		}
-	};
-	const MetricDetail = () => {
+	const getMetricDetails = () => {
 		const { metricMasters } = okrMasterData;
 		const selectedMetricId = keyAttribute?.metricId
 			? keyAttribute.metricId
@@ -92,6 +48,54 @@ export const KrContributorList: React.FC<any> = (props) => {
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
 		}
+		return { selectedMetric, selectedCurrencyDetail };
+	};
+
+	const getMetricCurrencyIcon = (item: any) => {
+		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
+		let component: React.ReactNode = <></>;
+		if (selectedMetric.name === 'Currency') {
+			component = (
+				<>
+					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
+					{`${item.currentValue || 0}/`}
+					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
+					{`${item.targetValue || 0}`}
+				</>
+			);
+		} else if (selectedMetric.name === 'Percentage') {
+			component = (
+				<>
+					{item.currentValue || 0}
+					<PercentageIcon />
+					{`/${item.targetValue || 0}`}
+					<PercentageIcon />
+				</>
+			);
+		} else if (selectedMetric.name === 'Numbers') {
+			component = (
+				<>
+					<NumbersIcon />
+					{` ${item.currentValue || 0}/${item.targetValue || 0}`}
+				</>
+			);
+		}
+
+		return component;
+	};
+	const expandCollapseHandleClick = (event: any, item: any) => {
+		if (expandContributor) {
+			setExpandContributor(null);
+			setAddAnchorEl(null);
+			setAddOpen(false);
+		} else {
+			setExpandContributor(item);
+			setAddAnchorEl(event.currentTarget);
+			setAddOpen(true);
+		}
+	};
+	const MetricDetail = () => {
+		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
 
 		return (
 			<Box display='flex'>
@@ -153,6 +157,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 			</Box>
 		);
 	};
+	const getContributorStatus = (item: any, type: Number) => {
+		const statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
+		return type === 1 ? statusName : statusName.toLowerCase();
+	};
 
 	return (
 		<Box>
@@ -211,8 +219,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
 											</ListItem>
 											<ListItem className='user-col4'>
-												<Typography variant='body2' className='pending-text'>
-													{item?.krStatusName}
+												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
+													{getContributorStatus(item, 1)}
 												</Typography>
 											</ListItem>
 											<ListItem className='user-col5'>
@@ -298,14 +306,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 						{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
 							<Box className='kr-field-row'>
 								<FormLabel component='legend'>{t('objective')}</FormLabel>
-								<Typography>{objectiveDetail?.objectiveName || ''}</Typography>
+								<Typography>{objectiveDetail?.objectiveName || expandContributor?.objectiveName || ''}</Typography>
 							</Box>
 						) : (
 							<></>
 						)}
 						<Box className='kr-field-row'>
 							<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
-							<Typography>{keyData?.keyDescription || ''}</Typography>
+							<Typography>
+								{keyData?.keyDescription || keyAttribute?.keyDescription || expandContributor?.keyResult || ''}
+							</Typography>
 						</Box>
 						<Box className='kr-field-row'>
 							<MetricDetail />

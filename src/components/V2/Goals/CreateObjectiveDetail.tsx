@@ -147,15 +147,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						display='flex'
 						justifyContent='flex-end'
 					>
-						{/** hide button as per PM suggestion */}
-						{Enums.HIDE_SAVE_ANOTHER_BUTTON !== 'true' && (
-							<OKRButton
-								className='button-blue-border'
-								text={t('AddAnotherGoal')}
-								disabled={isDisabled() || formSubmit}
-								handleClick={(event: any) => handleSaveObjective(event, 1)}
-							/>
-						)}
+						<OKRButton
+							className='button-blue-border'
+							text={t('AddAnotherGoal')}
+							disabled={isDisabled() || formSubmit}
+							handleClick={(event: any) => handleSaveObjective(event, 1)}
+						/>
 						<OKRButton
 							className='button-blue-filled'
 							text={t('saveAndExitBtn')}

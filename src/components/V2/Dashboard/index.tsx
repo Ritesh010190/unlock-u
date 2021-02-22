@@ -43,7 +43,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					const data = listOkrResult[item.code];
 					const details = Boolean(data) && data.length && data[0];
 					const okrCount = listOkrResult.okrCount;
-					const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
+					const dataValue = Math.round((details?.objectiveCount || 0 / okrCount) * 100);
 					return {
 						value: dataValue ? dataValue : 0,
 						color: `#${item.color}`,
@@ -81,7 +81,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				const data = listOkrResult[item.code];
 				const details = Boolean(data) && data.length && data[0];
 				const okrCount = listOkrResult.okrCount;
-				const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
+				const dataValue = Math.round((details?.objectiveCount || 0 / okrCount) * 100);
 				return (
 					<div
 						className={isClicked === item.id ? 'progress-card clicked' : 'progress-card'}
@@ -101,7 +101,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						<div className='okr-details'>
 							<Typography variant='body2'>
 								{t('objectivesLabel')}
-								<span className='point'>{details.objectiveCount}</span>
+								<span className='point'>{details?.objectiveCount || 0}</span>
 							</Typography>
 							{/* <Typography variant='body2' className=''>
 								Key Result(s)<span className='point'>{details.keyResultCount}</span>

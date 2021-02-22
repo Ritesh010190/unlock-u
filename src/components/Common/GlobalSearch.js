@@ -10,6 +10,7 @@ import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from './AnimatedIcon';
 
 const GlobalSearch = (props) => {
 	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass } = props;
@@ -102,7 +103,13 @@ const GlobalSearch = (props) => {
 					</Typography>
 					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					<AnimatedIcon
+						className=''
+						width='250'
+						type='image/svg+xml'
+						alt={t('globalSearchNoRecord')}
+						imagePath={noRecordFound}
+					/>
 				</div>
 			</div>
 		);

@@ -1,14 +1,20 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { ClickAwayListener, Grow, MenuItem, MenuList, Paper, Popper } from '@material-ui/core';
 import { KebabIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { useTranslation } from 'react-i18next';
+import { Enums } from '../../../config/enums';
+import Feedback from '../../Feedback';
+import { getUserDetails } from '../../../config/utils';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	const { t } = useTranslation();
-	const anchorRef = useRef<any>(null);
+	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
+	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+	const keyData = type === 2 ? kr : okr;
+	const goalId = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
+	const goalType = type === 2 ? 'kr' : 'okr';
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -16,12 +22,14 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenMenu(anchorEl ? false : true);
 	};
+
 	const handleClose = (event: any) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setAnchorEl(null);
 		setOpenMenu(false);
 	};
+
 	return (
 		<Fragment>
 			<OKRButton className='card-menu-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -31,16 +39,111 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									<MenuItem>{t('editObjective')}</MenuItem>
-									<MenuItem>{t('editKeyResult')}</MenuItem>
-									<MenuItem>{t('assignTo')}</MenuItem>
-									<MenuItem>{t('assignTo')}</MenuItem>
+									{type === 3 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+										[
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleAcceptDeclineClick(true, okr, 'accept');
+												}}
+												key={'accept-okr'}
+											>
+												{t('accept')}
+											</MenuItem>,
+											<MenuItem
+												key={'decline-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleAcceptDeclineClick(true, okr, 'decline');
+												}}
+											>
+												{t('decline')}
+											</MenuItem>,
+											<MenuItem
+												key={'req-one-on-one-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, type: 3 });
+												}}
+											>
+												{t('requestOnetoOne')}
+											</MenuItem>,
+										]
+									) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT ? (
+										[
+											<MenuItem
+												key={'req-feedback-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+												}}
+											>
+												{t('requestFeedback')}
+											</MenuItem>,
+											<MenuItem
+												key={'read-feedback-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
+												}}
+											>
+												{t('menuItemReadFeedback')}
+											</MenuItem>,
+											<MenuItem
+												key={'req-one-on-one-kr-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+												}}
+											>
+												{t('requestOnetoOne')}
+											</MenuItem>,
+											<MenuItem
+												key={'delete-okr'}
+												onClick={(e: any) => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleDeleteOkr(e, okr, kr, type);
+												}}
+											>
+												{t('delete')}
+											</MenuItem>,
+										]
+									) : (
+										<MenuItem
+											key={'delete-all'}
+											onClick={(e: any) => {
+												setAnchorEl(null);
+												setOpenMenu(false);
+												handleDeleteOkr(e, okr, kr, type);
+											}}
+										>
+											{t('delete')}
+										</MenuItem>
+									)}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
 					</Grow>
 				)}
 			</Popper>
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={feedback.okr}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={getUserDetails()}
+					{...{ ...props, type: feedback.goalType }}
+				/>
+			)}
 		</Fragment>
 	);
 };

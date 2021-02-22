@@ -12,7 +12,7 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
-import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
+import UserImage from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import { getUserName } from '../../../config/utils';
@@ -23,6 +23,7 @@ import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { LockIconPurple } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
@@ -491,7 +492,7 @@ export default function Users(props) {
 				</div>
 			)}
 
-			<div className='inner-wrapper' id='custom-scroll'>
+			<div className='wrapper-container' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='user-listing-area'>
 						{userList &&
@@ -628,7 +629,7 @@ export default function Users(props) {
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>
 						<div align='center'>
-							<UserImage />
+							<AnimatedIcon className='' width='369' type='image/svg+xml' alt='UserImage' imagePath={UserImage} />
 							<Typography variant='h2'>{t('noUserFound')}</Typography>
 						</div>
 					</div>
