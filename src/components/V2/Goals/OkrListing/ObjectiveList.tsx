@@ -40,6 +40,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showSaveAndExitButton,
 		handleDeleteOkr,
 		setOpenDrawer,
+		isLocked,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -228,14 +229,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 												) : (
-													<OkrFieldActions
-														handleListAction={handleListAction}
-														showGoalAndKrAttribute={showGoalAndKrAttribute}
-														showEditLoader={showEditLoader}
-														okr={okr}
-														kr={kr}
-														type={2}
-													/>
+													!isLocked && (
+														<OkrFieldActions
+															handleListAction={handleListAction}
+															showGoalAndKrAttribute={showGoalAndKrAttribute}
+															showEditLoader={showEditLoader}
+															okr={okr}
+															kr={kr}
+															type={2}
+														/>
+													)
 												)}
 											</Box>
 										</ListItem>
@@ -320,17 +323,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='key-result-action'>
-						{/**	<OKRButton
+						{!isLocked && (
+							<Fragment>
+								{/**	<OKRButton
 							className='add-key-btn'
 							handleClick={(e: any) => addNewKeyResult(e, okr)}
 							icon={<AddIconSvg />}
 							text={'Add Key Result'}
 						/> */}
+							</Fragment>
+						)}
 					</Box>
 				</Collapse>
 				{okr.expand && (
 					<Box className='drafted-okr-actions'>
-						{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
+						{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
 							<Box>
 								<OKRButton
 									className='button-blue-text draft-btn'
@@ -347,20 +354,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						)}
 						{((showSaveAndExitButton.show && showSaveAndExitButton.id === okr.goalObjectiveId) ||
-							okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) && (
-							<Box>
-								<OKRButton
-									className='button-blue-text'
-									text={'Cancel'}
-									handleClick={(e: any) => saveChanges(e, okr, 1)}
-								/>
-								<OKRButton
-									className='button-blue-filled'
-									text={t('saveAndExitBtn')}
-									handleClick={(e: any) => saveChanges(e, okr, 2)}
-								/>
-							</Box>
-						)}
+							okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
+							!isLocked && (
+								<Box>
+									<OKRButton
+										className='button-blue-text'
+										text={'Cancel'}
+										handleClick={(e: any) => saveChanges(e, okr, 1)}
+									/>
+									<OKRButton
+										className='button-blue-filled'
+										text={t('saveAndExitBtn')}
+										handleClick={(e: any) => saveChanges(e, okr, 2)}
+									/>
+								</Box>
+							)}
 					</Box>
 				)}
 			</Box>
