@@ -661,11 +661,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
 		const keyData = type === 2 ? kr : okr;
-		const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
-		let goalType = type === 1 ? 1 : 2;
+		const id = type === 1 || type === 3 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 || type === 3 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${goalType === 1 ? t('objective') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 3 ? t('draft') : t('keyResultTab')}`,
 		});
 
 		if (goalType === 2) {

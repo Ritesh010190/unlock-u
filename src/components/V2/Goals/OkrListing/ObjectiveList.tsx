@@ -287,10 +287,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									handleClick={(e: any) => saveChanges(e, okr, 3)}
 								/>
 								<OKRButton
+									handleClick={(e: any) => handleDeleteOkr(e, okr, '', 3)}
 									className='button-gray-text draft-delete-btn'
 									icon={<DeleteIcon />}
 									text={'Delete Draft'}
-									handleClick={(e: any) => saveChanges(e, okr, 4)}
 								/>
 							</Box>
 						)}
