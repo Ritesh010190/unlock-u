@@ -174,7 +174,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				<Collapse className='okr-keys-listing' in={okr.expand}>
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any) => (
-							<Box className='my-obj-listing-content kr-listing-content'>
+							<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
 								<Box className='my-obj-listing-inner'>
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>
