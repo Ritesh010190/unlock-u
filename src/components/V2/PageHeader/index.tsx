@@ -120,7 +120,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		let element = document.getElementById('goal-header');
 		let objelement = document.getElementById('myObjective');
 		let topPos = objelement?.offsetTop;
-		topPos = topPos ? topPos - 100 : 0;
+		topPos = topPos ? topPos - 105 : 0;
 		if (window.pageYOffset > topPos) {
 			element?.classList.add('sticky');
 		} else {
@@ -147,7 +147,7 @@ export const PageHeader: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 								<Box className='obj-header-title'>
-									<Typography variant='h2'>My Objectives</Typography>
+									<Typography variant='h3'>My Objectives</Typography>
 								</Box>
 							</Fragment>
 						)}

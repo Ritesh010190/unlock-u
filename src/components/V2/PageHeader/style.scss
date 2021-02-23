@@ -33,19 +33,23 @@
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
 		.content-header-left {
 			.header-title {
-				display: none;
+				opacity: 0;
+				@include transform(translateY(-60px));
+				height: 0;
 			}
 		}
 	}
 
 	.obj-header-title {
 		opacity: 0;
+		//@include transform(translateY(60px));
 		height: 0;
 	}
 	&.sticky {
 		.obj-header-title {
 			opacity: 1;
 			height: auto;
+			//@include transform(translateY(0px));
 		}
 	}
 	.content-header-right {
