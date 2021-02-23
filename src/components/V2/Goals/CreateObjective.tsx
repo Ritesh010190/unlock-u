@@ -400,7 +400,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		// 		return false;
 		// 	}
 		// }
-		return false;
+		return true;
 	};
 	/**
 	 * it is to handle save objective
