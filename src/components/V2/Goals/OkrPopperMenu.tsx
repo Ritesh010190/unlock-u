@@ -84,16 +84,18 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												>
 													{t('requestFeedback')}
 												</MenuItem>,
-												<MenuItem
-													key={'read-feedback-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
-													}}
-												>
-													{t('menuItemReadFeedback')}
-												</MenuItem>,
+												((goalType === 'okr' && okr.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
+													<MenuItem
+														key={'read-feedback-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
+														}}
+													>
+														{t('menuItemReadFeedback')}
+													</MenuItem>
+												),
 												<MenuItem
 													key={'req-one-on-one-kr-okr'}
 													onClick={() => {
