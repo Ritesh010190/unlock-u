@@ -121,6 +121,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 									setIsAcceptKRFormUpdated(true);
 								}}
 								multiline
+								error={(krAttrDateError.type === 'objectiveName' && krAttrDateError?.error) || ''}
+								helperText={(krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText) || ''}
 								rows={2}
 								label='Objective'
 								InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
@@ -142,6 +144,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							multiline
 							rows={2}
 							label='Key Result'
+							error={(krAttrDateError.type === 'keyResult' && krAttrDateError?.error) || ''}
+							helperText={(krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText) || ''}
 							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
 							fullWidth
 						/>
@@ -153,7 +157,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
 								setOrphanKRData({ ...orphanKRData, startDate: new Date(formatDate(date) || new Date()) });
-								setKRAttrDateError({ error: '', helperText: '' });
+								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
 							}}
 							name={''}
@@ -161,8 +165,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={new Date(orphanKRData?.startDate || new Date())}
 							maxDate={new Date(orphanKRData?.dueDate || new Date())}
-							error={krAttrDateError?.error || ''}
-							helperText={krAttrDateError?.helperText || ''}
+							error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
+							helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 							format='MMM d, yyyy'
 							open={openCalender}
 							disableToolbar={false}
@@ -173,7 +177,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 									...orphanKRData,
 									startDate: new Date(formatDate(detail.endOfMonthDate) || new Date()),
 								});
-								setKRAttrDateError({ error: '', helperText: '' });
+								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
 							}}
 							module='key-attribute'
@@ -184,7 +188,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
 								setOrphanKRData({ ...orphanKRData, dueDate: new Date(formatDate(date) || new Date()) });
-								setKRAttrDateError({ error: '', helperText: '' });
+								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
 							}}
 							name={''}
@@ -204,7 +208,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 									...orphanKRData,
 									dueDate: new Date(formatDate(detail.endOfMonthDate) || new Date()),
 								});
-								setKRAttrDateError({ error: '', helperText: '' });
+								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
 							}}
 							module='key-attribute'
@@ -251,6 +255,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											label='Current'
 											placeholder='0'
 											fullWidth
+											error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
 											InputLabelProps={{
 												shrink: true,
 											}}
@@ -285,6 +291,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											label='Target'
 											placeholder='0'
 											fullWidth
+											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
 											InputLabelProps={{
 												shrink: true,
 											}}

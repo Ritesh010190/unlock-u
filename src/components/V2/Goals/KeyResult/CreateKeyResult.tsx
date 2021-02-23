@@ -10,6 +10,7 @@ import { formatDate, getDifferenceBetweenDates } from '../../../../config/utils'
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
+import { Enums } from '../../../../config/enums';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -36,6 +37,7 @@ interface CreateKeyResultProps {
 	goalDetail?: any;
 	updateKrAttributes: (item: any) => any;
 	setGoalDetail?: any;
+	goalFormError?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -52,8 +54,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		objectiveDetail,
 		goalDetail,
 		setGoalDetail,
+		goalFormError,
 	} = props;
-	const defaultKRDateError = { error: '', helperText: '' };
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
@@ -116,6 +119,27 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			? false
 			: true;
 	};
+	const validateAddKRForm = (formData: any) => {
+		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
+			// if (!formData.currentValue) {
+			// 	setKRAttrDateError({
+			// 		error: t('currentValueError'),
+			// 		helperText: t('currentValueError'),
+			// 		type: 'currentValue',
+			// 	});
+			// 	return false;
+			// }
+			if (!formData.targetValue) {
+				setKRAttrDateError({
+					error: t('targetValueError'),
+					helperText: t('targetValueError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
+		return true;
+	};
 
 	const handleDrawerClose = async (_event: any, type: String) => {
 		setKRAttrDateError(defaultKRDateError);
@@ -130,24 +154,32 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setKRAttrDateError({
 					error: t('startDateDueDateError'),
 					helperText: t('startDateEndDateError'),
+					type: 'Date',
 				});
 			} else {
 				const { showAttributeDrawer, actionType } = goalDetail || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
-					setKrLoader(true);
 					const data = { ...keyAttribute };
-					const response = await props.updateKrAttributes(data);
-					if (response && response.data && response.data.status === 200) {
-						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-						setKrLoader(false);
-						setGoalDetail({});
+					if (validateAddKRForm(data)) {
+						setKrLoader(true);
+						const response = await props.updateKrAttributes(data);
+						if (response && response.data && response.data.status === 200) {
+							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							setKrLoader(false);
+							setGoalDetail({});
+						}
+						setKRAttrDateError(defaultKRDateError);
+						setOpenDrawer(false);
+						setKeyAttribute({});
 					}
 				} else {
-					updateFormDetail(keyData, '', '', true, keyAttribute);
+					if (validateAddKRForm(keyAttribute)) {
+						updateFormDetail(keyData, '', '', true, keyAttribute);
+						setKRAttrDateError(defaultKRDateError);
+						setOpenDrawer(false);
+						setKeyAttribute({});
+					}
 				}
-				setKRAttrDateError(defaultKRDateError);
-				setOpenDrawer(false);
-				setKeyAttribute({});
 			}
 		} else if (type === 'close') {
 			!isKRAttributeUpdated()
@@ -180,6 +212,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						value={keyData.keyDescription}
 						onChange={handleKRNameChange}
 						multiline
+						error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
+						helperText={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''}
 						rows={2}
 						placeholder={t('TypeKeyResultName')}
 						InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}

@@ -23,7 +23,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		t,
 	} = props;
 
-	const defaultKRDateError = { error: '', helperText: '' };
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
 	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
@@ -140,7 +140,54 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 	};
 	const validateAddContributorForm = (formData: any) => {
-		console.log(formData);
+		if (formData.assignmentTypeId === Enums.TWO) {
+			if (!formData.objectiveName) {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			} else if (formData.objectiveName.trim() === '') {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			}
+		}
+		if (!formData.keyResult) {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		} else if (formData.keyResult.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		}
+		// if (!formData.currentValue) {
+		// 	setKRAttrDateError({
+		// 		error: t('currentValueError'),
+		// 		helperText: t('currentValueError'),
+		// 		type: 'currentValue',
+		// 	});
+		// 	return false;
+		// }
+		if (!formData.targetValue) {
+			setKRAttrDateError({
+				error: t('targetValueError'),
+				helperText: t('targetValueError'),
+				type: 'targetValue',
+			});
+			return false;
+		}
 		return true;
 	};
 	const onHandleSaveClick = (event: any) => {
@@ -152,6 +199,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRAttrDateError({
 				error: t('startDateDueDateError'),
 				helperText: t('startDateDueDateError'),
+				type: 'Date',
 			});
 		} else {
 			if (validateAddContributorForm(krContributorDetail)) {
@@ -261,8 +309,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							onChange={(event: any) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
+								setKRAttrDateError(defaultKRDateError);
 							}}
 							multiline
+							error={(krAttrDateError.type === 'objectiveName' && krAttrDateError?.error) || ''}
+							helperText={(krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText) || ''}
 							rows={2}
 							label='Objective'
 							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
@@ -279,8 +330,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						onChange={(event: any) => {
 							const { value } = event.target;
 							setKRContributorDetail({ ...krContributorDetail, keyResult: value });
+							setKRAttrDateError(defaultKRDateError);
 						}}
 						multiline
+						error={(krAttrDateError.type === 'keyResult' && krAttrDateError?.error) || ''}
+						helperText={(krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText) || ''}
 						rows={2}
 						label='Key Result'
 						InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
@@ -294,13 +348,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						handleDateChange={(date: any) => {
 							setOpenCalender(false);
 							setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
+							setKRAttrDateError(defaultKRDateError);
 						}}
 						name={''}
 						showLabel={false}
 						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
 						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
-						error={krAttrDateError?.error || ''}
-						helperText={krAttrDateError?.helperText || ''}
+						error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
+						helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 						format='MMM d, yyyy'
 						open={openCalender}
 						disableToolbar={false}
@@ -311,6 +366,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								...krContributorDetail,
 								startDate: formatDate(new Date(details.endOfMonthDate)),
 							});
+							setKRAttrDateError(defaultKRDateError);
 						}}
 						module='key-attribute'
 					/>
@@ -320,6 +376,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						handleDateChange={(date: any) => {
 							setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
 							setOpenCalender(false);
+							setKRAttrDateError(defaultKRDateError);
 						}}
 						name={''}
 						showLabel={true}
@@ -337,6 +394,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								dueDate: formatDate(new Date(details.endOfMonthDate)),
 							});
 							setOpenCalender(false);
+							setKRAttrDateError(defaultKRDateError);
 						}}
 						module='key-attribute'
 					/>
@@ -375,6 +433,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										label={t('current')}
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
+										error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
+										helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();
@@ -408,11 +468,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										label={'Target'}
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
+										error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
+										helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();
 											const { value } = event?.target;
 											setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
+											setKRAttrDateError(defaultKRDateError);
 										}}
 										InputLabelProps={{
 											shrink: true,

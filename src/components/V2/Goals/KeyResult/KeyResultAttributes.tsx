@@ -335,6 +335,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const { value } = event.target;
 		checkNumber(value, 'targetValue');
 		setIsUpdated(true);
+		setKRAttrDateError({ error: '', helperText: '', type: '' });
 	};
 	const handleCurrencySelection = (selectedCurrency: any) => {
 		if (Boolean(selectedCurrency)) {
@@ -564,21 +565,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
 									handleDateChange={(date: any) => {
 										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									name={''}
 									showLabel={false}
 									minDate={new Date(objectiveStartDate || new Date())}
 									maxDate={new Date(keyData.dueDate || new Date())}
-									error={krAttrDateError?.error || ''}
-									helperText={krAttrDateError?.helperText || ''}
+									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
+									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 									format='MMM d, yyyy'
 									open={openCalender}
 									disableToolbar={false}
 									durationCycleDetail={durationCycleDetail}
 									handleEndOfMonthDateSelection={(details: any) => {
 										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)));
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
 								/>
@@ -586,7 +587,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 										updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
 									}}
 									name={''}
@@ -601,7 +602,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									durationCycleDetail={durationCycleDetail}
 									handleEndOfMonthDateSelection={(details: any) => {
 										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)));
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
 								/>
@@ -643,6 +644,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											label={'Current'}
 											placeholder={selectedCurrency ? '0.00' : '0'}
 											fullWidth
+											error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
 											onChange={handelCurrentValueChange}
 											InputLabelProps={{
 												shrink: true,
@@ -675,6 +678,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											label={'Target'}
 											placeholder={selectedCurrency ? '0.00' : '0'}
 											fullWidth
+											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
 											onChange={handelTargetValueChange}
 											InputLabelProps={{
 												shrink: true,

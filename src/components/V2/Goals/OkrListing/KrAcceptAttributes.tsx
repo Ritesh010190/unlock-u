@@ -3,14 +3,16 @@ import clone from 'clone';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 import './style.scss';
+import { Enums } from '../../../../config/enums';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType } = props;
+	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
+		type: '',
 	});
 	useEffect(() => {
 		const objectiveData = clone(okr);
@@ -21,6 +23,70 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		setOrphanKRData({ ...keyData, ...myObj });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	const validateAddContributorForm = (formData: any) => {
+		if (formData.assignmentTypeId === Enums.TWO) {
+			if (!formData.objectiveName) {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			} else if (formData.objectiveName.trim() === '') {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			}
+		}
+		if (!formData.keyDescription) {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		} else if (formData.keyDescription.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		}
+		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
+			// if (!formData.currentValue) {
+			// 	setKRAttrDateError({
+			// 		error: t('currentValueError'),
+			// 		helperText: t('currentValueError'),
+			// 		type: 'currentValue',
+			// 	});
+			// 	return false;
+			// }
+			if (!formData.targetValue) {
+				setKRAttrDateError({
+					error: t('targetValueError'),
+					helperText: t('targetValueError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
+		return true;
+	};
+	const handleDrawerCloseClick = (event: any, type: any) => {
+		if (validateAddContributorForm(orphanKRData)) {
+			setKRAttrDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			handleDrawerClose(event, type, orphanKRData);
+		}
+	};
 
 	return (
 		<Fragment>
@@ -39,9 +105,9 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close', orphanKRData)}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save', orphanKRData)}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close', orphanKRData)}
+				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
 				hideDefaultButton={false}
 				loader={loader}
 				isSaveButtonDisabled={false}
