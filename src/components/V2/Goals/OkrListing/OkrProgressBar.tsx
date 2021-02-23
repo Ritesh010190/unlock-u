@@ -1,7 +1,9 @@
 import React, { Fragment, useRef, useState } from 'react';
 import { Box, ClickAwayListener, Grow, Paper, Popper, Slider, TextField, Typography } from '@material-ui/core';
 import './style.scss';
-import { getOkrProgressDetails, getTime } from '../../../../config/utils';
+import { getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
+import AutoSaveIcon from '../../../../images/save.gif';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t } = props;
@@ -13,6 +15,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
+	const [loader, setLoader] = useState<any>({ status: '', id: 0 });
+	let { currentYear } = getQuarterStartEnd();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -26,9 +30,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
 	};
+
+	const handleSliderChange = (event: any, newValue: number | number[]) => {
+		alert(newValue);
+		props.updateKrProgress(okr.goalKeyId, newValue, currentYear);
+	};
 	return (
 		<Fragment>
-			{type === 'okr' ? (
+			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+				<Box>
+					<Typography>{t('notSubmitted')}</Typography>
+					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
+				</Box>
+			) : type === 'okr' ? (
 				<Box>
 					<Typography>{okr.score}%</Typography>
 					<Slider
@@ -68,7 +82,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
-									<Paper>{t('wantsContribution', { name: 'Rahul' })}</Paper>
+									<Paper>{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}</Paper>
 								</ClickAwayListener>
 							</Grow>
 						)}
@@ -172,7 +186,16 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											//=== Percentage
 											<Fragment>
 												<Typography>{okr.score}%</Typography>
-												<Slider value={okr.score} valueLabelDisplay='off' marks={false} step={5} />
+												<Slider
+													value={okr.score}
+													valueLabelDisplay='off'
+													marks={false}
+													step={5}
+													onChange={handleSliderChange}
+												/>
+												{loader && okr.goalKeyId === loader.id && loader.status === 'pending' && (
+													<img src={AutoSaveIcon} alt='...' />
+												)}
 											</Fragment>
 										) : okr.metricId === 2 ? (
 											//=== Currency

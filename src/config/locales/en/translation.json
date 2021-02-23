@@ -598,5 +598,6 @@
 	"archive": "Archive",
 	"notYetUpdated": "Not yet updated",
 	"clickToUpdateProgress": "Click to update progress",
-	"wantsContribution": "{{name}} wants your contribution to achieve her goal."
+	"wantsContribution": "{{name}} wants your contribution to achieve her goal.",
+	"notSubmitted": "Not yet submitted"
 }
