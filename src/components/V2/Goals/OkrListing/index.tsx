@@ -53,6 +53,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		myArchiveGoalList,
 		showArchiveList,
 		showHideArchiveList,
+		setArchiveMyGoalList,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -93,6 +94,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
+	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -731,6 +733,24 @@ export const OkrListing: React.FC<any> = (props) => {
 		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
+	const expandCollapseAll = (type: number) => {
+		if (type === 1) {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = myGoalList.map((item: any) => {
+				item.expand = !item.expand;
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = myArchiveGoalList.map((item: any) => {
+				item.expand = !item.expand;
+				return item;
+			});
+			setArchiveMyGoalList(updatedList);
+		}
+	};
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -856,6 +876,9 @@ export const OkrListing: React.FC<any> = (props) => {
 						sortGoalList={props.sortGoalList}
 						sortingColumn={props.sortingColumn}
 						sortOrder={props.sortOrder}
+						showArchiveList={showArchiveList}
+						expandCollapseAll={expandCollapseAll}
+						isExpandAll={isExpandAll}
 					/>
 
 					<DragDropContext onDragEnd={onDragEnd}>

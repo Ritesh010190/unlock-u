@@ -507,6 +507,7 @@ export const Goals: React.FC<any> = (props) => {
 					myArchiveGoalList={myArchiveGoalList}
 					showArchiveList={showArchiveList}
 					showHideArchiveList={showHideArchiveList}
+					setArchiveMyGoalList={setArchiveMyGoalList}
 				/>
 			</Box>
 		</Box>

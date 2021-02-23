@@ -5,7 +5,7 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import './style.scss';
 
 export const OkrListingHead: React.FC<any> = (props) => {
-	const { sortingColumn, sortOrder, sortGoalList } = props;
+	const { sortingColumn, sortOrder, sortGoalList, showArchiveList, expandCollapseAll, isExpandAll } = props;
 	return (
 		<Fragment>
 			<Box className='okr-listing-top-wrap'>
@@ -13,11 +13,27 @@ export const OkrListingHead: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='okr-col1'>
 							<Box className='expand-all'>
-								<Box className='expand-all-inner'>
-									<RightArrowIcon />
-									<Typography variant='body2' className='expand-txt'>
-										Expand All
-									</Typography>
+								<Box
+									className='expand-all-inner'
+									onClick={() => {
+										showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
+									}}
+								>
+									{!isExpandAll ? (
+										<Fragment>
+											<RightArrowIcon />
+											<Typography variant='body2' className='expand-txt'>
+												Expand All
+											</Typography>
+										</Fragment>
+									) : (
+										<Fragment>
+											<RightArrowIcon />
+											<Typography variant='body2' className='expand-txt'>
+												Collapse All
+											</Typography>
+										</Fragment>
+									)}
 								</Box>
 
 								<Typography className='goals-txt' variant='body2'>
