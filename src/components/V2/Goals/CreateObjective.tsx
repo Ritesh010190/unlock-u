@@ -73,6 +73,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setShowKr(true);
 		}
 	}, [goalDetail]);
+
 	/**======= component logical functions =============*/
 	/**
 	 *
