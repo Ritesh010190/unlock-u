@@ -38,6 +38,7 @@ interface CreateKeyResultProps {
 	updateKrAttributes: (item: any) => any;
 	setGoalDetail?: any;
 	goalFormError?: any;
+	fetchOkr: () => void;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -173,6 +174,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							setGoalDetail({});
+							props.fetchOkr();
 						}
 						setKRAttrDateError(defaultKRDateError);
 						setOpenDrawer(false);
