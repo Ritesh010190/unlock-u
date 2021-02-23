@@ -516,6 +516,8 @@ export const Goals: React.FC<any> = (props) => {
 						showArchiveList={showArchiveList}
 						showHideArchiveList={showHideArchiveList}
 						setArchiveMyGoalList={setArchiveMyGoalList}
+						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+						scrollTo={scrollTo}
 					/>
 				</Box>
 			</Box>
