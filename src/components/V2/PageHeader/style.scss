@@ -82,6 +82,11 @@
 				}
 			}
 		}
+		&.create-form-display {
+			.add-btn {
+				animation: none;
+			}
+		}
 	}
 }
 .my-goal-actions {
