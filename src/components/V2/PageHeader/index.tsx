@@ -100,7 +100,7 @@ export const PageHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
-	const [scrolled, setScrolled] = useState<Boolean>(false);
+	/*const [scrolled, setScrolled] = useState<Boolean>(false);
 	const handleScroll = () => {
 		const offset = window.pageYOffset;
 		if (offset > 0) {
@@ -129,10 +129,10 @@ export const PageHeader: React.FC<any> = (props) => {
 	};
 	useEffect(() => {
 		window.addEventListener('scroll', scrollList);
-	});
+	});*/
 
 	return (
-		<Box className={x.join(' ')} display='flex' alignItems='center' justifyContent='space-between' id='goal-header'>
+		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between' id='goal-header'>
 			{listOkrSuccess === 'success' && (
 				<Fragment>
 					<Box className='content-header-left'>
@@ -145,9 +145,6 @@ export const PageHeader: React.FC<any> = (props) => {
 									<Typography>
 										{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
 									</Typography>
-								</Box>
-								<Box className='obj-header-title'>
-									<Typography variant='h3'>My Objectives</Typography>
 								</Box>
 							</Fragment>
 						)}

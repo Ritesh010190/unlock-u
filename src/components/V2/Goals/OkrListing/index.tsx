@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Button, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -24,6 +24,7 @@ import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { OKRButton } from '../../../Common/OKRButton';
+import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -806,22 +807,29 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
 						<Fragment>
-							<Typography variant='h3' className='home-title'>
-								{showArchiveList ? t('archive') : t('myGoals')}
-							</Typography>
+							<Box className='obj-title-wrap'>
+								<Typography variant='h3' className='home-title'>
+									{showArchiveList ? t('archive') : t('myGoals')}
+								</Typography>
 
-							{!showAddGoal && (
-								<Box className='goal-okr-filter'>
-									<GoalOkrFilter
-										{...props}
-										t={t}
-										filterCondition={filterCondition}
-										clearAllFilter={props.clearAllFilter}
-										uncheckFilterCondition={props.uncheckFilterCondition}
-										filterList={props.filterList}
-									/>
-								</Box>
-							)}
+								{!showAddGoal && (
+									<Box className='goal-okr-filter'>
+										<GoalOkrFilter
+											{...props}
+											t={t}
+											filterCondition={filterCondition}
+											clearAllFilter={props.clearAllFilter}
+											uncheckFilterCondition={props.uncheckFilterCondition}
+											filterList={props.filterList}
+										/>
+									</Box>
+								)}
+							</Box>
+							<Box>
+								<Button className='add-btn' color='primary'>
+									<AddIconSvg />
+								</Button>
+							</Box>
 						</Fragment>
 					)}
 			</Box>

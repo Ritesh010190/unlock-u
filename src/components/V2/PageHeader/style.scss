@@ -1,7 +1,7 @@
 @import '../../../styles/globalVariable.scss';
 .content-header {
 	padding: 2em 3%;
-	position: sticky;
+	/*position: sticky;
 	top: 4em;
 	left: 0;
 	width: 100%;
@@ -51,7 +51,7 @@
 			height: auto;
 			//@include transform(translateY(0px));
 		}
-	}
+	}*/
 	.content-header-right {
 		@include flex;
 		align-items: center;

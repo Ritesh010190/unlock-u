@@ -508,10 +508,15 @@
 .my-obj-title {
 	@include flex;
 	align-items: center;
+	justify-content: space-between;
+	padding: 1em 0;
 	.home-title {
 		margin-right: 0.9375em;
 	}
 	.goal-okr-filter {
+		@include flex;
+	}
+	.obj-title-wrap {
 		@include flex;
 	}
 }
