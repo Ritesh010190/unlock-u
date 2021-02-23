@@ -44,7 +44,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		clone(goalList).filter(
 			(goal: any) =>
 				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
-				goal.assignmentTypeId !== 1
+				goal.assignmentTypeId !== Enums.ONE
 		);
 
 	useEffect(() => {
@@ -97,8 +97,23 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		setAnchorEl(event.currentTarget);
 	};
 	const handleMenuItemClick = (event: any, selectedGoal: any) => {
-		setSelectedGoalData(selectedGoal);
-		setOrphanKRData({ ...orphanKRData, goalObjectiveId: selectedGoal?.goalObjectiveId || 0 });
+		if (selectedGoalData && selectedGoalData?.goalObjectiveId === selectedGoal?.goalObjectiveId) {
+			setSelectedGoalData(null);
+			setOrphanKRData({
+				...orphanKRData,
+				objectiveName: '',
+				goalObjectiveId: Enums.ZERO,
+				assignmentTypeId: Enums.ONE,
+			});
+		} else {
+			setOrphanKRData({
+				...orphanKRData,
+				objectiveName: selectedGoal?.objectiveName || '',
+				goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
+				assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+			});
+			setSelectedGoalData(selectedGoal);
+		}
 		setIsAcceptKRFormUpdated(true);
 		setAnchorEl(null);
 	};
