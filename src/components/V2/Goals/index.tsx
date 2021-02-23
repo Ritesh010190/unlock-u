@@ -154,7 +154,6 @@ export const Goals: React.FC<any> = (props) => {
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
-		showAddGoalForm(false);
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
@@ -166,7 +165,9 @@ export const Goals: React.FC<any> = (props) => {
 			props.getDashboardDetail(data, isLoader);
 		}
 	};
+
 	const showAddGoalForm = (show: Boolean) => {
+		setGoalDetail({});
 		setShowAddGoal(show);
 	};
 
@@ -507,6 +508,7 @@ export const Goals: React.FC<any> = (props) => {
 					myArchiveGoalList={myArchiveGoalList}
 					showArchiveList={showArchiveList}
 					showHideArchiveList={showHideArchiveList}
+					setArchiveMyGoalList={setArchiveMyGoalList}
 				/>
 			</Box>
 		</Box>

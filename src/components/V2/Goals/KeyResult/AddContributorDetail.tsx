@@ -39,7 +39,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (keyData) {
 			myObj = {
 				...myObj,
-				keyResult: keyData?.keyDescription || selectedContributorDetails?.keyResult,
+				keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
+				objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
 				startDate: getDateDifference(keyData.startDate, 'startDate'),
 				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
 			};
@@ -79,6 +80,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
+			contributorDefaultData.assignmentTypeId === Enums.TWO
+				? setIsWithParentObjective(true)
+				: setIsWithParentObjective(false);
 		} else {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -245,17 +249,37 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				</Box>
 				{isWithParentObjective ? (
 					<Box className='kr-field-row kr-no-edit-field'>
-						<FormLabel component='legend'>{t('objective')}</FormLabel>
-						<Typography variant='body1'>
-							{objectiveDetail?.objectiveName || krContributorDetail?.objectiveName}
-						</Typography>
+						<TextField
+							className='kr-text-field'
+							value={krContributorDetail?.objectiveName || ''}
+							onChange={(event: any) => {
+								const { value } = event.target;
+								setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
+							}}
+							multiline
+							rows={2}
+							label='Objective'
+							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
+							fullWidth
+						/>
 					</Box>
 				) : (
 					<></>
 				)}
 				<Box className='kr-field-row kr-no-edit-field'>
-					<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
-					<Typography variant='body1'>{krContributorDetail.keyResult}</Typography>
+					<TextField
+						className='kr-text-field'
+						value={krContributorDetail.keyResult}
+						onChange={(event: any) => {
+							const { value } = event.target;
+							setKRContributorDetail({ ...krContributorDetail, keyResult: value });
+						}}
+						multiline
+						rows={2}
+						label='Key Result'
+						InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
+						fullWidth
+					/>
 				</Box>
 				<Box className='kr-field-row date-settings'>
 					<DatePicker

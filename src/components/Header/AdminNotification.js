@@ -25,6 +25,8 @@ import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 import { ORGANIZATIONS } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import NotificationImage from '../../images/notification.svg';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -244,6 +246,7 @@ export default function AdminNotification(props) {
 					}
 				>
 					<NotificationIcon />
+					<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
 				</Badge>
 			</IconButton>
 			<Drawer
