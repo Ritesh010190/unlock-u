@@ -306,7 +306,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 						{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
 							<Box className='kr-field-row'>
 								<FormLabel component='legend'>{t('objective')}</FormLabel>
-								<Typography>{objectiveDetail?.objectiveName || expandContributor?.objectiveName || ''}</Typography>
+								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
 							</Box>
 						) : (
 							<></>
@@ -314,7 +314,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 						<Box className='kr-field-row'>
 							<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
 							<Typography>
-								{keyData?.keyDescription || keyAttribute?.keyDescription || expandContributor?.keyResult || ''}
+								{expandContributor?.keyResult || keyData?.keyDescription || keyAttribute?.keyDescription || ''}
 							</Typography>
 						</Box>
 						<Box className='kr-field-row'>
