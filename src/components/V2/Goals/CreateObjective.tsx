@@ -228,7 +228,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			!isSaveDisabled &&
 			((goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
-				(goalsAttribute.isPrivate && objectiveDetail.isPrivate !== goalsAttribute.isPrivate) ||
+				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
 				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
@@ -271,7 +271,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 				} else {
 					setObjectiveDetail({
 						...objectiveDetail,
-						isPrivate: goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate,
+						isPrivate:
+							goalsAttribute.isPrivate === false
+								? goalsAttribute.isPrivate
+								: objectiveDetail.isPrivate
+								? objectiveDetail.isPrivate
+								: goalsAttribute.isPrivate,
 						objectiveDescription: goalsAttribute.objectiveDescription
 							? goalsAttribute.objectiveDescription
 							: objectiveDetail.objectiveDescription,
