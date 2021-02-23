@@ -737,14 +737,22 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (type === 1) {
 			setIsExpandAll(!isExpandAll);
 			const updatedList = myGoalList.map((item: any) => {
-				item.expand = !item.expand;
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
 				return item;
 			});
 			setMyGoalList(updatedList);
 		} else {
 			setIsExpandAll(!isExpandAll);
 			const updatedList = myArchiveGoalList.map((item: any) => {
-				item.expand = !item.expand;
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
 				return item;
 			});
 			setArchiveMyGoalList(updatedList);
