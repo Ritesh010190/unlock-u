@@ -39,6 +39,7 @@ interface CreateKeyResultProps {
 	setGoalDetail?: any;
 	goalFormError?: any;
 	fetchOkr: () => void;
+	setShowKr?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -56,6 +57,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		goalDetail,
 		setGoalDetail,
 		goalFormError,
+		setShowKr,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 
@@ -116,6 +118,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const isKRAttributeUpdated = () => {
+		if ((goalDetail && goalDetail.actionType === 'editKR') || goalDetail.actionType === 'addNewKr') {
+			return checkFormValues(goalDetail.kr);
+		} else {
+			return checkFormValues(keyData);
+		}
+	};
+
+	const checkFormValues = (keyData: any) => {
 		return (keyAttribute.startDate && !getDifferenceBetweenDates(keyData.startDate, keyAttribute.startDate)) ||
 			(keyAttribute.dueDate && !getDifferenceBetweenDates(keyAttribute.dueDate, keyData.dueDate)) ||
 			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
@@ -126,6 +136,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			? false
 			: true;
 	};
+
 	const validateAddKRForm = (formData: any) => {
 		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
 			// if (!formData.currentValue) {
@@ -163,6 +174,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					helperText: t('startDateEndDateError'),
 					type: 'Date',
 				});
+				setShowKr(false);
 			} else {
 				const { showAttributeDrawer, actionType } = goalDetail || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
@@ -174,6 +186,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							setGoalDetail({});
+							setShowKr(false);
 							props.fetchOkr();
 						}
 						setKRAttrDateError(defaultKRDateError);
@@ -187,12 +200,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setKRAttrDateError(defaultKRDateError);
 							setOpenDrawer(false);
 							setKeyAttribute({});
+							setShowKr(false);
 							//setGoalDetail({});
 						} else {
 							updateFormDetail(keyData, '', '', true, keyAttribute);
 							setKRAttrDateError(defaultKRDateError);
 							setOpenDrawer(false);
 							setKeyAttribute({});
+							setShowKr(false);
 						}
 					}
 				}
@@ -212,81 +227,85 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				//resetKeyAttributeById(keyData);
 				setIsUpdated(false);
 				setKeyAttribute({});
+				setShowKr(false);
+				setGoalDetail({});
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
 	return (
-		<Fragment>
+		<Fragment key={keyAttribute.id || keyData.id}>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 
-			<Box className='create-kr'>
-				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-					<TextField
-						className='add-kr'
-						value={keyData.keyDescription}
-						onChange={handleKRNameChange}
-						multiline
-						error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
-						helperText={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''}
-						rows={2}
-						placeholder={t('TypeKeyResultName')}
-						InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-						disabled={
-							!objectiveDetail?.objectiveName &&
-							objectiveDetail?.objectiveName?.length === 0 &&
-							!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')
-						}
-					/>
-					{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-						<Box className='kr-field-right' display='flex' justifyContent='space-between'>
-							<Box className='date-settings'>
-								<Box className='calender-date'>
-									<DatePicker
-										value={keyData.dueDate}
-										handleDateChange={handleKRDateChange}
-										name={''}
-										showLabel={false}
-										minDate={new Date(objectiveStartDate || new Date())}
-										maxDate={new Date(objectiveEndDate || new Date())}
-										error={''}
-										helperText={''}
-										format='MMM d'
-										disableToolbar={false}
-										open={openCalender}
-										handleKeyboardButtonClick={handleKeyboardButtonClick}
-										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-										module='add-key'
-									/>
+			{!Boolean(goalDetail.okr) && (
+				<Box className='create-kr'>
+					<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+						<TextField
+							className='add-kr'
+							value={keyData.keyDescription}
+							onChange={handleKRNameChange}
+							multiline
+							error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
+							helperText={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''}
+							rows={2}
+							placeholder={t('TypeKeyResultName')}
+							InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+							disabled={
+								!objectiveDetail?.objectiveName &&
+								objectiveDetail?.objectiveName?.length === 0 &&
+								!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')
+							}
+						/>
+						{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+							<Box className='kr-field-right' display='flex' justifyContent='space-between'>
+								<Box className='date-settings'>
+									<Box className='calender-date'>
+										<DatePicker
+											value={keyData.dueDate}
+											handleDateChange={handleKRDateChange}
+											name={''}
+											showLabel={false}
+											minDate={new Date(objectiveStartDate || new Date())}
+											maxDate={new Date(objectiveEndDate || new Date())}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											disableToolbar={false}
+											open={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											durationCycleDetail={durationCycleDetail}
+											handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+											module='add-key'
+										/>
+									</Box>
 								</Box>
+								<OKRButton
+									title={'deleteKeyResult'}
+									className='delete-btn'
+									handleClick={(event) => deleteAddedKR(event, keyData)}
+									icon={<DeleteIcon />}
+								/>
 							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+						<Box className='okr-field-actions'>
 							<OKRButton
-								title={'deleteKeyResult'}
-								className='delete-btn'
-								handleClick={(event) => deleteAddedKR(event, keyData)}
-								icon={<DeleteIcon />}
+								title={t('KrAttributeText')}
+								className='settings-btn'
+								handleClick={handleDrawerOpen}
+								icon={<SettingsIcon />}
 							/>
+							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 						</Box>
 					) : (
 						<></>
 					)}
 				</Box>
-				{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-					<Box className='okr-field-actions'>
-						<OKRButton
-							title={t('KrAttributeText')}
-							className='settings-btn'
-							handleClick={handleDrawerOpen}
-							icon={<SettingsIcon />}
-						/>
-						{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
-					</Box>
-				) : (
-					<></>
-				)}
-			</Box>
+			)}
 			{openDrawer && (
 				<KeyResultAttributes
 					open={openDrawer}

@@ -33,7 +33,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							control={
 								<Switch
 									name='checkedB'
-									checked={goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate}
+									checked={goalsAttribute.isPrivate ? goalsAttribute.isPrivate : false}
 									onChange={(event) => {
 										setIsSaveDisabled(false);
 										setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });

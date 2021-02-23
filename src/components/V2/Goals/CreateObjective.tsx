@@ -458,6 +458,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				formSubmit={formSubmit}
 				year={year}
 				goalFormError={goalFormError}
+				setShowKr={setShowKr}
 				{...props}
 			/>
 			{openDrawer && (
@@ -495,6 +496,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalDetail={goalDetail}
 					setSnackbarProps={setSnackbarProps}
 					setGoalDetail={setGoalDetail}
+					setShowKr={setShowKr}
 					{...props}
 				/>
 			)}
