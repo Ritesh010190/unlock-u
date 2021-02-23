@@ -172,21 +172,23 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-		// if (!formData.currentValue) {
-		// 	setKRAttrDateError({
-		// 		error: t('currentValueError'),
-		// 		helperText: t('currentValueError'),
-		// 		type: 'currentValue',
-		// 	});
-		// 	return false;
-		// }
-		if (!formData.targetValue) {
-			setKRAttrDateError({
-				error: t('targetValueError'),
-				helperText: t('targetValueError'),
-				type: 'targetValue',
-			});
-			return false;
+		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
+			// if (!formData.currentValue) {
+			// 	setKRAttrDateError({
+			// 		error: t('currentValueError'),
+			// 		helperText: t('currentValueError'),
+			// 		type: 'currentValue',
+			// 	});
+			// 	return false;
+			// }
+			if (!formData.targetValue) {
+				setKRAttrDateError({
+					error: t('targetValueError'),
+					helperText: t('targetValueError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
 		}
 		return true;
 	};
