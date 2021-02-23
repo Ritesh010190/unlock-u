@@ -23,7 +23,7 @@ export enum Enums {
 	ACTIVE = 'active',
 
 	/** */
-	DEFAULT_TYPE_CHAR = 3,
+	DEFAULT_TYPE_CHAR = 1,
 	/** Used to set Max input length for Current and Target */
 	MAX_LENGTH_CURRENT_TARGET = 15,
 
