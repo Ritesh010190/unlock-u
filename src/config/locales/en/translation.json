@@ -595,5 +595,8 @@
 	"blankValueText": "Please enter value",
 	"draft": "Draft",
 	"savedAsDraft": "Saved as Draft",
-	"archive":"Archive"
+	"archive": "Archive",
+	"notYetUpdated": "Not yet updated",
+	"clickToUpdateProgress": "Click to update progress",
+	"wantsContribution": "{{name}} wants your contribution to achieve her goal."
 }
