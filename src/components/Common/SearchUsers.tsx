@@ -7,6 +7,7 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import '../../styles/globalSearch.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from './AnimatedIcon';
 
 export const SearchUsers: React.FC<any> = (props) => {
 	const {
@@ -115,7 +116,13 @@ export const SearchUsers: React.FC<any> = (props) => {
 					</Typography>
 					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					<AnimatedIcon
+						className=''
+						width='250'
+						type='image/svg+xml'
+						alt={t('globalSearchNoRecord')}
+						imagePath={noRecordFound}
+					/>
 				</Box>
 			</Box>
 		);
