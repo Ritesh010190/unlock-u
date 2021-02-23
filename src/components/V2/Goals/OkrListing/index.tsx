@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -93,7 +93,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
-	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
@@ -666,15 +665,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
-		const value = e.target.value;
-		if (value.length >= Enums.DEFAULT_TYPE_CHAR) {
-			setShowSaveAndExitButton({ show: true, id: okr.goalObjectiveId });
-		} else {
-			setShowSaveAndExitButton({ show: false, id: okr.goalObjectiveId });
-		}
-	}, []);
-
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
 		const keyData = type === 2 ? kr : okr;
 		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -927,8 +917,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																maxObjectiveId={props.maxObjectiveId}
 																addNewKeyResult={addNewKeyResult}
 																saveChanges={saveChanges}
-																handleNewKeyResultChange={handleNewKeyResultChange}
-																showSaveAndExitButton={showSaveAndExitButton}
 																handleDeleteOkr={handleDeleteOkr}
 																openDrawer={openDrawer}
 																setOpenDrawer={setOpenDrawer}
@@ -997,8 +985,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																	maxObjectiveId={props.maxObjectiveId}
 																	addNewKeyResult={addNewKeyResult}
 																	saveChanges={saveChanges}
-																	handleNewKeyResultChange={handleNewKeyResultChange}
-																	showSaveAndExitButton={showSaveAndExitButton}
 																	handleDeleteOkr={handleDeleteOkr}
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
