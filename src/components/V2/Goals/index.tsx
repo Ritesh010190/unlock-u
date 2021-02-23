@@ -166,6 +166,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const showAddGoalForm = (show: Boolean) => {
+		setGoalDetail({});
 		setShowAddGoal(show);
 	};
 
