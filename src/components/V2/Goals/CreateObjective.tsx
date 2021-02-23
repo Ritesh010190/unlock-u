@@ -67,13 +67,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 	useEffect(() => {
 		setShowKr(false);
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+
 		if (showAttributeDrawer && actionType === 'editGoal') {
 			setGoalsAttribute(okr);
 			setOpenDrawer(true);
-		} else if (showAttributeDrawer && actionType === 'editKr') {
+		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
+			console.log(showAttributeDrawer, actionType, okr);
 			setObjectiveDetail(okr);
 			setShowKr(true);
 		}
+
+		return () => {
+			// setShowKr(false);
+		};
 	}, [goalDetail]);
 
 	/**======= component logical functions =============*/
@@ -214,6 +220,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const handleDrawerOpen = (_event: any) => {
+		setShowKr(false);
 		setOpenDrawer(true);
 	};
 
@@ -233,6 +240,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	/** handle close objective drawer */
 	const handleDrawerClose = async (event: any, type: String) => {
+		setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
 			setSnackbarProps({});
@@ -281,6 +289,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				}
 			}
 		} else if (type === 'close') {
+			setShowKr(false);
 			setGoalDetail({});
 			if (!isGoalAttributeUpdated()) {
 				setModalProps({
@@ -415,6 +424,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setGoalFormError(defaultFormError);
 			const response = saveAndEditObjectiveAndKr(objectiveDetail, type, true);
 			if (response === 'success') {
+				setShowKr(false);
 				setObjectiveDetail({
 					...goalDetailObject,
 					myGoalsDetails: [{ ...keyDetailObject }],

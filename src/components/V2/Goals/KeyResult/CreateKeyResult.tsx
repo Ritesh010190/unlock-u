@@ -77,6 +77,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				goalStatusId: okr.goalStatusId || 2,
 			});
 			setOpenDrawer(true);
+		} else if (showAttributeDrawer && actionType === 'addNewKr') {
+			setOpenDrawer(true);
+			setKeyAttribute({
+				...kr,
+				goalStatusId: okr.goalStatusId || 2,
+			});
 		} else {
 			setOpenDrawer(false);
 		}
@@ -174,10 +180,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					}
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
-						updateFormDetail(keyData, '', '', true, keyAttribute);
-						setKRAttrDateError(defaultKRDateError);
-						setOpenDrawer(false);
-						setKeyAttribute({});
+						if (showAttributeDrawer && actionType === 'addNewKr') {
+							setGoalDetail({ ...goalDetail, kr: { ...goalDetail.kr, ...keyAttribute }, saved: true });
+							setKRAttrDateError(defaultKRDateError);
+							setOpenDrawer(false);
+							setKeyAttribute({});
+							//setGoalDetail({});
+						} else {
+							updateFormDetail(keyData, '', '', true, keyAttribute);
+							setKRAttrDateError(defaultKRDateError);
+							setOpenDrawer(false);
+							setKeyAttribute({});
+						}
 					}
 				}
 			}

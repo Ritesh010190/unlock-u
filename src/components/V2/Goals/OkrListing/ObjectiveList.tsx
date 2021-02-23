@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback } from 'react';
+import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -36,6 +36,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showArchiveList,
 		keyDetailObject,
 		setObjectiveModalProps,
+		goalDetail,
+		setGoalDetail,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -47,6 +49,27 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
+
+	useEffect(() => {
+		const { saved } = goalDetail;
+		if (goalDetail && goalDetail.actionType === 'addNewKr' && saved) {
+			const detail = goalDetail;
+			updateDataBasedOnNewChanges(detail);
+		}
+	}, [goalDetail]);
+
+	const updateDataBasedOnNewChanges = useCallback(
+		(detail: any) => {
+			setNewKeyList((prevList: any) => {
+				const list = [...prevList];
+				const index = list.findIndex((ele: any) => ele.id === detail?.kr?.id);
+				list[index] = { ...goalDetail.kr };
+				return list;
+			});
+			setGoalDetail({});
+		},
+		[goalDetail.kr, setGoalDetail]
+	);
 
 	const addNewKeyResult = (e: any, okr: any) => {
 		setIsAddClicked(true);
@@ -82,7 +105,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const handleCloseKrModal = (event: any, type: Number) => {
-		console.log(krModalProps);
 		if (type === 1) {
 			setNewKeyList((prevList: any) => {
 				const list = [...prevList];
@@ -394,7 +416,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<OKRButton
 											title={t('KrAttributeText')}
 											className='settings-btn'
-											handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1)}
+											handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
 											icon={<SettingsIcon />}
 										/>
 									</Box>

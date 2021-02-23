@@ -546,7 +546,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (type === 1) {
 			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
 		} else {
-			setGoalDetail({ actionType: key === 1 ? 'addNewKr' : 'editKR', okr, kr, showAttributeDrawer: true });
+			setGoalDetail({
+				actionType: key === 1 ? 'addNewKr' : 'editKR',
+				okr,
+				kr,
+				showAttributeDrawer: true,
+			});
 		}
 	};
 
@@ -991,6 +996,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	keyDetailObject={keyDetailObject}
 																	setObjectiveModalProps={setObjectiveModalProps}
+																	goalDetail={goalDetail}
+																	setGoalDetail={setGoalDetail}
 																	{...props}
 																/>
 															)}
