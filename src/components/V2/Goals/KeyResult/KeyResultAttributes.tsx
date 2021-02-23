@@ -705,7 +705,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								)}
 							</Box>
 
-							<Box className='kr-assign-contributor'>
+							<Box
+								className={
+									hideDefaultButton || addContributorOpen
+										? 'kr-assign-contributor add-contributor-open'
+										: 'kr-assign-contributor'
+								}
+							>
 								<Box className='assign-contributor-label'>
 									<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 									<Box style={{ textAlign: 'right' }}>

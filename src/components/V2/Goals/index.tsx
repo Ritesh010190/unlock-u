@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
@@ -150,7 +150,6 @@ export const Goals: React.FC<any> = (props) => {
 		);
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
-
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
@@ -231,9 +230,10 @@ export const Goals: React.FC<any> = (props) => {
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
 		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 90 : 0;
+		topPos = topPos ? topPos - 100 : 0;
 		if (element) {
-			window.scrollTo({ top: topPos, left: 0, behavior: 'smooth' });
+			window.scroll({ top: 372, left: 0, behavior: 'smooth' });
+
 			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
@@ -449,10 +449,11 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='wrapper-container'>
+		<Fragment>
 			<PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalForm}
+				showAddGoal={showAddGoal}
 				t={t}
 				scrollTo={scrollTo}
 				year={year}
@@ -460,57 +461,58 @@ export const Goals: React.FC<any> = (props) => {
 				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 				showArchiveList={showArchiveList}
 			/>
+			<Box className='wrapper-container'>
+				{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 &&
+					!showArchiveList &&
+					!currentUser && (
+						<Dashboard
+							{...props}
+							listOkrResult={dashboardDetails}
+							listOkrStatusResult={props.listOkrStatusResult}
+							updateCheckedOption={updateCheckedOption}
+						/>
+					)}
 
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 &&
-				!showArchiveList &&
-				!currentUser && (
-					<Dashboard
+				<Box className='my-goals-area' id='myObjective'>
+					<OkrListing
 						{...props}
-						listOkrResult={dashboardDetails}
-						listOkrStatusResult={props.listOkrStatusResult}
-						updateCheckedOption={updateCheckedOption}
+						showAddGoal={showAddGoal}
+						showAddGoalForm={showAddGoalForm}
+						currentCycleId={currentCycleId}
+						currentCycleEndDate={currentCycleEndDate}
+						fetchOkr={fetchOkr}
+						setMyGoalList={setMyGoalList}
+						myGoalList={myGoalList}
+						t={t}
+						currentUser={currentUser}
+						durationCycleDetail={durationCycleDetail}
+						year={year}
+						filterCondition={filterCondition}
+						clearAllFilter={clearAllFilter}
+						uncheckFilterCondition={uncheckFilterCondition}
+						filterList={filterList}
+						sortGoalList={sortGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
+						maxObjectiveId={maxObjectiveId}
+						setIsGoalCreated={setIsGoalCreated}
+						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+						setFormSubmit={setFormSubmit}
+						formSubmit={formSubmit}
+						isGoalCreated={isGoalCreated}
+						keyDetailObject={keyDetailObject}
+						goalDetailObject={goalDetailObject}
+						setGoalDetail={setGoalDetail}
+						goalDetail={goalDetail}
+						myArchiveGoalList={myArchiveGoalList}
+						showArchiveList={showArchiveList}
+						showHideArchiveList={showHideArchiveList}
+						setArchiveMyGoalList={setArchiveMyGoalList}
 					/>
-				)}
-
-			<Box className='my-goals-area' id='myObjective'>
-				<OkrListing
-					{...props}
-					showAddGoal={showAddGoal}
-					showAddGoalForm={showAddGoalForm}
-					currentCycleId={currentCycleId}
-					currentCycleEndDate={currentCycleEndDate}
-					fetchOkr={fetchOkr}
-					setMyGoalList={setMyGoalList}
-					myGoalList={myGoalList}
-					t={t}
-					currentUser={currentUser}
-					durationCycleDetail={durationCycleDetail}
-					year={year}
-					filterCondition={filterCondition}
-					clearAllFilter={clearAllFilter}
-					uncheckFilterCondition={uncheckFilterCondition}
-					filterList={filterList}
-					sortGoalList={sortGoalList}
-					sortingColumn={sortingColumn}
-					sortOrder={sortOrder}
-					maxObjectiveId={maxObjectiveId}
-					setIsGoalCreated={setIsGoalCreated}
-					saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-					setFormSubmit={setFormSubmit}
-					formSubmit={formSubmit}
-					isGoalCreated={isGoalCreated}
-					keyDetailObject={keyDetailObject}
-					goalDetailObject={goalDetailObject}
-					setGoalDetail={setGoalDetail}
-					goalDetail={goalDetail}
-					myArchiveGoalList={myArchiveGoalList}
-					showArchiveList={showArchiveList}
-					showHideArchiveList={showHideArchiveList}
-					setArchiveMyGoalList={setArchiveMyGoalList}
-				/>
+				</Box>
 			</Box>
-		</Box>
+		</Fragment>
 	);
 };
