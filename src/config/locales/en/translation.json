@@ -594,5 +594,6 @@
 	"deleteKRContributor": "Are you sure you want to delete this contributor?",
 	"blankValueText": "Please enter value",
 	"draft": "Draft",
-	"savedAsDraft": "Saved as Draft"
+	"savedAsDraft": "Saved as Draft",
+	"archive":"Archive"
 }
