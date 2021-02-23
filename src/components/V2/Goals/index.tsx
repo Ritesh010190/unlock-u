@@ -451,6 +451,7 @@ export const Goals: React.FC<any> = (props) => {
 			<PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalForm}
+				showAddGoal={showAddGoal}
 				t={t}
 				scrollTo={scrollTo}
 				year={year}
