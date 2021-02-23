@@ -1,6 +1,6 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import { DragIndicator, DeleteIcon, InfoIcon } from '../../../../config/svg/CommonSvg';
+import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -34,14 +34,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleAddUserClick,
 		maxObjectiveId,
 		currentCycleEndDate,
-		addNewKeyResult,
 		saveChanges,
 		handleNewKeyResultChange,
 		showSaveAndExitButton,
 		handleDeleteOkr,
 		setOpenDrawer,
 		isLocked,
+		showArchiveList,
+		keyDetailObject,
 	} = props;
+
+	const [newKeyList, setNewKeyList] = useState<any>([]);
+
+	const addNewKeyResult = (e: any, okr: any) => {
+		setNewKeyList([...newKeyList, { ...keyDetailObject }]);
+	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
@@ -108,17 +115,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-									(okr.myGoalsDetails &&
-										okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
-									<OkrFieldActions
-										handleListAction={handleListAction}
-										showGoalAndKrAttribute={showGoalAndKrAttribute}
-										showEditLoader={showEditLoader}
-										okr={okr}
-										type={1}
-									/>
-								)}
+								{!showArchiveList &&
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+										(okr.myGoalsDetails &&
+											okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={1}
+										/>
+									)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -204,7 +212,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='okr-keys card-toggle'>
 												<OKRButton className='button-gray-kr ' text={'Key Result'} />
-												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+												{!showArchiveList && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<Box className='action-message-wrap'>
 														<Box className='action-message'>
 															<InfoIcon />
@@ -229,6 +237,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 												) : (
+													!showArchiveList &&
 													!isLocked && (
 														<OkrFieldActions
 															handleListAction={handleListAction}
@@ -307,37 +316,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						))}
-					{okr.isNewKey && (
-						<Box className='add-kr-textfield'>
-							<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-								<TextField
-									className='add-kr'
-									multiline
-									rows={1}
-									placeholder='Add Key Result'
-									InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-									onChange={(e: any) => handleNewKeyResultChange(e, okr)}
-								/>
-								<OKRButton className='delete-btn' icon={<DeleteIcon />} />
+					{newKeyList &&
+						newKeyList.length > 0 &&
+						newKeyList.map((item: any) => (
+							<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`}>
+								<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+									<TextField
+										className='add-kr'
+										multiline
+										rows={1}
+										placeholder='Add Key Result'
+										InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+										onChange={(e: any) => handleNewKeyResultChange(e, okr)}
+									/>
+									<OKRButton className='delete-btn' icon={<DeleteIcon />} />
+								</Box>
 							</Box>
-						</Box>
-					)}
+						))}
 					<Box className='key-result-action'>
-						{!isLocked && (
+						{!showArchiveList && !isLocked && (
 							<Fragment>
-								{/**	<OKRButton
-							className='add-key-btn'
-							handleClick={(e: any) => addNewKeyResult(e, okr)}
-							icon={<AddIconSvg />}
-							text={'Add Key Result'}
-						/> */}
+								<OKRButton
+									className='add-key-btn'
+									handleClick={(e: any) => addNewKeyResult(e, okr)}
+									icon={<AddIconSvg />}
+									text={'Add Key Result'}
+								/>
 							</Fragment>
 						)}
 					</Box>
 				</Collapse>
 				{okr.expand && (
 					<Box className='drafted-okr-actions'>
-						{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
+						{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
 							<Box>
 								<OKRButton
 									className='button-blue-text draft-btn'
@@ -353,8 +364,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								/>
 							</Box>
 						)}
-						{((showSaveAndExitButton.show && showSaveAndExitButton.id === okr.goalObjectiveId) ||
-							okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
+						{!showArchiveList &&
+							((showSaveAndExitButton.show && showSaveAndExitButton.id === okr.goalObjectiveId) ||
+								okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
 							!isLocked && (
 								<Box>
 									<OKRButton

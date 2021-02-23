@@ -933,6 +933,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																openDrawer={openDrawer}
 																setOpenDrawer={setOpenDrawer}
 																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																showArchiveList={showArchiveList}
 																{...props}
 															/>
 														</Fragment>
@@ -1002,6 +1003,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	keyDetailObject={keyDetailObject}
 																	{...props}
 																/>
 															)}
