@@ -6,7 +6,7 @@ import { Enums } from '../../../../config/enums';
 import AutoSaveIcon from '../../../../images/save.gif';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t } = props;
+	const { okr, type, t, updateProgress, showEditLoader } = props;
 	const { getPercent, color, okrProgress } = getOkrProgressDetails({
 		value: okr.score,
 		dueDate: okr.dueDate,
@@ -15,7 +15,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
-	const [loader, setLoader] = useState<any>({ status: '', id: 0 });
 	let { currentYear } = getQuarterStartEnd();
 
 	const handleToggle = (e: any) => {
@@ -32,12 +31,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
-		props.updateProgress(okr.goalKeyId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
 
 	const handleFieldChange = (newValue: any) => {
-		console.log('newValue handleFieldChange ===>', newValue);
-		props.updateProgress(okr.goalKeyId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
 	return (
 		<Fragment>
@@ -220,15 +218,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Fragment>
 												<Typography>{okr.score}%</Typography>
 												<Slider
-													value={okr.score}
-													valueLabelDisplay='off'
+													value={okr.currentValue}
+													valueLabelDisplay='on'
+													min={okr.currentValue}
+													max={okr.targetValue}
 													marks={false}
 													step={5}
 													onChange={handleSliderChange}
 												/>
-												{loader && okr.goalKeyId === loader.id && loader.status === 'pending' && (
-													<img src={AutoSaveIcon} alt='...' />
-												)}
+												{showEditLoader &&
+													okr.goalKeyId === showEditLoader.id &&
+													showEditLoader.status === 'pending' && <img src={AutoSaveIcon} alt='...' />}
 											</Fragment>
 										) : okr.metricId === 2 ? (
 											//=== Currency
@@ -236,6 +236,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												<Typography>$</Typography>
 												<TextField
 													placeholder={'0'}
+													value={okr.currentValue}
 													onChange={(e: any) => {
 														handleFieldChange(e.target.value);
 													}}
@@ -245,7 +246,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											//=== Numbers
 											<Fragment>
 												<Typography>$</Typography>
-												<TextField placeholder={'0'} onChange={(e: any) => handleFieldChange(e.target.value)} />
+												<TextField
+													placeholder={'0'}
+													value={okr.currentValue}
+													onChange={(e: any) => handleFieldChange(e.target.value)}
+												/>
 											</Fragment>
 										) : okr.metricId === 4 ? (
 											//=== Boolean

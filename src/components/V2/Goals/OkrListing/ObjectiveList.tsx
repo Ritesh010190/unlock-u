@@ -166,7 +166,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'okr'} t={t} updateProgress={updateProgress} />
+							<OkrProgressBar
+								okr={okr}
+								type={'okr'}
+								t={t}
+								updateProgress={updateProgress}
+								showEditLoader={showEditLoader}
+							/>
 							{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 								(okr.myGoalsDetails &&
 									okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
@@ -288,7 +294,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col4'>
-											<OkrProgressBar okr={kr} type={'kr'} t={t} updateProgress={updateProgress} />
+											<OkrProgressBar
+												okr={kr}
+												type={'kr'}
+												t={t}
+												updateProgress={updateProgress}
+												showEditLoader={showEditLoader}
+											/>
 											{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 												<OkrPopperMenu
 													okr={okr}
