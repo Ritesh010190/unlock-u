@@ -23,39 +23,55 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			<Box onClick={handleToggle}>
-				<Typography>{okr.score}%</Typography>
-				<Slider
-					value={okr.score}
-					valueLabelDisplay='off'
-					//aria-label={t('MyGoalProgressSlider')}
-					marks={false}
-					step={10}
-					disabled
-					// style={{ color }}
-				/>
-				{okr.goalProgressTime && !props.isAlignment && (
-					<Typography variant='body2'>
-						Updated: {type === 'okr' ? getTime(okr.goalProgressTime) : getTime(okr.krProgressTime)}
-					</Typography>
-				)}
-			</Box>
+			{type === 'okr' ? (
+				<Box>
+					<Typography>{okr.score}%</Typography>
+					<Slider
+						value={okr.score}
+						valueLabelDisplay='off'
+						marks={false}
+						step={10}
+						disabled
+						// style={{ color }}
+					/>
+					{okr.goalProgressTime && <Typography variant='body2'>Updated: {getTime(okr.goalProgressTime)}</Typography>}
+				</Box>
+			) : (
+				<Fragment>
+					<Box onClick={handleToggle}>
+						<Typography>{okr.score}%</Typography>
+						<Slider
+							value={okr.score}
+							valueLabelDisplay='off'
+							marks={false}
+							step={10}
+							disabled
+							// style={{ color }}
+						/>
+						{okr.goalProgressTime && !props.isAlignment && (
+							<Typography variant='body2'>
+								Updated: {type === 'okr' ? getTime(okr.goalProgressTime) : getTime(okr.krProgressTime)}
+							</Typography>
+						)}
+					</Box>
 
-			<Popper
-				className='popper-menu-list'
-				open={openProgressDetail}
-				anchorEl={anchorEl}
-				placement='bottom-end'
-				transition
-			>
-				{({ TransitionProps }) => (
-					<Grow {...TransitionProps}>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Paper>{/* We will show this section on click */}</Paper>
-						</ClickAwayListener>
-					</Grow>
-				)}
-			</Popper>
+					<Popper
+						className='popper-menu-list'
+						open={openProgressDetail}
+						anchorEl={anchorEl}
+						placement='bottom-end'
+						transition
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<ClickAwayListener onClickAway={handleClose}>
+									<Paper>{/* We will show this section on click */}</Paper>
+								</ClickAwayListener>
+							</Grow>
+						)}
+					</Popper>
+				</Fragment>
+			)}
 		</Fragment>
 	);
 };
