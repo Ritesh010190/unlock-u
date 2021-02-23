@@ -11,6 +11,7 @@ import { OkrTextEdit } from './OkrTextEdit';
 import { OkrPopperMenu } from '../OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft } from '../../../../config/svg/MyGoalSvg';
+import AlertDialog from '../../../Common/Dialog';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -20,11 +21,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		snapshot,
 		okr,
 		t,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
 		updateTextValue,
 		updateName,
 		handleClickInputAway,
@@ -33,18 +29,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showEditLoader,
 		handleAddUserClick,
 		maxObjectiveId,
-		currentCycleEndDate,
 		saveChanges,
-		showSaveAndExitButton,
 		handleDeleteOkr,
 		setOpenDrawer,
 		isLocked,
 		showArchiveList,
 		keyDetailObject,
+		setObjectiveModalProps,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
+	const [krModalProps, setKrModalProps] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		id: 0,
+	});
 
 	const addNewKeyResult = (e: any, okr: any) => {
 		setIsAddClicked(true);
@@ -66,9 +68,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, []);
 
 	const deleteNewKeyResult = useCallback((okr: any, item: any) => {
-		setNewKeyList((prevList: any) => {
-			const list = [...prevList];
-			return list.filter((ele: any) => ele.id !== item.id);
+		setKrModalProps({
+			open: true,
+			type: '',
+			message: 'Are you sure you want to delete this Key Result',
+			module: '',
+			id: item.id,
 		});
 	}, []);
 
@@ -76,101 +81,117 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
 
+	const handleCloseKrModal = useCallback((event: any, type: Number) => {
+		if (type === 1) {
+			setNewKeyList((prevList: any) => {
+				const list = [...prevList];
+				return list.filter((ele: any) => ele.id !== krModalProps.id);
+			});
+		}
+		setKrModalProps({
+			open: false,
+			type: '',
+			message: '',
+			module: '',
+		});
+	}, []);
+
 	return (
-		<Box
-			ref={provided.innerRef}
-			{...provided.draggableProps}
-			{...provided.dragHandleProps}
-			className={
-				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-					? 'newly-highlighted my-obj-listing-content drafted-okr-content'
-					: 'my-obj-listing-content drafted-okr-content'
-			}
-			key={`okr${okr.goalObjectiveId}`}
-			id={`myGoal${okr.goalObjectiveId}`}
-			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
-		>
-			<Box className='my-obj-listing-inner'>
-				<Box className='okr-head'>
-					<List component='ul'>
-						<ListItem className='okr-col1 okr-drag-wrap'>
-							<Box className='okr-objective'>
-								<DragIndicator />
-								<Box>
-									{!okr.edit ? (
-										<Box className='okr-after-edit'>
-											<Tooltip title={okr.objectiveName} arrow>
-												<Typography variant='h4'>{okr.objectiveName}</Typography>
-											</Tooltip>
-										</Box>
-									) : (
-										<Fragment>
-											<OkrTextEdit
-												updateName={updateName}
-												updateTextValue={updateTextValue}
-												handleClickInputAway={handleClickInputAway}
-												okr={okr}
-												goalType={1}
-											/>
-										</Fragment>
-									)}
-								</Box>
-							</Box>
-							<Box className='okr-keys card-toggle'>
-								<OKRButton
-									className={okr.expand ? 'button-blue-kr expand' : 'button-blue-kr collapse'}
-									icon={<RightArrowIcon />}
-									text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
-									handleClick={(e) => showActionButton(e, okr, 'expand')}
-								/>
-								{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
-									<Box className='action-message-wrap'>
-										<Box className='action-message'>
-											<InfoIcon />
-											<Typography variant='body2'>Action Required</Typography>
-										</Box>
-										<Box className='draft-action-message'>
-											<InfoIcon />
-											<Typography variant='body2' className='drafted-alert'>
-												{t('savedAsDraft')}
-											</Typography>
-										</Box>
+		<Fragment>
+			<Box
+				ref={provided.innerRef}
+				{...provided.draggableProps}
+				{...provided.dragHandleProps}
+				className={
+					maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
+						: 'my-obj-listing-content drafted-okr-content'
+				}
+				key={`okr${okr.goalObjectiveId}`}
+				id={`myGoal${okr.goalObjectiveId}`}
+				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
+			>
+				<Box className='my-obj-listing-inner'>
+					<Box className='okr-head'>
+						<List component='ul'>
+							<ListItem className='okr-col1 okr-drag-wrap'>
+								<Box className='okr-objective'>
+									<DragIndicator />
+									<Box>
+										{!okr.edit ? (
+											<Box className='okr-after-edit'>
+												<Tooltip title={okr.objectiveName} arrow>
+													<Typography variant='h4'>{okr.objectiveName}</Typography>
+												</Tooltip>
+											</Box>
+										) : (
+											<Fragment>
+												<OkrTextEdit
+													updateName={updateName}
+													updateTextValue={updateTextValue}
+													handleClickInputAway={handleClickInputAway}
+													okr={okr}
+													goalType={1}
+												/>
+											</Fragment>
+										)}
 									</Box>
-								)}
-								{!showArchiveList &&
-									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-										(okr.myGoalsDetails &&
-											okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
-										<OkrFieldActions
-											handleListAction={handleListAction}
-											showGoalAndKrAttribute={showGoalAndKrAttribute}
-											showEditLoader={showEditLoader}
-											okr={okr}
-											type={1}
-										/>
+								</Box>
+								<Box className='okr-keys card-toggle'>
+									<OKRButton
+										className={okr.expand ? 'button-blue-kr expand' : 'button-blue-kr collapse'}
+										icon={<RightArrowIcon />}
+										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
+										handleClick={(e) => showActionButton(e, okr, 'expand')}
+									/>
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
+										<Box className='action-message-wrap'>
+											<Box className='action-message'>
+												<InfoIcon />
+												<Typography variant='body2'>Action Required</Typography>
+											</Box>
+											<Box className='draft-action-message'>
+												<InfoIcon />
+												<Typography variant='body2' className='drafted-alert'>
+													{t('savedAsDraft')}
+												</Typography>
+											</Box>
+										</Box>
 									)}
-							</Box>
-						</ListItem>
-						<ListItem className='okr-col2'>
-							<UserAvatarGroup
-								contributorDetails={
-									okr.contributors && okr.contributors.length
-										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
-										: []
-								}
-								addButtonClassName='add-btn'
-								avatarClassName=''
-								isButtonVisible={false}
-								max={3}
-								loginUserAvatar={okr}
-							/>
-						</ListItem>
-						<ListItem className='okr-col3'>
-							<Box className='date-settings'>
-								<Box className='calender-date'>
-									{getMonthDate(okr.dueDate)}
-									{/* commented for now */}
-									{/* <DatePicker
+									{!showArchiveList &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
+											<OkrFieldActions
+												handleListAction={handleListAction}
+												showGoalAndKrAttribute={showGoalAndKrAttribute}
+												showEditLoader={showEditLoader}
+												okr={okr}
+												type={1}
+											/>
+										)}
+								</Box>
+							</ListItem>
+							<ListItem className='okr-col2'>
+								<UserAvatarGroup
+									contributorDetails={
+										okr.contributors && okr.contributors.length
+											? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+											: []
+									}
+									addButtonClassName='add-btn'
+									avatarClassName=''
+									isButtonVisible={false}
+									max={3}
+									loginUserAvatar={okr}
+								/>
+							</ListItem>
+							<ListItem className='okr-col3'>
+								<Box className='date-settings'>
+									<Box className='calender-date'>
+										{getMonthDate(okr.dueDate)}
+										{/* commented for now */}
+										{/* <DatePicker
 										currentCycleEndDate={currentCycleEndDate}
 										value={getMonthDate(okr.dueDate)}
 										handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
@@ -190,110 +211,110 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										}
 										module='goal'
 									/> */}
+									</Box>
+									<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
-							</Box>
-						</ListItem>
-						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'okr'} t={t} />
-							{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-								(okr.myGoalsDetails &&
-									okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-								<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
-							)}
-						</ListItem>
-					</List>
-				</Box>
-				<Collapse className='okr-keys-listing' in={okr.expand}>
-					{okr.myGoalsDetails &&
-						okr.myGoalsDetails.map((kr: any) => (
-							<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
-								<Box className='my-obj-listing-inner'>
-									<List component='ul'>
-										<ListItem className='okr-col1 okr-drag-wrap'>
-											<Box className='okr-objective'>
-												<Box>
-													{!kr.edit ? (
-														<Box className='okr-after-edit'>
-															<Tooltip title={kr.keyDescription} arrow>
-																<Typography variant='h4'>{kr.keyDescription}</Typography>
-															</Tooltip>
+							</ListItem>
+							<ListItem className='okr-col4'>
+								<OkrProgressBar okr={okr} type={'okr'} t={t} />
+								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+									(okr.myGoalsDetails &&
+										okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
+									<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
+								)}
+							</ListItem>
+						</List>
+					</Box>
+					<Collapse className='okr-keys-listing' in={okr.expand}>
+						{okr.myGoalsDetails &&
+							okr.myGoalsDetails.map((kr: any) => (
+								<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
+									<Box className='my-obj-listing-inner'>
+										<List component='ul'>
+											<ListItem className='okr-col1 okr-drag-wrap'>
+												<Box className='okr-objective'>
+													<Box>
+														{!kr.edit ? (
+															<Box className='okr-after-edit'>
+																<Tooltip title={kr.keyDescription} arrow>
+																	<Typography variant='h4'>{kr.keyDescription}</Typography>
+																</Tooltip>
+															</Box>
+														) : (
+															<OkrTextEdit
+																updateName={updateName}
+																updateTextValue={updateTextValue}
+																handleClickInputAway={handleClickInputAway}
+																showEditLoader={showEditLoader}
+																okr={okr}
+																kr={kr}
+																goalType={2}
+															/>
+														)}
+													</Box>
+												</Box>
+												<Box className='okr-keys card-toggle'>
+													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													{!showArchiveList && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+														<Box className='action-message-wrap'>
+															<Box className='action-message'>
+																<InfoIcon />
+																<Typography variant='body2'>Action Required</Typography>
+															</Box>
+
+															<Box className='orphen-action-btn'>
+																<OKRButton
+																	className='button-accept'
+																	text={'Accept'}
+																	handleClick={() =>
+																		setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
+																	}
+																/>
+																<OKRButton
+																	className='button-decline'
+																	text={'Decline'}
+																	handleClick={() =>
+																		setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
+																	}
+																/>
+															</Box>
 														</Box>
 													) : (
-														<OkrTextEdit
-															updateName={updateName}
-															updateTextValue={updateTextValue}
-															handleClickInputAway={handleClickInputAway}
-															showEditLoader={showEditLoader}
-															okr={okr}
-															kr={kr}
-															goalType={2}
-														/>
+														!showArchiveList &&
+														!isLocked && (
+															<OkrFieldActions
+																handleListAction={handleListAction}
+																showGoalAndKrAttribute={showGoalAndKrAttribute}
+																showEditLoader={showEditLoader}
+																okr={okr}
+																kr={kr}
+																type={2}
+															/>
+														)
 													)}
 												</Box>
-											</Box>
-											<Box className='okr-keys card-toggle'>
-												<OKRButton className='button-gray-kr ' text={'Key Result'} />
-												{!showArchiveList && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
-													<Box className='action-message-wrap'>
-														<Box className='action-message'>
-															<InfoIcon />
-															<Typography variant='body2'>Action Required</Typography>
-														</Box>
-
-														<Box className='orphen-action-btn'>
-															<OKRButton
-																className='button-accept'
-																text={'Accept'}
-																handleClick={() =>
-																	setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
-																}
-															/>
-															<OKRButton
-																className='button-decline'
-																text={'Decline'}
-																handleClick={() =>
-																	setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
-																}
-															/>
-														</Box>
-													</Box>
-												) : (
-													!showArchiveList &&
-													!isLocked && (
-														<OkrFieldActions
-															handleListAction={handleListAction}
-															showGoalAndKrAttribute={showGoalAndKrAttribute}
-															showEditLoader={showEditLoader}
-															okr={okr}
-															kr={kr}
-															type={2}
-														/>
-													)
-												)}
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col2'>
-											<UserAvatarGroup
-												contributorDetails={
-													kr.contributors && kr.contributors.length
-														? kr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
-														: []
-												}
-												addButtonClassName='add-btn'
-												avatarClassName=''
-												isButtonVisible={false}
-												max={3}
-												handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
-												loginUserAvatar={okr}
-											/>
-										</ListItem>
-										<ListItem className='okr-col3'>
-											<Box className='date-settings'>
-												<Box className='calender-date'>
-													{getMonthDate(kr.dueDate)}
-													{/* commented for now */}
-													{/* <DatePicker
+											</ListItem>
+											<ListItem className='okr-col2'>
+												<UserAvatarGroup
+													contributorDetails={
+														kr.contributors && kr.contributors.length
+															? kr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+															: []
+													}
+													addButtonClassName='add-btn'
+													avatarClassName=''
+													isButtonVisible={false}
+													max={3}
+													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
+													loginUserAvatar={okr}
+												/>
+											</ListItem>
+											<ListItem className='okr-col3'>
+												<Box className='date-settings'>
+													<Box className='calender-date'>
+														{getMonthDate(kr.dueDate)}
+														{/* commented for now */}
+														{/* <DatePicker
 														currentCycleEndDate={currentCycleEndDate}
 														value={getMonthDate(kr.dueDate)}
 														handleDateChange={(date: any) => handleDateChange(date, okr, 'kr')}
@@ -313,102 +334,118 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														module='goal'
 													/> */}
+													</Box>
+													<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
-												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col4'>
-											<OkrProgressBar okr={kr} type={'kr'} t={t} />
-											{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
-												<OkrPopperMenu
-													okr={okr}
-													kr={kr}
-													type={4}
-													t={t}
-													handleDeleteOkr={handleDeleteOkr}
-													KRType={'WithParent'}
-													handleAcceptDeclineClick={handleAcceptDeclineClick}
-													{...props}
-												/>
-											) : (
-												<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
-											)}
-										</ListItem>
-									</List>
+											</ListItem>
+											<ListItem className='okr-col4'>
+												<OkrProgressBar okr={kr} type={'kr'} t={t} />
+												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+													<OkrPopperMenu
+														okr={okr}
+														kr={kr}
+														type={4}
+														t={t}
+														handleDeleteOkr={handleDeleteOkr}
+														KRType={'WithParent'}
+														handleAcceptDeclineClick={handleAcceptDeclineClick}
+														{...props}
+													/>
+												) : (
+													<OkrPopperMenu
+														okr={okr}
+														kr={kr}
+														type={2}
+														t={t}
+														handleDeleteOkr={handleDeleteOkr}
+														{...props}
+													/>
+												)}
+											</ListItem>
+										</List>
+									</Box>
 								</Box>
-							</Box>
-						))}
-					{newKeyList &&
-						newKeyList.length > 0 &&
-						newKeyList.map((item: any) => (
-							<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`}>
-								<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-									<TextField
-										value={item.keyDescription}
-										className='add-kr'
-										multiline
-										rows={1}
-										placeholder='Add Key Result'
-										InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-										onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
-										error={isAddClicked && !Boolean(item.keyDescription)}
+							))}
+						{newKeyList &&
+							newKeyList.length > 0 &&
+							newKeyList.map((item: any) => (
+								<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`}>
+									<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+										<TextField
+											value={item.keyDescription}
+											className='add-kr'
+											multiline
+											rows={1}
+											placeholder='Add Key Result'
+											InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+											onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+											error={isAddClicked && !Boolean(item.keyDescription)}
+										/>
+										<OKRButton
+											handleClick={() => deleteNewKeyResult(okr, item)}
+											className='delete-btn'
+											icon={<DeleteIcon />}
+										/>
+									</Box>
+								</Box>
+							))}
+						<Box className='key-result-action'>
+							{!showArchiveList && !isLocked && (
+								<Fragment>
+									<OKRButton
+										className='add-key-btn'
+										handleClick={(e: any) => addNewKeyResult(e, okr)}
+										icon={<AddIconSvg />}
+										text={'Add Key Result'}
+									/>
+								</Fragment>
+							)}
+						</Box>
+					</Collapse>
+					{okr.expand && (
+						<Box className='drafted-okr-actions'>
+							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
+								<Box>
+									<OKRButton
+										className='button-blue-text draft-btn'
+										icon={<SaveAsDraft />}
+										text={t('saveAsDraft')}
+										handleClick={(e: any) => saveChanges(e, okr, 3)}
 									/>
 									<OKRButton
-										handleClick={() => deleteNewKeyResult(okr, item)}
-										className='delete-btn'
+										handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
+										className='button-gray-text draft-delete-btn'
 										icon={<DeleteIcon />}
+										text={'Delete Draft'}
 									/>
 								</Box>
-							</Box>
-						))}
-					<Box className='key-result-action'>
-						{!showArchiveList && !isLocked && (
-							<Fragment>
-								<OKRButton
-									className='add-key-btn'
-									handleClick={(e: any) => addNewKeyResult(e, okr)}
-									icon={<AddIconSvg />}
-									text={'Add Key Result'}
-								/>
-							</Fragment>
-						)}
-					</Box>
-				</Collapse>
-				{okr.expand && (
-					<Box className='drafted-okr-actions'>
-						{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
-							<Box>
-								<OKRButton
-									className='button-blue-text draft-btn'
-									icon={<SaveAsDraft />}
-									text={t('saveAsDraft')}
-									handleClick={(e: any) => saveChanges(e, okr, 3)}
-								/>
-								<OKRButton
-									handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
-									className='button-gray-text draft-delete-btn'
-									icon={<DeleteIcon />}
-									text={'Delete Draft'}
-								/>
-							</Box>
-						)}
-						{!showArchiveList && !isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
-							<Box>
-								<OKRButton
-									className='button-blue-text'
-									text={'Cancel'}
-									handleClick={(e: any) => saveChanges(e, okr, 1)}
-								/>
-								<OKRButton
-									className='button-blue-filled'
-									text={t('saveAndExitBtn')}
-									handleClick={(e: any) => saveChanges(e, okr, 2)}
-								/>
-							</Box>
-						)}
-					</Box>
-				)}
+							)}
+							{!showArchiveList && !isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
+								<Box>
+									<OKRButton
+										className='button-blue-text'
+										text={'Cancel'}
+										handleClick={(e: any) => saveChanges(e, okr, 1)}
+									/>
+									<OKRButton
+										className='button-blue-filled'
+										text={t('saveAndExitBtn')}
+										handleClick={(e: any) => saveChanges(e, okr, 2)}
+									/>
+								</Box>
+							)}
+						</Box>
+					)}
+				</Box>
 			</Box>
-		</Box>
+			{krModalProps.open && (
+				<AlertDialog
+					module={krModalProps.module ? krModalProps.module : 'goals'}
+					message={krModalProps.message}
+					handleCloseModal={handleCloseKrModal}
+					modalOpen={krModalProps.open}
+				/>
+			)}
+		</Fragment>
 	);
 };

@@ -106,7 +106,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		fetchOkr(true);
-	}, [cycleId, selectedYear]);
+	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {

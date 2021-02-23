@@ -990,6 +990,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	keyDetailObject={keyDetailObject}
+																	setObjectiveModalProps={setObjectiveModalProps}
 																	{...props}
 																/>
 															)}
