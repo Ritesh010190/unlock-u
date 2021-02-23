@@ -58,21 +58,22 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		goalDetail,
 	} = props;
 	const contributorObject = {
-		employeeId: 0,
+		employeeId: Enums.ZERO,
 		designation: '',
 		firstName: '',
 		lastName: '',
 		fullName: '',
 		imagePath: '',
-		krStatusId: 1,
+		krStatusId: Enums.ONE,
 		krStatusName: 'Pending',
-		assignmentTypeId: 1,
+		assignmentTypeId: Enums.ONE,
+		goalStatusId: Enums.TWO,
 		keyResult: keyData?.keyDescription || keyAttribute?.keyDescription || '',
-		score: 0,
+		score: Enums.ZERO,
 		startDate: keyData.startDate || keyAttribute?.startDate,
 		dueDate: keyData.dueDate || keyAttribute?.dueDate,
-		currentValue: 0,
-		targetValue: 0,
+		currentValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
 		message: '',
 		metricName: '',
 		currencyName: '',
@@ -616,7 +617,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												handleClick={(event: any) => handleMetric(event, item)}
 												icon={<Component />}
 												text={item.description}
-												disabled={item.isDisabled}
+												disabled={goalDetail?.actionType === 'editKR' ? true : item.isDisabled}
 											/>
 										);
 									})}

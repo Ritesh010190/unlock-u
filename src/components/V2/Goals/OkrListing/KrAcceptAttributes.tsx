@@ -5,7 +5,7 @@ import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 import './style.scss';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose, okr, loader, isAcceptKRFormUpdated, setIsAcceptKRFormUpdated, kr, KRType } = props;
+	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType } = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
@@ -44,7 +44,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close', orphanKRData)}
 				hideDefaultButton={false}
 				loader={loader}
-				isSaveButtonDisabled={!isAcceptKRFormUpdated ? true : false}
+				isSaveButtonDisabled={false}
 			/>
 		</Fragment>
 	);

@@ -139,6 +139,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			}
 		}
 	};
+	const validateAddContributorForm = (formData: any) => {
+		console.log(formData);
+		return true;
+	};
 	const onHandleSaveClick = (event: any) => {
 		const datesDifferenceInDays = moment(new Date(krContributorDetail.startDate || new Date())).isAfter(
 			new Date(krContributorDetail.dueDate || new Date()),
@@ -150,8 +154,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				helperText: t('startDateDueDateError'),
 			});
 		} else {
-			setKRAttrDateError(defaultKRDateError);
-			onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+			if (validateAddContributorForm(krContributorDetail)) {
+				setKRAttrDateError(defaultKRDateError);
+				onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+			}
 		}
 	};
 

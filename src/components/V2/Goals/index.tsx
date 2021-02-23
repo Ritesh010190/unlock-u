@@ -60,24 +60,26 @@ export const Goals: React.FC<any> = (props) => {
 
 	const keyDetailObject = {
 		id: createUUID(),
-		goalKeyId: 0,
+		goalKeyId: Enums.ZERO,
 		keyDescription: '',
-		score: 0,
+		score: Enums.ZERO,
 		startDate: formatDate(new Date()),
 		dueDate: formatDate(currentCycleEndDate),
-		importedType: 0,
-		importedId: 0,
-		progress: 0,
-		source: 0,
+		importedType: Enums.ZERO,
+		importedId: Enums.ZERO,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
 		contributors: [],
-		metricId: 0,
-		currencyId: 0,
-		currentValue: 0,
-		targetValue: 0,
-		assignmentTypeId: 0,
+		metricId: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		currentValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		assignmentTypeId: Enums.TWO,
+		krStatusId: Enums.TWO,
+		goalStatusId: Enums.TWO,
 	};
 	const goalDetailObject = {
-		goalObjectiveId: 0,
+		goalObjectiveId: Enums.ZERO,
 		employeeId,
 		year,
 		isPrivate: false,
@@ -86,11 +88,11 @@ export const Goals: React.FC<any> = (props) => {
 		objectiveCycleId: currentCycleId,
 		startDate: formatDate(new Date()),
 		endDate: formatDate(currentCycleEndDate),
-		progress: 0,
-		source: 0,
-		sequence: 0,
-		goalStatusId: 0,
-		goalTypeId: 0,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		sequence: Enums.ZERO,
+		goalStatusId: Enums.TWO,
+		goalTypeId: Enums.TWO,
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
@@ -106,6 +108,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		fetchOkr(true);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear]);
 
 	useEffect(() => {
@@ -344,7 +347,7 @@ export const Goals: React.FC<any> = (props) => {
 		filterGoalList();
 	};
 
-	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
+	/*const updatedContributorsDetail = (contributors: any, standAlone: any) => {
 		const updatedData =
 			contributors && contributors.length
 				? contributors.map((contributor: any) => {
@@ -356,7 +359,7 @@ export const Goals: React.FC<any> = (props) => {
 				  })
 				: [];
 		return updatedData;
-	};
+	};*/
 
 	const setDefaultData = (data: any, masterData: any, type: Number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
@@ -388,14 +391,14 @@ export const Goals: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters, assignmentTypes } = okrMasterData || [];
+		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
+		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
-			item.contributors = updatedContributorsDetail(item.contributors, standAlone);
+			// item.contributors = updatedContributorsDetail(item.contributors, standAlone);
 			return item;
 		});
 		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
