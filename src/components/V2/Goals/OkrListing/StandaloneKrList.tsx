@@ -33,11 +33,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		updateTextValue,
 		handleClickInputAway,
 		updateName,
+		isLocked,
 		t,
 	} = props;
 
-	const handleAcceptDeclineClick = (open: Boolean, okr: any, type: String) => {
-		setOpenDrawer({ open, okr, type });
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
+		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
 
 	return (
@@ -89,17 +90,21 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											<OKRButton
 												className='button-accept'
 												text={'Accept'}
-												handleClick={() => setOpenDrawer({ open: true, okr, type: 'accept' })}
+												handleClick={() =>
+													setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })
+												}
 											/>
 											<OKRButton
 												className='button-decline'
 												text={'Decline'}
-												handleClick={() => setOpenDrawer({ open: true, okr, type: 'decline' })}
+												handleClick={() =>
+													setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
+												}
 											/>
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && !isLocked && (
 									<OkrFieldActions
 										handleListAction={handleListAction}
 										showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -165,6 +170,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								type={3}
 								t={t}
 								handleDeleteOkr={handleDeleteOkr}
+								KRType={'Standalone'}
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
 								{...props}
 							/>

@@ -12,7 +12,17 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, year, currentCycleId, listOkrSuccess, scrollTo } = props;
+	const {
+		showAddGoalForm,
+		listOkrResult,
+		t,
+		year,
+		currentCycleId,
+		listOkrSuccess,
+		scrollTo,
+		isLocked,
+		showArchiveList,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -96,7 +106,7 @@ export const PageHeader: React.FC<any> = (props) => {
 			{listOkrSuccess === 'success' && (
 				<Fragment>
 					<Box className='content-header-left'>
-						{!currentUser && (
+						{!currentUser && !showArchiveList && (
 							<Fragment>
 								<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
 								<Typography>
@@ -118,7 +128,7 @@ export const PageHeader: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
+						{!isLocked && !currentUser && isCurrentCycle() && (
 							<Button
 								className={open ? 'add-btn active' : 'add-btn'}
 								color='primary'
@@ -128,6 +138,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								<AddIconSvg />
 							</Button>
 						)}
+
 						<GoalsActionItem
 							open={open}
 							anchorEl={anchorEl}
@@ -136,6 +147,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							showAddGoalForm={showAddGoalForm}
 							scrollTo={scrollTo}
 						/>
+
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
