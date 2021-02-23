@@ -32,8 +32,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
-		alert(newValue);
-		props.updateKrProgress(okr.goalKeyId, newValue, currentYear);
+		props.updateProgress(okr.goalKeyId, newValue, currentYear);
+	};
+
+	const handleFieldChange = (newValue: any) => {
+		console.log('newValue handleFieldChange ===>', newValue);
+		props.updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
 	return (
 		<Fragment>
@@ -60,7 +64,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				//standalone Case
 				<Fragment>
 					<Box onClick={handleToggle} onMouseEnter={() => setShowTime(false)} onMouseLeave={() => setShowTime(true)}>
-						<Typography>{t('notYetUpdated')}</Typography>
+						<Typography>{t('notYetAccepted')}</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -82,7 +86,36 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
-									<Paper>{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}</Paper>
+									<Paper>
+										<Typography>{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}</Typography>
+										{okr.metricId === 1 ? (
+											//=== Percentage
+											<Fragment>
+												<Typography>Current {okr.currentValue}%</Typography>
+												<Typography>Target {okr.targetValue}%</Typography>
+											</Fragment>
+										) : okr.metricId === 2 ? (
+											//=== Currency
+											<Fragment>
+												<Typography>Current ${okr.currentValue}</Typography>
+												<Typography>Target ${okr.targetValue}</Typography>
+											</Fragment>
+										) : okr.metricId === 3 ? (
+											//=== Numbers
+											<Fragment>
+												<Typography>Current #{okr.currentValue}</Typography>
+												<Typography>Target #{okr.targetValue}</Typography>
+											</Fragment>
+										) : okr.metricId === 4 ? (
+											//=== Boolean
+											<></>
+										) : okr.metricId === 5 ? (
+											//=== No Unit
+											<></>
+										) : (
+											<></>
+										)}
+									</Paper>
 								</ClickAwayListener>
 							</Grow>
 						)}
@@ -201,13 +234,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											//=== Currency
 											<Fragment>
 												<Typography>$</Typography>
-												<TextField placeholder={'0'} />
+												<TextField
+													placeholder={'0'}
+													onChange={(e: any) => {
+														handleFieldChange(e.target.value);
+													}}
+												/>
 											</Fragment>
 										) : okr.metricId === 3 ? (
 											//=== Numbers
 											<Fragment>
 												<Typography>$</Typography>
-												<TextField placeholder={'0'} />
+												<TextField placeholder={'0'} onChange={(e: any) => handleFieldChange(e.target.value)} />
 											</Fragment>
 										) : okr.metricId === 4 ? (
 											//=== Boolean

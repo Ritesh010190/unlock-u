@@ -164,7 +164,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'kr'} t={t} updateKrProgress={() => {}} />
+							<OkrProgressBar okr={okr} type={'kr'} t={t} updateProgress={() => {}} />
 							<OkrPopperMenu
 								okr={okr}
 								type={3}

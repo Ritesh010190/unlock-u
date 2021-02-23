@@ -505,20 +505,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateKrProgress = async (goalKeyId: number, value: number, year: number) => {
+	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
 		if (value) {
 			setShowEditLoader({ status: 'pending', id: goalKeyId });
 			const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 			const resp = await props.updateKrProgressValue(data);
 			if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-				// const updatedList = myGoalList.map((item: any) => {
-				// 	if (item.goalKeyId === goalKeyId) {
-				// 		item.score = 0;
-				// 	}
-				// 	return item;
-				// });
-
-				// setMyGoalList(updatedList);
 				setShowEditLoader({ status: '', id: 0 });
 			} else {
 				setShowEditLoader({ status: '', id: 0 });
@@ -944,7 +936,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
 																showEditLoader={showEditLoader}
 																t={t}
-																updateKrProgress={updateKrProgress}
+																updateProgress={updateProgress}
 																handleAddUserClick={handleAddUserClick}
 																maxObjectiveId={props.maxObjectiveId}
 																addNewKeyResult={addNewKeyResult}
