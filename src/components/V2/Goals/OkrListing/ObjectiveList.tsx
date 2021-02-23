@@ -10,7 +10,7 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
 import { OkrPopperMenu } from '../OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
-import { SaveAsDraft } from '../../../../config/svg/MyGoalSvg';
+import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 
 export const ObjectiveList: React.FC<any> = (props) => {
@@ -81,7 +81,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
 
-	const handleCloseKrModal = useCallback((event: any, type: Number) => {
+	const handleCloseKrModal = (event: any, type: Number) => {
+		console.log(krModalProps);
 		if (type === 1) {
 			setNewKeyList((prevList: any) => {
 				const list = [...prevList];
@@ -94,7 +95,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			message: '',
 			module: '',
 		});
-	}, []);
+	};
 
 	return (
 		<Fragment>
@@ -369,25 +370,35 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{newKeyList &&
 							newKeyList.length > 0 &&
 							newKeyList.map((item: any) => (
-								<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`}>
-									<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-										<TextField
-											value={item.keyDescription}
-											className='add-kr'
-											multiline
-											rows={1}
-											placeholder='Add Key Result'
-											InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-											onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
-											error={isAddClicked && !Boolean(item.keyDescription)}
-										/>
+								<Fragment>
+									<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`}>
+										<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+											<TextField
+												value={item.keyDescription}
+												className='add-kr'
+												multiline
+												rows={1}
+												placeholder='Add Key Result'
+												InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+												onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+												error={isAddClicked && !Boolean(item.keyDescription)}
+											/>
+											<OKRButton
+												handleClick={() => deleteNewKeyResult(okr, item)}
+												className='delete-btn'
+												icon={<DeleteIcon />}
+											/>
+										</Box>
+									</Box>
+									<Box className='okr-field-actions'>
 										<OKRButton
-											handleClick={() => deleteNewKeyResult(okr, item)}
-											className='delete-btn'
-											icon={<DeleteIcon />}
+											title={t('KrAttributeText')}
+											className='settings-btn'
+											handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1)}
+											icon={<SettingsIcon />}
 										/>
 									</Box>
-								</Box>
+								</Fragment>
 							))}
 						<Box className='key-result-action'>
 							{!showArchiveList && !isLocked && (

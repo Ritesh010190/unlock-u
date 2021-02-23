@@ -107,7 +107,14 @@ export const Goals: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
+		props.getOkrMasterData();
+		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
+		return () => {
+			setShowAddGoal(false);
+			clearAllFilter();
+			setGoalDetail({});
+		};
 	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
@@ -450,6 +457,7 @@ export const Goals: React.FC<any> = (props) => {
 		setShowArchiveList(show);
 	};
 
+	console.log(showAddGoal, showArchiveList, props.listOkrResult);
 	return (
 		<Fragment>
 			<PageHeader

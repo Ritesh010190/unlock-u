@@ -541,12 +541,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any) => {
+	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
 		showAddGoalForm(false);
 		if (type === 1) {
 			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
 		} else {
-			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
+			setGoalDetail({ actionType: key === 1 ? 'addNewKr' : 'editKR', okr, kr, showAttributeDrawer: true });
 		}
 	};
 
