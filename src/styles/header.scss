@@ -170,6 +170,17 @@ body {
 					justify-content: center;
 					a {
 						line-height: 1;
+						&:before {
+							content: '';
+							position: absolute;
+							top: 50%;
+							left: 50%;
+							margin-left: -10px;
+							margin-top: -10px;
+							width: 25px;
+							height: 25px;
+							z-index: 99;
+						}
 					}
 					svg {
 						width: 1.1em;
@@ -245,6 +256,8 @@ body {
 					animation-timing-function: linear;*/
 					object {
 						display: block;
+						position: relative;
+						z-index: -9;
 					}
 					svg {
 						display: none;

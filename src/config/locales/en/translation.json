@@ -599,5 +599,9 @@
 	"notYetUpdated": "Not yet updated",
 	"clickToUpdateProgress": "Click to update progress",
 	"wantsContribution": "{{name}} wants your contribution to achieve her goal.",
-	"notSubmitted": "Not yet submitted"
+	"notSubmitted": "Not yet submitted",
+	"objectiveNameError": "Objective Name is empty.",
+	"keyResultError": "Key Result is empty.",
+	"currentValueError": "Current value is not set.",
+	"targetValueError": "Target value is not set."
 }
