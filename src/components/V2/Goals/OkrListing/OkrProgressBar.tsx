@@ -241,6 +241,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 														handleFieldChange(e.target.value);
 													}}
 												/>
+												<Typography>Current ${okr.currentValue}</Typography>
+												<Typography>Target ${okr.targetValue}</Typography>
 											</Fragment>
 										) : okr.metricId === 3 ? (
 											//=== Numbers
@@ -251,6 +253,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 													value={okr.currentValue}
 													onChange={(e: any) => handleFieldChange(e.target.value)}
 												/>
+												<Typography>Current ${okr.currentValue}</Typography>
+												<Typography>Target ${okr.targetValue}</Typography>
 											</Fragment>
 										) : okr.metricId === 4 ? (
 											//=== Boolean
