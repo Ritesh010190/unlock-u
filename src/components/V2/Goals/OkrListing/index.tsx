@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -759,7 +759,24 @@ export const OkrListing: React.FC<any> = (props) => {
 			setArchiveMyGoalList(updatedList);
 		}
 	};
-
+	const scrollList = (e: any) => {
+		//let element = document.getElementById('obj-header');
+		let wrappercontainer = document.getElementById('wrap-container');
+		wrappercontainer?.classList.remove('sticky-obj-shadow');
+		let objelement = document.getElementById('obj-header');
+		let topPos = objelement?.offsetTop;
+		topPos = topPos ? topPos - 70 : 0;
+		if (window.pageYOffset > topPos) {
+			objelement?.classList.add('sticky');
+			wrappercontainer?.classList.add('sticky-obj-shadow');
+		} else {
+			objelement?.classList.remove('sticky');
+			wrappercontainer?.classList.remove('sticky-obj-shadow');
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollList);
+	});
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -802,7 +819,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			<Box className='my-obj-title'>
+			<Box className='my-obj-title' id='obj-header'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
@@ -895,6 +912,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						showArchiveList={showArchiveList}
 						expandCollapseAll={expandCollapseAll}
 						isExpandAll={isExpandAll}
+						showAddGoal={showAddGoal}
 					/>
 
 					<DragDropContext onDragEnd={onDragEnd}>
@@ -1032,7 +1050,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				<Box className='welcome-content'>
 					{showAddGoal ? (
 						<Fragment>
-							<OkrListingHead />
+							<OkrListingHead showAddGoal={showAddGoal} />
 							<NoListFound t={t} showSkeleton={true} />
 						</Fragment>
 					) : currentUser ? (

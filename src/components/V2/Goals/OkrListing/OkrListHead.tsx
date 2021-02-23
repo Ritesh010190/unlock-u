@@ -1,14 +1,38 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { SortIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import './style.scss';
 
 export const OkrListingHead: React.FC<any> = (props) => {
-	const { sortingColumn, sortOrder, sortGoalList, showArchiveList, expandCollapseAll, isExpandAll } = props;
+	const {
+		sortingColumn,
+		sortOrder,
+		sortGoalList,
+		showArchiveList,
+		expandCollapseAll,
+		isExpandAll,
+		showAddGoal,
+	} = props;
+	const scrollListHeader = (e: any) => {
+		let objelements = document.getElementById('obj-header');
+		let listobjelement = document.getElementById('list-header');
+		let listtopPos = listobjelement?.offsetTop;
+		listtopPos = listtopPos ? listtopPos - 148 : 0;
+		if (window.pageYOffset > listtopPos) {
+			listobjelement?.classList.add('sticky-list-head');
+			//objelements?.classList.add('list-head-active');
+		} else {
+			listobjelement?.classList.remove('sticky-list-head');
+			//objelements?.classList.remove('list-head-active');
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollListHeader);
+	});
 	return (
 		<Fragment>
-			<Box className='okr-listing-top-wrap'>
+			<Box className={`okr-listing-top-wrap ${props.showAddGoal ? 'create-form-display' : ''}`} id='list-header'>
 				<Box className='okr-listing-header'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>

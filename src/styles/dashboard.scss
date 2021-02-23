@@ -19,7 +19,7 @@ $csspieheight: 50px;
 .okr-progress-area {
 	@include flex;
 	align-items: center;
-	padding-bottom: 2em;
+	padding-bottom: 0.8em;
 
 	.donut-chart-dashboard {
 		max-width: 12.5em;

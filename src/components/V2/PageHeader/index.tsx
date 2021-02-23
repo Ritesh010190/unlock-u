@@ -100,36 +100,6 @@ export const PageHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
-	/*const [scrolled, setScrolled] = useState<Boolean>(false);
-	const handleScroll = () => {
-		const offset = window.pageYOffset;
-		if (offset > 0) {
-			setScrolled(true);
-		} else {
-			setScrolled(false);
-		}
-	};
-	useEffect(() => {
-		window.addEventListener('scroll', handleScroll);
-	});
-	let x = ['content-header'];
-	if (scrolled) {
-		x.push('scrolled');
-	}
-	const scrollList = (e: any) => {
-		let element = document.getElementById('goal-header');
-		let objelement = document.getElementById('myObjective');
-		let topPos = objelement?.offsetTop;
-		topPos = topPos ? topPos - 105 : 0;
-		if (window.pageYOffset > topPos) {
-			element?.classList.add('sticky');
-		} else {
-			element?.classList.remove('sticky');
-		}
-	};
-	useEffect(() => {
-		window.addEventListener('scroll', scrollList);
-	});*/
 
 	return (
 		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between' id='goal-header'>
