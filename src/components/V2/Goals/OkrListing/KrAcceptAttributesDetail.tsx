@@ -32,8 +32,10 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		krAttrDateError,
 		setKRAttrDateError,
 		setIsAcceptKRFormUpdated,
+		KRType,
+		kr,
 	} = props;
-	const keyData = clone(okr);
+	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
@@ -108,6 +110,26 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
 				<form className='okr-attributes-form kr-accept-attributes-form' noValidate autoComplete='off'>
+					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
+						<Box className='kr-field-row'>
+							<TextField
+								className='kr-text-field'
+								value={orphanKRData?.objectiveName}
+								onChange={(event: any) => {
+									const { value } = event.target;
+									setOrphanKRData({ ...orphanKRData, objectiveName: value });
+									setIsAcceptKRFormUpdated(true);
+								}}
+								multiline
+								rows={2}
+								label='Objective'
+								InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
+								fullWidth
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
 					<Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
@@ -302,115 +324,119 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='kr-field-row add-objective-dropdown'>
-						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
-						<List
-							component='ul'
-							aria-label='Device settings'
-							className='add-objective-select'
-							onClick={handleClickListItem}
-						>
-							{selectedGoalData === null ? (
-								<ListItem className='choose-txt'>
-									<Typography variant='body1'>{'Choose an Objective to add this Key Result...'}</Typography>
-								</ListItem>
-							) : (
-								<ListItem aria-haspopup='true' className='add-objective-select-list'>
-									<Box className='kr-add-objective-left'>
-										<Box className='obj-head-title'>
-											<Typography variant='h4'>{selectedGoalData?.objectiveName || ''}</Typography>
+					{KRType === 'Standalone' ? (
+						<Box className='kr-field-row add-objective-dropdown'>
+							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
+							<List
+								component='ul'
+								aria-label='Device settings'
+								className='add-objective-select'
+								onClick={handleClickListItem}
+							>
+								{selectedGoalData === null ? (
+									<ListItem className='choose-txt'>
+										<Typography variant='body1'>{'Choose an Objective to add this Key Result...'}</Typography>
+									</ListItem>
+								) : (
+									<ListItem aria-haspopup='true' className='add-objective-select-list'>
+										<Box className='kr-add-objective-left'>
+											<Box className='obj-head-title'>
+												<Typography variant='h4'>{selectedGoalData?.objectiveName || ''}</Typography>
+											</Box>
+											<Box className='kr-short-info'>
+												<OKRButton
+													className='btn-grey-border'
+													text={`${
+														selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
+													} Key Result`}
+												/>
+												<Typography variant='body2'>
+													{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
+												</Typography>
+											</Box>
 										</Box>
-										<Box className='kr-short-info'>
+										<Box className='kr-add-objective-right'>
+											<ListItemAvatar>
+												<UserAvatarGroup
+													contributorDetails={
+														selectedGoalData.contributors && selectedGoalData.contributors.length
+															? selectedGoalData.contributors.filter(
+																	(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
+															  )
+															: []
+													}
+													avatarClassName='contributor-people-img'
+													isButtonVisible={false}
+													isButtonDisable={true}
+													avatarGroupClassName='contributor-user-avatar'
+													loginUserAvatar={selectedGoalData}
+													max={3}
+												/>
+											</ListItemAvatar>
+										</Box>
+									</ListItem>
+								)}
+							</List>
+							<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+								<MenuItem className='kr-add-objective kr-add-existing-objective'>
+									<MenuList className='kr-add-objective-wrap-list'>
+										{filterGoal &&
+											filterGoal.map((item: any, index: any) => (
+												<MenuItem
+													className=''
+													key={item}
+													selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
+													onClick={(event: any) => handleMenuItemClick(event, item)}
+												>
+													<Box className='kr-add-objective-left'>
+														<Box className='obj-head-title'>
+															<Typography variant='h4'>{item.objectiveName}</Typography>
+														</Box>
+														<Box className='kr-short-info'>
+															<OKRButton
+																className='btn-grey-border'
+																text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+															/>
+															<Typography variant='body2'>
+																{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
+															</Typography>
+														</Box>
+													</Box>
+													<Box className='kr-add-objective-right'>
+														<ListItemAvatar>
+															<UserAvatarGroup
+																contributorDetails={item.contributors}
+																avatarClassName='contributor-people-img'
+																isButtonVisible={false}
+																isButtonDisable={true}
+																avatarGroupClassName='contributor-user-avatar'
+																loginUserAvatar={item}
+																max={3}
+															/>
+														</ListItemAvatar>
+													</Box>
+												</MenuItem>
+											))}
+									</MenuList>
+									<MenuList>
+										<MenuItem disabled className='create-new-object select-create-new-object'>
 											<OKRButton
-												className='btn-grey-border'
-												text={`${
-													selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
-												} Key Result`}
+												className='create-obj-btn'
+												icon={<AddIconSvg />}
+												text={'Create New Objective to associate with.'}
+												title={'Align with Goal or Create new'}
 											/>
-											<Typography variant='body2'>
-												{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
-											</Typography>
-										</Box>
-									</Box>
-									<Box className='kr-add-objective-right'>
-										<ListItemAvatar>
-											<UserAvatarGroup
-												contributorDetails={
-													selectedGoalData.contributors && selectedGoalData.contributors.length
-														? selectedGoalData.contributors.filter(
-																(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
-														  )
-														: []
-												}
-												avatarClassName='contributor-people-img'
-												isButtonVisible={false}
-												isButtonDisable={true}
-												avatarGroupClassName='contributor-user-avatar'
-												loginUserAvatar={selectedGoalData}
-												max={3}
-											/>
-										</ListItemAvatar>
-									</Box>
-								</ListItem>
-							)}
-						</List>
-						<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
-							<MenuItem className='kr-add-objective kr-add-existing-objective'>
-								<MenuList className='kr-add-objective-wrap-list'>
-									{filterGoal &&
-										filterGoal.map((item: any, index: any) => (
-											<MenuItem
-												className=''
-												key={item}
-												selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
-												onClick={(event: any) => handleMenuItemClick(event, item)}
-											>
-												<Box className='kr-add-objective-left'>
-													<Box className='obj-head-title'>
-														<Typography variant='h4'>{item.objectiveName}</Typography>
-													</Box>
-													<Box className='kr-short-info'>
-														<OKRButton
-															className='btn-grey-border'
-															text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
-														/>
-														<Typography variant='body2'>
-															{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
-														</Typography>
-													</Box>
-												</Box>
-												<Box className='kr-add-objective-right'>
-													<ListItemAvatar>
-														<UserAvatarGroup
-															contributorDetails={item.contributors}
-															avatarClassName='contributor-people-img'
-															isButtonVisible={false}
-															isButtonDisable={true}
-															avatarGroupClassName='contributor-user-avatar'
-															loginUserAvatar={item}
-															max={3}
-														/>
-													</ListItemAvatar>
-												</Box>
-											</MenuItem>
-										))}
-								</MenuList>
-								<MenuList>
-									<MenuItem disabled className='create-new-object select-create-new-object'>
-										<OKRButton
-											className='create-obj-btn'
-											icon={<AddIconSvg />}
-											text={'Create New Objective to associate with.'}
-											title={'Align with Goal or Create new'}
-										/>
-									</MenuItem>
-								</MenuList>
-							</MenuItem>
-						</Menu>
-						<Typography variant='body1' className='add-objective-short-des'>
-							If you are not sure leave it as is.
-						</Typography>
-					</Box>
+										</MenuItem>
+									</MenuList>
+								</MenuItem>
+							</Menu>
+							<Typography variant='body1' className='add-objective-short-des'>
+								If you are not sure leave it as is.
+							</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 				</form>
 			</Box>
 		</Box>

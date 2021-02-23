@@ -14,6 +14,7 @@ import {
 	formatDate,
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import clone from 'clone';
 import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
@@ -27,6 +28,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
+	const [myArchiveGoalList, setArchiveMyGoalList] = useState<any>([]);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
 	const [filterCondition, setFilterCondition] = useState<any>({
@@ -43,6 +45,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -169,33 +172,35 @@ export const Goals: React.FC<any> = (props) => {
 	const updateExpandOption = (isExpand: boolean) => {
 		const objective = getLocalStorageItem('currentKey');
 		removeLocalStorageItem('currentKey');
-		let goalList =
-			props.listOkrResult.myGoalOkrResponses &&
-			props.listOkrResult.myGoalOkrResponses.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails
-					? item.myGoalsDetails.map((subItem: any) => ({
-							...subItem,
-							noOfContributor: subItem.contributors.length + 1,
-					  }))
-					: [];
+		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
+		const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
+		setArchiveMyGoalList(allArchiveData);
+		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
+		let goalList = allObjectiveData.map((item: any) => {
+			item.myGoalsDetails = item.myGoalsDetails
+				? item.myGoalsDetails.map((subItem: any) => ({
+						...subItem,
+						noOfContributor: subItem.contributors.length + 1,
+				  }))
+				: [];
 
-				if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
+			if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
+				item.expand = true;
+			} else {
+				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
 				} else {
-					if (objective && parseInt(objective) === item.goalObjectiveId) {
-						item.expand = true;
-					} else {
-						item.expand = isExpand;
-					}
+					item.expand = isExpand;
 				}
-				item.noOfContributor = item.contributors.length + 1;
-				let { okrProgress } = getOkrProgressDetails({
-					value: item.score,
-					dueDate: item.dueDate,
-				});
-				item.okrProgress = okrProgress;
-				return item;
+			}
+			item.noOfContributor = item.contributors.length + 1;
+			let { okrProgress } = getOkrProgressDetails({
+				value: item.score,
+				dueDate: item.dueDate,
 			});
+			item.okrProgress = okrProgress;
+			return item;
+		});
 		setOriginalGoalList(goalList);
 
 		return goalList;
@@ -437,6 +442,10 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
+	const showHideArchiveList = (show: boolean) => {
+		setShowArchiveList(show);
+	};
+
 	return (
 		<Fragment>
 			<PageHeader
@@ -447,12 +456,14 @@ export const Goals: React.FC<any> = (props) => {
 				year={year}
 				currentCycleId={currentCycleId}
 				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+				showArchiveList={showArchiveList}
 			/>
-
 			<Box className='wrapper-container'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+					props.listOkrResult.myGoalOkrResponses.length > 0 &&
+					!showArchiveList &&
+					!currentUser && (
 						<Dashboard
 							{...props}
 							listOkrResult={dashboardDetails}
@@ -492,6 +503,9 @@ export const Goals: React.FC<any> = (props) => {
 						goalDetailObject={goalDetailObject}
 						setGoalDetail={setGoalDetail}
 						goalDetail={goalDetail}
+						myArchiveGoalList={myArchiveGoalList}
+						showArchiveList={showArchiveList}
+						showHideArchiveList={showHideArchiveList}
 					/>
 				</Box>
 			</Box>
