@@ -457,7 +457,6 @@ export const Goals: React.FC<any> = (props) => {
 		setShowArchiveList(show);
 	};
 
-	console.log(showAddGoal, showArchiveList, props.listOkrResult);
 	return (
 		<Fragment>
 			<PageHeader

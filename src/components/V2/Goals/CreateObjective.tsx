@@ -72,7 +72,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setGoalsAttribute(okr);
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
-			console.log(showAttributeDrawer, actionType, okr);
 			setObjectiveDetail(okr);
 			setShowKr(true);
 		}

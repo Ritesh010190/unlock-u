@@ -322,7 +322,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		} else {
 			const selectedGoal = clone(selectedGoalDetail);
-			console.log(selectedGoal, keyData);
 			setLoader(true);
 			setSelectedGoalDetail(null);
 			// setOpenObjDrawer(false);
@@ -1002,6 +1001,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setObjectiveModalProps={setObjectiveModalProps}
 																	goalDetail={goalDetail}
 																	setGoalDetail={setGoalDetail}
+																	showApiMsgs={showApiMsgs}
 																	{...props}
 																/>
 															)}
