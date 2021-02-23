@@ -595,5 +595,9 @@
 	"blankValueText": "Please enter value",
 	"draft": "Draft",
 	"savedAsDraft": "Saved as Draft",
-	"archive":"Archive"
+	"archive": "Archive",
+	"objectiveNameError": "Objective Name is empty.",
+	"keyResultError": "Key Result is empty.",
+	"currentValueError": "Current value is not set.",
+	"targetValueError": "Target value is not set."
 }

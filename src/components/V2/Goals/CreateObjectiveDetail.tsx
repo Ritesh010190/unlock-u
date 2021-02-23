@@ -29,6 +29,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		year,
 		resetKeyAttributeById,
 		formSubmit,
+		goalFormError,
 	} = props;
 
 	const isDisabled = () => {
@@ -52,6 +53,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							value={objectiveDetail?.objectiveName}
 							onChange={handleObjectiveNameChange}
 							multiline
+							error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
+							helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 							rows={2}
 							placeholder={t('TypeObjectiveName')}
 							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
@@ -115,6 +118,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							keyData={item}
 							deleteAddedKR={deleteAddedKR}
 							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
+							goalFormError={goalFormError}
 							{...props}
 						/>
 					))
