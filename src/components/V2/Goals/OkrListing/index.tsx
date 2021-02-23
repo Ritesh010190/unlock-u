@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useRef, useEffect, useState } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -841,6 +841,22 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	//Select OKR Type
+	const [okrType, setOkrType] = useState<string>('0');
+	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
+
+	const handleOkrTypeChange = (event: any) => {
+		setOkrType(event.target.value);
+	};
+
+	const handleOkrTypeClose = () => {
+		setOpenOkrType(false);
+	};
+
+	const handleOkrTypeOpen = () => {
+		setOpenOkrType(true);
+	};
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -889,9 +905,33 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
 						<Fragment>
 							<Box className='obj-title-wrap'>
-								<Typography variant='h3' className='home-title'>
-									{showArchiveList ? t('archive') : t('myGoals')}
-								</Typography>
+								<Select
+									className='okr-type-select'
+									displayEmpty={true}
+									value={okrType}
+									open={openOkrType}
+									onClose={handleOkrTypeClose}
+									onOpen={handleOkrTypeOpen}
+									onChange={handleOkrTypeChange}
+									MenuProps={{
+										anchorOrigin: {
+											vertical: 'bottom',
+											horizontal: 'left',
+										},
+										transformOrigin: {
+											vertical: 'top',
+											horizontal: 'left',
+										},
+										PopoverClasses: { paper: 'okr-default-dropdown' },
+										getContentAnchorEl: null,
+									}}
+								>
+									<MenuItem value={0}>{t('myGoals')}</MenuItem>
+									<MenuItem value={1}>{t('archive')}</MenuItem>
+								</Select>
+								{/* <Typography variant='h3' className='home-title'>
+                                {showArchiveList ? t('archive') : t('myGoals')}
+                            </Typography> */}
 
 								{!showAddGoal && (
 									<Box className='goal-okr-filter'>

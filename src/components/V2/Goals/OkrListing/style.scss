@@ -580,6 +580,22 @@
 	.add-btn {
 		opacity: 0;
 	}
+	.okr-type-select {
+		padding: 0;
+		border: none;
+		&:before,
+		&:after {
+			display: none;
+		}
+		.MuiSelect-root {
+			font-size: $heading3textSize;
+			font-weight: $fontWeightMed;
+			line-height: $lineHeightH3;
+			&:focus {
+				background-color: transparent;
+			}
+		}
+	}
 }
 
 .kr-accept-attributes-form {
