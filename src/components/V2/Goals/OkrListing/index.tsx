@@ -661,7 +661,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		data.objectiveCycleId = currentCycleId;
 
 		if (saveType === 2 || saveType === 3) {
-			saveAndEditObjectiveAndKr(data, saveType, false);
+			if (data.myGoalsDetails && data.myGoalsDetails.length > 0) {
+				saveAndEditObjectiveAndKr(data, saveType, false);
+			} else {
+				showApiMsgs(t('atLeast1KrMsg'), 'error');
+			}
 		} else if (saveType === 1) {
 			const newList = [...myGoalList];
 			const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);

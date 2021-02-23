@@ -94,7 +94,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setKrModalProps({
 			open: true,
 			type: '',
-			message: 'Are you sure you want to delete this Key Result',
+			message: t('deleteKeyResultConfirmation'),
 			module: '',
 			id: item.id,
 		});
@@ -117,6 +117,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			message: '',
 			module: '',
 		});
+	};
+
+	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
+		if (newKeyList && newKeyList.length > 0) {
+			const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newKeyList] };
+			saveChanges(event, updatedDetails, saveType);
+		} else {
+			saveChanges(event, okr, saveType);
+		}
 	};
 
 	return (
@@ -463,7 +472,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<OKRButton
 										className='button-blue-filled'
 										text={t('saveAndExitBtn')}
-										handleClick={(e: any) => saveChanges(e, okr, 2)}
+										handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 									/>
 								</Box>
 							)}
