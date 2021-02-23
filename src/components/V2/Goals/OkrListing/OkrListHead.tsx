@@ -14,7 +14,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						<ListItem className='okr-col1'>
 							<Box className='expand-all'>
 								<Box
-									className='expand-all-inner'
+									className={isExpandAll ? 'expand-all-inner collapse-active' : 'expand-all-inner'}
 									onClick={() => {
 										showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
 									}}
