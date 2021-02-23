@@ -399,7 +399,7 @@ export const Goals: React.FC<any> = (props) => {
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
-			// item.contributors = updatedContributorsDetail(item.contributors, standAlone);
+			item.contributors = objectiveDetail?.isPrivate ? [] : item.contributors;
 			return item;
 		});
 		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');

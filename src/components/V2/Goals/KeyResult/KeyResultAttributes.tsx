@@ -548,6 +548,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setCustomStyle(true);
 		}
 	};
+	const checkObjectiveIsPrivate = () => {
+		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
+			return true;
+		}
+		if (objectiveDetail?.isPrivate) {
+			return true;
+		}
+		return false;
+	};
 
 	return (
 		<Fragment>
@@ -722,80 +731,84 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								)}
 							</Box>
 
-							<Box
-								className={
-									hideDefaultButton || addContributorOpen
-										? 'kr-assign-contributor add-contributor-open'
-										: 'kr-assign-contributor'
-								}
-							>
-								<Box className='assign-contributor-label'>
-									<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
-									<Box style={{ textAlign: 'right' }}>
-										{contributorDetails && contributorDetails.length > 0 && (
-											<OKRButton
-												className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
-												disabled={hideDefaultButton}
-												icon={<RightArrowIcon />}
-												text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-												handleClick={onHandleShowAllContributors}
-											/>
-										)}
+							{checkObjectiveIsPrivate() ? (
+								<></>
+							) : (
+								<Box
+									className={
+										hideDefaultButton || addContributorOpen
+											? 'kr-assign-contributor add-contributor-open'
+											: 'kr-assign-contributor'
+									}
+								>
+									<Box className='assign-contributor-label'>
+										<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										<Box style={{ textAlign: 'right' }}>
+											{contributorDetails && contributorDetails.length > 0 && (
+												<OKRButton
+													className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+													disabled={hideDefaultButton}
+													icon={<RightArrowIcon />}
+													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													handleClick={onHandleShowAllContributors}
+												/>
+											)}
+										</Box>
 									</Box>
-								</Box>
 
-								<UserAvatarGroup
-									contributorDetails={contributorDetails}
-									handleAddUserClick={onHandleAddUserClick}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={true}
-									isButtonDisable={isButtonDisable}
-								/>
-								{addContributorOpen ? (
-									<SearchUserPopover
-										{...props}
-										addContributorAnchorEl={addContributorAnchorEl}
-										addContributorOpen={addContributorOpen}
-										setAddContributorOpen={setAddContributorOpen}
-										setAddContributorAnchorEl={setAddContributorAnchorEl}
-										isCustomStyle={customStyle}
-										onSelectedUser={onSelectedUser}
-										handleSearchUserInputChange={handleSearchUserInputChange}
-									/>
-								) : (
-									<></>
-								)}
-								{hideDefaultButton ? (
-									<AddContributorDetail
-										{...props}
-										t={props.t}
-										keyData={keyData}
-										keyAttribute={keyAttribute}
-										durationCycleDetail={durationCycleDetail}
-										objectiveStartDate={objectiveStartDate}
-										objectiveEndDate={objectiveEndDate}
-										selectedContributorDetails={selectedContributorDetails}
-										onHandleCancelClick={onHandleCancelClick}
-										onSaveContributorDetailClick={onSaveContributorDetailClick}
-										getCurrencyIcon={getCurrencyIcon}
-									/>
-								) : (
-									<></>
-								)}
-								{isListEnabled && (
-									<KrContributorList
-										{...props}
+									<UserAvatarGroup
 										contributorDetails={contributorDetails}
-										keyAttribute={keyAttribute}
-										keyData={keyData}
-										objectiveEndDate={objectiveEndDate}
-										getCurrencyIcon={getCurrencyIcon}
-										onDeleteContributor={onDeleteContributor}
-										t={props.t}
+										handleAddUserClick={onHandleAddUserClick}
+										addButtonClassName='add-btn'
+										avatarClassName=''
+										isButtonVisible={true}
+										isButtonDisable={isButtonDisable}
 									/>
-								)}
-							</Box>
+									{addContributorOpen ? (
+										<SearchUserPopover
+											{...props}
+											addContributorAnchorEl={addContributorAnchorEl}
+											addContributorOpen={addContributorOpen}
+											setAddContributorOpen={setAddContributorOpen}
+											setAddContributorAnchorEl={setAddContributorAnchorEl}
+											isCustomStyle={customStyle}
+											onSelectedUser={onSelectedUser}
+											handleSearchUserInputChange={handleSearchUserInputChange}
+										/>
+									) : (
+										<></>
+									)}
+									{hideDefaultButton ? (
+										<AddContributorDetail
+											{...props}
+											t={props.t}
+											keyData={keyData}
+											keyAttribute={keyAttribute}
+											durationCycleDetail={durationCycleDetail}
+											objectiveStartDate={objectiveStartDate}
+											objectiveEndDate={objectiveEndDate}
+											selectedContributorDetails={selectedContributorDetails}
+											onHandleCancelClick={onHandleCancelClick}
+											onSaveContributorDetailClick={onSaveContributorDetailClick}
+											getCurrencyIcon={getCurrencyIcon}
+										/>
+									) : (
+										<></>
+									)}
+									{isListEnabled && (
+										<KrContributorList
+											{...props}
+											contributorDetails={contributorDetails}
+											keyAttribute={keyAttribute}
+											keyData={keyData}
+											objectiveEndDate={objectiveEndDate}
+											getCurrencyIcon={getCurrencyIcon}
+											onDeleteContributor={onDeleteContributor}
+											t={props.t}
+										/>
+									)}
+								</Box>
+							)}
 						</form>
 					</Box>
 				</Box>
