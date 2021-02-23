@@ -75,6 +75,12 @@
 				}
 				svg {
 					margin-right: 0.3em;
+					@include transition-rotate;
+				}
+			}
+			&.collapse-active {
+				svg {
+					@include transform(rotate(90deg));
 				}
 			}
 		}
