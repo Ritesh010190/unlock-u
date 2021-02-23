@@ -486,7 +486,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAddContributorOpen(false);
 			setHideDefaultButton(true);
 			setIsButtonDisable(true);
-			setHideDefaultButton(true);
 			setIsListEnabled((prev) => !prev);
 		}
 	};
@@ -618,7 +617,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												handleClick={(event: any) => handleMetric(event, item)}
 												icon={<Component />}
 												text={item.description}
-												disabled={goalDetail?.actionType === 'editKR' ? true : item.isDisabled}
+												disabled={
+													goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
+														? true
+														: item.isDisabled
+												}
 											/>
 										);
 									})}
@@ -721,13 +724,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<Box className='assign-contributor-label'>
 									<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 									<Box style={{ textAlign: 'right' }}>
-										<OKRButton
-											className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
-											disabled={hideDefaultButton}
-											icon={<RightArrowIcon />}
-											text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-											handleClick={onHandleShowAllContributors}
-										/>
+										{contributorDetails && contributorDetails.length > 0 && (
+											<OKRButton
+												className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+												disabled={hideDefaultButton}
+												icon={<RightArrowIcon />}
+												text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+												handleClick={onHandleShowAllContributors}
+											/>
+										)}
 									</Box>
 								</Box>
 
