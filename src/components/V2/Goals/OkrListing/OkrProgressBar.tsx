@@ -20,8 +20,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenProgressDetail(anchorEl ? false : true);
+		if (okr.metricId !== 5) {
+			setAnchorEl(anchorEl ? null : e.currentTarget);
+			setOpenProgressDetail(anchorEl ? false : true);
+		}
 	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
@@ -181,24 +183,26 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						) : okr.metricId === 5 ? (
 							//=== No Unit
 							<Fragment>
-								<Typography>{okr.score}%</Typography>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
-									value={okr.score}
+									value={0}
 									valueLabelDisplay='off'
 									marks={false}
 									step={10}
 									disabled
 								/>
+								<Typography variant='body2'>No unit</Typography>
 							</Fragment>
 						) : (
 							<></>
 						)}
 
-						<Typography variant='body2'>
-							{showTime ? <Typography>Updated {getTime(okr.krProgressTime)}</Typography> : t('clickToUpdateProgress')}
-						</Typography>
+						{okr.metricId !== 5 && (
+							<Typography variant='body2'>
+								{showTime ? <Typography>Updated {getTime(okr.krProgressTime)}</Typography> : t('clickToUpdateProgress')}
+							</Typography>
+						)}
 					</Box>
 
 					<Popper
