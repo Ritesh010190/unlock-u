@@ -1,5 +1,5 @@
-import React, { Fragment, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import React, { Fragment, useCallback, useState } from 'react';
+import { Box, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -23,7 +23,6 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { OKRButton } from '../../../Common/OKRButton';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -103,17 +102,31 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 
 	const showActionButton = (e: any, goal: any, key: any) => {
-		const updatedList = myGoalList.map((item: any) => {
-			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item[key]) {
-					item[key] = false;
-				} else {
-					item[key] = true;
+		if (!showArchiveList) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					if (item[key]) {
+						item[key] = false;
+					} else {
+						item[key] = true;
+					}
 				}
-			}
-			return item;
-		});
-		setMyGoalList(updatedList);
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else {
+			const updatedList = myArchiveGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					if (item[key]) {
+						item[key] = false;
+					} else {
+						item[key] = true;
+					}
+				}
+				return item;
+			});
+			setArchiveMyGoalList(updatedList);
+		}
 	};
 
 	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
@@ -658,7 +671,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
-
+		data.goalStatusId = Enums.GOAL_STATUS_ARCHIVE;
 		if (saveType === 2 || saveType === 3) {
 			if (data.myGoalsDetails && data.myGoalsDetails.length > 0) {
 				saveAndEditObjectiveAndKr(data, saveType, false);
@@ -757,6 +770,44 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	//Select OKR Type
+	const [okrType, setOkrType] = useState<string>('0');
+	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
+
+	const handleOkrTypeChange = (event: any) => {
+		setOkrType(event.target.value);
+	};
+
+	const handleOkrTypeClose = () => {
+		setOpenOkrType(false);
+	};
+
+	const handleOkrTypeOpen = () => {
+		setOpenOkrType(true);
+	};
+
+	const getFilter = () => (
+		<GoalOkrFilter
+			{...props}
+			t={t}
+			filterCondition={filterCondition}
+			clearAllFilter={props.clearAllFilter}
+			uncheckFilterCondition={props.uncheckFilterCondition}
+			filterList={props.filterList}
+		/>
+	);
+
+	const getListHeader = () => (
+		<OkrListingHead
+			sortGoalList={props.sortGoalList}
+			sortingColumn={props.sortingColumn}
+			sortOrder={props.sortOrder}
+			showArchiveList={showArchiveList}
+			expandCollapseAll={expandCollapseAll}
+			isExpandAll={isExpandAll}
+		/>
+	);
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -804,20 +855,52 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
 						<Fragment>
-							<Typography variant='h3' className='home-title'>
+							<Select
+								className='okr-type-select'
+								displayEmpty={true}
+								value={showArchiveList ? 1 : 0}
+								open={openOkrType}
+								onClose={handleOkrTypeClose}
+								onOpen={handleOkrTypeOpen}
+								onChange={handleOkrTypeChange}
+								MenuProps={{
+									anchorOrigin: {
+										vertical: 'bottom',
+										horizontal: 'left',
+									},
+									transformOrigin: {
+										vertical: 'top',
+										horizontal: 'left',
+									},
+									PopoverClasses: { paper: 'okr-default-dropdown' },
+									getContentAnchorEl: null,
+								}}
+							>
+								<MenuItem
+									value={0}
+									onClick={() => {
+										setIsExpandAll(false);
+										showHideArchiveList(0);
+									}}
+								>
+									{t('myGoals')}
+								</MenuItem>
+								<MenuItem
+									value={1}
+									onClick={() => {
+										setIsExpandAll(false);
+										showHideArchiveList(1);
+									}}
+								>
+									{t('archive')}
+								</MenuItem>
+							</Select>
+							{/* <Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
-							</Typography>
-
+							</Typography> */}
 							{!showAddGoal && (
 								<Box className='goal-okr-filter'>
-									<GoalOkrFilter
-										{...props}
-										t={t}
-										filterCondition={filterCondition}
-										clearAllFilter={props.clearAllFilter}
-										uncheckFilterCondition={props.uncheckFilterCondition}
-										filterList={props.filterList}
-									/>
+									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
 							)}
 						</Fragment>
@@ -878,15 +961,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead
-						sortGoalList={props.sortGoalList}
-						sortingColumn={props.sortingColumn}
-						sortOrder={props.sortOrder}
-						showArchiveList={showArchiveList}
-						expandCollapseAll={expandCollapseAll}
-						isExpandAll={isExpandAll}
-					/>
-
+					{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : !showArchiveList && getListHeader()}
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
