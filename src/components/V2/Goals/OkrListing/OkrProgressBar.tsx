@@ -362,17 +362,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											//=== No Unit
 											<Box className='percentage-progress-bar'>
 												<Typography>{okr.score}%</Typography>
-												<Slider
-													aria-label={t('MyGoalProgressSlider')}
-													style={{ color }}
-													value={okr.currentValue}
-													min={0}
-													max={100}
-													valueLabelDisplay='off'
-													marks={false}
-													step={10}
-													onChange={handleSliderChange}
-												/>
+												<Box className='no-unit-progress'>
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														style={{ color }}
+														value={okr.currentValue}
+														min={0}
+														max={100}
+														valueLabelDisplay='off'
+														marks={false}
+														step={10}
+														onChange={handleSliderChange}
+													/>
+												</Box>
 
 												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 													<Box className='progress-save-loader'>
