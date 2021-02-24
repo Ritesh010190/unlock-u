@@ -1082,9 +1082,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							{(provided: any) => (
 								<div ref={provided.innerRef} {...provided.droppableProps}>
 									<Box className='my-obj-listing'>
-										{showArchiveList &&
-											myArchiveGoalList &&
-											myArchiveGoalList.length > 0 &&
+										{showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0 ? (
 											myArchiveGoalList.map((okr: any, index: number) => (
 												<Draggable
 													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
@@ -1125,7 +1123,10 @@ export const OkrListing: React.FC<any> = (props) => {
 														</Fragment>
 													)}
 												</Draggable>
-											))}
+											))
+										) : (
+											<Fragment>{showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+										)}
 										{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
 											myGoalList.map((okr: any, index: number) => (
 												<Draggable
@@ -1200,9 +1201,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												</Draggable>
 											))
 										) : (
-											<Fragment>
-												<NoListFound t={t} showSkeleton={false} />
-											</Fragment>
+											<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
 										)}
 									</Box>
 								</div>
