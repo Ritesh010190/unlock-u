@@ -1,5 +1,15 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Box, ClickAwayListener, Grow, Paper, Popper, Slider, TextField, Typography } from '@material-ui/core';
+import {
+	Box,
+	ClickAwayListener,
+	Grow,
+	InputAdornment,
+	Paper,
+	Popper,
+	Slider,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import './style.scss';
 import { getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
@@ -77,7 +87,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{!showTime && <Typography variant='body2'>{t('clickToUpdateProgress')}</Typography>}
 					</Box>
 					<Popper
-						className='popper-menu-list'
+						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
@@ -206,7 +216,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 
 					<Popper
-						className='popper-menu-list'
+						className='popper-menu-list popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
@@ -216,10 +226,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
 									<Paper>
-										<Typography>Update Progress</Typography>
+										<Typography className='popper-progress-title'>Update Progress</Typography>
 										{okr.metricId === 1 ? (
 											//=== Percentage
-											<Fragment>
+											<Box className='percentage-progress-bar'>
 												<Typography>{okr.score}%</Typography>
 												<Slider
 													value={okr.currentValue}
@@ -230,35 +240,51 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 													step={5}
 													onChange={handleSliderChange}
 												/>
-												{showEditLoader &&
-													okr.goalKeyId === showEditLoader.id &&
-													showEditLoader.status === 'pending' && <img src={AutoSaveIcon} alt='...' />}
-											</Fragment>
+												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+													<Box className='progress-save-loader'>
+														<img src={AutoSaveIcon} alt='...' />
+													</Box>
+												)}
+											</Box>
 										) : okr.metricId === 2 ? (
 											//=== Currency
 											<Fragment>
-												<Typography>$</Typography>
-												<TextField
-													placeholder={'0'}
-													value={okr.currentValue}
-													onChange={(e: any) => {
-														handleFieldChange(e.target.value);
-													}}
-												/>
-												<Typography>Current ${okr.currentValue}</Typography>
-												<Typography>Target ${okr.targetValue}</Typography>
+												<Box className='currency-updated-field'>
+													<TextField
+														placeholder={'0'}
+														value={okr.currentValue}
+														onChange={(e: any) => {
+															handleFieldChange(e.target.value);
+														}}
+														InputProps={{
+															startAdornment: <InputAdornment position='start'>$</InputAdornment>,
+														}}
+													/>
+													<Box className='current-traget-value'>
+														<Typography>
+															{okr.currentValue} to {okr.targetValue}
+														</Typography>
+													</Box>
+												</Box>
 											</Fragment>
 										) : okr.metricId === 3 ? (
 											//=== Numbers
 											<Fragment>
-												<Typography>$</Typography>
-												<TextField
-													placeholder={'0'}
-													value={okr.currentValue}
-													onChange={(e: any) => handleFieldChange(e.target.value)}
-												/>
-												<Typography>Current ${okr.currentValue}</Typography>
-												<Typography>Target ${okr.targetValue}</Typography>
+												<Box className='currency-updated-field'>
+													<TextField
+														placeholder={'0'}
+														value={okr.currentValue}
+														onChange={(e: any) => handleFieldChange(e.target.value)}
+														InputProps={{
+															startAdornment: <InputAdornment position='start'>#</InputAdornment>,
+														}}
+													/>
+													<Box className='current-traget-value'>
+														<Typography>
+															{okr.currentValue} to {okr.targetValue}
+														</Typography>
+													</Box>
+												</Box>
 											</Fragment>
 										) : okr.metricId === 4 ? (
 											//=== Boolean

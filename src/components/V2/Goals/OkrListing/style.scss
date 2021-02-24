@@ -770,3 +770,64 @@
 		}
 	}
 }
+.popper-menu-list.popper-progress-bar {
+	margin-right: 0px;
+	padding: 10px 10px 20px 10px;
+	border-radius: 6px;
+	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+	background-color: #fff;
+	min-width: 270px;
+	.MuiPaper-elevation1 {
+		box-shadow: none;
+		border-radius: 0px;
+	}
+	.popper-progress-title {
+		margin-bottom: 25px;
+	}
+	.currency-updated-field {
+		display: flex;
+
+		position: relative;
+		.MuiInputAdornment-positionStart {
+			position: absolute;
+			left: 0;
+		}
+		.MuiTextField-root {
+			width: 100%;
+			.MuiInputBase-root {
+				border-bottom: 2px solid #a1abb9;
+				&::before,
+				&::after {
+					display: none;
+				}
+			}
+			&:hover {
+				.MuiInputBase-root {
+					border-bottom: 2px solid $color1;
+				}
+				.MuiInputAdornment-positionStart {
+					.MuiTypography-root {
+						color: $color1;
+					}
+				}
+			}
+		}
+		.current-traget-value {
+			position: absolute;
+			right: 0;
+			top: 8px;
+			.MuiTypography-root {
+				font-size: 14px;
+				color: $color3Light2;
+			}
+		}
+	}
+	.percentage-progress-bar {
+		position: relative;
+		.progress-save-loader {
+			position: absolute;
+			left: 0;
+			bottom: -10px;
+		}
+	}
+}
