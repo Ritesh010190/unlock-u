@@ -48,7 +48,7 @@ const FeedbackMenu = (props) => {
 		<Fragment>
 			{alignment ? (
 				<Icon
-					className='card-menu-icon'
+					className='kebab-icon'
 					ref={anchorRef}
 					aria-controls={open ? 'menu-list-grow' : undefined}
 					aria-haspopup='true'
@@ -58,7 +58,7 @@ const FeedbackMenu = (props) => {
 				</Icon>
 			) : (
 				<IconButton
-					className='card-menu-icon'
+					className='kebab-icon'
 					ref={anchorRef}
 					aria-controls={open ? 'menu-list-grow' : undefined}
 					aria-haspopup='true'

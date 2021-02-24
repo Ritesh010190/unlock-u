@@ -1819,6 +1819,24 @@ body {
 			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
 		}
 	}
+	.kebab-icon {
+		width: 30px;
+		height: 30px;
+		@include flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: -0.25em;
+		@include border-radius(100%);
+		cursor: pointer;
+		&:hover {
+			background-color: rgba(0, 0, 0, 0.04);
+		}
+		svg {
+			path {
+				stroke: none;
+			}
+		}
+	}
 }
 .default-dialog {
 	z-index: 9991 !important;
