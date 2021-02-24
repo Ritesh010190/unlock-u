@@ -2,13 +2,17 @@ import React, { Fragment, useRef, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
+	FormControlLabel,
+	Grid,
 	Grow,
 	InputAdornment,
 	Paper,
 	Popper,
 	Slider,
+	Switch,
 	TextField,
 	Typography,
+	withStyles,
 } from '@material-ui/core';
 import './style.scss';
 import { getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../../../config/utils';
@@ -54,6 +58,39 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
+	const AntSwitch = withStyles((theme) => ({
+		root: {
+			width: 28,
+			height: 16,
+			padding: 0,
+			display: 'flex',
+		},
+		switchBase: {
+			padding: 2,
+			color: theme.palette.grey[500],
+			'&$checked': {
+				transform: 'translateX(12px)',
+				color: theme.palette.common.white,
+				'& + $track': {
+					opacity: 1,
+					backgroundColor: theme.palette.primary.main,
+					borderColor: theme.palette.primary.main,
+				},
+			},
+		},
+		thumb: {
+			width: 12,
+			height: 12,
+			boxShadow: 'none',
+		},
+		track: {
+			border: `1px solid ${theme.palette.grey[500]}`,
+			borderRadius: 16 / 2,
+			opacity: 1,
+			backgroundColor: theme.palette.common.white,
+		},
+		checked: {},
+	}))(Switch);
 	return (
 		<Fragment>
 			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
@@ -62,7 +99,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
 				</Box>
 			) : type === 'okr' ? (
-				<Box>
+				<Box className='obj-progress'>
 					<Typography>{okr.score}%</Typography>
 					<Slider
 						aria-label={t('MyGoalProgressSlider')}
@@ -78,7 +115,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case
 				<Fragment>
-					<Box onClick={handleToggle} onMouseEnter={() => setShowTime(false)} onMouseLeave={() => setShowTime(true)}>
+					<Box
+						className='obj-progress'
+						onClick={handleToggle}
+						onMouseEnter={() => setShowTime(false)}
+						onMouseLeave={() => setShowTime(true)}
+					>
 						<Typography>{t('notYetAccepted')}</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
@@ -219,7 +261,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 						{/* {okr.metricId !== 5 && ( */}
 						<Typography variant='body2'>
-							{showTime ? <Typography>Updated {getTime(okr.krProgressTime)}</Typography> : t('clickToUpdateProgress')}
+							{showTime ? (
+								<Typography variant='body2'>Updated {getTime(okr.krProgressTime)}</Typography>
+							) : (
+								t('clickToUpdateProgress')
+							)}
 						</Typography>
 						{/* )} */}
 					</Box>
@@ -298,10 +344,23 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											</Fragment>
 										) : okr.metricId === 4 ? (
 											//=== Boolean
-											<></>
+											<Box className='boolean-popover-bar'>
+												<Typography component='div' className='boolean-matric'>
+													<Grid component='label' container alignItems='center' spacing={1}>
+														<Grid item>Not Achived</Grid>
+														<Grid item>
+															<AntSwitch />
+														</Grid>
+														<Grid item>Achived</Grid>
+													</Grid>
+												</Typography>
+												<Box className='progress-save-loader'>
+													<img src={AutoSaveIcon} alt='...' />
+												</Box>
+											</Box>
 										) : okr.metricId === 5 ? (
 											//=== No Unit
-											<Fragment>
+											<Box className='percentage-progress-bar'>
 												<Typography>{okr.score}%</Typography>
 												<Slider
 													aria-label={t('MyGoalProgressSlider')}
@@ -314,10 +373,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 													step={10}
 													onChange={handleSliderChange}
 												/>
-												{showEditLoader &&
-													okr.goalKeyId === showEditLoader.id &&
-													showEditLoader.status === 'pending' && <img src={AutoSaveIcon} alt='...' />}
-											</Fragment>
+
+												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+													<Box className='progress-save-loader'>
+														<img src={AutoSaveIcon} alt='...' />
+													</Box>
+												)}
+											</Box>
 										) : (
 											<></>
 										)}
