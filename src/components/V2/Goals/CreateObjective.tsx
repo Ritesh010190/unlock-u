@@ -372,39 +372,26 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 	};
 
-	const validateAddContributorForm = (formData: any) => {
+	const validateAddContributorForm = (formData: any, type: Number) => {
+		setSnackbarProps({});
 		if (!formData.objectiveName) {
-			setGoalFormError({
-				error: t('objectiveNameError'),
-				helperText: t('objectiveNameError'),
-				type: 'objectiveName',
-			});
+			setSnackbarProps({ show: true, message: t('objectiveNameError'), variant: 'error' });
 			return false;
 		} else if (formData.objectiveName.trim() === '') {
-			setGoalFormError({
-				error: t('objectiveNameError'),
-				helperText: t('objectiveNameError'),
-				type: 'objectiveName',
-			});
+			setSnackbarProps({ show: true, message: t('objectiveNameError'), variant: 'error' });
 			return false;
 		}
-		// if (formData.myGoalsDetails.length > 1) {
-		// 	if (!formData.keyResult) {
-		// 		setGoalFormError({
-		// 			error: t('keyResultError'),
-		// 			helperText: t('keyResultError'),
-		// 			type: 'keyDescription',
-		// 		});
-		// 		return false;
-		// 	} else if (formData.keyResult.trim() === '') {
-		// 		setGoalFormError({
-		// 			error: t('keyResultError'),
-		// 			helperText: t('keyResultError'),
-		// 			type: 'keyDescription',
-		// 		});
-		// 		return false;
-		// 	}
-		// }
+		if (type !== 3) {
+			if (formData?.myGoalsDetails && formData?.myGoalsDetails?.length) {
+				const data = formData.myGoalsDetails.filter(
+					(item: any) => item.keyDescription && item.keyDescription.trim() !== ''
+				);
+				if (data && data.length === 0) {
+					setSnackbarProps({ show: true, message: t('keyResultError'), variant: 'error' });
+					return false;
+				}
+			}
+		}
 		return true;
 	};
 	/**
@@ -416,7 +403,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		 *  type = 2 === Save & Exit
 		 *  type = 3 === Save as Draft
 		 */
-		if (validateAddContributorForm(objectiveDetail)) {
+		if (validateAddContributorForm(objectiveDetail, type)) {
+			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
 			const response = saveAndEditObjectiveAndKr(objectiveDetail, type, true);
 			if (response === 'success') {

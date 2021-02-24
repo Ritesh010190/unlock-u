@@ -552,7 +552,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 				const updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
-						item.score = progressionScore;//Math.round(progressionScore);
+						item.score = Math.round(progressionScore);
 					}
 					return item;
 				});
