@@ -107,9 +107,15 @@ export const Goals: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
+		props.getOkrMasterData();
+		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cycleId, selectedYear]);
+		return () => {
+			setShowAddGoal(false);
+			clearAllFilter();
+			setGoalDetail({});
+		};
+	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
