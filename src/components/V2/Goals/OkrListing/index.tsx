@@ -867,11 +867,15 @@ export const OkrListing: React.FC<any> = (props) => {
 		let objelement = document.getElementById('obj-header');
 		let topPos = objelement?.offsetTop;
 		topPos = topPos ? topPos - 70 : 0;
-		if (window.pageYOffset > topPos) {
-			objelement?.classList.add('sticky');
-			wrappercontainer?.classList.add('sticky-obj-shadow');
+		if (topPos > 58) {
+			if (window.pageYOffset > topPos) {
+				objelement?.classList.add('sticky');
+				wrappercontainer?.classList.add('sticky-obj-shadow');
+			} else {
+				objelement?.classList.remove('sticky');
+				wrappercontainer?.classList.remove('sticky-obj-shadow');
+			}
 		} else {
-			objelement?.classList.remove('sticky');
 			wrappercontainer?.classList.remove('sticky-obj-shadow');
 		}
 	};

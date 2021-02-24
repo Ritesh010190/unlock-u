@@ -991,6 +991,9 @@
 		.MuiInputAdornment-positionStart {
 			position: absolute;
 			left: 0;
+			svg {
+				max-width: 15px;
+			}
 		}
 		.MuiTextField-root {
 			width: 100%;
