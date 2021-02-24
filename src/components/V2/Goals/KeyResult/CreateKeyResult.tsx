@@ -38,6 +38,7 @@ interface CreateKeyResultProps {
 	updateKrAttributes: (item: any) => any;
 	setGoalDetail?: any;
 	goalFormError?: any;
+	fetchOkr: () => void;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -120,7 +121,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			: true;
 	};
 	const validateAddKRForm = (formData: any) => {
-		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
+		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			// if (!formData.currentValue) {
 			// 	setKRAttrDateError({
 			// 		error: t('currentValueError'),
@@ -129,7 +130,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			// 	});
 			// 	return false;
 			// }
-			if (!formData.targetValue) {
+			if (!formData?.targetValue) {
 				setKRAttrDateError({
 					error: t('targetValueError'),
 					helperText: t('targetValueError'),
@@ -167,6 +168,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							setGoalDetail({});
+							props.fetchOkr();
 						}
 						setKRAttrDateError(defaultKRDateError);
 						setOpenDrawer(false);
