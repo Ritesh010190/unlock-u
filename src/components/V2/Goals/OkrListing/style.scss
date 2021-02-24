@@ -836,6 +836,18 @@
 	background-color: $backgroundColor1;
 	min-width: 270px;
 	min-height: 102px;
+	&:before {
+		content: '';
+		width: 0px;
+		height: 0px;
+		border-left: 10px solid transparent;
+		border-right: 10px solid transparent;
+		border-bottom: 10px solid $backgroundColor1;
+		position: absolute;
+		top: -10px;
+		left: 50%;
+		margin-left: -11px;
+	}
 	.MuiPaper-elevation1 {
 		box-shadow: none;
 		border-radius: 0px;
@@ -899,18 +911,7 @@
 	.boolean-popover-bar {
 		padding-bottom: 20px;
 	}
-	&:before {
-		content: '';
-		width: 0px;
-		height: 0px;
-		border-left: 10px solid transparent;
-		border-right: 10px solid transparent;
-		border-bottom: 10px solid #ffffff;
-		position: absolute;
-		top: -10px;
-		left: 50%;
-		margin-left: -11px;
-	}
+
 	.boolean-matric {
 		.MuiSwitch-track {
 			border: none;
@@ -989,9 +990,9 @@
 			height: 6px;
 			top: 4px;
 			width: 1px;
-			background-color: rgba(161, 171, 185, 0.5);
+			background-color: $color2Light1;
 			&.MuiSlider-markActive {
-				background-color: rgba(161, 171, 185, 0.5);
+				background-color: $color2Light1;
 				opacity: 1;
 			}
 		}
