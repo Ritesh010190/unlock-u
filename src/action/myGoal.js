@@ -24,6 +24,7 @@ import {
 	updateGoalAttributesApi,
 	updateKrAttributesApi,
 	acceptKrApi,
+	updateKrProgressValueApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -428,5 +429,11 @@ export const updateKrAttributes = (data) => {
 export const acceptKr = (data) => {
 	return () => {
 		return acceptKrApi(data);
+	};
+};
+
+export const updateKrProgressValue = (data) => {
+	return () => {
+		return updateKrProgressValueApi(data);
 	};
 };

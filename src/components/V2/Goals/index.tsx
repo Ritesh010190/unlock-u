@@ -239,7 +239,6 @@ export const Goals: React.FC<any> = (props) => {
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
 		let topPos = element?.offsetTop;
-		console.log(topPos);
 		topPos = topPos ? topPos - 50 : 0;
 		if (element) {
 			setTimeout(function () {
