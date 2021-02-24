@@ -54,6 +54,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
 
+	const handleSwitchChange = (event: any) => {
+		alert(event.target.checked);
+		setProgressValue(event.target.checked);
+		updateProgress(okr.goalKeyId, event.target.checked, currentYear);
+	};
 	const handleFieldChange = (newValue: any) => {
 		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId, newValue, currentYear);
@@ -244,6 +249,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						) : okr.metricId === 5 ? (
 							//=== No Unit
 							<Fragment>
+								<Typography>{okr.score}%</Typography>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
@@ -347,9 +353,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Box className='boolean-popover-bar'>
 												<Typography component='div' className='boolean-matric'>
 													<Grid component='label' container alignItems='center' spacing={1}>
-														<Grid item>Not Achived</Grid>
+														<Grid item>Not Achived {progressValue}</Grid>
 														<Grid item>
-															<AntSwitch />
+															<AntSwitch checked={progressValue ? true : false} onChange={handleSwitchChange} />
 														</Grid>
 														<Grid item>Achived</Grid>
 													</Grid>
