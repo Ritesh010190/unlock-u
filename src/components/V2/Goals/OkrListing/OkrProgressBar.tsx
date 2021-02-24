@@ -94,7 +94,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-				<Box>
+				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
 				</Box>
@@ -116,7 +116,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				//standalone Case
 				<Fragment>
 					<Box
-						className='obj-progress'
+						className='kr-progress'
 						onClick={handleToggle}
 						onMouseEnter={() => setShowTime(false)}
 						onMouseLeave={() => setShowTime(true)}
@@ -184,7 +184,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<Fragment>
-					<Box onClick={handleToggle} onMouseEnter={() => setShowTime(false)} onMouseLeave={() => setShowTime(true)}>
+					<Box
+						className='kr-progress'
+						onClick={handleToggle}
+						onMouseEnter={() => setShowTime(false)}
+						onMouseLeave={() => setShowTime(true)}
+					>
 						{okr.metricId === 1 ? (
 							//=== Percentage
 							<Fragment>
@@ -193,7 +198,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -207,7 +212,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -235,7 +240,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -248,7 +253,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -271,7 +276,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 
 					<Popper
-						className='popper-menu-list popper-progress-bar'
+						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
