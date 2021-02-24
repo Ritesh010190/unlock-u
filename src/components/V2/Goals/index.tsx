@@ -373,7 +373,7 @@ export const Goals: React.FC<any> = (props) => {
 			data.goalStatusId = goalStatusId;
 		}
 
-		if (type === Enums.TWO) {
+		if (type === Enums.TWO && data.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			data.goalStatusId = type;
 		}
 
@@ -411,6 +411,7 @@ export const Goals: React.FC<any> = (props) => {
 		try {
 			const response = await addUpdateObjective(data, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setShowArchiveList(false);
 				setFormSubmit(false);
 				if (type === Enums.ONE) {
 					showAddGoalForm(true);
@@ -447,8 +448,22 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	const showHideArchiveList = (show: boolean) => {
-		setShowArchiveList(show);
+	const showHideArchiveList = (show: number) => {
+		if (show === 0) {
+			const updatedList = myGoalList.map((item: any) => {
+				item.expand = false;
+				return item;
+			});
+			setMyGoalList(updatedList);
+			setShowArchiveList(false);
+		} else {
+			const updatedList = myArchiveGoalList.map((item: any) => {
+				item.expand = false;
+				return item;
+			});
+			setArchiveMyGoalList(updatedList);
+			setShowArchiveList(true);
+		}
 	};
 
 	return (

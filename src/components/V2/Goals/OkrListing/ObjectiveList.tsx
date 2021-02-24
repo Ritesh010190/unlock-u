@@ -41,6 +41,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleDeleteOkr,
 		setOpenDrawer,
 		isLocked,
+		showArchiveList,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -108,17 +109,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-									(okr.myGoalsDetails &&
-										okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
-									<OkrFieldActions
-										handleListAction={handleListAction}
-										showGoalAndKrAttribute={showGoalAndKrAttribute}
-										showEditLoader={showEditLoader}
-										okr={okr}
-										type={1}
-									/>
-								)}
+								{!showArchiveList &&
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+										(okr.myGoalsDetails &&
+											okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={1}
+										/>
+									)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -204,7 +206,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='okr-keys card-toggle'>
 												<OKRButton className='button-gray-kr ' text={'Key Result'} />
-												{kr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked ? (
+												{!showArchiveList && !isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<Box className='action-message-wrap'>
 														<Box className='action-message'>
 															<InfoIcon />
@@ -229,7 +231,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 												) : (
-													!isLocked && (
+													!isLocked &&
+													!showArchiveList && (
 														<OkrFieldActions
 															handleListAction={handleListAction}
 															showGoalAndKrAttribute={showGoalAndKrAttribute}
