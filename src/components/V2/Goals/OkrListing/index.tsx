@@ -554,6 +554,61 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	const getKrScore = (kr: any) => {
+		let score = 0;
+		if (kr.metricId === 5) {
+			//no unit
+			score = kr.currentValue;
+		} else if (kr.metricId === 4) {
+			//Boolean
+			score = kr.currentValue ? 100 : 0;
+		} else {
+			score = Math.round(((kr.currentValue - kr.startValue) / kr.targetValue) * 100);
+		}
+		score = Math.abs(score);
+		return score > 100 ? 100 : score;
+	};
+	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
+		setShowEditLoader({ status: 'pending', id: goalKeyId });
+		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		const resp = await props.updateKrProgressValue(data);
+		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			//==== update Progress
+			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
+			const updatedKrList = myGoalList.map((item: any) => {
+				item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+					if (keys.goalKeyId === goalKeyId) {
+						goalData = item;
+						keys.currentValue = value;
+						keys.score = getKrScore({
+							startValue: keys.startValue,
+							currentValue: keys.currentValue,
+							targetValue: keys.targetValue,
+							metricId: keys.metricId,
+						});
+					}
+					return keys;
+				});
+				return item;
+			});
+
+			const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+			const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+			const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+
+			const updatedList = updatedKrList.map((item: any) => {
+				if (item.goalObjectiveId === goalData.goalObjectiveId) {
+					item.score = Math.round(progressionScore);
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+			setShowEditLoader({ status: '', id: 0 });
+		} else {
+			setShowEditLoader({ status: '', id: 0 });
+		}
+	};
+
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
@@ -809,20 +864,26 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const scrollList = (e: any) => {
 		let wrappercontainer = document.getElementById('wrap-container');
-		wrappercontainer?.classList.remove('sticky-obj-shadow');
 		let objelement = document.getElementById('obj-header');
 		let topPos = objelement?.offsetTop;
 		topPos = topPos ? topPos - 70 : 0;
-		if (window.pageYOffset > topPos) {
-			objelement?.classList.add('sticky');
-			wrappercontainer?.classList.add('sticky-obj-shadow');
+		if (topPos > 58) {
+			if (window.pageYOffset > topPos) {
+				objelement?.classList.add('sticky');
+				wrappercontainer?.classList.add('sticky-obj-shadow');
+			} else {
+				objelement?.classList.remove('sticky');
+				wrappercontainer?.classList.remove('sticky-obj-shadow');
+			}
 		} else {
-			objelement?.classList.remove('sticky');
 			wrappercontainer?.classList.remove('sticky-obj-shadow');
 		}
 	};
 	useEffect(() => {
 		window.addEventListener('scroll', scrollList);
+		return () => {
+			window.removeEventListener('scroll', scrollList);
+		};
 	});
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -1114,6 +1175,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
 																showEditLoader={showEditLoader}
 																t={t}
+																updateProgress={updateProgress}
 																handleAddUserClick={handleAddUserClick}
 																maxObjectiveId={props.maxObjectiveId}
 																addNewKeyResult={addNewKeyResult}
@@ -1157,6 +1219,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setOpenDrawer={setOpenDrawer}
 																	showEditLoader={showEditLoader}
 																	t={t}
+																	updateProgress={updateProgress}
 																	{...props}
 																	showAddToObjective={showAddToObjective}
 																	handleDeleteOkr={handleDeleteOkr}
@@ -1184,6 +1247,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	showEditLoader={showEditLoader}
 																	t={t}
+																	updateProgress={updateProgress}
 																	handleAddUserClick={handleAddUserClick}
 																	maxObjectiveId={props.maxObjectiveId}
 																	addNewKeyResult={addNewKeyResult}

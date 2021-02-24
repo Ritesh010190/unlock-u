@@ -26,6 +26,7 @@ import {
 	UPDATE_GOAL_ATTRIBUTES,
 	UPDATE_KR_ATTRIBUTES,
 	ACCEPT_KR,
+	UPDATE_KR_PROGRESS_VALUE,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -64,3 +65,4 @@ export const updateGoalAndKrNameApi = (data) => putRequest(`${UPDATE_GOAL_KR_NAM
 export const updateGoalAttributesApi = (data) => putRequest(`${UPDATE_GOAL_ATTRIBUTES}`, data);
 export const updateKrAttributesApi = (data) => putRequest(`${UPDATE_KR_ATTRIBUTES}`, data);
 export const acceptKrApi = (data) => putRequest(`${ACCEPT_KR}`, data);
+export const updateKrProgressValueApi = (data) => putRequest(`${UPDATE_KR_PROGRESS_VALUE}`, data);
