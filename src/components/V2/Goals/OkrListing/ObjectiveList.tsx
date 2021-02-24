@@ -57,6 +57,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			const detail = goalDetail;
 			updateDataBasedOnNewChanges(detail);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalDetail]);
 
 	const updateDataBasedOnNewChanges = useCallback(
@@ -130,7 +131,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (newKeyList && newKeyList.length > 0) {
-			//
 			if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else {

@@ -201,7 +201,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setOpenDrawer(false);
 							setKeyAttribute({});
 							setShowKr(false);
-							//setGoalDetail({});
 						} else {
 							updateFormDetail(keyData, '', '', true, keyAttribute);
 							setKRAttrDateError(defaultKRDateError);
@@ -213,9 +212,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}
 			}
 		} else if (type === 'close') {
-			!isKRAttributeUpdated()
-				? setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' })
-				: setOpenDrawer(false);
+			if (!isKRAttributeUpdated()) {
+				setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' });
+			} else {
+				setOpenDrawer(false);
+				setShowKr(false);
+				setGoalDetail({});
+			}
 		}
 	};
 
