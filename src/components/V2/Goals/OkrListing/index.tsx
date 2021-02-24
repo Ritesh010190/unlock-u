@@ -601,7 +601,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 				const updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
-						item.score = progressionScore;//Math.round(progressionScore);
+						item.score = progressionScore; //Math.round(progressionScore);
 					}
 					return item;
 				});
@@ -868,7 +868,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const scrollList = (e: any) => {
 		let wrappercontainer = document.getElementById('wrap-container');
-		wrappercontainer?.classList.remove('sticky-obj-shadow');
 		let objelement = document.getElementById('obj-header');
 		let topPos = objelement?.offsetTop;
 		topPos = topPos ? topPos - 70 : 0;
@@ -882,6 +881,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	useEffect(() => {
 		window.addEventListener('scroll', scrollList);
+		return () => {
+			window.removeEventListener('scroll', scrollList);
+		};
 	});
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
