@@ -112,17 +112,31 @@ export const OkrListing: React.FC<any> = (props) => {
 	const currentYear: any = getLocalStorageItem('year') || null;
 
 	const showActionButton = (e: any, goal: any, key: any) => {
-		const updatedList = myGoalList.map((item: any) => {
-			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item[key]) {
-					item[key] = false;
-				} else {
-					item[key] = true;
+		if (!showArchiveList) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					if (item[key]) {
+						item[key] = false;
+					} else {
+						item[key] = true;
+					}
 				}
-			}
-			return item;
-		});
-		setMyGoalList(updatedList);
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else {
+			const updatedList = myArchiveGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					if (item[key]) {
+						item[key] = false;
+					} else {
+						item[key] = true;
+					}
+				}
+				return item;
+			});
+			setArchiveMyGoalList(updatedList);
+		}
 	};
 
 	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
@@ -690,7 +704,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
-
+		data.goalStatusId = Enums.GOAL_STATUS_ARCHIVE;
 		if (saveType === 2 || saveType === 3) {
 			saveAndEditObjectiveAndKr(data, saveType, false);
 		} else if (saveType === 1) {
@@ -856,6 +870,28 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenOkrType(true);
 	};
 
+	const getFilter = () => (
+		<GoalOkrFilter
+			{...props}
+			t={t}
+			filterCondition={filterCondition}
+			clearAllFilter={props.clearAllFilter}
+			uncheckFilterCondition={props.uncheckFilterCondition}
+			filterList={props.filterList}
+		/>
+	);
+
+	const getListHeader = () => (
+		<OkrListingHead
+			sortGoalList={props.sortGoalList}
+			sortingColumn={props.sortingColumn}
+			sortOrder={props.sortOrder}
+			showArchiveList={showArchiveList}
+			expandCollapseAll={expandCollapseAll}
+			isExpandAll={isExpandAll}
+		/>
+	);
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -907,7 +943,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								<Select
 									className='okr-type-select'
 									displayEmpty={true}
-									value={okrType}
+									value={showArchiveList ? 1 : 0}
 									open={openOkrType}
 									onClose={handleOkrTypeClose}
 									onOpen={handleOkrTypeOpen}
@@ -925,23 +961,31 @@ export const OkrListing: React.FC<any> = (props) => {
 										getContentAnchorEl: null,
 									}}
 								>
-									<MenuItem value={0}>{t('myGoals')}</MenuItem>
-									<MenuItem value={1}>{t('archive')}</MenuItem>
+									<MenuItem
+										value={0}
+										onClick={() => {
+											setIsExpandAll(false);
+											showHideArchiveList(0);
+										}}
+									>
+										{t('myGoals')}
+									</MenuItem>
+									<MenuItem
+										value={1}
+										onClick={() => {
+											setIsExpandAll(false);
+											showHideArchiveList(1);
+										}}
+									>
+										{t('archive')}
+									</MenuItem>
 								</Select>
 								{/* <Typography variant='h3' className='home-title'>
-                                {showArchiveList ? t('archive') : t('myGoals')}
-                            </Typography> */}
-
+								{showArchiveList ? t('archive') : t('myGoals')}
+							</Typography> */}
 								{!showAddGoal && (
 									<Box className='goal-okr-filter'>
-										<GoalOkrFilter
-											{...props}
-											t={t}
-											filterCondition={filterCondition}
-											clearAllFilter={props.clearAllFilter}
-											uncheckFilterCondition={props.uncheckFilterCondition}
-											filterList={props.filterList}
-										/>
+										{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 									</Box>
 								)}
 							</Box>
@@ -1035,16 +1079,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead
-						sortGoalList={props.sortGoalList}
-						sortingColumn={props.sortingColumn}
-						sortOrder={props.sortOrder}
-						showArchiveList={showArchiveList}
-						expandCollapseAll={expandCollapseAll}
-						isExpandAll={isExpandAll}
-						showAddGoal={showAddGoal}
-					/>
-
+					{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : !showArchiveList && getListHeader()}
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
@@ -1089,6 +1124,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																openDrawer={openDrawer}
 																setOpenDrawer={setOpenDrawer}
 																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																showArchiveList={showArchiveList}
 																{...props}
 															/>
 														</Fragment>
