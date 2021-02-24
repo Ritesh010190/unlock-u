@@ -206,7 +206,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='okr-keys card-toggle'>
 												<OKRButton className='button-gray-kr ' text={'Key Result'} />
-												{!showArchiveList && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+												{!showArchiveList && !isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<Box className='action-message-wrap'>
 														<Box className='action-message'>
 															<InfoIcon />
@@ -225,7 +225,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																className='button-decline'
 																text={'Decline'}
 																handleClick={() =>
-																	setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
+																	setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
 																}
 															/>
 														</Box>
