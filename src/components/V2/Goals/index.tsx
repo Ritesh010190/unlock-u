@@ -233,12 +233,12 @@ export const Goals: React.FC<any> = (props) => {
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
 		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 100 : 0;
+		console.log(topPos);
+		topPos = topPos ? topPos - 50 : 0;
 		if (element) {
-			window.scroll({ top: 372, left: 0, behavior: 'smooth' });
-
-			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
-			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
+			setTimeout(function () {
+				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+			}, 200);
 		}
 	};
 
@@ -479,7 +479,7 @@ export const Goals: React.FC<any> = (props) => {
 				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 				showArchiveList={showArchiveList}
 			/>
-			<Box className='wrapper-container'>
+			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 &&
@@ -528,6 +528,8 @@ export const Goals: React.FC<any> = (props) => {
 						showArchiveList={showArchiveList}
 						showHideArchiveList={showHideArchiveList}
 						setArchiveMyGoalList={setArchiveMyGoalList}
+						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+						scrollTo={scrollTo}
 					/>
 				</Box>
 			</Box>
