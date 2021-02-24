@@ -1,7 +1,51 @@
 @import '../../../../styles/globalVariable.scss';
+.wrapper-container {
+	&.sticky-list-shadow,
+	&.sticky-obj-shadow {
+		&:before {
+			content: '';
+			width: 100%;
+			position: fixed;
+			top: 4em;
+			left: 0;
+			z-index: 9;
+			height: 6.9em;
+			background: -moz-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+			background: -webkit-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+			background: linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
+		}
+	}
+
+	&.create-form-display {
+		.okr-listing-top-wrap {
+			position: static;
+			background: none !important;
+		}
+		&.sticky-obj-shadow {
+			&::before {
+				height: 5.2em;
+			}
+		}
+		&.sticky-list-shadow {
+			&::before {
+				display: none;
+			}
+		}
+		.add-btn {
+			animation: none;
+		}
+	}
+}
 .okr-listing-top-wrap {
-	margin-top: 0.375em;
-	padding: 0.75em 0.3125em;
+	//margin-top: 0.375em;
+	padding: 0.75em 0.3125em 0.75em;
+	position: sticky;
+	top: 7.2em;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+	transition: all 0.3s ease-in-out;
 }
 .okr-listing-header {
 	.MuiTypography-body1 {
@@ -516,11 +560,55 @@
 .my-obj-title {
 	@include flex;
 	align-items: center;
+	justify-content: space-between;
+	padding: 0.8em 0 0.5em;
+	position: sticky;
+	top: 4em;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+	transition: all 0.3s ease-in-out;
+	* {
+		transition: all 0.3s ease-in-out;
+	}
+	&.sticky {
+		.my-obj-title-right {
+			opacity: 1;
+		}
+	}
 	.home-title {
 		margin-right: 0.9375em;
 	}
 	.goal-okr-filter {
 		@include flex;
+	}
+	.obj-title-wrap {
+		@include flex;
+		align-items: center;
+	}
+	.my-obj-title-right {
+		opacity: 0;
+		@include flex;
+		align-items: center;
+		button {
+			margin-left: 1em;
+		}
+	}
+	.okr-type-select {
+		padding: 0;
+		border: none;
+		&:before,
+		&:after {
+			display: none;
+		}
+		.MuiSelect-root {
+			font-size: $heading3textSize;
+			font-weight: $fontWeightMed;
+			line-height: $lineHeightH3;
+			&:focus {
+				background-color: transparent;
+			}
+		}
 	}
 }
 
