@@ -788,6 +788,28 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenOkrType(true);
 	};
 
+	const getFilter = () => (
+		<GoalOkrFilter
+			{...props}
+			t={t}
+			filterCondition={filterCondition}
+			clearAllFilter={props.clearAllFilter}
+			uncheckFilterCondition={props.uncheckFilterCondition}
+			filterList={props.filterList}
+		/>
+	);
+
+	const getListHeader = () => (
+		<OkrListingHead
+			sortGoalList={props.sortGoalList}
+			sortingColumn={props.sortingColumn}
+			sortOrder={props.sortOrder}
+			showArchiveList={showArchiveList}
+			expandCollapseAll={expandCollapseAll}
+			isExpandAll={isExpandAll}
+		/>
+	);
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -880,14 +902,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</Typography> */}
 							{!showAddGoal && (
 								<Box className='goal-okr-filter'>
-									<GoalOkrFilter
-										{...props}
-										t={t}
-										filterCondition={filterCondition}
-										clearAllFilter={props.clearAllFilter}
-										uncheckFilterCondition={props.uncheckFilterCondition}
-										filterList={props.filterList}
-									/>
+									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
 							)}
 						</Fragment>
@@ -948,15 +963,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead
-						sortGoalList={props.sortGoalList}
-						sortingColumn={props.sortingColumn}
-						sortOrder={props.sortOrder}
-						showArchiveList={showArchiveList}
-						expandCollapseAll={expandCollapseAll}
-						isExpandAll={isExpandAll}
-					/>
-
+					{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : !showArchiveList && getListHeader()}
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
