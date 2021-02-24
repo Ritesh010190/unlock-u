@@ -15,24 +15,28 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
+	const [progressValue, setProgressValue] = useState<number | number[]>(okr.currentValue);
 	let { currentYear } = getQuarterStartEnd();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (okr.metricId !== 5) {
-			setAnchorEl(anchorEl ? null : e.currentTarget);
-			setOpenProgressDetail(anchorEl ? false : true);
-		}
+		setProgressValue(0);
+		// if (okr.metricId !== 5) {
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		setOpenProgressDetail(anchorEl ? false : true);
+		// }
 	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
 		event.stopPropagation();
+		setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
+		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
 
@@ -108,10 +112,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											</Fragment>
 										) : okr.metricId === 4 ? (
 											//=== Boolean
-											<></>
+											<Fragment>
+												<Typography>{okr.currentValue ? 'Achieved' : 'Not achieved'}</Typography>
+											</Fragment>
 										) : okr.metricId === 5 ? (
 											//=== No Unit
-											<></>
+											<Fragment>
+												<Typography>{okr.currentValue}%</Typography>
+											</Fragment>
 										) : (
 											<></>
 										)}
@@ -192,17 +200,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									step={10}
 									disabled
 								/>
-								<Typography variant='body2'>No unit</Typography>
+								{/* <Typography variant='body2'>No unit</Typography> */}
 							</Fragment>
 						) : (
 							<></>
 						)}
 
-						{okr.metricId !== 5 && (
-							<Typography variant='body2'>
-								{showTime ? <Typography>Updated {getTime(okr.krProgressTime)}</Typography> : t('clickToUpdateProgress')}
-							</Typography>
-						)}
+						{/* {okr.metricId !== 5 && ( */}
+						<Typography variant='body2'>
+							{showTime ? <Typography>Updated {getTime(okr.krProgressTime)}</Typography> : t('clickToUpdateProgress')}
+						</Typography>
+						{/* )} */}
 					</Box>
 
 					<Popper
@@ -222,7 +230,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Fragment>
 												<Typography>{okr.score}%</Typography>
 												<Slider
-													value={okr.currentValue}
+													value={progressValue}
 													valueLabelDisplay='on'
 													min={okr.currentValue}
 													max={okr.targetValue}
@@ -265,7 +273,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<></>
 										) : okr.metricId === 5 ? (
 											//=== No Unit
-											<></>
+											<Fragment>
+												<Typography>{okr.score}%</Typography>
+												<Slider
+													value={progressValue}
+													valueLabelDisplay='on'
+													min={okr.currentValue}
+													max={okr.targetValue}
+													marks={false}
+													step={5}
+													onChange={handleSliderChange}
+												/>
+												{showEditLoader &&
+													okr.goalKeyId === showEditLoader.id &&
+													showEditLoader.status === 'pending' && <img src={AutoSaveIcon} alt='...' />}
+											</Fragment>
 										) : (
 											<></>
 										)}
