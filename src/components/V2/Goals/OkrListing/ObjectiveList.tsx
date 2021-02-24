@@ -42,6 +42,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setOpenDrawer,
 		isLocked,
 		updateProgress,
+		showArchiveList,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -109,17 +110,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-									(okr.myGoalsDetails &&
-										okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
-									<OkrFieldActions
-										handleListAction={handleListAction}
-										showGoalAndKrAttribute={showGoalAndKrAttribute}
-										showEditLoader={showEditLoader}
-										okr={okr}
-										type={1}
-									/>
-								)}
+								{!showArchiveList &&
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+										(okr.myGoalsDetails &&
+											okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={1}
+										/>
+									)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -211,7 +213,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='okr-keys card-toggle'>
 												<OKRButton className='button-gray-kr ' text={'Key Result'} />
-												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+												{!showArchiveList && !isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<Box className='action-message-wrap'>
 														<Box className='action-message'>
 															<InfoIcon />
@@ -230,13 +232,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																className='button-decline'
 																text={'Decline'}
 																handleClick={() =>
-																	setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
+																	setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
 																}
 															/>
 														</Box>
 													</Box>
 												) : (
-													!isLocked && (
+													!isLocked &&
+													!showArchiveList && (
 														<OkrFieldActions
 															handleListAction={handleListAction}
 															showGoalAndKrAttribute={showGoalAndKrAttribute}

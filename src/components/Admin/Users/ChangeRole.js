@@ -120,7 +120,7 @@ export const ChangeRole = (props) => {
 															vertical: 'top',
 															horizontal: 'left',
 														},
-														PopoverClasses: { paper: 'okr-drawer-dropdown' },
+														PopoverClasses: { paper: 'okr-default-dropdown' },
 														getContentAnchorEl: null,
 													}}
 												>
