@@ -596,6 +596,7 @@
 	"draft": "Draft",
 	"savedAsDraft": "Saved as Draft",
 	"archive": "Archive",
+<<<<<<< HEAD
 	"notYetUpdated": "Not yet updated",
 	"clickToUpdateProgress": "Click to update progress",
 	"wantsContribution": "{{name}} wants your contribution to achieve her goal.",
@@ -605,4 +606,10 @@
 	"currentValueError": "Current value is not set.",
 	"targetValueError": "Target value is not set.",
 	"notYetAccepted": "Not yet accepted"
+=======
+	"objectiveNameError": "Objective Name Is Empty.",
+	"keyResultError": "Key Result Is Empty.",
+	"currentValueError": "Current Value Is Not Set.",
+	"targetValueError": "Target Value Is Not Set."
+>>>>>>> 0283bd23e4d87777b4c23e72348aa6d126ce148b
 }

@@ -99,7 +99,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
 				</Box>
 			) : type === 'okr' ? (
-				<Box>
+				<Box className='obj-progress'>
 					<Typography>{okr.score}%</Typography>
 					<Slider
 						aria-label={t('MyGoalProgressSlider')}
@@ -115,7 +115,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case
 				<Fragment>
-					<Box onClick={handleToggle} onMouseEnter={() => setShowTime(false)} onMouseLeave={() => setShowTime(true)}>
+					<Box
+						className='obj-progress'
+						onClick={handleToggle}
+						onMouseEnter={() => setShowTime(false)}
+						onMouseLeave={() => setShowTime(true)}
+					>
 						<Typography>{t('notYetAccepted')}</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
