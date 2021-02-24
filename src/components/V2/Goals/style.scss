@@ -533,6 +533,11 @@
 			}
 		}
 	}
+	&.add-contributor-open {
+		.add-btn2 {
+			animation: none;
+		}
+	}
 }
 .kr-assign-contributor-attr {
 	background: $color10;

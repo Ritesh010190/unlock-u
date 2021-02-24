@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -23,6 +23,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -47,6 +48,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		goalDetailObject,
 		acceptKr,
 		deleteContributor,
+		setGoalDetail,
+		goalDetail,
+		myArchiveGoalList,
+		showArchiveList,
+		showHideArchiveList,
+		setArchiveMyGoalList,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -74,7 +81,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
@@ -87,7 +93,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
-	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
+	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -189,7 +195,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				goalKeyId: orphanKRData?.goalKeyId || 0,
 				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
 				keyDescription: orphanKRData?.keyDescription || '',
-				objectiveName: '',
+				objectiveName: orphanKRData?.objectiveName || '',
 				score: orphanKRData?.score || 0,
 				startDate: orphanKRData?.startDate || new Date(),
 				dueDate: orphanKRData?.dueDate || new Date(),
@@ -316,7 +322,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		} else {
 			const selectedGoal = clone(selectedGoalDetail);
-			console.log(selectedGoal, keyData);
 			setLoader(true);
 			setSelectedGoalDetail(null);
 			// setOpenObjDrawer(false);
@@ -368,7 +373,9 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			const items = reorder(myGoalList, result.source.index, result.destination.index);
 			const data = items.map((ele: any, index: number) => {
-				return { goalObjectiveId: ele.goalObjectiveId, sequence: index };
+				const goalType = ele.assignmentTypeId === 1 ? 1 : 2;
+				const goalId = ele.assignmentTypeId === 1 ? ele.goalKeyId : ele.goalObjectiveId;
+				return { goalId, sequence: index, goalType, goalCycleId: currentCycleId };
 			});
 			props.updateSequence(data);
 			setMyGoalList(items);
@@ -533,11 +540,17 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any) => {
+	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
+		showAddGoalForm(false);
 		if (type === 1) {
 			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
 		} else {
-			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
+			setGoalDetail({
+				actionType: key === 1 ? 'addNewKr' : 'editKR',
+				okr,
+				kr,
+				showAttributeDrawer: true,
+			});
 		}
 	};
 
@@ -645,27 +658,28 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
+
 		if (saveType === 2 || saveType === 3) {
-			saveAndEditObjectiveAndKr(data, saveType, false);
+			if (data.myGoalsDetails && data.myGoalsDetails.length > 0) {
+				saveAndEditObjectiveAndKr(data, saveType, false);
+			} else {
+				showApiMsgs(t('atLeast1KrMsg'), 'error');
+			}
+		} else if (saveType === 1) {
+			const newList = [...myGoalList];
+			const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+			newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+			setMyGoalList(newList);
 		}
 	};
 
-	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
-		const value = e.target.value;
-		if (value.length >= Enums.DEFAULT_TYPE_CHAR) {
-			setShowSaveAndExitButton({ show: true, id: okr.goalObjectiveId });
-		} else {
-			setShowSaveAndExitButton({ show: false, id: okr.goalObjectiveId });
-		}
-	}, []);
-
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
 		const keyData = type === 2 ? kr : okr;
-		const id = type === 1 || type === 3 ? okr.goalObjectiveId : keyData.goalKeyId;
-		let goalType = type === 1 || type === 3 ? 1 : 2;
+		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 || type === 5 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 3 ? t('draft') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
 		});
 
 		if (goalType === 2) {
@@ -694,7 +708,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			message = 'Objective';
 
 			if (dataProps.type === 1) {
-				const data = `employeeId${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
 					fetchOkr();
@@ -715,6 +729,32 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		}
 		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
+	};
+
+	const expandCollapseAll = (type: number) => {
+		if (type === 1) {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = myGoalList.map((item: any) => {
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = myArchiveGoalList.map((item: any) => {
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+				return item;
+			});
+			setArchiveMyGoalList(updatedList);
+		}
 	};
 
 	return (
@@ -765,19 +805,21 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
 						<Fragment>
 							<Typography variant='h3' className='home-title'>
-								{t('myGoals')}
+								{showArchiveList ? t('archive') : t('myGoals')}
 							</Typography>
 
-							<Box className='goal-okr-filter'>
-								<GoalOkrFilter
-									{...props}
-									t={t}
-									filterCondition={filterCondition}
-									clearAllFilter={props.clearAllFilter}
-									uncheckFilterCondition={props.uncheckFilterCondition}
-									filterList={props.filterList}
-								/>
-							</Box>
+							{!showAddGoal && (
+								<Box className='goal-okr-filter'>
+									<GoalOkrFilter
+										{...props}
+										t={t}
+										filterCondition={filterCondition}
+										clearAllFilter={props.clearAllFilter}
+										uncheckFilterCondition={props.uncheckFilterCondition}
+										filterList={props.filterList}
+									/>
+								</Box>
+							)}
 						</Fragment>
 					)}
 			</Box>
@@ -840,6 +882,9 @@ export const OkrListing: React.FC<any> = (props) => {
 						sortGoalList={props.sortGoalList}
 						sortingColumn={props.sortingColumn}
 						sortOrder={props.sortOrder}
+						showArchiveList={showArchiveList}
+						expandCollapseAll={expandCollapseAll}
+						isExpandAll={isExpandAll}
 					/>
 
 					<DragDropContext onDragEnd={onDragEnd}>
@@ -847,7 +892,51 @@ export const OkrListing: React.FC<any> = (props) => {
 							{(provided: any) => (
 								<div ref={provided.innerRef} {...provided.droppableProps}>
 									<Box className='my-obj-listing'>
-										{myGoalList && myGoalList.length > 0 ? (
+										{showArchiveList &&
+											myArchiveGoalList &&
+											myArchiveGoalList.length > 0 &&
+											myArchiveGoalList.map((okr: any, index: number) => (
+												<Draggable
+													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
+													draggableId={`draggable_${okr.goalObjectiveId}`}
+													index={index}
+													isDragDisabled={currentUser ? true : false}
+												>
+													{(provided: any, snapshot: any) => (
+														<Fragment>
+															<ObjectiveList
+																provided={provided}
+																showActionButton={showActionButton}
+																getItemStyle={getItemStyle}
+																snapshot={snapshot}
+																okr={okr}
+																handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																handleDateChange={handleDateChange}
+																handleKeyboardButtonClick={handleKeyboardButtonClick}
+																openCalender={openCalender}
+																updateTextValue={updateTextValue}
+																handleClickInputAway={handleClickInputAway}
+																handleListAction={handleListAction}
+																updateName={updateName}
+																showGoalAndKrAttribute={showGoalAndKrAttribute}
+																showEditLoader={showEditLoader}
+																t={t}
+																handleAddUserClick={handleAddUserClick}
+																maxObjectiveId={props.maxObjectiveId}
+																addNewKeyResult={addNewKeyResult}
+																saveChanges={saveChanges}
+																handleDeleteOkr={handleDeleteOkr}
+																openDrawer={openDrawer}
+																setOpenDrawer={setOpenDrawer}
+																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																showArchiveList={showArchiveList}
+																{...props}
+															/>
+														</Fragment>
+													)}
+												</Draggable>
+											))}
+										{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
 											myGoalList.map((okr: any, index: number) => (
 												<Draggable
 													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
@@ -880,6 +969,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleListAction={handleListAction}
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																/>
 															) : (
 																<ObjectiveList
@@ -903,11 +993,15 @@ export const OkrListing: React.FC<any> = (props) => {
 																	maxObjectiveId={props.maxObjectiveId}
 																	addNewKeyResult={addNewKeyResult}
 																	saveChanges={saveChanges}
-																	handleNewKeyResultChange={handleNewKeyResultChange}
-																	showSaveAndExitButton={showSaveAndExitButton}
 																	handleDeleteOkr={handleDeleteOkr}
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	keyDetailObject={keyDetailObject}
+																	setObjectiveModalProps={setObjectiveModalProps}
+																	goalDetail={goalDetail}
+																	setGoalDetail={setGoalDetail}
+																	showApiMsgs={showApiMsgs}
 																	{...props}
 																/>
 															)}
@@ -957,6 +1051,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					goalList={myGoalList}
 					open={openDrawer.open}
 					okr={openDrawer.okr}
+					KRType={openDrawer?.KRType || 'Standalone'}
+					kr={openDrawer?.kr || {}}
 					handleDrawerClose={handleAcceptDrawerClose}
 					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
 					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
@@ -968,6 +1064,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					goalList={myGoalList}
 					open={openDrawer.open}
 					okr={openDrawer.okr}
+					KRType={openDrawer?.KRType || 'Standalone'}
+					kr={openDrawer?.kr || {}}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
 				/>
 			)}

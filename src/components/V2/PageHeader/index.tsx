@@ -1,4 +1,4 @@
-import React, { useRef, useState, Fragment } from 'react';
+import React, { useRef, useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -12,7 +12,18 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, setShowAlignGoal, listOkrResult, t, year, currentCycleId, listOkrSuccess, scrollTo } = props;
+	const {
+		showAddGoalForm,
+		listOkrResult,
+		t,
+		year,
+		currentCycleId,
+		listOkrSuccess,
+		scrollTo,
+		isLocked,
+		showArchiveList,
+		setShowAlignGoal,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -23,6 +34,12 @@ export const PageHeader: React.FC<any> = (props) => {
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
+
+	useEffect(() => {
+		return () => {
+			closePopup();
+		};
+	}, [props]);
 
 	/**
 	 *
@@ -90,23 +107,60 @@ export const PageHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
+	const [scrolled, setScrolled] = useState<Boolean>(false);
+	const handleScroll = () => {
+		const offset = window.pageYOffset;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+	let x = ['content-header'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
+	const scrollList = (e: any) => {
+		let element = document.getElementById('goal-header');
+		let objelement = document.getElementById('myObjective');
+		let topPos = objelement?.offsetTop;
+		topPos = topPos ? topPos - 105 : 0;
+		if (window.pageYOffset > topPos) {
+			element?.classList.add('sticky');
+		} else {
+			element?.classList.remove('sticky');
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollList);
+	});
 
 	return (
-		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
+		<Box className={x.join(' ')} display='flex' alignItems='center' justifyContent='space-between' id='goal-header'>
 			{listOkrSuccess === 'success' && (
 				<Fragment>
 					<Box className='content-header-left'>
-						{!currentUser && (
+						{!currentUser && !showArchiveList && (
 							<Fragment>
-								<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
-								<Typography>
-									{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
-								</Typography>
+								<Box className='header-title'>
+									<Typography variant='h2' className='my-name'>
+										Hi, {userDetail.firstName}
+									</Typography>
+									<Typography>
+										{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+									</Typography>
+								</Box>
+								<Box className='obj-header-title'>
+									<Typography variant='h3'>My Objectives</Typography>
+								</Box>
 							</Fragment>
 						)}
 						{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
 					</Box>
-					<Box className='content-header-right'>
+					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
@@ -118,7 +172,7 @@ export const PageHeader: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
+						{!isLocked && !currentUser && isCurrentCycle() && (
 							<Button
 								className={open ? 'add-btn active' : 'add-btn'}
 								color='primary'
@@ -128,6 +182,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								<AddIconSvg />
 							</Button>
 						)}
+
 						<GoalsActionItem
 							open={open}
 							anchorEl={anchorEl}
@@ -137,6 +192,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							showAddGoalForm={showAddGoalForm}
 							scrollTo={scrollTo}
 						/>
+
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'

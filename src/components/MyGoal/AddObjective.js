@@ -310,7 +310,7 @@ export const AddObjective = (props) => {
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
 			if (!showKeyResult || isDeleteKr) {
-				enqueueSnackbar(t('atleast1KrMsg'), {
+				enqueueSnackbar(t('atLeast1KrMsg'), {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});

@@ -43,6 +43,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 
 	const defaultGaolDateError = { error: '', helperText: '' };
+	const defaultFormError = { error: '', helperText: '', type: '' };
 
 	/** ========= state hooks start ============*/
 
@@ -54,6 +55,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
+	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
 
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
@@ -65,14 +67,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 	useEffect(() => {
 		setShowKr(false);
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+
 		if (showAttributeDrawer && actionType === 'editGoal') {
 			setGoalsAttribute(okr);
 			setOpenDrawer(true);
-		} else if (showAttributeDrawer && actionType === 'editKr') {
+		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
 			setObjectiveDetail(okr);
 			setShowKr(true);
 		}
+
+		return () => {
+			// setShowKr(false);
+		};
 	}, [goalDetail]);
+
 	/**======= component logical functions =============*/
 	/**
 	 *
@@ -131,6 +139,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleObjectiveNameChange = (event: any) => {
 		const { value } = event.target;
+		setGoalFormError(defaultFormError);
 		setObjectiveDetail({ ...objectiveDetail, objectiveName: value });
 	};
 
@@ -210,6 +219,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const handleDrawerOpen = (_event: any) => {
+		setShowKr(false);
 		setOpenDrawer(true);
 	};
 
@@ -218,7 +228,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			!isSaveDisabled &&
 			((goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
-				(goalsAttribute.isPrivate && objectiveDetail.isPrivate !== goalsAttribute.isPrivate) ||
+				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
 				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
@@ -229,6 +239,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	/** handle close objective drawer */
 	const handleDrawerClose = async (event: any, type: String) => {
+		setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
 			setSnackbarProps({});
@@ -260,7 +271,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 				} else {
 					setObjectiveDetail({
 						...objectiveDetail,
-						isPrivate: goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate,
+						isPrivate:
+							goalsAttribute.isPrivate === false
+								? goalsAttribute.isPrivate
+								: objectiveDetail.isPrivate
+								? objectiveDetail.isPrivate
+								: goalsAttribute.isPrivate,
 						objectiveDescription: goalsAttribute.objectiveDescription
 							? goalsAttribute.objectiveDescription
 							: objectiveDetail.objectiveDescription,
@@ -277,6 +293,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				}
 			}
 		} else if (type === 'close') {
+			setShowKr(false);
 			setGoalDetail({});
 			if (!isGoalAttributeUpdated()) {
 				setModalProps({
@@ -363,6 +380,41 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 	};
 
+	const validateAddContributorForm = (formData: any) => {
+		if (!formData.objectiveName) {
+			setGoalFormError({
+				error: t('objectiveNameError'),
+				helperText: t('objectiveNameError'),
+				type: 'objectiveName',
+			});
+			return false;
+		} else if (formData.objectiveName.trim() === '') {
+			setGoalFormError({
+				error: t('objectiveNameError'),
+				helperText: t('objectiveNameError'),
+				type: 'objectiveName',
+			});
+			return false;
+		}
+		// if (formData.myGoalsDetails.length > 1) {
+		// 	if (!formData.keyResult) {
+		// 		setGoalFormError({
+		// 			error: t('keyResultError'),
+		// 			helperText: t('keyResultError'),
+		// 			type: 'keyDescription',
+		// 		});
+		// 		return false;
+		// 	} else if (formData.keyResult.trim() === '') {
+		// 		setGoalFormError({
+		// 			error: t('keyResultError'),
+		// 			helperText: t('keyResultError'),
+		// 			type: 'keyDescription',
+		// 		});
+		// 		return false;
+		// 	}
+		// }
+		return true;
+	};
 	/**
 	 * it is to handle save objective
 	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
@@ -372,12 +424,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 		 *  type = 2 === Save & Exit
 		 *  type = 3 === Save as Draft
 		 */
-		const response = saveAndEditObjectiveAndKr(objectiveDetail, type, true);
-		if (response === 'success') {
-			setObjectiveDetail({
-				...goalDetailObject,
-				myGoalsDetails: [{ ...keyDetailObject }],
-			});
+		if (validateAddContributorForm(objectiveDetail)) {
+			setGoalFormError(defaultFormError);
+			const response = saveAndEditObjectiveAndKr(objectiveDetail, type, true);
+			if (response === 'success') {
+				setShowKr(false);
+				setObjectiveDetail({
+					...goalDetailObject,
+					myGoalsDetails: [{ ...keyDetailObject }],
+				});
+			}
 		}
 	};
 
@@ -406,6 +462,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				currentCycleEndDate={currentCycleEndDate}
 				formSubmit={formSubmit}
 				year={year}
+				goalFormError={goalFormError}
+				setShowKr={setShowKr}
 				{...props}
 			/>
 			{openDrawer && (
@@ -443,6 +501,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalDetail={goalDetail}
 					setSnackbarProps={setSnackbarProps}
 					setGoalDetail={setGoalDetail}
+					setShowKr={setShowKr}
 					{...props}
 				/>
 			)}

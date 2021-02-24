@@ -14,6 +14,7 @@ import {
 	formatDate,
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import clone from 'clone';
 import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
@@ -29,6 +30,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
+	const [myArchiveGoalList, setArchiveMyGoalList] = useState<any>([]);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
 	const [filterCondition, setFilterCondition] = useState<any>({
@@ -44,6 +46,8 @@ export const Goals: React.FC<any> = (props) => {
 	const [maxObjectiveId, setMaxObjectiveId] = useState<Number>(0);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -58,24 +62,26 @@ export const Goals: React.FC<any> = (props) => {
 
 	const keyDetailObject = {
 		id: createUUID(),
-		goalKeyId: 0,
+		goalKeyId: Enums.ZERO,
 		keyDescription: '',
-		score: 0,
+		score: Enums.ZERO,
 		startDate: formatDate(new Date()),
 		dueDate: formatDate(currentCycleEndDate),
-		importedType: 0,
-		importedId: 0,
-		progress: 0,
-		source: 0,
+		importedType: Enums.ZERO,
+		importedId: Enums.ZERO,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
 		contributors: [],
-		metricId: 0,
-		currencyId: 0,
-		currentValue: 0,
-		targetValue: 0,
-		assignmentTypeId: 0,
+		metricId: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		currentValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		assignmentTypeId: Enums.TWO,
+		krStatusId: Enums.TWO,
+		goalStatusId: Enums.TWO,
 	};
 	const goalDetailObject = {
-		goalObjectiveId: 0,
+		goalObjectiveId: Enums.ZERO,
 		employeeId,
 		year,
 		isPrivate: false,
@@ -84,11 +90,11 @@ export const Goals: React.FC<any> = (props) => {
 		objectiveCycleId: currentCycleId,
 		startDate: formatDate(new Date()),
 		endDate: formatDate(currentCycleEndDate),
-		progress: 0,
-		source: 0,
-		sequence: 0,
-		goalStatusId: 0,
-		goalTypeId: 0,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		sequence: Enums.ZERO,
+		goalStatusId: Enums.TWO,
+		goalTypeId: Enums.TWO,
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
@@ -103,8 +109,15 @@ export const Goals: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
+		props.getOkrMasterData();
+		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
-	}, [cycleId, selectedYear]);
+		return () => {
+			setShowAddGoal(false);
+			clearAllFilter();
+			setGoalDetail({});
+		};
+	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
@@ -148,9 +161,9 @@ export const Goals: React.FC<any> = (props) => {
 		);
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
-
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
+		setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
@@ -162,40 +175,44 @@ export const Goals: React.FC<any> = (props) => {
 			props.getDashboardDetail(data, isLoader);
 		}
 	};
+
 	const showAddGoalForm = (show: Boolean) => {
+		setGoalDetail({});
 		setShowAddGoal(show);
 	};
 
 	const updateExpandOption = (isExpand: boolean) => {
 		const objective = getLocalStorageItem('currentKey');
 		removeLocalStorageItem('currentKey');
-		let goalList =
-			props.listOkrResult.myGoalOkrResponses &&
-			props.listOkrResult.myGoalOkrResponses.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails
-					? item.myGoalsDetails.map((subItem: any) => ({
-							...subItem,
-							noOfContributor: subItem.contributors.length + 1,
-					  }))
-					: [];
+		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
+		const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
+		setArchiveMyGoalList(allArchiveData);
+		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
+		let goalList = allObjectiveData.map((item: any) => {
+			item.myGoalsDetails = item.myGoalsDetails
+				? item.myGoalsDetails.map((subItem: any) => ({
+						...subItem,
+						noOfContributor: subItem.contributors.length + 1,
+				  }))
+				: [];
 
-				if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
+			if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
+				item.expand = true;
+			} else {
+				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
 				} else {
-					if (objective && parseInt(objective) === item.goalObjectiveId) {
-						item.expand = true;
-					} else {
-						item.expand = isExpand;
-					}
+					item.expand = isExpand;
 				}
-				item.noOfContributor = item.contributors.length + 1;
-				let { okrProgress } = getOkrProgressDetails({
-					value: item.score,
-					dueDate: item.dueDate,
-				});
-				item.okrProgress = okrProgress;
-				return item;
+			}
+			item.noOfContributor = item.contributors.length + 1;
+			let { okrProgress } = getOkrProgressDetails({
+				value: item.score,
+				dueDate: item.dueDate,
 			});
+			item.okrProgress = okrProgress;
+			return item;
+		});
 		setOriginalGoalList(goalList);
 
 		return goalList;
@@ -224,9 +241,10 @@ export const Goals: React.FC<any> = (props) => {
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
 		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 90 : 0;
+		topPos = topPos ? topPos - 100 : 0;
 		if (element) {
-			window.scrollTo({ top: topPos, left: 0, behavior: 'smooth' });
+			window.scroll({ top: 372, left: 0, behavior: 'smooth' });
+
 			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
@@ -338,7 +356,7 @@ export const Goals: React.FC<any> = (props) => {
 		filterGoalList();
 	};
 
-	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
+	/*const updatedContributorsDetail = (contributors: any, standAlone: any) => {
 		const updatedData =
 			contributors && contributors.length
 				? contributors.map((contributor: any) => {
@@ -350,7 +368,7 @@ export const Goals: React.FC<any> = (props) => {
 				  })
 				: [];
 		return updatedData;
-	};
+	};*/
 
 	const setDefaultData = (data: any, masterData: any, type: Number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
@@ -382,14 +400,14 @@ export const Goals: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters, assignmentTypes } = okrMasterData || [];
+		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
+		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
-			item.contributors = updatedContributorsDetail(item.contributors, standAlone);
+			item.contributors = objectiveDetail?.isPrivate ? [] : item.contributors;
 			return item;
 		});
 		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
@@ -442,6 +460,10 @@ export const Goals: React.FC<any> = (props) => {
 		props.updateStatus();
 	};
 
+	const showHideArchiveList = (show: boolean) => {
+		setShowArchiveList(show);
+	};
+
 	return (
 		<Fragment>
 			{showAlignGoal && (
@@ -454,21 +476,24 @@ export const Goals: React.FC<any> = (props) => {
 					isAlign={true}
 				/>
 			)}
-
+			<PageHeader
+				{...props}
+				showAddGoalForm={showAddGoalForm}
+				showAddGoal={showAddGoal}
+				t={t}
+				scrollTo={scrollTo}
+				year={year}
+				currentCycleId={currentCycleId}
+				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+				showArchiveList={showArchiveList}
+				setShowAlignGoal={setShowAlignGoal}
+			/>
 			<Box className='wrapper-container'>
-				<PageHeader
-					{...props}
-					showAddGoalForm={showAddGoalForm}
-					setShowAlignGoal={setShowAlignGoal}
-					t={t}
-					scrollTo={scrollTo}
-					year={year}
-					currentCycleId={currentCycleId}
-				/>
-
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+					props.listOkrResult.myGoalOkrResponses.length > 0 &&
+					!showArchiveList &&
+					!currentUser && (
 						<Dashboard
 							{...props}
 							listOkrResult={dashboardDetails}
@@ -506,6 +531,12 @@ export const Goals: React.FC<any> = (props) => {
 						isGoalCreated={isGoalCreated}
 						keyDetailObject={keyDetailObject}
 						goalDetailObject={goalDetailObject}
+						setGoalDetail={setGoalDetail}
+						goalDetail={goalDetail}
+						myArchiveGoalList={myArchiveGoalList}
+						showArchiveList={showArchiveList}
+						showHideArchiveList={showHideArchiveList}
+						setArchiveMyGoalList={setArchiveMyGoalList}
 					/>
 				</Box>
 			</Box>

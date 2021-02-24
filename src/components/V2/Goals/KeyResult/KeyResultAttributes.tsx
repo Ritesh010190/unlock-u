@@ -58,21 +58,22 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		goalDetail,
 	} = props;
 	const contributorObject = {
-		employeeId: 0,
+		employeeId: Enums.ZERO,
 		designation: '',
 		firstName: '',
 		lastName: '',
 		fullName: '',
 		imagePath: '',
-		krStatusId: 1,
+		krStatusId: Enums.ONE,
 		krStatusName: 'Pending',
-		assignmentTypeId: 1,
+		assignmentTypeId: Enums.ONE,
+		goalStatusId: Enums.TWO,
 		keyResult: keyData?.keyDescription || keyAttribute?.keyDescription || '',
-		score: 0,
+		score: Enums.ZERO,
 		startDate: keyData.startDate || keyAttribute?.startDate,
 		dueDate: keyData.dueDate || keyAttribute?.dueDate,
-		currentValue: 0,
-		targetValue: 0,
+		currentValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
 		message: '',
 		metricName: '',
 		currencyName: '',
@@ -227,7 +228,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 				}
-				updateMetricDetails(modalProps.event, modalProps.data);
+				const target: HTMLElement | null = document.querySelector('.currency-btn');
+				setAnchorEl(target);
+				updateMetricDetails(target, modalProps.data, 2);
 			} else if (modalProps.type === 'DeleteKRContributor') {
 				deleteContributorFromKR(modalProps.data);
 			}
@@ -244,7 +247,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		return false;
 	};
-	const updateMetricDetails = (event: any, data: any) => {
+	const updateMetricDetails = (event: any, data: any, type: Number) => {
 		updateKeyAttrDetail('currentValue', 0);
 		updateKeyAttrDetail('targetValue', 0);
 		const { metricMasters } = okrMasterData;
@@ -261,8 +264,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				: [];
 
 		if (data.metricId === 2) {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
+			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
+			const currencyList = Boolean(data) && data.metricDataMaster;
+			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
+			setSelectedCurrency(selectedCurrencyDetails);
+			setIsNoUnitOrBoolean(selectedCurrencyDetails);
+			setIsBoolean(null);
+			updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
 		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
@@ -270,12 +279,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
 		setSelectedCurrency(null);
-		if ([1, 3].includes(data.metricId)) {
+		if ([Enums.ONE, Enums.THREE].includes(data.metricId)) {
 			setIsNoUnitOrBoolean(data);
 			setIsBoolean(null);
-		} else if (data.metricId === 4) {
+		} else if (data.metricId === Enums.FOUR) {
 			setIsBoolean(data);
-		} else {
+		} else if (data.metricId === Enums.FIVE) {
 			setIsNoUnitOrBoolean(null);
 			setIsBoolean(null);
 		}
@@ -300,7 +309,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				});
 			} else {
 				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
-				updateMetricDetails(event, data);
+				updateMetricDetails(event, data, 1);
 			}
 		} catch (e) {
 			console.error(e);
@@ -334,6 +343,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const { value } = event.target;
 		checkNumber(value, 'targetValue');
 		setIsUpdated(true);
+		setKRAttrDateError({ error: '', helperText: '', type: '' });
 	};
 	const handleCurrencySelection = (selectedCurrency: any) => {
 		if (Boolean(selectedCurrency)) {
@@ -484,7 +494,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAddContributorOpen(false);
 			setHideDefaultButton(true);
 			setIsButtonDisable(true);
-			setHideDefaultButton(true);
 			setIsListEnabled((prev) => !prev);
 		}
 	};
@@ -539,6 +548,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setCustomStyle(true);
 		}
 	};
+	const checkObjectiveIsPrivate = () => {
+		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
+			return true;
+		}
+		if (objectiveDetail?.isPrivate) {
+			return true;
+		}
+		return false;
+	};
 
 	return (
 		<Fragment>
@@ -563,21 +581,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
 									handleDateChange={(date: any) => {
 										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									name={''}
 									showLabel={false}
 									minDate={new Date(objectiveStartDate || new Date())}
-									maxDate={new Date(keyData.dueDate || new Date())}
-									error={krAttrDateError?.error || ''}
-									helperText={krAttrDateError?.helperText || ''}
+									maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
+									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
+									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 									format='MMM d, yyyy'
 									open={openCalender}
 									disableToolbar={false}
 									durationCycleDetail={durationCycleDetail}
 									handleEndOfMonthDateSelection={(details: any) => {
 										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)));
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
 								/>
@@ -585,7 +603,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 										updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
 									}}
 									name={''}
@@ -600,7 +618,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									durationCycleDetail={durationCycleDetail}
 									handleEndOfMonthDateSelection={(details: any) => {
 										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)));
-										setKRAttrDateError({ error: '', helperText: '' });
+										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
 								/>
@@ -616,7 +634,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												handleClick={(event: any) => handleMetric(event, item)}
 												icon={<Component />}
 												text={item.description}
-												disabled={item.isDisabled}
+												disabled={
+													goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
+														? true
+														: item.isDisabled
+												}
 											/>
 										);
 									})}
@@ -642,6 +664,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											label={'Current'}
 											placeholder={selectedCurrency ? '0.00' : '0'}
 											fullWidth
+											error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
 											onChange={handelCurrentValueChange}
 											InputLabelProps={{
 												shrink: true,
@@ -674,6 +698,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											label={'Target'}
 											placeholder={selectedCurrency ? '0.00' : '0'}
 											fullWidth
+											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
 											onChange={handelTargetValueChange}
 											InputLabelProps={{
 												shrink: true,
@@ -705,72 +731,84 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								)}
 							</Box>
 
-							<Box className='kr-assign-contributor'>
-								<Box className='assign-contributor-label'>
-									<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
-									<Box style={{ textAlign: 'right' }}>
-										<OKRButton
-											className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
-											disabled={hideDefaultButton}
-											icon={<RightArrowIcon />}
-											text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-											handleClick={onHandleShowAllContributors}
-										/>
+							{checkObjectiveIsPrivate() ? (
+								<></>
+							) : (
+								<Box
+									className={
+										hideDefaultButton || addContributorOpen
+											? 'kr-assign-contributor add-contributor-open'
+											: 'kr-assign-contributor'
+									}
+								>
+									<Box className='assign-contributor-label'>
+										<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										<Box style={{ textAlign: 'right' }}>
+											{contributorDetails && contributorDetails.length > 0 && (
+												<OKRButton
+													className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+													disabled={hideDefaultButton}
+													icon={<RightArrowIcon />}
+													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													handleClick={onHandleShowAllContributors}
+												/>
+											)}
+										</Box>
 									</Box>
-								</Box>
 
-								<UserAvatarGroup
-									contributorDetails={contributorDetails}
-									handleAddUserClick={onHandleAddUserClick}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={true}
-									isButtonDisable={isButtonDisable}
-								/>
-								{addContributorOpen ? (
-									<SearchUserPopover
-										{...props}
-										addContributorAnchorEl={addContributorAnchorEl}
-										addContributorOpen={addContributorOpen}
-										setAddContributorOpen={setAddContributorOpen}
-										setAddContributorAnchorEl={setAddContributorAnchorEl}
-										isCustomStyle={customStyle}
-										onSelectedUser={onSelectedUser}
-										handleSearchUserInputChange={handleSearchUserInputChange}
-									/>
-								) : (
-									<></>
-								)}
-								{hideDefaultButton ? (
-									<AddContributorDetail
-										{...props}
-										t={props.t}
-										keyData={keyData}
-										keyAttribute={keyAttribute}
-										durationCycleDetail={durationCycleDetail}
-										objectiveStartDate={objectiveStartDate}
-										objectiveEndDate={objectiveEndDate}
-										selectedContributorDetails={selectedContributorDetails}
-										onHandleCancelClick={onHandleCancelClick}
-										onSaveContributorDetailClick={onSaveContributorDetailClick}
-										getCurrencyIcon={getCurrencyIcon}
-									/>
-								) : (
-									<></>
-								)}
-								{isListEnabled && (
-									<KrContributorList
-										{...props}
+									<UserAvatarGroup
 										contributorDetails={contributorDetails}
-										keyAttribute={keyAttribute}
-										keyData={keyData}
-										objectiveEndDate={objectiveEndDate}
-										getCurrencyIcon={getCurrencyIcon}
-										onDeleteContributor={onDeleteContributor}
-										t={props.t}
+										handleAddUserClick={onHandleAddUserClick}
+										addButtonClassName='add-btn'
+										avatarClassName=''
+										isButtonVisible={true}
+										isButtonDisable={isButtonDisable}
 									/>
-								)}
-							</Box>
+									{addContributorOpen ? (
+										<SearchUserPopover
+											{...props}
+											addContributorAnchorEl={addContributorAnchorEl}
+											addContributorOpen={addContributorOpen}
+											setAddContributorOpen={setAddContributorOpen}
+											setAddContributorAnchorEl={setAddContributorAnchorEl}
+											isCustomStyle={customStyle}
+											onSelectedUser={onSelectedUser}
+											handleSearchUserInputChange={handleSearchUserInputChange}
+										/>
+									) : (
+										<></>
+									)}
+									{hideDefaultButton ? (
+										<AddContributorDetail
+											{...props}
+											t={props.t}
+											keyData={keyData}
+											keyAttribute={keyAttribute}
+											durationCycleDetail={durationCycleDetail}
+											objectiveStartDate={objectiveStartDate}
+											objectiveEndDate={objectiveEndDate}
+											selectedContributorDetails={selectedContributorDetails}
+											onHandleCancelClick={onHandleCancelClick}
+											onSaveContributorDetailClick={onSaveContributorDetailClick}
+											getCurrencyIcon={getCurrencyIcon}
+										/>
+									) : (
+										<></>
+									)}
+									{isListEnabled && (
+										<KrContributorList
+											{...props}
+											contributorDetails={contributorDetails}
+											keyAttribute={keyAttribute}
+											keyData={keyData}
+											objectiveEndDate={objectiveEndDate}
+											getCurrencyIcon={getCurrencyIcon}
+											onDeleteContributor={onDeleteContributor}
+											t={props.t}
+										/>
+									)}
+								</Box>
+							)}
 						</form>
 					</Box>
 				</Box>
