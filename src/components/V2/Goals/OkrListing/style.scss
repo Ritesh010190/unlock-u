@@ -113,7 +113,9 @@
 					padding-right: 0.5em;
 				}
 				.obj-progress {
-					width: 80%;
+					width: 100%;
+					max-width: 170px;
+					min-height: 60px;
 				}
 			}
 			.okr-objective {
@@ -445,6 +447,46 @@
 		&.newly-highlighted {
 			.my-obj-listing-inner {
 				background-color: #fff5ef !important;
+			}
+		}
+	}
+
+	.obj-progress {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 15px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 15px;
+				opacity: 1;
+				background: $color5;
+				@include border-radius(15px);
+			}
+			.MuiSlider-track {
+				height: 15px;
+				@include border-radius(15px);
+				//background: $backgroundColor6; // commented for color coding slider
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				width: 14px;
+				height: 14px;
+				margin-top: -7px;
+				margin-left: -5px;
+				top: 50%;
+				background: $backgroundColor1;
+				border: 1px solid $color2;
+				opacity: 0.5;
 			}
 		}
 	}
