@@ -916,21 +916,16 @@
 			}
 		}
 	}
-	.percentage-progress-bar {
-		position: relative;
-		.progress-save-loader {
-			position: absolute;
-			left: 0;
-			bottom: -2px;
-			line-height: 12px;
-		}
+
+	.progress-save-loader {
+		position: absolute;
+		left: 10;
+		bottom: 7px;
+		line-height: 12px;
 	}
+
 	.boolean-popover-bar {
-		@extend .percentage-progress-bar;
 		padding-bottom: 20px;
-		.progress-save-loader {
-			bottom: -14px;
-		}
 	}
 	&:before {
 		content: '';
@@ -951,20 +946,68 @@
 		.MuiGrid-spacing-xs-1 > .MuiGrid-item {
 			padding: 0 16px 0 4px;
 		}
-		.MuiSwitch-switchBase {
-			color: $backgroundColor1;
-			padding: 3px;
-			.MuiSwitch-thumb {
-				width: 10px;
-				height: 10px;
+		.MuiSwitch-root {
+			width: 24px;
+			height: 14px;
+			display: flex;
+			padding: 0;
+			margin-right: 0px;
+			.MuiSwitch-track {
+				opacity: 1;
+				background: $color9;
 			}
-			+ .MuiSwitch-track {
-				background: $color1;
-			}
-			&.Mui-checked {
-				+ .MuiSwitch-track {
-					background: #f98888;
+			.MuiSwitch-switchBase {
+				padding: 2px;
+				&.Mui-checked {
+					transform: translateX(10px);
 				}
+				&.Mui-checked + .MuiSwitch-track {
+					background: $color1;
+				}
+				.MuiSwitch-thumb {
+					width: 10px;
+					height: 10px;
+					background: $backgroundColor1;
+				}
+			}
+		}
+	}
+	.percentage-progress-bar .no-unit-progress {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 6px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 6px;
+				opacity: 1;
+				background: $backgroundColor5;
+				@include border-radius(6px);
+			}
+			.MuiSlider-track {
+				height: 6px;
+				@include border-radius(6px);
+				//background: $backgroundColor6; // commented for color coding slider
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				width: 14px;
+				height: 14px;
+				margin-top: -7px;
+				margin-left: -5px;
+				top: 50%;
+				background: $backgroundColor1;
+				border: 1px solid $color2;
+				opacity: 0.5;
 			}
 		}
 	}
