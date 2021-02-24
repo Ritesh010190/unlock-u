@@ -287,27 +287,34 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
 									<Paper>
-										<Typography className='popper-progress-title'>Update Progress</Typography>
+										<Typography variant='body1' className='popper-progress-title'>
+											Update Progress
+										</Typography>
 										{okr.metricId === 1 ? (
 											//=== Percentage
-											<Box className='percentage-progress-bar'>
-												<Typography>{okr.score}%</Typography>
-												<Slider
-													defaultValue={progressValue}
-													value={progressValue}
-													valueLabelDisplay='on'
-													min={0}
-													max={okr.targetValue}
-													marks={true}
-													step={100}
-													onChange={handleSliderChange}
-												/>
+											<Fragment>
+												<Typography variant='body1' className='percentage-score-title'>
+													{okr.score}%
+												</Typography>
+												<Box className='percentage-progress-bar'>
+													<Slider
+														defaultValue={progressValue}
+														value={progressValue}
+														valueLabelDisplay='off'
+														min={0}
+														max={okr.targetValue}
+														marks={true}
+														step={25}
+														onChange={handleSliderChange}
+													/>
+												</Box>
+
 												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 													<Box className='progress-save-loader'>
 														<img src={AutoSaveIcon} alt='...' />
 													</Box>
 												)}
-											</Box>
+											</Fragment>
 										) : okr.metricId === 2 ? (
 											//=== Currency
 											<Fragment>
@@ -366,26 +373,28 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											</Box>
 										) : okr.metricId === 5 ? (
 											//=== No Unit
-											<Box className='percentage-progress-bar'>
+											<Fragment>
 												<Typography>{okr.score}%</Typography>
-												<Slider
-													aria-label={t('MyGoalProgressSlider')}
-													style={{ color }}
-													value={okr.currentValue}
-													min={0}
-													max={100}
-													valueLabelDisplay='off'
-													marks={false}
-													step={10}
-													onChange={handleSliderChange}
-												/>
+												<Box className='no-unit-progress'>
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														style={{ color }}
+														value={okr.currentValue}
+														min={0}
+														max={100}
+														valueLabelDisplay='off'
+														marks={false}
+														step={10}
+														onChange={handleSliderChange}
+													/>
+												</Box>
 
 												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 													<Box className='progress-save-loader'>
 														<img src={AutoSaveIcon} alt='...' />
 													</Box>
 												)}
-											</Box>
+											</Fragment>
 										) : (
 											<></>
 										)}
