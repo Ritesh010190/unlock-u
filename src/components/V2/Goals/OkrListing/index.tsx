@@ -794,7 +794,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const scrollList = (e: any) => {
-		//let element = document.getElementById('obj-header');
 		let wrappercontainer = document.getElementById('wrap-container');
 		wrappercontainer?.classList.remove('sticky-obj-shadow');
 		let objelement = document.getElementById('obj-header');
@@ -946,7 +945,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									</Box>
 								)}
 							</Box>
-							<Box>
+							<Box className='my-obj-title-right'>
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 									<Button
 										disabled={currentUser ? true : false}

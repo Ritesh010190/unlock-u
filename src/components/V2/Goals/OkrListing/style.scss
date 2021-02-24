@@ -564,7 +564,7 @@
 		transition: all 0.3s ease-in-out;
 	}
 	&.sticky {
-		.add-btn {
+		.my-obj-title-right {
 			opacity: 1;
 		}
 	}
@@ -576,9 +576,15 @@
 	}
 	.obj-title-wrap {
 		@include flex;
+		align-items: center;
 	}
-	.add-btn {
+	.my-obj-title-right {
 		opacity: 0;
+		@include flex;
+		align-items: center;
+		button {
+			margin-left: 1em;
+		}
 	}
 	.okr-type-select {
 		padding: 0;

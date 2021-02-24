@@ -235,13 +235,10 @@ export const Goals: React.FC<any> = (props) => {
 		let topPos = element?.offsetTop;
 		console.log(topPos);
 		topPos = topPos ? topPos - 50 : 0;
-
 		if (element) {
 			setTimeout(function () {
 				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
 			}, 200);
-			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
-			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
 	};
 
