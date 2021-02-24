@@ -232,7 +232,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<UserAvatarGroup
 									contributorDetails={
 										okr.contributors && okr.contributors.length
-											? okr.contributors.filter((items: any) => items.krStatusId === Enums.KR_STATUS_ACCEPTED)
+											? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 											: []
 									}
 									addButtonClassName='add-btn'
