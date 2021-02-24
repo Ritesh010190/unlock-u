@@ -112,17 +112,31 @@ export const OkrListing: React.FC<any> = (props) => {
 	const currentYear: any = getLocalStorageItem('year') || null;
 
 	const showActionButton = (e: any, goal: any, key: any) => {
-		const updatedList = myGoalList.map((item: any) => {
-			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item[key]) {
-					item[key] = false;
-				} else {
-					item[key] = true;
+		if (!showArchiveList) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					if (item[key]) {
+						item[key] = false;
+					} else {
+						item[key] = true;
+					}
 				}
-			}
-			return item;
-		});
-		setMyGoalList(updatedList);
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else {
+			const updatedList = myArchiveGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					if (item[key]) {
+						item[key] = false;
+					} else {
+						item[key] = true;
+					}
+				}
+				return item;
+			});
+			setArchiveMyGoalList(updatedList);
+		}
 	};
 
 	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
@@ -549,53 +563,49 @@ export const OkrListing: React.FC<any> = (props) => {
 			//Boolean
 			score = kr.currentValue ? 100 : 0;
 		} else {
-			if (kr.targetValue > kr.currentValue) {
-				score = Math.round((kr.currentValue / kr.targetValue) * 100);
-			} else {
-				score = 100;
-			}
+			score = Math.round(((kr.currentValue - kr.startValue) / kr.targetValue) * 100);
 		}
-		return score;
+		score = Math.abs(score);
+		return score > 100 ? 100 : score;
 	};
 	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
-		if (value) {
-			setShowEditLoader({ status: 'pending', id: goalKeyId });
-			const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
-			const resp = await props.updateKrProgressValue(data);
-			if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-				//==== update Progress
-				let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
-				const updatedKrList = myGoalList.map((item: any) => {
-					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
-						if (keys.goalKeyId === goalKeyId) {
-							goalData = item;
-							keys.currentValue = value;
-							keys.score = getKrScore({
-								currentValue: keys.currentValue,
-								targetValue: keys.targetValue,
-								metricId: keys.metricId,
-							});
-						}
-						return keys;
-					});
-					return item;
-				});
-
-				const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
-				const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
-				const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
-
-				const updatedList = updatedKrList.map((item: any) => {
-					if (item.goalObjectiveId === goalData.goalObjectiveId) {
-						item.score = Math.round(progressionScore);
+		setShowEditLoader({ status: 'pending', id: goalKeyId });
+		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		const resp = await props.updateKrProgressValue(data);
+		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			//==== update Progress
+			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
+			const updatedKrList = myGoalList.map((item: any) => {
+				item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+					if (keys.goalKeyId === goalKeyId) {
+						goalData = item;
+						keys.currentValue = value;
+						keys.score = getKrScore({
+							startValue: keys.startValue,
+							currentValue: keys.currentValue,
+							targetValue: keys.targetValue,
+							metricId: keys.metricId,
+						});
 					}
-					return item;
+					return keys;
 				});
-				setMyGoalList(updatedList);
-				setShowEditLoader({ status: '', id: 0 });
-			} else {
-				setShowEditLoader({ status: '', id: 0 });
-			}
+				return item;
+			});
+
+			const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+			const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+			const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+
+			const updatedList = updatedKrList.map((item: any) => {
+				if (item.goalObjectiveId === goalData.goalObjectiveId) {
+					item.score = Math.round(progressionScore);
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+			setShowEditLoader({ status: '', id: 0 });
+		} else {
+			setShowEditLoader({ status: '', id: 0 });
 		}
 	};
 
@@ -749,7 +759,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
-
+		data.goalStatusId = Enums.GOAL_STATUS_ARCHIVE;
 		if (saveType === 2 || saveType === 3) {
 			saveAndEditObjectiveAndKr(data, saveType, false);
 		} else if (saveType === 1) {
@@ -898,6 +908,44 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOpen(anchorEl ? false : true);
 		}
 	};
+
+	//Select OKR Type
+	const [okrType, setOkrType] = useState<string>('0');
+	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
+
+	const handleOkrTypeChange = (event: any) => {
+		setOkrType(event.target.value);
+	};
+
+	const handleOkrTypeClose = () => {
+		setOpenOkrType(false);
+	};
+
+	const handleOkrTypeOpen = () => {
+		setOpenOkrType(true);
+	};
+
+	const getFilter = () => (
+		<GoalOkrFilter
+			{...props}
+			t={t}
+			filterCondition={filterCondition}
+			clearAllFilter={props.clearAllFilter}
+			uncheckFilterCondition={props.uncheckFilterCondition}
+			filterList={props.filterList}
+		/>
+	);
+
+	const getListHeader = () => (
+		<OkrListingHead
+			sortGoalList={props.sortGoalList}
+			sortingColumn={props.sortingColumn}
+			sortOrder={props.sortOrder}
+			showArchiveList={showArchiveList}
+			expandCollapseAll={expandCollapseAll}
+			isExpandAll={isExpandAll}
+		/>
+	);
 
 	return (
 		<Fragment>
@@ -1086,15 +1134,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead
-						sortGoalList={props.sortGoalList}
-						sortingColumn={props.sortingColumn}
-						sortOrder={props.sortOrder}
-						showArchiveList={showArchiveList}
-						expandCollapseAll={expandCollapseAll}
-						isExpandAll={isExpandAll}
-					/>
-
+					{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : !showArchiveList && getListHeader()}
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
@@ -1140,6 +1180,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																openDrawer={openDrawer}
 																setOpenDrawer={setOpenDrawer}
 																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																showArchiveList={showArchiveList}
 																{...props}
 															/>
 														</Fragment>
