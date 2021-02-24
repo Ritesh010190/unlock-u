@@ -707,7 +707,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		data.objectiveCycleId = currentCycleId;
-		data.goalStatusId = Enums.GOAL_STATUS_ARCHIVE;
 		if (saveType === 2 || saveType === 3) {
 			if (data.myGoalsDetails && data.myGoalsDetails.length > 0) {
 				saveAndEditObjectiveAndKr(data, saveType, false);
