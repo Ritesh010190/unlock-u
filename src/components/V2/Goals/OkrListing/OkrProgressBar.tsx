@@ -94,7 +94,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-				<Box>
+				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
 				</Box>
@@ -116,7 +116,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				//standalone Case
 				<Fragment>
 					<Box
-						className='obj-progress'
+						className='kr-progress'
 						onClick={handleToggle}
 						onMouseEnter={() => setShowTime(false)}
 						onMouseLeave={() => setShowTime(true)}
@@ -184,7 +184,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<Fragment>
-					<Box onClick={handleToggle} onMouseEnter={() => setShowTime(false)} onMouseLeave={() => setShowTime(true)}>
+					<Box
+						className='obj-progress'
+						onClick={handleToggle}
+						onMouseEnter={() => setShowTime(false)}
+						onMouseLeave={() => setShowTime(true)}
+					>
 						{okr.metricId === 1 ? (
 							//=== Percentage
 							<Fragment>

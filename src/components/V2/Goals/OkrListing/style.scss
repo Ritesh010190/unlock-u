@@ -117,6 +117,11 @@
 					max-width: 170px;
 					min-height: 60px;
 				}
+				.kr-progress {
+					width: 100%;
+					max-width: 170px;
+					min-height: 70px;
+				}
 			}
 			.okr-objective {
 				max-width: 85%;
@@ -450,7 +455,7 @@
 			}
 		}
 	}
-
+	/*Progress bar css*/
 	.obj-progress {
 		button {
 			padding: 0;
@@ -473,7 +478,6 @@
 			.MuiSlider-track {
 				height: 15px;
 				@include border-radius(15px);
-				//background: $backgroundColor6; // commented for color coding slider
 			}
 			.Mui-disabled {
 				display: none;
@@ -487,6 +491,34 @@
 				background: $backgroundColor1;
 				border: 1px solid $color2;
 				opacity: 0.5;
+			}
+		}
+	}
+	.kr-progress {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 6px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 6px;
+				opacity: 1;
+				background: $color5;
+				@include border-radius(15px);
+			}
+			.MuiSlider-track {
+				height: 6px;
+				@include border-radius(15px);
+			}
+			.Mui-disabled {
+				display: none;
 			}
 		}
 	}
