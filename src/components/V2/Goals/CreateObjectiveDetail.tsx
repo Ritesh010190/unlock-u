@@ -30,6 +30,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		resetKeyAttributeById,
 		formSubmit,
 		goalFormError,
+		setShowKr,
 	} = props;
 
 	const isDisabled = () => {
@@ -119,6 +120,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							deleteAddedKR={deleteAddedKR}
 							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
 							goalFormError={goalFormError}
+							setShowKr={setShowKr}
 							{...props}
 						/>
 					))

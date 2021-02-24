@@ -32,14 +32,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<OKRButton className='card-menu-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									{okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING
+									{!isLocked &&
+									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
 										? [
 												<MenuItem
 													onClick={() => {

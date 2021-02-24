@@ -34,6 +34,12 @@ export const PageHeader: React.FC<any> = (props) => {
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
 
+	useEffect(() => {
+		return () => {
+			closePopup();
+		};
+	}, [props]);
+
 	/**
 	 *
 	 * @param event
