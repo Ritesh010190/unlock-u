@@ -100,7 +100,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-				<Box>
+				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
 				</Box>
@@ -185,7 +185,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<Fragment>
-					<Box onClick={handleToggle} onMouseEnter={() => setShowTime(false)} onMouseLeave={() => setShowTime(true)}>
+					<Box
+						className='kr-progress'
+						onClick={handleToggle}
+						onMouseEnter={() => setShowTime(false)}
+						onMouseLeave={() => setShowTime(true)}
+					>
 						{okr.metricId === 1 ? (
 							//=== Percentage
 							<Fragment>
@@ -194,7 +199,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -208,7 +213,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -236,7 +241,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -250,7 +255,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -273,7 +278,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 
 					<Popper
-						className='popper-menu-list popper-progress-bar'
+						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
@@ -292,7 +297,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												<Typography variant='body1' className='percentage-score-title'>
 													{okr.score}%
 												</Typography>
-												<Box className='percentage-progress-bar'>
+												<Box className='currency-updated-field'>
 													{/* <Slider
 														defaultValue={progressValue}
 														value={progressValue}
@@ -309,9 +314,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 														inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 														onChange={(e: any) => handleFieldChange(e.target.value)}
 														InputProps={{
-															startAdornment: <InputAdornment position='start'>%</InputAdornment>,
+															startAdornment: (
+																<InputAdornment position='start'>
+																	<PercentageIcon />
+																</InputAdornment>
+															),
 														}}
 													/>
+													<Box className='current-traget-value'>
+														<Typography>
+															{okr.currentValue} to {okr.targetValue}
+														</Typography>
+													</Box>
 												</Box>
 
 												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
@@ -356,7 +370,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 														inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 														onChange={(e: any) => handleFieldChange(e.target.value)}
 														InputProps={{
-															startAdornment: <InputAdornment position='start'>#</InputAdornment>,
+															startAdornment: (
+																<InputAdornment position='start'>
+																	<NumbersIcon />
+																</InputAdornment>
+															),
 														}}
 													/>
 													<Box className='current-traget-value'>

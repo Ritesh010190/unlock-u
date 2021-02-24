@@ -161,6 +161,11 @@
 					max-width: 170px;
 					min-height: 60px;
 				}
+				.kr-progress {
+					width: 100%;
+					max-width: 170px;
+					min-height: 70px;
+				}
 			}
 			.okr-objective {
 				max-width: 85%;
@@ -494,7 +499,7 @@
 			}
 		}
 	}
-
+	/*Progress bar css*/
 	.obj-progress {
 		button {
 			padding: 0;
@@ -517,7 +522,6 @@
 			.MuiSlider-track {
 				height: 15px;
 				@include border-radius(15px);
-				//background: $backgroundColor6; // commented for color coding slider
 			}
 			.Mui-disabled {
 				display: none;
@@ -531,6 +535,34 @@
 				background: $backgroundColor1;
 				border: 1px solid $color2;
 				opacity: 0.5;
+			}
+		}
+	}
+	.kr-progress {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 6px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 6px;
+				opacity: 1;
+				background: $color5;
+				@include border-radius(15px);
+			}
+			.MuiSlider-track {
+				height: 6px;
+				@include border-radius(15px);
+			}
+			.Mui-disabled {
+				display: none;
 			}
 		}
 	}
@@ -608,6 +640,7 @@
 	&.sticky {
 		.my-obj-title-right {
 			opacity: 1;
+			pointer-events: auto;
 		}
 	}
 	.home-title {
@@ -624,6 +657,7 @@
 		opacity: 0;
 		@include flex;
 		align-items: center;
+		pointer-events: none;
 		button {
 			margin-left: 1em;
 		}
@@ -900,13 +934,14 @@
 		}
 	}
 }
-.popper-menu-list.popper-progress-bar {
-	margin-right: 0px;
+.popper-progress-bar {
+	z-index: 9990;
 	padding: 0.625em 0.625em 1.25em;
 	border-radius: 0.375em;
 	box-shadow: 0px 0.625em 1.875em $color3Light3;
 	background-color: $backgroundColor1;
 	min-width: 270px;
+	max-width: 270px;
 	min-height: 102px;
 	&:before {
 		content: '';
@@ -919,6 +954,24 @@
 		top: -10px;
 		left: 50%;
 		margin-left: -11px;
+	}
+	&[x-placement~='top-end'] {
+		//border: 1px solid red;
+		&:before {
+			display: none;
+		}
+		&:after {
+			content: '';
+			width: 0px;
+			height: 0px;
+			border-left: 10px solid transparent;
+			border-right: 10px solid transparent;
+			border-top: 10px solid $backgroundColor1;
+			position: absolute;
+			bottom: -10px;
+			left: 50%;
+			margin-left: -11px;
+		}
 	}
 	.MuiPaper-elevation1 {
 		box-shadow: none;
