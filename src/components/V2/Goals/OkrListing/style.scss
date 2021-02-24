@@ -932,13 +932,14 @@
 		}
 	}
 }
-.popper-menu-list.popper-progress-bar {
-	margin-right: 0px;
+.popper-progress-bar {
+	z-index: 9990;
 	padding: 0.625em 0.625em 1.25em;
 	border-radius: 0.375em;
 	box-shadow: 0px 0.625em 1.875em $color3Light3;
 	background-color: $backgroundColor1;
 	min-width: 270px;
+	max-width: 270px;
 	min-height: 102px;
 	&:before {
 		content: '';

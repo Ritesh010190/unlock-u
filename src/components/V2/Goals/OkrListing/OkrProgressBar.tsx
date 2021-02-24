@@ -185,7 +185,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : (
 				<Fragment>
 					<Box
-						className='obj-progress'
+						className='kr-progress'
 						onClick={handleToggle}
 						onMouseEnter={() => setShowTime(false)}
 						onMouseLeave={() => setShowTime(true)}
@@ -198,7 +198,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -212,7 +212,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -240,7 +240,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -253,7 +253,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
 									value={okr.score}
-									valueLabelDisplay='off'
+									valueLabelDisplay='on'
 									marks={false}
 									step={10}
 									disabled
@@ -276,7 +276,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 
 					<Popper
-						className='popper-menu-list popper-progress-bar'
+						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
