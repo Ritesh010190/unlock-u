@@ -608,6 +608,7 @@
 	&.sticky {
 		.my-obj-title-right {
 			opacity: 1;
+			pointer-events: auto;
 		}
 	}
 	.home-title {
@@ -624,6 +625,7 @@
 		opacity: 0;
 		@include flex;
 		align-items: center;
+		pointer-events: none;
 		button {
 			margin-left: 1em;
 		}
