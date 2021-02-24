@@ -505,15 +505,42 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	const getKrScore = (kr: any) => {
+		let score = 0;
+		if (kr.metricId === 5) {
+			//no unit
+			score = kr.currentValue;
+		} else if (kr.metricId === 4) {
+			//Boolean
+			score = kr.currentValue ? 100 : 0;
+		} else {
+			if (kr.targetValue > kr.currentValue) {
+				score = Math.round((kr.currentValue / kr.targetValue) * 100);
+			} else {
+				score = 100;
+			}
+		}
+		return score;
+	};
 	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
 		if (value) {
 			setShowEditLoader({ status: 'pending', id: goalKeyId });
 			const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 			const resp = await props.updateKrProgressValue(data);
 			if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+				//==== update Progress
 				const updatedList = myGoalList.map((item: any) => {
-					if (item.goalObjectiveId === goalKeyId) {
-					}
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === goalKeyId) {
+							keys.currentValue = value;
+							keys.score = getKrScore({
+								currentValue: keys.currentValue,
+								targetValue: keys.targetValue,
+								metricId: keys.metricId,
+							});
+						}
+						return keys;
+					});
 					return item;
 				});
 

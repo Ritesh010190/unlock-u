@@ -25,13 +25,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
-	const [progressValue, setProgressValue] = useState<number | number[]>(okr.currentValue);
+	const [progressValue, setProgressValue] = useState<number | number[]>(0);
 	let { currentYear } = getQuarterStartEnd();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setProgressValue(0);
+		setProgressValue(okr.currentValue);
 		// if (okr.metricId !== 5) {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
@@ -51,6 +51,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleFieldChange = (newValue: any) => {
+		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId, newValue, currentYear);
 	};
 	return (
@@ -204,7 +205,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
-									value={0}
+									value={okr.score}
 									valueLabelDisplay='off'
 									marks={false}
 									step={10}
@@ -240,12 +241,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Box className='percentage-progress-bar'>
 												<Typography>{okr.score}%</Typography>
 												<Slider
+													defaultValue={progressValue}
 													value={progressValue}
 													valueLabelDisplay='on'
-													min={okr.currentValue}
+													min={0}
 													max={okr.targetValue}
-													marks={false}
-													step={5}
+													marks={true}
+													step={100}
 													onChange={handleSliderChange}
 												/>
 												{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
@@ -260,7 +262,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												<Box className='currency-updated-field'>
 													<TextField
 														placeholder={'0'}
-														value={okr.currentValue}
+														value={progressValue}
 														onChange={(e: any) => {
 															handleFieldChange(e.target.value);
 														}}
@@ -281,7 +283,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												<Box className='currency-updated-field'>
 													<TextField
 														placeholder={'0'}
-														value={okr.currentValue}
+														value={progressValue}
 														onChange={(e: any) => handleFieldChange(e.target.value)}
 														InputProps={{
 															startAdornment: <InputAdornment position='start'>#</InputAdornment>,
@@ -302,12 +304,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Fragment>
 												<Typography>{okr.score}%</Typography>
 												<Slider
-													value={progressValue}
-													valueLabelDisplay='on'
-													min={okr.currentValue}
-													max={okr.targetValue}
+													aria-label={t('MyGoalProgressSlider')}
+													style={{ color }}
+													value={okr.currentValue}
+													min={0}
+													max={100}
+													valueLabelDisplay='off'
 													marks={false}
-													step={5}
+													step={10}
 													onChange={handleSliderChange}
 												/>
 												{showEditLoader &&
