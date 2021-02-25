@@ -155,6 +155,7 @@ export default function CustomDomain(props) {
 							<div className='footer-content'>
 								<Typography variant='body2'>
 									&copy; {currentYear} {t('infoproRights')}
+									{' | '}
 									<Link target='_blank' to='/privacy-policy'>
 										{t('privacyPolicy')}
 									</Link>

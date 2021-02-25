@@ -98,6 +98,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
 	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [isTargetValueUpdated, setIsTargetValueUpdated] = useState<Boolean>(false);
+	const [isStartValueUpdated, setIsStartValueUpdated] = useState<Boolean>(false);
+	const [isContributorUpdated, setIsContributorUpdated] = useState<Boolean>(false);
+
 	const [modalProps, setModalProps] = useState({
 		open: false,
 		type: '',
@@ -119,6 +123,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			});
 		}
 	}, [goalDetail]);
+
 	useEffect(() => {
 		if (keyAttribute && keyAttribute.contributors) {
 			setContributorDetails(keyAttribute.contributors);
@@ -340,11 +345,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const { value } = event.target;
 		checkNumber(value, 'startValue');
 		setIsUpdated(true);
+		setIsStartValueUpdated(true);
 	};
 	const handelTargetValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'targetValue');
 		setIsUpdated(true);
+		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
 	};
 	const handleCurrencySelection = (selectedCurrency: any) => {
@@ -446,6 +453,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setSelectedContributorDetails(contributorObject);
 		}
 	};
+
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
 			const isExist =
@@ -468,6 +476,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setHideDefaultButton(false);
 			setIsButtonDisable(false);
 			setSelectedContributorDetails(contributorObject);
+			setIsContributorUpdated(true);
 		}
 	};
 	const onHandleCancelClick = (_event: any) => {
@@ -581,7 +590,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={hideDefaultButton}
-				isSaveButtonDisabled={isKRAttributeUpdated()}
+				isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
 			>
 				<Box className='okr-drawer-content'>
@@ -672,7 +681,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<Box display='flex'>
 										<TextField
 											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-											value={keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue || ''}
+											value={
+												keyAttribute.startValue
+													? keyAttribute.startValue
+													: isStartValueUpdated
+													? keyAttribute.startValue
+														? keyAttribute.startValue
+														: ''
+													: keyData.startValue || ''
+											}
 											className='current-value'
 											label={'Current'}
 											placeholder={selectedCurrency ? '0.00' : '0'}
@@ -707,7 +724,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 										<TextField
 											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-											value={keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue || ''}
+											value={
+												keyAttribute.targetValue
+													? keyAttribute.targetValue
+													: isTargetValueUpdated
+													? keyAttribute.targetValue
+														? keyAttribute.targetValue
+														: ''
+													: keyData.targetValue || ''
+											}
 											className='target-value'
 											label={'Target'}
 											placeholder={selectedCurrency ? '0.00' : '0'}

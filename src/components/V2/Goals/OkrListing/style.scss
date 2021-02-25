@@ -491,6 +491,10 @@
 					}
 				}
 			}
+			.button-gray-kr {
+				box-shadow: none;
+				cursor: text;
+			}
 		}
 		&.newly-highlighted {
 			.my-obj-listing-inner {
@@ -1280,4 +1284,9 @@
 	justify-content: space-between;
 	width: 100%;
 	align-items: center;
+}
+.people-view-wrapper {
+	.content-header {
+		align-items: flex-start;
+	}
 }
