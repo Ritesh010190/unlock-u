@@ -257,6 +257,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelDisplay='on'
 							marks={false}
 							step={10}
+							getAriaValueText={`${okr.score} %`}
 						/>
 					</Fragment>
 				) : okr.metricId === 2 ? (
