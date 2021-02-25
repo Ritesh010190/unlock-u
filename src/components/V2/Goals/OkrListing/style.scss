@@ -566,7 +566,7 @@
 			.MuiSlider-thumb {
 				width: 0;
 				height: 0;
-				margin-top: 0;
+				margin-top: -0.5em;
 				&:hover {
 					box-shadow: unset;
 				}
@@ -576,7 +576,7 @@
 				.MuiSlider-valueLabel {
 					top: -2.5em;
 					left: -50%;
-					transform: translate(-50%);
+					transform: translate(-40%);
 					span[class^='PrivateValueLabel-circle'] {
 						transform: rotate(0);
 						width: auto;
@@ -787,7 +787,9 @@
 .kr-add-objective,
 .add-objective-select {
 	padding-bottom: 0px !important;
-
+	.MuiTouchRipple-root {
+		display: none !important;
+	}
 	.MuiListItem-gutters {
 		padding: 1em 0.625em;
 		border-bottom: 1px solid $color10;
@@ -839,9 +841,6 @@
 				top: 50%;
 				margin-top: -9px;
 			}
-		}
-		.MuiTouchRipple-root {
-			display: none !important;
 		}
 	}
 	.kr-add-objective-left {
@@ -1030,7 +1029,7 @@
 		border-radius: 0px;
 	}
 	.popper-progress-title {
-		margin-bottom: 0.9375em;
+		margin-bottom: 20px;
 		font-size: 14px;
 	}
 	.percentage-score-title.MuiTypography-body1 {
@@ -1042,21 +1041,26 @@
 		position: relative;
 		.MuiInputAdornment-positionStart {
 			position: absolute;
-			left: 0;
+			left: 0px;
+			top: 16px;
 			svg {
-				max-width: 15px;
+				max-height: 14px;
+				max-width: 14px;
 			}
 		}
 		.MuiTextField-root {
 			width: 100%;
 			.MuiInputBase-root {
 				border-bottom: 2px solid $color2Light1;
+
 				&::before,
 				&::after {
 					display: none;
 				}
 				.MuiInputBase-input {
 					line-height: 17px;
+					padding-bottom: 4px;
+					padding-top: 8px;
 				}
 			}
 			&:hover {
@@ -1064,8 +1068,10 @@
 					border-bottom: 2px solid $color1;
 				}
 				.MuiInputAdornment-positionStart {
-					.MuiTypography-root {
-						color: $color1;
+					svg {
+						path {
+							fill: $color1;
+						}
 					}
 				}
 			}
@@ -1098,6 +1104,7 @@
 		}
 		.MuiGrid-spacing-xs-1 > .MuiGrid-item {
 			padding: 0 16px 0 4px;
+			color: $color9;
 		}
 		.MuiSwitch-root {
 			width: 24px;
@@ -1214,6 +1221,23 @@
 				background: $backgroundColor1;
 				border: 1px solid $color2;
 				opacity: 0.5;
+			}
+		}
+	}
+	.progress-non-actionable {
+		.non-action-text {
+			margin-bottom: 0.75em;
+		}
+		.non-action-matric {
+			@include flex;
+			.MuiBox-root {
+				width: 40%;
+			}
+			.non-action-left {
+				margin-right: 1em;
+			}
+			.MuiFormLabel-root {
+				margin-bottom: 0.1875em;
 			}
 		}
 	}
