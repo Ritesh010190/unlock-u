@@ -573,13 +573,15 @@
 				&:after {
 					display: none;
 				}
-				&.MuiSlider-active {
+				&.MuiSlider-active,
+				&.Mui-focusVisible {
 					box-shadow: unset;
 				}
 				.MuiSlider-valueLabel {
 					top: -3em;
 					left: -50%;
 					transform: translate(-35%);
+					@include transition;
 					span[class^='PrivateValueLabel-circle'] {
 						transform: rotate(0);
 						width: auto;
@@ -608,6 +610,18 @@
 						left: 50%;
 						margin-left: -6px;
 						opacity: 0.5;
+					}
+				}
+			}
+		}
+		&:hover {
+			.MuiSlider-root {
+				.MuiSlider-thumb {
+					.MuiSlider-valueLabel {
+						span[class^='PrivateValueLabel-circle'],
+						&:after {
+							opacity: 1;
+						}
 					}
 				}
 			}

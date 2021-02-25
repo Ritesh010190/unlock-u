@@ -431,11 +431,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						getActionableProgressScore()
 					)}
 					<Popper
+						style={{ pointerEvents: 'none' }}
 						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
-						transition
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
