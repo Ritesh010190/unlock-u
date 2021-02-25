@@ -1242,3 +1242,25 @@
 		}
 	}
 }
+.welcome-wrap-content {
+	&:before {
+		display: none;
+	}
+	&.create-form-display {
+		.my-obj-no-content {
+			opacity: 1;
+			pointer-events: auto;
+		}
+		&:before {
+			display: block;
+		}
+	}
+}
+.my-obj-no-content {
+	opacity: 0;
+	pointer-events: none;
+	@include flex;
+	justify-content: space-between;
+	width: 100%;
+	align-items: center;
+}
