@@ -58,18 +58,10 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
-			// if (!formData.currentValue) {
-			// 	setKRAttrDateError({
-			// 		error: t('currentValueError'),
-			// 		helperText: t('currentValueError'),
-			// 		type: 'currentValue',
-			// 	});
-			// 	return false;
-			// }
-			if (!formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
-					error: t('targetValueError'),
-					helperText: t('targetValueError'),
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
 				return false;

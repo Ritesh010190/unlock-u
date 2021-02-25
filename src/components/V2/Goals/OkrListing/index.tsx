@@ -76,7 +76,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		score: 0,
 		startDate: '',
 		dueDate: '',
-		currentValue: 0,
+		startValue: 0,
 		targetValue: 0,
 		message: '',
 		metricName: '',
@@ -226,7 +226,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				importedId: orphanKRData?.importedId || 0,
 				progress: orphanKRData?.progress || 0,
 				source: orphanKRData?.source || 0,
-				currentValue: orphanKRData?.currentValue || 0,
+				startValue: orphanKRData?.startValue || 0,
 				targetValue: orphanKRData?.targetValue || 0,
 				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
 				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
@@ -673,7 +673,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, currentValue, targetValue } =
+			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
 				objectiveKRDetails && objectiveKRDetails.krDetails;
 			const { contributors } =
 				objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : { contributors: [] };
@@ -697,7 +697,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					score: score || 0,
 					startDate: startDate || '',
 					dueDate: dueDate || '',
-					currentValue: currentValue || 0,
+					startValue: startValue || 0,
 					targetValue: targetValue || 0,
 					message: '',
 					metricName: '',

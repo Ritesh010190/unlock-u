@@ -73,7 +73,7 @@ export const Goals: React.FC<any> = (props) => {
 		contributors: [],
 		metricId: Enums.ZERO,
 		currencyId: Enums.ZERO,
-		currentValue: Enums.ZERO,
+		startValue: Enums.ZERO,
 		targetValue: Enums.ZERO,
 		assignmentTypeId: Enums.TWO,
 		krStatusId: Enums.TWO,
