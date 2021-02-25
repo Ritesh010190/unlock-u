@@ -124,6 +124,7 @@ export const AlignObjective = (props) => {
 				const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
 				props.getAlignObjective(data);
 			}
+			props.fetchOkr();
 			enqueueSnackbar(t('goalAlignSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {
 			enqueueSnackbar(t('goalAlignFail'), { variant: 'error', autoHideDuration: 3000 });
