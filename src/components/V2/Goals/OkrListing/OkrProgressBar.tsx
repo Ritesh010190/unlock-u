@@ -113,9 +113,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
-						<Typography variant='body1' className='percentage-score-title'>
-							{okr.score}%
-						</Typography>
 						<Box className='currency-updated-field'>
 							<TextField
 								placeholder={'0'}
