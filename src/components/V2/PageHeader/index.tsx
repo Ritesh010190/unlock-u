@@ -22,6 +22,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		scrollTo,
 		isLocked,
 		showArchiveList,
+		setShowAlignGoal,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -154,6 +155,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							anchorEl={anchorEl}
 							closePopup={closePopup}
 							{...props}
+							setShowAlignGoal={setShowAlignGoal}
 							showAddGoalForm={showAddGoalForm}
 							scrollTo={scrollTo}
 						/>

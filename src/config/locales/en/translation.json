@@ -605,5 +605,6 @@
 	"currentValueError": "Current value is not set.",
 	"targetValueError": "Target value is not set.",
 	"deleteKeyResultConfirmation": "Are you sure you want to delete this Key Result",
-	"notYetAccepted": "Not yet accepted"
+	"notYetAccepted": "Not yet accepted",
+	"startCurrentSameError":"Current and Target value is same"
 }

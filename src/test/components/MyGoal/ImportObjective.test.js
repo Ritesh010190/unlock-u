@@ -133,7 +133,7 @@ describe('<ImportObjective />', () => {
 
 	it('displays import okr list', () => {
 		const component = shallow(<ImportObjective {...Object.assign(props, { goalList: [{ myGoalsDetails: [] }] })} />);
-		const okrListWrapper = component.find('.import-okr-list');
+		const okrListWrapper = component.find('.contribute-okr-list');
 		expect(okrListWrapper.exists()).toBe(true);
 		component.unmount();
 	});
