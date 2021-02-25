@@ -40,6 +40,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
@@ -101,6 +102,13 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	/** effect hooks */
+	// useEffect(() => {
+	// 	/** get master data for OKR */
+	// 	props.getOkrMasterData();
+	// 	props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
+
 	useEffect(() => {
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
@@ -110,6 +118,7 @@ export const Goals: React.FC<any> = (props) => {
 			clearAllFilter();
 			setGoalDetail({});
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
@@ -410,7 +419,7 @@ export const Goals: React.FC<any> = (props) => {
 		setDefaultData(data, okrMasterData, type);
 
 		try {
-			const response = await addUpdateObjective(data, isAdd);
+			const response = await addUpdateObjective([data], isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setShowArchiveList(false);
 				setFormSubmit(false);

@@ -493,7 +493,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											className='button-blue-text draft-btn'
 											icon={<SaveAsDraft />}
 											text={t('saveAsDraft')}
-											handleClick={(e: any) => saveChanges(e, okr, 3)}
+											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
 										/>
 										<OKRButton
 											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
