@@ -255,9 +255,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
-							getAriaValueText={`${okr.score} %`}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
 					</Fragment>
 				) : okr.metricId === 2 ? (
@@ -268,8 +268,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
 					</Fragment>
 				) : okr.metricId === 3 ? (
@@ -279,9 +280,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
 							value={okr.score}
-							valueLabelDisplay='off'
-							marks={false}
-							step={10}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
 					</Fragment>
 				) : okr.metricId === 4 ? (
@@ -292,8 +294,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
 					</Fragment>
 				) : okr.metricId === 5 ? (
@@ -304,8 +307,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
 					</Fragment>
 				) : (
