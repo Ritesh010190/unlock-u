@@ -1753,7 +1753,7 @@ body {
 		@include transition;
 		&:hover {
 			background: $color9Light2;
-			box-shadow: 6px 9px 26px $color9Light1;
+			box-shadow: 3px 4px 10px $color9Light2;
 		}
 		svg {
 			margin-right: 0.375em;
