@@ -598,7 +598,7 @@
 	"archive": "Archive",
 	"notYetUpdated": "Not yet updated",
 	"clickToUpdateProgress": "Click to update progress",
-	"wantsContribution": "{{name}} wants your contribution to achieve her goal.",
+	"wantsContribution": "{{name}} requested your contribution on this OKR.",
 	"notSubmitted": "Not yet submitted",
 	"objectiveNameError": "Objective Name is empty.",
 	"keyResultError": "Key Result is empty.",

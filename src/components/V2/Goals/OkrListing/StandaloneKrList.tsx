@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import { InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
+import { DragIndicator, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -58,6 +58,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
+								<DragIndicator />
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
 										<Tooltip title={okr.keyDescription} arrow>

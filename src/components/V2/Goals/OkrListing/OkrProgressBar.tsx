@@ -360,11 +360,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>${okr.currentValue}%</Typography>
+								<Typography variant='body1'>${okr.currentValue}</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
-								<Typography variant='body1'>${okr.targetValue}%</Typography>
+								<Typography variant='body1'>${okr.targetValue}</Typography>
 							</Box>
 						</Box>
 					) : okr.metricId === 3 ? (
