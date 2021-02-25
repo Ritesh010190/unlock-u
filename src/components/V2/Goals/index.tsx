@@ -373,7 +373,7 @@ export const Goals: React.FC<any> = (props) => {
 		return updatedData;
 	};*/
 
-	const setDefaultData = (data: any, masterData: any, type: Number) => {
+	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
 		if (data.goalTypeId === Enums.ZERO) {
 			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
@@ -383,14 +383,16 @@ export const Goals: React.FC<any> = (props) => {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
 		}
+		setGoalStatusId(type, data);
+	};
 
+	const setGoalStatusId = (type: number, data: any) => {
 		if (type === Enums.TWO && data.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			data.goalStatusId = type;
 		}
 
 		if (type === Enums.THREE) {
-			const { goalStatusId } = goalStatus.find((item: any) => item.name === 'Draft');
-			data.goalStatusId = goalStatusId;
+			data.goalStatusId = Enums.GOAL_STATUS_DRAFT;
 		}
 	};
 
@@ -410,9 +412,17 @@ export const Goals: React.FC<any> = (props) => {
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
-			item.contributors = objectiveDetail?.isPrivate ? [] : item.contributors;
+			setGoalStatusId(type, item);
+			item.contributors = objectiveDetail?.isPrivate
+				? []
+				: item.contributors.map((contributor: any) => {
+						setGoalStatusId(type, contributor);
+						return contributor;
+				  });
+
 			return item;
 		});
+
 		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
 
 		let data = { ...objectiveDetail, myGoalsDetails: filterData };
