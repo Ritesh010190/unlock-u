@@ -179,6 +179,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const showAddGoalForm = (show: Boolean) => {
+		setFormSubmit(false);
 		setGoalDetail({});
 		setShowAlignGoal(false);
 		setShowAddGoal(show);
@@ -414,12 +415,13 @@ export const Goals: React.FC<any> = (props) => {
 		});
 		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
 
-		const data = { ...objectiveDetail, myGoalsDetails: filterData };
+		let data = { ...objectiveDetail, myGoalsDetails: filterData };
 		/** set default data to save goals */
 		setDefaultData(data, okrMasterData, type);
 
 		try {
-			const response = await addUpdateObjective([data], isAdd);
+			const dataToSave = isAdd ? [{ ...data }] : { ...data };
+			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setShowArchiveList(false);
 				setFormSubmit(false);
@@ -436,6 +438,7 @@ export const Goals: React.FC<any> = (props) => {
 				});
 				return 'success';
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				setFormSubmit(false);
 				const errorMessages = Object.values(response?.data?.messageList);
 				if (errorMessages && errorMessages.length > 0) {
 					errorMessages.forEach((item: any) =>
@@ -447,6 +450,7 @@ export const Goals: React.FC<any> = (props) => {
 				}
 				return 'error';
 			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				setFormSubmit(false);
 				enqueueSnackbar(t('goalAddedFail'), {
 					variant: 'error',
 					autoHideDuration: 5000,
@@ -454,6 +458,7 @@ export const Goals: React.FC<any> = (props) => {
 				return 'error';
 			}
 		} catch (e) {
+			setFormSubmit(false);
 			console.error(e);
 		}
 	};
