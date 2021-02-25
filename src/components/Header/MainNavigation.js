@@ -42,22 +42,6 @@ export default function MainNavigation(props) {
 					<Typography variant='span' className='home-hover'>
 						<HomeHoverIcon />
 					</Typography>
-
-					{/*<AnimatedIcon
-						className='home-gray-hover'
-						width='22'
-						type='image/svg+xml'
-						alt='HomeImage'
-						imagePath={HomeGrayImage}
-					/>
-
-					<AnimatedIcon
-						className='home-blue-hover'
-						width='22'
-						type='image/svg+xml'
-						alt='HomeImage'
-						imagePath={HomeBlueImage}
-					/>*/}
 				</Link>
 			</MenuItem>
 			{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
