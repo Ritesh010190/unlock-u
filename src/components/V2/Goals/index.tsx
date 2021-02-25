@@ -208,7 +208,7 @@ export const Goals: React.FC<any> = (props) => {
 					item.expand = isExpand;
 				}
 			}
-			item.noOfContributor = item.contributors.length + 1;
+			item.noOfContributor = item.contributors && item.contributors?.length ? item.contributors?.length + 1 : 0;
 			let { okrProgress } = getOkrProgressDetails({
 				value: item.score,
 				dueDate: item.dueDate,

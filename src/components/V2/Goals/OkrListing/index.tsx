@@ -891,8 +891,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const weldiv = document.getElementById('welcome-id');
 		let welcomecontainer = document.getElementById('wrap-container');
 		if (weldiv?.classList.contains('welcome-content')) {
-			console.log(weldiv?.classList.contains('welcome-content'));
-
 			welcomecontainer?.classList.add('welcome-wrap-content');
 		} else {
 			welcomecontainer?.classList.remove('welcome-wrap-content');
