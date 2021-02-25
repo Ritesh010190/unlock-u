@@ -60,6 +60,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		isLocked,
 		scrollTo,
+		setShowAlignGoal,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -76,7 +77,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		score: 0,
 		startDate: '',
 		dueDate: '',
-		currentValue: 0,
+		startValue: 0,
 		targetValue: 0,
 		message: '',
 		metricName: '',
@@ -226,7 +227,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				importedId: orphanKRData?.importedId || 0,
 				progress: orphanKRData?.progress || 0,
 				source: orphanKRData?.source || 0,
-				currentValue: orphanKRData?.currentValue || 0,
+				startValue: orphanKRData?.startValue || 0,
 				targetValue: orphanKRData?.targetValue || 0,
 				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
 				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
@@ -566,40 +567,58 @@ export const OkrListing: React.FC<any> = (props) => {
 		score = Math.abs(score);
 		return score > 100 ? 100 : score;
 	};
-	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
+
+	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
-			const updatedKrList = myGoalList.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
-					if (keys.goalKeyId === goalKeyId) {
+			let updatedList = [];
+			if (assignmentTypeId === 1) {
+				updatedList = myGoalList.map((item: any) => {
+					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						keys.currentValue = value;
-						keys.score = getKrScore({
-							startValue: keys.startValue,
-							currentValue: keys.currentValue,
-							targetValue: keys.targetValue,
-							metricId: keys.metricId,
+						item.currentValue = value;
+						item.score = getKrScore({
+							startValue: item.startValue,
+							currentValue: item.currentValue,
+							targetValue: item.targetValue,
+							metricId: item.metricId,
 						});
 					}
-					return keys;
+					return item;
 				});
-				return item;
-			});
+			} else {
+				const updatedKrList = myGoalList.map((item: any) => {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === goalKeyId) {
+							goalData = item;
+							keys.currentValue = value;
+							keys.score = getKrScore({
+								startValue: keys.startValue,
+								currentValue: keys.currentValue,
+								targetValue: keys.targetValue,
+								metricId: keys.metricId,
+							});
+						}
+						return keys;
+					});
+					return item;
+				});
+				const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+				const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+				const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
 
-			const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
-			const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
-			const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				updatedList = updatedKrList.map((item: any) => {
+					if (item.goalObjectiveId === goalData.goalObjectiveId) {
+						item.score = Math.round(progressionScore);
+					}
+					return item;
+				});
+			}
 
-			const updatedList = updatedKrList.map((item: any) => {
-				if (item.goalObjectiveId === goalData.goalObjectiveId) {
-					item.score = Math.round(progressionScore);
-				}
-				return item;
-			});
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 		} else {
@@ -673,7 +692,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, currentValue, targetValue } =
+			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
 				objectiveKRDetails && objectiveKRDetails.krDetails;
 			const { contributors } =
 				objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : { contributors: [] };
@@ -697,7 +716,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					score: score || 0,
 					startDate: startDate || '',
 					dueDate: dueDate || '',
-					currentValue: currentValue || 0,
+					startValue: startValue || 0,
 					targetValue: targetValue || 0,
 					message: '',
 					metricName: '',
@@ -859,6 +878,17 @@ export const OkrListing: React.FC<any> = (props) => {
 			setArchiveMyGoalList(updatedList);
 		}
 	};
+	const addClassWelcome = () => {
+		const weldiv = document.getElementById('welcome-id');
+		let welcomecontainer = document.getElementById('wrap-container');
+		if (weldiv?.classList.contains('welcome-content')) {
+			console.log(weldiv?.classList.contains('welcome-content'));
+
+			welcomecontainer?.classList.add('welcome-wrap-content');
+		} else {
+			welcomecontainer?.classList.remove('welcome-wrap-content');
+		}
+	};
 	const scrollList = (e: any) => {
 		let wrappercontainer = document.getElementById('wrap-container');
 		let objelement = document.getElementById('obj-header');
@@ -878,6 +908,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	useEffect(() => {
 		window.addEventListener('scroll', scrollList);
+		addClassWelcome();
 		return () => {
 			window.removeEventListener('scroll', scrollList);
 		};
@@ -994,93 +1025,136 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			<Box className='my-obj-title' id='obj-header'>
 				{props.listOkrResult &&
-					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 && (
-						<Fragment>
-							<Box className='obj-title-wrap'>
-								<Select
-									className='okr-type-select'
-									displayEmpty={true}
-									value={showArchiveList ? 1 : 0}
-									open={openOkrType}
-									onClose={handleOkrTypeClose}
-									onOpen={handleOkrTypeOpen}
-									onChange={handleOkrTypeChange}
-									MenuProps={{
-										anchorOrigin: {
-											vertical: 'bottom',
-											horizontal: 'left',
-										},
-										transformOrigin: {
-											vertical: 'top',
-											horizontal: 'left',
-										},
-										PopoverClasses: { paper: 'okr-default-dropdown' },
-										getContentAnchorEl: null,
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+					<Fragment>
+						<Box className='obj-title-wrap'>
+							<Select
+								className='okr-type-select'
+								displayEmpty={true}
+								value={showArchiveList ? 1 : 0}
+								open={openOkrType}
+								onClose={handleOkrTypeClose}
+								onOpen={handleOkrTypeOpen}
+								onChange={handleOkrTypeChange}
+								MenuProps={{
+									anchorOrigin: {
+										vertical: 'bottom',
+										horizontal: 'left',
+									},
+									transformOrigin: {
+										vertical: 'top',
+										horizontal: 'left',
+									},
+									PopoverClasses: { paper: 'okr-default-dropdown' },
+									getContentAnchorEl: null,
+								}}
+							>
+								<MenuItem
+									value={0}
+									onClick={() => {
+										setIsExpandAll(false);
+										showHideArchiveList(0);
 									}}
 								>
-									<MenuItem
-										value={0}
-										onClick={() => {
-											setIsExpandAll(false);
-											showHideArchiveList(0);
-										}}
-									>
-										{t('myGoals')}
-									</MenuItem>
-									<MenuItem
-										value={1}
-										onClick={() => {
-											setIsExpandAll(false);
-											showHideArchiveList(1);
-										}}
-									>
-										{t('archive')}
-									</MenuItem>
-								</Select>
-								{/* <Typography variant='h3' className='home-title'>
+									{t('myGoals')}
+								</MenuItem>
+								<MenuItem
+									value={1}
+									onClick={() => {
+										setIsExpandAll(false);
+										showHideArchiveList(1);
+									}}
+								>
+									{t('archive')}
+								</MenuItem>
+							</Select>
+							{/* <Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
 							</Typography> */}
-								{!showAddGoal && (
-									<Box className='goal-okr-filter'>
-										{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-									</Box>
-								)}
-							</Box>
-							<Box className='my-obj-title-right'>
-								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-									<Button
-										disabled={currentUser ? true : false}
-										className='download-btn lockPurple'
-										onClick={() => sendUnlockRequest()}
-									>
-										<LockIcon />
-									</Button>
-								)}
+							{!showAddGoal && (
+								<Box className='goal-okr-filter'>
+									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+								</Box>
+							)}
+						</Box>
+						<Box className='my-obj-title-right'>
+							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+								<Button
+									disabled={currentUser ? true : false}
+									className='download-btn lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							)}
 
-								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-								{!isLocked && !currentUser && isCurrentCycle() && (
-									<Button
-										className={open ? 'add-btn active' : 'add-btn'}
-										color='primary'
-										ref={anchorRef}
-										onClick={handleToggle}
-									>
-										<AddIconSvg />
-									</Button>
-								)}
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							{!isLocked && !currentUser && isCurrentCycle() && (
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									ref={anchorRef}
+									onClick={handleToggle}
+								>
+									<AddIconSvg />
+								</Button>
+							)}
 
-								<GoalsActionItem
-									open={open}
-									anchorEl={anchorEl}
-									closePopup={closePopup}
-									{...props}
-									showAddGoalForm={showAddGoalForm}
-									scrollTo={scrollTo}
-								/>
-							</Box>
-						</Fragment>
-					)}
+							<GoalsActionItem
+								open={open}
+								anchorEl={anchorEl}
+								closePopup={closePopup}
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								scrollTo={scrollTo}
+								setShowAlignGoal={setShowAlignGoal}
+							/>
+						</Box>
+					</Fragment>
+				) : (
+					<Box className='my-obj-no-content'>
+						<Box className='obj-title-wrap'>
+							{' '}
+							<Typography variant='h3' className='home-title'>
+								{showArchiveList ? t('archive') : t('myGoals')}
+							</Typography>{' '}
+						</Box>{' '}
+						<Box className='my-obj-title-right'>
+							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+								<Button
+									disabled={currentUser ? true : false}
+									className='download-btn lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							)}
+
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							{!isLocked && !currentUser && isCurrentCycle() && (
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									ref={anchorRef}
+									onClick={handleToggle}
+								>
+									<AddIconSvg />
+								</Button>
+							)}
+
+							<GoalsActionItem
+								open={open}
+								anchorEl={anchorEl}
+								closePopup={closePopup}
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								scrollTo={scrollTo}
+								setShowAlignGoal={setShowAlignGoal}
+							/>
+						</Box>
+					</Box>
+				)}
 			</Box>
 			{showAddGoal && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
@@ -1274,7 +1348,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					</DragDropContext>
 				</Fragment>
 			) : props.listOkrSuccess === 'success' ? (
-				<Box className='welcome-content'>
+				<Box className='welcome-content' id='welcome-id'>
 					{showAddGoal ? (
 						<Fragment>
 							<OkrListingHead showAddGoal={showAddGoal} />

@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import { InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
+import { DragIndicator, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -35,6 +35,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		updateName,
 		isLocked,
 		t,
+		updateProgress,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -57,6 +58,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
+								<DragIndicator />
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
 										<Tooltip title={okr.keyDescription} arrow>
@@ -164,7 +166,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'kr'} t={t} updateProgress={() => {}} />
+							<OkrProgressBar okr={okr} type={'kr'} t={t} updateProgress={updateProgress} />
 							<OkrPopperMenu
 								okr={okr}
 								type={3}

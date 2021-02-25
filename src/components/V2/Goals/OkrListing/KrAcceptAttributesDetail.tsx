@@ -19,7 +19,7 @@ import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } f
 import { formatDate, getCurrencyIcon, getMonthDate } from '../../../../config/utils';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { Enums } from '../../../../config/enums';
-import { AddIconSvg } from '../../../../config/svg/CommonSvg';
+// import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -44,7 +44,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		clone(goalList).filter(
 			(goal: any) =>
 				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
-				goal.assignmentTypeId !== Enums.ONE
+				goal.assignmentTypeId !== Enums.ONE &&
+				!goal.isPrivate
 		);
 
 	useEffect(() => {
@@ -258,20 +259,20 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								<Box className='kr-metrics-fileds'>
 									<Box className='kr-metrics-fileds-wrap'>
 										<TextField
-											value={orphanKRData.currentValue || '0'}
+											value={orphanKRData.startValue || '0'}
 											onChange={(event: any) => {
 												event.preventDefault();
 												event.stopPropagation();
 												const { value } = event?.target;
-												setOrphanKRData({ ...orphanKRData, currentValue: checkNumber(value) });
+												setOrphanKRData({ ...orphanKRData, startValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
 											}}
 											className='current-value'
 											label='Current'
 											placeholder='0'
 											fullWidth
-											error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
-											helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
+											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
 											InputLabelProps={{
 												shrink: true,
 											}}
@@ -441,7 +442,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												</MenuItem>
 											))}
 									</MenuList>
-									<MenuList>
+									{/* Date-25-02-2020 - Currently Not in scope */}
+									{/* <MenuList>
 										<MenuItem disabled className='create-new-object select-create-new-object'>
 											<OKRButton
 												className='create-obj-btn'
@@ -450,7 +452,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												title={'Align with Goal or Create new'}
 											/>
 										</MenuItem>
-									</MenuList>
+									</MenuList> */}
 								</MenuItem>
 							</Menu>
 							<Typography variant='body1' className='add-objective-short-des'>

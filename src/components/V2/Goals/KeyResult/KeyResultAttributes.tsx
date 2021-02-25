@@ -56,6 +56,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		t,
 		deleteContributor,
 		goalDetail,
+		year,
 	} = props;
 	const contributorObject = {
 		employeeId: Enums.ZERO,
@@ -72,13 +73,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		score: Enums.ZERO,
 		startDate: keyData.startDate || keyAttribute?.startDate,
 		dueDate: keyData.dueDate || keyAttribute?.dueDate,
-		currentValue: Enums.ZERO,
+		startValue: Enums.ZERO,
 		targetValue: Enums.ZERO,
 		message: '',
 		metricName: '',
 		currencyName: '',
 		objectiveName: objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
+		year,
 	};
 	const { enqueueSnackbar } = useSnackbar();
 	const [metricData, setMetricData] = useState<any>([]);
@@ -220,8 +222,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					}
 					const updatedContributorDetails = contributorDetails.map((item: any) => ({
 						...item,
-						currentValue: 0,
-						targetValue: 0,
+						startValue: Enums.ZERO,
+						targetValue: Enums.ZERO,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					}));
@@ -248,8 +250,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return false;
 	};
 	const updateMetricDetails = (event: any, data: any, type: Number) => {
-		updateKeyAttrDetail('currentValue', 0);
-		updateKeyAttrDetail('targetValue', 0);
+		updateKeyAttrDetail('startValue', Enums.ZERO);
+		updateKeyAttrDetail('targetValue', Enums.ZERO);
 		const { metricMasters } = okrMasterData;
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
@@ -325,18 +327,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (Boolean(selectedCurrency)) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
-				updateKeyAttrDetail(keyName, parseFloat(value));
+				updateKeyAttrDetail(keyName, parseFloat(!Boolean(value) ? 0 : value));
 			}
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
-				updateKeyAttrDetail(keyName, parseInt(value));
+				updateKeyAttrDetail(keyName, parseInt(!Boolean(value) ? 0 : value));
 			}
 		}
 	};
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
-		checkNumber(value, 'currentValue');
+		checkNumber(value, 'startValue');
 		setIsUpdated(true);
 	};
 	const handelTargetValueChange = (event: any) => {
@@ -423,7 +425,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+				const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+				if (showAttributeDrawer && actionType === 'editKR') {
+					setSelectedContributorDetails({
+						...selectedContributorDetails,
+						...selectedUser,
+						isAddedNew: true,
+						objectiveName: okr.objectiveName,
+					});
+				} else {
+					setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+				}
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 				setHideDefaultButton(true);
@@ -659,13 +671,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 									<Box display='flex'>
 										<TextField
-											value={keyAttribute.currentValue ? keyAttribute.currentValue : keyData.currentValue || ''}
+											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+											value={keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue || ''}
 											className='current-value'
 											label={'Current'}
 											placeholder={selectedCurrency ? '0.00' : '0'}
 											fullWidth
-											error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
-											helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
+											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
+											helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
 											onChange={handelCurrentValueChange}
 											InputLabelProps={{
 												shrink: true,
@@ -693,6 +706,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											{'/'}
 										</Box>
 										<TextField
+											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
 											value={keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue || ''}
 											className='target-value'
 											label={'Target'}
@@ -762,7 +776,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										addButtonClassName='add-btn'
 										avatarClassName=''
 										isButtonVisible={true}
-										isButtonDisable={isButtonDisable}
+										isButtonDisable={hideDefaultButton || isButtonDisable}
 									/>
 									{addContributorOpen ? (
 										<SearchUserPopover

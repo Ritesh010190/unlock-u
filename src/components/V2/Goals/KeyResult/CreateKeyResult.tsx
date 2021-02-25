@@ -77,6 +77,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (showAttributeDrawer && actionType === 'editKR') {
 			setKeyAttribute({
 				...kr,
+				contributors:
+					kr?.contributors && kr.contributors.length > 0
+						? kr.contributors.map((item: any) => {
+								item.objectiveName = goalDetail.okr.objectiveName;
+								return item;
+						  })
+						: [],
 				goalStatusId: okr.goalStatusId || 2,
 			});
 			setOpenDrawer(true);
@@ -84,6 +91,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			setOpenDrawer(true);
 			setKeyAttribute({
 				...kr,
+				contributors:
+					kr?.contributors && kr.contributors.length > 0
+						? kr.contributors.map((item: any) => {
+								item.objectiveName = goalDetail.okr.objectiveName;
+								return item;
+						  })
+						: [],
 				goalStatusId: okr.goalStatusId || 2,
 			});
 		} else {
@@ -130,7 +144,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			(keyAttribute.dueDate && !getDifferenceBetweenDates(keyAttribute.dueDate, keyData.dueDate)) ||
 			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
 			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
-			(keyAttribute.currentValue && keyAttribute.currentValue !== keyData.currentValue) ||
+			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
@@ -139,18 +153,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const validateAddKRForm = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
-			// if (!formData.currentValue) {
-			// 	setKRAttrDateError({
-			// 		error: t('currentValueError'),
-			// 		helperText: t('currentValueError'),
-			// 		type: 'currentValue',
-			// 	});
-			// 	return false;
-			// }
-			if (!formData?.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
-					error: t('targetValueError'),
-					helperText: t('targetValueError'),
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
 				return false;
