@@ -163,6 +163,13 @@
 		&:hover {
 			background-color: transparent;
 		}
+		&.edit-active {
+			svg {
+				path {
+					fill: $color9Light1;
+				}
+			}
+		}
 	}
 }
 .calender-toolbar {
