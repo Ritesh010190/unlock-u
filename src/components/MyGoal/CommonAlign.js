@@ -10,7 +10,7 @@ export default function CommonAlign(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const selectedYear = getLocalStorageItem('currentYear');
 	const cycleId = getLocalStorageItem('currentCycleId') || 0;
-	const cycleEndDate = getLocalStorageItem('cycleEndDate') || new Date();
+	const cycleEndDate = getLocalStorageItem('cycleEndDate');
 	const [goalList, setGoalList] = useState([]);
 	/**
 	 * find checked values
@@ -33,6 +33,7 @@ export default function CommonAlign(props) {
 					obj.goalStatusId = Enums.TWO;
 					obj.goalTypeId = Enums.TWO;
 					obj.assignmentTypeId = Enums.TWO;
+					obj.startDate = formatDate(new Date());
 					if (type === 2) {
 						obj.startDate = formatDate(new Date());
 						obj.endDate = formatDate(cycleEndDate);
@@ -54,7 +55,9 @@ export default function CommonAlign(props) {
 							item.krStatusId = Enums.TWO;
 							item.goalStatusId = Enums.TWO;
 							item.contributors = [];
+							item.startDate = formatDate(new Date());
 							if (type === 2) {
+								item.startDate = formatDate(new Date());
 								item.dueDate = formatDate(cycleEndDate);
 							}
 							return item;
