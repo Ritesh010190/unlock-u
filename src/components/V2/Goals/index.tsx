@@ -18,6 +18,7 @@ import clone from 'clone';
 import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
+import CommonAlign from '../../MyGoal/CommonAlign';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
@@ -25,6 +26,7 @@ export const Goals: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
@@ -38,6 +40,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
@@ -72,7 +75,7 @@ export const Goals: React.FC<any> = (props) => {
 		contributors: [],
 		metricId: Enums.ZERO,
 		currencyId: Enums.ZERO,
-		currentValue: Enums.ZERO,
+		startValue: Enums.ZERO,
 		targetValue: Enums.ZERO,
 		assignmentTypeId: Enums.TWO,
 		krStatusId: Enums.TWO,
@@ -99,12 +102,12 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	/** effect hooks */
-	useEffect(() => {
-		/** get master data for OKR */
-		props.getOkrMasterData();
-		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	// useEffect(() => {
+	// 	/** get master data for OKR */
+	// 	props.getOkrMasterData();
+	// 	props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
 
 	useEffect(() => {
 		props.getOkrMasterData();
@@ -115,6 +118,7 @@ export const Goals: React.FC<any> = (props) => {
 			clearAllFilter();
 			setGoalDetail({});
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
@@ -176,6 +180,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	const showAddGoalForm = (show: Boolean) => {
 		setGoalDetail({});
+		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
 
@@ -414,7 +419,7 @@ export const Goals: React.FC<any> = (props) => {
 		setDefaultData(data, okrMasterData, type);
 
 		try {
-			const response = await addUpdateObjective(data, isAdd);
+			const response = await addUpdateObjective([data], isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setShowArchiveList(false);
 				setFormSubmit(false);
@@ -453,6 +458,11 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleAlignDrawerClose = () => {
+		setShowAlignGoal(false);
+		props.updateStatus();
+	};
+
 	const showHideArchiveList = (show: number) => {
 		if (show === 0) {
 			const updatedList = myGoalList.map((item: any) => {
@@ -473,6 +483,16 @@ export const Goals: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
+			{showAlignGoal && (
+				<CommonAlign
+					fetchOkr={fetchOkr}
+					openDrawer={showAlignGoal}
+					handleDrawerClose={handleAlignDrawerClose}
+					open={showAlignGoal}
+					{...props}
+					isAlign={true}
+				/>
+			)}
 			<PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalForm}
@@ -483,6 +503,7 @@ export const Goals: React.FC<any> = (props) => {
 				currentCycleId={currentCycleId}
 				isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 				showArchiveList={showArchiveList}
+				setShowAlignGoal={setShowAlignGoal}
 			/>
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
 				{props.listOkrResult &&
@@ -535,6 +556,7 @@ export const Goals: React.FC<any> = (props) => {
 						setArchiveMyGoalList={setArchiveMyGoalList}
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
+						setShowAlignGoal={setShowAlignGoal}
 					/>
 				</Box>
 			</Box>

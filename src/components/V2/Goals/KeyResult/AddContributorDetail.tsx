@@ -63,38 +63,31 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				dueDate: getDateDifference(dueDate, 'dueDate'),
 			};
 		}
-		if (metricId) {
-			const { metricMasters } = okrMasterData;
-			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
-			const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
-			let selectedCurrencyDetail: any = {};
-			const selectedMetric =
-				metricMasters && metricMasters.length
-					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+		const { metricMasters } = okrMasterData;
+		const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+		let selectedCurrencyDetail: any = {};
+		const selectedMetric =
+			metricMasters && metricMasters.length
+				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+				: null;
+		if (selectedMetric && selectedMetric?.name === 'Currency') {
+			const { metricDataMaster } = selectedMetric;
+			const selectedCurrency =
+				metricDataMaster && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
 					: null;
-			if (selectedMetric && selectedMetric?.name === 'Currency') {
-				const { metricDataMaster } = selectedMetric;
-				const selectedCurrency =
-					metricDataMaster && metricDataMaster.length
-						? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
-						: null;
-				selectedCurrencyDetail = selectedCurrency;
-			}
-			setKRContributorDetail({
-				...contributorDefaultData,
-				...myObj,
-				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
-				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
-			});
-			contributorDefaultData.assignmentTypeId === Enums.TWO
-				? setIsWithParentObjective(true)
-				: setIsWithParentObjective(false);
-		} else {
-			setKRContributorDetail({
-				...contributorDefaultData,
-				...myObj,
-			});
+			selectedCurrencyDetail = selectedCurrency;
 		}
+		setKRContributorDetail({
+			...contributorDefaultData,
+			...myObj,
+			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+		});
+		contributorDefaultData.assignmentTypeId === Enums.TWO
+			? setIsWithParentObjective(true)
+			: setIsWithParentObjective(false);
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =
@@ -179,18 +172,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			// if (!formData.currentValue) {
-			// 	setKRAttrDateError({
-			// 		error: t('currentValueError'),
-			// 		helperText: t('currentValueError'),
-			// 		type: 'currentValue',
-			// 	});
-			// 	return false;
-			// }
-			if (!formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
-					error: t('targetValueError'),
-					helperText: t('targetValueError'),
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
 				return false;
@@ -300,6 +285,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											? 'active'
 											: ''
 									}
+									disabled={!krContributorDetail?.isAddedNew}
 									text={item.description}
 									handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 								/>
@@ -436,18 +422,19 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<Box className='kr-metrics-fileds'>
 								<Box display='flex'>
 									<TextField
-										value={krContributorDetail.currentValue || ''}
+										disabled={krContributorDetail?.isAddedNew ? false : true}
+										value={krContributorDetail.startValue || ''}
 										className='current-value'
 										label={t('current')}
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
-										error={(krAttrDateError.type === 'currentValue' && krAttrDateError?.error) || ''}
-										helperText={(krAttrDateError.type === 'currentValue' && krAttrDateError?.helperText) || ''}
+										error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
+										helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();
 											const { value } = event?.target;
-											setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
+											setKRContributorDetail({ ...krContributorDetail, startValue: checkNumber(value) });
 										}}
 										InputLabelProps={{
 											shrink: true,
@@ -471,6 +458,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										{'/'}
 									</Box>
 									<TextField
+										disabled={krContributorDetail?.isAddedNew ? false : true}
 										value={krContributorDetail.targetValue || ''}
 										className='target-value'
 										label={'Target'}

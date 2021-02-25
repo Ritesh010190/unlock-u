@@ -175,7 +175,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (element.id === item.id) {
 				element.startDate = startDate;
 				element.dueDate = endDate;
-				element.currentValue = 0;
+				element.startValue = 0;
 				element.targetValue = 0;
 				element.metricId = 0;
 				element.currencyId = 0;
@@ -194,7 +194,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				if (element.id === item.id) {
 					element.startDate = keyAttribute.startDate ? keyAttribute.startDate : element.startDate;
 					element.dueDate = keyAttribute.dueDate ? keyAttribute.dueDate : element.dueDate;
-					element.currentValue = keyAttribute.currentValue ? keyAttribute.currentValue : element.currentValue;
+					element.startValue = keyAttribute.startValue ? keyAttribute.startValue : element.startValue;
 					element.targetValue = keyAttribute.targetValue ? keyAttribute.targetValue : element.targetValue;
 					element.metricId = keyAttribute.metricId ? keyAttribute.metricId : element.metricId;
 					element.currencyId = keyAttribute.currencyId ? keyAttribute.currencyId : element.currencyId;
@@ -267,6 +267,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						setOpenDrawer(false);
 						setGoalsAttribute({});
 						setGoalDetail({});
+						fetchOkr();
 					}
 				} else {
 					setObjectiveDetail({
