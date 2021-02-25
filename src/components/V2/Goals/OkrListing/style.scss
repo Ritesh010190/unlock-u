@@ -564,6 +564,11 @@
 			.Mui-disabled {
 				display: none;
 			}
+			.MuiSlider-thumb {
+				&:after {
+					display: none;
+				}
+			}
 		}
 	}
 }
