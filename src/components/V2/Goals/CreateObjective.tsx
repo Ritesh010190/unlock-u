@@ -267,6 +267,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						setOpenDrawer(false);
 						setGoalsAttribute({});
 						setGoalDetail({});
+						fetchOkr();
 					}
 				} else {
 					setObjectiveDetail({
