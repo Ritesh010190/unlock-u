@@ -113,9 +113,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
-						<Typography variant='body1' className='percentage-score-title'>
-							{okr.score}%
-						</Typography>
 						<Box className='currency-updated-field'>
 							<TextField
 								placeholder={'0'}
@@ -253,7 +250,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -261,13 +257,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelDisplay='on'
 							marks={false}
 							step={10}
-							disabled
 						/>
 					</Fragment>
 				) : okr.metricId === 2 ? (
 					//=== Currency
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -275,13 +269,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelDisplay='on'
 							marks={false}
 							step={10}
-							disabled
 						/>
 					</Fragment>
 				) : okr.metricId === 3 ? (
 					//=== Numbers
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -289,13 +281,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelDisplay='off'
 							marks={false}
 							step={10}
-							disabled
 						/>
 					</Fragment>
 				) : okr.metricId === 4 ? (
 					//=== Boolean
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -303,13 +293,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelDisplay='on'
 							marks={false}
 							step={10}
-							disabled
 						/>
 					</Fragment>
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -317,7 +305,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelDisplay='on'
 							marks={false}
 							step={10}
-							disabled
 						/>
 					</Fragment>
 				) : (
