@@ -245,6 +245,98 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			</Paper>
 		);
 	};
+	const getActionableProgressScore = () => {
+		return (
+			<Box
+				className='kr-progress'
+				onClick={handleToggle}
+				onMouseEnter={() => setShowTime(false)}
+				onMouseLeave={() => setShowTime(true)}
+			>
+				{okr.metricId === 1 ? (
+					//=== Percentage
+					<Fragment>
+						<Typography>{okr.score}%</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Fragment>
+				) : okr.metricId === 2 ? (
+					//=== Currency
+					<Fragment>
+						<Typography>{okr.score}%</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Fragment>
+				) : okr.metricId === 3 ? (
+					//=== Numbers
+					<Fragment>
+						<Typography>{okr.score}%</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='off'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Fragment>
+				) : okr.metricId === 4 ? (
+					//=== Boolean
+					<Fragment>
+						<Typography>{okr.score}%</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Fragment>
+				) : okr.metricId === 5 ? (
+					//=== No Unit
+					<Fragment>
+						<Typography>{okr.score}%</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Fragment>
+				) : (
+					<></>
+				)}
+
+				<Typography variant='body2'>
+					{showTime ? (
+						<Typography variant='body2'>Updated {getTime(okr.krProgressTime)}</Typography>
+					) : (
+						t('clickToUpdateProgress')
+					)}
+				</Typography>
+			</Box>
+		);
+	};
 
 	const getNonActionableProgressBar = () => {
 		return (
@@ -284,6 +376,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			</Paper>
 		);
 	};
+
 	return (
 		<Fragment>
 			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
@@ -308,20 +401,34 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case
 				<Fragment>
-					<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
-						{okr.krStatusId === Enums.KR_STATUS_PENDING ? <Typography>{t('notYetAccepted')}</Typography> : <></>}
-
-						<Slider
-							aria-label={t('MyGoalProgressSlider')}
-							style={{ color }}
-							value={okr.score}
-							valueLabelDisplay='off'
-							marks={false}
-							step={10}
-							disabled
-						/>
-						{!showTime && <Typography variant='body2'>{t('clickToUpdateProgress')}</Typography>}
-					</Box>
+					{okr.krStatusId === Enums.KR_STATUS_PENDING ? (
+						<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+							<Typography>{t('notYetAccepted')}</Typography>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								valueLabelDisplay='off'
+								marks={false}
+								step={10}
+								disabled
+							/>
+						</Box>
+					) : (
+						<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+							<Typography>{t('notYetAccepted')}</Typography>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								valueLabelDisplay='off'
+								marks={false}
+								step={10}
+								disabled
+							/>
+							{!showTime && <Typography variant='body2'>{t('clickToUpdateProgress')}</Typography>}
+						</Box>
+					)}
 					<Popper
 						className='popper-progress-bar'
 						open={openProgressDetail}
@@ -338,97 +445,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<Fragment>
-					<Box
-						className='kr-progress'
-						onClick={handleToggle}
-						onMouseEnter={() => setShowTime(false)}
-						onMouseLeave={() => setShowTime(true)}
-					>
-						{okr.metricId === 1 ? (
-							//=== Percentage
-							<Fragment>
-								<Typography>{okr.score}%</Typography>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									valueLabelDisplay='on'
-									marks={false}
-									step={10}
-									disabled
-								/>
-							</Fragment>
-						) : okr.metricId === 2 ? (
-							//=== Currency
-							<Fragment>
-								<Typography>{okr.score}%</Typography>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									valueLabelDisplay='on'
-									marks={false}
-									step={10}
-									disabled
-								/>
-							</Fragment>
-						) : okr.metricId === 3 ? (
-							//=== Numbers
-							<Fragment>
-								<Typography>{okr.score}%</Typography>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									valueLabelDisplay='off'
-									marks={false}
-									step={10}
-									disabled
-								/>
-							</Fragment>
-						) : okr.metricId === 4 ? (
-							//=== Boolean
-							<Fragment>
-								<Typography>{okr.score}%</Typography>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									valueLabelDisplay='on'
-									marks={false}
-									step={10}
-									disabled
-								/>
-							</Fragment>
-						) : okr.metricId === 5 ? (
-							//=== No Unit
-							<Fragment>
-								<Typography>{okr.score}%</Typography>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									valueLabelDisplay='on'
-									marks={false}
-									step={10}
-									disabled
-								/>
-								{/* <Typography variant='body2'>No unit</Typography> */}
-							</Fragment>
-						) : (
-							<></>
-						)}
-
-						{/* {okr.metricId !== 5 && ( */}
-						<Typography variant='body2'>
-							{showTime ? (
-								<Typography variant='body2'>Updated {getTime(okr.krProgressTime)}</Typography>
-							) : (
-								t('clickToUpdateProgress')
-							)}
-						</Typography>
-						{/* )} */}
-					</Box>
+					{getActionableProgressScore()}
 
 					<Popper
 						className='popper-progress-bar'
