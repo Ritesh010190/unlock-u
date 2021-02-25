@@ -285,6 +285,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											? 'active'
 											: ''
 									}
+									disabled={!krContributorDetail?.isAddedNew}
 									text={item.description}
 									handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 								/>

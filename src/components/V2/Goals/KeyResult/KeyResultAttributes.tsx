@@ -425,7 +425,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+				const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+				if (showAttributeDrawer && actionType === 'editKR') {
+					setSelectedContributorDetails({
+						...selectedContributorDetails,
+						...selectedUser,
+						isAddedNew: true,
+						objectiveName: okr.objectiveName,
+					});
+				} else {
+					setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+				}
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 				setHideDefaultButton(true);
