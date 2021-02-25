@@ -1122,3 +1122,145 @@
 		}
 	}
 }
+/*Contribute to OKR list  */
+.contribute-okr-list {
+	background: $backgroundColor1;
+	@include transition;
+	border: 1px solid $color2Light1;
+	@include border-radius(6px);
+	margin-bottom: 0.75em;
+	padding: 1em;
+	&:hover {
+		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+		border: 1px solid #cb00ff;
+	}
+	&.active {
+		-webkit-transform: scale(1.03);
+		-moz-transform: scale(1.03);
+		transform: scale(1.03);
+		box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+	}
+	ul {
+		padding: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		li {
+			padding: 0;
+			display: block;
+			&.import-okr-col1 {
+				width: 68%;
+				@include flex;
+				align-items: flex-start;
+				label {
+					margin-left: 0;
+					margin-right: 0.5em;
+					span {
+						padding: 0;
+					}
+				}
+			}
+			&.import-okr-col2 {
+				width: 25%;
+			}
+			.okr-objective {
+				@include flex;
+				align-items: inherit;
+				.MuiFormControlLabel-root {
+					margin-right: 0.5em;
+				}
+			}
+			.okr-keys {
+				padding: 0 !important;
+			}
+			.okr-progress {
+				.MuiTypography-body2 {
+					display: none;
+				}
+			}
+		}
+	}
+	.import-keys-list {
+		position: relative;
+		padding-top: 0.5em;
+		&:before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 2.65em;
+			height: 100%;
+			width: 2px;
+			background: $color1;
+			border-radius: 0.25em;
+			z-index: 1;
+		}
+		ul {
+			padding: 0.75em 0;
+			&::before {
+				content: '';
+				position: absolute;
+				left: 2.4em;
+				top: 1.15em;
+				width: 0.625em;
+				height: 0.625em;
+				border-radius: 1em;
+				background: $color1;
+			}
+			li {
+				&.import-okr-col1 {
+					width: 80%;
+				}
+				&.import-okr-col2 {
+					width: 15%;
+				}
+				label {
+					margin-right: 3em;
+				}
+			}
+		}
+	}
+}
+.no-data-found {
+	background: rgba(0, 0, 0, 0.02);
+	padding: 2em 1em;
+	border-radius: 0.25em;
+}
+.okr-progress {
+	button {
+		padding: 0;
+		border: none;
+		background: transparent;
+		width: 100%;
+		text-align: left;
+	}
+	.MuiSlider-root {
+		padding: 0;
+		height: 6px;
+		display: block;
+		margin: 0.25em 0;
+		.MuiSlider-rail {
+			height: 6px;
+			opacity: 1;
+			background: $backgroundColor5;
+			@include border-radius(6px);
+		}
+		.MuiSlider-track {
+			height: 6px;
+			@include border-radius(6px);
+			//background: $backgroundColor6; // commented for color coding slider
+		}
+		.Mui-disabled {
+			display: none;
+		}
+		.MuiSlider-thumb {
+			width: 14px;
+			height: 14px;
+			margin-top: -7px;
+			margin-left: -5px;
+			top: 50%;
+			background: $backgroundColor1;
+			border: 1px solid $color2;
+			opacity: 0.5;
+		}
+	}
+}
