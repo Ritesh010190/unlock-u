@@ -3,6 +3,7 @@ import {
 	Box,
 	ClickAwayListener,
 	FormControlLabel,
+	FormLabel,
 	Grid,
 	Grow,
 	InputAdornment,
@@ -19,6 +20,7 @@ import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } f
 import { Enums } from '../../../../config/enums';
 import AutoSaveIcon from '../../../../images/save.gif';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import { AccountBox } from '@material-ui/icons';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader } = props;
@@ -101,7 +103,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getActionableProgressBar = () => {
 		return (
 			<Paper>
-				<Typography variant='body1' className='popper-progress-title'>
+				<Typography variant='h5' className='popper-progress-title'>
 					Update Progress
 				</Typography>
 				{okr.metricId === 1 ? (
@@ -245,6 +247,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			</Paper>
 		);
 	};
+
 	const getActionableProgressScore = () => {
 		return (
 			<Box
@@ -341,38 +344,62 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getNonActionableProgressBar = () => {
 		return (
 			<Paper>
-				<Typography>{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}</Typography>
-				{okr.metricId === 1 ? (
-					//=== Percentage
-					<Fragment>
-						<Typography>Current {okr.currentValue}%</Typography>
-						<Typography>Target {okr.targetValue}%</Typography>
-					</Fragment>
-				) : okr.metricId === 2 ? (
-					//=== Currency
-					<Fragment>
-						<Typography>Current ${okr.currentValue}</Typography>
-						<Typography>Target ${okr.targetValue}</Typography>
-					</Fragment>
-				) : okr.metricId === 3 ? (
-					//=== Numbers
-					<Fragment>
-						<Typography>Current #{okr.currentValue}</Typography>
-						<Typography>Target #{okr.targetValue}</Typography>
-					</Fragment>
-				) : okr.metricId === 4 ? (
-					//=== Boolean
-					<Fragment>
-						<Typography>{okr.currentValue ? 'Achieved' : 'Not achieved'}</Typography>
-					</Fragment>
-				) : okr.metricId === 5 ? (
-					//=== No Unit
-					<Fragment>
-						<Typography>{okr.currentValue}%</Typography>
-					</Fragment>
-				) : (
-					<></>
-				)}
+				<Box className='progress-non-actionable'>
+					<Typography variant='body1' className='non-action-text'>
+						{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}
+					</Typography>
+					{okr.metricId === 1 ? (
+						//=== Percentage
+						<Box className='non-action-matric'>
+							<Box className='non-action-left'>
+								<FormLabel component='legend'>Current</FormLabel>
+								<Typography variant='body1'>{okr.currentValue}%</Typography>
+							</Box>
+							<Box className='non-action-right'>
+								<FormLabel component='legend'>Target</FormLabel>
+								<Typography variant='body1'>{okr.targetValue}%</Typography>
+							</Box>
+						</Box>
+					) : okr.metricId === 2 ? (
+						//=== Currency
+
+						<Box className='non-action-matric'>
+							<Box className='non-action-left'>
+								<FormLabel component='legend'>Current</FormLabel>
+								<Typography variant='body1'>${okr.currentValue}%</Typography>
+							</Box>
+							<Box className='non-action-right'>
+								<FormLabel component='legend'>Target</FormLabel>
+								<Typography variant='body1'>${okr.targetValue}%</Typography>
+							</Box>
+						</Box>
+					) : okr.metricId === 3 ? (
+						//=== Numbers
+
+						<Box className='non-action-matric'>
+							<Box className='non-action-left'>
+								<FormLabel component='legend'>Current</FormLabel>
+								<Typography variant='body1'>#{okr.currentValue}</Typography>
+							</Box>
+							<Box className='non-action-right'>
+								<FormLabel component='legend'>Target</FormLabel>
+								<Typography variant='body1'>#{okr.targetValue}</Typography>
+							</Box>
+						</Box>
+					) : okr.metricId === 4 ? (
+						//=== Boolean
+						<Box className='non-action-matric'>
+							<Typography variant='body1'>{okr.currentValue ? 'Achieved' : 'Not achieved'}</Typography>
+						</Box>
+					) : okr.metricId === 5 ? (
+						//=== No Unit
+						<Box className='non-action-matric'>
+							<Typography variant='body1'>{okr.currentValue}%</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
 			</Paper>
 		);
 	};
@@ -415,19 +442,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 						</Box>
 					) : (
-						<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
-							<Typography>{t('notYetAccepted')}</Typography>
-							<Slider
-								aria-label={t('MyGoalProgressSlider')}
-								style={{ color }}
-								value={okr.score}
-								valueLabelDisplay='off'
-								marks={false}
-								step={10}
-								disabled
-							/>
-							{!showTime && <Typography variant='body2'>{t('clickToUpdateProgress')}</Typography>}
-						</Box>
+						getActionableProgressScore()
 					)}
 					<Popper
 						className='popper-progress-bar'
@@ -438,7 +453,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
-								<ClickAwayListener onClickAway={handleClose}>{getNonActionableProgressBar()}</ClickAwayListener>
+								<ClickAwayListener onClickAway={handleClose}>
+									{okr.krStatusId === Enums.KR_STATUS_PENDING
+										? getNonActionableProgressBar()
+										: getActionableProgressBar()}
+								</ClickAwayListener>
 							</Grow>
 						)}
 					</Popper>
