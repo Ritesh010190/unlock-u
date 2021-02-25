@@ -562,7 +562,15 @@ export const OkrListing: React.FC<any> = (props) => {
 			//Boolean
 			score = kr.currentValue ? 100 : 0;
 		} else {
-			score = Math.round(((kr.currentValue - kr.startValue) / kr.targetValue) * 100);
+			if (kr.targetValue > kr.startValue) {
+				score = Math.round(
+					kr.contributorValue + ((kr.currentValue - kr.startValue) * 100) / Math.abs(kr.targetValue - kr.startValue)
+				);
+			} else {
+				score = Math.round(
+					kr.contributorValue + ((kr.startValue - kr.currentValue) * 100) / Math.abs(kr.targetValue - kr.startValue)
+				);
+			}
 		}
 		score = Math.abs(score);
 		return score > 100 ? 100 : score;
@@ -586,6 +594,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							currentValue: item.currentValue,
 							targetValue: item.targetValue,
 							metricId: item.metricId,
+							contributorValue: item.contributorValue,
 						});
 					}
 					return item;
@@ -882,8 +891,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const weldiv = document.getElementById('welcome-id');
 		let welcomecontainer = document.getElementById('wrap-container');
 		if (weldiv?.classList.contains('welcome-content')) {
-			console.log(weldiv?.classList.contains('welcome-content'));
-
 			welcomecontainer?.classList.add('welcome-wrap-content');
 		} else {
 			welcomecontainer?.classList.remove('welcome-wrap-content');
