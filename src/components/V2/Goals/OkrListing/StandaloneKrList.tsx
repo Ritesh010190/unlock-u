@@ -35,6 +35,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		updateName,
 		isLocked,
 		t,
+		updateProgress,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -164,7 +165,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'kr'} t={t} updateProgress={() => {}} />
+							<OkrProgressBar okr={okr} type={'kr'} t={t} updateProgress={updateProgress} />
 							<OkrPopperMenu
 								okr={okr}
 								type={3}

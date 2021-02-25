@@ -566,40 +566,58 @@ export const OkrListing: React.FC<any> = (props) => {
 		score = Math.abs(score);
 		return score > 100 ? 100 : score;
 	};
-	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
+
+	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
-			const updatedKrList = myGoalList.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
-					if (keys.goalKeyId === goalKeyId) {
+			let updatedList = [];
+			if (assignmentTypeId === 1) {
+				updatedList = myGoalList.map((item: any) => {
+					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						keys.currentValue = value;
-						keys.score = getKrScore({
-							startValue: keys.startValue,
-							currentValue: keys.currentValue,
-							targetValue: keys.targetValue,
-							metricId: keys.metricId,
+						item.currentValue = value;
+						item.score = getKrScore({
+							startValue: item.startValue,
+							currentValue: item.currentValue,
+							targetValue: item.targetValue,
+							metricId: item.metricId,
 						});
 					}
-					return keys;
+					return item;
 				});
-				return item;
-			});
+			} else {
+				const updatedKrList = myGoalList.map((item: any) => {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === goalKeyId) {
+							goalData = item;
+							keys.currentValue = value;
+							keys.score = getKrScore({
+								startValue: keys.startValue,
+								currentValue: keys.currentValue,
+								targetValue: keys.targetValue,
+								metricId: keys.metricId,
+							});
+						}
+						return keys;
+					});
+					return item;
+				});
+				const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+				const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+				const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
 
-			const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
-			const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
-			const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				updatedList = updatedKrList.map((item: any) => {
+					if (item.goalObjectiveId === goalData.goalObjectiveId) {
+						item.score = Math.round(progressionScore);
+					}
+					return item;
+				});
+			}
 
-			const updatedList = updatedKrList.map((item: any) => {
-				if (item.goalObjectiveId === goalData.goalObjectiveId) {
-					item.score = Math.round(progressionScore);
-				}
-				return item;
-			});
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 		} else {
