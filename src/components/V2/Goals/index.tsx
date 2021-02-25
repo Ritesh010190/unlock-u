@@ -102,13 +102,6 @@ export const Goals: React.FC<any> = (props) => {
 
 	/** effect hooks */
 	useEffect(() => {
-		/** get master data for OKR */
-		props.getOkrMasterData();
-		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
-	useEffect(() => {
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
@@ -178,6 +171,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	const showAddGoalForm = (show: Boolean) => {
 		setGoalDetail({});
+		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
 
@@ -241,12 +235,11 @@ export const Goals: React.FC<any> = (props) => {
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
 		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 100 : 0;
+		topPos = topPos ? topPos - 50 : 0;
 		if (element) {
-			window.scroll({ top: 372, left: 0, behavior: 'smooth' });
-
-			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
-			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
+			setTimeout(function () {
+				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+			}, 200);
 		}
 	};
 
@@ -503,7 +496,7 @@ export const Goals: React.FC<any> = (props) => {
 				showArchiveList={showArchiveList}
 				setShowAlignGoal={setShowAlignGoal}
 			/>
-			<Box className='wrapper-container'>
+			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 &&
@@ -552,6 +545,9 @@ export const Goals: React.FC<any> = (props) => {
 						showArchiveList={showArchiveList}
 						showHideArchiveList={showHideArchiveList}
 						setArchiveMyGoalList={setArchiveMyGoalList}
+						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+						scrollTo={scrollTo}
+						setShowAlignGoal={setShowAlignGoal}
 					/>
 				</Box>
 			</Box>

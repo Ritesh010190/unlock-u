@@ -29,6 +29,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 									className='align-to-colleague'
 									onClick={(e) => {
 										closePopup();
+										showAddGoalForm(false);
 										setShowAlignGoal(true);
 									}}
 								>
