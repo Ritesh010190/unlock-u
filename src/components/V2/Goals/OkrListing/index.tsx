@@ -60,6 +60,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		isLocked,
 		scrollTo,
+		setShowAlignGoal,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -76,7 +77,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		score: 0,
 		startDate: '',
 		dueDate: '',
-		currentValue: 0,
+		startValue: 0,
 		targetValue: 0,
 		message: '',
 		metricName: '',
@@ -226,7 +227,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				importedId: orphanKRData?.importedId || 0,
 				progress: orphanKRData?.progress || 0,
 				source: orphanKRData?.source || 0,
-				currentValue: orphanKRData?.currentValue || 0,
+				startValue: orphanKRData?.startValue || 0,
 				targetValue: orphanKRData?.targetValue || 0,
 				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
 				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
@@ -566,40 +567,58 @@ export const OkrListing: React.FC<any> = (props) => {
 		score = Math.abs(score);
 		return score > 100 ? 100 : score;
 	};
-	const updateProgress = async (goalKeyId: number, value: number, year: number) => {
+
+	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
-			const updatedKrList = myGoalList.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
-					if (keys.goalKeyId === goalKeyId) {
+			let updatedList = [];
+			if (assignmentTypeId === 1) {
+				updatedList = myGoalList.map((item: any) => {
+					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						keys.currentValue = value;
-						keys.score = getKrScore({
-							startValue: keys.startValue,
-							currentValue: keys.currentValue,
-							targetValue: keys.targetValue,
-							metricId: keys.metricId,
+						item.currentValue = value;
+						item.score = getKrScore({
+							startValue: item.startValue,
+							currentValue: item.currentValue,
+							targetValue: item.targetValue,
+							metricId: item.metricId,
 						});
 					}
-					return keys;
+					return item;
 				});
-				return item;
-			});
+			} else {
+				const updatedKrList = myGoalList.map((item: any) => {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === goalKeyId) {
+							goalData = item;
+							keys.currentValue = value;
+							keys.score = getKrScore({
+								startValue: keys.startValue,
+								currentValue: keys.currentValue,
+								targetValue: keys.targetValue,
+								metricId: keys.metricId,
+							});
+						}
+						return keys;
+					});
+					return item;
+				});
+				const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+				const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+				const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
 
-			const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
-			const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
-			const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				updatedList = updatedKrList.map((item: any) => {
+					if (item.goalObjectiveId === goalData.goalObjectiveId) {
+						item.score = Math.round(progressionScore);
+					}
+					return item;
+				});
+			}
 
-			const updatedList = updatedKrList.map((item: any) => {
-				if (item.goalObjectiveId === goalData.goalObjectiveId) {
-					item.score = Math.round(progressionScore);
-				}
-				return item;
-			});
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 		} else {
@@ -673,7 +692,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, currentValue, targetValue } =
+			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
 				objectiveKRDetails && objectiveKRDetails.krDetails;
 			const { contributors } =
 				objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : { contributors: [] };
@@ -697,7 +716,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					score: score || 0,
 					startDate: startDate || '',
 					dueDate: dueDate || '',
-					currentValue: currentValue || 0,
+					startValue: startValue || 0,
 					targetValue: targetValue || 0,
 					message: '',
 					metricName: '',
@@ -1089,16 +1108,18 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 								showAddGoalForm={showAddGoalForm}
 								scrollTo={scrollTo}
+								setShowAlignGoal={setShowAlignGoal}
 							/>
 						</Box>
 					</Fragment>
 				) : (
 					<Box className='my-obj-no-content'>
 						<Box className='obj-title-wrap'>
+							{' '}
 							<Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
-							</Typography>
-						</Box>
+							</Typography>{' '}
+						</Box>{' '}
 						<Box className='my-obj-title-right'>
 							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 								<Button
@@ -1129,6 +1150,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 								showAddGoalForm={showAddGoalForm}
 								scrollTo={scrollTo}
+								setShowAlignGoal={setShowAlignGoal}
 							/>
 						</Box>
 					</Box>

@@ -1,17 +1,17 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { AlignObjective } from './AlignObjective';
 import { ImportObjective } from './ImportObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { formatDate } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 export default function CommonAlign(props) {
 	const { isAlign, open } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const selectedYear = getLocalStorageItem('year');
-	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const cycleEndDate = getLocalStorageItem('cycleEndDate') || new Date();
+	const selectedYear = getLocalStorageItem('currentYear');
+	const cycleId = getLocalStorageItem('currentCycleId') || 0;
+	const cycleEndDate = getLocalStorageItem('cycleEndDate');
 	const [goalList, setGoalList] = useState([]);
-
 	/**
 	 * find checked values
 	 */
@@ -29,6 +29,11 @@ export default function CommonAlign(props) {
 					obj.contributors = [];
 					obj.year = selectedYear;
 					obj.score = 0;
+					obj.sequence = Enums.ZERO;
+					obj.goalStatusId = Enums.TWO;
+					obj.goalTypeId = Enums.TWO;
+					obj.assignmentTypeId = Enums.TWO;
+					obj.startDate = formatDate(new Date());
 					if (type === 2) {
 						obj.startDate = formatDate(new Date());
 						obj.endDate = formatDate(cycleEndDate);
@@ -42,8 +47,17 @@ export default function CommonAlign(props) {
 							item.importedType = 2;
 							item.goalKeyId = 0;
 							item.score = 0;
+							item.metricId = 5;
+							item.currencyId = Enums.ZERO;
+							item.currentValue = Enums.ZERO;
+							item.targetValue = Enums.ZERO;
+							item.assignmentTypeId = Enums.TWO;
+							item.krStatusId = Enums.TWO;
+							item.goalStatusId = Enums.TWO;
 							item.contributors = [];
+							item.startDate = formatDate(new Date());
 							if (type === 2) {
+								item.startDate = formatDate(new Date());
 								item.dueDate = formatDate(cycleEndDate);
 							}
 							return item;

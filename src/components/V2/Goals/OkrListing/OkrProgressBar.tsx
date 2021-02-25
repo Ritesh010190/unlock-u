@@ -54,17 +54,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
 	};
 
 	const handleSwitchChange = (event: any) => {
 		const newValue = event.target.checked ? 100 : 0;
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
-		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, newValue, currentYear);
+		const regexp = /^[0-9\b]+$/;
+		if (newValue === '' || regexp.test(newValue)) {
+			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
+			setProgressValue(newValue);
+			updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+		}
 	};
 	const AntSwitch = withStyles((theme) => ({
 		root: {
@@ -113,16 +117,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							{okr.score}%
 						</Typography>
 						<Box className='currency-updated-field'>
-							{/* <Slider
-														defaultValue={progressValue}
-														value={progressValue}
-														valueLabelDisplay='off'
-														min={0}
-														max={okr.targetValue}
-														marks={true}
-														step={25}
-														onChange={handleSliderChange}
-													/> */}
 							<TextField
 								placeholder={'0'}
 								value={progressValue}
@@ -138,7 +132,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.currentValue} to {okr.targetValue}
+									{okr.startValue} to {okr.targetValue}
 								</Typography>
 							</Box>
 						</Box>
@@ -170,7 +164,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.currentValue} to {okr.targetValue}
+									{okr.startValue} to {okr.targetValue}
 								</Typography>
 							</Box>
 						</Box>
@@ -194,7 +188,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.currentValue} to {okr.targetValue}
+									{okr.startValue} to {okr.targetValue}
 								</Typography>
 							</Box>
 						</Box>
@@ -366,11 +360,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>${okr.currentValue}%</Typography>
+								<Typography variant='body1'>${okr.currentValue}</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
-								<Typography variant='body1'>${okr.targetValue}%</Typography>
+								<Typography variant='body1'>${okr.targetValue}</Typography>
 							</Box>
 						</Box>
 					) : okr.metricId === 3 ? (

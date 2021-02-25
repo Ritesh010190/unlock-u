@@ -14,7 +14,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-field-actions'>
 			<OKRButton
-				className='edit-btn'
+				className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 				icon={<EditIcon />}
 				title={'Edit'}
 				handleClick={(e: any) => handleListAction(e, okr, kr, type)}
