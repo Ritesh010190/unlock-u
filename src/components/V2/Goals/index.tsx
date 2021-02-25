@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
-import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import {
@@ -19,6 +18,7 @@ import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
 import CommonAlign from '../../MyGoal/CommonAlign';
+import './style.scss';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
@@ -101,14 +101,6 @@ export const Goals: React.FC<any> = (props) => {
 		metricName: '',
 	};
 
-	/** effect hooks */
-	// useEffect(() => {
-	// 	/** get master data for OKR */
-	// 	props.getOkrMasterData();
-	// 	props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, []);
-
 	useEffect(() => {
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
@@ -163,6 +155,7 @@ export const Goals: React.FC<any> = (props) => {
 		);
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
+
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
@@ -442,10 +435,12 @@ export const Goals: React.FC<any> = (props) => {
 					showAddGoalForm(false);
 					fetchOkr(true);
 				}
-				enqueueSnackbar(response?.data?.messageList?.Result, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				setTimeout(() => {
+					enqueueSnackbar(response?.data?.messageList?.Result, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				}, 1200);
 				return 'success';
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				setFormSubmit(false);

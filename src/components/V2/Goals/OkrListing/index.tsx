@@ -14,7 +14,6 @@ import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../../config/enums';
 import { KrAcceptAttributes } from './KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
-import './style.scss';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
@@ -23,11 +22,11 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getUserDetails, isCurrentCycle } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { OKRButton } from '../../../Common/OKRButton';
 import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
+import './style.scss';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
