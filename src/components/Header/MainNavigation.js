@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Link } from '@material-ui/core';
+import { MenuList, MenuItem, Link, Typography } from '@material-ui/core';
 import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-url';
-import { HomeIcon } from '../../config/svg/HeaderActionSvg';
+import { HomeHoverIcon, HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { isPermission, isModulePermission } from '../../config/utils';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -39,7 +39,11 @@ export default function MainNavigation(props) {
 			>
 				<Link>
 					<HomeIcon />
-					<AnimatedIcon
+					<Typography variant='span' className='home-hover'>
+						<HomeHoverIcon />
+					</Typography>
+
+					{/*<AnimatedIcon
 						className='home-gray-hover'
 						width='22'
 						type='image/svg+xml'
@@ -53,7 +57,7 @@ export default function MainNavigation(props) {
 						type='image/svg+xml'
 						alt='HomeImage'
 						imagePath={HomeBlueImage}
-					/>
+					/>*/}
 				</Link>
 			</MenuItem>
 			{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
