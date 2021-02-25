@@ -164,7 +164,6 @@
 				.kr-progress {
 					width: 100%;
 					max-width: 170px;
-					min-height: 70px;
 				}
 			}
 			.okr-objective {
@@ -278,7 +277,7 @@
 			&.active-okr-list {
 				@include box-shadow(0px 10px 30px $color3Light3);
 			}
-			.card-menu-icon {
+			.kebab-icon {
 				min-width: auto;
 			}
 			.okr-head {
@@ -565,8 +564,48 @@
 				display: none;
 			}
 			.MuiSlider-thumb {
+				width: 0;
+				height: 0;
+				margin-top: 0;
+				&:hover {
+					box-shadow: unset;
+				}
 				&:after {
 					display: none;
+				}
+				.MuiSlider-valueLabel {
+					top: -2.5em;
+					left: -50%;
+					transform: translate(-50%);
+					span[class^='PrivateValueLabel-circle'] {
+						transform: rotate(0);
+						width: auto;
+						min-width: 3.5em;
+						height: 2.25em;
+						@include border-radius(6px);
+						background: $color2Light1;
+						opacity: 0.5;
+						span[class^='PrivateValueLabel-label'] {
+							transform: rotate(0);
+							font-size: $textSize1;
+							font-weight: $fontWeightMed;
+							line-height: $lineHeightBody;
+							color: $color3;
+						}
+					}
+					&:after {
+						content: '';
+						width: 0px;
+						height: 0px;
+						border-left: 6px solid transparent;
+						border-right: 6px solid transparent;
+						border-top: 9px solid $color2Light1;
+						position: absolute;
+						bottom: -9px;
+						left: 50%;
+						margin-left: -6px;
+						opacity: 0.5;
+					}
 				}
 			}
 		}
@@ -601,7 +640,7 @@
 .add-kr-textfield {
 	margin-bottom: 0.5em;
 	min-height: 6.25em;
-	padding: 2.3em 1.5625em 2.2em;
+	padding: 1.125em 1.5em 1em;
 	background: $backgroundColor9;
 	border-radius: 6px;
 	@include transition;
@@ -613,6 +652,7 @@
 	.kr-field {
 		.add-kr {
 			width: 68%;
+			min-height: 2.75em;
 			.MuiInputBase-root {
 				padding: 0px;
 				border: 0px;
@@ -624,6 +664,13 @@
 		}
 		.delete-btn {
 			min-width: auto;
+			padding: 0;
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background-color: transparent;
+			}
 		}
 	}
 }
