@@ -60,6 +60,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		isLocked,
 		scrollTo,
+		setShowAlignGoal,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1077,6 +1078,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									{...props}
 									showAddGoalForm={showAddGoalForm}
 									scrollTo={scrollTo}
+									setShowAlignGoal={setShowAlignGoal}
 								/>
 							</Box>
 						</Fragment>
