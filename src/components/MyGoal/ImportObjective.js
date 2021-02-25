@@ -247,7 +247,7 @@ export const ImportObjective = (props) => {
 									</FormControl>
 
 									{goalList && goalList.length > 0 ? (
-										<div className='import-okr-list'>
+										<div className='contribute-okr-list'>
 											{goalList.map((okr) => {
 												return (
 													<Fragment key={createUUID()}>
