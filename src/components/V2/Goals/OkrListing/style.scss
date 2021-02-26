@@ -832,7 +832,6 @@
 		@include transition;
 		justify-content: space-between;
 		cursor: pointer;
-		&:hover,
 		&.active {
 			background: $backgroundColor2;
 		}
@@ -923,7 +922,7 @@
 		.MuiListItem-gutters {
 			padding: 1em 1.25em;
 			&:hover {
-				background: $backgroundColor2;
+				background: $color10;
 			}
 		}
 
