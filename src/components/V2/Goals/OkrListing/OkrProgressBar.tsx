@@ -259,8 +259,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
-						<Typography>{okr.startValue}%</Typography>
-						<Typography>{okr.targetValue}%</Typography>
+						<Box className='kr-settings-value'>
+							<Typography variant='body2'>{okr.startValue}%</Typography>
+							<Typography variant='body2'>{okr.targetValue}%</Typography>
+						</Box>
 					</Fragment>
 				) : okr.metricId === 2 ? (
 					//=== Currency
@@ -274,8 +276,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
-						<Typography>${okr.startValue}</Typography>
-						<Typography>${okr.targetValue}</Typography>
+						<Box className='kr-settings-value'>
+							<Typography variant='body2'>${okr.startValue}</Typography>
+							<Typography variant='body2'>${okr.targetValue}</Typography>
+						</Box>
 					</Fragment>
 				) : okr.metricId === 3 ? (
 					//=== Numbers
@@ -289,8 +293,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
-						<Typography>#{okr.startValue}</Typography>
-						<Typography>#{okr.targetValue}</Typography>
+						<Box className='kr-settings-value'>
+							<Typography variant='body2'>#{okr.startValue}</Typography>
+							<Typography variant='body2'>#{okr.targetValue}</Typography>
+						</Box>
 					</Fragment>
 				) : okr.metricId === 4 ? (
 					//=== Boolean
@@ -304,8 +310,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
-						<Typography>Not achieved</Typography>
-						<Typography>Achieved</Typography>
+						<Box className='kr-settings-value'>
+							<Typography variant='body2'>Not achieved</Typography>
+							<Typography variant='body2'>Achieved</Typography>
+						</Box>
 					</Fragment>
 				) : okr.metricId === 5 ? (
 					//=== No Unit
@@ -319,8 +327,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
-						<Typography>{okr.startValue}%</Typography>
-						<Typography>{okr.targetValue}%</Typography>
+						<Box className='kr-settings-value'>
+							<Typography variant='body2'>{okr.startValue}%</Typography>
+							<Typography variant='body2'>{okr.targetValue}%</Typography>
+						</Box>
 					</Fragment>
 				) : (
 					<></>
@@ -425,7 +435,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				//standalone Case
 				<Fragment>
 					{okr.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 							<Typography>{t('notYetAccepted')}</Typography>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}

@@ -164,6 +164,10 @@
 				.kr-progress {
 					width: 100%;
 					max-width: 170px;
+					padding-top: 2em;
+					&.orphan-kr-progress {
+						padding: 0;
+					}
 				}
 			}
 			.okr-objective {
@@ -618,6 +622,19 @@
 				}
 			}
 		}
+		&.orphan-kr-progress {
+			.MuiSlider-root {
+				height: 15px;
+				.MuiSlider-rail {
+					height: 15px;
+					@include border-radius(15px);
+				}
+				.MuiSlider-track {
+					height: 15px;
+					@include border-radius(15px);
+				}
+			}
+		}
 		&:hover {
 			.MuiSlider-root {
 				.MuiSlider-thumb {
@@ -629,6 +646,10 @@
 					}
 				}
 			}
+		}
+		.kr-settings-value {
+			@include flex;
+			justify-content: space-between;
 		}
 	}
 }
