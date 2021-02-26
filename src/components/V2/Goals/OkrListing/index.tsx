@@ -562,13 +562,15 @@ export const OkrListing: React.FC<any> = (props) => {
 			score = kr.currentValue ? 100 : 0;
 		} else {
 			if (kr.targetValue > kr.startValue) {
-				score = Math.round(
-					kr.contributorValue + ((kr.currentValue - kr.startValue) * 100) / Math.abs(kr.targetValue - kr.startValue)
-				);
+				let cv = Math.abs(kr.currentValue - kr.startValue);
+				let tv = Math.abs(kr.targetValue - kr.startValue);
+				let pv = (cv / tv) * 100;
+				score = Math.round(kr.contributorValue + pv);
 			} else {
-				score = Math.round(
-					kr.contributorValue + ((kr.startValue - kr.currentValue) * 100) / Math.abs(kr.targetValue - kr.startValue)
-				);
+				let cv = Math.abs(kr.currentValue - kr.startValue);
+				let tv = Math.abs(kr.targetValue - kr.startValue);
+				let pv = (cv / tv) * 100;
+				score = Math.round(kr.contributorValue + pv);
 			}
 		}
 		score = Math.abs(score);
@@ -609,6 +611,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								currentValue: keys.currentValue,
 								targetValue: keys.targetValue,
 								metricId: keys.metricId,
+								contributorValue: keys.contributorValue,
 							});
 						}
 						return keys;
