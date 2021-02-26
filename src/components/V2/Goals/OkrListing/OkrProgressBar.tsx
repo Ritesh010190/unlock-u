@@ -476,7 +476,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								className='popper-progress-bar'
 								open={openProgressDetail}
 								anchorEl={anchorEl}
-								placement='bottom-end'
+								placement='bottom'
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
@@ -492,12 +492,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : (
 						<Fragment>
 							{getActionableProgressScore()}
-							<Popper
-								className='popper-progress-bar'
-								open={openProgressDetail}
-								anchorEl={anchorEl}
-								placement='bottom-end'
-							>
+							<Popper className='popper-progress-bar' open={openProgressDetail} anchorEl={anchorEl} placement='bottom'>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
@@ -531,7 +526,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
-						placement='bottom-end'
+						placement='bottom'
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -548,7 +543,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
-						placement='bottom-end'
+						placement='bottom'
 						transition
 					>
 						{({ TransitionProps }) => (
