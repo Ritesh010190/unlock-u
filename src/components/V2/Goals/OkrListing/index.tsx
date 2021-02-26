@@ -590,6 +590,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
+						//item.keyProgressTime = new Date().getUTCDate();
 						item.score = getKrScore({
 							startValue: item.startValue,
 							currentValue: item.currentValue,
@@ -606,6 +607,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
+							//item.keyProgressTime = new Date().getUTCDate();
 							keys.score = getKrScore({
 								startValue: keys.startValue,
 								currentValue: keys.currentValue,
@@ -625,6 +627,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
+						//item.goalProgressTime = new Date().getUTCDate();
 					}
 					return item;
 				});
@@ -635,6 +638,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
+	};
+
+	const getCurrentTime = () => {
+		var currentTime = new Date();
+		var currentOffset = currentTime.getTimezoneOffset();
+		var ISTOffset = 330; // IST offset UTC +5:30
+		return new Date(currentTime.getTime() + (ISTOffset + currentOffset) * 60000);
 	};
 
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {

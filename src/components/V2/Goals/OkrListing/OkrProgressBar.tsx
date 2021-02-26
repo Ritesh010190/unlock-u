@@ -323,7 +323,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 				{showTime ? (
 					<Typography className='kr-progress-action' variant='body2'>
-						Updated {getTime(okr.krProgressTime)}
+						Updated {getTime(okr.keyProgressTime)}
 					</Typography>
 				) : (
 					<Typography className='kr-progress-action' variant='body2'>
@@ -339,7 +339,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Paper>
 				<Box className='progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
-						{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}
+						{t('wantsContribution', { name: okr.firstName ? okr.firstName + ' ' + okr.lastName : '' })}
 					</Typography>
 					{okr.metricId === 1 ? (
 						//=== Percentage
