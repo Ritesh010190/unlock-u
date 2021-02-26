@@ -251,6 +251,18 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 	};
 
+	const isAssignmentObjectiveDisabled = () => {
+		if (!krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
+			return false;
+		} else if (!krContributorDetail.objectiveName) {
+			return true;
+		} else if (krContributorDetail.objectiveName && krContributorDetail.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
+			return false;
+		}
+
+		return false;
+	};
+
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
@@ -285,7 +297,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											? 'active'
 											: ''
 									}
-									disabled={!krContributorDetail?.isAddedNew}
+									disabled={isAssignmentObjectiveDisabled()}
 									text={item.description}
 									handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 								/>

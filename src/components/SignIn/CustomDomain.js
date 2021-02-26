@@ -46,7 +46,8 @@ function CustomDomain() {
 
 						<div className='footer-content'>
 							<Typography variant='body2'>
-								&copy; 2020 {t('infoproRights')} |
+								&copy; 2020 {t('infoproRights')}
+								{' | '}
 								<Link target='_blank' to='/privacy-policy'>
 									{t('privacyPolicy')}
 								</Link>

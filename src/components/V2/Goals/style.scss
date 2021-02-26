@@ -466,6 +466,8 @@
 		@include flex;
 		margin: 0 2em;
 		align-items: flex-end;
+		padding-bottom: 0px !important;
+		color: $color9;
 	}
 	.MuiTextField-root {
 		@include transition;
@@ -791,7 +793,8 @@
 	color: $color9 !important;
 	font-weight: 700 !important;
 }
-.contributor-popup {
+.MuiPopover-root.contributor-popup {
+	z-index: 9991 !important;
 	.contributor-popup-inner {
 		padding: 1.25em;
 		min-width: 48vw;
