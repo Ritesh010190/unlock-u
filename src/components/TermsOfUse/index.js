@@ -18,7 +18,6 @@ export default function TermsOfUse() {
 					</div>
 				</Toolbar>
 			</AppBar>
-			<Box className='building-img'></Box>
 			<Box className='main-wrapper'>
 				<Box class='inner-wrapper'>
 					<Typography variant='h2'>Terms Of Use</Typography>
