@@ -700,11 +700,6 @@
 				background: $color10;
 				@include transition;
 			}
-			.MuiButton-root {
-				&:hover {
-					background: transparent !important;
-				}
-			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
 			}
@@ -766,6 +761,12 @@
 					}
 					button {
 						min-width: auto;
+						width: 32px;
+						height: 32px;
+						border-radius: 100%;
+						&:hover {
+							background: rgba(0, 0, 0, 0.04);
+						}
 					}
 				}
 			}
@@ -851,7 +852,7 @@
 					min-width: auto;
 					cursor: pointer;
 					&:hover {
-						background: transparent;
+						background-color: rgba(0, 0, 0, 0.04);
 					}
 				}
 			}
