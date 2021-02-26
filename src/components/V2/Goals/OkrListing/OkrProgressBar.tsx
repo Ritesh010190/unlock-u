@@ -448,6 +448,35 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
+			) : okr.assignmentTypeId === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING ? (
+				//Assign Kr with Parent
+				<Fragment>
+					<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Typography>{t('notYetAccepted')}</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='off'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Box>
+					<Popper
+						style={{ pointerEvents: 'none' }}
+						className='popper-progress-bar'
+						open={openProgressDetail}
+						anchorEl={anchorEl}
+						placement='bottom-end'
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<ClickAwayListener onClickAway={handleClose}>{getNonActionableProgressBar()}</ClickAwayListener>
+							</Grow>
+						)}
+					</Popper>
+				</Fragment>
 			) : (
 				<Fragment>
 					{getActionableProgressScore()}
