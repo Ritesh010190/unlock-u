@@ -259,6 +259,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
+						<Typography>{okr.startValue}%</Typography>
+						<Typography>{okr.targetValue}%</Typography>
 					</Fragment>
 				) : okr.metricId === 2 ? (
 					//=== Currency
@@ -272,6 +274,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
+						<Typography>${okr.startValue}</Typography>
+						<Typography>${okr.targetValue}</Typography>
 					</Fragment>
 				) : okr.metricId === 3 ? (
 					//=== Numbers
@@ -285,6 +289,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
+						<Typography>#{okr.startValue}</Typography>
+						<Typography>#{okr.targetValue}</Typography>
 					</Fragment>
 				) : okr.metricId === 4 ? (
 					//=== Boolean
@@ -298,6 +304,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
+						<Typography>Not achieved</Typography>
+						<Typography>Achieved</Typography>
 					</Fragment>
 				) : okr.metricId === 5 ? (
 					//=== No Unit
@@ -311,6 +319,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return `${okr.score}%`;
 							}}
 						/>
+						<Typography>{okr.startValue}%</Typography>
+						<Typography>{okr.targetValue}%</Typography>
 					</Fragment>
 				) : (
 					<></>
