@@ -11,6 +11,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -70,16 +71,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
-
+	const year = getLocalStorageItem('currentYear');
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
+			const keyDetails = okr?.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
+
 			setKeyAttribute({
-				...kr,
+				...keyDetails,
 				contributors:
-					kr?.contributors && kr.contributors.length > 0
-						? kr.contributors.map((item: any) => {
+					keyDetails?.contributors && keyDetails.contributors.length > 0
+						? keyDetails.contributors.map((item: any) => {
 								item.objectiveName = goalDetail.okr.objectiveName;
 								return item;
 						  })
@@ -133,7 +136,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const isKRAttributeUpdated = () => {
 		if ((goalDetail && goalDetail.actionType === 'editKR') || goalDetail.actionType === 'addNewKr') {
-			return checkFormValues(goalDetail.kr);
+			const keyDetails = goalDetail?.okr.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
+			return checkFormValues(keyDetails);
 		} else {
 			return checkFormValues(keyData);
 		}
@@ -184,7 +188,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			} else {
 				const { showAttributeDrawer, actionType } = goalDetail || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
-					const data = { ...keyAttribute };
+					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
 						setKrLoader(true);
 						const response = await props.updateKrAttributes(data);
