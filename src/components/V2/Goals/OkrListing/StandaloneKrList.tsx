@@ -62,7 +62,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
 										<Tooltip title={okr.keyDescription} arrow>
-											<Typography variant='h4'>{okr.keyDescription} Here</Typography>
+											<Typography variant='h4'>{okr.keyDescription}</Typography>
 										</Tooltip>
 									</Box>
 								) : (
