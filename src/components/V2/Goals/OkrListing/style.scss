@@ -639,6 +639,12 @@
 			@include flex;
 			justify-content: space-between;
 		}
+		.kr-progress-action {
+			color: $color9Light1;
+			&:hover {
+				color: $color9;
+			}
+		}
 	}
 }
 .date-settings {

@@ -321,13 +321,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				<Typography variant='body2'>
-					{showTime ? (
-						<Typography variant='body2'>Updated {getTime(okr.krProgressTime)}</Typography>
-					) : (
-						t('clickToUpdateProgress')
-					)}
-				</Typography>
+				{showTime ? (
+					<Typography className='kr-progress-action' variant='body2'>
+						Updated {getTime(okr.krProgressTime)}
+					</Typography>
+				) : (
+					<Typography className='kr-progress-action' variant='body2'>
+						{t('clickToUpdateProgress')}
+					</Typography>
+				)}
 			</Box>
 		);
 	};
