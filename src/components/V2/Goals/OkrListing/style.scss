@@ -426,7 +426,7 @@
 			.drafted-okr-actions {
 				@include flex;
 				justify-content: space-between;
-				padding: 0 2.5625em 1em;
+				padding: 0.5em 2.5625em 1em;
 				svg {
 					width: 1em;
 					height: 1em;
@@ -434,6 +434,10 @@
 				}
 				button {
 					@include transition;
+
+					&.draft-btn {
+						margin-right: 2em;
+					}
 					svg {
 						vertical-align: bottom;
 					}
