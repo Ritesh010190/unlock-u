@@ -457,39 +457,59 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				//standalone Case
 				<Fragment>
 					{okr.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
-							<Typography>{t('notYetAccepted')}</Typography>
-							<Slider
-								aria-label={t('MyGoalProgressSlider')}
-								style={{ color }}
-								value={okr.score}
-								valueLabelDisplay='off'
-								marks={false}
-								step={10}
-								disabled
-							/>
-							{getKrSettingValue()}
-						</Box>
+						<Fragment>
+							<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+								<Typography>{t('notYetAccepted')}</Typography>
+								<Slider
+									aria-label={t('MyGoalProgressSlider')}
+									style={{ color }}
+									value={okr.score}
+									valueLabelDisplay='off'
+									marks={false}
+									step={10}
+									disabled
+								/>
+								{getKrSettingValue()}
+							</Box>
+							<Popper
+								style={{ pointerEvents: 'none' }}
+								className='popper-progress-bar'
+								open={openProgressDetail}
+								anchorEl={anchorEl}
+								placement='bottom-end'
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<ClickAwayListener onClickAway={handleClose}>
+											{okr.krStatusId === Enums.KR_STATUS_PENDING
+												? getNonActionableProgressBar()
+												: getActionableProgressBar()}
+										</ClickAwayListener>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
 					) : (
-						getActionableProgressScore()
+						<Fragment>
+							{getActionableProgressScore()}
+							<Popper
+								className='popper-progress-bar'
+								open={openProgressDetail}
+								anchorEl={anchorEl}
+								placement='bottom-end'
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<ClickAwayListener onClickAway={handleClose}>
+											{okr.krStatusId === Enums.KR_STATUS_PENDING
+												? getNonActionableProgressBar()
+												: getActionableProgressBar()}
+										</ClickAwayListener>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
 					)}
-					<Popper
-						style={{ pointerEvents: 'none' }}
-						className='popper-progress-bar'
-						open={openProgressDetail}
-						anchorEl={anchorEl}
-						placement='bottom-end'
-					>
-						{({ TransitionProps }) => (
-							<Grow {...TransitionProps}>
-								<ClickAwayListener onClickAway={handleClose}>
-									{okr.krStatusId === Enums.KR_STATUS_PENDING
-										? getNonActionableProgressBar()
-										: getActionableProgressBar()}
-								</ClickAwayListener>
-							</Grow>
-						)}
-					</Popper>
 				</Fragment>
 			) : okr.assignmentTypeId === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING ? (
 				//Assign Kr with Parent
