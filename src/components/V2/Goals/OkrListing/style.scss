@@ -844,7 +844,7 @@
 		}
 		&.add-objective-select-list {
 			padding: 0em 0.375em 0.375em 0.375em;
-			border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+			border-bottom: 1.4px solid $color2Light1;
 			position: relative;
 			background: none !important;
 			&:after {
@@ -860,14 +860,14 @@
 			}
 		}
 		&.choose-txt {
-			color: rgba(41, 41, 41, 0.5);
+			color: $color3Light2;
 			background: none !important;
 			line-height: 28px !important;
-			border-bottom: 1.4px solid rgba(51, 79, 119, 0.5) !important;
+			border-bottom: 1.4px solid $color2Light1 !important;
 			padding: 0 0 0.375em !important;
 			position: relative;
 			.MuiTypography-root {
-				color: rgba(41, 41, 41, 0.5) !important;
+				color: $color3Light2 !important;
 			}
 			&:after {
 				content: '';
