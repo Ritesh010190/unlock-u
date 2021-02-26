@@ -426,7 +426,7 @@
 			.drafted-okr-actions {
 				@include flex;
 				justify-content: space-between;
-				padding: 0 2.5625em 1em;
+				padding: 0.5em 2.5625em 1em;
 				svg {
 					width: 1em;
 					height: 1em;
@@ -434,6 +434,10 @@
 				}
 				button {
 					@include transition;
+
+					&.draft-btn {
+						margin-right: 2em;
+					}
 					svg {
 						vertical-align: bottom;
 					}
@@ -591,7 +595,8 @@
 					left: -50%;
 					transform: translate(-35%);
 					@include transition;
-					span[class^='PrivateValueLabel-circle'] {
+					span[class^='PrivateValueLabel-circle'],
+					> span {
 						transform: rotate(0);
 						width: auto;
 						min-width: 3.5em;
@@ -599,7 +604,8 @@
 						@include border-radius(6px);
 						background: $color2Light1;
 						opacity: 0.5;
-						span[class^='PrivateValueLabel-label'] {
+						span[class^='PrivateValueLabel-label'],
+						> span {
 							transform: rotate(0);
 							font-size: $textSize1;
 							font-weight: $fontWeightMed;
@@ -628,6 +634,7 @@
 				.MuiSlider-thumb {
 					.MuiSlider-valueLabel {
 						span[class^='PrivateValueLabel-circle'],
+						> span,
 						&:after {
 							opacity: 1;
 						}
@@ -832,7 +839,6 @@
 		@include transition;
 		justify-content: space-between;
 		cursor: pointer;
-		&:hover,
 		&.active {
 			background: $backgroundColor2;
 		}
@@ -841,7 +847,7 @@
 		}
 		&.add-objective-select-list {
 			padding: 0em 0.375em 0.375em 0.375em;
-			border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+			border-bottom: 1.4px solid $color2Light1;
 			position: relative;
 			background: none !important;
 			&:after {
@@ -857,14 +863,14 @@
 			}
 		}
 		&.choose-txt {
-			color: rgba(41, 41, 41, 0.5);
+			color: $color3Light2;
 			background: none !important;
 			line-height: 28px !important;
-			border-bottom: 1.4px solid rgba(51, 79, 119, 0.5) !important;
+			border-bottom: 1.4px solid $color2Light1 !important;
 			padding: 0 0 0.375em !important;
 			position: relative;
 			.MuiTypography-root {
-				color: rgba(41, 41, 41, 0.5) !important;
+				color: $color3Light2 !important;
 			}
 			&:after {
 				content: '';
@@ -923,7 +929,7 @@
 		.MuiListItem-gutters {
 			padding: 1em 1.25em;
 			&:hover {
-				background: $backgroundColor2;
+				background: $color10;
 			}
 		}
 
@@ -1042,7 +1048,7 @@
 		left: 50%;
 		margin-left: -11px;
 	}
-	&[x-placement~='top-end'] {
+	&[x-placement~='top'] {
 		//border: 1px solid red;
 		&:before {
 			display: none;

@@ -323,7 +323,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 				{showTime ? (
 					<Typography className='kr-progress-action' variant='body2'>
-						Updated {getTime(okr.krProgressTime)}
+						Updated {getTime(okr.keyProgressTime)}
 					</Typography>
 				) : (
 					<Typography className='kr-progress-action' variant='body2'>
@@ -339,7 +339,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Paper>
 				<Box className='progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
-						{t('wantsContribution', { name: okr.firstName + ' ' + okr.lastName })}
+						{t('wantsContribution', { name: okr.firstName ? okr.firstName + ' ' + okr.lastName : '' })}
 					</Typography>
 					{okr.metricId === 1 ? (
 						//=== Percentage
@@ -476,7 +476,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								className='popper-progress-bar'
 								open={openProgressDetail}
 								anchorEl={anchorEl}
-								placement='bottom-end'
+								placement='bottom'
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
@@ -492,12 +492,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : (
 						<Fragment>
 							{getActionableProgressScore()}
-							<Popper
-								className='popper-progress-bar'
-								open={openProgressDetail}
-								anchorEl={anchorEl}
-								placement='bottom-end'
-							>
+							<Popper className='popper-progress-bar' open={openProgressDetail} anchorEl={anchorEl} placement='bottom'>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
@@ -531,7 +526,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
-						placement='bottom-end'
+						placement='bottom'
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -548,7 +543,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
-						placement='bottom-end'
+						placement='bottom'
 						transition
 					>
 						{({ TransitionProps }) => (

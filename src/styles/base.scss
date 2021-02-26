@@ -584,12 +584,12 @@ body {
 					border: none;
 				}
 				&:hover {
-					background-color: $color1Light1;
+					background-color: $color10;
 				}
-				&.Mui-selected {
-					background-color: $color1Light1;
-					color: $color1;
-				}
+				// &.Mui-selected {
+				// 	background-color: $color1Light1;
+				// 	color: $color1;
+				// }
 			}
 		}
 	}
@@ -1916,6 +1916,9 @@ body {
 			position: relative;
 			@include flex;
 			align-items: center;
+			> .MuiBox-root {
+				width: 100%;
+			}
 			.add-btn3 {
 				position: absolute;
 				left: 1.875em;
@@ -1928,6 +1931,7 @@ body {
 				font-family: $fontFamily;
 				line-height: 2.5em;
 				background-color: transparent;
+				width: calc(100% - 1em);
 			}
 			.rbt-menu {
 				width: 400px !important;
@@ -1954,6 +1958,13 @@ body {
 							}
 						}
 					}
+				}
+			}
+			.search-no-record {
+				padding-top: 0;
+				padding-bottom: 0;
+				object {
+					max-width: 50%;
 				}
 			}
 		}

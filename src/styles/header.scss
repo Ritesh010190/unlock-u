@@ -40,7 +40,7 @@ body {
 						border-bottom: 1px solid $color2Light1;
 					}
 					&:hover {
-						background: $color1Light1;
+						background: $color10;
 					}
 					&.reports-download {
 						padding: 0.85em 1em 0.85em 2em;
@@ -94,7 +94,7 @@ body {
 						}
 					}
 					&:hover {
-						background: $color1Light1;
+						background: $color10;
 					}
 					&.disable-link {
 						a {
@@ -217,7 +217,7 @@ body {
 					}
 				}
 				&:hover {
-					background-color: $color1Light1;
+					background-color: $color10;
 					&.home {
 						svg {
 							opacity: 0;
@@ -433,7 +433,7 @@ body {
 			}
 			&:hover {
 				.MuiExpansionPanelSummary-root {
-					background: $color1Light1;
+					background: $color10;
 				}
 			}
 			.MuiCollapse-entered {
@@ -459,14 +459,11 @@ body {
 				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
 				&.Mui-expanded {
 					min-height: 48px;
-					background: $color1Light1;
+					background: $color10;
 				}
 				.MuiExpansionPanelSummary-content {
 					&.Mui-expanded {
 						margin: 12px 0;
-						p {
-							color: $color1;
-						}
 					}
 				}
 			}
@@ -477,11 +474,6 @@ body {
 			order: -1;
 			&.Mui-expanded {
 				transform: rotate(90deg);
-				svg {
-					path {
-						fill: $color1;
-					}
-				}
 			}
 		}
 		.MuiTouchRipple-root {
@@ -543,7 +535,7 @@ body {
 					}
 				}
 				&:hover {
-					background-color: $color1Light1;
+					background-color: $color10;
 				}
 				.MuiTypography-body1 {
 					padding: 0;
