@@ -1916,6 +1916,9 @@ body {
 			position: relative;
 			@include flex;
 			align-items: center;
+			> .MuiBox-root {
+				width: 100%;
+			}
 			.add-btn3 {
 				position: absolute;
 				left: 1.875em;
@@ -1928,6 +1931,7 @@ body {
 				font-family: $fontFamily;
 				line-height: 2.5em;
 				background-color: transparent;
+				width: calc(100% - 1em);
 			}
 			.rbt-menu {
 				width: 400px !important;
