@@ -252,12 +252,18 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	const isAssignmentObjectiveDisabled = () => {
-		if (!krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
+		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
 			return false;
 		} else if (!krContributorDetail.objectiveName) {
 			return true;
-		} else if (krContributorDetail.objectiveName && krContributorDetail.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
+		} else if (
+			!krContributorDetail?.isAddedNew &&
+			krContributorDetail.objectiveName &&
+			krContributorDetail.goalStatusId === Enums.GOAL_STATUS_DRAFT
+		) {
 			return false;
+		} else if (!krContributorDetail?.isAddedNew && krContributorDetail.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+			return true;
 		}
 
 		return false;
