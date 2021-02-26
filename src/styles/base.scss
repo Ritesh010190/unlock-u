@@ -1960,6 +1960,13 @@ body {
 					}
 				}
 			}
+			.search-no-record {
+				padding-top: 0;
+				padding-bottom: 0;
+				object {
+					max-width: 50%;
+				}
+			}
 		}
 	}
 }
