@@ -164,6 +164,11 @@
 				.kr-progress {
 					width: 100%;
 					max-width: 170px;
+					padding-top: 2em;
+					&.not-accepted-progress,
+					&.orphan-kr-progress {
+						padding: 0;
+					}
 				}
 			}
 			.okr-objective {
@@ -577,13 +582,15 @@
 				&:after {
 					display: none;
 				}
-				&.MuiSlider-active {
+				&.MuiSlider-active,
+				&.Mui-focusVisible {
 					box-shadow: unset;
 				}
 				.MuiSlider-valueLabel {
 					top: -3em;
 					left: -50%;
-					transform: translate(-40%);
+					transform: translate(-35%);
+					@include transition;
 					span[class^='PrivateValueLabel-circle'] {
 						transform: rotate(0);
 						width: auto;
@@ -614,6 +621,28 @@
 						opacity: 0.5;
 					}
 				}
+			}
+		}
+		&:hover {
+			.MuiSlider-root {
+				.MuiSlider-thumb {
+					.MuiSlider-valueLabel {
+						span[class^='PrivateValueLabel-circle'],
+						&:after {
+							opacity: 1;
+						}
+					}
+				}
+			}
+		}
+		.kr-settings-value {
+			@include flex;
+			justify-content: space-between;
+		}
+		.kr-progress-action {
+			color: $color9Light1;
+			&:hover {
+				color: $color9;
 			}
 		}
 	}

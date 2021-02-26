@@ -60,10 +60,14 @@
 			height: 100%;
 			padding-top: 1.5em;
 			padding-bottom: 1em;
-
+			.no-record-message {
+				.MuiTypography-h1 {
+					line-height: 1;
+				}
+			}
 			img,
 			object {
-				margin-top: 1.5em;
+				margin-top: 0.5em;
 				width: 57%;
 			}
 		}

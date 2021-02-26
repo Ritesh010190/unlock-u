@@ -255,9 +255,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
+						{getKrSettingValue()}
 					</Fragment>
 				) : okr.metricId === 2 ? (
 					//=== Currency
@@ -267,9 +269,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
+						{getKrSettingValue()}
 					</Fragment>
 				) : okr.metricId === 3 ? (
 					//=== Numbers
@@ -278,10 +282,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
 							value={okr.score}
-							valueLabelDisplay='off'
-							marks={false}
-							step={10}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
+						{getKrSettingValue()}
 					</Fragment>
 				) : okr.metricId === 4 ? (
 					//=== Boolean
@@ -291,9 +297,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
+						{getKrSettingValue()}
 					</Fragment>
 				) : okr.metricId === 5 ? (
 					//=== No Unit
@@ -303,21 +311,25 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							style={{ color }}
 							value={okr.score}
 							valueLabelDisplay='on'
-							marks={false}
-							step={10}
+							valueLabelFormat={() => {
+								return `${okr.score}%`;
+							}}
 						/>
+						{getKrSettingValue()}
 					</Fragment>
 				) : (
 					<></>
 				)}
 
-				<Typography variant='body2'>
-					{showTime ? (
-						<Typography variant='body2'>Updated {getTime(okr.krProgressTime)}</Typography>
-					) : (
-						t('clickToUpdateProgress')
-					)}
-				</Typography>
+				{showTime ? (
+					<Typography className='kr-progress-action' variant='body2'>
+						Updated {getTime(okr.krProgressTime)}
+					</Typography>
+				) : (
+					<Typography className='kr-progress-action' variant='body2'>
+						{t('clickToUpdateProgress')}
+					</Typography>
+				)}
 			</Box>
 		);
 	};
@@ -385,6 +397,41 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		);
 	};
 
+	const getKrSettingValue = () => {
+		return (
+			<Fragment>
+				{okr.metricId === 1 ? (
+					<Box className='kr-settings-value'>
+						<Typography variant='body2'>{okr.startValue}%</Typography>
+						<Typography variant='body2'>{okr.targetValue}%</Typography>
+					</Box>
+				) : okr.metricId === 2 ? (
+					<Box className='kr-settings-value'>
+						<Typography variant='body2'>${okr.startValue}</Typography>
+						<Typography variant='body2'>${okr.targetValue}</Typography>
+					</Box>
+				) : okr.metricId === 3 ? (
+					<Box className='kr-settings-value'>
+						<Typography variant='body2'>#{okr.startValue}</Typography>
+						<Typography variant='body2'>#{okr.targetValue}</Typography>
+					</Box>
+				) : okr.metricId === 4 ? (
+					<Box className='kr-settings-value'>
+						<Typography variant='body2'>Not achieved</Typography>
+						<Typography variant='body2'>Achieved</Typography>
+					</Box>
+				) : okr.metricId === 5 ? (
+					<Box className='kr-settings-value'>
+						<Typography variant='body2'>{okr.startValue}%</Typography>
+						<Typography variant='body2'>{okr.targetValue}%</Typography>
+					</Box>
+				) : (
+					<></>
+				)}
+			</Fragment>
+		);
+	};
+
 	return (
 		<Fragment>
 			{type === 'okr' && okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
@@ -410,7 +457,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				//standalone Case
 				<Fragment>
 					{okr.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 							<Typography>{t('notYetAccepted')}</Typography>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
@@ -421,16 +468,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								step={10}
 								disabled
 							/>
+							{getKrSettingValue()}
 						</Box>
 					) : (
 						getActionableProgressScore()
 					)}
 					<Popper
+						style={{ pointerEvents: 'none' }}
 						className='popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom-end'
-						transition
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -439,6 +487,35 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										? getNonActionableProgressBar()
 										: getActionableProgressBar()}
 								</ClickAwayListener>
+							</Grow>
+						)}
+					</Popper>
+				</Fragment>
+			) : okr.assignmentTypeId === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING ? (
+				//Assign Kr with Parent
+				<Fragment>
+					<Box className='kr-progress not-accepted-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Typography>{t('notYetAccepted')}</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='off'
+							marks={false}
+							step={10}
+							disabled
+						/>
+					</Box>
+					<Popper
+						style={{ pointerEvents: 'none' }}
+						className='popper-progress-bar'
+						open={openProgressDetail}
+						anchorEl={anchorEl}
+						placement='bottom-end'
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<ClickAwayListener onClickAway={handleClose}>{getNonActionableProgressBar()}</ClickAwayListener>
 							</Grow>
 						)}
 					</Popper>
