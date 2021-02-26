@@ -32,7 +32,7 @@ export default function DatePicker(props) {
 
 	const ToolbarComponent = (props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
-			<Box className='calender-toolbar' display='flex'>
+			<Box className='calender-toolbar' display='flex' {...props}>
 				{durationCycleDetail.map((item, index) =>
 					item.isActive && module === 'goal' ? (
 						<Button
@@ -65,6 +65,7 @@ export default function DatePicker(props) {
 			<Fragment />
 		);
 	};
+
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
