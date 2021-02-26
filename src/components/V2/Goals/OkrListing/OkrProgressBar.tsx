@@ -471,7 +471,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : okr.assignmentTypeId === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING ? (
 				//Assign Kr with Parent
 				<Fragment>
-					<Box className='obj-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+					<Box className='kr-progress not-accepted-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 						<Typography>{t('notYetAccepted')}</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
