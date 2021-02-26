@@ -15,7 +15,6 @@ export default function PrivacyPolicy() {
 					</div>
 				</Toolbar>
 			</AppBar>
-			<Box className='building-img'></Box>
 			<Box className='main-wrapper'>
 				<Box class='inner-wrapper'>
 					<Typography variant='h2'>Privacy Policy</Typography>
