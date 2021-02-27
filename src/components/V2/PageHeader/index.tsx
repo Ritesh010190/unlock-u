@@ -109,68 +109,78 @@ export const PageHeader: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between' id='goal-header'>
-			{listOkrSuccess === 'success' && (
-				<Fragment>
-					<Box className='content-header-left'>
-						{!currentUser && (
-							<Fragment>
-								<Box className='header-title'>
-									<Typography variant='h2' className='my-name'>
-										Hi, {userDetail.firstName}
-									</Typography>
-									<Typography>
-										{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
-									</Typography>
-								</Box>
-							</Fragment>
-						)}
-						{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
-					</Box>
-					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
-						{listOkrResult && listOkrResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
-								onClick={() => sendUnlockRequest()}
-							>
-								<LockIcon />
-							</Button>
-						)}
+		<Fragment>
+			{/* {!showArchiveList && ( */}
+			<Box
+				className='content-header'
+				display='flex'
+				alignItems='center'
+				justifyContent='space-between'
+				id='goal-header'
+			>
+				{listOkrSuccess === 'success' && (
+					<Fragment>
+						<Box className='content-header-left'>
+							{!currentUser && (
+								<Fragment>
+									<Box className='header-title'>
+										<Typography variant='h2' className='my-name'>
+											Hi, {userDetail.firstName}
+										</Typography>
+										<Typography>
+											{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+										</Typography>
+									</Box>
+								</Fragment>
+							)}
+							{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
+						</Box>
+						<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+							{listOkrResult && listOkrResult.isLocked && !currentUser && (
+								<Button
+									disabled={currentUser ? true : false}
+									className='download-btn lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							)}
 
-						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								ref={anchorRef}
-								onClick={handleToggle}
-							>
-								<AddIconSvg />
-							</Button>
-						)}
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							{!isLocked && !currentUser && isCurrentCycle() && (
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									ref={anchorRef}
+									onClick={handleToggle}
+								>
+									<AddIconSvg />
+								</Button>
+							)}
 
-						<GoalsActionItem
-							open={open}
-							anchorEl={anchorEl}
-							closePopup={closePopup}
-							{...props}
-							setShowAlignGoal={setShowAlignGoal}
-							showAddGoalForm={showAddGoalForm}
-							scrollTo={scrollTo}
-						/>
-
-						{modalProps.open && (
-							<AlertDialog
-								module='myGoal'
-								message={modalProps.message}
-								handleCloseModal={handleCloseModal}
-								modalOpen={modalProps.open}
+							<GoalsActionItem
+								open={open}
+								anchorEl={anchorEl}
+								closePopup={closePopup}
+								{...props}
+								setShowAlignGoal={setShowAlignGoal}
+								showAddGoalForm={showAddGoalForm}
+								scrollTo={scrollTo}
 							/>
-						)}
-					</Box>
-				</Fragment>
-			)}
-		</Box>
+
+							{modalProps.open && (
+								<AlertDialog
+									module='myGoal'
+									message={modalProps.message}
+									handleCloseModal={handleCloseModal}
+									modalOpen={modalProps.open}
+								/>
+							)}
+						</Box>
+					</Fragment>
+				)}
+			</Box>
+			{/* )} */}
+		</Fragment>
 	);
 };

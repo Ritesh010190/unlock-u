@@ -1083,6 +1083,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									onClick={() => {
 										setIsExpandAll(false);
 										showHideArchiveList(1);
+										scrollTo();
 									}}
 								>
 									{t('archive')}
