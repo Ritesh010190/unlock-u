@@ -593,7 +593,7 @@
 				.MuiSlider-valueLabel {
 					top: -3em;
 					left: -50%;
-					transform: translate(-35%);
+					transform: translate(-46%);
 					@include transition;
 					span[class^='PrivateValueLabel-circle'],
 					> span {
@@ -612,6 +612,25 @@
 							line-height: $lineHeightBody;
 							color: $color3;
 							padding: 0 0.625em;
+							@include flex;
+							align-items: baseline;
+							.MuiTypography-body2 {
+								color: $color3;
+							}
+							.hover-currency-tooltip {
+								@include flex;
+							}
+							.hover-currency-icon {
+								@include flex;
+								align-items: center;
+								svg {
+									max-width: 11px;
+									max-height: 14px;
+								}
+							}
+							.MuiTypography-h4 {
+								margin-right: 0.1875em;
+							}
 						}
 					}
 					&:after {
@@ -639,6 +658,14 @@
 						&:after {
 							opacity: 1;
 						}
+					}
+				}
+			}
+			.hover-currency-icon {
+				svg {
+					path {
+						fill: $color3;
+						opacity: 1;
 					}
 				}
 			}
