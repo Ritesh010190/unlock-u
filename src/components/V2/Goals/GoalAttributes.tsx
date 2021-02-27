@@ -40,6 +40,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setGoalsAttribute={setGoalsAttribute}
 						goalsAttribute={goalsAttribute}
 						setGaolAttrDateError={setGaolAttrDateError}
+						{...props}
 					/>
 				}
 				moreButton={<></>}

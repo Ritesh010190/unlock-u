@@ -81,7 +81,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 
-								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && okr?.goalStatusId !== Enums.THREE && (
+								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
