@@ -256,7 +256,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+										<Typography>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -270,7 +275,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+										<Typography>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -284,7 +294,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+										<Typography>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -298,7 +313,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+										<Typography>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -312,7 +332,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+										<Typography>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
