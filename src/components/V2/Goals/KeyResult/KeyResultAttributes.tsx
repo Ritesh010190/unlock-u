@@ -15,7 +15,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
-import { formatDate } from '../../../../config/utils';
+import { formatDate, getFullName } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
@@ -419,7 +419,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 		setAddContributorOpen(true);
 	};
-	const onSelectedUser = (selected: any) => {
+	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const selectedUser = selected[0];
 			const isExist =
@@ -432,22 +432,47 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				const { showAttributeDrawer, actionType, okr } = goalDetail || {};
-				if (showAttributeDrawer && actionType === 'editKR') {
-					setSelectedContributorDetails({
-						...selectedContributorDetails,
-						...selectedUser,
-						isAddedNew: true,
-						objectiveName: okr.objectiveName,
-					});
+				const { showAttributeDrawer, actionType, okr, kr } = goalDetail || {};
+				if (showAttributeDrawer && (actionType === 'editKR' || actionType === 'addNewKr')) {
+					let goalId = okr.goalObjectiveId ? okr.goalObjectiveId : 0;
+					let sourceType = Enums.ONE;
+					if (okr.assignmentTypeId === Enums.ONE) {
+						goalId = okr.goalKeyId;
+						sourceType = Enums.TWO;
+					} else if (kr && okr.assignmentTypeId === Enums.TWO && actionType !== 'addNewKr') {
+						goalId = kr.goalKeyId;
+						sourceType = Enums.TWO;
+					}
+					const sourceId = okr.source && okr.source > 0 ? okr.source : goalId;
+					const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
+					const resp = await props.checkAlignStatus(apiData);
+					const { entity } = resp.data;
+					if (!entity) {
+						setSelectedContributorDetails({
+							...selectedContributorDetails,
+							...selectedUser,
+							isAddedNew: true,
+							objectiveName: okr.objectiveName,
+						});
+						setAddContributorAnchorEl(null);
+						setAddContributorOpen(false);
+						setHideDefaultButton(true);
+						setIsButtonDisable(false);
+						setIsListEnabled(false);
+					} else {
+						enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					}
 				} else {
 					setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+					setAddContributorAnchorEl(null);
+					setAddContributorOpen(false);
+					setHideDefaultButton(true);
+					setIsButtonDisable(false);
+					setIsListEnabled(false);
 				}
-				setAddContributorAnchorEl(null);
-				setAddContributorOpen(false);
-				setHideDefaultButton(true);
-				setIsButtonDisable(false);
-				setIsListEnabled(false);
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);

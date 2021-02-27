@@ -1246,35 +1246,63 @@ export const OkrListing: React.FC<any> = (props) => {
 												>
 													{(provided: any, snapshot: any) => (
 														<Fragment>
-															<ObjectiveList
-																provided={provided}
-																showActionButton={showActionButton}
-																getItemStyle={getItemStyle}
-																snapshot={snapshot}
-																okr={okr}
-																handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																handleDateChange={handleDateChange}
-																handleKeyboardButtonClick={handleKeyboardButtonClick}
-																openCalender={openCalender}
-																updateTextValue={updateTextValue}
-																handleClickInputAway={handleClickInputAway}
-																handleListAction={handleListAction}
-																updateName={updateName}
-																showGoalAndKrAttribute={showGoalAndKrAttribute}
-																showEditLoader={showEditLoader}
-																t={t}
-																updateProgress={updateProgress}
-																handleAddUserClick={handleAddUserClick}
-																maxObjectiveId={props.maxObjectiveId}
-																addNewKeyResult={addNewKeyResult}
-																saveChanges={saveChanges}
-																handleDeleteOkr={handleDeleteOkr}
-																openDrawer={openDrawer}
-																setOpenDrawer={setOpenDrawer}
-																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-																showArchiveList={showArchiveList}
-																{...props}
-															/>
+															{okr.assignmentTypeId === 1 ? (
+																<StandaloneKrList
+																	provided={provided}
+																	showActionButton={showActionButton}
+																	getItemStyle={getItemStyle}
+																	snapshot={snapshot}
+																	okr={okr}
+																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																	handleDateChange={handleDateChange}
+																	handleKeyboardButtonClick={handleKeyboardButtonClick}
+																	openCalender={openCalender}
+																	updateTextValue={updateTextValue}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
+																	showEditLoader={showEditLoader}
+																	t={t}
+																	updateProgress={updateProgress}
+																	{...props}
+																	showAddToObjective={showAddToObjective}
+																	handleDeleteOkr={handleDeleteOkr}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	handleListAction={handleListAction}
+																	updateName={updateName}
+																	handleClickInputAway={handleClickInputAway}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																/>
+															) : (
+																<ObjectiveList
+																	provided={provided}
+																	showActionButton={showActionButton}
+																	getItemStyle={getItemStyle}
+																	snapshot={snapshot}
+																	okr={okr}
+																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																	handleDateChange={handleDateChange}
+																	handleKeyboardButtonClick={handleKeyboardButtonClick}
+																	openCalender={openCalender}
+																	updateTextValue={updateTextValue}
+																	handleClickInputAway={handleClickInputAway}
+																	handleListAction={handleListAction}
+																	updateName={updateName}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	showEditLoader={showEditLoader}
+																	t={t}
+																	updateProgress={updateProgress}
+																	handleAddUserClick={handleAddUserClick}
+																	maxObjectiveId={props.maxObjectiveId}
+																	addNewKeyResult={addNewKeyResult}
+																	saveChanges={saveChanges}
+																	handleDeleteOkr={handleDeleteOkr}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
+																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	showArchiveList={showArchiveList}
+																	{...props}
+																/>
+															)}
 														</Fragment>
 													)}
 												</Draggable>
