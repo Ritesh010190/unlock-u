@@ -996,6 +996,9 @@
 			&:hover {
 				background: $color10;
 			}
+			.Mui-checked + .MuiFormControlLabel-label {
+				color: $color1;
+			}
 		}
 	}
 }
