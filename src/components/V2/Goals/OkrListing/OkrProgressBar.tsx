@@ -258,8 +258,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelFormat={() => {
 								return (
 									<Fragment>
-										<Typography>{okr.score}%</Typography>
-										<Typography>({okr.currentValue})</Typography>
+										<Typography variant='h4'>{okr.score}%</Typography>
 									</Fragment>
 								);
 							}}
@@ -277,8 +276,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelFormat={() => {
 								return (
 									<Fragment>
-										<Typography>{okr.score}%</Typography>
-										<Typography>({okr.currentValue})</Typography>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2' className='hover-currency-tooltip'>
+											<Typography variant='body2'>(</Typography>
+											<Typography className='hover-currency-icon' variant='body2'>
+												{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+												<Typography variant='body2'>{okr.currentValue})</Typography>
+											</Typography>
+										</Typography>
 									</Fragment>
 								);
 							}}
@@ -296,8 +301,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelFormat={() => {
 								return (
 									<Fragment>
-										<Typography>{okr.score}%</Typography>
-										<Typography>({okr.currentValue})</Typography>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2'>({okr.currentValue})</Typography>
 									</Fragment>
 								);
 							}}
@@ -316,7 +321,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return (
 									<Fragment>
 										<Typography>{okr.score}%</Typography>
-										<Typography>({okr.currentValue})</Typography>
 									</Fragment>
 								);
 							}}
@@ -334,8 +338,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							valueLabelFormat={() => {
 								return (
 									<Fragment>
-										<Typography>{okr.score}%</Typography>
-										<Typography>({okr.currentValue})</Typography>
+										<Typography variant='h4'>{okr.score}%</Typography>
 									</Fragment>
 								);
 							}}
