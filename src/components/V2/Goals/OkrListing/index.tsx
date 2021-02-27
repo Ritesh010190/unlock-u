@@ -267,7 +267,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	/** handle drawer close */
-	const handleDeclineDrawerClose = async (event: any, type: String, okrDetails: any, declineMessage: any) => {
+	const handleDeclineDrawerClose = async (event: any, type: String, orphanKRData: any, declineMessage: any) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 'close') {
@@ -285,9 +285,26 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			const declineMessageValue = clone(declineMessage);
 			const apiRequest = {
-				...okrDetails,
+				goalKeyId: orphanKRData?.goalKeyId || 0,
+				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
+				keyDescription: orphanKRData?.keyDescription || '',
+				objectiveName: orphanKRData?.objectiveName || '',
+				score: orphanKRData?.score || 0,
+				startDate: orphanKRData?.startDate || new Date(),
+				dueDate: orphanKRData?.dueDate || new Date(),
 				krStatusId: Enums.KR_STATUS_DECLINED,
-				krAssigneeMessage: declineMessageValue,
+				importedType: orphanKRData?.importedType || 0,
+				importedId: orphanKRData?.importedId || 0,
+				progress: orphanKRData?.progress || 0,
+				source: orphanKRData?.source || 0,
+				startValue: orphanKRData?.startValue || 0,
+				targetValue: orphanKRData?.targetValue || 0,
+				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
+				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
+				krAssigneeMessage: declineMessageValue || '',
+				currencyId: orphanKRData?.currencyId || 0,
+				currencyCode: orphanKRData?.currencyCode || '',
+				goalStatusId: Enums.TWO,
 			};
 			setLoader(true);
 			const response = await acceptKr(apiRequest);
