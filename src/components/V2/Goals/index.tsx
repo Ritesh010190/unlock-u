@@ -178,14 +178,8 @@ export const Goals: React.FC<any> = (props) => {
 		setShowAddGoal(show);
 	};
 
-	const updateExpandOption = (isExpand: boolean) => {
-		const objective = getLocalStorageItem('currentKey');
-		removeLocalStorageItem('currentKey');
-		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
-		const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
-		setArchiveMyGoalList(allArchiveData);
-		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
-		let goalList = allObjectiveData.map((item: any) => {
+	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
+		return objectiveData.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails
 				? item.myGoalsDetails.map((subItem: any) => ({
 						...subItem,
@@ -210,6 +204,15 @@ export const Goals: React.FC<any> = (props) => {
 			item.okrProgress = okrProgress;
 			return item;
 		});
+	};
+	const updateExpandOption = (isExpand: boolean) => {
+		const objective = getLocalStorageItem('currentKey');
+		removeLocalStorageItem('currentKey');
+		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
+		const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
+		setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
+		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
+		let goalList = getUpdatedMainList(allObjectiveData, objective, isExpand);
 		setOriginalGoalList(goalList);
 
 		return goalList;
@@ -475,18 +478,18 @@ export const Goals: React.FC<any> = (props) => {
 
 	const showHideArchiveList = (show: number) => {
 		if (show === 0) {
-			const updatedList = myGoalList.map((item: any) => {
-				item.expand = false;
-				return item;
-			});
-			setMyGoalList(updatedList);
+			// const updatedList = myGoalList.map((item: any) => {
+			// 	item.expand = false;
+			// 	return item;
+			// });
+			// setMyGoalList(updatedList);
 			setShowArchiveList(false);
 		} else {
-			const updatedList = myArchiveGoalList.map((item: any) => {
-				item.expand = false;
-				return item;
-			});
-			setArchiveMyGoalList(updatedList);
+			// const updatedList = myArchiveGoalList.map((item: any) => {
+			// 	item.expand = false;
+			// 	return item;
+			// });
+			// setArchiveMyGoalList(updatedList);
 			setShowArchiveList(true);
 		}
 	};

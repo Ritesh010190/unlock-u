@@ -233,6 +233,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
+				goalStatusId: Enums.TWO,
 			};
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
@@ -826,7 +827,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 
 		if (goalType === 2) {
-			const findKrLength = okr.myGoalsDetails.length;
+			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
 			if (findKrLength === 1) {
 				message = t('keyAlignedObjective');
 			}
@@ -1072,7 +1073,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								<MenuItem
 									value={0}
 									onClick={() => {
-										setIsExpandAll(false);
+										// setIsExpandAll(false);
 										showHideArchiveList(0);
 									}}
 								>
@@ -1081,7 +1082,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								<MenuItem
 									value={1}
 									onClick={() => {
-										setIsExpandAll(false);
+										// setIsExpandAll(false);
 										showHideArchiveList(1);
 										scrollTo();
 									}}

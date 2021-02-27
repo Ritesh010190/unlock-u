@@ -386,7 +386,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>{okr.currentValue}%</Typography>
+								<Typography variant='body1'>{okr.startValue}%</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
@@ -399,7 +399,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>${okr.currentValue}</Typography>
+								<Typography variant='body1'>${okr.startValue}</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
@@ -412,7 +412,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>#{okr.currentValue}</Typography>
+								<Typography variant='body1'>#{okr.startValue}</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
@@ -422,12 +422,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : okr.metricId === 4 ? (
 						//=== Boolean
 						<Box className='non-action-matric'>
-							<Typography variant='body1'>{okr.currentValue ? 'Achieved' : 'Not achieved'}</Typography>
+							<Typography variant='body1'>{'Not achieved'}</Typography>
 						</Box>
 					) : okr.metricId === 5 ? (
 						//=== No Unit
 						<Box className='non-action-matric'>
-							<Typography variant='body1'>{okr.currentValue}%</Typography>
+							<Typography variant='body1'>{0}%</Typography>
 						</Box>
 					) : (
 						<></>
