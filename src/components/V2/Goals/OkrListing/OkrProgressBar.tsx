@@ -256,7 +256,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -270,7 +274,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2' className='hover-currency-tooltip'>
+											<Typography variant='body2'>(</Typography>
+											<Typography className='hover-currency-icon' variant='body2'>
+												{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+												<Typography variant='body2'>{okr.currentValue})</Typography>
+											</Typography>
+										</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -284,7 +299,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2'>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -298,7 +318,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -312,7 +336,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
