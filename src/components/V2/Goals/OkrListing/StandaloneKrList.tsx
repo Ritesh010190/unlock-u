@@ -81,7 +81,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 
-								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
+								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && okr?.goalStatusId !== Enums.THREE && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
@@ -106,7 +106,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && !isLocked && (
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && !isLocked && okr?.goalStatusId !== Enums.THREE && (
 									<OkrFieldActions
 										handleListAction={handleListAction}
 										showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -166,7 +166,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'kr'} t={t} updateProgress={updateProgress} />
+							<OkrProgressBar parentOkr={[]} okr={okr} type={'kr'} t={t} updateProgress={updateProgress} />
 							<OkrPopperMenu
 								okr={okr}
 								type={3}
