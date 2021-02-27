@@ -23,7 +23,7 @@ import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { AccountBox } from '@material-ui/icons';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t, updateProgress, showEditLoader } = props;
+	const { okr, type, t, updateProgress, showEditLoader, parentOkr } = props;
 	const { color } = getOkrProgressDetails({
 		value: okr.score,
 		dueDate: okr.dueDate,
@@ -53,21 +53,33 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
 	};
 
 	const handleSwitchChange = (event: any) => {
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
 		const newValue = event.target.checked ? 100 : 0;
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
 		const regexp = /^[0-9\b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
 			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
-			updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+			updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
 		}
 	};
 	const AntSwitch = withStyles((theme) => ({
@@ -256,7 +268,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -270,7 +286,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2' className='hover-currency-tooltip'>
+											<Typography variant='body2'>(</Typography>
+											<Typography className='hover-currency-icon' variant='body2'>
+												{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+												<Typography variant='body2'>{okr.currentValue})</Typography>
+											</Typography>
+										</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -284,7 +311,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2'>({okr.currentValue})</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -298,7 +330,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -312,7 +348,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={okr.score}
 							valueLabelDisplay='on'
 							valueLabelFormat={() => {
-								return `${okr.score}%`;
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+									</Fragment>
+								);
 							}}
 						/>
 						{getKrSettingValue()}
@@ -346,7 +386,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>{okr.currentValue}%</Typography>
+								<Typography variant='body1'>{okr.startValue}%</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
@@ -359,7 +399,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>${okr.currentValue}</Typography>
+								<Typography variant='body1'>${okr.startValue}</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
@@ -372,7 +412,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>#{okr.currentValue}</Typography>
+								<Typography variant='body1'>#{okr.startValue}</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
@@ -382,12 +422,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : okr.metricId === 4 ? (
 						//=== Boolean
 						<Box className='non-action-matric'>
-							<Typography variant='body1'>{okr.currentValue ? 'Achieved' : 'Not achieved'}</Typography>
+							<Typography variant='body1'>{'Not achieved'}</Typography>
 						</Box>
 					) : okr.metricId === 5 ? (
 						//=== No Unit
 						<Box className='non-action-matric'>
-							<Typography variant='body1'>{okr.currentValue}%</Typography>
+							<Typography variant='body1'>{0}%</Typography>
 						</Box>
 					) : (
 						<></>
