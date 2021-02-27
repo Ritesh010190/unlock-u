@@ -113,7 +113,7 @@ export const PageHeader: React.FC<any> = (props) => {
 			{listOkrSuccess === 'success' && (
 				<Fragment>
 					<Box className='content-header-left'>
-						{!currentUser && !showArchiveList && (
+						{!currentUser && (
 							<Fragment>
 								<Box className='header-title'>
 									<Typography variant='h2' className='my-name'>

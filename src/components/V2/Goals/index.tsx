@@ -519,7 +519,6 @@ export const Goals: React.FC<any> = (props) => {
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 &&
-					!showArchiveList &&
 					!currentUser && (
 						<Dashboard
 							{...props}
