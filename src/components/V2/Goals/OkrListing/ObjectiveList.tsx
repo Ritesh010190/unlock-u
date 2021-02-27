@@ -273,6 +273,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col4'>
 								<OkrProgressBar
+									parentOkr={[]}
 									okr={okr}
 									type={'okr'}
 									t={t}
@@ -405,6 +406,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<OkrProgressBar
+													parentOkr={okr}
 													okr={kr}
 													type={'kr'}
 													t={t}
