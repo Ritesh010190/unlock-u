@@ -23,7 +23,7 @@ import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { AccountBox } from '@material-ui/icons';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t, updateProgress, showEditLoader } = props;
+	const { okr, type, t, updateProgress, showEditLoader, parentOkr } = props;
 	const { color } = getOkrProgressDetails({
 		value: okr.score,
 		dueDate: okr.dueDate,
@@ -53,21 +53,33 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
 	};
 
 	const handleSwitchChange = (event: any) => {
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
 		const newValue = event.target.checked ? 100 : 0;
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
 		const regexp = /^[0-9\b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
 			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
-			updateProgress(okr.goalKeyId, okr.assignmentTypeId, newValue, currentYear);
+			updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
 		}
 	};
 	const AntSwitch = withStyles((theme) => ({
