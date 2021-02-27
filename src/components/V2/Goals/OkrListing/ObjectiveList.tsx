@@ -200,7 +200,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && (
 										<Box className='action-message-wrap'>
 											<Box className='action-message'>
 												<InfoIcon />
@@ -321,7 +321,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='okr-keys card-toggle'>
 													<OKRButton className='button-gray-kr ' text={'Key Result'} />
-													{!showArchiveList && !isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
 																<InfoIcon />

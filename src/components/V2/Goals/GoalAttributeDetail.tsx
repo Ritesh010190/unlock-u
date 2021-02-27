@@ -20,6 +20,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGoalsAttribute,
 		goalsAttribute,
 		setGaolAttrDateError,
+		goalDetail,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -44,6 +45,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setIsSaveDisabled(false);
 										setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 									}}
+									disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 								/>
 							}
 							label='Private'

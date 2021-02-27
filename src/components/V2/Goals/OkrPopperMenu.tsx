@@ -40,8 +40,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									{!isLocked &&
-									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING) &&
-									okr?.goalStatusId !== Enums.THREE
+									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
 										? [
 												<MenuItem
 													onClick={() => {
