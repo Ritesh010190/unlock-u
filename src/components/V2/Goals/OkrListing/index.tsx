@@ -1101,6 +1101,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									onClick={() => {
 										// setIsExpandAll(false);
 										showHideArchiveList(1);
+										scrollTo();
 									}}
 								>
 									{t('archive')}
@@ -1248,7 +1249,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : !showArchiveList && getListHeader()}
+					{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
