@@ -586,10 +586,10 @@ body {
 				&:hover {
 					background-color: $color10;
 				}
-				// &.Mui-selected {
-				// 	background-color: $color1Light1;
-				// 	color: $color1;
-				// }
+				&.Mui-selected {
+					background-color: $color1Light1;
+					// 	color: $color1;
+				}
 			}
 		}
 	}
