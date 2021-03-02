@@ -1,10 +1,20 @@
 import React, { Fragment, useState } from 'react';
-import { ClickAwayListener, Grow, MenuItem, MenuList, Paper, Popper } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/CommonSvg';
+import {
+	ClickAwayListener,
+	Grow,
+	ListItemIcon,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+} from '@material-ui/core';
+import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import Feedback from '../../Feedback';
 import { getUserDetails } from '../../../config/utils';
+import { AskFeedbackIcon, RequestOneOnOneIcon, ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked } = props;
@@ -33,7 +43,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
-			<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} placement='bottom-end' transition>
+			<Popper
+				className='popper-menu-list okr-list-popper-menu'
+				open={openMenu}
+				anchorEl={anchorEl}
+				placement='bottom-end'
+				transition
+			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
@@ -50,7 +66,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													}}
 													key={'accept-okr'}
 												>
-													{t('accept')}
+													<ListItemIcon>
+														<AcceptIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('accept')} />
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}
@@ -60,7 +79,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
 													}}
 												>
-													{t('decline')}
+													<ListItemIcon>
+														<DeclineIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('decline')} />
 												</MenuItem>,
 												<MenuItem
 													key={'req-one-on-one-okr'}
@@ -70,7 +92,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
 													}}
 												>
-													{t('requestOnetoOne')}
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>,
 										  ]
 										: okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
@@ -83,7 +108,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
 													}}
 												>
-													{t('requestFeedback')}
+													<ListItemIcon>
+														<AskFeedbackIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestFeedback')} />
 												</MenuItem>,
 												((goalType === 'okr' && okr.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 													<MenuItem
@@ -94,7 +122,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
 														}}
 													>
-														{t('menuItemReadFeedback')}
+														<ListItemIcon>
+															<ViewFeedback />
+														</ListItemIcon>
+														<ListItemText primary={t('menuItemReadFeedback')} />
 													</MenuItem>
 												),
 												<MenuItem
@@ -105,7 +136,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
 													}}
 												>
-													{t('requestOnetoOne')}
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>,
 												!isLocked && (
 													<MenuItem
@@ -116,7 +150,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															handleDeleteOkr(e, okr, kr, type);
 														}}
 													>
-														{t('delete')}
+														<ListItemIcon>
+															<DeleteIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
 										  ]
@@ -129,7 +166,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleDeleteOkr(e, okr, kr, type);
 													}}
 												>
-													{t('delete')}
+													<ListItemIcon>
+														<DeleteIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('delete')} />
 												</MenuItem>
 										  )}
 								</MenuList>
