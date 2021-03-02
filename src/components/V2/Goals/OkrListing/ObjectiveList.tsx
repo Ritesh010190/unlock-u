@@ -215,6 +215,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									)}
 									{!showArchiveList &&
+										!isLocked &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											(okr.myGoalsDetails &&
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
