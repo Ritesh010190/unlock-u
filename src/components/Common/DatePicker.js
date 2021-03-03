@@ -69,12 +69,12 @@ export default function DatePicker(props) {
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
-				disablePast={disablePast}
 				disableToolbar={Boolean(disableToolbar)}
 				autoOk
 				variant='inline'
 				format={format}
 				id={createUUID()}
+				key={createUUID()}
 				label={showLabel === false ? t('startDateLabel') : t('commonDueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}

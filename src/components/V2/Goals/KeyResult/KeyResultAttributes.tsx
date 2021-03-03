@@ -631,7 +631,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									name={''}
 									showLabel={false}
-									minDate={new Date(objectiveStartDate || new Date())}
+									minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
 									maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
 									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
