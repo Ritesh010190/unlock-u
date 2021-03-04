@@ -3,6 +3,7 @@ import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core
 import { getFullName, getUserName } from '../../../config/utils';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { HOME } from '../../../config/app-url';
 
@@ -29,6 +30,8 @@ export const PeopleHeader: React.FC<any> = (props) => {
 			</Fragment>
 		);
 	};
+	console.log(okrStatusDetails);
+	console.log(listOkrResult);
 	return (
 		<Fragment>
 			<Box className='view-people-info'>
@@ -42,11 +45,11 @@ export const PeopleHeader: React.FC<any> = (props) => {
 				) : (
 					<Avatar className='view-people-img'>{getUserName(currentUser)}</Avatar>
 				)}
-				<Avatar className='view-people-img'>{getUserName(currentUser)}</Avatar>
+
 				<Box className='view-people-details'>
 					<Box className='back-to-main'>
 						<Typography>
-							<Link>
+							<Link onClick={goBack}>
 								<BackArrow /> {t('back')}
 							</Link>{' '}
 							{t('watchingObjective', { name: currentUser.firstName })}
@@ -67,12 +70,10 @@ export const PeopleHeader: React.FC<any> = (props) => {
 							{t('percentScore')}
 						</ListItem>
 						<ListItem>
-							{listOkrResult.okrCount}
-							{t('objectives')}
+							{listOkrResult.okrCount} {t('objectives')}
 						</ListItem>
 						<ListItem>
-							{listOkrResult.keyCount}
-							{t('KeyResults')}
+							{listOkrResult.keyCount} {t('KeyResults')}
 						</ListItem>
 					</List>
 					<List className='view-profile-progress'>

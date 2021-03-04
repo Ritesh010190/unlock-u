@@ -1036,14 +1036,15 @@
 			svg {
 				display: inline-block;
 				vertical-align: middle;
-				margin-top: -4px;
+				margin-top: -2px;
 			}
 		}
 		p {
 			font-size: $textSize2;
-			color: $color2;
+			color: $color9Light1;
 			font-style: italic;
 			line-height: 12px;
+			font-weight: $fontWeightMed;
 		}
 	}
 	ul {
@@ -1054,7 +1055,7 @@
 			width: auto;
 		}
 		&.view-profiles-okrs {
-			margin: 1em 0 0.44em;
+			margin: 1em 0 0.625em;
 			li {
 				margin-right: 1em;
 				background-color: $color2Light1;
@@ -1063,14 +1064,14 @@
 				font-size: $textSize2;
 				font-weight: $fontWeightMed;
 				min-width: 83px;
-				opacity: 0.5;
-				color: $color3;
+				color: $color9;
 			}
 		}
 		&.view-profile-progress {
 			li {
-				margin-right: 1em;
-				span {
+				margin-right: 0.625em;
+				span,
+				.MuiTypography-body2 {
 					width: 1.5em;
 					height: 1.5em;
 					@include flex;
@@ -1078,33 +1079,40 @@
 					justify-content: center;
 					@include border-radius(1.5em);
 					font-weight: $fontWeightMed;
-					margin-right: 0.5em;
+					margin-right: 2px;
 					font-size: $textSize2;
+					display: inline-block;
+					text-align: center;
 				}
 				p {
 					font-weight: 500;
-					font-size: 0.875em;
+					font-size: $textSize2;
+					color: $color9;
 				}
 				&.notStarted {
-					span {
+					span,
+					.MuiTypography-body2 {
 						background: $color2Light2;
 						color: $color3;
 					}
 				}
 				&.atRisk {
-					span {
+					span,
+					.MuiTypography-body2 {
 						background: #ffbbbb;
 						color: $backgroundColor6;
 					}
 				}
 				&.lagging {
-					span {
+					span,
+					.MuiTypography-body2 {
 						background: #ffca99;
 						color: $backgroundColor7;
 					}
 				}
 				&.onTrack {
-					span {
+					span,
+					.MuiTypography-body2 {
 						background: rgba(9, 204, 140, 0.3);
 						color: #01a871;
 					}
