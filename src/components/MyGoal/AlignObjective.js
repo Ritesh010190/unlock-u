@@ -367,19 +367,19 @@ export const AlignObjective = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={alignGoalsStatus === 'pending'}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{t('saveAndAddBtn')}
-											</Button>
-											<Button
-												disabled={alignGoalsStatus === 'pending'}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{t('saveAndExitBtn')}
+											</Button>
+											<Button
+												disabled={alignGoalsStatus === 'pending'}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{t('saveAndAddBtn')}
 											</Button>
 										</div>
 									)}

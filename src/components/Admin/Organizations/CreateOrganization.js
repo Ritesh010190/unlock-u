@@ -499,16 +499,19 @@ export default function CreateOrganization(props) {
 											<div className='okr-form-action'>
 												{createType !== 'editOrg' && (
 													<Fragment>
-														<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-															{t('saveAndAddBtn')}
-														</Button>
 														<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
 															{t('saveAndExitBtn')}
+														</Button>
+														<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+															{t('saveAndAddBtn')}
 														</Button>
 													</Fragment>
 												)}
 												{createType === 'editOrg' && (
 													<Fragment>
+														<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
+															{t('cancelBtn')}
+														</Button>
 														<Button
 															disabled={checkForUpdate()}
 															className='submitBtn btn1'
@@ -516,9 +519,6 @@ export default function CreateOrganization(props) {
 															onClick={(e) => submitRequest(e, 2)}
 														>
 															{t('saveAndExitBtn')}
-														</Button>
-														<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-															{t('cancelBtn')}
 														</Button>
 													</Fragment>
 												)}
