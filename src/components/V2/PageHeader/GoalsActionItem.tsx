@@ -47,7 +47,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 										onClick={(e) => {
 											//closePopup();
 											onHandleAddUserClick(e);
-											//closePopup();
+											closePopup();
 											//showAddGoalForm(false);
 											//setShowAlignGoal(true);
 										}}
