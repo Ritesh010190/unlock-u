@@ -207,11 +207,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Box className='boolean-popover-bar'>
 						<Typography component='div' className='boolean-matric'>
 							<Grid component='label' container alignItems='center' spacing={1}>
-								<Grid item>Not Achived</Grid>
+								<Grid item>Not achieved</Grid>
 								<Grid item>
 									<AntSwitch checked={progressValue ? true : false} onChange={handleSwitchChange} />
 								</Grid>
-								<Grid item>Achived</Grid>
+								<Grid item>Achieved</Grid>
 							</Grid>
 						</Typography>
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
@@ -363,7 +363,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 				{showTime ? (
 					<Typography className='kr-progress-action' variant='body2'>
-						Updated {getTime(okr.keyProgressTime)}
+						Updated {okr.keyProgressTime} {getTime(okr.keyProgressTime)}
 					</Typography>
 				) : (
 					<Typography className='kr-progress-action' variant='body2'>

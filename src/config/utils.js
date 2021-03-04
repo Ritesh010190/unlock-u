@@ -5,16 +5,12 @@ import _ from 'lodash';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
 
 export const getTime = (time = new Date()) => {
-	time = time + 'Z';
-
+	time = time.includes('Z') ? time : time + 'Z';
 	let date = new Date(time);
-	//a replaced to 1 as requested by QA team
 	return moment(date).fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };
 
 export const getMonthDate = (time) => {
-	// time = time + 'Z';
-
 	let date = new Date(time);
 	return moment(date).format('MMM D');
 };
