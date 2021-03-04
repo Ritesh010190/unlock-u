@@ -1969,6 +1969,23 @@ body {
 			}
 		}
 	}
+	&.search-add-contributor-popup {
+		.MuiPopover-paper {
+			width: 360px !important;
+			padding-top: 2.875em;
+			min-height: 10.0625em;
+			.search-contributor-inner {
+				.rbt-input-main {
+					padding-left: 5.4em;
+				}
+				.rbt-menu {
+					margin-top: 10px;
+					width: 360px !important;
+					max-height: 180px !important;
+				}
+			}
+		}
+	}
 }
 .welcome-content {
 	object {

@@ -11,11 +11,12 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		isCustomStyle,
 		onSelectedUser,
 		handleSearchUserInputChange,
+		popperAddClassName,
 	} = props;
 
 	return (
 		<OKRPopover
-			popperClassName={'search-contributor-popup'}
+			popperClassName={`search-contributor-popup ${popperAddClassName}`}
 			popperInnerClass={'search-contributor-inner'}
 			addButtonClassName='add-btn3'
 			isButtonVisible={true}
