@@ -22,7 +22,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 	const [customStyle, setCustomStyle] = React.useState<Boolean>(false);
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
-		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
 		setAddContributorOpen(true);
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
@@ -32,7 +32,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 			setCustomStyle(true);
 		}
 	};
-
+	console.log(addContributorAnchorEl);
 	return (
 		<React.Fragment>
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
@@ -84,7 +84,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 				setAddContributorOpen={setAddContributorOpen}
 				setAddContributorAnchorEl={setAddContributorAnchorEl}
 				isCustomStyle={customStyle}
-				//onSelectedUser={onSelectedUser}
+				onSelectedUser={() => {}}
 				//handlePopperClose={closePopup || false}
 				handleSearchUserInputChange={handleSearchUserInputChange}
 			/>

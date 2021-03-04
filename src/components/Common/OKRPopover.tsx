@@ -54,7 +54,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 			onClose={handleClose}
 			className={popperClassName || ''}
 			anchorOrigin={{
-				vertical: 'top',
+				vertical: 'bottom',
 				horizontal: 'left',
 			}}
 			transformOrigin={{
