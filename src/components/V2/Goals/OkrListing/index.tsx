@@ -601,9 +601,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
-						item.keyProgressTime = Boolean(respData.keyProgressTime)
-							? respData.keyProgressTime
-							: new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
+						item.keyProgressTime = Boolean(respData.keyProgressTime) ? respData.keyProgressTime : item.keyProgressTime;
 						item.score = Boolean(respData.score)
 							? respData.score
 							: getKrScore({
@@ -613,7 +611,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									metricId: item.metricId,
 									contributorValue: item.contributorValue,
 							  });
-						// item.keyProgressTime = new Date().getUTCDate();
+						// item.keyProgressTime = new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
 						// item.score = getKrScore({
 						// 	startValue: item.startValue,
 						// 	currentValue: item.currentValue,
@@ -632,7 +630,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							keys.currentValue = value;
 							keys.keyProgressTime = Boolean(respData.keyProgressTime)
 								? respData.keyProgressTime
-								: new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
+								: keys.keyProgressTime;
 							keys.score = Boolean(respData.score)
 								? respData.score
 								: getKrScore({
@@ -662,7 +660,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
-						item.goalProgressTime = new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
+						item.goalProgressTime = Boolean(respData.keyProgressTime)
+							? respData.keyProgressTime
+							: item.goalProgressTime;
 					}
 					return item;
 				});
