@@ -675,13 +675,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const getCurrentTime = () => {
-		var currentTime = new Date();
-		var currentOffset = currentTime.getTimezoneOffset();
-		var ISTOffset = 330; // IST offset UTC +5:30
-		return new Date(currentTime.getTime() + (ISTOffset + currentOffset) * 60000);
-	};
-
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
