@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
 
 export const getTime = (time = new Date()) => {
-	time = time.includes('Z') ? time : time + 'Z';
+	time = time + 'Z';
 	let date = new Date(time);
 	return moment(date).fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };

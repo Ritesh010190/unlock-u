@@ -379,6 +379,9 @@ export default function CreateChild(props) {
 									</div>
 									{createType === 'editChild' ? (
 										<div class='okr-form-action'>
+											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+												{t('cancelBtn')}
+											</Button>
 											<Button
 												disabled={checkForUpdate()}
 												className='submitBtn btn1'
@@ -387,17 +390,14 @@ export default function CreateChild(props) {
 											>
 												{t('saveAndExitBtn')}
 											</Button>
-											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-												{t('cancelBtn')}
-											</Button>
 										</div>
 									) : (
 										<div class='okr-form-action'>
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-												{t('saveAndAddBtn')}
-											</Button>
 											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
 												{t('saveAndExitBtn')}
+											</Button>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+												{t('saveAndAddBtn')}
 											</Button>
 										</div>
 									)}
