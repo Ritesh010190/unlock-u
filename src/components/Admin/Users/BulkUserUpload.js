@@ -234,6 +234,14 @@ export const BulkUserUpload = (props) => {
 							<div className='okr-form-action'>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
+									className='btn5'
+									color='primary'
+									onClick={(e) => submitRequest(e, 2)}
+								>
+									{t('saveAndExitBtn')}
+								</Button>
+								<Button
+									disabled={uploadFileData.fileName ? false : true}
 									className='submitBtn btn1'
 									color='primary'
 									onClick={(e) =>
@@ -246,14 +254,6 @@ export const BulkUserUpload = (props) => {
 									}
 								>
 									{t('saveAndAddBtn')}
-								</Button>
-								<Button
-									disabled={uploadFileData.fileName ? false : true}
-									className='btn5'
-									color='primary'
-									onClick={(e) => submitRequest(e, 2)}
-								>
-									{t('saveAndExitBtn')}
 								</Button>
 							</div>
 							<Typography className='note-content'>

@@ -717,19 +717,19 @@ const GivePersonalFeedback = (props) => {
 										<ListItem className='okr-form-action-wrap'>
 											<div className='okr-form-action feedback-action'>
 												<Button
+													className='cancel-btn btn2'
+													onClick={(event) => submitRequest(event, 2)}
+													color='primary'
+												>
+													{t('cancel')}
+												</Button>
+												<Button
 													className='submitBtn btn1'
 													disabled={(formData && formData.isError) || loader}
 													onClick={(event) => submitRequest(event, 1)}
 													color='primary'
 												>
 													{t('send')}
-												</Button>
-												<Button
-													className='cancel-btn btn2'
-													onClick={(event) => submitRequest(event, 2)}
-													color='primary'
-												>
-													{t('cancel')}
 												</Button>
 											</div>
 										</ListItem>
@@ -837,6 +837,9 @@ const GivePersonalFeedback = (props) => {
 								/>
 							</Box>
 							<div className='okr-form-action feedback-action'>
+								<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+									{t('cancel')}
+								</Button>
 								<Button
 									className='submitBtn btn1'
 									disabled={(formData && formData.isError) || loader}
@@ -844,9 +847,6 @@ const GivePersonalFeedback = (props) => {
 									color='primary'
 								>
 									{t('send')}
-								</Button>
-								<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-									{t('cancel')}
 								</Button>
 							</div>
 						</form>

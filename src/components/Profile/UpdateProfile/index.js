@@ -268,11 +268,11 @@ export default function UpdateProfile(props) {
 				</div>
 				{isModulePermission(6, 'Profile', 'Edit Profile') && (
 					<div className='okr-form-action'>
-						<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-							{t('saveAndExitBtn')}
-						</Button>
 						<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
 							{t('cancelBtn')}
+						</Button>
+						<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+							{t('saveAndExitBtn')}
 						</Button>
 					</div>
 				)}

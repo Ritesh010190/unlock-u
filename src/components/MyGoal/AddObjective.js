@@ -919,6 +919,14 @@ export const AddObjective = (props) => {
 										{addKey.type !== 'addObjective' ? (
 											<Fragment>
 												<Button
+													disabled={editGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={() => handleDrawerConfirmation()}
+												>
+													{t('cancelBtn')}
+												</Button>
+												<Button
 													ref={assignContributorSubmitRef}
 													disabled={editGoalsStatus === 'pending' || checkForNewChanges()}
 													className='submitBtn btn1'
@@ -926,14 +934,6 @@ export const AddObjective = (props) => {
 													onClick={submitEditRequest}
 												>
 													{t('saveAndExitBtn')}
-												</Button>
-												<Button
-													disabled={editGoalsStatus === 'pending'}
-													className='btn5'
-													color='primary'
-													onClick={() => handleDrawerConfirmation()}
-												>
-													{t('cancelBtn')}
 												</Button>
 											</Fragment>
 										) : (
