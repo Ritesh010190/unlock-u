@@ -577,22 +577,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			score = kr.currentValue;
 		} else if (kr.metricId === 4) {
 			//Boolean
-			score = kr.currentValue ? 100 : 0;
+			score = kr.currentValue ? 100 : kr.contributorValue;
 		} else {
-			if (kr.targetValue > kr.startValue) {
-				let cv = Math.abs(kr.currentValue - kr.startValue);
-				let tv = Math.abs(kr.targetValue - kr.startValue);
-				let pv = (cv / tv) * 100;
-				score = Math.round(kr.contributorValue + pv);
-			} else {
-				let cv = Math.abs(kr.currentValue - kr.startValue);
-				let tv = Math.abs(kr.targetValue - kr.startValue);
-				let pv = (cv / tv) * 100;
-				score = Math.round(kr.contributorValue + pv);
-			}
+			let cv = Math.abs(kr.contributorValue + Math.abs(kr.currentValue - kr.startValue));
+			let tv = Math.abs(kr.targetValue - kr.startValue);
+			score = (cv / tv) * 100;
 		}
 		score = Math.abs(score);
-		return score > 100 ? 100 : score;
+		return score > 100 ? 100 : score < 0 ? 0 : score;
 	};
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
@@ -600,6 +592,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			let respData = resp.data.entity;
 			//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
 			let updatedList = [];
@@ -608,14 +601,24 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
-						//item.keyProgressTime = new Date().getUTCDate();
-						item.score = getKrScore({
-							startValue: item.startValue,
-							currentValue: item.currentValue,
-							targetValue: item.targetValue,
-							metricId: item.metricId,
-							contributorValue: item.contributorValue,
-						});
+						item.keyProgressTime = Boolean(respData.keyProgressTime) ? respData.keyProgressTime : item.keyProgressTime;
+						item.score = Boolean(respData.score)
+							? respData.score
+							: getKrScore({
+									startValue: item.startValue,
+									currentValue: item.currentValue,
+									targetValue: item.targetValue,
+									metricId: item.metricId,
+									contributorValue: item.contributorValue,
+							  });
+						// item.keyProgressTime = new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
+						// item.score = getKrScore({
+						// 	startValue: item.startValue,
+						// 	currentValue: item.currentValue,
+						// 	targetValue: item.targetValue,
+						// 	metricId: item.metricId,
+						// 	contributorValue: item.contributorValue,
+						// });
 					}
 					return item;
 				});
@@ -625,14 +628,26 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
+							keys.keyProgressTime = Boolean(respData.keyProgressTime)
+								? respData.keyProgressTime
+								: keys.keyProgressTime;
+							keys.score = Boolean(respData.score)
+								? respData.score
+								: getKrScore({
+										startValue: keys.startValue,
+										currentValue: keys.currentValue,
+										targetValue: keys.targetValue,
+										metricId: keys.metricId,
+										contributorValue: keys.contributorValue,
+								  });
 							//item.keyProgressTime = new Date().getUTCDate();
-							keys.score = getKrScore({
-								startValue: keys.startValue,
-								currentValue: keys.currentValue,
-								targetValue: keys.targetValue,
-								metricId: keys.metricId,
-								contributorValue: keys.contributorValue,
-							});
+							// keys.score = getKrScore({
+							// 	startValue: keys.startValue,
+							// 	currentValue: keys.currentValue,
+							// 	targetValue: keys.targetValue,
+							// 	metricId: keys.metricId,
+							// 	contributorValue: keys.contributorValue,
+							// });
 						}
 						return keys;
 					});
@@ -645,7 +660,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
-						//item.goalProgressTime = new Date().getUTCDate();
+						item.goalProgressTime = Boolean(respData.keyProgressTime)
+							? respData.keyProgressTime
+							: item.goalProgressTime;
 					}
 					return item;
 				});
@@ -656,13 +673,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
-	};
-
-	const getCurrentTime = () => {
-		var currentTime = new Date();
-		var currentOffset = currentTime.getTimezoneOffset();
-		var ISTOffset = 330; // IST offset UTC +5:30
-		return new Date(currentTime.getTime() + (ISTOffset + currentOffset) * 60000);
 	};
 
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {

@@ -379,6 +379,9 @@ const RequestPersonalFeedback = (props) => {
 						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
 					<div className='okr-form-action feedback-action'>
+						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+							{t('cancel')}
+						</Button>
 						<Button
 							className='submitBtn btn1'
 							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0 || loader}
@@ -386,9 +389,6 @@ const RequestPersonalFeedback = (props) => {
 							color='primary'
 						>
 							{t('send')}
-						</Button>
-						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-							{t('cancel')}
 						</Button>
 					</div>
 				</form>
