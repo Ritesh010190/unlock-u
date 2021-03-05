@@ -360,6 +360,9 @@ export default function AskFeedback(props) {
 											/>
 										</FormControl>
 										<div className='okr-form-action feedback-action'>
+											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+												{t('cancel')}
+											</Button>
 											<Button
 												className='submitBtn btn1'
 												disabled={formData.selectedUser.length === 0 || formData.message.trim() === ''}
@@ -367,9 +370,6 @@ export default function AskFeedback(props) {
 												color='primary'
 											>
 												{t('send')}
-											</Button>
-											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-												{t('cancel')}
 											</Button>
 										</div>
 									</Fragment>
@@ -447,18 +447,18 @@ export default function AskFeedback(props) {
 																			/>
 																			<div className='okr-form-action feedback-action'>
 																				<Button
-																					className='submitBtn btn1'
-																					onClick={(event) => submitRequest(event, 1)}
-																					color='primary'
-																				>
-																					{t('send')}
-																				</Button>
-																				<Button
 																					className='cancel-btn btn2'
 																					onClick={(event) => submitRequest(event, 2)}
 																					color='primary'
 																				>
 																					{t('cancel')}
+																				</Button>
+																				<Button
+																					className='submitBtn btn1'
+																					onClick={(event) => submitRequest(event, 1)}
+																					color='primary'
+																				>
+																					{t('send')}
 																				</Button>
 																			</div>
 																		</Fragment>
@@ -488,18 +488,18 @@ export default function AskFeedback(props) {
 												</FormControl>
 												<div className='okr-form-action feedback-action'>
 													<Button
-														className='submitBtn btn1'
-														onClick={(event) => submitRequest(event, 1)}
-														color='primary'
-													>
-														{t('send')}
-													</Button>
-													<Button
 														className='cancel-btn btn2'
 														onClick={(event) => submitRequest(event, 2)}
 														color='primary'
 													>
 														{t('cancel')}
+													</Button>
+													<Button
+														className='submitBtn btn1'
+														onClick={(event) => submitRequest(event, 1)}
+														color='primary'
+													>
+														{t('send')}
 													</Button>
 												</div>
 											</Fragment>

@@ -331,19 +331,16 @@ export default function ViewFeedback(props) {
 															/>
 														</ListItem>
 														<div className='okr-form-action'>
-															<Button className='submitBtn btn1' type='submit' color='primary'>
-																{t('send')}
-															</Button>
 															<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
 																{t('cancel')}
+															</Button>
+															<Button className='submitBtn btn1' type='submit' color='primary'>
+																{t('send')}
 															</Button>
 														</div>
 													</form>
 												) : (
 													<div className='okr-form-action'>
-														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-															{t('reply')}
-														</Button>
 														{isModulePermission(2, 'Feedback', 'Feedback Request 1:1') && (
 															<Button
 																className='request-btn btn4'
@@ -362,6 +359,9 @@ export default function ViewFeedback(props) {
 																{t('viewrequestOnetoOne')}
 															</Button>
 														)}
+														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+															{t('reply')}
+														</Button>
 													</div>
 												)}
 											</List>

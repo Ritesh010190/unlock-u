@@ -2,7 +2,6 @@ import React, { Fragment, useRef, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
-	FormControlLabel,
 	FormLabel,
 	Grid,
 	Grow,
@@ -20,7 +19,6 @@ import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } f
 import { Enums } from '../../../../config/enums';
 import AutoSaveIcon from '../../../../images/save.gif';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-import { AccountBox } from '@material-ui/icons';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr } = props;
@@ -363,7 +361,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 				{showTime ? (
 					<Typography className='kr-progress-action' variant='body2'>
-						Updated {okr.keyProgressTime} {getTime(okr.keyProgressTime)}
+						Updated {getTime(okr.keyProgressTime)}
 					</Typography>
 				) : (
 					<Typography className='kr-progress-action' variant='body2'>

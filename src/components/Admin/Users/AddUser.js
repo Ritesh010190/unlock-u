@@ -403,19 +403,19 @@ export const AddUser = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.addUsersStatus === 'pending'}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{t('saveAndAddBtn')}
-											</Button>
-											<Button
-												disabled={props.addUsersStatus === 'pending'}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{t('saveAndExitBtn')}
+											</Button>
+											<Button
+												disabled={props.addUsersStatus === 'pending'}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{t('saveAndAddBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

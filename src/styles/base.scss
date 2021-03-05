@@ -246,6 +246,9 @@ body {
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 			@include transition;
 		}
+		&.submitBtn {
+			margin-left: 1.875em;
+		}
 		&.Mui-disabled {
 			background-color: $color5;
 			color: $color2;
@@ -266,9 +269,6 @@ body {
 		}
 		.MuiTouchRipple-root {
 			display: none;
-		}
-		&.cancel-btn {
-			margin-left: 1.875em;
 		}
 	}
 	.btn3 {
@@ -846,7 +846,7 @@ body {
 	z-index: 9990 !important;
 	.MuiDrawer-paper {
 		overflow: inherit;
-		width: 60%;
+		width: 800px;
 	}
 	.okr-drawer-area {
 		background-image: url(../images/feedback-bg1.svg);
@@ -1080,6 +1080,8 @@ body {
 					}
 				}
 				.okr-form-action {
+					@include flex;
+					justify-content: flex-end;
 					padding-top: 1.75em;
 					.btn5 {
 						margin-left: 1.5em;
@@ -1849,6 +1851,7 @@ body {
 	z-index: 9991 !important;
 	.MuiDialog-paper {
 		padding: 1.5em 1.25em 1.25em;
+		min-width: 432px;
 		max-width: 432px;
 		.MuiDialogContent-root {
 			padding: 0;

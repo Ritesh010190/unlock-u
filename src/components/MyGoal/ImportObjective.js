@@ -375,19 +375,19 @@ export const ImportObjective = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{t('saveAndAddBtn')}
-											</Button>
-											<Button
-												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{t('saveAndExitBtn')}
+											</Button>
+											<Button
+												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{t('saveAndAddBtn')}
 											</Button>
 										</div>
 									)}
