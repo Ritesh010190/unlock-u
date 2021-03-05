@@ -38,6 +38,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}

@@ -14,4 +14,5 @@ export interface PageHeaderProps {
 	setShowAlignGoal: (hideShowFlag: Boolean) => void;
 	history?: any;
 	updateRoute: (route: string) => void;
+	resetOkr: () => void;
 }
