@@ -76,9 +76,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		setIsAddClicked(true);
 		if (newKeyList.length > 0 && newKeyList.find((item: any) => item.keyDescription && item.keyDescription !== '')) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID() }]);
+			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate }]);
 		} else if (newKeyList.length === 0) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID() }]);
+			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate }]);
 		}
 	};
 
@@ -200,7 +200,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && (
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
 										<Box className='action-message-wrap'>
 											<Box className='action-message'>
 												<InfoIcon />
@@ -507,7 +507,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Fragment>
 								)}
 							</Box>
-							{!showArchiveList && !isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
+							{!isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
 								<Box>
 									<OKRButton
 										className='button-blue-text'
