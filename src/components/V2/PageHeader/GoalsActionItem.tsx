@@ -17,7 +17,7 @@ import { USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
-	const { open, anchorEl, closePopup, showAddGoalForm, setShowAlignGoal, scrollTo } = props;
+	const { open, anchorEl, closePopup, showAddGoalForm, scrollTo } = props;
 	const { t } = useTranslation();
 	const [addContributorOpen, setAddContributorOpen] = React.useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = React.useState<HTMLElement | null>(null);

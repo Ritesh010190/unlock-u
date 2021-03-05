@@ -24,13 +24,11 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const getStatusName = (code: any, statusName: any) => {
 		return (
 			<Fragment>
-				<Typography variant='body2'>{listOkrResult.code}</Typography>
+				<Typography variant='body2'>{listOkrResult[code]}</Typography>
 				<Typography>{statusName}</Typography>
 			</Fragment>
 		);
 	};
-	console.log(okrStatusDetails);
-	console.log(listOkrResult);
 	return (
 		<Fragment>
 			<Box className='view-people-info'>
@@ -77,9 +75,12 @@ export const PeopleHeader: React.FC<any> = (props) => {
 					</List>
 					<List className='view-profile-progress'>
 						{okrStatusDetails &&
-							okrStatusDetails.map((item: any) => (
-								<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
-							))}
+							okrStatusDetails
+								.slice(0)
+								.reverse()
+								.map((item: any) => (
+									<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
+								))}
 					</List>
 				</Box>
 			</Box>
