@@ -12,4 +12,7 @@ export interface PageHeaderProps {
 	showAddGoalForm: (hideShowFlag: Boolean) => void;
 	scrollTo: () => void;
 	setShowAlignGoal: (hideShowFlag: Boolean) => void;
+	history?: any;
+	updateRoute: (route: string) => void;
+	resetOkr: () => void;
 }

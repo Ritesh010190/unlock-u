@@ -269,8 +269,13 @@ export const RightArrowIcon = () => (
 );
 
 export const BackArrow = () => (
-	<svg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path d='M11 4H1M1 4L5 1M1 4L5 7' stroke='#A1ABB9' strokeLinecap='round' strokeLinejoin='round' />
+	<svg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M6.94537 3.65772C6.63295 3.3453 6.12642 3.3453 5.814 3.65772L1.814 7.65772C1.50158 7.97013 1.50158 8.47667 1.814 8.78909L5.814 12.7891C6.12642 13.1015 6.63295 13.1015 6.94537 12.7891C7.25779 12.4767 7.25779 11.9701 6.94537 11.6577L4.31106 9.0234H15.3797C15.8215 9.0234 16.1797 8.66523 16.1797 8.2234C16.1797 7.78157 15.8215 7.4234 15.3797 7.4234H4.31106L6.94537 4.78909C7.25779 4.47667 7.25779 3.97013 6.94537 3.65772Z'
+			fill='#626262'
+		/>
 	</svg>
 );
 

@@ -9,6 +9,7 @@ import AlertDialog from '../../Common/Dialog';
 import SearchView from '../../MyGoal/SearchView';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import './style.scss';
+import { PeopleHeader } from './PeopleHeader';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -133,7 +134,9 @@ export const PageHeader: React.FC<any> = (props) => {
 									</Box>
 								</Fragment>
 							)}
-							{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
+							{listOkrResult && currentUser && (
+								<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+							)}
 						</Box>
 						<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 							{listOkrResult && listOkrResult.isLocked && !currentUser && (

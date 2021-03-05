@@ -1,0 +1,90 @@
+import React, { Fragment } from 'react';
+import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
+import { getFullName, getUserName } from '../../../config/utils';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { removeLocalStorageItem } from '../../../services/StorageService';
+import { useTranslation } from 'react-i18next';
+import { HOME } from '../../../config/app-url';
+
+export const PeopleHeader: React.FC<any> = (props) => {
+	const { t } = useTranslation();
+	const { currentUser, listOkrResult, listOkrStatusResult } = props;
+
+	const { okrStatusDetails } = listOkrStatusResult;
+	const goBack = () => {
+		props.resetOkr();
+		removeLocalStorageItem('currentUser');
+		if (props.prevRoute) {
+			props.history.push(props.prevRoute);
+			props.updateRoute(props.prevRoute);
+		} else {
+			props.history.push(HOME);
+			props.updateRoute(HOME);
+		}
+	};
+	const getStatusName = (code: any, statusName: any) => {
+		return (
+			<Fragment>
+				<Typography variant='body2'>{listOkrResult[code]}</Typography>
+				<Typography>{statusName}</Typography>
+			</Fragment>
+		);
+	};
+	return (
+		<Fragment>
+			<Box className='view-people-info'>
+				{currentUser.imagePath ? (
+					<Avatar
+						alt=''
+						src={currentUser.imagePath}
+						className='view-people-img'
+						//onClick={handleAvatarOpen}
+					/>
+				) : (
+					<Avatar className='view-people-img'>{getUserName(currentUser)}</Avatar>
+				)}
+
+				<Box className='view-people-details'>
+					<Box className='back-to-main'>
+						<Typography>
+							<Link onClick={goBack}>
+								<BackArrow /> {t('back')}
+							</Link>{' '}
+							{t('watchingObjective', { name: currentUser.firstName })}
+						</Typography>
+					</Box>
+					<Box className='view-profile-user'>
+						<Box className='profile-user-text'>
+							<Typography variant='h4'>{getFullName(currentUser)}</Typography>
+						</Box>
+						<List>
+							<ListItem>{listOkrResult.designation}</ListItem>
+							<ListItem>{listOkrResult.department}</ListItem>
+						</List>
+					</Box>
+					<List className='view-profiles-okrs'>
+						<ListItem>
+							{listOkrResult.avgScore}
+							{t('percentScore')}
+						</ListItem>
+						<ListItem>
+							{listOkrResult.okrCount} {t('objectives')}
+						</ListItem>
+						<ListItem>
+							{listOkrResult.keyCount} {t('KeyResults')}
+						</ListItem>
+					</List>
+					<List className='view-profile-progress'>
+						{okrStatusDetails &&
+							okrStatusDetails
+								.slice(0)
+								.reverse()
+								.map((item: any) => (
+									<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
+								))}
+					</List>
+				</Box>
+			</Box>
+		</Fragment>
+	);
+};
