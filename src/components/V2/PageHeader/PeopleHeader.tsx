@@ -1,9 +1,8 @@
-import React, { useRef, useState, Fragment, useEffect } from 'react';
+import React, { Fragment } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
 import { getFullName, getUserName } from '../../../config/utils';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { removeLocalStorageItem } from '../../../services/StorageService';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { HOME } from '../../../config/app-url';
 

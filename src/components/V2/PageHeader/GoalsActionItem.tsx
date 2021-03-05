@@ -13,6 +13,8 @@ import {
 import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { PageHeaderProps } from './dataTypes';
 import { SearchUserPopover } from '../Goals/SearchUserPopover';
+import { USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 	const { open, anchorEl, closePopup, showAddGoalForm, setShowAlignGoal, scrollTo } = props;
@@ -32,7 +34,14 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 			setCustomStyle(true);
 		}
 	};
-	console.log(addContributorAnchorEl);
+
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 	return (
 		<React.Fragment>
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
@@ -84,7 +93,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 				setAddContributorOpen={setAddContributorOpen}
 				setAddContributorAnchorEl={setAddContributorAnchorEl}
 				isCustomStyle={customStyle}
-				onSelectedUser={() => {}}
+				onSelectedUser={onSelectedUser}
 				//handlePopperClose={closePopup || false}
 				handleSearchUserInputChange={handleSearchUserInputChange}
 			/>
