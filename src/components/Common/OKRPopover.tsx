@@ -23,6 +23,7 @@ interface OKRPopoverProps {
 	isButtonVisible?: Boolean;
 	children?: React.ReactNode;
 	useCustomStyle?: Boolean;
+	popperAnchorOrigin?: any;
 }
 
 export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
@@ -39,6 +40,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 		isButtonVisible,
 		children,
 		useCustomStyle,
+		popperAnchorOrigin,
 	} = props;
 
 	const handleClose = (event: any) => {
@@ -53,10 +55,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 			anchorEl={anchorEl}
 			onClose={handleClose}
 			className={popperClassName || ''}
-			anchorOrigin={{
-				vertical: 'top',
-				horizontal: 'left',
-			}}
+			anchorOrigin={popperAnchorOrigin || { vertical: 'top', horizontal: 'left' }}
 			transformOrigin={{
 				vertical: 'top',
 				horizontal: 'left',
