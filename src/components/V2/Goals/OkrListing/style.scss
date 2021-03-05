@@ -1340,6 +1340,33 @@
 .people-view-wrapper {
 	.content-header {
 		align-items: flex-start;
+		width: 100%;
+		@include transition;
+		&.sticky-header {
+			background: $backgroundColor1;
+			padding: 8px 3.9%;
+			width: 100%;
+			z-index: 9999;
+			position: fixed;
+			left: 0px;
+			top: 0px;
+			box-shadow: 0px 4px 12px rgba(41, 41, 41, 0.08);
+			.view-people-info {
+				.back-to-main,
+				.view-profile-progress {
+					display: none;
+				}
+				.view-people-img {
+					margin-top: 0px;
+					//width: 2.1875em;
+					//height: 2.1875em;
+					@include transition;
+				}
+				.view-profiles-okrs {
+					margin-bottom: 0px;
+				}
+			}
+		}
 	}
 	.okr-listing-top-wrap {
 		position: static;

@@ -108,7 +108,20 @@ export const PageHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
-
+	const scrollPeopleHeader = (e: any) => {
+		let objelement = document.getElementById('goal-header');
+		if (window.pageYOffset > 65) {
+			objelement?.classList.add('sticky-header');
+		} else {
+			objelement?.classList.remove('sticky-header');
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPeopleHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPeopleHeader);
+		};
+	});
 	return (
 		<Fragment>
 			{/* {!showArchiveList && ( */}
