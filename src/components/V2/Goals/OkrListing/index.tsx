@@ -388,7 +388,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else {
-			const selectedGoal = clone(selectedGoalDetail);
+			// const selectedGoal = clone(selectedGoalDetail);
 			setLoader(true);
 			setSelectedGoalDetail(null);
 			// setOpenObjDrawer(false);
@@ -991,6 +991,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	//Select OKR Type
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
 	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
 
@@ -1164,11 +1165,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					) : (
 						<Box className='my-obj-no-content'>
 							<Box className='obj-title-wrap'>
-								{' '}
 								<Typography variant='h3' className='home-title'>
 									{showArchiveList ? t('archive') : t('myGoals')}
-								</Typography>{' '}
-							</Box>{' '}
+								</Typography>
+							</Box>
 							<Box className='my-obj-title-right'>
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 									<Button

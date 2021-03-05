@@ -21,6 +21,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		goalsAttribute,
 		setGaolAttrDateError,
 		goalDetail,
+		updateGoalDueDate,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -95,7 +96,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 							name={''}
 							showLabel={false}
-							minDate={new Date()}
+							minDate={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							maxDate={new Date(currentCycleEndDate)}
 							error={goalAttrDateError?.error || ''}
 							helperText={goalAttrDateError?.helperText || ''}
@@ -128,20 +129,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							durationCycleDetail={durationCycleDetail}
 							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
-								setIsSaveDisabled(false);
-								setGaolAttrDateError({});
-
-								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
-										new Date(formatDate(date) || new Date()),
-										'days'
-									);
-									return {
-										...item,
-										dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
-									};
-								});
-								setGoalsAttribute({ ...goalsAttribute, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalDueDate(date, true);
+								} else {
+									updateGoalDueDate(date, false);
+								}
 							}}
 							name={''}
 							showLabel={true}
@@ -153,24 +145,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
-								setIsSaveDisabled(false);
-								setGaolAttrDateError({});
-
-								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
-										new Date(formatDate(detail.endOfMonthDate) || new Date()),
-										'days'
-									);
-									return {
-										...item,
-										dueDate: datesDifferenceInDays ? formatDate(detail.endOfMonthDate) : item.dueDate,
-									};
-								});
-								setGoalsAttribute({
-									...goalsAttribute,
-									endDate: formatDate(detail.endOfMonthDate),
-									myGoalsDetails: [...updatedData],
-								});
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalDueDate(detail.endOfMonthDate, true);
+								} else {
+									updateGoalDueDate(detail.endOfMonthDate, false);
+								}
 							}}
 						/>
 					</Box>
