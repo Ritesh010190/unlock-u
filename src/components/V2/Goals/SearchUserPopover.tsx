@@ -12,6 +12,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		onSelectedUser,
 		handleSearchUserInputChange,
 		popperAddClassName,
+		popperAnchorOrigin,
 	} = props;
 
 	return (
@@ -26,6 +27,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 			setAnchorEl={setAddContributorAnchorEl}
 			handlePopperClose={() => {}}
 			useCustomStyle={isCustomStyle}
+			popperAnchorOrigin={popperAnchorOrigin}
 		>
 			<SearchUsers
 				module={'myGoal'}

@@ -94,6 +94,10 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 				setAddContributorAnchorEl={setAddContributorAnchorEl}
 				isCustomStyle={customStyle}
 				onSelectedUser={onSelectedUser}
+				popperAnchorOrigin={{
+					vertical: 'bottom',
+					horizontal: 'right',
+				}}
 				//handlePopperClose={closePopup || false}
 				handleSearchUserInputChange={handleSearchUserInputChange}
 			/>
