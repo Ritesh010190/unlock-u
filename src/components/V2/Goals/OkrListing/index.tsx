@@ -1165,11 +1165,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					) : (
 						<Box className='my-obj-no-content'>
 							<Box className='obj-title-wrap'>
-								{' '}
 								<Typography variant='h3' className='home-title'>
 									{showArchiveList ? t('archive') : t('myGoals')}
-								</Typography>{' '}
-							</Box>{' '}
+								</Typography>
+							</Box>
 							<Box className='my-obj-title-right'>
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 									<Button
