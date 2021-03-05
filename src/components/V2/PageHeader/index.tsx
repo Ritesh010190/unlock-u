@@ -137,7 +137,6 @@ export const PageHeader: React.FC<any> = (props) => {
 							{listOkrResult && currentUser && (
 								<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 							)}
-							{/*listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />*/}
 						</Box>
 						<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 							{listOkrResult && listOkrResult.isLocked && !currentUser && (
