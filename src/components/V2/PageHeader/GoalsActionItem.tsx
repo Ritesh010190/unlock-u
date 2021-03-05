@@ -99,7 +99,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 					vertical: 'bottom',
 					horizontal: 'right',
 				}}
-				//handlePopperClose={closePopup || false}
+				searchPlaceHolderText={t('SearchEmployee')}
 				handleSearchUserInputChange={handleSearchUserInputChange}
 			/>
 		</React.Fragment>

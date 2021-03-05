@@ -13,6 +13,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		handleSearchUserInputChange,
 		popperAddClassName,
 		popperAnchorOrigin,
+		searchPlaceHolderText,
 	} = props;
 
 	return (
@@ -35,6 +36,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 				onSelectedUser={onSelectedUser}
 				defaultFocus={true}
 				onInputChange={handleSearchUserInputChange}
+				placeHolderText={searchPlaceHolderText}
 			/>
 		</OKRPopover>
 	);
