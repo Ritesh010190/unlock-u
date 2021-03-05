@@ -12,6 +12,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
+		props.resetOkr();
 		removeLocalStorageItem('currentUser');
 		if (props.prevRoute) {
 			props.history.push(props.prevRoute);
