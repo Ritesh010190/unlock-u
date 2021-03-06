@@ -1342,9 +1342,12 @@
 		align-items: flex-start;
 		width: 100%;
 		@include transition;
+		padding-left: 4%;
+		padding-right: 4%;
+
 		&.sticky-header {
 			background: $backgroundColor1;
-			padding: 8px 3.9%;
+			padding: 8px 4%;
 			width: 100%;
 			z-index: 9999;
 			position: fixed;
@@ -1360,7 +1363,7 @@
 					margin-top: 0px;
 					//width: 2.1875em;
 					//height: 2.1875em;
-					@include transition;
+					//@include transition;
 				}
 				.view-profiles-okrs {
 					margin-bottom: 0px;
@@ -1369,6 +1372,30 @@
 		}
 	}
 	.okr-listing-top-wrap {
-		position: static;
+		top: 100px;
+	}
+	.people-main-wrapper {
+		padding-top: 65px;
+	}
+	.wrapper-container {
+		max-width: 98%;
+		margin: 0 auto;
+		&.sticky-wrapelement {
+			padding-top: 105px;
+			&:before {
+				content: '';
+				width: 100%;
+				height: 54px;
+				background: -moz-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+				background: -webkit-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+				background: linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+				filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
+				position: fixed;
+				left: 0;
+				width: 100%;
+				top: 99px;
+				z-index: 9;
+			}
+		}
 	}
 }

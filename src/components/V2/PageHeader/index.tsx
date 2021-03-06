@@ -110,10 +110,14 @@ export const PageHeader: React.FC<any> = (props) => {
 	};
 	const scrollPeopleHeader = (e: any) => {
 		let objelement = document.getElementById('goal-header');
+		let wrapelement = document.getElementById('wrap-container');
+
 		if (window.pageYOffset > 65) {
 			objelement?.classList.add('sticky-header');
+			wrapelement?.classList.add('sticky-wrapelement');
 		} else {
 			objelement?.classList.remove('sticky-header');
+			wrapelement?.classList.remove('sticky-wrapelement');
 		}
 	};
 	useEffect(() => {
