@@ -1327,6 +1327,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	showArchiveList={showArchiveList}
+																	ObjectiveList={ObjectiveList}
 																	{...props}
 																/>
 															)}
@@ -1405,6 +1406,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	goalDetail={goalDetail}
 																	setGoalDetail={setGoalDetail}
 																	showApiMsgs={showApiMsgs}
+																	currentUser={currentUser}
 																	{...props}
 																/>
 															)}

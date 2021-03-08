@@ -1827,6 +1827,52 @@ body {
 			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
 		}
 	}
+	.button-gray-border {
+		padding: 0 12px 0 10px;
+		color: $color9;
+		background: transparent;
+		font-size: $textSize2;
+		line-height: 18px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.25em;
+		border: 1px solid $color9;
+		@include transition;
+		margin-left: 5px;
+		&:hover {
+			background: $color9Light2;
+		}
+		svg {
+			margin-right: 0.583em;
+			max-width: 12px;
+			max-height: 12px;
+		}
+	}
+	.button-gray-noborder {
+		padding: 0px;
+		color: $color9;
+		background: transparent;
+		font-size: $textSize2;
+		line-height: 18px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.25em;
+		border: 0px;
+		@include transition;
+		margin-left: 5px;
+
+		&:hover {
+			background: transparent;
+		}
+		svg {
+			margin-right: 0.583em;
+			max-width: 16px;
+			max-height: 16px;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
 	//.button-kebab-menu {
 	.kebab-icon {
 		width: 30px;

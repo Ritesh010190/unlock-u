@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
+import { Box, Button, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +20,7 @@ import { Enums } from '../../../config/enums';
 import CommonAlign from '../../MyGoal/CommonAlign';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
@@ -530,12 +531,12 @@ export const Goals: React.FC<any> = (props) => {
 					>
 						<DialogContent>
 							<DialogContentText>
-								{currentUser
-									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
-									: ''}
-								<Button autoFocus onClick={handleDialogClose} color='primary'>
-									<CancelIcon />
-								</Button>
+								<Typography variant='h4'>
+									{currentUser
+										? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+										: ''}
+								</Typography>
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
 							</DialogContentText>
 						</DialogContent>
 					</Dialog>

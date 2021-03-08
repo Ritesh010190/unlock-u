@@ -1,6 +1,13 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg } from '../../../../config/svg/CommonSvg';
+import {
+	DragIndicator,
+	DeleteIcon,
+	InfoIcon,
+	AddIconSvg,
+	ContributorIcon,
+	CircleCheckIcon,
+} from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -39,6 +46,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		goalDetail,
 		setGoalDetail,
 		showApiMsgs,
+		currentUser,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -322,6 +330,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='okr-keys card-toggle'>
 													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													{currentUser && (
+														<Fragment>
+															<OKRButton
+																className='button-gray-border'
+																icon={<ContributorIcon />}
+																text={'Become a Contributor'}
+															/>
+															<OKRButton
+																className='button-gray-noborder'
+																icon={<CircleCheckIcon />}
+																text={'Aligned as Contributor'}
+															/>
+														</Fragment>
+													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>

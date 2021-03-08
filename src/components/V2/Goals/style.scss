@@ -1297,3 +1297,43 @@
 		}
 	}
 }
+.search-dialog {
+	z-index: 9999 !important;
+	.MuiDialog-scrollPaper {
+		align-items: flex-start;
+		.MuiDialog-paper {
+			margin-top: 6em;
+			box-shadow: 0px 10px 30px $color3Light3;
+			border-radius: 4em;
+			@include animation(slide-up-big 0.5s);
+			.MuiDialogContent-root,
+			.MuiDialogContent-root:first-child {
+				padding: 16px 10px 16px 20px;
+				min-width: 320px;
+				p {
+					margin: 0;
+					font-weight: 500;
+					@include flex;
+					justify-content: space-between;
+					button {
+						min-width: 1.5em;
+						padding: 0;
+						height: 1.5em;
+						border-radius: 1.5em;
+						background: $color9Light1;
+						margin-left: 0.5em;
+						svg {
+							width: 10px;
+							path {
+								fill: $backgroundColor1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.MuiBackdrop-root {
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 42.02%);
+	}
+}
