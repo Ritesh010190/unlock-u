@@ -1059,7 +1059,7 @@
 			li {
 				margin-right: 1em;
 				background-color: $color1Light5;
-				padding: 0.5em 1.25em;
+				padding: 0.43em 1.25em;
 				@include border-radius(2em);
 				font-size: $textSize2;
 				font-weight: $fontWeightMed;
@@ -1072,16 +1072,16 @@
 				margin-right: 0.625em;
 				span,
 				.MuiTypography-body2 {
-					width: 1.5em;
-					height: 1.5em;
+					width: 18px;
+					height: 18px;
 					@include flex;
 					align-items: center;
 					justify-content: center;
 					@include border-radius(1.5em);
 					font-weight: $fontWeightMed;
 					margin-right: 2px;
-					font-size: $textSize2;
-					line-height: 1.5em;
+					font-size: 10px;
+					line-height: 18px;
 					display: inline-block;
 					text-align: center;
 				}

@@ -1384,7 +1384,8 @@
 		max-width: 98%;
 		margin: 0 auto;
 		&.sticky-wrapelement {
-			padding-top: 70px;
+			padding-top: 65px;
+			padding-bottom: 65px;
 			&:before {
 				content: '';
 				width: 100%;
@@ -1396,8 +1397,14 @@
 				position: fixed;
 				left: 0;
 				width: 100%;
-				top: 99px;
+				top: 97px;
 				z-index: 9;
+			}
+		}
+		&.welcome-wrap-content {
+			padding-bottom: 0px;
+			object {
+				width: 35%;
 			}
 		}
 	}
