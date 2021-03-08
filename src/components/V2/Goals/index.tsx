@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
+import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -507,6 +507,7 @@ export const Goals: React.FC<any> = (props) => {
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
+
 	return (
 		<Fragment>
 			{showAlignGoal && (
@@ -528,6 +529,7 @@ export const Goals: React.FC<any> = (props) => {
 						open={openDialog}
 						onClose={handleDialogClose}
 						aria-labelledby='responsive-dialog-title'
+						TransitionComponent={Slide}
 					>
 						<DialogContent>
 							<DialogContentText>
