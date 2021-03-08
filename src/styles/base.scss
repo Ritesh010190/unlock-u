@@ -1744,6 +1744,28 @@ body {
 			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
 		}
 	}
+	.button-gray-border {
+		padding: 0 12px 0 10px;
+		color: $color9;
+		background: transparent;
+		font-size: $textSize2;
+		line-height: 18px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.25em;
+		border: 1px solid $color9;
+		@include transition;
+		margin-left: 5px;
+		&:hover {
+			background: $color9Light2;
+		}
+		svg {
+			margin-right: 0.583em;
+			max-width: 12px;
+			max-height: 12px;
+		}
+	}
+
 	//.button-kebab-menu {
 	.kebab-icon {
 		width: 30px;
@@ -1955,8 +1977,8 @@ body {
 			width: 360px !important;
 			padding-top: 2.875em;
 			min-height: 10.0625em;
-			margin-left: -28px;
-			margin-top: 5px;
+			margin-left: -55px;
+			margin-top: 10px;
 			.search-contributor-inner {
 				.rbt-input-main {
 					padding-left: 5.4em;

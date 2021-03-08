@@ -1367,6 +1367,9 @@
 				}
 				.view-profiles-okrs {
 					margin-bottom: 0px;
+					li {
+						background-color: #e7eaed;
+					}
 				}
 			}
 			.content-header-right {
@@ -1384,7 +1387,8 @@
 		max-width: 98%;
 		margin: 0 auto;
 		&.sticky-wrapelement {
-			padding-top: 70px;
+			padding-top: 65px;
+			padding-bottom: 65px;
 			&:before {
 				content: '';
 				width: 100%;
@@ -1396,8 +1400,38 @@
 				position: fixed;
 				left: 0;
 				width: 100%;
-				top: 99px;
+				top: 97px;
 				z-index: 9;
+			}
+		}
+		&.welcome-wrap-content {
+			padding-bottom: 0px;
+			object {
+				width: 35%;
+			}
+		}
+	}
+	.people-action-message-wrap {
+		@include flex;
+		.action-message {
+			@include flex;
+			margin-left: 5px;
+			align-items: center;
+			.MuiTypography-body2 {
+				color: $color9;
+				font-size: $textSize2;
+				line-height: 18px;
+				font-weight: $fontWeightBold;
+			}
+			.declined-text,
+			.accepted-text,
+			.pending-text {
+				padding: 0.125em 0.4375em !important;
+			}
+			svg {
+				margin-right: 5px;
+				max-width: 1em;
+				max-height: 1em;
 			}
 		}
 	}

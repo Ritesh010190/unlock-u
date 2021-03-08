@@ -601,7 +601,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
-						item.keyProgressTime = Boolean(respData.keyProgressTime) ? respData.keyProgressTime : item.keyProgressTime;
+						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = Boolean(respData.score)
 							? respData.score
 							: getKrScore({
@@ -628,9 +628,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
-							keys.keyProgressTime = Boolean(respData.keyProgressTime)
-								? respData.keyProgressTime
-								: keys.keyProgressTime;
+							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = Boolean(respData.score)
 								? respData.score
 								: getKrScore({
@@ -660,9 +658,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
-						item.goalProgressTime = Boolean(respData.keyProgressTime)
-							? respData.keyProgressTime
-							: item.goalProgressTime;
+						item.goalProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.goalProgressTime;
 					}
 					return item;
 				});
@@ -1331,6 +1327,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	showArchiveList={showArchiveList}
+																	ObjectiveList={ObjectiveList}
 																	{...props}
 																/>
 															)}
@@ -1409,6 +1406,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	goalDetail={goalDetail}
 																	setGoalDetail={setGoalDetail}
 																	showApiMsgs={showApiMsgs}
+																	currentUser={currentUser}
 																	{...props}
 																/>
 															)}
