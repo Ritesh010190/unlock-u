@@ -487,89 +487,6 @@ body {
 			opacity: 1;
 		}
 	}
-	.custom-snackbar {
-		z-index: 9992;
-		width: 500px;
-		@include flex;
-		align-items: center;
-		.MuiSnackbarContent-root {
-			width: 100%;
-			padding: 0.5em 2em 0.5em 5.5em;
-			background-color: #e0f7fa;
-			background-image: url(../images/alert-info-icon.svg);
-			background-position: 1.5em center;
-			background-repeat: no-repeat;
-			box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
-			@include border-radius(6px);
-			font-family: $fontFamily;
-			font-size: $textSize1;
-			color: $color1;
-			min-height: 5.5em;
-			.cancel-btn {
-				background: #d3ebee;
-				svg {
-					path {
-						fill: $color1;
-					}
-				}
-			}
-			&.custom-snackbar-success {
-				background-color: #ddffeb;
-				background-image: url(../images/success-icon.svg);
-				color: $backgroundColor8;
-				.cancel-btn {
-					background: rgba(96, 169, 23, 0.1);
-					svg {
-						path {
-							fill: $backgroundColor8;
-						}
-					}
-				}
-			}
-			&.custom-snackbar-error,
-			&.custom-snackbar-warning {
-				background-color: #ffe5df;
-				background-image: url(../images/error-icon.svg);
-				color: #f56160;
-				.cancel-btn {
-					background: rgba(249, 209, 200, 0.8);
-					svg {
-						path {
-							fill: $backgroundColor6;
-						}
-					}
-				}
-			}
-			&.custom-snackbar-info {
-				background-color: #e0f7fa;
-				background-image: url(../images/alert-info-icon.svg);
-				color: $color1;
-				.cancel-btn {
-					background: rgba(57, 163, 250, 0.1);
-					svg {
-						path {
-							fill: $color1;
-						}
-					}
-				}
-			}
-		}
-		.MuiSnackbarContent-action {
-			position: absolute;
-			right: 0.5em;
-			top: 0.5em;
-			margin: 0;
-			padding: 0;
-			button {
-				min-width: auto;
-				width: 2em;
-				height: 2em;
-				padding: 0;
-				border-radius: 50%;
-				background: rgba(255, 255, 255, 0.25);
-			}
-		}
-	}
 	.okr-default-dropdown {
 		box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.1);
 		@include border-radius(2px);
@@ -1843,6 +1760,74 @@ body {
 		svg {
 			path {
 				stroke: none;
+			}
+		}
+	}
+	.custom-snackbar {
+		width: 360px;
+		@include flex;
+		align-items: center;
+		z-index: 9992;
+		.MuiSnackbarContent-root {
+			width: 100%;
+			padding: 0.5em 2em 0.5em 5em;
+			background-color: $color9;
+			background-image: url(../images/alert-info.svg);
+			background-position: 1.5em center;
+			background-repeat: no-repeat;
+			box-shadow: 0px 25px 20px $color3Light3;
+			@include border-radius(6px);
+			font-family: $fontFamily;
+			font-size: $textSize1;
+			color: $backgroundColor1;
+			min-height: 4.875em;
+			.cancel-btn {
+				background: #d3ebee;
+				svg {
+					path {
+						fill: $color1;
+					}
+				}
+			}
+			&.custom-snackbar-success {
+				background-color: #ddffeb;
+				background-image: url(../images/alert-success.svg);
+				color: $backgroundColor8;
+				.cancel-btn {
+					background: rgba(96, 169, 23, 0.1);
+					svg {
+						path {
+							fill: $backgroundColor8;
+						}
+					}
+				}
+			}
+			&.custom-snackbar-error,
+			&.custom-snackbar-warning {
+				background-color: #ffe5df;
+				background-image: url(../images/alert-error.svg);
+				color: #f56160;
+				.cancel-btn {
+					background: rgba(249, 209, 200, 0.8);
+					svg {
+						path {
+							fill: $backgroundColor6;
+						}
+					}
+				}
+			}
+			&.custom-snackbar-info {
+				background-color: #e0f7fa;
+				background-image: url(../images/alert-info.svg);
+				color: $color1;
+				.cancel-btn {
+					background: rgba(57, 163, 250, 0.1);
+					svg {
+						path {
+							fill: $color1;
+						}
+					}
+				}
 			}
 		}
 	}
