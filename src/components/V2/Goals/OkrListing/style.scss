@@ -1408,4 +1408,28 @@
 			}
 		}
 	}
+	.people-action-message-wrap {
+		@include flex;
+		.action-message {
+			@include flex;
+			margin-left: 5px;
+			align-items: center;
+			.MuiTypography-body2 {
+				color: $color9;
+				font-size: $textSize2;
+				line-height: 18px;
+				font-weight: $fontWeightBold;
+			}
+			.declined-text,
+			.accepted-text,
+			.pending-text {
+				padding: 0.125em 0.4375em !important;
+			}
+			svg {
+				margin-right: 5px;
+				max-width: 1em;
+				max-height: 1em;
+			}
+		}
+	}
 }

@@ -337,11 +337,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																icon={<ContributorIcon />}
 																text={'Become a Contributor'}
 															/>
-															<OKRButton
-																className='button-gray-noborder'
-																icon={<CircleCheckIcon />}
-																text={'Aligned as Contributor'}
-															/>
+
+															{/*	<Box className='people-action-message-wrap'>
+																<Box className='action-message'>
+																	<InfoIcon />
+																	<Typography variant='body2'>Awaiting response from User</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<CircleCheckIcon />
+																	<Typography variant='body2'>Aligned as Contributor</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<Typography variant='body2' className='declined-text'>
+																		Declined
+																	</Typography>
+																</Box>
+													</Box>*/}
 														</Fragment>
 													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
