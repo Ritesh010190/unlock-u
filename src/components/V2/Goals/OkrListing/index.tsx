@@ -805,6 +805,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						metricName: '',
 						currencyName: '',
 						objectiveName: objectiveName || '',
+						isAddedNew: true,
 					});
 					setAddContributorAnchorEl(null);
 					setAddContributorOpen(false);
