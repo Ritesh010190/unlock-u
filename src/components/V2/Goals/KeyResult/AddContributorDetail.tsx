@@ -39,16 +39,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		let myObj = {
 			keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
 			objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
-			startDate: getDateDifference(keyData.startDate || selectedContributorDetails?.startDate, 'startDate'),
-			dueDate: getDateDifference(keyData.dueDate || selectedContributorDetails?.endDate, 'dueDate'),
+			startDate: getDateDifference(keyData?.startDate || selectedContributorDetails?.startDate, 'startDate'),
+			dueDate: getDateDifference(keyData?.dueDate || selectedContributorDetails?.endDate, 'dueDate'),
 		};
 		if (keyData) {
 			myObj = {
 				...myObj,
 				keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
 				objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
-				startDate: getDateDifference(keyData.startDate, 'startDate'),
-				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
+				startDate: getDateDifference(keyData?.startDate, 'startDate'),
+				dueDate: getDateDifference(keyData?.dueDate, 'dueDate'),
 			};
 		}
 		if (startDate) {
@@ -364,8 +364,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						}}
 						name={''}
 						showLabel={false}
-						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
-						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
+						minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 						error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
 						helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 						format='MMM d, yyyy'
@@ -392,8 +392,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						}}
 						name={''}
 						showLabel={true}
-						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
-						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
+						minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 						error={''}
 						helperText={''}
 						format='MMM d, yyyy'

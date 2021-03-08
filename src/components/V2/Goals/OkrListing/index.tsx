@@ -760,7 +760,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
+			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
 				objectiveKRDetails && objectiveKRDetails.krDetails
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
@@ -791,8 +791,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					setSelectedContributorDetails({
 						...selectedContributorDetails,
 						...selectedUser,
-						krStatusId: krStatusId || Enums.TWO,
 						goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+						krStatusId: Enums.ONE,
 						krStatusName: 'Pending',
 						assignmentTypeId: assignmentTypeId || Enums.TWO,
 						keyResult: keyDescription || '',
@@ -866,9 +866,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					: objectiveKRDetails.okrDetails;
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
 			const response = await props.updateKrAttributes(krDetails);
-			if (response && response.data && response.data.status === 200) {
+			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 				setLoader(false);
+				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
 				props.fetchOkr();
 			}
