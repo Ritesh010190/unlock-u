@@ -1361,13 +1361,16 @@
 				}
 				.view-people-img {
 					margin-top: 0px;
-					//width: 2.1875em;
-					//height: 2.1875em;
-					//@include transition;
+					width: 2.1875em;
+					height: 2.1875em;
+					margin-right: 0.53125em;
 				}
 				.view-profiles-okrs {
 					margin-bottom: 0px;
 				}
+			}
+			.content-header-right {
+				@include transform(translateY(72px));
 			}
 		}
 	}
@@ -1381,7 +1384,7 @@
 		max-width: 98%;
 		margin: 0 auto;
 		&.sticky-wrapelement {
-			padding-top: 105px;
+			padding-top: 65px;
 			&:before {
 				content: '';
 				width: 100%;

@@ -112,7 +112,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		let objelement = document.getElementById('goal-header');
 		let wrapelement = document.getElementById('wrap-container');
 
-		if (window.pageYOffset > 65) {
+		if (window.pageYOffset > 30) {
 			objelement?.classList.add('sticky-header');
 			wrapelement?.classList.add('sticky-wrapelement');
 		} else {
