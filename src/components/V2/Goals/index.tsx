@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +19,7 @@ import _ from 'lodash';
 import { Enums } from '../../../config/enums';
 import CommonAlign from '../../MyGoal/CommonAlign';
 import './style.scss';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
@@ -493,7 +494,18 @@ export const Goals: React.FC<any> = (props) => {
 			setShowArchiveList(true);
 		}
 	};
-
+	const [openDialog, setOpenDialog] = useState<boolean>(false);
+	const handleDialogClose = () => {
+		setOpenDialog(false);
+	};
+	useEffect(() => {
+		if (currentUser) {
+			setOpenDialog(true);
+			setTimeout(() => {
+				setOpenDialog(false);
+			}, 3000);
+		}
+	});
 	return (
 		<Fragment>
 			{showAlignGoal && (
@@ -505,6 +517,23 @@ export const Goals: React.FC<any> = (props) => {
 					{...props}
 					isAlign={true}
 				/>
+			)}
+			{currentUser && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+				>
+					<DialogContent>
+						<DialogContentText>
+							{currentUser ? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` }) : ''}
+							<Button autoFocus onClick={handleDialogClose} color='primary'>
+								<CancelIcon />
+							</Button>
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
 			)}
 			<PageHeader
 				{...props}
