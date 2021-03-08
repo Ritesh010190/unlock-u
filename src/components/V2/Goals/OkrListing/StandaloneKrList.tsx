@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { DragIndicator, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
-import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
@@ -18,16 +17,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
 		setOpenDrawer,
 		handleListAction,
 		showGoalAndKrAttribute,
 		showEditLoader,
-		currentCycleEndDate,
 		showAddToObjective,
 		handleDeleteOkr,
 		updateTextValue,
@@ -36,6 +29,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		isLocked,
 		t,
 		updateProgress,
+		handleAddUserClick,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -127,7 +121,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
-								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? false : false}
+								isButtonVisible={!isLocked && okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								handleAddUserClick={(event: any) => handleAddUserClick(event, null, okr)}
 								max={3}
 								loginUserAvatar={okr}
 							/>
