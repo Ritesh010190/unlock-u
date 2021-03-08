@@ -139,7 +139,7 @@ export const Goals: React.FC<any> = (props) => {
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
 				variant: 'error',
-				autoHideDuration: 30000000,
+				autoHideDuration: 3000,
 			});
 		}
 		return () => clearTimeout();
@@ -441,7 +441,7 @@ export const Goals: React.FC<any> = (props) => {
 				setTimeout(() => {
 					enqueueSnackbar(response?.data?.messageList?.Result, {
 						variant: 'success',
-						autoHideDuration: 30000000,
+						autoHideDuration: 3000,
 					});
 				}, 1200);
 				return 'success';
@@ -452,7 +452,7 @@ export const Goals: React.FC<any> = (props) => {
 					errorMessages.forEach((item: any) =>
 						enqueueSnackbar(item, {
 							variant: 'error',
-							autoHideDuration: 50000000,
+							autoHideDuration: 5000,
 						})
 					);
 				}
@@ -461,7 +461,7 @@ export const Goals: React.FC<any> = (props) => {
 				setFormSubmit(false);
 				enqueueSnackbar(t('goalAddedFail'), {
 					variant: 'error',
-					autoHideDuration: 50000000,
+					autoHideDuration: 5000,
 				});
 				return 'error';
 			}
