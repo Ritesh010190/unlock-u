@@ -41,6 +41,12 @@ export const PageHeader: React.FC<any> = (props) => {
 			closePopup();
 		};
 	}, [props]);
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPeopleHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPeopleHeader);
+		};
+	});
 
 	/**
 	 *
@@ -108,7 +114,18 @@ export const PageHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
+	const scrollPeopleHeader = (e: any) => {
+		const objElement = document.getElementById('goal-header');
+		const wrapElement = document.getElementById('wrap-container');
 
+		if (window.pageYOffset > 30) {
+			objElement?.classList.add('sticky-header');
+			wrapElement?.classList.add('sticky-wrapelement');
+		} else {
+			objElement?.classList.remove('sticky-header');
+			wrapElement?.classList.remove('sticky-wrapelement');
+		}
+	};
 	return (
 		<Fragment>
 			{/* {!showArchiveList && ( */}

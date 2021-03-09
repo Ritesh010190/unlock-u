@@ -52,7 +52,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
 		let assignmentTypeId = okr.assignmentTypeId;
-		if (Boolean(parentOkr)) {
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		setProgressValue(newValue);
@@ -61,7 +61,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const handleSwitchChange = (event: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
-		if (Boolean(parentOkr)) {
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		const newValue = event.target.checked ? 100 : 0;
@@ -70,7 +70,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 	const handleFieldChange = (newValue: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
-		if (Boolean(parentOkr)) {
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		const regexp = /^[0-9\b]+$/;
