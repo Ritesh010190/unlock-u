@@ -437,7 +437,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const getProgressForPeople = () => {
 		return (
-			<Box className='obj-progress'>
+			<Box className='kr-progress'>
 				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
