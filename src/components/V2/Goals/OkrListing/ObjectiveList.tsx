@@ -288,6 +288,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									t={t}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
+									currentUser={currentUser}
 								/>
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
@@ -447,6 +448,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													t={t}
 													updateProgress={updateProgress}
 													showEditLoader={showEditLoader}
+													currentUser={currentUser}
 												/>
 												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<OkrPopperMenu
