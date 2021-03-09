@@ -1436,3 +1436,32 @@
 		}
 	}
 }
+.become-contributor-form {
+	.kr-btn-group {
+		.MuiButton-root {
+			@include btn;
+			background-color: transparent;
+			border: 1px solid $color2Light1;
+			color: $color3;
+			border-radius: 3em;
+			font-weight: normal;
+			@include transition;
+			min-width: 11.4375em;
+			&:hover {
+				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
+			}
+			&.active {
+				background-color: $backgroundColor2;
+				border-color: $color1;
+			}
+			&:not(:last-child) {
+				border-top-right-radius: 0;
+				border-bottom-right-radius: 0;
+			}
+			&:not(:first-child) {
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+			}
+		}
+	}
+}
