@@ -10,6 +10,7 @@ $color2Light1: rgba(161, 171, 185, 0.5);
 $color2Light2: rgba(161, 171, 185, 0.3);
 $color2Light3: rgba(161, 171, 185, 0.2);
 $color2Light4: rgba(161, 171, 185, 0.4);
+$color1Light5: rgba(212, 223, 237, 1);
 
 $color3: #292929;
 $color3Light1: rgba(41, 41, 41, 0.8);
@@ -256,5 +257,37 @@ $lineHeightSmall: 16px;
 	}
 	100% {
 		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0));
+	}
+}
+
+@keyframes slide-up-big {
+	from {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	to {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+
+@-webkit-keyframes slide-up-big {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes slide-up-big {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
 	}
 }

@@ -432,17 +432,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				const { showAttributeDrawer, actionType, okr, kr } = goalDetail || {};
+				const { showAttributeDrawer, actionType, okr } = goalDetail || {};
 				if (showAttributeDrawer && (actionType === 'editKR' || actionType === 'addNewKr')) {
 					let goalId = okr.goalObjectiveId ? okr.goalObjectiveId : 0;
-					let sourceType = Enums.ONE;
-					if (okr.assignmentTypeId === Enums.ONE) {
-						goalId = okr.goalKeyId;
-						sourceType = Enums.TWO;
-					} else if (kr && okr.assignmentTypeId === Enums.TWO && actionType !== 'addNewKr') {
-						goalId = kr.goalKeyId;
-						sourceType = Enums.TWO;
-					}
+					let sourceType = Enums.TWO;
+					// if (okr.assignmentTypeId === Enums.ONE) {
+					// 	goalId = okr.goalKeyId;
+					// 	sourceType = Enums.TWO;
+					// } else if (kr && okr.assignmentTypeId === Enums.TWO && actionType !== 'addNewKr') {
+					// 	goalId = kr.goalKeyId;
+					// 	sourceType = Enums.TWO;
+					// }
 					const sourceId = okr.source && okr.source > 0 ? okr.source : goalId;
 					const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
 					const resp = await props.checkAlignStatus(apiData);
@@ -631,7 +631,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									name={''}
 									showLabel={false}
-									minDate={new Date(objectiveStartDate || new Date())}
+									minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
 									maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
 									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}

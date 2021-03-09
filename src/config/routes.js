@@ -214,7 +214,7 @@ export default function AppRoutes(props) {
 					}
 				>
 					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-					<main role='main' className='main-wrapper'>
+					<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
 						{props.children}
 					</main>
 				</div>

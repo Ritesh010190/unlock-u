@@ -247,11 +247,11 @@ export const ImageEditor = (props) => {
 			</Box>
 			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
-					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
-						{t('saveAndExitBtn')}
-					</Button>
 					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
 						{t('cancelBtn')}
+					</Button>
+					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
+						{t('saveAndExitBtn')}
 					</Button>
 				</div>
 			</Box>

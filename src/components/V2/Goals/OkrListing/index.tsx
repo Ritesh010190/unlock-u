@@ -388,7 +388,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else {
-			const selectedGoal = clone(selectedGoalDetail);
+			// const selectedGoal = clone(selectedGoalDetail);
 			setLoader(true);
 			setSelectedGoalDetail(null);
 			// setOpenObjDrawer(false);
@@ -570,36 +570,29 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const getKrScore = (kr: any) => {
-		let score = 0;
-		if (kr.metricId === 5) {
-			//no unit
-			score = kr.currentValue;
-		} else if (kr.metricId === 4) {
-			//Boolean
-			score = kr.currentValue ? 100 : 0;
-		} else {
-			if (kr.targetValue > kr.startValue) {
-				let cv = Math.abs(kr.currentValue - kr.startValue);
-				let tv = Math.abs(kr.targetValue - kr.startValue);
-				let pv = (cv / tv) * 100;
-				score = Math.round(kr.contributorValue + pv);
-			} else {
-				let cv = Math.abs(kr.currentValue - kr.startValue);
-				let tv = Math.abs(kr.targetValue - kr.startValue);
-				let pv = (cv / tv) * 100;
-				score = Math.round(kr.contributorValue + pv);
-			}
-		}
-		score = Math.abs(score);
-		return score > 100 ? 100 : score;
-	};
+	// const getKrScore = (kr: any) => {
+	// 	let score = 0;
+	// 	if (kr.metricId === 5) {
+	// 		//no unit
+	// 		score = kr.currentValue;
+	// 	} else if (kr.metricId === 4) {
+	// 		//Boolean
+	// 		score = kr.currentValue ? 100 : kr.contributorValue;
+	// 	} else {
+	// 		let cv = Math.abs(kr.contributorValue + Math.abs(kr.currentValue - kr.startValue));
+	// 		let tv = Math.abs(kr.targetValue - kr.startValue);
+	// 		score = (cv / tv) * 100;
+	// 	}
+	// 	score = Math.abs(score);
+	// 	return score > 100 ? 100 : score < 0 ? 0 : score;
+	// };
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			let respData = resp.data.entity;
 			//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
 			let updatedList = [];
@@ -608,14 +601,16 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
-						//item.keyProgressTime = new Date().getUTCDate();
-						item.score = getKrScore({
-							startValue: item.startValue,
-							currentValue: item.currentValue,
-							targetValue: item.targetValue,
-							metricId: item.metricId,
-							contributorValue: item.contributorValue,
-						});
+						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
+						item.score = respData.score;
+						// item.keyProgressTime = new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
+						// item.score = getKrScore({
+						// 	startValue: item.startValue,
+						// 	currentValue: item.currentValue,
+						// 	targetValue: item.targetValue,
+						// 	metricId: item.metricId,
+						// 	contributorValue: item.contributorValue,
+						// });
 					}
 					return item;
 				});
@@ -625,14 +620,16 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
+							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
+							keys.score = respData.score;
 							//item.keyProgressTime = new Date().getUTCDate();
-							keys.score = getKrScore({
-								startValue: keys.startValue,
-								currentValue: keys.currentValue,
-								targetValue: keys.targetValue,
-								metricId: keys.metricId,
-								contributorValue: keys.contributorValue,
-							});
+							// keys.score = getKrScore({
+							// 	startValue: keys.startValue,
+							// 	currentValue: keys.currentValue,
+							// 	targetValue: keys.targetValue,
+							// 	metricId: keys.metricId,
+							// 	contributorValue: keys.contributorValue,
+							// });
 						}
 						return keys;
 					});
@@ -645,7 +642,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
-						//item.goalProgressTime = new Date().getUTCDate();
+						item.goalProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.goalProgressTime;
 					}
 					return item;
 				});
@@ -656,13 +653,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
-	};
-
-	const getCurrentTime = () => {
-		var currentTime = new Date();
-		var currentOffset = currentTime.getTimezoneOffset();
-		var ISTOffset = 330; // IST offset UTC +5:30
-		return new Date(currentTime.getTime() + (ISTOffset + currentOffset) * 60000);
 	};
 
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {
@@ -981,6 +971,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	//Select OKR Type
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
 	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
 
@@ -1060,140 +1051,141 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			<Box className='my-obj-title' id='obj-header'>
-				{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
-					<Fragment>
-						<Box className='obj-title-wrap'>
-							<Select
-								className='okr-type-select'
-								displayEmpty={true}
-								value={showArchiveList ? 1 : 0}
-								open={openOkrType}
-								onClose={handleOkrTypeClose}
-								onOpen={handleOkrTypeOpen}
-								onChange={handleOkrTypeChange}
-								MenuProps={{
-									anchorOrigin: {
-										vertical: 'bottom',
-										horizontal: 'left',
-									},
-									transformOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									PopoverClasses: { paper: 'okr-default-dropdown' },
-									getContentAnchorEl: null,
-								}}
-							>
-								<MenuItem
-									value={0}
-									onClick={() => {
-										// setIsExpandAll(false);
-										showHideArchiveList(0);
+			{!currentUser && (
+				<Box className='my-obj-title' id='obj-header'>
+					{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+						<Fragment>
+							<Box className='obj-title-wrap'>
+								<Select
+									className='okr-type-select'
+									displayEmpty={true}
+									value={showArchiveList ? 1 : 0}
+									open={openOkrType}
+									onClose={handleOkrTypeClose}
+									onOpen={handleOkrTypeOpen}
+									onChange={handleOkrTypeChange}
+									MenuProps={{
+										anchorOrigin: {
+											vertical: 'bottom',
+											horizontal: 'left',
+										},
+										transformOrigin: {
+											vertical: 'top',
+											horizontal: 'left',
+										},
+										PopoverClasses: { paper: 'okr-default-dropdown' },
+										getContentAnchorEl: null,
 									}}
 								>
-									{t('myGoals')}
-								</MenuItem>
-								<MenuItem
-									value={1}
-									onClick={() => {
-										// setIsExpandAll(false);
-										showHideArchiveList(1);
-										scrollTo();
-									}}
-								>
-									{t('archive')}
-								</MenuItem>
-							</Select>
-							{/* <Typography variant='h3' className='home-title'>
+									<MenuItem
+										value={0}
+										onClick={() => {
+											// setIsExpandAll(false);
+											showHideArchiveList(0);
+										}}
+									>
+										{t('myGoals')}
+									</MenuItem>
+									<MenuItem
+										value={1}
+										onClick={() => {
+											// setIsExpandAll(false);
+											showHideArchiveList(1);
+											scrollTo();
+										}}
+									>
+										{t('archive')}
+									</MenuItem>
+								</Select>
+								{/* <Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
 							</Typography> */}
-							{!showAddGoal && (
-								<Box className='goal-okr-filter'>
-									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-								</Box>
-							)}
+								{!showAddGoal && (
+									<Box className='goal-okr-filter'>
+										{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+									</Box>
+								)}
+							</Box>
+							<Box className='my-obj-title-right'>
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Button
+										disabled={currentUser ? true : false}
+										className='download-btn lockPurple'
+										onClick={() => sendUnlockRequest()}
+									>
+										<LockIcon />
+									</Button>
+								)}
+
+								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+								{!isLocked && !currentUser && isCurrentCycle() && (
+									<Button
+										className={open ? 'add-btn active' : 'add-btn'}
+										color='primary'
+										ref={anchorRef}
+										onClick={handleToggle}
+									>
+										<AddIconSvg />
+									</Button>
+								)}
+
+								<GoalsActionItem
+									open={open}
+									anchorEl={anchorEl}
+									closePopup={closePopup}
+									{...props}
+									showAddGoalForm={showAddGoalForm}
+									scrollTo={scrollTo}
+									setShowAlignGoal={setShowAlignGoal}
+								/>
+							</Box>
+						</Fragment>
+					) : (
+						<Box className='my-obj-no-content'>
+							<Box className='obj-title-wrap'>
+								<Typography variant='h3' className='home-title'>
+									{showArchiveList ? t('archive') : t('myGoals')}
+								</Typography>
+							</Box>
+							<Box className='my-obj-title-right'>
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Button
+										disabled={currentUser ? true : false}
+										className='download-btn lockPurple'
+										onClick={() => sendUnlockRequest()}
+									>
+										<LockIcon />
+									</Button>
+								)}
+
+								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+								{!isLocked && !currentUser && isCurrentCycle() && (
+									<Button
+										className={open ? 'add-btn active' : 'add-btn'}
+										color='primary'
+										ref={anchorRef}
+										onClick={handleToggle}
+									>
+										<AddIconSvg />
+									</Button>
+								)}
+
+								<GoalsActionItem
+									open={open}
+									anchorEl={anchorEl}
+									closePopup={closePopup}
+									{...props}
+									showAddGoalForm={showAddGoalForm}
+									scrollTo={scrollTo}
+									setShowAlignGoal={setShowAlignGoal}
+								/>
+							</Box>
 						</Box>
-						<Box className='my-obj-title-right'>
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
-
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							{!isLocked && !currentUser && isCurrentCycle() && (
-								<Button
-									className={open ? 'add-btn active' : 'add-btn'}
-									color='primary'
-									ref={anchorRef}
-									onClick={handleToggle}
-								>
-									<AddIconSvg />
-								</Button>
-							)}
-
-							<GoalsActionItem
-								open={open}
-								anchorEl={anchorEl}
-								closePopup={closePopup}
-								{...props}
-								showAddGoalForm={showAddGoalForm}
-								scrollTo={scrollTo}
-								setShowAlignGoal={setShowAlignGoal}
-							/>
-						</Box>
-					</Fragment>
-				) : (
-					<Box className='my-obj-no-content'>
-						<Box className='obj-title-wrap'>
-							{' '}
-							<Typography variant='h3' className='home-title'>
-								{showArchiveList ? t('archive') : t('myGoals')}
-							</Typography>{' '}
-						</Box>{' '}
-						<Box className='my-obj-title-right'>
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
-
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							{!isLocked && !currentUser && isCurrentCycle() && (
-								<Button
-									className={open ? 'add-btn active' : 'add-btn'}
-									color='primary'
-									ref={anchorRef}
-									onClick={handleToggle}
-								>
-									<AddIconSvg />
-								</Button>
-							)}
-
-							<GoalsActionItem
-								open={open}
-								anchorEl={anchorEl}
-								closePopup={closePopup}
-								{...props}
-								showAddGoalForm={showAddGoalForm}
-								scrollTo={scrollTo}
-								setShowAlignGoal={setShowAlignGoal}
-							/>
-						</Box>
-					</Box>
-				)}
-			</Box>
+					)}
+				</Box>
+			)}
 			{showAddGoal && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
@@ -1319,6 +1311,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	showArchiveList={showArchiveList}
+																	ObjectiveList={ObjectiveList}
 																	{...props}
 																/>
 															)}
@@ -1397,6 +1390,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	goalDetail={goalDetail}
 																	setGoalDetail={setGoalDetail}
 																	showApiMsgs={showApiMsgs}
+																	currentUser={currentUser}
 																	{...props}
 																/>
 															)}

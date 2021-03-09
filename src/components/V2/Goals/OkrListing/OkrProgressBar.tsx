@@ -2,7 +2,6 @@ import React, { Fragment, useRef, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
-	FormControlLabel,
 	FormLabel,
 	Grid,
 	Grow,
@@ -20,7 +19,6 @@ import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } f
 import { Enums } from '../../../../config/enums';
 import AutoSaveIcon from '../../../../images/save.gif';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-import { AccountBox } from '@material-ui/icons';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr } = props;
@@ -54,7 +52,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
 		let assignmentTypeId = okr.assignmentTypeId;
-		if (Boolean(parentOkr)) {
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		setProgressValue(newValue);
@@ -63,7 +61,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const handleSwitchChange = (event: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
-		if (Boolean(parentOkr)) {
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		const newValue = event.target.checked ? 100 : 0;
@@ -72,7 +70,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 	const handleFieldChange = (newValue: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
-		if (Boolean(parentOkr)) {
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		const regexp = /^[0-9\b]+$/;
@@ -207,11 +205,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Box className='boolean-popover-bar'>
 						<Typography component='div' className='boolean-matric'>
 							<Grid component='label' container alignItems='center' spacing={1}>
-								<Grid item>Not Achived</Grid>
+								<Grid item>Not achieved</Grid>
 								<Grid item>
 									<AntSwitch checked={progressValue ? true : false} onChange={handleSwitchChange} />
 								</Grid>
-								<Grid item>Achived</Grid>
+								<Grid item>Achieved</Grid>
 							</Grid>
 						</Typography>
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (

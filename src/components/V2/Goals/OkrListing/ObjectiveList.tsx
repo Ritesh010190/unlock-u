@@ -1,6 +1,13 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg } from '../../../../config/svg/CommonSvg';
+import {
+	DragIndicator,
+	DeleteIcon,
+	InfoIcon,
+	AddIconSvg,
+	ContributorIcon,
+	CircleCheckIcon,
+} from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -39,6 +46,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		goalDetail,
 		setGoalDetail,
 		showApiMsgs,
+		currentUser,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -76,9 +84,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		setIsAddClicked(true);
 		if (newKeyList.length > 0 && newKeyList.find((item: any) => item.keyDescription && item.keyDescription !== '')) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID() }]);
+			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate }]);
 		} else if (newKeyList.length === 0) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID() }]);
+			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate }]);
 		}
 	};
 
@@ -200,7 +208,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && (
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
 										<Box className='action-message-wrap'>
 											<Box className='action-message'>
 												<InfoIcon />
@@ -215,6 +223,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									)}
 									{!showArchiveList &&
+										!isLocked &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											(okr.myGoalsDetails &&
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
@@ -321,6 +330,31 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='okr-keys card-toggle'>
 													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													{currentUser && (
+														<Fragment>
+															<OKRButton
+																className='button-gray-border'
+																icon={<ContributorIcon />}
+																text={'Become a Contributor'}
+															/>
+
+															{/*	<Box className='people-action-message-wrap'>
+																<Box className='action-message'>
+																	<InfoIcon />
+																	<Typography variant='body2'>Awaiting response from User</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<CircleCheckIcon />
+																	<Typography variant='body2'>Aligned as Contributor</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<Typography variant='body2' className='declined-text'>
+																		Declined
+																	</Typography>
+																</Box>
+													</Box>*/}
+														</Fragment>
+													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
@@ -506,7 +540,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Fragment>
 								)}
 							</Box>
-							{!showArchiveList && !isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
+							{!isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
 								<Box>
 									<OKRButton
 										className='button-blue-text'

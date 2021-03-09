@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +19,8 @@ import _ from 'lodash';
 import { Enums } from '../../../config/enums';
 import CommonAlign from '../../MyGoal/CommonAlign';
 import './style.scss';
+import { CancelIcon } from '../../../config/svg/Action';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
@@ -49,6 +51,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
+	const [openDialog, setOpenDialog] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -134,6 +137,13 @@ export const Goals: React.FC<any> = (props) => {
 
 						setMaxObjectiveId(0);
 					}, 5000);
+				}
+
+				if (currentUser) {
+					setOpenDialog(true);
+					setTimeout(() => {
+						setOpenDialog(false);
+					}, 3000);
 				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
@@ -494,6 +504,10 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleDialogClose = () => {
+		setOpenDialog(false);
+	};
+
 	return (
 		<Fragment>
 			{showAlignGoal && (
@@ -506,6 +520,29 @@ export const Goals: React.FC<any> = (props) => {
 					isAlign={true}
 				/>
 			)}
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				currentUser && (
+					<Dialog
+						className='search-dialog'
+						open={openDialog}
+						onClose={handleDialogClose}
+						aria-labelledby='responsive-dialog-title'
+						TransitionComponent={Slide}
+					>
+						<DialogContent>
+							<DialogContentText>
+								<Typography variant='h4'>
+									{currentUser
+										? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+										: ''}
+								</Typography>
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
+							</DialogContentText>
+						</DialogContent>
+					</Dialog>
+				)}
 			<PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalForm}
