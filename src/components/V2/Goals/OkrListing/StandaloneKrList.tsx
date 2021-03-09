@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import { DragIndicator, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
+import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -82,6 +82,32 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 
+								{currentUser && (
+									<Fragment>
+										<OKRButton
+											className='button-gray-border'
+											icon={<ContributorIcon />}
+											title={t('becomeAContributor')}
+											text={t('becomeAContributor')}
+										/>
+
+										{/*	<Box className='people-action-message-wrap'>
+																<Box className='action-message'>
+																	<InfoIcon />
+																	<Typography variant='body2'>Awaiting response from User</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<CircleCheckIcon />
+																	<Typography variant='body2'>Aligned as Contributor</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<Typography variant='body2' className='declined-text'>
+																		Declined
+																	</Typography>
+																</Box>
+													</Box>*/}
+									</Fragment>
+								)}
 								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
