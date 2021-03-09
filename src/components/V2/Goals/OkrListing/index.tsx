@@ -589,22 +589,22 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const getKrScore = (kr: any) => {
-		let score = 0;
-		if (kr.metricId === 5) {
-			//no unit
-			score = kr.currentValue;
-		} else if (kr.metricId === 4) {
-			//Boolean
-			score = kr.currentValue ? 100 : kr.contributorValue;
-		} else {
-			let cv = Math.abs(kr.contributorValue + Math.abs(kr.currentValue - kr.startValue));
-			let tv = Math.abs(kr.targetValue - kr.startValue);
-			score = (cv / tv) * 100;
-		}
-		score = Math.abs(score);
-		return score > 100 ? 100 : score < 0 ? 0 : score;
-	};
+	// const getKrScore = (kr: any) => {
+	// 	let score = 0;
+	// 	if (kr.metricId === 5) {
+	// 		//no unit
+	// 		score = kr.currentValue;
+	// 	} else if (kr.metricId === 4) {
+	// 		//Boolean
+	// 		score = kr.currentValue ? 100 : kr.contributorValue;
+	// 	} else {
+	// 		let cv = Math.abs(kr.contributorValue + Math.abs(kr.currentValue - kr.startValue));
+	// 		let tv = Math.abs(kr.targetValue - kr.startValue);
+	// 		score = (cv / tv) * 100;
+	// 	}
+	// 	score = Math.abs(score);
+	// 	return score > 100 ? 100 : score < 0 ? 0 : score;
+	// };
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
@@ -621,15 +621,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						goalData = item;
 						item.currentValue = value;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
-						item.score = Boolean(respData.score)
-							? respData.score
-							: getKrScore({
-									startValue: item.startValue,
-									currentValue: item.currentValue,
-									targetValue: item.targetValue,
-									metricId: item.metricId,
-									contributorValue: item.contributorValue,
-							  });
+						item.score = respData.score;
 						// item.keyProgressTime = new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
 						// item.score = getKrScore({
 						// 	startValue: item.startValue,
@@ -648,15 +640,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							goalData = item;
 							keys.currentValue = value;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
-							keys.score = Boolean(respData.score)
-								? respData.score
-								: getKrScore({
-										startValue: keys.startValue,
-										currentValue: keys.currentValue,
-										targetValue: keys.targetValue,
-										metricId: keys.metricId,
-										contributorValue: keys.contributorValue,
-								  });
+							keys.score = respData.score;
 							//item.keyProgressTime = new Date().getUTCDate();
 							// keys.score = getKrScore({
 							// 	startValue: keys.startValue,
