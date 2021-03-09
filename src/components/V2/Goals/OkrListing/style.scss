@@ -1340,8 +1340,128 @@
 .people-view-wrapper {
 	.content-header {
 		align-items: flex-start;
+		width: 100%;
+		@include transition;
+		padding-left: 4%;
+		padding-right: 4%;
+
+		&.sticky-header {
+			background: $backgroundColor1;
+			padding: 8px 4%;
+			width: 100%;
+			z-index: 9990;
+			position: fixed;
+			left: 0px;
+			top: 0px;
+			box-shadow: 0px 4px 12px rgba(41, 41, 41, 0.08);
+			.view-people-info {
+				.back-to-main,
+				.view-profile-progress {
+					display: none;
+				}
+				.view-people-img {
+					margin-top: 0px;
+					width: 2.1875em;
+					height: 2.1875em;
+					margin-right: 0.53125em;
+				}
+				.view-profiles-okrs {
+					margin-bottom: 0px;
+					li {
+						background-color: #e7eaed;
+					}
+				}
+			}
+			.content-header-right {
+				@include transform(translateY(72px));
+			}
+		}
 	}
 	.okr-listing-top-wrap {
-		position: static;
+		top: 100px;
+	}
+	.people-main-wrapper {
+		padding-top: 65px;
+	}
+	.wrapper-container {
+		max-width: 98%;
+		margin: 0 auto;
+		&.sticky-wrapelement {
+			padding-top: 65px;
+			padding-bottom: 65px;
+			&:before {
+				content: '';
+				width: 100%;
+				height: 54px;
+				background: -moz-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+				background: -webkit-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+				background: linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
+				filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
+				position: fixed;
+				left: 0;
+				width: 100%;
+				top: 97px;
+				z-index: 9;
+			}
+		}
+		&.welcome-wrap-content {
+			padding-bottom: 0px;
+			object {
+				width: 35%;
+			}
+		}
+	}
+	.people-action-message-wrap {
+		@include flex;
+		.action-message {
+			@include flex;
+			margin-left: 5px;
+			align-items: center;
+			.MuiTypography-body2 {
+				color: $color9;
+				font-size: $textSize2;
+				line-height: 18px;
+				font-weight: $fontWeightBold;
+			}
+			.declined-text,
+			.accepted-text,
+			.pending-text {
+				padding: 0.125em 0.4375em !important;
+			}
+			svg {
+				margin-right: 5px;
+				max-width: 1em;
+				max-height: 1em;
+			}
+		}
+	}
+}
+.become-contributor-form {
+	.kr-btn-group {
+		.MuiButton-root {
+			@include btn;
+			background-color: transparent;
+			border: 1px solid $color2Light1;
+			color: $color3;
+			border-radius: 3em;
+			font-weight: normal;
+			@include transition;
+			min-width: 11.4375em;
+			&:hover {
+				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
+			}
+			&.active {
+				background-color: $backgroundColor2;
+				border-color: $color1;
+			}
+			&:not(:last-child) {
+				border-top-right-radius: 0;
+				border-bottom-right-radius: 0;
+			}
+			&:not(:first-child) {
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+			}
+		}
 	}
 }
