@@ -204,7 +204,6 @@ export default function AppRoutes(props) {
 		}
 		url = url.replace('/', '');
 		checkForAuthorization(url);
-		console.log(url);
 		return (
 			<Fragment>
 				<div
