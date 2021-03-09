@@ -9,6 +9,7 @@ import AlertDialog from '../../Common/Dialog';
 import SearchView from '../../MyGoal/SearchView';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import './style.scss';
+import { PeopleHeader } from './PeopleHeader';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -40,6 +41,12 @@ export const PageHeader: React.FC<any> = (props) => {
 			closePopup();
 		};
 	}, [props]);
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPeopleHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPeopleHeader);
+		};
+	});
 
 	/**
 	 *
@@ -107,7 +114,18 @@ export const PageHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
+	const scrollPeopleHeader = (e: any) => {
+		const objElement = document.getElementById('goal-header');
+		const wrapElement = document.getElementById('wrap-container');
 
+		if (window.pageYOffset > 30) {
+			objElement?.classList.add('sticky-header');
+			wrapElement?.classList.add('sticky-wrapelement');
+		} else {
+			objElement?.classList.remove('sticky-header');
+			wrapElement?.classList.remove('sticky-wrapelement');
+		}
+	};
 	return (
 		<Fragment>
 			{/* {!showArchiveList && ( */}
@@ -133,7 +151,9 @@ export const PageHeader: React.FC<any> = (props) => {
 									</Box>
 								</Fragment>
 							)}
-							{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
+							{listOkrResult && currentUser && (
+								<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+							)}
 						</Box>
 						<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 							{listOkrResult && listOkrResult.isLocked && !currentUser && (
