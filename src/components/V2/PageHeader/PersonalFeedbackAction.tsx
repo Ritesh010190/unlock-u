@@ -11,7 +11,12 @@ import {
 	ClickAwayListener,
 	ListItemText,
 } from '@material-ui/core';
-import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
+import {
+	GiveFeedbackIcon,
+	AskFeedbackIcon,
+	RequestOneOnOneIcon,
+	OkrIcon,
+} from '../../../config/svg/PersonalFeedbackSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 
@@ -67,6 +72,12 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												<RequestOneOnOneIcon />
 											</ListItemIcon>
 											<ListItemText primary={t('1to1FeedbackPF')} />
+										</MenuItem>
+										<MenuItem>
+											<ListItemIcon>
+												<OkrIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('goals')} />
 										</MenuItem>
 									</MenuList>
 								</ClickAwayListener>
