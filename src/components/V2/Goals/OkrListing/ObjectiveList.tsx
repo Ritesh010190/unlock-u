@@ -335,7 +335,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<OKRButton
 																className='button-gray-border'
 																icon={<ContributorIcon />}
-																text={'Become a Contributor'}
+																text={t('becomeAContributor')}
 															/>
 
 															{/*	<Box className='people-action-message-wrap'>

@@ -85,7 +85,7 @@ export const KrBecomeContributor: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={'Become a Contributor'}
+				headerTitle={t('becomeAContributor')}
 				children={
 					<KrBecomeContributorDetail
 						{...props}
