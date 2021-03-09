@@ -1344,7 +1344,11 @@
 		@include transition;
 		padding-left: 4%;
 		padding-right: 4%;
-		padding-bottom: 0.5em;
+		padding-bottom: 0.6em;
+		padding-top: 1.8em;
+		.content-header-right {
+			padding-top: 6px;
+		}
 		&.sticky-header {
 			background: $backgroundColor1;
 			padding: 8px 4%;
@@ -1374,6 +1378,7 @@
 			}
 			.content-header-right {
 				@include transform(translateY(72px));
+				padding-top: 0;
 			}
 		}
 	}
