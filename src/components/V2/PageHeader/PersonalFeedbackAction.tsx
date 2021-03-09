@@ -11,13 +11,7 @@ import {
 	ClickAwayListener,
 	ListItemText,
 } from '@material-ui/core';
-import {
-	PersonalFeedbackIcon,
-	ViewFeedback,
-	GiveFeedbackIcon,
-	AskFeedbackIcon,
-	RequestOneOnOneIcon,
-} from '../../../config/svg/PersonalFeedbackSvg';
+import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 
@@ -40,12 +34,12 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 		<Fragment>
 			<Fragment>
 				<Button onClick={handlePopoverOpen} className='people-feedback-btn'>
-					More
+					{t('more')}
 					<DownFilledArrow />
 				</Button>
 
 				<Popper
-					className='popper-menu-list personal-feedback-menu'
+					className='popper-menu-list people-feedback-menu'
 					open={open}
 					anchorEl={anchorEl}
 					transition
@@ -56,14 +50,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 							<Paper>
 								<ClickAwayListener onClickAway={handlePopoverClose}>
 									<MenuList>
-										{loggedInUser && (
-											<MenuItem>
-												<ListItemIcon>
-													<ViewFeedback />
-												</ListItemIcon>
-												<ListItemText primary={t('viewFeedbackPF')} />
-											</MenuItem>
-										)}
 										<MenuItem>
 											<ListItemIcon>
 												<AskFeedbackIcon />

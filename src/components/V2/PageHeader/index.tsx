@@ -166,9 +166,9 @@ export const PageHeader: React.FC<any> = (props) => {
 									<LockIcon />
 								</Button>
 							)}
-
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-
+							{listOkrResult && !currentUser && (
+								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							)}
 							{listOkrResult && currentUser && (
 								<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							)}
