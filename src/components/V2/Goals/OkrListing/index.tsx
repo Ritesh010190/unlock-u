@@ -585,7 +585,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						goalData = item;
 						item.currentValue = value;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
-						keys.score = Boolean(respData.score) ? respData.score : 0;
+						item.score = Boolean(respData.score) ? respData.score : 0;
 					}
 					return item;
 				});
