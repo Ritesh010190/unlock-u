@@ -36,6 +36,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		isLocked,
 		t,
 		updateProgress,
+		currentUser,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -106,16 +107,19 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && !isLocked && okr?.goalStatusId !== Enums.THREE && (
-									<OkrFieldActions
-										handleListAction={handleListAction}
-										showGoalAndKrAttribute={showGoalAndKrAttribute}
-										showEditLoader={showEditLoader}
-										okr={okr}
-										type={3}
-										showAddToObjective={showAddToObjective}
-									/>
-								)}
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									!isLocked &&
+									!currentUser &&
+									okr?.goalStatusId !== Enums.THREE && (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={3}
+											showAddToObjective={showAddToObjective}
+										/>
+									)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -166,7 +170,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar parentOkr={[]} okr={okr} type={'kr'} t={t} updateProgress={updateProgress} />
+							<OkrProgressBar
+								parentOkr={[]}
+								okr={okr}
+								type={'kr'}
+								t={t}
+								updateProgress={updateProgress}
+								currentUser={currentUser}
+							/>
 							<OkrPopperMenu
 								okr={okr}
 								type={3}

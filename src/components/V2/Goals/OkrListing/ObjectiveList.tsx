@@ -224,6 +224,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									)}
 									{!showArchiveList &&
 										!isLocked &&
+										!currentUser &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											(okr.myGoalsDetails &&
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
@@ -383,7 +384,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													) : (
 														!isLocked &&
-														!showArchiveList && (
+														!showArchiveList &&
+														!currentUser && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -511,7 +513,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && (
+							{!showArchiveList && !isLocked && !currentUser && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'
