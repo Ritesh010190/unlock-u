@@ -8,8 +8,9 @@ import { isCurrentCycle } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import SearchView from '../../MyGoal/SearchView';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
-import './style.scss';
 import { PeopleHeader } from './PeopleHeader';
+import { PersonalFeedbackAction } from './PersonalFeedbackAction';
+import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -167,6 +168,10 @@ export const PageHeader: React.FC<any> = (props) => {
 							)}
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+
+							{listOkrResult && currentUser && (
+								<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							)}
 							{!isLocked && !currentUser && isCurrentCycle() && (
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
