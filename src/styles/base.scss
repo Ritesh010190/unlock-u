@@ -1169,7 +1169,7 @@ body {
 	}
 	.contributors-avatar-group {
 		@include flex;
-		align-items: center1;
+		align-items: center;
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;

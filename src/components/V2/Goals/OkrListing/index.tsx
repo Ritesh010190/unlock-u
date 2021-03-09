@@ -1066,6 +1066,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{openAddContributorDrawer ? (
 				<OKRDrawer
+					drawerClassName={'okr-right-panel add-contributor-panel'}
 					open={openAddContributorDrawer}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={'Add a Contributor'}
@@ -1076,24 +1077,28 @@ export const OkrListing: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<AddContributorDetail
-						{...props}
-						onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						selectedContributorDetails={selectedContributorDetails}
-						getCurrencyIcon={getCurrencyIcon}
-						objectiveDetail={objectiveKRDetails.okrDetails}
-						keyAttribute={
-							objectiveKRDetails && objectiveKRDetails.krDetails
-								? objectiveKRDetails.krDetails
-								: objectiveKRDetails.okrDetails
-						}
-						keyData={
-							objectiveKRDetails && objectiveKRDetails.krDetails
-								? objectiveKRDetails.krDetails
-								: objectiveKRDetails.okrDetails
-						}
-					/>
+					<Box className='okr-drawer-content'>
+						<Box className='okr-drawer-content-inner'>
+							<AddContributorDetail
+								{...props}
+								onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+								onSaveContributorDetailClick={onSaveContributorDetailClick}
+								selectedContributorDetails={selectedContributorDetails}
+								getCurrencyIcon={getCurrencyIcon}
+								objectiveDetail={objectiveKRDetails.okrDetails}
+								keyAttribute={
+									objectiveKRDetails && objectiveKRDetails.krDetails
+										? objectiveKRDetails.krDetails
+										: objectiveKRDetails.okrDetails
+								}
+								keyData={
+									objectiveKRDetails && objectiveKRDetails.krDetails
+										? objectiveKRDetails.krDetails
+										: objectiveKRDetails.okrDetails
+								}
+							/>
+						</Box>
+					</Box>
 				</OKRDrawer>
 			) : (
 				<></>

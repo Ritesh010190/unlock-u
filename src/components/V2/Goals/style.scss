@@ -429,6 +429,16 @@
 			}
 		}
 	}
+	&.add-contributor-panel {
+		.kr-assign-contributor-attr {
+			background: transparent;
+			margin: 0;
+			box-shadow: none;
+			form {
+				padding: 0;
+			}
+		}
+	}
 }
 .popper-menu-list {
 	.MuiPaper-elevation1 {
