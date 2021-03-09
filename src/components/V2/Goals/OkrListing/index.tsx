@@ -1298,6 +1298,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	currentUser={currentUser}
 																/>
 															) : (
 																<ObjectiveList
@@ -1373,6 +1374,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	currentUser={currentUser}
 																/>
 															) : (
 																<ObjectiveList
