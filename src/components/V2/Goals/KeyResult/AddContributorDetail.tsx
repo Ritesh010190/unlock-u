@@ -21,6 +21,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		getCurrencyIcon,
 		objectiveDetail,
 		t,
+		type,
 	} = props;
 
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
@@ -272,23 +273,25 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
-				<Box className='kr-contributor-people'>
-					<UserAvatarGroup
-						contributorDetails={contributorDetail}
-						avatarClassName='contributor-people-img'
-						isButtonVisible={false}
-						isButtonDisable={true}
-						avatarGroupClassName='contributor-user-avatar'
-					/>
-					{contributorDetail && contributorDetail.length ? (
-						<Box className='contributor-people-info'>
-							<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
-							<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
-						</Box>
-					) : (
-						<> </>
-					)}
-				</Box>
+				{type === 2 && (
+					<Box className='kr-contributor-people'>
+						<UserAvatarGroup
+							contributorDetails={contributorDetail}
+							avatarClassName='contributor-people-img'
+							isButtonVisible={false}
+							isButtonDisable={true}
+							avatarGroupClassName='contributor-user-avatar'
+						/>
+						{contributorDetail && contributorDetail.length ? (
+							<Box className='contributor-people-info'>
+								<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
+								<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
+							</Box>
+						) : (
+							<> </>
+						)}
+					</Box>
+				)}
 				<Box className='kr-field-row kr-assign-type'>
 					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 					{krAssignmentTypes && krAssignmentTypes.length ? (
@@ -529,10 +532,17 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					/>
 				</Box>
 			</form>
-			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-				<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-				<OKRButton disabled={false} className='button-blue-filled' text={t('addBtn')} handleClick={onHandleSaveClick} />
-			</Box>
+			{type === 2 && (
+				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+					<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+					<OKRButton
+						disabled={false}
+						className='button-blue-filled'
+						text={t('addBtn')}
+						handleClick={onHandleSaveClick}
+					/>
+				</Box>
+			)}
 		</Box>
 	);
 };

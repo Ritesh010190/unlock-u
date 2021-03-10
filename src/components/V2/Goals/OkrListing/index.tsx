@@ -28,6 +28,7 @@ import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
 import './style.scss';
 import { CommonMessages } from '../CommonMessages';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -589,23 +590,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	// const getKrScore = (kr: any) => {
-	// 	let score = 0;
-	// 	if (kr.metricId === 5) {
-	// 		//no unit
-	// 		score = kr.currentValue;
-	// 	} else if (kr.metricId === 4) {
-	// 		//Boolean
-	// 		score = kr.currentValue ? 100 : kr.contributorValue;
-	// 	} else {
-	// 		let cv = Math.abs(kr.contributorValue + Math.abs(kr.currentValue - kr.startValue));
-	// 		let tv = Math.abs(kr.targetValue - kr.startValue);
-	// 		score = (cv / tv) * 100;
-	// 	}
-	// 	score = Math.abs(score);
-	// 	return score > 100 ? 100 : score < 0 ? 0 : score;
-	// };
-
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
@@ -621,15 +605,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						goalData = item;
 						item.currentValue = value;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
-						item.score = respData.score;
-						// item.keyProgressTime = new Date(new Date().toString().split('GMT')[0] + ' UTC').toISOString();
-						// item.score = getKrScore({
-						// 	startValue: item.startValue,
-						// 	currentValue: item.currentValue,
-						// 	targetValue: item.targetValue,
-						// 	metricId: item.metricId,
-						// 	contributorValue: item.contributorValue,
-						// });
+						item.score = Boolean(respData.score) ? respData.score : 0;
 					}
 					return item;
 				});
@@ -640,15 +616,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							goalData = item;
 							keys.currentValue = value;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
-							keys.score = respData.score;
-							//item.keyProgressTime = new Date().getUTCDate();
-							// keys.score = getKrScore({
-							// 	startValue: keys.startValue,
-							// 	currentValue: keys.currentValue,
-							// 	targetValue: keys.targetValue,
-							// 	metricId: keys.metricId,
-							// 	contributorValue: keys.contributorValue,
-							// });
+							keys.score = Boolean(respData.score) ? respData.score : 0;
 						}
 						return keys;
 					});
@@ -1066,6 +1034,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{openAddContributorDrawer ? (
 				<OKRDrawer
+					drawerClassName={'okr-right-panel add-contributor-panel'}
 					open={openAddContributorDrawer}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={'Add a Contributor'}
@@ -1076,24 +1045,38 @@ export const OkrListing: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<AddContributorDetail
-						{...props}
-						onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						selectedContributorDetails={selectedContributorDetails}
-						getCurrencyIcon={getCurrencyIcon}
-						objectiveDetail={objectiveKRDetails.okrDetails}
-						keyAttribute={
-							objectiveKRDetails && objectiveKRDetails.krDetails
-								? objectiveKRDetails.krDetails
-								: objectiveKRDetails.okrDetails
-						}
-						keyData={
-							objectiveKRDetails && objectiveKRDetails.krDetails
-								? objectiveKRDetails.krDetails
-								: objectiveKRDetails.okrDetails
-						}
-					/>
+					<Box className='okr-drawer-content'>
+						<Box className='okr-drawer-content-inner'>
+							<AddContributorDetail
+								{...props}
+								type={1}
+								onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+								onSaveContributorDetailClick={onSaveContributorDetailClick}
+								selectedContributorDetails={selectedContributorDetails}
+								getCurrencyIcon={getCurrencyIcon}
+								objectiveDetail={objectiveKRDetails.okrDetails}
+								keyAttribute={
+									objectiveKRDetails && objectiveKRDetails.krDetails
+										? objectiveKRDetails.krDetails
+										: objectiveKRDetails.okrDetails
+								}
+								keyData={
+									objectiveKRDetails && objectiveKRDetails.krDetails
+										? objectiveKRDetails.krDetails
+										: objectiveKRDetails.okrDetails
+								}
+							/>
+						</Box>
+					</Box>
+					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={props.onHandleCancelClick} />
+						<OKRButton
+							disabled={false}
+							className='button-blue-filled'
+							text={t('addBtn')}
+							handleClick={props.onHandleSaveClick}
+						/>
+					</Box>
 				</OKRDrawer>
 			) : (
 				<></>
@@ -1330,6 +1313,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	currentUser={currentUser}
 																/>
 															) : (
 																<ObjectiveList
@@ -1406,6 +1390,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateName={updateName}
 																	handleClickInputAway={handleClickInputAway}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	currentUser={currentUser}
 																/>
 															) : (
 																<ObjectiveList

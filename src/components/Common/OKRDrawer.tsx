@@ -9,6 +9,7 @@ interface TransitionDurationProps {
 	exit?: number;
 }
 interface OKRDrawerProps {
+	drawerClassName?: string;
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
 	headerTitle?: String;
@@ -26,6 +27,7 @@ interface OKRDrawerProps {
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 	const {
+		drawerClassName,
 		open,
 		transitionDuration,
 		headerTitle,
@@ -43,7 +45,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 
 	return (
 		<Drawer
-			className='okr-right-panel'
+			className={drawerClassName || 'okr-right-panel'}
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
