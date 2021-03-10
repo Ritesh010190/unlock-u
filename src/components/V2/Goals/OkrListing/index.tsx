@@ -2,6 +2,7 @@ import React, { Fragment, useRef, useEffect, useState } from 'react';
 import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
+import moment from 'moment';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { GoalOkrFilter } from '../OkrFilter';
@@ -118,6 +119,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
 	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
@@ -1014,7 +1018,51 @@ export const OkrListing: React.FC<any> = (props) => {
 			isExpandAll={isExpandAll}
 		/>
 	);
-
+	const validateAddContributorForm = (formData: any) => {
+		if (formData.assignmentTypeId === Enums.TWO) {
+			if (!formData.objectiveName) {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			} else if (formData.objectiveName.trim() === '') {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			}
+		}
+		if (!formData.keyResult) {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		} else if (formData.keyResult.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		}
+		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
+		return true;
+	};
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -1050,6 +1098,9 @@ export const OkrListing: React.FC<any> = (props) => {
 							<AddContributorDetail
 								{...props}
 								type={1}
+								krContributorDetailDashboard={krContributorDetailDashboard}
+								setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+								defaultKRDashboardDateError={krAttrDateError}
 								onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
 								onSaveContributorDetailClick={onSaveContributorDetailClick}
 								selectedContributorDetails={selectedContributorDetails}
@@ -1069,12 +1120,33 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={props.onHandleCancelClick} />
+						<OKRButton
+							className='button-blue-text'
+							text={t('cancelBtn')}
+							handleClick={(event: any) => handleAddContributor(event, 'close')}
+						/>
 						<OKRButton
 							disabled={false}
 							className='button-blue-filled'
 							text={t('addBtn')}
-							handleClick={props.onHandleSaveClick}
+							handleClick={(event: any) => {
+								const datesDifferenceInDays = moment(
+									new Date(krContributorDetailDashboard.startDate || new Date())
+								).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+								if (Boolean(datesDifferenceInDays)) {
+									setKRAttrDateError({
+										error: t('startDateDueDateError'),
+										helperText: t('startDateDueDateError'),
+										type: 'Date',
+									});
+								} else {
+									if (validateAddContributorForm(krContributorDetailDashboard)) {
+										setKRAttrDateError(defaultKRDateError);
+										// console.log(krContributorDetailDashboard);
+										onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetailDashboard);
+									}
+								}
+							}}
 						/>
 					</Box>
 				</OKRDrawer>

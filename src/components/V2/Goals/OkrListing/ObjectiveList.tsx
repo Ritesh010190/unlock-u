@@ -407,7 +407,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													}
 													addButtonClassName='add-btn'
 													avatarClassName=''
-													isButtonVisible={!isLocked && !showArchiveList ? true : false}
+													isButtonVisible={
+														!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false
+													}
 													max={3}
 													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
 													loginUserAvatar={okr}
