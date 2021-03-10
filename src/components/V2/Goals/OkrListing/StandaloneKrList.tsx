@@ -30,6 +30,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		isLocked,
 		t,
 		updateProgress,
+		handleAddUserClick,
 		currentUser,
 	} = props;
 
