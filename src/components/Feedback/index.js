@@ -213,12 +213,15 @@ export default function Feedback(props) {
 
 	useEffect(() => {
 		if (openFeedbackType === 1) {
-			console.log(props);
 			handleAskFeedback();
 		} else if (openFeedbackType === 2) {
 			handleViewFeedback();
 		} else if (openFeedbackType === 3) {
 			handleRequestOneOnOne();
+		} else if (openFeedbackType === 4) {
+			handlePeopleRequestOneOnOne('', props.type, props.objId, props.objective, props.currentUser);
+		} else if (openFeedbackType === 5) {
+			handleGiveFeedback();
 		}
 	}, [openFeedbackType]);
 
@@ -296,8 +299,10 @@ export default function Feedback(props) {
 	};
 
 	const handlePeopleRequestOneOnOne = (e, type, id, objective, currentUser) => {
-		e.preventDefault();
-		e.stopPropagation();
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		const typeId = type === 'okr' ? 1 : 2;
 		const { employeeId } = currentUser;
 		if (!id) {
