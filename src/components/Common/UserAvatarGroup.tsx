@@ -53,7 +53,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
 				onMouseOver={handleOpen}
-				//onMouseLeave={handleClose}
+				onMouseLeave={handleClose}
 			>
 				{loginUserAvatar && (
 					<Avatar
@@ -115,6 +115,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				anchorEl={anchorEl}
 				setAnchorEl={setAnchorEl}
 				contributorDetails={contributorDetails}
+				loginUserAvatar={loginUserAvatar}
 			/>
 		</Box>
 	);

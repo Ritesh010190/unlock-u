@@ -2010,11 +2010,22 @@ body {
 	border-radius: 6px;
 	min-width: 440px;
 	z-index: 99999;
-	ul {
+	> ul {
 		padding: 0px;
+		> li {
+			padding: 0px;
+			&:hover {
+				background: none !important;
+				box-shadow: none !important;
+			}
+		}
+	}
+	ul.contributor-details-list {
+		padding: 3px 0;
 		position: relative;
 		max-height: 360px;
 		overflow-y: auto;
+		width: 100%;
 		@include custom-scrollbar;
 		&:before {
 			content: '';
@@ -2022,19 +2033,19 @@ body {
 			background: $color1;
 			height: calc(100% - 51px);
 			position: absolute;
-			left: 39px;
+			left: 34px;
 			top: 30px;
 		}
 		li {
 			@include flex;
 			justify-content: space-between;
-			padding: 0.625em 1.25em;
+			padding: 0.625em 0.875em;
 			cursor: pointer;
 			.contributordetails-left {
 				@include flex;
 				.MuiListItemAvatar-root {
 					min-width: 40px;
-					margin-right: 5px;
+					margin-right: 3px;
 					&.owner-avatar {
 						width: 40px;
 						height: 40px;
@@ -2053,20 +2064,26 @@ body {
 
 				.contributor-name {
 					@include flex;
-					align-items: flex-start;
+					align-items: center;
 					.MuiTypography-body1 {
-						font-weight: $fontWeightBold;
+						font-weight: $fontWeightMed;
 					}
 					.MuiListItemText-secondary {
-						padding: 0 10px 0 10px;
+						padding: 0 0.625em 0 0.625em;
 						color: $color9;
 						background: $color9Light2;
 						font-size: 10px;
-						line-height: 20px;
-						font-weight: $fontWeightBold;
-						border-radius: 3px;
-						margin-left: 1.25em;
+						line-height: 16px;
+						font-weight: $fontWeightMed;
+						border-radius: 0.1875em;
+						margin-left: 0.625em;
 						letter-spacing: 0.1px;
+						@include flex;
+						align-items: center;
+						svg {
+							max-width: 10px;
+							margin-right: 3px;
+						}
 					}
 				}
 			}
@@ -2075,12 +2092,6 @@ body {
 			}
 			&:hover {
 				background-color: $color9Light2;
-			}
-			&:first-child {
-				border-radius: 6px 6px 0 0;
-			}
-			&:last-child {
-				border-radius: 0px 0px 6px 6px;
 			}
 		}
 	}
