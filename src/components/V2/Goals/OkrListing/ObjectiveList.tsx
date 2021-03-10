@@ -287,7 +287,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
 										okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-									<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
+									<OkrPopperMenu
+										okr={okr}
+										type={1}
+										t={t}
+										currentUser={currentUser}
+										handleDeleteOkr={handleDeleteOkr}
+										{...props}
+									/>
 								)}
 							</ListItem>
 						</List>
@@ -455,6 +462,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														KRType={'WithParent'}
 														handleAcceptDeclineClick={handleAcceptDeclineClick}
 														{...props}
+														currentUser={currentUser}
 													/>
 												) : (
 													<OkrPopperMenu
@@ -464,6 +472,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														t={t}
 														handleDeleteOkr={handleDeleteOkr}
 														{...props}
+														currentUser={currentUser}
 													/>
 												)}
 											</ListItem>

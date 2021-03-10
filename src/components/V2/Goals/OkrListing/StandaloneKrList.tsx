@@ -212,6 +212,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								KRType={'Standalone'}
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
 								{...props}
+								currentUser={currentUser}
 							/>
 						</ListItem>
 					</List>
