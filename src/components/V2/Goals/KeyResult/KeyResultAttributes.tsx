@@ -13,6 +13,7 @@ import {
 	TextField,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
+import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { formatDate, getFullName } from '../../../../config/utils';
@@ -603,6 +604,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		return false;
 	};
+	const getMinDate = (date: any, okrDate: any) => {
+		const datesDifferenceInDays = moment(new Date(okrDate)).isAfter(new Date(formatDate(date) || new Date()), 'days');
+		return datesDifferenceInDays ? okrDate : date;
+	};
 
 	return (
 		<Fragment>
@@ -624,15 +629,28 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='date-settings'>
 								<DatePicker
 									id={'kr-start-date'}
-									value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+									value={getMinDate(
+										keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+									)}
 									handleDateChange={(date: any) => {
 										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									name={''}
 									showLabel={false}
-									minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-									maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
+									minDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
+										)
+									}
+									maxDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
+										)
+									}
+									// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+									// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
 									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 									format='MMM d, yyyy'
@@ -654,8 +672,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									name={''}
 									showLabel={true}
-									minDate={new Date(objectiveStartDate || new Date())}
-									maxDate={new Date(objectiveEndDate || new Date())}
+									minDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
+										)
+									}
+									maxDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
+										)
+									}
 									error={''}
 									helperText={''}
 									format='MMM d, yyyy'
