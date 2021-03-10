@@ -391,8 +391,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								? krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText
 								: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
 						}
-						// error={(krAttrDateError.type === 'keyResult' && krAttrDateError?.error) || ''}
-						// helperText={(krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText) || ''}
 						rows={2}
 						label='Key Result'
 						InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
@@ -427,8 +425,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								? krAttrDateError.type === 'Date' && krAttrDateError?.helperText
 								: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
 						}
-						// error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
-						// helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 						format='MMM d, yyyy'
 						open={openCalender}
 						disableToolbar={false}
@@ -535,8 +531,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 														defaultKRDashboardDateError?.helperText) ||
 												  ''
 										}
-										// error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-										// helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();
@@ -589,8 +583,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 														defaultKRDashboardDateError?.helperText) ||
 												  ''
 										}
-										// error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-										// helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();

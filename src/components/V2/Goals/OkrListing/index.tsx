@@ -1142,7 +1142,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								} else {
 									if (validateAddContributorForm(krContributorDetailDashboard)) {
 										setKRAttrDateError(defaultKRDateError);
-										// console.log(krContributorDetailDashboard);
 										onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetailDashboard);
 									}
 								}
