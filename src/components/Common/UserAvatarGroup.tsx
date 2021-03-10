@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Avatar, Box } from '@material-ui/core';
 import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
 import { getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
+import { ContributorsListPopover } from './ContributorsListPopover';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -33,10 +34,27 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		max,
 		loginUserAvatar,
 	} = props;
-
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		//setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	return (
 		<Box className='contributors'>
-			<Box display='flex' className='contributors-avatar-group'>
+			<Box
+				display='flex'
+				className='contributors-avatar-group'
+				aria-owns={open ? 'mouse-over-popover' : undefined}
+				aria-haspopup='true'
+				onMouseOver={handleOpen}
+				//onMouseLeave={handleClose}
+			>
 				{loginUserAvatar && (
 					<Avatar
 						className='contributor-owner'
@@ -91,6 +109,13 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					<></>
 				)}
 			</Box>
+			<ContributorsListPopover
+				open={open}
+				setOpen={setOpen}
+				anchorEl={anchorEl}
+				setAnchorEl={setAnchorEl}
+				contributorDetails={contributorDetails}
+			/>
 		</Box>
 	);
 };
