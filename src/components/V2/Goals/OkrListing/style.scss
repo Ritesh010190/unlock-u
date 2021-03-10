@@ -317,6 +317,9 @@
 									width: 50.7%;
 								}
 							}
+							&:hover {
+								box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+							}
 						}
 						&:hover {
 							.card-toggle {
@@ -353,7 +356,6 @@
 					@include border-radius(6px);
 					@include transition;
 					&:hover {
-						box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 						.button-gray-border {
 							background-color: $color1 !important;
 							border-color: $color1 !important ;
