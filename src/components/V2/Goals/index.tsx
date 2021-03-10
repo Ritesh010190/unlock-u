@@ -68,6 +68,7 @@ export const Goals: React.FC<any> = (props) => {
 		id: createUUID(),
 		goalKeyId: Enums.ZERO,
 		keyDescription: '',
+		keyNotes: '',
 		score: Enums.ZERO,
 		startDate: formatDate(new Date()),
 		dueDate: formatDate(currentCycleEndDate),

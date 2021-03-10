@@ -608,5 +608,6 @@
 	"notYetAccepted": "Not yet accepted",
 	"startCurrentSameError": "Current and Target value is same",
 	"goalDueDateUpdate": "As the edited goal due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
-	"SearchEmployee":"Search Employee(s)"
+	"SearchEmployee": "Search Employee(s)",
+	"description": "Description"
 }

@@ -35,6 +35,7 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -511,7 +512,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
 		setOpenCalender(() => false);
-		//	setIsUpdated(true);
+		key === 'keyNotes' && setIsUpdated(true);
 		setKeyAttribute((attr: any) => {
 			return { ...attr, [key]: data };
 		});
@@ -621,6 +622,42 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
+							{/* <Box>
+								<TextField
+									className='add-kr'
+									label={t('keyResultTab')}
+									value={keyAttribute.keyDescription ? keyAttribute.keyDescription : keyData.keyDescription}
+									onChange={(event: any) => {
+										updateKeyAttrDetail('keyDescription', event.target.value);
+									}}
+									multiline
+									error={false}
+									helperText={''}
+									rows={2}
+									placeholder={t('TypeKeyResultName')}
+									InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
+								/>
+							</Box> */}
+							<Box>
+								<OKRTextEditor
+									className={''}
+									toolbarClassName={''}
+									editorClassName={''}
+									rootStyle={{}}
+									editorStyle={{}}
+									toolbarStyle={{}}
+									isToolbarVisible={true}
+									label={t('description')}
+									placeholder={t('objectiveDescPlaceholder')}
+									description={keyAttribute.keyNotes ? keyAttribute.keyNotes : keyData.keyNotes || ''}
+									handleEditorChange={(value: any) => {
+										updateKeyAttrDetail(
+											'keyNotes',
+											value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
+										);
+									}}
+								/>
+							</Box>
 							<Box className='date-settings'>
 								<DatePicker
 									id={'kr-start-date'}
