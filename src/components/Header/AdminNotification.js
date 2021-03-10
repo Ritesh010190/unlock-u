@@ -351,6 +351,7 @@ export default function AdminNotification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
+					setFeedback={() => {}}
 				/>
 			)}
 		</div>

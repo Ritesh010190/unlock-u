@@ -531,6 +531,7 @@ export const Goals: React.FC<any> = (props) => {
 						onClose={handleDialogClose}
 						aria-labelledby='responsive-dialog-title'
 						TransitionComponent={Slide}
+						transitionDuration={{ enter: 500, exit: 800 }}
 					>
 						<DialogContent>
 							<DialogContentText>
