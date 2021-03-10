@@ -25,6 +25,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
+	const getMinDate = (date: any) => {
+		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
+		return datesDifferenceInDays ? date : new Date();
+	};
 
 	return (
 		<Box className='okr-drawer-content'>
@@ -96,7 +100,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 							name={''}
 							showLabel={false}
-							minDate={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
+							minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
 							maxDate={new Date(currentCycleEndDate)}
 							error={goalAttrDateError?.error || ''}
 							helperText={goalAttrDateError?.helperText || ''}
