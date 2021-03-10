@@ -1,13 +1,23 @@
 import React, { Fragment, useState } from 'react';
-import { ClickAwayListener, Grow, MenuItem, MenuList, Paper, Popper } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/CommonSvg';
+import {
+	ClickAwayListener,
+	Grow,
+	ListItemIcon,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+} from '@material-ui/core';
+import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import Feedback from '../../Feedback';
 import { getUserDetails } from '../../../config/utils';
+import { AskFeedbackIcon, RequestOneOnOneIcon, ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked } = props;
+	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked, currentUser } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -15,6 +25,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
+
+	const userDetail: any = getUserDetails();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -33,13 +45,47 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
-			<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} placement='bottom-end' transition>
+			<Popper
+				className='popper-menu-list okr-list-popper-menu'
+				open={openMenu}
+				anchorEl={anchorEl}
+				placement='bottom-end'
+				transition
+			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
+									{currentUser &&
+										userDetail.employeeId !== currentUser.employeeId && [
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 5, okr, kr, goalType, goalId });
+												}}
+											>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('menuItemGiveFeedback')} />
+											</MenuItem>,
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId });
+												}}
+											>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestOnetoOne')} />
+											</MenuItem>,
+										]}
 									{!isLocked &&
+									!currentUser &&
 									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
 										? [
 												<MenuItem
@@ -50,7 +96,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													}}
 													key={'accept-okr'}
 												>
-													{t('accept')}
+													<ListItemIcon>
+														<AcceptIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('accept')} />
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}
@@ -60,7 +109,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
 													}}
 												>
-													{t('decline')}
+													<ListItemIcon>
+														<DeclineIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('decline')} />
 												</MenuItem>,
 												<MenuItem
 													key={'req-one-on-one-okr'}
@@ -70,10 +122,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
 													}}
 												>
-													{t('requestOnetoOne')}
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>,
 										  ]
-										: okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+										: !currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
 												<MenuItem
 													key={'req-feedback-okr'}
@@ -83,7 +138,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
 													}}
 												>
-													{t('requestFeedback')}
+													<ListItemIcon>
+														<AskFeedbackIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestFeedback')} />
 												</MenuItem>,
 												((goalType === 'okr' && okr.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 													<MenuItem
@@ -94,7 +152,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
 														}}
 													>
-														{t('menuItemReadFeedback')}
+														<ListItemIcon>
+															<ViewFeedback />
+														</ListItemIcon>
+														<ListItemText primary={t('menuItemReadFeedback')} />
 													</MenuItem>
 												),
 												<MenuItem
@@ -105,7 +166,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
 													}}
 												>
-													{t('requestOnetoOne')}
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>,
 												!isLocked && (
 													<MenuItem
@@ -116,11 +180,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															handleDeleteOkr(e, okr, kr, type);
 														}}
 													>
-														{t('delete')}
+														<ListItemIcon>
+															<DeleteIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
 										  ]
-										: !isLocked && (
+										: !isLocked &&
+										  !currentUser && (
 												<MenuItem
 													key={'delete-all'}
 													onClick={(e: any) => {
@@ -129,7 +197,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleDeleteOkr(e, okr, kr, type);
 													}}
 												>
-													{t('delete')}
+													<ListItemIcon>
+														<DeleteIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('delete')} />
 												</MenuItem>
 										  )}
 								</MenuList>
@@ -145,7 +216,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					objective={feedback.okr}
 					objId={feedback.goalId}
 					setFeedback={setFeedback}
-					userDetail={getUserDetails()}
+					userDetail={userDetail}
+					currentUser={currentUser}
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}

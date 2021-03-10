@@ -441,6 +441,7 @@
 	}
 }
 .popper-menu-list {
+	min-width: 13.375em;
 	.MuiPaper-elevation1 {
 		ul {
 			li {
@@ -453,6 +454,19 @@
 		width: 1.125em;
 		height: 1.125em;
 		margin-right: 0.5em;
+	}
+	&.okr-list-popper-menu {
+		.MuiListItemIcon-root {
+			min-width: 1.875em;
+		}
+		ul {
+			li {
+				svg {
+					margin-right: 1.25em;
+					margin-left: 0.1875em;
+				}
+			}
+		}
 	}
 }
 .kr-metrics-fileds {

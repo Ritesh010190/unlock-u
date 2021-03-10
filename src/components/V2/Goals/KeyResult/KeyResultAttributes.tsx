@@ -13,6 +13,7 @@ import {
 	TextField,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
+import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { formatDate, getFullName } from '../../../../config/utils';
@@ -603,6 +604,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		return false;
 	};
+	const getMinDate = (date: any) => {
+		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
+		return datesDifferenceInDays ? date : new Date();
+	};
 
 	return (
 		<Fragment>
@@ -631,8 +636,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									name={''}
 									showLabel={false}
-									minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-									maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
+									minDate={getMinDate(
+										keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate
+									)}
+									maxDate={new Date(objectiveEndDate)}
+									// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+									// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
 									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 									format='MMM d, yyyy'
