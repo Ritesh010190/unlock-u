@@ -766,9 +766,6 @@ body {
 		width: 800px;
 	}
 	.okr-drawer-area {
-		background-image: url(../images/feedback-bg1.svg);
-		background-repeat: repeat-x;
-		background-position: center bottom;
 		.drawer-head {
 			@include flex;
 			align-items: center;

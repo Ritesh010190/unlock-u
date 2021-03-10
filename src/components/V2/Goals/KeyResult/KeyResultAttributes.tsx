@@ -846,6 +846,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<AddContributorDetail
 											{...props}
 											t={props.t}
+											type={2}
 											keyData={keyData}
 											keyAttribute={keyAttribute}
 											durationCycleDetail={durationCycleDetail}

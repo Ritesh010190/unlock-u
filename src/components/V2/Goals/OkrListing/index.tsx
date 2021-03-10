@@ -28,6 +28,7 @@ import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
 import './style.scss';
 import { CommonMessages } from '../CommonMessages';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1081,6 +1082,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<Box className='okr-drawer-content-inner'>
 							<AddContributorDetail
 								{...props}
+								type={1}
 								onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
 								onSaveContributorDetailClick={onSaveContributorDetailClick}
 								selectedContributorDetails={selectedContributorDetails}
@@ -1098,6 +1100,15 @@ export const OkrListing: React.FC<any> = (props) => {
 								}
 							/>
 						</Box>
+					</Box>
+					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={props.onHandleCancelClick} />
+						<OKRButton
+							disabled={false}
+							className='button-blue-filled'
+							text={t('addBtn')}
+							handleClick={props.onHandleSaveClick}
+						/>
 					</Box>
 				</OKRDrawer>
 			) : (
