@@ -38,7 +38,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
-		//setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
 	const handleClose = () => {
@@ -108,15 +107,15 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				) : (
 					<></>
 				)}
+				<ContributorsListPopover
+					open={open}
+					setOpen={setOpen}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					contributorDetails={contributorDetails}
+					loginUserAvatar={loginUserAvatar}
+				/>
 			</Box>
-			<ContributorsListPopover
-				open={open}
-				setOpen={setOpen}
-				anchorEl={anchorEl}
-				setAnchorEl={setAnchorEl}
-				contributorDetails={contributorDetails}
-				loginUserAvatar={loginUserAvatar}
-			/>
 		</Box>
 	);
 };

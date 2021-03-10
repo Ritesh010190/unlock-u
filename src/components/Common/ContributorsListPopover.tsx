@@ -36,14 +36,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	console.log(loginUserAvatar);
 	return (
 		<Popper className='contributor-details-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
-			<MenuList className='' autoFocusItem={open} onKeyDown={handleListKeyDown}>
-				<MenuItem>
+			<ClickAwayListener onClickAway={handleClose}>
+				<Box className='' onKeyDown={handleListKeyDown}>
 					{contributorDetails && loginUserAvatar ? (
-						<List className='contributor-details-list'>
-							<ListItem>
+						<MenuList className='contributor-details-list'>
+							<MenuItem>
 								<Box className='contributordetails-left'>
 									<ListItemAvatar className=''>
 										<Avatar
@@ -78,19 +77,23 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									<Typography variant='body2'>20%</Typography>
 									<Typography variant='body2'>2 days ago</Typography>
 								</Box>
-							</ListItem>
+							</MenuItem>
 
 							{contributorDetails.map(
 								(item: ContributorDetailsProps) =>
 									item &&
 									item.employeeId && (
-										<ListItem>
+										<MenuItem>
 											<Box className='contributordetails-left'>
-												<ListItemAvatar className=''>
+												<ListItemAvatar>
 													{item.imagePath ? (
-														<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
+														<Avatar
+															className='avatar-default'
+															alt={`${item.firstName} ${item.lastName}`}
+															src={item.imagePath}
+														/>
 													) : (
-														<Avatar>
+														<Avatar className='avatar-default'>
 															{getUserName({
 																firstName: item.firstName || '',
 																lastName: item.lastName || '',
@@ -112,15 +115,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												<Typography variant='body2'>20%</Typography>
 												<Typography variant='body2'>2 days ago</Typography>
 											</Box>
-										</ListItem>
+										</MenuItem>
 									)
 							)}
-						</List>
+						</MenuList>
 					) : (
 						<Typography></Typography>
 					)}
-				</MenuItem>
-			</MenuList>
+				</Box>
+			</ClickAwayListener>
 		</Popper>
 	);
 };
