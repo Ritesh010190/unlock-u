@@ -762,6 +762,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setAddContributorAnchorEl(null);
 					setAddContributorOpen(false);
 					setOpenAddContributorDrawer(true);
+					setKRAttrDateError(defaultKRDateError);
 				} else {
 					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 						variant: 'info',
@@ -786,6 +787,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 'close') {
+			setKRAttrDateError(defaultKRDateError);
 			setOpenAddContributorDrawer(false);
 		}
 	};
@@ -823,6 +825,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
+				setKRAttrDateError(defaultKRDateError);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
 				props.fetchOkr();
 			}
