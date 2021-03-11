@@ -12,6 +12,7 @@ import { OkrPopperMenu } from '../OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
+import { OkrDescriptionPopover } from './OkrDescriptionPopover';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -180,6 +181,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Tooltip title={okr.objectiveName} arrow>
 													<Typography variant='h4'>{okr.objectiveName}</Typography>
 												</Tooltip>
+												<OkrDescriptionPopover />
 											</Box>
 										) : (
 											<Fragment>
