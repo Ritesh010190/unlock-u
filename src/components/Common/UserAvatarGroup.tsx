@@ -36,7 +36,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 
 	return (
 		<Box className='contributors'>
-			<Box display='flex' className='contributors-avatar-group'>
+			<Box className='contributors-avatar-group'>
 				{loginUserAvatar && (
 					<Avatar
 						className='contributor-owner'
@@ -91,6 +91,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					<></>
 				)}
 			</Box>
+			<Box className='contributor-avatar-group-details'></Box>
 		</Box>
 	);
 };
