@@ -643,15 +643,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
 								/>
 							</Box> */}
-							<Box>
+							<Box className='obj-desc'>
 								<OKRTextEditor
-									className={''}
-									toolbarClassName={''}
-									editorClassName={''}
+									className={'text-editor'}
+									toolbarClassName={'text-editor-toolbar'}
+									editorClassName={'text-editor-textarea'}
 									rootStyle={{}}
 									editorStyle={{}}
 									toolbarStyle={{}}
-									isToolbarVisible={true}
+									isToolbarVisible={false}
 									label={t('description')}
 									placeholder={t('objectiveDescPlaceholder')}
 									description={keyAttribute.keyNotes ? keyAttribute.keyNotes : keyData.keyNotes || ''}

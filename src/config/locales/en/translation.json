@@ -291,7 +291,7 @@
 	"objectiveRequired": "Please enter Objective Name",
 	"objectiveMaxLengthMsg": "Objective Name should be less than 250 characters",
 	"objectiveDescLabel": "Objective Description",
-	"objectiveDescPlaceholder": "Type your description here",
+	"objectiveDescPlaceholder": "Add description and external links here...",
 	"objectiveCycleLabel": "Objective Cycle",
 	"atLeast1KrMsg": "You need to add at least 1 key result",
 	"krEndDateLessMsg": "Since the Objective end date is lesser than your key result’s date , the due date of the key result(s) shall be updated accordingly. Do you wish to continue?",

@@ -62,13 +62,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					<Box className='obj-desc'>
 						<OKRTextEditor
-							className={''}
-							toolbarClassName={''}
-							editorClassName={''}
+							className={'text-editor'}
+							toolbarClassName={'text-editor-toolbar'}
+							editorClassName={'text-editor-textarea'}
 							rootStyle={{}}
 							editorStyle={{}}
 							toolbarStyle={{}}
-							isToolbarVisible={true}
+							isToolbarVisible={false}
 							label={t('description')}
 							placeholder={t('objectiveDescPlaceholder')}
 							description={
