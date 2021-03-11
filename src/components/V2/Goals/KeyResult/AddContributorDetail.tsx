@@ -21,6 +21,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		getCurrencyIcon,
 		objectiveDetail,
 		t,
+		type,
+		setKRContributorDetailDashboard,
+		krContributorDetailDashboard,
+		defaultKRDashboardDateError,
 	} = props;
 
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
@@ -29,7 +33,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
 	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(selectedContributorDetails);
 	const [contributorDetail, setContributorDetail] = useState<any>([]);
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	useEffect(() => {
@@ -39,16 +42,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		let myObj = {
 			keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
 			objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
-			startDate: getDateDifference(keyData.startDate || selectedContributorDetails?.startDate, 'startDate'),
-			dueDate: getDateDifference(keyData.dueDate || selectedContributorDetails?.endDate, 'dueDate'),
+			startDate: getDateDifference(keyData?.startDate || selectedContributorDetails?.startDate, 'startDate'),
+			dueDate: getDateDifference(keyData?.dueDate || selectedContributorDetails?.endDate, 'dueDate'),
 		};
 		if (keyData) {
 			myObj = {
 				...myObj,
 				keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
 				objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
-				startDate: getDateDifference(keyData.startDate, 'startDate'),
-				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
+				startDate: getDateDifference(keyData?.startDate, 'startDate'),
+				dueDate: getDateDifference(keyData?.dueDate, 'dueDate'),
 			};
 		}
 		if (startDate) {
@@ -85,6 +88,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 		});
+		type === 1 &&
+			setKRContributorDetailDashboard({
+				...contributorDefaultData,
+				...myObj,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
 		contributorDefaultData.assignmentTypeId === Enums.TWO
 			? setIsWithParentObjective(true)
 			: setIsWithParentObjective(false);
@@ -235,6 +245,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			...krContributorDetail,
 			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 		});
+		type === 1 &&
+			setKRContributorDetailDashboard({
+				...krContributorDetailDashboard,
+				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+			});
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =
@@ -272,23 +287,25 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
-				<Box className='kr-contributor-people'>
-					<UserAvatarGroup
-						contributorDetails={contributorDetail}
-						avatarClassName='contributor-people-img'
-						isButtonVisible={false}
-						isButtonDisable={true}
-						avatarGroupClassName='contributor-user-avatar'
-					/>
-					{contributorDetail && contributorDetail.length ? (
-						<Box className='contributor-people-info'>
-							<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
-							<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
-						</Box>
-					) : (
-						<> </>
-					)}
-				</Box>
+				{type === 2 && (
+					<Box className='kr-contributor-people'>
+						<UserAvatarGroup
+							contributorDetails={contributorDetail}
+							avatarClassName='contributor-people-img'
+							isButtonVisible={false}
+							isButtonDisable={true}
+							avatarGroupClassName='contributor-user-avatar'
+						/>
+						{contributorDetail && contributorDetail.length ? (
+							<Box className='contributor-people-info'>
+								<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
+								<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
+							</Box>
+						) : (
+							<> </>
+						)}
+					</Box>
+				)}
 				<Box className='kr-field-row kr-assign-type'>
 					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 					{krAssignmentTypes && krAssignmentTypes.length ? (
@@ -321,11 +338,25 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							onChange={(event: any) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
+								type === 1 &&
+									setKRContributorDetailDashboard({
+										...krContributorDetailDashboard,
+										objectiveName: value,
+									});
 								setKRAttrDateError(defaultKRDateError);
 							}}
 							multiline
-							error={(krAttrDateError.type === 'objectiveName' && krAttrDateError?.error) || ''}
-							helperText={(krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText) || ''}
+							error={
+								type === 2
+									? krAttrDateError.type === 'objectiveName' && krAttrDateError?.error
+									: (defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
+							}
+							helperText={
+								type === 2
+									? krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText
+									: (defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText) ||
+									  ''
+							}
 							rows={2}
 							label='Objective'
 							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
@@ -343,10 +374,23 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							const { value } = event.target;
 							setKRContributorDetail({ ...krContributorDetail, keyResult: value });
 							setKRAttrDateError(defaultKRDateError);
+							type === 1 &&
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									keyResult: value,
+								});
 						}}
 						multiline
-						error={(krAttrDateError.type === 'keyResult' && krAttrDateError?.error) || ''}
-						helperText={(krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText) || ''}
+						error={
+							type === 2
+								? krAttrDateError.type === 'keyResult' && krAttrDateError?.error
+								: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''
+						}
+						helperText={
+							type === 2
+								? krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText
+								: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
+						}
 						rows={2}
 						label='Key Result'
 						InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
@@ -361,13 +405,26 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							setOpenCalender(false);
 							setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
 							setKRAttrDateError(defaultKRDateError);
+							type === 1 &&
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									startDate: formatDate(new Date(date)),
+								});
 						}}
 						name={''}
 						showLabel={false}
-						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
-						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
-						error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
-						helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
+						minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
+						error={
+							type === 2
+								? krAttrDateError.type === 'Date' && krAttrDateError?.error
+								: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''
+						}
+						helperText={
+							type === 2
+								? krAttrDateError.type === 'Date' && krAttrDateError?.helperText
+								: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
+						}
 						format='MMM d, yyyy'
 						open={openCalender}
 						disableToolbar={false}
@@ -378,6 +435,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								...krContributorDetail,
 								startDate: formatDate(new Date(details.endOfMonthDate)),
 							});
+							type === 1 &&
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									startDate: formatDate(new Date(details.endOfMonthDate)),
+								});
 							setKRAttrDateError(defaultKRDateError);
 						}}
 						module='key-attribute'
@@ -389,11 +451,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
 							setOpenCalender(false);
 							setKRAttrDateError(defaultKRDateError);
+							type === 1 &&
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									dueDate: formatDate(new Date(date)),
+								});
 						}}
 						name={''}
 						showLabel={true}
-						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
-						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
+						minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 						error={''}
 						helperText={''}
 						format='MMM d, yyyy'
@@ -407,6 +474,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							});
 							setOpenCalender(false);
 							setKRAttrDateError(defaultKRDateError);
+							type === 1 &&
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									dueDate: formatDate(new Date(details.endOfMonthDate)),
+								});
 						}}
 						module='key-attribute'
 					/>
@@ -446,13 +518,29 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										label={t('current')}
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
-										error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-										helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
+										error={
+											type === 2
+												? krAttrDateError.type === 'startValue' && krAttrDateError?.error
+												: (defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) ||
+												  ''
+										}
+										helperText={
+											type === 2
+												? krAttrDateError.type === 'startValue' && krAttrDateError?.helperText
+												: (defaultKRDashboardDateError.type === 'startValue' &&
+														defaultKRDashboardDateError?.helperText) ||
+												  ''
+										}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();
 											const { value } = event?.target;
 											setKRContributorDetail({ ...krContributorDetail, startValue: checkNumber(value) });
+											type === 1 &&
+												setKRContributorDetailDashboard({
+													...krContributorDetailDashboard,
+													startValue: checkNumber(value),
+												});
 										}}
 										InputLabelProps={{
 											shrink: true,
@@ -482,14 +570,30 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										label={'Target'}
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
-										error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-										helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
+										error={
+											type === 2
+												? krAttrDateError.type === 'targetValue' && krAttrDateError?.error
+												: (defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.error) ||
+												  ''
+										}
+										helperText={
+											type === 2
+												? krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText
+												: (defaultKRDashboardDateError.type === 'targetValue' &&
+														defaultKRDashboardDateError?.helperText) ||
+												  ''
+										}
 										onChange={(event: any) => {
 											event.preventDefault();
 											event.stopPropagation();
 											const { value } = event?.target;
 											setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
 											setKRAttrDateError(defaultKRDateError);
+											type === 1 &&
+												setKRContributorDetailDashboard({
+													...krContributorDetailDashboard,
+													targetValue: checkNumber(value),
+												});
 										}}
 										InputLabelProps={{
 											shrink: true,
@@ -521,6 +625,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						onChange={(event: any) => {
 							const { value } = event.target;
 							setKRContributorDetail({ ...krContributorDetail, message: value });
+							type === 1 &&
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									message: value,
+								});
 						}}
 						multiline
 						rows={2}
@@ -529,10 +638,17 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					/>
 				</Box>
 			</form>
-			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-				<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-				<OKRButton disabled={false} className='button-blue-filled' text={t('addBtn')} handleClick={onHandleSaveClick} />
-			</Box>
+			{type === 2 && (
+				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+					<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+					<OKRButton
+						disabled={false}
+						className='button-blue-filled'
+						text={t('addBtn')}
+						handleClick={onHandleSaveClick}
+					/>
+				</Box>
+			)}
 		</Box>
 	);
 };
