@@ -13,7 +13,7 @@ import {
 	Popper,
 	Typography,
 } from '@material-ui/core';
-import { getUserName } from '../../config/utils';
+import { getTime, getUserName } from '../../config/utils';
 import { LinkIcon } from '../../config/svg/CommonSvg';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -22,6 +22,8 @@ interface ContributorDetailsProps {
 	imagePath?: string;
 	fullName?: String;
 	designation?: String;
+	contributorsContribution?: String | Number;
+	updatedOn?: any;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -106,14 +108,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<ListItemText
 														className='contributor-name'
 														primary={`${item.firstName} ${item.lastName}`}
-														secondary={'Owner'}
+														secondary={`${item.employeeId === loginUserAvatar.employeeId ? 'Owner' : ''}`}
 													/>
 													<Typography variant='body2'>{item.designation ? item.designation : ''}</Typography>
 												</Box>
 											</Box>
 											<Box className='contributordetails-right'>
-												<Typography variant='body2'>20%</Typography>
-												<Typography variant='body2'>2 days ago</Typography>
+												<Typography variant='body2'>{item.contributorsContribution}%</Typography>
+												<Typography variant='body2'>{getTime(item.updatedOn)}</Typography>
 											</Box>
 										</MenuItem>
 									)
