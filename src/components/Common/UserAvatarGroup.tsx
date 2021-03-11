@@ -22,6 +22,7 @@ interface UserAvatarGroupProps {
 	isButtonDisable?: boolean;
 	max?: number;
 	loginUserAvatar?: any;
+	currentUser?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -33,6 +34,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		isButtonDisable,
 		max,
 		loginUserAvatar,
+		currentUser,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -96,7 +98,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						</Avatar>
 					)
 				)}
-				{isButtonVisible ? (
+				{isButtonVisible && !currentUser ? (
 					<OKRButton
 						className='add-btn2'
 						icon={<AddIconSvg />}
