@@ -11,19 +11,23 @@ export const OkrDescriptionPopover: React.FC<any> = (props) => {
 	};
 
 	const open = Boolean(anchorEl);
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
 
 	return (
 		<Fragment>
 			<div className='okr-description'>
 				<OKRButton className='description-arrow' icon={<BackArrow />} handleClick={handleClick}></OKRButton>
 				<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-					<div className='textarea-expand'>
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-						industry's standard dummy text ever since the 1500s
-						<a href='#'>test</a>
-					</div>
+					<ClickAwayListener onClickAway={handleClose}>
+						<div className='textarea-expand'>
+							Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+							industry's standard dummy text ever since the 1500s
+							<a href='#'>test</a>
+						</div>
+					</ClickAwayListener>
 				</Popper>
-				{/*open ? <div className='drop-down'>Click me, I will stay visible until you click outside.</div> : null*/}
 			</div>
 		</Fragment>
 	);

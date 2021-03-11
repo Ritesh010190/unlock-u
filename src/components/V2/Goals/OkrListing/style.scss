@@ -1515,5 +1515,8 @@
 		width: 400px;
 		height: 100px;
 		@include custom-scrollbar;
+		a {
+			color: $color1;
+		}
 	}
 }
