@@ -52,6 +52,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
+	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -140,8 +141,9 @@ export const Goals: React.FC<any> = (props) => {
 				}
 			}
 
-			if (currentUser) {
+			if (currentUser && !alreadyShown) {
 				setOpenDialog(true);
+				setAlreadyShown(true);
 				setTimeout(() => {
 					setOpenDialog(false);
 				}, 3000);
