@@ -18,16 +18,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
 		setOpenDrawer,
 		handleListAction,
 		showGoalAndKrAttribute,
 		showEditLoader,
-		currentCycleEndDate,
 		showAddToObjective,
 		handleDeleteOkr,
 		updateTextValue,
@@ -36,6 +30,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		isLocked,
 		t,
 		updateProgress,
+		handleAddUserClick,
 		currentUser,
 	} = props;
 
@@ -157,7 +152,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
-								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? false : false}
+								isButtonVisible={!isLocked && okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								handleAddUserClick={(event: any) => handleAddUserClick(event, null, okr)}
 								max={3}
 								loginUserAvatar={okr}
 							/>
