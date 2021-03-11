@@ -896,6 +896,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				startValue: contributorDetail.startValue,
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
+				ObjectiveCycleId: currentCycleId,
 			};
 
 			const response = await props.becomeContributor(krDetails);
