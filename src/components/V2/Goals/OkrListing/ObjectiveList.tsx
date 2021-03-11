@@ -181,7 +181,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Tooltip title={okr.objectiveName} arrow>
 													<Typography variant='h4'>{okr.objectiveName}</Typography>
 												</Tooltip>
-												<OkrDescriptionPopover />
+												{okr.objectiveDescription && <OkrDescriptionPopover description={okr.objectiveDescription} />}
 											</Box>
 										) : (
 											<Fragment>
@@ -318,6 +318,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<Tooltip title={kr.keyDescription} arrow>
 																	<Typography variant='h4'>{kr.keyDescription}</Typography>
 																</Tooltip>
+																{kr.keyNotes && <OkrDescriptionPopover description={kr.keyNotes} />}
 															</Box>
 														) : (
 															<OkrTextEdit
