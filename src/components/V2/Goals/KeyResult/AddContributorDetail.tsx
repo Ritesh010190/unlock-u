@@ -1,13 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import { Box, FormLabel, InputAdornment, TextField, ButtonGroup, Typography } from '@material-ui/core';
+import {
+	Box,
+	FormLabel,
+	InputAdornment,
+	TextField,
+	ButtonGroup,
+	Typography,
+	List,
+	ListItem,
+	ListItemAvatar,
+	MenuItem,
+	Menu,
+	MenuList,
+} from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
-import { formatDate } from '../../../../config/utils';
+import { formatDate, getMonthDate, getUserDetails } from '../../../../config/utils';
 import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { clone } from 'lodash';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -15,6 +30,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		durationCycleDetail,
 		onHandleCancelClick,
 		onSaveContributorDetailClick,
+		onSaveBecomeContributorClick,
 		selectedContributorDetails,
 		okrMasterData,
 		keyAttribute,
@@ -34,6 +50,33 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(selectedContributorDetails);
 	const [contributorDetail, setContributorDetail] = useState<any>([]);
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [goalList, setGoalList] = useState<any>([]);
+
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const userDetail: any = getUserDetails();
+
+	useEffect(() => {
+		fetchOkrForCurrentUser();
+	}, [cycleId]);
+	const fetchOkrForCurrentUser = async () => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		const response = await props.fetchObjectiveList(data);
+		if (response && response.data.isSuccess) {
+			const goals = response.data?.entity?.myGoalOkrResponses;
+			const filteredGoal = goals.filter(
+				(goal: any) =>
+					(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
+					goal.assignmentTypeId !== 1
+			);
+			setGoalList(filteredGoal);
+		} else {
+			setGoalList([]);
+		}
+	};
 
 	useEffect(() => {
 		const { startDate, dueDate, metricId } = keyAttribute;
@@ -207,9 +250,55 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		} else {
 			if (validateAddContributorForm(krContributorDetail)) {
 				setKRAttrDateError(defaultKRDateError);
-				onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+				if (type === 3) {
+					onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetail);
+				} else {
+					onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+				}
 			}
 		}
+	};
+	const handleClickListItem = (event: any) => {
+		setAnchorEl(event.currentTarget);
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
+	const handleMenuItemClick = (event: any, selectedGoal: any) => {
+		if (selectedGoalData && selectedGoalData?.goalObjectiveId === selectedGoal?.goalObjectiveId) {
+			setSelectedGoalData(null);
+			setContributorDetail({
+				...contributorDetail,
+				objectiveName: '',
+				goalObjectiveId: Enums.ZERO,
+				assignmentTypeId: Enums.ONE,
+			});
+			if (type === 3) {
+				setKRContributorDetail({
+					...krContributorDetail,
+					objectiveName: '',
+					goalObjectiveId: Enums.ZERO,
+					assignmentTypeId: Enums.ONE,
+				});
+			}
+		} else {
+			setContributorDetail({
+				...contributorDetail,
+				objectiveName: selectedGoal?.objectiveName || '',
+				goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
+				assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+			});
+			setSelectedGoalData(selectedGoal);
+			if (type === 3) {
+				setKRContributorDetail({
+					...krContributorDetail,
+					objectiveName: selectedGoal?.objectiveName || '',
+					goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
+					assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+				});
+			}
+		}
+		setAnchorEl(null);
 	};
 
 	const { metricMasters } = okrMasterData;
@@ -347,12 +436,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							}}
 							multiline
 							error={
-								type === 2
+								type === 2 || type === 3
 									? krAttrDateError.type === 'objectiveName' && krAttrDateError?.error
 									: (defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
 							}
 							helperText={
-								type === 2
+								type === 2 || type === 3
 									? krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText
 									: (defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText) ||
 									  ''
@@ -382,12 +471,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						}}
 						multiline
 						error={
-							type === 2
+							type === 2 || type === 3
 								? krAttrDateError.type === 'keyResult' && krAttrDateError?.error
 								: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''
 						}
 						helperText={
-							type === 2
+							type === 2 || type === 3
 								? krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText
 								: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
 						}
@@ -416,12 +505,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
 						maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 						error={
-							type === 2
+							type === 2 || type === 3
 								? krAttrDateError.type === 'Date' && krAttrDateError?.error
 								: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''
 						}
 						helperText={
-							type === 2
+							type === 2 || type === 3
 								? krAttrDateError.type === 'Date' && krAttrDateError?.helperText
 								: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
 						}
@@ -519,13 +608,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
 										error={
-											type === 2
+											type === 2 || type === 3
 												? krAttrDateError.type === 'startValue' && krAttrDateError?.error
 												: (defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) ||
 												  ''
 										}
 										helperText={
-											type === 2
+											type === 2 || type === 3
 												? krAttrDateError.type === 'startValue' && krAttrDateError?.helperText
 												: (defaultKRDashboardDateError.type === 'startValue' &&
 														defaultKRDashboardDateError?.helperText) ||
@@ -571,13 +660,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 										fullWidth
 										error={
-											type === 2
+											type === 2 || type === 3
 												? krAttrDateError.type === 'targetValue' && krAttrDateError?.error
 												: (defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.error) ||
 												  ''
 										}
 										helperText={
-											type === 2
+											type === 2 || type === 3
 												? krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText
 												: (defaultKRDashboardDateError.type === 'targetValue' &&
 														defaultKRDashboardDateError?.helperText) ||
@@ -637,8 +726,110 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 					/>
 				</Box>
+
+				{type === 3 && (
+					<Box className='kr-field-row add-objective-dropdown'>
+						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
+						<List
+							component='ul'
+							aria-label='Device settings'
+							className='add-objective-select'
+							onClick={handleClickListItem}
+						>
+							{selectedGoalData === null ? (
+								<ListItem className='choose-txt'>
+									<Typography variant='body1'>{'Choose an Objective to add this Key Result...'}</Typography>
+								</ListItem>
+							) : (
+								<ListItem aria-haspopup='true' className='add-objective-select-list'>
+									<Box className='kr-add-objective-left'>
+										<Box className='obj-head-title'>
+											<Typography variant='h4'>{selectedGoalData?.objectiveName || ''}</Typography>
+										</Box>
+										<Box className='kr-short-info'>
+											<OKRButton
+												className='btn-grey-border'
+												text={`${
+													selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
+												} Key Result`}
+											/>
+											<Typography variant='body2'>
+												{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
+											</Typography>
+										</Box>
+									</Box>
+									<Box className='kr-add-objective-right'>
+										<ListItemAvatar>
+											<UserAvatarGroup
+												contributorDetails={
+													selectedGoalData.contributors && selectedGoalData.contributors.length
+														? selectedGoalData.contributors.filter(
+																(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
+														  )
+														: []
+												}
+												avatarClassName='contributor-people-img'
+												isButtonVisible={false}
+												isButtonDisable={true}
+												avatarGroupClassName='contributor-user-avatar'
+												loginUserAvatar={selectedGoalData}
+												max={3}
+											/>
+										</ListItemAvatar>
+									</Box>
+								</ListItem>
+							)}
+						</List>
+						<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+							<MenuItem className='kr-add-objective kr-add-existing-objective'>
+								<MenuList className='kr-add-objective-wrap-list'>
+									{goalList &&
+										goalList.map((item: any, index: any) => (
+											<MenuItem
+												className=''
+												key={item}
+												selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
+												onClick={(event: any) => handleMenuItemClick(event, item)}
+											>
+												<Box className='kr-add-objective-left'>
+													<Box className='obj-head-title'>
+														<Typography variant='h4'>{item.objectiveName}</Typography>
+													</Box>
+													<Box className='kr-short-info'>
+														<OKRButton
+															className='btn-grey-border'
+															text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+														/>
+														<Typography variant='body2'>
+															{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
+														</Typography>
+													</Box>
+												</Box>
+												<Box className='kr-add-objective-right'>
+													<ListItemAvatar>
+														<UserAvatarGroup
+															contributorDetails={item.contributors}
+															avatarClassName='contributor-people-img'
+															isButtonVisible={false}
+															isButtonDisable={true}
+															avatarGroupClassName='contributor-user-avatar'
+															loginUserAvatar={item}
+															max={3}
+														/>
+													</ListItemAvatar>
+												</Box>
+											</MenuItem>
+										))}
+								</MenuList>
+							</MenuItem>
+						</Menu>
+						<Typography variant='body1' className='add-objective-short-des'>
+							If you are not sure leave it as is.
+						</Typography>
+					</Box>
+				)}
 			</form>
-			{type === 2 && (
+			{(type === 2 || type === 3) && (
 				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 					<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 					<OKRButton
