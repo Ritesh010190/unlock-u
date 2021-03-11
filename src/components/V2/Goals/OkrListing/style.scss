@@ -1531,6 +1531,7 @@
 
 		a {
 			color: $color1;
+			text-decoration: underline;
 		}
 		&::after {
 			content: '';
