@@ -159,6 +159,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								max={3}
 								loginUserAvatar={okr}
 								currentUser={currentUser}
+								type={'kr'}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>

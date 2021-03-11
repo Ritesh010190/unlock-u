@@ -11,8 +11,8 @@ interface ContributorDetailsProps {
 	lastName?: String;
 	imagePath?: string;
 	fullName?: String;
+	isSource?: boolean;
 }
-type type = 'okr';
 interface UserAvatarGroupProps {
 	contributorDetails?: Array<ContributorDetailsProps>;
 	handleAddUserClick?: (event: any) => void;
@@ -24,7 +24,6 @@ interface UserAvatarGroupProps {
 	max?: number;
 	loginUserAvatar?: any;
 	currentUser?: any;
-	isSource?: boolean;
 	type?: any;
 }
 
@@ -42,6 +41,10 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+
+	const goalType = type || 'okr';
+	const sourceContributor = contributorDetails && contributorDetails.filter((item) => item.isSource);
+
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
@@ -60,7 +63,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={handleOpen}
 				onMouseLeave={handleClose}
 			>
-				{loginUserAvatar && Boolean(type) && type !== 'kr' && (
+				{loginUserAvatar && goalType !== 'kr' && (
 					<Avatar
 						className='contributor-owner'
 						key={`user-icon-${loginUserAvatar.employeeId}`}
@@ -74,11 +77,28 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						})}
 					</Avatar>
 				)}
+				{sourceContributor &&
+					sourceContributor.map((item: any) => (
+						<Avatar
+							className='contributor-owner'
+							key={`user-icon-${item.employeeId}`}
+							alt={`${item.firstName} ${item.lastName}`}
+							src={item.imagePath || ''}
+						>
+							{getUserName({
+								firstName: item.firstName || '',
+								lastName: item.lastName || '',
+								fullName: item.fullName || '',
+							})}
+						</Avatar>
+					))}
+
 				{contributorDetails && contributorDetails.length ? (
 					<AvatarGroup max={max || 10} className='contributor-list'>
 						{contributorDetails.map(
 							(item: ContributorDetailsProps) =>
 								item &&
+								!item.isSource &&
 								item.employeeId && (
 									<Avatar
 										className={avatarClassName}
