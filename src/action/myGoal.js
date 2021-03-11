@@ -25,6 +25,7 @@ import {
 	updateKrAttributesApi,
 	acceptKrApi,
 	updateKrProgressValueApi,
+	becomeContributorApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -435,5 +436,17 @@ export const acceptKr = (data) => {
 export const updateKrProgressValue = (data) => {
 	return () => {
 		return updateKrProgressValueApi(data);
+	};
+};
+
+export const becomeContributor = (data) => {
+	return () => {
+		return becomeContributorApi(data);
+	};
+};
+
+export const fetchObjectiveList = (data) => {
+	return () => {
+		return getObjectiveListApi(data);
 	};
 };
