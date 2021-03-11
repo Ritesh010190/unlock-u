@@ -403,6 +403,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<UserAvatarGroup
+													type='kr'
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter((itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED)

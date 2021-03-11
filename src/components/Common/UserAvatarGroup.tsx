@@ -12,6 +12,7 @@ interface ContributorDetailsProps {
 	imagePath?: string;
 	fullName?: String;
 }
+type type = 'okr';
 interface UserAvatarGroupProps {
 	contributorDetails?: Array<ContributorDetailsProps>;
 	handleAddUserClick?: (event: any) => void;
@@ -23,6 +24,8 @@ interface UserAvatarGroupProps {
 	max?: number;
 	loginUserAvatar?: any;
 	currentUser?: any;
+	isSource?: boolean;
+	type?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -35,6 +38,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		max,
 		loginUserAvatar,
 		currentUser,
+		type,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -56,7 +60,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={handleOpen}
 				onMouseLeave={handleClose}
 			>
-				{loginUserAvatar && (
+				{loginUserAvatar && Boolean(type) && type !== 'kr' && (
 					<Avatar
 						className='contributor-owner'
 						key={`user-icon-${loginUserAvatar.employeeId}`}

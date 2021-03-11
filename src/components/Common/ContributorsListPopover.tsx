@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import {
 	Avatar,
 	Box,
@@ -24,6 +24,7 @@ interface ContributorDetailsProps {
 	designation?: String;
 	contributorsContribution?: String | Number;
 	updatedOn?: any;
+	isSource?: boolean;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -38,49 +39,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
+	console.log(contributorDetails);
 	return (
 		<Popper className='contributor-details-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='' onKeyDown={handleListKeyDown}>
-					{contributorDetails && loginUserAvatar ? (
+					{contributorDetails ? (
 						<MenuList className='contributor-details-list'>
-							<MenuItem>
-								<Box className='contributordetails-left'>
-									<ListItemAvatar className=''>
-										<Avatar
-											className='contributor-owner'
-											key={`user-icon-${loginUserAvatar.employeeId}`}
-											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-											src={loginUserAvatar.imagePath || ''}
-										>
-											{getUserName({
-												firstName: loginUserAvatar.firstName || '',
-												lastName: loginUserAvatar.lastName || '',
-												fullName: loginUserAvatar.fullName || '',
-											})}
-										</Avatar>
-									</ListItemAvatar>
-									<Box>
-										<ListItemText
-											className='contributor-name'
-											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-											secondary={
-												<Fragment>
-													<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
-												</Fragment>
-											}
-										/>
-										<Typography variant='body2'>
-											{loginUserAvatar.designation ? loginUserAvatar.designation : ''}
-										</Typography>
-									</Box>
-								</Box>
-								<Box className='contributordetails-right'>
-									<Typography variant='body2'>20%</Typography>
-									<Typography variant='body2'>2 days ago</Typography>
-								</Box>
-							</MenuItem>
-
 							{contributorDetails.map(
 								(item: ContributorDetailsProps) =>
 									item &&
