@@ -13,7 +13,7 @@ import {
 	Popper,
 	Typography,
 } from '@material-ui/core';
-import { getTime, getUserName } from '../../config/utils';
+import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
 import { LinkIcon } from '../../config/svg/CommonSvg';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -39,20 +39,86 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	console.log(contributorDetails);
+	const loggedInUserDetail = getUserDetails();
+
+	const getScoreDetails = (kr: any, type: string = 'other') => {
+		const { color } = getOkrProgressDetails({
+			value: kr.contributorsContribution,
+			dueDate: kr.dueDate,
+		});
+		return (
+			<Box className='contributordetails-right'>
+				{loggedInUserDetail.employeeId === kr.employeeId && type === 'source' ? (
+					<></>
+				) : (
+					<Fragment>
+						<Typography variant='body2' style={{ color }}>
+							{kr.contributorsContribution}%
+						</Typography>
+						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+					</Fragment>
+				)}
+			</Box>
+		);
+	};
+
 	return (
 		<Popper className='contributor-details-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='' onKeyDown={handleListKeyDown}>
-					{contributorDetails ? (
-						<MenuList className='contributor-details-list'>
-							{contributorDetails.map(
+					<MenuList className='contributor-details-list'>
+						{loginUserAvatar && (
+							<MenuItem>
+								<Box className='contributordetails-left'>
+									<ListItemAvatar>
+										{loginUserAvatar.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+												src={loginUserAvatar.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: loginUserAvatar.firstName || '',
+													lastName: loginUserAvatar.lastName || '',
+													fullName: loginUserAvatar.fullName || '',
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<Box>
+										<ListItemText
+											className='contributor-name'
+											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+											secondary={
+												loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
+													'Owner'
+												) : (
+													<Fragment>
+														<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+													</Fragment>
+												)
+											}
+										/>
+										<Typography variant='body2'>
+											{loginUserAvatar.designation ? loginUserAvatar.designation : ''}
+										</Typography>
+									</Box>
+								</Box>
+								{getScoreDetails(loginUserAvatar, 'source')}
+							</MenuItem>
+						)}
+						{contributorDetails ? (
+							contributorDetails.map(
 								(item: ContributorDetailsProps) =>
 									item &&
 									item.employeeId && (
 										<MenuItem>
 											<Box className='contributordetails-left'>
-												<ListItemAvatar className={item.isSource && loginUserAvatar ? 'owner-avatar' : ''}>
+												<ListItemAvatar
+													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
+												>
 													{item.imagePath ? (
 														<Avatar
 															className='avatar-default'
@@ -73,22 +139,19 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<ListItemText
 														className='contributor-name'
 														primary={`${item.firstName} ${item.lastName}`}
-														secondary={`${item.employeeId === loginUserAvatar.employeeId ? 'Owner' : ''}`}
+														secondary={`${item.employeeId === loggedInUserDetail.employeeId ? 'Owner' : ''}`}
 													/>
 													<Typography variant='body2'>{item.designation ? item.designation : ''}</Typography>
 												</Box>
 											</Box>
-											<Box className='contributordetails-right'>
-												<Typography variant='body2'>{item.contributorsContribution}%</Typography>
-												<Typography variant='body2'>{getTime(item.updatedOn)}</Typography>
-											</Box>
+											{getScoreDetails(item)}
 										</MenuItem>
 									)
-							)}
-						</MenuList>
-					) : (
-						<Typography></Typography>
-					)}
+							)
+						) : (
+							<Typography></Typography>
+						)}
+					</MenuList>
 				</Box>
 			</ClickAwayListener>
 		</Popper>

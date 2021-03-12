@@ -25,7 +25,6 @@ interface UserAvatarGroupProps {
 	max?: number;
 	loginUserAvatar?: any;
 	currentUser?: any;
-	type?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -38,13 +37,9 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		max,
 		loginUserAvatar,
 		currentUser,
-		type,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-
-	const goalType = type || 'okr';
-	const sourceContributor = contributorDetails && clone(contributorDetails).filter((item) => item.isSource);
 
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -54,8 +49,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
-	console.log(loginUserAvatar);
-	console.log(currentUser);
 	return (
 		<Box className='contributors'>
 			<Box
@@ -66,7 +59,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={handleOpen}
 				onMouseLeave={handleClose}
 			>
-				{loginUserAvatar && goalType !== 'kr' && (
+				{loginUserAvatar && (
 					<Avatar
 						className='contributor-owner'
 						key={`user-icon-${loginUserAvatar.employeeId}`}
@@ -80,22 +73,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						})}
 					</Avatar>
 				)}
-				{sourceContributor &&
-					sourceContributor.map((item: any) => (
-						<Avatar
-							className='contributor-owner'
-							key={`user-icon-${item.employeeId}`}
-							alt={`${item.firstName} ${item.lastName}`}
-							src={item.imagePath || ''}
-						>
-							{getUserName({
-								firstName: item.firstName || '',
-								lastName: item.lastName || '',
-								fullName: item.fullName || '',
-							})}
-						</Avatar>
-					))}
-
 				{contributorDetails && contributorDetails.length ? (
 					<AvatarGroup max={max || 10} className='contributor-list'>
 						{contributorDetails.map(
