@@ -15,6 +15,8 @@ import {
 } from '@material-ui/core';
 import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
 import { LinkIcon } from '../../config/svg/CommonSvg';
+import { USER_VIEW } from '../../config/app-url';
+import { setLocalStorageItem } from '../../services/StorageService';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -41,25 +43,34 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const loggedInUserDetail = getUserDetails();
 
-	const getScoreDetails = (kr: any, type: string = 'other') => {
+	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
 			value: kr.contributorsContribution,
 			dueDate: kr.dueDate,
 		});
 		return (
 			<Box className='contributordetails-right'>
-				{loggedInUserDetail.employeeId === kr.employeeId && type === 'source' ? (
-					<></>
-				) : (
+				{kr.updatedOn ? (
 					<Fragment>
 						<Typography variant='body2' style={{ color }}>
 							{kr.contributorsContribution}%
 						</Typography>
 						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
 					</Fragment>
+				) : (
+					<></>
 				)}
 			</Box>
 		);
+	};
+
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
 	};
 
 	return (
@@ -106,7 +117,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{getScoreDetails(loginUserAvatar, 'source')}
+								{getScoreDetails(loginUserAvatar)}
 							</MenuItem>
 						)}
 						{contributorDetails ? (
