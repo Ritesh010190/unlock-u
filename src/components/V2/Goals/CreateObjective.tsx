@@ -100,11 +100,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 			);
 			return {
 				...item,
+				isTyped: false,
 				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
 			};
 		});
-		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
-		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
+		setObjectiveDetail({
+			...objectiveDetail,
+			endDate: formatDate(date),
+			myGoalsDetails: [...updatedData],
+			isTyped: true,
+		});
+		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
 
 	/**
@@ -120,6 +126,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			);
 			return {
 				...item,
+				isTyped: false,
 				dueDate: datesDifferenceInDays ? formatDate(details.endOfMonthDate) : item.dueDate,
 			};
 		});
@@ -127,11 +134,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 			...objectiveDetail,
 			endDate: formatDate(details.endOfMonthDate),
 			myGoalsDetails: [...updatedData],
+			isTyped: true,
 		});
 		getCallAutoSave({
 			...objectiveDetail,
 			endDate: formatDate(details.endOfMonthDate),
 			myGoalsDetails: [...updatedData],
+			isTyped: true,
 		});
 	};
 
@@ -150,8 +159,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const handleObjectiveNameChange = (event: any) => {
 		const { value } = event.target;
 		setGoalFormError(defaultFormError);
-		setObjectiveDetail({ ...objectiveDetail, objectiveName: value });
-		getCallAutoSave({ ...objectiveDetail, objectiveName: value });
+		setObjectiveDetail({ ...objectiveDetail, objectiveName: value, isTyped: true });
+		getCallAutoSave({ ...objectiveDetail, objectiveName: value, isTyped: true });
 	};
 
 	/**
@@ -231,9 +240,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 			});
 		}
 
-		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
+		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		if (key === 'keyDescription' || key === 'dueDate') {
-			getCallAutoSave({ ...objectiveDetail, myGoalsDetails: updatedDetail });
+			getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		}
 	};
 
@@ -363,7 +372,25 @@ export const CreateObjective: React.FC<any> = (props) => {
 				showAddGoalForm(false);
 				Boolean(isGoalCreated) && fetchDashboardList();
 				setIsGoalCreated(false);*/
-				handleSaveObjective(event, 3); // Save as Draft
+				if (autoSaveData) {
+					const { myGoalsDetails } = objectiveDetail;
+					const updatedDetail =
+						myGoalsDetails && myGoalsDetails.length > 0
+							? myGoalsDetails.map((element: any, index: number) => {
+									element.goalKeyId = getGoalKeyId(element, index);
+									return element;
+							  })
+							: [];
+					const request = {
+						...objectiveDetail,
+						goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
+						goalStatusId: Enums.ONE,
+						myGoalsDetails: updatedDetail,
+					};
+					handleSaveObjective(event, 3, request); // Save as Draft
+				} else {
+					handleSaveObjective(event, 3); // Save as Draft
+				}
 			} else if (modalProps.type === 'DeleteKR') {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
@@ -447,8 +474,18 @@ export const CreateObjective: React.FC<any> = (props) => {
 		 *  type = 3 === Save as Draft
 		 *  type = 4 === Auto Save
 		 */
-		const apiRequest = type === 4 ? request : objectiveDetail;
-		const isNew = type === 4 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0 ? false : true;
+		const apiRequest =
+			type === 4
+				? request
+				: type === 3 && request?.goalObjectiveId && request?.goalObjectiveId > 0
+				? request
+				: objectiveDetail;
+		const isNew =
+			type === 4 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
+				? false
+				: type === 3 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
+				? false
+				: true;
 		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);

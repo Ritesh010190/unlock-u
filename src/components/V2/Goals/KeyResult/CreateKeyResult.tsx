@@ -318,7 +318,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								icon={<SettingsIcon />}
 							/>
 							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
-							{keyData?.isTyped && autoSaveData && isAutoSaving ? (
+							{keyData?.isTyped && isAutoSaving ? (
 								<Typography variant='h4'>...</Typography>
 							) : (
 								keyData?.isTyped && isAutoSaving === false && <Typography>Saved</Typography>

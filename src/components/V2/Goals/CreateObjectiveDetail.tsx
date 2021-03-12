@@ -100,10 +100,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								icon={<SettingsIcon />}
 								handleClick={handleDrawerOpen}
 							/>
-							{autoSaveData && isAutoSaving ? (
+							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Typography variant='h4'>...</Typography>
 							) : (
-								isAutoSaving === false && <Typography>Saved</Typography>
+								objectiveDetail?.isTyped && isAutoSaving === false && <Typography>Saved</Typography>
 							)}
 						</Box>
 					) : (
