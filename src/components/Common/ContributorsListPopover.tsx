@@ -65,8 +65,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selected: any) => {
-		if (Boolean(selected) && selected.length) {
-			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+		if (Boolean(selected) && loggedInUserDetail.employeeId !== selected.employeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(selected));
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
@@ -80,7 +80,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					<MenuList className='contributor-details-list'>
 						{loginUserAvatar && (
 							<MenuItem>
-								<Box className='contributordetails-left'>
+								<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
 									<ListItemAvatar>
 										{loginUserAvatar.imagePath ? (
 											<Avatar
@@ -126,7 +126,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									item &&
 									item.employeeId && (
 										<MenuItem>
-											<Box className='contributordetails-left'>
+											<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
 												<ListItemAvatar
 													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
 												>
