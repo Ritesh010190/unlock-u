@@ -402,7 +402,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<UserAvatarGroup
 													contributorDetails={
 														kr.contributors && kr.contributors.length
-															? kr.contributors.filter((itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED)
+															? kr.contributors.filter(
+																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+															  )
 															: []
 													}
 													addButtonClassName='add-btn'
@@ -412,7 +414,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													}
 													max={3}
 													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
-													loginUserAvatar={okr}
+													loginUserAvatar={
+														kr.contributors && kr.contributors.length
+															? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																: okr
+															: okr
+													}
 												/>
 											</ListItem>
 											<ListItem className='okr-col3'>

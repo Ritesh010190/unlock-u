@@ -1311,6 +1311,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							isGoalCreated={isGoalCreated}
 							keyDetailObject={keyDetailObject}
 							goalDetailObject={goalDetailObject}
+							showApiMsgs={showApiMsgs}
 						/>
 					)}
 				</Fragment>
