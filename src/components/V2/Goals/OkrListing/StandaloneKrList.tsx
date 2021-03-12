@@ -32,6 +32,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		updateProgress,
 		handleAddUserClick,
 		currentUser,
+		handleBecomeAContributorClick,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -84,6 +85,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											icon={<ContributorIcon />}
 											title={t('becomeAContributor')}
 											text={t('becomeAContributor')}
+											handleClick={(event: any) => handleBecomeAContributorClick(event, null, okr)}
 										/>
 
 										{/*	<Box className='people-action-message-wrap'>
@@ -164,6 +166,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											: okr
 										: okr
 								}
+								currentUser={currentUser}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
