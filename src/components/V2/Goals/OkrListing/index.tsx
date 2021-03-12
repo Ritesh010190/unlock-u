@@ -687,12 +687,39 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
 		showAddGoalForm(false);
 		if (type === 1) {
-			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
+			const updatedOkr =
+				okr && okr?.contributors && okr?.contributors.length
+					? {
+							...okr,
+							contributors: okr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+					  }
+					: okr;
+			setGoalDetail({ actionType: 'editGoal', okr: updatedOkr, showAttributeDrawer: true });
 		} else {
+			const updatedOkr =
+				okr && okr?.contributors && okr?.contributors.length
+					? {
+							...okr,
+							contributors: okr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+					  }
+					: okr;
+			const updatedKr =
+				kr && kr?.contributors && kr?.contributors.length
+					? {
+							...kr,
+							contributors: kr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+					  }
+					: kr;
 			setGoalDetail({
 				actionType: key === 1 ? 'addNewKr' : 'editKR',
-				okr,
-				kr,
+				okr: updatedOkr,
+				kr: updatedKr,
 				showAttributeDrawer: true,
 			});
 		}
