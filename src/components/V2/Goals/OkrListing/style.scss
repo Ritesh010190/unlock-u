@@ -180,11 +180,11 @@
 					display: inline-block !important;
 					overflow: inherit !important;
 					.MuiTypography-h4 {
-						overflow: hidden;
+						/*overflow: hidden;
 						text-overflow: ellipsis;
 						display: -webkit-box;
 						-webkit-line-clamp: 2;
-						-webkit-box-orient: vertical;
+						-webkit-box-orient: vertical;*/
 					}
 				}
 				> svg {
@@ -1488,8 +1488,13 @@
 	}
 }
 .description-arrow {
-	padding: 0px !important;
-	background: none !important;
+	background: url(../../../../images/arrow-125.svg) no-repeat center 0;
+	cursor: pointer;
+	font-size: 0px;
+	width: 15px;
+	height: 15px;
+	display: inline-block;
+	margin-left: 5px;
 	svg {
 		transform: rotate(-145deg);
 		path {
@@ -1499,14 +1504,43 @@
 	.MuiTouchRipple-root {
 		display: none;
 	}
+	&.description-arrow-tooltip {
+		position: absolute;
+		right: 0px;
+		bottom: 15px;
+	}
 }
+.my-obj-listing ul li .okr-after-edit .MuiTypography-h4 {
+	max-width: 468px;
+	max-height: 44px;
+	overflow: hidden !important;
+	position: relative;
+	display: inline-block;
+	padding-right: 1.5em;
+	&:before {
+		content: '...';
+		position: absolute;
+		right: 14px;
+		bottom: 0;
+	}
 
+	&.withoutTooltip {
+		padding-right: 0px;
+		&:before {
+			display: none;
+		}
+		&:after {
+			display: none;
+		}
+	}
+}
 .okr-description-popup {
 	z-index: 9999;
 	background: $backgroundColor1;
 	box-shadow: 0px 10px 30px $color3Light3;
 	border-radius: 0.375em;
 	padding: 1.25em 0.625em 1.25em 1.25em;
+	margin-top: 10px;
 	&::before {
 		content: '';
 		width: 0px;

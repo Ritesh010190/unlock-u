@@ -18,14 +18,14 @@ export const OkrDescriptionPopover: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<div className='okr-description'>
+			<Box className='okr-description'>
 				<OKRButton className='description-arrow' icon={<BackArrow />} handleClick={handleClick}></OKRButton>
 				<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
 					<ClickAwayListener onClickAway={handleClose}>
 						<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
 					</ClickAwayListener>
 				</Popper>
-			</div>
+			</Box>
 		</Fragment>
 	);
 };
