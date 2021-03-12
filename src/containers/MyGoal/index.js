@@ -24,6 +24,8 @@ import {
 	getOkrMasterData,
 	addUpdateObjective,
 	updateKrProgressValue,
+	becomeContributor,
+	fetchObjectiveList,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 // import MyGoal from '../../components/MyGoal';
@@ -140,6 +142,8 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrMasterData, //new v2 action for okr master data
 			addUpdateObjective, // V2 API for add edit objective
 			updateKrProgressValue,
+			becomeContributor,
+			fetchObjectiveList,
 		},
 		dispatch
 	);

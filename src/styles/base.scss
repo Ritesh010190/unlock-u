@@ -766,9 +766,6 @@ body {
 		width: 800px;
 	}
 	.okr-drawer-area {
-		background-image: url(../images/feedback-bg1.svg);
-		background-repeat: repeat-x;
-		background-position: center bottom;
 		.drawer-head {
 			@include flex;
 			align-items: center;
@@ -1169,6 +1166,7 @@ body {
 	}
 	.contributors-avatar-group {
 		@include flex;
+		align-items: center;
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;
@@ -1267,6 +1265,12 @@ body {
 				}
 				&:hover {
 					background: $color10;
+				}
+				&:first-child {
+					border-radius: 6px 6px 0 0;
+				}
+				&:last-child {
+					border-radius: 0px 0px 6px 6px;
 				}
 			}
 		}

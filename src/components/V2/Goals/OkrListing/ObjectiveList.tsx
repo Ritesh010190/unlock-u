@@ -1,13 +1,6 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import {
-	DragIndicator,
-	DeleteIcon,
-	InfoIcon,
-	AddIconSvg,
-	ContributorIcon,
-	CircleCheckIcon,
-} from '../../../../config/svg/CommonSvg';
+import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -47,6 +40,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setGoalDetail,
 		showApiMsgs,
 		currentUser,
+		handleBecomeAContributorClick,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -224,6 +218,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									)}
 									{!showArchiveList &&
 										!isLocked &&
+										!currentUser &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											(okr.myGoalsDetails &&
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
@@ -249,6 +244,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									isButtonVisible={false}
 									max={3}
 									loginUserAvatar={okr}
+									currentUser={currentUser}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
@@ -288,11 +284,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									t={t}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
+									currentUser={currentUser}
 								/>
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
 										okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-									<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
+									<OkrPopperMenu
+										okr={okr}
+										type={1}
+										t={t}
+										currentUser={currentUser}
+										handleDeleteOkr={handleDeleteOkr}
+										{...props}
+									/>
 								)}
 							</ListItem>
 						</List>
@@ -335,7 +339,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<OKRButton
 																className='button-gray-border'
 																icon={<ContributorIcon />}
-																text={'Become a Contributor'}
+																title={t('becomeAContributor')}
+																text={t('becomeAContributor')}
+																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 
 															{/*	<Box className='people-action-message-wrap'>
@@ -381,7 +387,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													) : (
 														!isLocked &&
-														!showArchiveList && (
+														!showArchiveList &&
+														!currentUser && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -398,15 +405,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<UserAvatarGroup
 													contributorDetails={
 														kr.contributors && kr.contributors.length
-															? kr.contributors.filter((itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED)
+															? kr.contributors.filter(
+																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+															  )
 															: []
 													}
 													addButtonClassName='add-btn'
 													avatarClassName=''
-													isButtonVisible={false}
+													isButtonVisible={
+														!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false
+													}
 													max={3}
 													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
-													loginUserAvatar={okr}
+													loginUserAvatar={
+														kr.contributors && kr.contributors.length
+															? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																: okr
+															: okr
+													}
+													currentUser={currentUser}
 												/>
 											</ListItem>
 											<ListItem className='okr-col3'>
@@ -446,6 +464,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													t={t}
 													updateProgress={updateProgress}
 													showEditLoader={showEditLoader}
+													currentUser={currentUser}
 												/>
 												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<OkrPopperMenu
@@ -457,6 +476,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														KRType={'WithParent'}
 														handleAcceptDeclineClick={handleAcceptDeclineClick}
 														{...props}
+														currentUser={currentUser}
 													/>
 												) : (
 													<OkrPopperMenu
@@ -466,6 +486,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														t={t}
 														handleDeleteOkr={handleDeleteOkr}
 														{...props}
+														currentUser={currentUser}
 													/>
 												)}
 											</ListItem>
@@ -508,7 +529,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && (
+							{!showArchiveList && !isLocked && !currentUser && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'

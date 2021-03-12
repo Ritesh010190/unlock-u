@@ -21,7 +21,7 @@ import AutoSaveIcon from '../../../../images/save.gif';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t, updateProgress, showEditLoader, parentOkr } = props;
+	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser } = props;
 	const { color } = getOkrProgressDetails({
 		value: okr.score,
 		dueDate: okr.dueDate,
@@ -435,6 +435,116 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		);
 	};
 
+	const getProgressForPeople = () => {
+		return (
+			<Box className='kr-progress'>
+				{okr.metricId === 1 ? (
+					//=== Percentage
+					<Fragment>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+									</Fragment>
+								);
+							}}
+						/>
+						{getKrSettingValue()}
+					</Fragment>
+				) : okr.metricId === 2 ? (
+					//=== Currency
+					<Fragment>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2' className='hover-currency-tooltip'>
+											<Typography variant='body2'>(</Typography>
+											<Typography className='hover-currency-icon' variant='body2'>
+												{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+												<Typography variant='body2'>{okr.currentValue})</Typography>
+											</Typography>
+										</Typography>
+									</Fragment>
+								);
+							}}
+						/>
+						{getKrSettingValue()}
+					</Fragment>
+				) : okr.metricId === 3 ? (
+					//=== Numbers
+					<Fragment>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+										<Typography variant='body2'>({okr.currentValue})</Typography>
+									</Fragment>
+								);
+							}}
+						/>
+						{getKrSettingValue()}
+					</Fragment>
+				) : okr.metricId === 4 ? (
+					//=== Boolean
+					<Fragment>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return (
+									<Fragment>
+										<Typography>{okr.score}%</Typography>
+									</Fragment>
+								);
+							}}
+						/>
+						{getKrSettingValue()}
+					</Fragment>
+				) : okr.metricId === 5 ? (
+					//=== No Unit
+					<Fragment>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='on'
+							valueLabelFormat={() => {
+								return (
+									<Fragment>
+										<Typography variant='h4'>{okr.score}%</Typography>
+									</Fragment>
+								);
+							}}
+						/>
+						{getKrSettingValue()}
+					</Fragment>
+				) : (
+					<></>
+				)}
+
+				{okr.goalProgressTime && <Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+			</Box>
+		);
+	};
+
 	const getKrSettingValue = () => {
 		return (
 			<Fragment>
@@ -491,6 +601,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					/>
 					{okr.goalProgressTime && <Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
 				</Box>
+			) : currentUser ? (
+				getProgressForPeople()
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case
 				<Fragment>

@@ -545,6 +545,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
+					setFeedback={() => {}}
 				/>
 			)}
 			{pfRedirection && Boolean(showPersonalFeedback) && (

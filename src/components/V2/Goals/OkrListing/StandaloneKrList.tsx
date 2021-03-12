@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import { DragIndicator, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
+import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -18,16 +18,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
 		setOpenDrawer,
 		handleListAction,
 		showGoalAndKrAttribute,
 		showEditLoader,
-		currentCycleEndDate,
 		showAddToObjective,
 		handleDeleteOkr,
 		updateTextValue,
@@ -36,6 +30,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		isLocked,
 		t,
 		updateProgress,
+		handleAddUserClick,
+		currentUser,
+		handleBecomeAContributorClick,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -81,6 +78,33 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 
+								{currentUser && (
+									<Fragment>
+										<OKRButton
+											className='button-gray-border'
+											icon={<ContributorIcon />}
+											title={t('becomeAContributor')}
+											text={t('becomeAContributor')}
+											handleClick={(event: any) => handleBecomeAContributorClick(event, null, okr)}
+										/>
+
+										{/*	<Box className='people-action-message-wrap'>
+																<Box className='action-message'>
+																	<InfoIcon />
+																	<Typography variant='body2'>Awaiting response from User</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<CircleCheckIcon />
+																	<Typography variant='body2'>Aligned as Contributor</Typography>
+																</Box>
+																<Box className='action-message'>
+																	<Typography variant='body2' className='declined-text'>
+																		Declined
+																	</Typography>
+																</Box>
+													</Box>*/}
+									</Fragment>
+								)}
 								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
@@ -106,30 +130,43 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && !isLocked && okr?.goalStatusId !== Enums.THREE && (
-									<OkrFieldActions
-										handleListAction={handleListAction}
-										showGoalAndKrAttribute={showGoalAndKrAttribute}
-										showEditLoader={showEditLoader}
-										okr={okr}
-										type={3}
-										showAddToObjective={showAddToObjective}
-									/>
-								)}
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									!isLocked &&
+									!currentUser &&
+									okr?.goalStatusId !== Enums.THREE && (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={3}
+											showAddToObjective={showAddToObjective}
+										/>
+									)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<UserAvatarGroup
 								contributorDetails={
 									okr.contributors && okr.contributors.length
-										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+										? okr.contributors.filter(
+												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+										  )
 										: []
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
-								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? false : false}
+								isButtonVisible={!isLocked && okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								handleAddUserClick={(event: any) => handleAddUserClick(event, null, okr)}
 								max={3}
-								loginUserAvatar={okr}
+								loginUserAvatar={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.find((item: any) => item.isSource)
+											? okr.contributors.find((item: any) => item.isSource)
+											: okr
+										: okr
+								}
+								currentUser={currentUser}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
@@ -166,7 +203,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar parentOkr={[]} okr={okr} type={'kr'} t={t} updateProgress={updateProgress} />
+							<OkrProgressBar
+								parentOkr={[]}
+								okr={okr}
+								type={'kr'}
+								t={t}
+								updateProgress={updateProgress}
+								currentUser={currentUser}
+							/>
 							<OkrPopperMenu
 								okr={okr}
 								type={3}
@@ -175,6 +219,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								KRType={'Standalone'}
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
 								{...props}
+								currentUser={currentUser}
 							/>
 						</ListItem>
 					</List>
