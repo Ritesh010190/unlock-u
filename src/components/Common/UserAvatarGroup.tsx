@@ -54,6 +54,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
+	console.log(loginUserAvatar);
+	console.log(currentUser);
 	return (
 		<Box className='contributors'>
 			<Box

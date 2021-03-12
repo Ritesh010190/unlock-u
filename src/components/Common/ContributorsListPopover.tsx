@@ -52,7 +52,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									item.employeeId && (
 										<MenuItem>
 											<Box className='contributordetails-left'>
-												<ListItemAvatar>
+												<ListItemAvatar className={item.isSource && loginUserAvatar ? 'owner-avatar' : ''}>
 													{item.imagePath ? (
 														<Avatar
 															className='avatar-default'
