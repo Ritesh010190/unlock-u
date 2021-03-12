@@ -167,6 +167,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const TooltipObjDiv = (props: any, e: any) => {
+		const { data } = props;
+
 		const [anchorEl, setAnchorEl] = React.useState(null);
 		const handleClick = (event: any) => {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -191,15 +193,27 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				divtoolRef.current.appendChild(elem);
 			}
 		}, []);
+
+		const objName = Boolean(data.objectiveName)
+			? data.objectiveName
+			: Boolean(data.keyDescription)
+			? data.keyDescription
+			: '';
+		const description = Boolean(data.objectiveDescription)
+			? data.objectiveDescription
+			: Boolean(data.keyNotes)
+			? data.keyNotes
+			: '';
+		console.log(objName, description, data);
 		if (allowTooltip) {
 			return (
 				<Fragment>
-					<Tooltip title={okr.objectiveName} arrow>
+					<Tooltip title={objName} arrow>
 						<Typography variant='h4' className='withTooltip' ref={divRef}>
-							{okr.objectiveName}
+							{objName}
 						</Typography>
 					</Tooltip>
-					{okr.objectiveDescription && (
+					{description && (
 						<Fragment>
 							<Tooltip title={'Description'} arrow>
 								<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
@@ -208,7 +222,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Tooltip>
 							<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
 								<ClickAwayListener onClickAway={handleClose}>
-									<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: okr.objectiveDescription }}></Box>
+									<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
 								</ClickAwayListener>
 							</Popper>
 						</Fragment>
@@ -219,24 +233,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return (
 			<Fragment>
 				<Typography variant='h4' className='withoutTooltip' ref={divRef}>
-					{okr.objectiveName}
+					{objName}
 					<Tooltip title={'Description'} arrow>
 						<span ref={divtoolRef}></span>
 					</Tooltip>
 				</Typography>
-				{okr.objectiveDescription && (
+				{description && (
 					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
 						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: okr.objectiveDescription }}></Box>
+							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
 						</ClickAwayListener>
 					</Popper>
 				)}
 			</Fragment>
 		);
 	};
-	const TooltipKrDiv = (e: any) => {
-		return <Fragment>hjgjh</Fragment>;
-	};
+
 	return (
 		<Fragment>
 			<Box
@@ -284,7 +296,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														)}
 													</Fragment>
 														)*/}
-												<TooltipObjDiv />
+												<TooltipObjDiv data={okr} />
 											</Box>
 										) : (
 											<Fragment>
@@ -419,9 +431,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box>
 														{!kr.edit ? (
 															<Box className='okr-after-edit'>
-																<Typography variant='h4' className='withoutTooltip'>
-																	{kr.keyDescription}
-																</Typography>
 																{/*!allowkrTooltip ? (
 																	<Typography variant='h4' ref={divkrRef} className='withoutTooltip'>
 																		{kr.keyDescription}
@@ -445,7 +454,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		)}
 																	</Fragment>
 																)*/}
-																<TooltipKrDiv />
+																<TooltipObjDiv data={kr} />
 															</Box>
 														) : (
 															<OkrTextEdit
