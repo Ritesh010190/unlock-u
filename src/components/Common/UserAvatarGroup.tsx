@@ -5,6 +5,7 @@ import { getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
 import { ContributorsListPopover } from './ContributorsListPopover';
+import { clone } from 'lodash';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -43,7 +44,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	const [open, setOpen] = useState<boolean>(false);
 
 	const goalType = type || 'okr';
-	const sourceContributor = contributorDetails && contributorDetails.filter((item) => item.isSource);
+	const sourceContributor = contributorDetails && clone(contributorDetails).filter((item) => item.isSource);
 
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
