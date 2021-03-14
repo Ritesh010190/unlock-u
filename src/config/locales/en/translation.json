@@ -612,5 +612,6 @@
 	"becomeAContributor": "Become a Contributor",
 	"more": "More",
 	"addedAsContributor": "Become a contributor successfully",
-	"addAContributor": "Add a Contributor"
+	"addAContributor": "Add a Contributor",
+	"contributorAssignedToKR": "Due date cannot be changed as you have contributors who are assisting you"
 }

@@ -667,8 +667,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
-										setKRAttrDateError({ error: '', helperText: '', type: '' });
-										updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
+										if (goalDetail.actionType === 'editKR' && contributorDetails && contributorDetails.length > 0) {
+											setModalProps({
+												open: true,
+												type: 'updateDateForKR',
+												message: t('contributorAssignedToKR'),
+												module: 'user',
+												event: null,
+												data: { metricId: '' },
+											});
+										} else {
+											setKRAttrDateError({ error: '', helperText: '', type: '' });
+											updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
+										}
 									}}
 									name={''}
 									showLabel={true}
@@ -910,6 +921,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={modalProps.type === 'updateDateForKR' ? true : false}
 				/>
 			)}
 		</Fragment>
