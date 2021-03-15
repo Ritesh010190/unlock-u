@@ -222,6 +222,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<UserAvatarGroup
+								{...props}
 								contributorDetails={
 									okr.contributors && okr.contributors.length
 										? okr.contributors.filter(
