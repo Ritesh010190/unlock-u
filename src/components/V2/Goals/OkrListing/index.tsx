@@ -724,7 +724,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
 		let sourceType = Enums.TWO;
-		const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalId;
+		const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalKeyId;
 		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 		const resp = await props.checkAlignStatus(apiData);
 		const { entity } = resp.data;
