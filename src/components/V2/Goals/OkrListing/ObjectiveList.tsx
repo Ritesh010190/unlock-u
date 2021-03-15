@@ -234,6 +234,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col2'>
 								<UserAvatarGroup
+									{...props}
 									contributorDetails={
 										okr.contributors && okr.contributors.length
 											? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
@@ -403,6 +404,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<UserAvatarGroup
+													{...props}
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
