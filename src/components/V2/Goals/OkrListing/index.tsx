@@ -723,45 +723,45 @@ export const OkrListing: React.FC<any> = (props) => {
 		const selectedUser = getUserDetails();
 
 		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
-		// let sourceType = Enums.TWO;
-		// const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalId;
-		// const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
-		// const resp = await props.checkAlignStatus(apiData);
-		// const { entity } = resp.data;
-		// if (!entity) {
-		setSelectedContributorDetails({
-			...selectedContributorDetails,
-			...selectedUser,
-			goalObjectiveId: goalId,
-			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
-			krStatusId: Enums.ONE,
-			krStatusName: 'Pending',
-			assignmentTypeId: assignmentTypeId || Enums.TWO,
-			keyResult: keyDescription || '',
-			score: score || Enums.ZERO,
-			startDate: startDate || '',
-			dueDate: dueDate || '',
-			startValue: startValue || Enums.ZERO,
-			targetValue: targetValue || Enums.ZERO,
-			message: '',
-			metricName: '',
-			currencyName: '',
-			objectiveName: objectiveName || '',
-			currencyId: currencyId || Enums.ZERO,
-			metricId: metricId || Enums.ZERO,
-			goalKeyId: goalKeyId || Enums.ZERO,
-			isAddedNew: true,
-		});
-		setAddContributorAnchorEl(null);
-		setAddContributorOpen(false);
-		setOpenAddContributorDrawer(true);
-		setBecomeAContributor(true);
-		// } else {
-		// 	enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-		// 		variant: 'info',
-		// 		autoHideDuration: 3000,
-		// 	});
-		// }
+		let sourceType = Enums.TWO;
+		const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalId;
+		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
+		const resp = await props.checkAlignStatus(apiData);
+		const { entity } = resp.data;
+		if (!entity) {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				...selectedUser,
+				goalObjectiveId: goalId,
+				goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+				krStatusId: Enums.TWO,
+				krStatusName: 'Pending',
+				assignmentTypeId: assignmentTypeId || Enums.TWO,
+				keyResult: keyDescription || '',
+				score: score || Enums.ZERO,
+				startDate: startDate || '',
+				dueDate: dueDate || '',
+				startValue: startValue || Enums.ZERO,
+				targetValue: targetValue || Enums.ZERO,
+				message: '',
+				metricName: '',
+				currencyName: '',
+				objectiveName: objectiveName || '',
+				currencyId: currencyId || Enums.ZERO,
+				metricId: metricId || Enums.ZERO,
+				goalKeyId: goalKeyId || Enums.ZERO,
+				isAddedNew: true,
+			});
+			setAddContributorAnchorEl(null);
+			setAddContributorOpen(false);
+			setOpenAddContributorDrawer(true);
+			setBecomeAContributor(true);
+		} else {
+			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
+		}
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
