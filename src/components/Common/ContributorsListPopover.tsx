@@ -1,0 +1,170 @@
+import React, { Fragment } from 'react';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	Grow,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Popper,
+	Typography,
+} from '@material-ui/core';
+import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
+import { LinkIcon } from '../../config/svg/CommonSvg';
+import { USER_VIEW } from '../../config/app-url';
+import { setLocalStorageItem } from '../../services/StorageService';
+interface ContributorDetailsProps {
+	employeeId: String | Number;
+	firstName?: String;
+	lastName?: String;
+	imagePath?: string;
+	fullName?: String;
+	designation?: String;
+	contributorsContribution?: String | Number;
+	updatedOn?: any;
+	isSource?: boolean;
+}
+
+export const ContributorsListPopover: React.FC<any> = (props) => {
+	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar } = props;
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+	const handleListKeyDown = (event: any) => {
+		if (event.key === 'Tab') {
+			event.preventDefault();
+			setOpen(false);
+		}
+	};
+	const loggedInUserDetail = getUserDetails();
+
+	const getScoreDetails = (kr: any) => {
+		const { color } = getOkrProgressDetails({
+			value: kr.contributorsContribution,
+			dueDate: kr.dueDate,
+		});
+		return (
+			<Box className='contributordetails-right'>
+				{kr.updatedOn ? (
+					<Fragment>
+						<Typography variant='body2' style={{ color }}>
+							{kr.contributorsContribution}%
+						</Typography>
+						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+					</Fragment>
+				) : (
+					<></>
+				)}
+			</Box>
+		);
+	};
+
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && loggedInUserDetail.employeeId !== selected.employeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(selected));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
+
+	return (
+		<Popper className='contributor-details-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
+			<ClickAwayListener onClickAway={handleClose}>
+				<Box className='' onKeyDown={handleListKeyDown}>
+					<MenuList className='contributor-details-list'>
+						{loginUserAvatar && (
+							<MenuItem>
+								<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
+									<ListItemAvatar>
+										{loginUserAvatar.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+												src={loginUserAvatar.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: loginUserAvatar.firstName || '',
+													lastName: loginUserAvatar.lastName || '',
+													fullName: loginUserAvatar.fullName || '',
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<Box>
+										<ListItemText
+											className='contributor-name'
+											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+											secondary={
+												loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
+													'Owner'
+												) : (
+													<Fragment>
+														<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+													</Fragment>
+												)
+											}
+										/>
+										<Typography variant='body2'>
+											{loginUserAvatar.designation ? loginUserAvatar.designation : ''}
+										</Typography>
+									</Box>
+								</Box>
+								{getScoreDetails(loginUserAvatar)}
+							</MenuItem>
+						)}
+						{contributorDetails ? (
+							contributorDetails.map(
+								(item: ContributorDetailsProps) =>
+									item &&
+									item.employeeId && (
+										<MenuItem>
+											<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
+												<ListItemAvatar
+													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
+												>
+													{item.imagePath ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${item.firstName} ${item.lastName}`}
+															src={item.imagePath}
+														/>
+													) : (
+														<Avatar className='avatar-default'>
+															{getUserName({
+																firstName: item.firstName || '',
+																lastName: item.lastName || '',
+																fullName: item.fullName || '',
+															})}
+														</Avatar>
+													)}
+												</ListItemAvatar>
+												<Box>
+													<ListItemText
+														className='contributor-name'
+														primary={`${item.firstName} ${item.lastName}`}
+														secondary={`${item.employeeId === loggedInUserDetail.employeeId ? 'Owner' : ''}`}
+													/>
+													<Typography variant='body2'>{item.designation ? item.designation : ''}</Typography>
+												</Box>
+											</Box>
+											{getScoreDetails(item)}
+										</MenuItem>
+									)
+							)
+						) : (
+							<Typography></Typography>
+						)}
+					</MenuList>
+				</Box>
+			</ClickAwayListener>
+		</Popper>
+	);
+};
