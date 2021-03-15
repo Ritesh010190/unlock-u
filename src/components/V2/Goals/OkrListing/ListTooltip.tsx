@@ -21,7 +21,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 				elem.onclick = function (event: any) {
 					setAnchorEl(anchorEl ? null : event.currentTarget);
 				};
-				divToolRef.current.appendChild(elem);
+				divToolRef?.current?.appendChild(elem);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
