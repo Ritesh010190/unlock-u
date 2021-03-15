@@ -325,7 +325,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<Box className='bounce3'></Box>
 								</Box>
 							) : (
-								keyData?.isTyped && isAutoSaving === false && <Typography>Saved</Typography>
+								keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
 						</Box>
 					) : (
