@@ -203,6 +203,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						: element.showCurrentTarget;
 					element.metricName = keyAttribute.metricName ? keyAttribute.metricName : element.metricName;
 					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
+					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
 				}
 				return element;
 			});

@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Switch, Typography } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
 import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
@@ -7,6 +7,7 @@ import { Enums } from '../../../config/enums';
 import { formatDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { OKRTextEditor } from '../../Common/OKRTextEditor';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -59,7 +60,33 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Box>
 				)}
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					<TextField
+					<Box className='obj-desc'>
+						<OKRTextEditor
+							className={'text-editor'}
+							toolbarClassName={'text-editor-toolbar'}
+							editorClassName={'text-editor-textarea'}
+							rootStyle={{}}
+							editorStyle={{}}
+							toolbarStyle={{}}
+							isToolbarVisible={false}
+							label={t('description')}
+							placeholder={t('objectiveDescPlaceholder')}
+							description={
+								goalsAttribute.objectiveDescription
+									? goalsAttribute.objectiveDescription
+									: objectiveDetail.objectiveDescription
+							}
+							handleEditorChange={(value: any) => {
+								setIsSaveDisabled(false);
+								setGoalsAttribute({
+									...goalsAttribute,
+									objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
+								});
+							}}
+						/>
+					</Box>
+
+					{/* <TextField
 						className='obj-desc'
 						label={t('objectiveDescLabel')}
 						placeholder={t('objectiveDescPlaceholder')}
@@ -76,7 +103,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							setIsSaveDisabled(false);
 							setGoalsAttribute({ ...goalsAttribute, objectiveDescription: event.target.value });
 						}}
-					/>
+					/> */}
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
