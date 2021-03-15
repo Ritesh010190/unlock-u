@@ -21,7 +21,6 @@ import { Enums } from '../../../../config/enums';
 import { formatDate, getMonthDate, getUserDetails } from '../../../../config/utils';
 import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { clone } from 'lodash';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
@@ -128,6 +127,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		setKRContributorDetail({
 			...contributorDefaultData,
 			...myObj,
+			assignmentTypeId: Enums.ONE,
 			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 		});
@@ -135,12 +135,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetailDashboard({
 				...contributorDefaultData,
 				...myObj,
+				assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
-		contributorDefaultData.assignmentTypeId === Enums.TWO
-			? setIsWithParentObjective(true)
-			: setIsWithParentObjective(false);
+		// contributorDefaultData.assignmentTypeId === Enums.TWO
+		// 	? setIsWithParentObjective(true)
+		// 	: setIsWithParentObjective(false);
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =
