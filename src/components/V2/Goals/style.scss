@@ -144,6 +144,9 @@
 	}
 }
 .okr-field-actions {
+	position: relative;
+	@include flex;
+	align-items: center;
 	@include transition;
 	button {
 		padding: 0;
