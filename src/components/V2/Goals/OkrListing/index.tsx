@@ -688,23 +688,45 @@ export const OkrListing: React.FC<any> = (props) => {
 		showAddGoalForm(false);
 		if (type === 1) {
 			const updatedOkr =
-				okr && okr?.contributors && okr?.contributors.length
+				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),
+							myGoalsDetails:
+								okr?.myGoalsDetails.length > 0
+									? okr?.myGoalsDetails.map((item: any) => {
+											return {
+												...item,
+												contributors: item.contributors.filter(
+													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												),
+											};
+									  })
+									: [],
 					  }
 					: okr;
 			setGoalDetail({ actionType: 'editGoal', okr: updatedOkr, showAttributeDrawer: true });
 		} else {
 			const updatedOkr =
-				okr && okr?.contributors && okr?.contributors.length
+				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),
+							myGoalsDetails:
+								okr?.myGoalsDetails.length > 0
+									? okr?.myGoalsDetails.map((item: any) => {
+											return {
+												...item,
+												contributors: item.contributors.filter(
+													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												),
+											};
+									  })
+									: [],
 					  }
 					: okr;
 			const updatedKr =
@@ -970,10 +992,30 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
-		data.objectiveCycleId = currentCycleId;
+		const updatedOkr =
+			data && data?.contributors && data?.myGoalsDetails
+				? {
+						...data,
+						contributors: data.contributors.filter(
+							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+						),
+						myGoalsDetails:
+							data?.myGoalsDetails.length > 0
+								? data?.myGoalsDetails.map((item: any) => {
+										return {
+											...item,
+											contributors: item.contributors.filter(
+												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+											),
+										};
+								  })
+								: [],
+				  }
+				: data;
+		updatedOkr.objectiveCycleId = currentCycleId;
 		if (saveType === 2 || saveType === 3) {
-			if (data.myGoalsDetails && data.myGoalsDetails.length > 0) {
-				saveAndEditObjectiveAndKr(data, saveType, false);
+			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
+				saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
 			} else {
 				showApiMsgs(t('atLeast1KrMsg'), 'error');
 			}

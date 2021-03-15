@@ -204,6 +204,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setGoalDetail({});
 							setShowKr(false);
 							props.fetchOkr();
+						} else {
+							setSnackbarProps({
+								show: true,
+								message: t('someErrorOccurred'),
+								variant: 'error',
+							});
+							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
 						setOpenDrawer(false);

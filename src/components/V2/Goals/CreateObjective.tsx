@@ -485,18 +485,39 @@ export const CreateObjective: React.FC<any> = (props) => {
 		 *  type = 3 === Save as Draft
 		 *  type = 4 === Auto Save
 		 */
-		const apiRequest =
+		let apiRequest =
 			type === 4
 				? request
 				: type === 3 && request?.goalObjectiveId && request?.goalObjectiveId > 0
 				? request
 				: objectiveDetail;
-		const isNew =
+		let isNew =
 			type === 4 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
 				? false
 				: type === 3 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
 				? false
 				: true;
+		if (type === 1 || type === 2) {
+			if (autoSaveData) {
+				const { myGoalsDetails } = objectiveDetail;
+				const updatedDetail =
+					myGoalsDetails && myGoalsDetails.length > 0
+						? myGoalsDetails.map((element: any, index: number) => {
+								element.goalKeyId = getGoalKeyId(element, index);
+								return element;
+						  })
+						: [];
+				const updatedRequest = {
+					...objectiveDetail,
+					goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
+					goalStatusId: Enums.TWO,
+					myGoalsDetails: updatedDetail,
+				};
+				apiRequest = updatedRequest;
+				isNew = false;
+			}
+		}
+
 		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
