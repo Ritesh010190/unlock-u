@@ -180,11 +180,11 @@
 					display: inline-block !important;
 					overflow: inherit !important;
 					.MuiTypography-h4 {
-						/*overflow: hidden;
+						overflow: hidden;
 						text-overflow: ellipsis;
 						display: -webkit-box;
 						-webkit-line-clamp: 2;
-						-webkit-box-orient: vertical;*/
+						-webkit-box-orient: vertical;
 					}
 				}
 				> svg {
@@ -1487,50 +1487,78 @@
 		}
 	}
 }
-.description-arrow {
-	background: url(../../../../images/arrow-125.svg) no-repeat center 0;
-	cursor: pointer;
-	font-size: 0px;
-	width: 15px;
-	height: 15px;
-	display: inline-block;
-	margin-left: 5px;
-	svg {
-		transform: rotate(-145deg);
-		path {
-			fill: $color1;
+
+.unlock-me-wrapper {
+	.my-obj-listing {
+		ul {
+			li {
+				.okr-after-edit {
+					.MuiTypography-h4 {
+						max-width: 468px;
+						max-height: 44px;
+						overflow: hidden !important;
+						position: relative;
+						display: inline-block;
+						padding-right: 1.5em;
+						&:before {
+							content: '...';
+							position: absolute;
+							right: 14px;
+							bottom: 0;
+						}
+
+						&.withoutTooltip {
+							padding-right: 0px;
+							&:before {
+								display: none;
+							}
+							&:after {
+								display: none;
+							}
+						}
+					}
+					.description-arrow {
+						background: url(../../../../images/arrow-125.svg) no-repeat center 0;
+						cursor: pointer;
+						font-size: 0px;
+						width: 15px;
+						height: 15px;
+						display: inline-block;
+						margin-left: 5px;
+						svg {
+							transform: rotate(-145deg);
+							path {
+								fill: $color1;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+						&.description-arrow-tooltip {
+							position: absolute;
+							right: 0px;
+							bottom: 15px;
+						}
+					}
+				}
+			}
 		}
-	}
-	.MuiTouchRipple-root {
-		display: none;
-	}
-	&.description-arrow-tooltip {
-		position: absolute;
-		right: 0px;
-		bottom: 15px;
 	}
 }
-.my-obj-listing ul li .okr-after-edit .MuiTypography-h4 {
-	max-width: 468px;
-	max-height: 44px;
-	overflow: hidden !important;
-	position: relative;
-	display: inline-block;
-	padding-right: 1.5em;
-	&:before {
-		content: '...';
-		position: absolute;
-		right: 14px;
-		bottom: 0;
-	}
 
-	&.withoutTooltip {
-		padding-right: 0px;
-		&:before {
-			display: none;
-		}
-		&:after {
-			display: none;
+.people-view-wrapper {
+	.my-obj-listing {
+		ul {
+			li {
+				.okr-after-edit {
+					.MuiTypography-h4 {
+						.des-without-tooltip,
+						.description-arrow {
+							display: none;
+						}
+					}
+				}
+			}
 		}
 	}
 }
@@ -1541,6 +1569,7 @@
 	border-radius: 0.375em;
 	padding: 1.25em 0.625em 1.25em 1.25em;
 	margin-top: 10px;
+	margin-left: -55px;
 	&::before {
 		content: '';
 		width: 0px;
@@ -1550,7 +1579,7 @@
 		border-bottom: 10px solid $backgroundColor1;
 		position: absolute;
 		top: -10px;
-		left: 50%;
+		left: 67px;
 		margin-left: -11px;
 	}
 	.textarea-expand {
@@ -1568,7 +1597,7 @@
 			text-decoration: underline;
 		}
 		&::after {
-			content: '';
+			/*content: '';
 			background: url(../../../../images/grab-icon.svg) no-repeat center 4px;
 			z-index: 1;
 			position: absolute;
@@ -1577,37 +1606,42 @@
 			pointer-events: none;
 			width: 19px;
 			background-color: $backgroundColor1;
-			height: 20px;
+			height: 20px;*/
 		}
 	}
+	::-webkit-resizer {
+		position: absolute;
+		top: 0px;
+		background: url(../../../../images/grab-icon.svg) no-repeat center 0px;
+		left: 0px;
+	}
 }
-.okr-attributes-form {
-	.text-editor {
+
+.text-editor {
+	border: 0px !important;
+	background: none;
+	border-radius: 0px !important;
+	border-bottom: 1.4px solid $color2Light1 !important;
+	padding: 0 0 0.375em;
+	font-family: $fontFamily !important;
+	font-size: 1em;
+	color: $color3;
+	line-height: 22px;
+	max-height: 98px;
+	overflow: auto;
+	.text-editor-toolbar {
+		padding: 0px;
 		border: 0px;
-		background: none;
-		border-radius: 0px;
-		border-bottom: 1.4px solid $color2Light1;
-		padding: 0 0 0.375em;
-		font-family: $fontFamily;
-		font-size: 1em;
-		color: $color3;
-		line-height: 22px;
-		max-height: 98px;
-		overflow: auto;
-		.text-editor-toolbar {
-			padding: 0px;
+	}
+	.text-editor-textarea {
+		.DraftEditor-editorContainer {
 			border: 0px;
-		}
-		.text-editor-textarea {
-			.DraftEditor-editorContainer {
-				border: 0px;
-				.public-DraftEditor-content {
-					padding: 0px;
-				}
+			.public-DraftEditor-content {
+				padding: 0px;
 			}
 		}
-		.public-DraftEditorPlaceholder-root {
-			padding: 0px !important;
-		}
+	}
+	.public-DraftEditorPlaceholder-root {
+		padding: 0px !important;
 	}
 }

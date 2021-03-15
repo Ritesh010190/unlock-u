@@ -180,20 +180,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		const divRef = useRef<any>(null);
 		const divtoolRef = useRef<any>(null);
 		const [allowTooltip, setAllowTooltip] = useState(false);
-		useEffect(() => {
-			if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
-				setAllowTooltip(true);
-			} else {
-				var elem = document.createElement('span');
-				elem.className = 'description-arrow';
-				elem.innerHTML = 'arrow';
-				elem.onclick = function (event: any) {
-					setAnchorEl(anchorEl ? null : event.currentTarget);
-				};
-				divtoolRef.current.appendChild(elem);
-			}
-		}, []);
-
 		const objName = Boolean(data.objectiveName)
 			? data.objectiveName
 			: Boolean(data.keyDescription)
@@ -204,6 +190,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			: Boolean(data.keyNotes)
 			? data.keyNotes
 			: '';
+		useEffect(() => {
+			if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
+				setAllowTooltip(true);
+			} else {
+				if (description) {
+					var elem = document.createElement('span');
+					elem.className = 'description-arrow';
+					elem.innerHTML = 'arrow';
+					elem.onclick = function (event: any) {
+						setAnchorEl(anchorEl ? null : event.currentTarget);
+					};
+
+					divtoolRef.current.appendChild(elem);
+				}
+			}
+		}, []);
+
 		console.log(objName, description, data);
 		if (allowTooltip) {
 			return (
@@ -233,10 +236,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return (
 			<Fragment>
 				<Typography variant='h4' className='withoutTooltip' ref={divRef}>
-					{objName}
-					<Tooltip title={'Description'} arrow>
-						<span ref={divtoolRef}></span>
-					</Tooltip>
+					<Fragment>
+						{objName}
+						{description && (
+							<Tooltip title={'Description'} arrow>
+								<span ref={divtoolRef} className='des-without-tooltip'></span>
+							</Tooltip>
+						)}
+					</Fragment>
 				</Typography>
 				{description && (
 					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
@@ -273,29 +280,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
-												{/*!allowTooltip ? (
-													<Fragment>
-														<Typography variant='h4' ref={divRef} className='withoutTooltip'>
-															{okr.objectiveName}
-															
-														</Typography>
-													</Fragment>
-												) : (
-													<Fragment>
-														<Tooltip title={okr.objectiveName} arrow>
-															<Typography variant='h4' className='withTooltip'>
-																{okr.objectiveName}
-															</Typography>
-														</Tooltip>
-														{okr.objectiveDescription && (
-															<Tooltip title={'Description'} arrow>
-																<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
-																	arrow
-																</span>
-															</Tooltip>
-														)}
-													</Fragment>
-														)*/}
 												<TooltipObjDiv data={okr} />
 											</Box>
 										) : (
@@ -431,29 +415,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box>
 														{!kr.edit ? (
 															<Box className='okr-after-edit'>
-																{/*!allowkrTooltip ? (
-																	<Typography variant='h4' ref={divkrRef} className='withoutTooltip'>
-																		{kr.keyDescription}
-																	</Typography>
-																) : (
-																	<Fragment>
-																		<Tooltip title={kr.keyDescription} arrow>
-																			<Typography variant='h4' className='withTooltip'>
-																				{kr.keyDescription}
-																			</Typography>
-																		</Tooltip>
-																		{kr.keyNotes && (
-																			<Tooltip title={'Description'} arrow>
-																				<span
-																					onClick={handleClick}
-																					className='description-arrow description-arrow-tooltip'
-																				>
-																					arrow
-																				</span>
-																			</Tooltip>
-																		)}
-																	</Fragment>
-																)*/}
 																<TooltipObjDiv data={kr} />
 															</Box>
 														) : (

@@ -1,5 +1,5 @@
-import React, { Fragment } from 'react';
-import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
+import { Box, ClickAwayListener, List, ListItem, Popper, Tooltip, Typography } from '@material-ui/core';
 import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -39,7 +39,84 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
+	const TooltipObjOrphan = (props: any, e: any) => {
+		const [anchorEl, setAnchorEl] = React.useState(null);
+		const handleClick = (event: any) => {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+		};
+		const open = Boolean(anchorEl);
+		const handleClose = () => {
+			setAnchorEl(null);
+		};
+		const divRef = useRef<any>(null);
+		const divtoolRef = useRef<any>(null);
+		const [allowTooltip, setAllowTooltip] = useState(false);
 
+		useEffect(() => {
+			if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
+				setAllowTooltip(true);
+			} else {
+				if (okr.objectiveDescription) {
+					var elem = document.createElement('span');
+					elem.className = 'description-arrow';
+					elem.innerHTML = 'arrow';
+					elem.onclick = function (event: any) {
+						setAnchorEl(anchorEl ? null : event.currentTarget);
+					};
+
+					divtoolRef.current.appendChild(elem);
+				}
+			}
+		}, []);
+
+		//	console.log(objName, description, data);
+		if (allowTooltip) {
+			return (
+				<Fragment>
+					<Tooltip title={okr.keyDescription} arrow>
+						<Typography variant='h4' className='withTooltip' ref={divRef}>
+							{okr.keyDescription}
+						</Typography>
+					</Tooltip>
+					{okr.objectiveDescription && (
+						<Fragment>
+							<Tooltip title={'Description'} arrow>
+								<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
+									arrow
+								</span>
+							</Tooltip>
+							<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+								<ClickAwayListener onClickAway={handleClose}>
+									<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: okr.objectiveDescription }}></Box>
+								</ClickAwayListener>
+							</Popper>
+						</Fragment>
+					)}
+				</Fragment>
+			);
+		}
+		return (
+			<Fragment>
+				<Typography variant='h4' className='withoutTooltip' ref={divRef}>
+					<Fragment>
+						{okr.keyDescription}
+						{okr.objectiveDescription && (
+							<Tooltip title={'Description'} arrow>
+								<span ref={divtoolRef} className='des-without-tooltip'></span>
+							</Tooltip>
+						)}
+					</Fragment>
+				</Typography>
+				{okr.objectiveDescription && (
+					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: okr.objectiveDescription }}></Box>
+						</ClickAwayListener>
+					</Popper>
+				)}
+			</Fragment>
+		);
+	};
 	return (
 		<Box
 			ref={provided.innerRef}
@@ -59,10 +136,11 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								<DragIndicator />
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
-										<Tooltip title={okr.keyDescription} arrow>
+										{/*<Tooltip title={okr.keyDescription} arrow>
 											<Typography variant='h4'>{okr.keyDescription}</Typography>
 										</Tooltip>
-										{okr.objectiveDescription && <OkrDescriptionPopover description={okr.objectiveDescription} />}
+								{okr.objectiveDescription && <OkrDescriptionPopover description={okr.objectiveDescription} />}*/}
+										<TooltipObjOrphan />
 									</Box>
 								) : (
 									<Fragment>
