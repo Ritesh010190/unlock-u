@@ -155,6 +155,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
 			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
+			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
 			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;

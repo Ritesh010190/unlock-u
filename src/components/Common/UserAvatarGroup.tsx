@@ -5,7 +5,7 @@ import { getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
 import { ContributorsListPopover } from './ContributorsListPopover';
-import { clone } from 'lodash';
+
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -25,6 +25,7 @@ interface UserAvatarGroupProps {
 	max?: number;
 	loginUserAvatar?: any;
 	currentUser?: any;
+	contributorDetailsType?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -37,6 +38,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		max,
 		loginUserAvatar,
 		currentUser,
+		contributorDetailsType,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -113,15 +115,17 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				) : (
 					<></>
 				)}
-				<ContributorsListPopover
-					{...props}
-					open={open}
-					setOpen={setOpen}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
-					contributorDetails={contributorDetails}
-					loginUserAvatar={loginUserAvatar}
-				/>
+				{contributorDetailsType && (
+					<ContributorsListPopover
+						{...props}
+						open={open}
+						setOpen={setOpen}
+						anchorEl={anchorEl}
+						setAnchorEl={setAnchorEl}
+						contributorDetails={contributorDetails}
+						loginUserAvatar={loginUserAvatar}
+					/>
+				)}
 			</Box>
 		</Box>
 	);

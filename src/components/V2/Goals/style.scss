@@ -313,6 +313,9 @@
 					}
 					.obj-desc {
 						padding-bottom: 1.875em;
+						.MuiFormLabel-root {
+							display: block;
+						}
 					}
 					.date-settings {
 						padding-bottom: 1.875em;
