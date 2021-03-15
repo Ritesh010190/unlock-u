@@ -1550,11 +1550,9 @@
 		ul {
 			li {
 				.okr-after-edit {
-					.MuiTypography-h4 {
-						.des-without-tooltip,
-						.description-arrow {
-							display: none;
-						}
+					.des-without-tooltip,
+					.description-arrow {
+						display: none;
 					}
 				}
 			}
