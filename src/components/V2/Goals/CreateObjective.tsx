@@ -158,9 +158,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleObjectiveNameChange = (event: any) => {
 		const { value } = event.target;
+		const { myGoalsDetails } = objectiveDetail;
 		setGoalFormError(defaultFormError);
-		setObjectiveDetail({ ...objectiveDetail, objectiveName: value, isTyped: true });
-		getCallAutoSave({ ...objectiveDetail, objectiveName: value, isTyped: true });
+		const updatedData =
+			myGoalsDetails && myGoalsDetails.length > 0
+				? myGoalsDetails?.map((item: any) => {
+						return {
+							...item,
+							isTyped: false,
+						};
+				  })
+				: [];
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: [...updatedData], objectiveName: value, isTyped: true });
+		getCallAutoSave({ ...objectiveDetail, myGoalsDetails: [...updatedData], objectiveName: value, isTyped: true });
 	};
 
 	/**
