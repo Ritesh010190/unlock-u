@@ -31,6 +31,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		formSubmit,
 		goalFormError,
 		setShowKr,
+		autoSaveData,
+		isAutoSaving,
 	} = props;
 
 	const isDisabled = () => {
@@ -98,6 +100,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								icon={<SettingsIcon />}
 								handleClick={handleDrawerOpen}
 							/>
+							{objectiveDetail?.isTyped && isAutoSaving ? (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							) : (
+								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+							)}
 						</Box>
 					) : (
 						<></>
@@ -121,6 +132,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
 							goalFormError={goalFormError}
 							setShowKr={setShowKr}
+							autoSaveData={autoSaveData}
+							isAutoSaving={isAutoSaving}
 							{...props}
 						/>
 					))

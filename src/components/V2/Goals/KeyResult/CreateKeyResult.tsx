@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, TextField } from '@material-ui/core';
+import { Box, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -12,6 +12,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import AutoSaveIcon from '../../../../images/save.gif';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -41,6 +42,8 @@ interface CreateKeyResultProps {
 	goalFormError?: any;
 	fetchOkr: () => void;
 	setShowKr?: any;
+	autoSaveData?: any;
+	isAutoSaving?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -59,6 +62,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setGoalDetail,
 		goalFormError,
 		setShowKr,
+		autoSaveData,
+		isAutoSaving,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 
@@ -199,6 +204,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setGoalDetail({});
 							setShowKr(false);
 							props.fetchOkr();
+						} else {
+							setSnackbarProps({
+								show: true,
+								message: t('someErrorOccurred'),
+								variant: 'error',
+							});
+							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
 						setOpenDrawer(false);
@@ -314,6 +326,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								icon={<SettingsIcon />}
 							/>
 							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
+							{keyData?.isTyped && isAutoSaving ? (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							) : (
+								keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+							)}
 						</Box>
 					) : (
 						<></>

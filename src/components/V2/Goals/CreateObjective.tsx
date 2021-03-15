@@ -1,4 +1,5 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import _ from 'lodash';
 import { DurationCycleDetailProps } from './dataTypes';
 import { GoalAttributes } from './GoalAttributes';
 import { Enums } from '../../../config/enums';
@@ -38,6 +39,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		isGoalCreated,
 		keyDetailObject,
 		goalDetailObject,
+		showApiMsgs,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
@@ -62,6 +64,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [showKr, setShowKr] = useState<Boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [loader, setLoader] = useState<Boolean>(false);
+	const [autoSaveData, setAutoSaveData] = useState<any>(null);
+	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
 
 	/** ======================================== */
 	useEffect(() => {
@@ -96,10 +100,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 			);
 			return {
 				...item,
+				isTyped: false,
 				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
 			};
 		});
-		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
+		setObjectiveDetail({
+			...objectiveDetail,
+			endDate: formatDate(date),
+			myGoalsDetails: [...updatedData],
+			isTyped: true,
+		});
+		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
 
 	/**
@@ -115,6 +126,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			);
 			return {
 				...item,
+				isTyped: false,
 				dueDate: datesDifferenceInDays ? formatDate(details.endOfMonthDate) : item.dueDate,
 			};
 		});
@@ -122,6 +134,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 			...objectiveDetail,
 			endDate: formatDate(details.endOfMonthDate),
 			myGoalsDetails: [...updatedData],
+			isTyped: true,
+		});
+		getCallAutoSave({
+			...objectiveDetail,
+			endDate: formatDate(details.endOfMonthDate),
+			myGoalsDetails: [...updatedData],
+			isTyped: true,
 		});
 	};
 
@@ -139,8 +158,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleObjectiveNameChange = (event: any) => {
 		const { value } = event.target;
+		const { myGoalsDetails } = objectiveDetail;
 		setGoalFormError(defaultFormError);
-		setObjectiveDetail({ ...objectiveDetail, objectiveName: value });
+		const updatedData =
+			myGoalsDetails && myGoalsDetails.length > 0
+				? myGoalsDetails?.map((item: any) => {
+						return {
+							...item,
+							isTyped: false,
+						};
+				  })
+				: [];
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: [...updatedData], objectiveName: value, isTyped: true });
+		getCallAutoSave({ ...objectiveDetail, myGoalsDetails: [...updatedData], objectiveName: value, isTyped: true });
 	};
 
 	/**
@@ -210,13 +240,21 @@ export const CreateObjective: React.FC<any> = (props) => {
 		} else {
 			updatedDetail = myGoalsDetails.map((element: any) => {
 				if (element.id === item.id) {
+					if (key === 'keyDescription' || key === 'dueDate') {
+						element.isTyped = true;
+					}
 					element[key] = value;
+				} else {
+					element.isTyped = false;
 				}
 				return element;
 			});
 		}
 
-		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
+		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+		if (key === 'keyDescription' || key === 'dueDate') {
+			getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+		}
 	};
 
 	const handleDrawerOpen = (_event: any) => {
@@ -330,7 +368,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	/** handle close drawer by confirmation popup */
-	const handleCloseModal = (event: any, type: Number) => {
+	const handleCloseModal = async (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'GoalAttr') {
@@ -345,7 +383,25 @@ export const CreateObjective: React.FC<any> = (props) => {
 				showAddGoalForm(false);
 				Boolean(isGoalCreated) && fetchDashboardList();
 				setIsGoalCreated(false);*/
-				handleSaveObjective(event, 3); // Save as Draft
+				if (autoSaveData) {
+					const { myGoalsDetails } = objectiveDetail;
+					const updatedDetail =
+						myGoalsDetails && myGoalsDetails.length > 0
+							? myGoalsDetails.map((element: any, index: number) => {
+									element.goalKeyId = getGoalKeyId(element, index);
+									return element;
+							  })
+							: [];
+					const request = {
+						...objectiveDetail,
+						goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
+						goalStatusId: Enums.ONE,
+						myGoalsDetails: updatedDetail,
+					};
+					handleSaveObjective(event, 3, request); // Save as Draft
+				} else {
+					handleSaveObjective(event, 3); // Save as Draft
+				}
 			} else if (modalProps.type === 'DeleteKR') {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
@@ -353,6 +409,21 @@ export const CreateObjective: React.FC<any> = (props) => {
 			}
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
+				if (autoSaveData?.goalObjectiveId) {
+					const userDetail: any = getUserDetails();
+					const { employeeId } = userDetail;
+					const id = autoSaveData?.goalObjectiveId;
+					const goalType = Enums.ONE;
+					const message = 'Objective';
+					const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${goalType}`;
+					const response = await props.deleteObjective(data);
+					if (response.data.status === 200) {
+						fetchOkr();
+						showApiMsgs(response?.data?.messageList?.Result, 'success');
+					} else {
+						showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
+					}
+				}
 				setObjectiveDetail({
 					...goalDetailObject,
 					myGoalsDetails: [{ ...keyDetailObject }],
@@ -391,7 +462,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setSnackbarProps({ show: true, message: t('objectiveNameError'), variant: 'error' });
 			return false;
 		}
-		if (type !== 3) {
+		if (type === 1 || type === 2) {
 			if (formData?.myGoalsDetails && formData?.myGoalsDetails?.length) {
 				const data = formData.myGoalsDetails.filter(
 					(item: any) => item.keyDescription && item.keyDescription.trim() !== ''
@@ -408,25 +479,101 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * it is to handle save objective
 	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
 	 */
-	const handleSaveObjective = async (event: any, type: Number) => {
+	const handleSaveObjective = async (event: any, type: Number, request?: any) => {
 		/** type = 1 === save and Add Another
 		 *  type = 2 === Save & Exit
 		 *  type = 3 === Save as Draft
+		 *  type = 4 === Auto Save
 		 */
-		if (validateAddContributorForm(objectiveDetail, type)) {
+		let apiRequest =
+			type === 4
+				? request
+				: type === 3 && request?.goalObjectiveId && request?.goalObjectiveId > 0
+				? request
+				: objectiveDetail;
+		let isNew =
+			type === 4 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
+				? false
+				: type === 3 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
+				? false
+				: true;
+		if (type === 1 || type === 2) {
+			if (autoSaveData) {
+				const { myGoalsDetails } = objectiveDetail;
+				const updatedDetail =
+					myGoalsDetails && myGoalsDetails.length > 0
+						? myGoalsDetails.map((element: any, index: number) => {
+								element.goalKeyId = getGoalKeyId(element, index);
+								return element;
+						  })
+						: [];
+				const updatedRequest = {
+					...objectiveDetail,
+					goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
+					goalStatusId: Enums.TWO,
+					myGoalsDetails: updatedDetail,
+				};
+				apiRequest = updatedRequest;
+				isNew = false;
+			}
+		}
+
+		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
-			const response = saveAndEditObjectiveAndKr(objectiveDetail, type, true);
+			setIsAutoSaving(true);
+			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
 				setShowKr(false);
+				setAutoSaveData({});
+				setIsAutoSaving(null);
 				setObjectiveDetail({
 					...goalDetailObject,
 					myGoalsDetails: [{ ...keyDetailObject }],
 				});
+			} else {
+				if (response !== 'error' && response?.goalObjectiveId) {
+					setAutoSaveData(response ? response : {});
+				}
+				setIsAutoSaving(false);
+				setTimeout(() => {
+					setIsAutoSaving(null);
+				}, 5000);
 			}
 		}
 	};
-
+	const delayedQuery = useCallback(
+		_.debounce((request: any) => {
+			handleSaveObjective({}, 4, request); // Save as Draft
+		}, 1000),
+		[]
+	);
+	const getGoalKeyId = (_element: any, index: number) => {
+		const { myGoalsDetails } = autoSaveData ? autoSaveData : { myGoalsDetails: [] };
+		if (myGoalsDetails && myGoalsDetails.length) {
+			const indexVal = myGoalsDetails.findIndex((_item: any, path: number) => path === index);
+			if (indexVal >= 0) {
+				return myGoalsDetails[indexVal].goalKeyId;
+			}
+		}
+		return Enums.ZERO;
+	};
+	const getCallAutoSave = (obj: any) => {
+		const { myGoalsDetails } = obj;
+		const updatedDetail =
+			myGoalsDetails && myGoalsDetails.length > 0
+				? myGoalsDetails.map((element: any, index: number) => {
+						element.goalKeyId = getGoalKeyId(element, index);
+						return element;
+				  })
+				: [];
+		delayedQuery({
+			...obj,
+			goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
+			goalStatusId: Enums.ONE,
+			myGoalsDetails: updatedDetail,
+		});
+	};
 	/** render component elements */
 	return (
 		<Fragment>
@@ -455,6 +602,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				goalFormError={goalFormError}
 				setShowKr={setShowKr}
 				{...props}
+				autoSaveData={autoSaveData}
+				isAutoSaving={isAutoSaving}
 			/>
 			{openDrawer && (
 				<GoalAttributes
@@ -492,6 +641,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setSnackbarProps={setSnackbarProps}
 					setGoalDetail={setGoalDetail}
 					setShowKr={setShowKr}
+					autoSaveData={autoSaveData}
+					isAutoSaving={isAutoSaving}
 					{...props}
 				/>
 			)}
