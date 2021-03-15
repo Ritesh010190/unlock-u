@@ -861,17 +861,17 @@
 			@include flex;
 		}
 	}
-	.add-objective-dropdown {
-		.add-objective-select {
-			width: 100%;
-		}
-		.add-objective-short-des {
-			padding-top: 0.3125em;
-			font-size: $textSize3;
-			font-style: italic;
-			color: $color3Light2;
-			font-weight: $fontWeightMed;
-		}
+}
+.add-objective-dropdown {
+	.add-objective-select {
+		width: 100%;
+	}
+	.add-objective-short-des {
+		padding-top: 0.3125em;
+		font-size: $textSize3;
+		font-style: italic;
+		color: $color3Light2;
+		font-weight: $fontWeightMed;
 	}
 }
 .kr-add-objective,
