@@ -60,29 +60,32 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Box>
 				)}
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					<OKRTextEditor
-						className={''}
-						toolbarClassName={''}
-						editorClassName={''}
-						rootStyle={{}}
-						editorStyle={{}}
-						toolbarStyle={{}}
-						isToolbarVisible={true}
-						label={t('description')}
-						placeholder={t('objectiveDescPlaceholder')}
-						description={
-							goalsAttribute.objectiveDescription
-								? goalsAttribute.objectiveDescription
-								: objectiveDetail.objectiveDescription
-						}
-						handleEditorChange={(value: any) => {
-							setIsSaveDisabled(false);
-							setGoalsAttribute({
-								...goalsAttribute,
-								objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
-							});
-						}}
-					/>
+					<Box className='obj-desc'>
+						<OKRTextEditor
+							className={'text-editor'}
+							toolbarClassName={'text-editor-toolbar'}
+							editorClassName={'text-editor-textarea'}
+							rootStyle={{}}
+							editorStyle={{}}
+							toolbarStyle={{}}
+							isToolbarVisible={false}
+							label={t('description')}
+							placeholder={t('objectiveDescPlaceholder')}
+							description={
+								goalsAttribute.objectiveDescription
+									? goalsAttribute.objectiveDescription
+									: objectiveDetail.objectiveDescription
+							}
+							handleEditorChange={(value: any) => {
+								setIsSaveDisabled(false);
+								setGoalsAttribute({
+									...goalsAttribute,
+									objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
+								});
+							}}
+						/>
+					</Box>
+
 					{/* <TextField
 						className='obj-desc'
 						label={t('objectiveDescLabel')}
