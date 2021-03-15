@@ -1,4 +1,5 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useRef, useState, useCallback } from 'react';
+import _ from 'lodash';
 import {
 	Box,
 	ClickAwayListener,
@@ -77,9 +78,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (newValue === '' || regexp.test(newValue)) {
 			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
-			updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
+			delayedQuery({
+				goalKeyId: okr.goalKeyId,
+				assignmentTypeId: assignmentTypeId,
+				newValue: newValue,
+				currentYear: currentYear,
+			});
 		}
 	};
+	const delayedQuery = useCallback(
+		_.debounce((request: any) => {
+			updateProgress(request.goalKeyId, request.assignmentTypeId, request.newValue, request.currentYear);
+		}, 1000),
+		[]
+	);
+
 	const AntSwitch = withStyles((theme) => ({
 		root: {
 			width: 28,
@@ -221,7 +234,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
+						<Typography>{okr.currentValue}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
@@ -232,7 +245,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								valueLabelDisplay='off'
 								marks={false}
 								step={10}
-								onChange={handleSliderChange}
+								onChangeCommitted={handleSliderChange}
 							/>
 						</Box>
 
