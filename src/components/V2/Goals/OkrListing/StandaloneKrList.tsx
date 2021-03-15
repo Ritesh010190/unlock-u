@@ -10,7 +10,6 @@ import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
-import { OkrDescriptionPopover } from './OkrDescriptionPopover';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -136,10 +135,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								<DragIndicator />
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
-										{/*<Tooltip title={okr.keyDescription} arrow>
-											<Typography variant='h4'>{okr.keyDescription}</Typography>
-										</Tooltip>
-								{okr.objectiveDescription && <OkrDescriptionPopover description={okr.objectiveDescription} />}*/}
 										<TooltipObjOrphan />
 									</Box>
 								) : (

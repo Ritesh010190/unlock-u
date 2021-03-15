@@ -22,8 +22,6 @@ import { OkrPopperMenu } from '../OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
-import { OkrDescriptionPopover } from './OkrDescriptionPopover';
-import { BackArrow } from '../../../../config/svg/GlobalSvg';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
