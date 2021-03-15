@@ -246,6 +246,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									max={3}
 									loginUserAvatar={okr}
 									currentUser={currentUser}
+									contributorDetailsType={true}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
@@ -427,6 +428,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															: okr
 													}
 													currentUser={currentUser}
+													contributorDetailsType={true}
 												/>
 											</ListItem>
 											<ListItem className='okr-col3'>
