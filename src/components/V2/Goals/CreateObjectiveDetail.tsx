@@ -101,9 +101,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								handleClick={handleDrawerOpen}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
-								<Typography variant='h4'>...</Typography>
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
 							) : (
-								objectiveDetail?.isTyped && isAutoSaving === false && <Typography>Saved</Typography>
+								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
 						</Box>
 					) : (
