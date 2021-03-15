@@ -513,7 +513,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
 		setOpenCalender(() => false);
-		key === 'keyNotes' && setIsUpdated(true);
 		setKeyAttribute((attr: any) => {
 			return { ...attr, [key]: data };
 		});
@@ -654,7 +653,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									isToolbarVisible={false}
 									label={t('description')}
 									placeholder={t('objectiveDescPlaceholder')}
-									description={keyAttribute.keyNotes ? keyAttribute.keyNotes : keyData.keyNotes || ''}
+									description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
 									handleEditorChange={(value: any) => {
 										updateKeyAttrDetail(
 											'keyNotes',
