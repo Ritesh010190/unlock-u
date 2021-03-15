@@ -52,6 +52,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
+	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -139,13 +140,14 @@ export const Goals: React.FC<any> = (props) => {
 						setMaxObjectiveId(0);
 					}, 5000);
 				}
+			}
 
-				if (currentUser) {
-					setOpenDialog(true);
-					setTimeout(() => {
-						setOpenDialog(false);
-					}, 3000);
-				}
+			if (currentUser && !alreadyShown) {
+				setOpenDialog(true);
+				setAlreadyShown(true);
+				setTimeout(() => {
+					setOpenDialog(false);
+				}, 3000);
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
@@ -521,30 +523,27 @@ export const Goals: React.FC<any> = (props) => {
 					isAlign={true}
 				/>
 			)}
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 &&
-				currentUser && (
-					<Dialog
-						className='search-dialog'
-						open={openDialog}
-						onClose={handleDialogClose}
-						aria-labelledby='responsive-dialog-title'
-						TransitionComponent={Slide}
-						transitionDuration={{ enter: 500, exit: 800 }}
-					>
-						<DialogContent>
-							<DialogContentText>
-								<Typography variant='h4'>
-									{currentUser
-										? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
-										: ''}
-								</Typography>
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
-							</DialogContentText>
-						</DialogContent>
-					</Dialog>
-				)}
+			{currentUser && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4'>
+								{currentUser
+									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+									: ''}
+							</Typography>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
 			<PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalForm}

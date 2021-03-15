@@ -611,5 +611,7 @@
 	"SearchEmployee": "Search Employee(s)",
 	"description": "Description",
 	"becomeAContributor": "Become a Contributor",
-	"more": "More"
+	"more": "More",
+	"addedAsContributor": "Become a contributor successfully",
+	"addAContributor": "Add a Contributor"
 }

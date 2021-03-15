@@ -32,6 +32,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		updateProgress,
 		handleAddUserClick,
 		currentUser,
+		handleBecomeAContributorClick,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -84,6 +85,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											icon={<ContributorIcon />}
 											title={t('becomeAContributor')}
 											text={t('becomeAContributor')}
+											handleClick={(event: any) => handleBecomeAContributorClick(event, null, okr)}
 										/>
 
 										{/*	<Box className='people-action-message-wrap'>
@@ -147,7 +149,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							<UserAvatarGroup
 								contributorDetails={
 									okr.contributors && okr.contributors.length
-										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+										? okr.contributors.filter(
+												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+										  )
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -155,7 +159,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								isButtonVisible={!isLocked && okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
 								handleAddUserClick={(event: any) => handleAddUserClick(event, null, okr)}
 								max={3}
-								loginUserAvatar={okr}
+								loginUserAvatar={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.find((item: any) => item.isSource)
+											? okr.contributors.find((item: any) => item.isSource)
+											: okr
+										: okr
+								}
+								currentUser={currentUser}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
