@@ -1,15 +1,5 @@
-import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
-import {
-	Box,
-	ClickAwayListener,
-	Collapse,
-	List,
-	ListItem,
-	Popper,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import { Box, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -22,6 +12,7 @@ import { OkrPopperMenu } from '../OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
+import { ListTooltip } from './ListTooltip';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -164,96 +155,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showActionButton(e, okr, expand);
 	};
 
-	const TooltipObjDiv = (props: any, e: any) => {
-		const { data } = props;
-
-		const [anchorEl, setAnchorEl] = React.useState(null);
-		const handleClick = (event: any) => {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-		};
-		const open = Boolean(anchorEl);
-		const handleClose = () => {
-			setAnchorEl(null);
-		};
-		const divRef = useRef<any>(null);
-		const divtoolRef = useRef<any>(null);
-		const [allowTooltip, setAllowTooltip] = useState(false);
-		const objName = Boolean(data.objectiveName)
-			? data.objectiveName
-			: Boolean(data.keyDescription)
-			? data.keyDescription
-			: '';
-		const description = Boolean(data.objectiveDescription)
-			? data.objectiveDescription
-			: Boolean(data.keyNotes)
-			? data.keyNotes
-			: '';
-		useEffect(() => {
-			if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
-				setAllowTooltip(true);
-			} else {
-				if (description) {
-					var elem = document.createElement('span');
-					elem.className = 'description-arrow';
-					elem.innerHTML = 'arrow';
-					elem.onclick = function (event: any) {
-						setAnchorEl(anchorEl ? null : event.currentTarget);
-					};
-
-					divtoolRef.current.appendChild(elem);
-				}
-			}
-		}, []);
-
-		console.log(objName, description, data);
-		if (allowTooltip) {
-			return (
-				<Fragment>
-					<Tooltip title={objName} arrow>
-						<Typography variant='h4' className='withTooltip' ref={divRef}>
-							{objName}
-						</Typography>
-					</Tooltip>
-					{description && (
-						<Fragment>
-							<Tooltip title={'Description'} arrow>
-								<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
-									arrow
-								</span>
-							</Tooltip>
-							<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-								<ClickAwayListener onClickAway={handleClose}>
-									<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
-								</ClickAwayListener>
-							</Popper>
-						</Fragment>
-					)}
-				</Fragment>
-			);
-		}
-		return (
-			<Fragment>
-				<Typography variant='h4' className='withoutTooltip' ref={divRef}>
-					<Fragment>
-						{objName}
-						{description && (
-							<Tooltip title={'Description'} arrow>
-								<span ref={divtoolRef} className='des-without-tooltip'></span>
-							</Tooltip>
-						)}
-					</Fragment>
-				</Typography>
-				{description && (
-					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
-						</ClickAwayListener>
-					</Popper>
-				)}
-			</Fragment>
-		);
-	};
-
 	return (
 		<Fragment>
 			<Box
@@ -278,7 +179,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
-												<TooltipObjDiv data={okr} />
+												<ListTooltip objName={okr?.objectiveName || ''} description={okr?.objectiveDescription || ''} />
 											</Box>
 										) : (
 											<Fragment>
@@ -414,7 +315,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box>
 														{!kr.edit ? (
 															<Box className='okr-after-edit'>
-																<TooltipObjDiv data={kr} />
+																<ListTooltip objName={kr?.keyDescription || ''} description={kr?.keyNotes || ''} />
 															</Box>
 														) : (
 															<OkrTextEdit
