@@ -613,5 +613,6 @@
 	"more": "More",
 	"addedAsContributor": "Become a contributor successfully",
 	"addAContributor": "Add a Contributor",
-	"contributorAssignedToKR": "Due date cannot be changed as you have contributors who are assisting you"
+	"contributorAssignedToKrDueDate": "Due date cannot be changed as you have contributors who are assisting you",
+	"contributorAssignedToKrStartDate": "Start date cannot be changed as you have contributors who are assisting you"
 }

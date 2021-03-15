@@ -634,8 +634,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
 									handleDateChange={(date: any) => {
-										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
-										setKRAttrDateError({ error: '', helperText: '', type: '' });
+										if (goalDetail.actionType === 'editKR' && contributorDetails && contributorDetails.length > 0) {
+											setModalProps({
+												open: true,
+												type: 'updateDateForKR',
+												message: t('contributorAssignedToKrStartDate'),
+												module: 'user',
+												event: null,
+												data: { metricId: '' },
+											});
+										} else {
+											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
+											setKRAttrDateError({ error: '', helperText: '', type: '' });
+										}
 									}}
 									name={''}
 									showLabel={false}
@@ -671,7 +682,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',
-												message: t('contributorAssignedToKR'),
+												message: t('contributorAssignedToKrDueDate'),
 												module: 'user',
 												event: null,
 												data: { metricId: '' },
