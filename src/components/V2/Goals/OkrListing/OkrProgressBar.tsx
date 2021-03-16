@@ -553,7 +553,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{okr.goalProgressTime && <Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+				{(okr.goalProgressTime || okr.keyProgressTime) && (
+					<Typography variant='body2'>
+						Updated {getTime(okr.goalProgressTime ? okr.goalProgressTime : okr.keyProgressTime)}
+					</Typography>
+				)}
 			</Box>
 		);
 	};

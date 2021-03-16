@@ -307,7 +307,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									</Box>
 								</Box>
 								<OKRButton
-									title={'deleteKeyResult'}
+									title={t('deleteKeyResult')}
 									className='delete-btn'
 									handleClick={(event) => deleteAddedKR(event, keyData)}
 									icon={<DeleteIcon />}
