@@ -643,7 +643,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			if (respData.metricId === 4 && value === 100 && Boolean(respData.isAchieved) && !respData.isAchieved) {
+			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				enqueueSnackbar(t('booleanProgressUpdated'), {
 					variant: 'success',
 					autoHideDuration: 5000,
