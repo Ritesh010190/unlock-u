@@ -52,9 +52,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		>
 			<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
 				<Box className='my-obj-listing-inner'>
+					<DragIndicator />
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
-							<DragIndicator />
 							<Box className='okr-objective'>
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>

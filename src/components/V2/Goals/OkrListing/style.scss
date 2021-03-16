@@ -105,7 +105,7 @@
 		.expand-all-inner {
 			@include flex;
 			align-items: center;
-			padding: 5px 12px 5px 10px;
+			padding: 5px 1.0625em 5px 0.625em;
 			@include border-radius(1em);
 			cursor: pointer;
 			@include transition;
@@ -133,7 +133,7 @@
 }
 .my-obj-listing {
 	ul {
-		padding: 0.875em 0 0.875em 2.3em;
+		padding: 0.875em 0 0.875em 2.5625em;
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
@@ -142,13 +142,6 @@
 			padding: 0 0 0 0;
 			&.okr-col1 {
 				width: 54%;
-				> svg {
-					margin-right: 0.75em;
-					position: absolute;
-					top: 50%;
-					right: 100%;
-					transform: translateY(-50%);
-				}
 			}
 			&.okr-col2 {
 				width: 19%;
@@ -287,6 +280,13 @@
 				min-width: auto;
 			}
 			.okr-head {
+				position: relative;
+				> svg {
+					position: absolute;
+					top: 50%;
+					left: 0.5em;
+					transform: translateY(-50%);
+				}
 				&:hover {
 					.card-toggle {
 						.okr-field-actions {
@@ -387,7 +387,14 @@
 		&.orphen-kr-content {
 			.my-obj-listing-inner {
 				ul {
-					padding-left: 2.3em;
+					padding-left: 2.5625em;
+				}
+				> svg {
+					position: absolute;
+					top: 50%;
+					left: 0.5em;
+					transform: translateY(-50%);
+					z-index: 1;
 				}
 			}
 			.card-toggle {
