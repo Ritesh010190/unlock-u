@@ -432,6 +432,24 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
+				if (isExist.krStatusId === Enums.ONE) {
+					//Pending
+					enqueueSnackbar(`${t('pendingUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else if (isExist.krStatusId === Enums.THREE) {
+					//Declined
+					enqueueSnackbar(`${t('declinedUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
 				const { showAttributeDrawer, actionType, okr } = goalDetail || {};
@@ -449,7 +467,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
 					const resp = await props.checkAlignStatus(apiData);
 					const { entity } = resp.data;
-					if (!entity) {
+					if (entity && entity?.isAligned === false) {
 						setSelectedContributorDetails({
 							...selectedContributorDetails,
 							...selectedUser,
@@ -461,6 +479,25 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						setHideDefaultButton(true);
 						setIsButtonDisable(false);
 						setIsListEnabled(false);
+					} else if (entity?.isAligned && entity?.alignStatus) {
+						if (entity?.alignStatus === Enums.ONE) {
+							//Pending
+							enqueueSnackbar(`${t('pendingUserMessage')}`, {
+								variant: 'info',
+								autoHideDuration: 3000,
+							});
+						} else if (entity?.alignStatus === Enums.THREE) {
+							//Declined
+							enqueueSnackbar(`${t('declinedUserMessage')}`, {
+								variant: 'info',
+								autoHideDuration: 3000,
+							});
+						} else {
+							enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+								variant: 'info',
+								autoHideDuration: 3000,
+							});
+						}
 					} else {
 						enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
 							variant: 'info',
