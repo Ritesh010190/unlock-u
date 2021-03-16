@@ -291,7 +291,7 @@
 	"objectiveRequired": "Please enter Objective Name",
 	"objectiveMaxLengthMsg": "Objective Name should be less than 250 characters",
 	"objectiveDescLabel": "Objective Description",
-	"objectiveDescPlaceholder": "Type your description here",
+	"objectiveDescPlaceholder": "Add description and external links here...",
 	"objectiveCycleLabel": "Objective Cycle",
 	"atLeast1KrMsg": "You need to add at least 1 key result",
 	"krEndDateLessMsg": "Since the Objective end date is lesser than your key result’s date , the due date of the key result(s) shall be updated accordingly. Do you wish to continue?",
@@ -609,8 +609,12 @@
 	"startCurrentSameError": "Current and Target value is same",
 	"goalDueDateUpdate": "As the edited goal due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"SearchEmployee": "Search Employee(s)",
+	"description": "Description",
 	"becomeAContributor": "Become a Contributor",
 	"more": "More",
-	"addedAsContributor": "Become a contributor successfully",
-	"addAContributor": "Add a Contributor"
+	"addedAsContributor": "Congrats! You have successfully become a contributor",
+	"addAContributor": "Add a Contributor",
+	"contributorAssignedToKrDueDate": "Due date cannot be changed as you have contributors who are assisting you",
+	"contributorAssignedToKrStartDate": "Start date cannot be changed as you have contributors who are assisting you",
+	"booleanProgressUpdated": "Awesome! You progress bar would complete only when all your contributors achieve their OKRs too. They may appreciate you following up with them."
 }

@@ -642,6 +642,13 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
+
+			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
+				enqueueSnackbar(t('booleanProgressUpdated'), {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			}
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -687,12 +694,61 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
 		showAddGoalForm(false);
 		if (type === 1) {
-			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
+			const updatedOkr =
+				okr && okr?.contributors && okr?.myGoalsDetails
+					? {
+							...okr,
+							contributors: okr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+							myGoalsDetails:
+								okr?.myGoalsDetails.length > 0
+									? okr?.myGoalsDetails.map((item: any) => {
+											return {
+												...item,
+												contributors: item.contributors.filter(
+													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												),
+											};
+									  })
+									: [],
+					  }
+					: okr;
+			setGoalDetail({ actionType: 'editGoal', okr: updatedOkr, showAttributeDrawer: true });
 		} else {
+			const updatedOkr =
+				okr && okr?.contributors && okr?.myGoalsDetails
+					? {
+							...okr,
+							contributors: okr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+							myGoalsDetails:
+								okr?.myGoalsDetails.length > 0
+									? okr?.myGoalsDetails.map((item: any) => {
+											return {
+												...item,
+												contributors: item.contributors.filter(
+													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												),
+											};
+									  })
+									: [],
+					  }
+					: okr;
+			const updatedKr =
+				kr && kr?.contributors && kr?.contributors.length
+					? {
+							...kr,
+							contributors: kr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+					  }
+					: kr;
 			setGoalDetail({
 				actionType: key === 1 ? 'addNewKr' : 'editKR',
-				okr,
-				kr,
+				okr: updatedOkr,
+				kr: updatedKr,
 				showAttributeDrawer: true,
 			});
 		}
@@ -723,45 +779,45 @@ export const OkrListing: React.FC<any> = (props) => {
 		const selectedUser = getUserDetails();
 
 		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
-		// let sourceType = Enums.TWO;
-		// const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalId;
-		// const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
-		// const resp = await props.checkAlignStatus(apiData);
-		// const { entity } = resp.data;
-		// if (!entity) {
-		setSelectedContributorDetails({
-			...selectedContributorDetails,
-			...selectedUser,
-			goalObjectiveId: goalId,
-			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
-			krStatusId: Enums.ONE,
-			krStatusName: 'Pending',
-			assignmentTypeId: assignmentTypeId || Enums.TWO,
-			keyResult: keyDescription || '',
-			score: score || Enums.ZERO,
-			startDate: startDate || '',
-			dueDate: dueDate || '',
-			startValue: startValue || Enums.ZERO,
-			targetValue: targetValue || Enums.ZERO,
-			message: '',
-			metricName: '',
-			currencyName: '',
-			objectiveName: objectiveName || '',
-			currencyId: currencyId || Enums.ZERO,
-			metricId: metricId || Enums.ZERO,
-			goalKeyId: goalKeyId || Enums.ZERO,
-			isAddedNew: true,
-		});
-		setAddContributorAnchorEl(null);
-		setAddContributorOpen(false);
-		setOpenAddContributorDrawer(true);
-		setBecomeAContributor(true);
-		// } else {
-		// 	enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-		// 		variant: 'info',
-		// 		autoHideDuration: 3000,
-		// 	});
-		// }
+		let sourceType = Enums.TWO;
+		const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalKeyId;
+		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
+		const resp = await props.checkAlignStatus(apiData);
+		const { entity } = resp.data;
+		if (!entity) {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				...selectedUser,
+				goalObjectiveId: goalId,
+				goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+				krStatusId: Enums.TWO,
+				krStatusName: 'Pending',
+				assignmentTypeId: assignmentTypeId || Enums.TWO,
+				keyResult: keyDescription || '',
+				score: score || Enums.ZERO,
+				startDate: startDate || '',
+				dueDate: dueDate || '',
+				startValue: startValue || Enums.ZERO,
+				targetValue: targetValue || Enums.ZERO,
+				message: '',
+				metricName: '',
+				currencyName: '',
+				objectiveName: objectiveName || '',
+				currencyId: currencyId || Enums.ZERO,
+				metricId: metricId || Enums.ZERO,
+				goalKeyId: goalKeyId || Enums.ZERO,
+				isAddedNew: true,
+			});
+			setAddContributorAnchorEl(null);
+			setAddContributorOpen(false);
+			setOpenAddContributorDrawer(true);
+			setBecomeAContributor(true);
+		} else {
+			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
+		}
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
@@ -943,10 +999,30 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const saveChanges = (event: any, okr: any, saveType: number) => {
 		const data = okr;
-		data.objectiveCycleId = currentCycleId;
+		const updatedOkr =
+			data && data?.contributors && data?.myGoalsDetails
+				? {
+						...data,
+						contributors: data.contributors.filter(
+							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+						),
+						myGoalsDetails:
+							data?.myGoalsDetails.length > 0
+								? data?.myGoalsDetails.map((item: any) => {
+										return {
+											...item,
+											contributors: item.contributors.filter(
+												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+											),
+										};
+								  })
+								: [],
+				  }
+				: data;
+		updatedOkr.objectiveCycleId = currentCycleId;
 		if (saveType === 2 || saveType === 3) {
-			if (data.myGoalsDetails && data.myGoalsDetails.length > 0) {
-				saveAndEditObjectiveAndKr(data, saveType, false);
+			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
+				saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
 			} else {
 				showApiMsgs(t('atLeast1KrMsg'), 'error');
 			}
@@ -1417,6 +1493,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							isGoalCreated={isGoalCreated}
 							keyDetailObject={keyDetailObject}
 							goalDetailObject={goalDetailObject}
+							showApiMsgs={showApiMsgs}
 						/>
 					)}
 				</Fragment>

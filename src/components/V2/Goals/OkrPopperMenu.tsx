@@ -14,7 +14,12 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import Feedback from '../../Feedback';
 import { getUserDetails } from '../../../config/utils';
-import { AskFeedbackIcon, RequestOneOnOneIcon, ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
+import {
+	AskFeedbackIcon,
+	GiveFeedbackIcon,
+	RequestOneOnOneIcon,
+	ViewFeedback,
+} from '../../../config/svg/PersonalFeedbackSvg';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked, currentUser } = props;
@@ -67,7 +72,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												}}
 											>
 												<ListItemIcon>
-													<RequestOneOnOneIcon />
+													<GiveFeedbackIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('menuItemGiveFeedback')} />
 											</MenuItem>,

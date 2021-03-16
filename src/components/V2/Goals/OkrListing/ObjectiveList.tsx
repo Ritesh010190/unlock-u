@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Box, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -12,6 +12,7 @@ import { OkrPopperMenu } from '../OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
+import { ListTooltip } from './ListTooltip';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -178,9 +179,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
-												<Tooltip title={okr.objectiveName} arrow>
-													<Typography variant='h4'>{okr.objectiveName}</Typography>
-												</Tooltip>
+												<ListTooltip objName={okr?.objectiveName || ''} description={okr?.objectiveDescription || ''} />
 											</Box>
 										) : (
 											<Fragment>
@@ -234,6 +233,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col2'>
 								<UserAvatarGroup
+									{...props}
 									contributorDetails={
 										okr.contributors && okr.contributors.length
 											? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
@@ -245,6 +245,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									max={3}
 									loginUserAvatar={okr}
 									currentUser={currentUser}
+									contributorDetailsType={true}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
@@ -315,9 +316,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box>
 														{!kr.edit ? (
 															<Box className='okr-after-edit'>
-																<Tooltip title={kr.keyDescription} arrow>
-																	<Typography variant='h4'>{kr.keyDescription}</Typography>
-																</Tooltip>
+																<ListTooltip objName={kr?.keyDescription || ''} description={kr?.keyNotes || ''} />
 															</Box>
 														) : (
 															<OkrTextEdit
@@ -403,6 +402,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<UserAvatarGroup
+													{...props}
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
@@ -425,6 +425,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															: okr
 													}
 													currentUser={currentUser}
+													contributorDetailsType={true}
 												/>
 											</ListItem>
 											<ListItem className='okr-col3'>

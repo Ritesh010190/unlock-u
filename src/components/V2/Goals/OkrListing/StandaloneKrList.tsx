@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
-import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
-import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
@@ -10,6 +9,7 @@ import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
+import { ListTooltip } from './ListTooltip';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -58,9 +58,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								<DragIndicator />
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
-										<Tooltip title={okr.keyDescription} arrow>
-											<Typography variant='h4'>{okr.keyDescription}</Typography>
-										</Tooltip>
+										<ListTooltip objName={okr?.keyDescription || ''} description={okr?.keyNotes || ''} />
 									</Box>
 								) : (
 									<Fragment>
@@ -147,6 +145,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<UserAvatarGroup
+								{...props}
 								contributorDetails={
 									okr.contributors && okr.contributors.length
 										? okr.contributors.filter(
@@ -167,6 +166,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										: okr
 								}
 								currentUser={currentUser}
+								contributorDetailsType={true}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>

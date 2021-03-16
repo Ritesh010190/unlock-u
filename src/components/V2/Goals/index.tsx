@@ -69,6 +69,7 @@ export const Goals: React.FC<any> = (props) => {
 		id: createUUID(),
 		goalKeyId: Enums.ZERO,
 		keyDescription: '',
+		keyNotes: '',
 		score: Enums.ZERO,
 		startDate: formatDate(new Date()),
 		dueDate: formatDate(currentCycleEndDate),
@@ -399,7 +400,7 @@ export const Goals: React.FC<any> = (props) => {
 			data.goalStatusId = type;
 		}
 
-		if (type === Enums.THREE) {
+		if (type === Enums.THREE || type === Enums.FOUR) {
 			data.goalStatusId = Enums.GOAL_STATUS_DRAFT;
 		}
 	};
@@ -449,6 +450,13 @@ export const Goals: React.FC<any> = (props) => {
 				} else if (type === Enums.TWO || type === Enums.THREE) {
 					showAddGoalForm(false);
 					fetchOkr(true);
+				} else if (type === Enums.FOUR) {
+					const responseModal = isAdd
+						? response?.data?.entityList && response?.data?.entityList.length
+							? response?.data?.entityList[0]
+							: {}
+						: response?.data?.entity || {};
+					return responseModal || {};
 				}
 				setTimeout(() => {
 					enqueueSnackbar(response?.data?.messageList?.Result, {

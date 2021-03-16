@@ -1,15 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Avatar, Box } from '@material-ui/core';
 import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
 import { getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
+import { ContributorsListPopover } from './ContributorsListPopover';
+
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
 	lastName?: String;
 	imagePath?: string;
 	fullName?: String;
+	isSource?: boolean;
 }
 interface UserAvatarGroupProps {
 	contributorDetails?: Array<ContributorDetailsProps>;
@@ -22,6 +25,7 @@ interface UserAvatarGroupProps {
 	max?: number;
 	loginUserAvatar?: any;
 	currentUser?: any;
+	contributorDetailsType?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -34,11 +38,29 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		max,
 		loginUserAvatar,
 		currentUser,
+		contributorDetailsType,
 	} = props;
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
 
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	return (
 		<Box className='contributors'>
-			<Box className='contributors-avatar-group'>
+			<Box
+				display='flex'
+				className='contributors-avatar-group'
+				aria-owns={open ? 'mouse-over-popover' : undefined}
+				aria-haspopup='true'
+				onMouseOver={handleOpen}
+				onMouseLeave={handleClose}
+			>
 				{loginUserAvatar && (
 					<Avatar
 						className='contributor-owner'
@@ -58,6 +80,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						{contributorDetails.map(
 							(item: ContributorDetailsProps) =>
 								item &&
+								!item.isSource &&
 								item.employeeId && (
 									<Avatar
 										className={avatarClassName}
@@ -92,8 +115,18 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				) : (
 					<></>
 				)}
+				{contributorDetailsType && (
+					<ContributorsListPopover
+						{...props}
+						open={open}
+						setOpen={setOpen}
+						anchorEl={anchorEl}
+						setAnchorEl={setAnchorEl}
+						contributorDetails={contributorDetails}
+						loginUserAvatar={loginUserAvatar}
+					/>
+				)}
 			</Box>
-			<Box className='contributor-avatar-group-details'></Box>
 		</Box>
 	);
 };
