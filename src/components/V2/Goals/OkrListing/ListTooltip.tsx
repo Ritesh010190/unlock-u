@@ -9,27 +9,26 @@ export const ListTooltip: React.FC<any> = (props) => {
 	const divRef = useRef<any>(null);
 	const divToolRef = useRef<any>(null);
 	const [allowTooltip, setAllowTooltip] = useState(false);
-	let arrowHtml: any = [];
 
 	useEffect(() => {
 		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
 			setAllowTooltip(true);
 		} else {
 			if (description) {
-				var className = 'description-arrow';
-				var elem = document.createElement('span');
+				const className = 'description-arrow';
+				const elem = document.createElement('span');
 				elem.className = className;
 				elem.innerHTML = 'arrow';
 				elem.onclick = function (event: any) {
 					setAnchorEl(anchorEl ? null : event.currentTarget);
 				};
-				if (elem.getElementsByClassName(className).length === 0) {
+				if (divToolRef?.current.childElementCount === 0) {
 					divToolRef?.current?.appendChild(elem);
 				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [description]);
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
