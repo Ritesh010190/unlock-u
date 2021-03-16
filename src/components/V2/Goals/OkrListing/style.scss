@@ -176,7 +176,7 @@
 				max-width: 85%;
 				//padding-left: 2.5625em;
 				position: relative;
-				// min-height: 3.5em;
+				min-height: 1.5em;
 				.okr-after-edit {
 					display: inline-block !important;
 					overflow: inherit !important;
@@ -313,6 +313,7 @@
 						padding: 0px;
 						box-shadow: none;
 						ul {
+							min-height: 100px;
 							li {
 								&.okr-col1 {
 									//width: 50.7%;
