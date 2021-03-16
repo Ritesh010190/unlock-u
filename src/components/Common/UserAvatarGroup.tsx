@@ -104,17 +104,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						</Avatar>
 					)
 				)}
-				{isButtonVisible && !currentUser ? (
-					<OKRButton
-						className='add-btn2'
-						icon={<AddIconSvg />}
-						color='primary'
-						handleClick={handleAddUserClick}
-						disabled={isButtonDisable}
-					/>
-				) : (
-					<></>
-				)}
 				{contributorDetailsType && (
 					<ContributorsListPopover
 						{...props}
@@ -127,6 +116,17 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					/>
 				)}
 			</Box>
+			{isButtonVisible && !currentUser ? (
+				<OKRButton
+					className='add-btn2'
+					icon={<AddIconSvg />}
+					color='primary'
+					handleClick={handleAddUserClick}
+					disabled={isButtonDisable}
+				/>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };
