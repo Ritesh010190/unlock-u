@@ -10,8 +10,8 @@ export default function GoalList(props) {
 	const { t } = useTranslation();
 	return (
 		<ListItem className='okr-col1 okr-drag-info'>
+			{!currentUser ? <DragIndicator /> : ''}
 			<div className='okr-objective'>
-				{!currentUser ? <DragIndicator /> : ''}
 				<Typography variant='body2' component='span'>
 					{props.type === 2 ? '' : ''}
 				</Typography>

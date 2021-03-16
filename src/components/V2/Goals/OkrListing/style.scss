@@ -142,6 +142,13 @@
 			padding: 0 0 0 0;
 			&.okr-col1 {
 				width: 54%;
+				> svg {
+					margin-right: 0.75em;
+					position: absolute;
+					top: 50%;
+					right: 100%;
+					transform: translateY(-50%);
+				}
 			}
 			&.okr-col2 {
 				width: 19%;
@@ -174,9 +181,7 @@
 			}
 			.okr-objective {
 				max-width: 85%;
-				//padding-left: 2.5625em;
-				position: relative;
-				min-height: 1.5em;
+				min-height: 2em;
 				.okr-after-edit {
 					display: inline-block !important;
 					overflow: inherit !important;
@@ -187,11 +192,6 @@
 						-webkit-line-clamp: 2;
 						-webkit-box-orient: vertical;
 					}
-				}
-				> svg {
-					position: absolute;
-					top: 0.75em;
-					left: -2em;
 				}
 				.edit-okr-field {
 					position: relative;
@@ -988,8 +988,8 @@
 	}
 
 	&.kr-add-existing-objective {
-		max-width: 48vw;
-		min-width: 48vw;
+		max-width: 636px;
+		min-width: 636px;
 		margin-right: 0px;
 		margin-top: 0px;
 		padding: 0px;
