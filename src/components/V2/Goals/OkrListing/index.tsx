@@ -784,7 +784,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 		const resp = await props.checkAlignStatus(apiData);
 		const { entity } = resp.data;
-		if (!entity) {
+		if (entity && entity?.isAligned === false) {
 			setSelectedContributorDetails({
 				...selectedContributorDetails,
 				...selectedUser,
@@ -812,6 +812,25 @@ export const OkrListing: React.FC<any> = (props) => {
 			setAddContributorOpen(false);
 			setOpenAddContributorDrawer(true);
 			setBecomeAContributor(true);
+		} else if (entity?.isAligned && entity?.alignStatus) {
+			if (entity?.alignStatus === Enums.ONE) {
+				//Pending
+				enqueueSnackbar(`${t('pendingUserMessage')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else if (entity?.alignStatus === Enums.THREE) {
+				//Declined
+				enqueueSnackbar(`${t('declinedUserMessage')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else {
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			}
 		} else {
 			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 				variant: 'info',
@@ -846,10 +865,24 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
+				if (isExist.krStatusId === Enums.ONE) {
+					//Pending
+					enqueueSnackbar(`${t('pendingUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else if (isExist.krStatusId === Enums.THREE) {
+					//Declined
+					enqueueSnackbar(`${t('declinedUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
 				const { okrDetails } = objectiveKRDetails;
 				let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
@@ -858,7 +891,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 				const resp = await props.checkAlignStatus(apiData);
 				const { entity } = resp.data;
-				if (!entity) {
+				if (entity && entity?.isAligned === false) {
 					setSelectedContributorDetails({
 						...selectedContributorDetails,
 						...selectedUser,
@@ -882,6 +915,25 @@ export const OkrListing: React.FC<any> = (props) => {
 					setAddContributorOpen(false);
 					setOpenAddContributorDrawer(true);
 					setKRAttrDateError(defaultKRDateError);
+				} else if (entity?.isAligned && entity?.alignStatus) {
+					if (entity?.alignStatus === Enums.ONE) {
+						//Pending
+						enqueueSnackbar(`${t('pendingUserMessage')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					} else if (entity?.alignStatus === Enums.THREE) {
+						//Declined
+						enqueueSnackbar(`${t('declinedUserMessage')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					} else {
+						enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					}
 				} else {
 					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 						variant: 'info',
