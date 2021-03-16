@@ -8,10 +8,19 @@ export const ListTooltip: React.FC<any> = (props) => {
 	const open = Boolean(anchorEl);
 	const divRef = useRef<any>(null);
 	const [allowTooltip, setAllowTooltip] = useState(false);
+	let arrowHtml: any = [];
 
 	useEffect(() => {
 		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
 			setAllowTooltip(true);
+		} else {
+			//if (description) {
+			arrowHtml.push(
+				<span className='description-arrow' onClick={handleClick}>
+					{'arrow'}
+				</span>
+			);
+			//}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -54,11 +63,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 							{objName}
 							{description && (
 								<Tooltip title={'Description'} arrow>
-									<span className='des-without-tooltip'>
-										<span className='description-arrow' onClick={handleClick}>
-											{'arrow'}
-										</span>
-									</span>
+									<span className='des-without-tooltip'>{arrowHtml}</span>
 								</Tooltip>
 							)}
 						</Fragment>
