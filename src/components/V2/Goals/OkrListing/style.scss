@@ -53,7 +53,7 @@
 		display: inline-block;
 	}
 	ul {
-		padding: 0;
+		padding: 0 0 0 2.3em;
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
@@ -92,6 +92,7 @@
 		@include flex;
 		align-items: center;
 		align-items: center;
+		margin-left: -2.5625em;
 		svg {
 			max-width: 13px;
 		}
@@ -132,7 +133,7 @@
 }
 .my-obj-listing {
 	ul {
-		padding: 0.875em 0;
+		padding: 0.875em 0 0.875em 2.3em;
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
@@ -173,7 +174,7 @@
 			}
 			.okr-objective {
 				max-width: 85%;
-				padding-left: 2.5625em;
+				//padding-left: 2.5625em;
 				position: relative;
 				// min-height: 3.5em;
 				.okr-after-edit {
@@ -190,7 +191,7 @@
 				> svg {
 					position: absolute;
 					top: 0.75em;
-					left: 0.3125em;
+					left: -2em;
 				}
 				.edit-okr-field {
 					position: relative;
@@ -246,7 +247,7 @@
 			}
 			&.okr-drag-wrap {
 				.card-toggle {
-					padding-left: 2.5625em;
+					//padding-left: 2.5625em;
 					padding-top: 0.1875em;
 				}
 			}
@@ -314,7 +315,7 @@
 						ul {
 							li {
 								&.okr-col1 {
-									width: 50.7%;
+									//width: 50.7%;
 								}
 							}
 							&:hover {
@@ -330,8 +331,19 @@
 						}
 						.okr-objective {
 							max-width: 84%;
+							padding-left: 2.5625em;
 							svg {
 								left: 0.4375em;
+							}
+						}
+						.card-toggle {
+							padding-left: 2.5625em;
+						}
+					}
+					.orphen-kr-content {
+						.my-obj-listing-inner {
+							ul {
+								padding-left: 0px;
 							}
 						}
 					}
@@ -355,6 +367,7 @@
 					background-color: $backgroundColor9;
 					@include border-radius(6px);
 					@include transition;
+					padding-left: 0px;
 					&:hover {
 						.button-gray-border {
 							background-color: $color1 !important;
@@ -371,6 +384,11 @@
 			}
 		}
 		&.orphen-kr-content {
+			.my-obj-listing-inner {
+				ul {
+					padding-left: 2.3em;
+				}
+			}
 			.card-toggle {
 				.btn3 {
 					svg {
@@ -596,6 +614,9 @@
 				width: 0;
 				height: 0;
 				margin-top: 0;
+				&[aria-valuenow~='0'] {
+					margin-left: 0px;
+				}
 				&:hover {
 					box-shadow: unset;
 				}
