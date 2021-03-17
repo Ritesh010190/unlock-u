@@ -2136,6 +2136,11 @@ body {
 			&:hover {
 				background-color: $color9Light2;
 			}
+			.contributor-info {
+				@include flex;
+				align-items: center;
+				flex-direction: column;
+			}
 		}
 	}
 }

@@ -78,7 +78,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						{loginUserAvatar && (
 							<MenuItem>
 								<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
-									<ListItemAvatar>
+									<ListItemAvatar
+										className={loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
+									>
 										{loginUserAvatar.imagePath ? (
 											<Avatar
 												className='avatar-default'
@@ -95,7 +97,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											</Avatar>
 										)}
 									</ListItemAvatar>
-									<Box>
+									<Box className='contributor-info'>
 										<ListItemText
 											className='contributor-name'
 											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
@@ -143,7 +145,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Avatar>
 													)}
 												</ListItemAvatar>
-												<Box>
+												<Box className='contributor-info'>
 													<ListItemText
 														className='contributor-name'
 														primary={`${item.firstName} ${item.lastName}`}
