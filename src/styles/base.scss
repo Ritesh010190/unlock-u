@@ -2138,7 +2138,7 @@ body {
 			}
 			.contributor-info {
 				@include flex;
-				align-items: center;
+				justify-content: center;
 				flex-direction: column;
 			}
 		}
