@@ -172,10 +172,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			>
 				<Box className='my-obj-listing-inner'>
 					<Box className='okr-head'>
+						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-objective'>
-									<DragIndicator />
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>

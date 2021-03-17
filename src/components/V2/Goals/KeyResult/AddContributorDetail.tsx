@@ -124,13 +124,26 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
 		}
-		setKRContributorDetail({
-			...contributorDefaultData,
-			...myObj,
-			assignmentTypeId: Enums.ONE,
-			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
-			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
-		});
+
+		if (type === 3) {
+			setKRContributorDetail({
+				...contributorDefaultData,
+				...myObj,
+				assignmentTypeId: Enums.ONE,
+				goalObjectiveId: Enums.ZERO,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
+		} else {
+			setKRContributorDetail({
+				...contributorDefaultData,
+				...myObj,
+				assignmentTypeId: Enums.ONE,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
+		}
+
 		type === 1 &&
 			setKRContributorDetailDashboard({
 				...contributorDefaultData,
@@ -158,7 +171,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [keyAttribute, keyData, selectedContributorDetails, okrMasterData]);
+	}, [keyAttribute, keyData, selectedContributorDetails, okrMasterData, type]);
 
 	const getDateDifference = (date: any, keyName: string) => {
 		const datesDifferenceInDays = moment(new Date(krContributorDetail[keyName] || new Date())).isAfter(
@@ -331,10 +344,28 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		} else {
 			setIsWithParentObjective(false);
 		}
-		setKRContributorDetail({
-			...krContributorDetail,
-			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-		});
+
+		if (type === 3) {
+			if (item.name === 'WithParentObjective') {
+				setKRContributorDetail({
+					...krContributorDetail,
+					goalObjectiveId: selectedContributorDetails.goalObjectiveId,
+					assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+				});
+			} else {
+				setKRContributorDetail({
+					...krContributorDetail,
+					goalObjectiveId: Enums.ZERO,
+					assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+				});
+			}
+		} else {
+			setKRContributorDetail({
+				...krContributorDetail,
+				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+			});
+		}
+
 		type === 1 &&
 			setKRContributorDetailDashboard({
 				...krContributorDetailDashboard,
