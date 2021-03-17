@@ -79,7 +79,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<MenuItem>
 								<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
 									<ListItemAvatar
-										className={loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
+										className={
+											loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
+										}
 									>
 										{loginUserAvatar.imagePath ? (
 											<Avatar

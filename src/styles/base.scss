@@ -2095,6 +2095,16 @@ body {
 						background-color: $backgroundColor1;
 						@include flex;
 						align-items: center;
+						.avatar-default {
+							width: 30px;
+							height: 30px;
+						}
+					}
+					&.parent-avatar {
+						.avatar-default {
+							max-width: 40px;
+							max-height: 40px;
+						}
 					}
 				}
 
