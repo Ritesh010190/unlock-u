@@ -447,6 +447,6 @@ export const becomeContributor = (data) => {
 
 export const fetchObjectiveList = (data) => {
 	return () => {
-		return getObjectiveListApi(data);
+		return dashboardMyGoalAPI(data);
 	};
 };

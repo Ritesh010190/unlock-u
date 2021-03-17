@@ -449,6 +449,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const getProgressForPeople = () => {
+		const time =
+			okr.assignmentTypeId === 1
+				? okr.keyProgressTime
+				: okr.goalProgressTime
+				? okr.goalProgressTime
+				: okr.keyProgressTime;
 		return (
 			<Box className='kr-progress'>
 				{okr.metricId === 1 ? (
@@ -553,11 +559,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{(okr.goalProgressTime || okr.keyProgressTime) && (
-					<Typography variant='body2'>
-						Updated {getTime(okr.goalProgressTime ? okr.goalProgressTime : okr.keyProgressTime)}
-					</Typography>
-				)}
+				{time && <Typography variant='body2'>Updated {getTime(time)}</Typography>}
 			</Box>
 		);
 	};

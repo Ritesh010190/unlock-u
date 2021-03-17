@@ -777,10 +777,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			goalKeyId,
 		} = Boolean(krDetails) ? krDetails : okrDetails;
 		const selectedUser = getUserDetails();
-
-		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
 		let sourceType = Enums.TWO;
-		const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalKeyId;
+		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
+		const sourceId = krDetails.source && krDetails.source > 0 ? krDetails.source : goalKeyId || 0;
 		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 		const resp = await props.checkAlignStatus(apiData);
 		const { entity } = resp.data;
@@ -884,10 +883,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 				}
 			} else {
-				const { okrDetails } = objectiveKRDetails;
-				let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
+				const { okrDetails, krDetails } = objectiveKRDetails;
+				const goalKeyId = krDetails?.goalKeyId ? krDetails?.goalKeyId : 0;
 				let sourceType = Enums.TWO;
-				const sourceId = okrDetails.source && okrDetails.source > 0 ? okrDetails.source : goalId;
+				const sourceId = krDetails.source && krDetails.source > 0 ? krDetails.source : goalKeyId;
 				const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 				const resp = await props.checkAlignStatus(apiData);
 				const { entity } = resp.data;
