@@ -609,6 +609,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
+						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = Boolean(respData.score) ? respData.score : 0;
 					}
@@ -620,6 +621,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
+							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = Boolean(respData.score) ? respData.score : 0;
 						}
