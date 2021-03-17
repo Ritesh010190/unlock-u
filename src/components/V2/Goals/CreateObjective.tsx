@@ -27,14 +27,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 		showAddGoalForm,
 		durationCycleDetail,
 		currentCycleEndDate,
-		currentCycleId,
 		t,
 		fetchOkr,
 		goalDetail,
 		setGoalDetail,
 		setIsGoalCreated,
 		saveAndEditObjectiveAndKr,
-		setFormSubmit,
 		formSubmit,
 		isGoalCreated,
 		keyDetailObject,
@@ -516,6 +514,23 @@ export const CreateObjective: React.FC<any> = (props) => {
 				apiRequest = updatedRequest;
 				isNew = false;
 			}
+		} else if (type === 3 && autoSaveData) {
+			const { myGoalsDetails } = objectiveDetail;
+			const updatedDetail =
+				myGoalsDetails && myGoalsDetails.length > 0
+					? myGoalsDetails.map((element: any, index: number) => {
+							element.goalKeyId = getGoalKeyId(element, index);
+							return element;
+					  })
+					: [];
+			const updatedRequest = {
+				...objectiveDetail,
+				goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
+				goalStatusId: Enums.ONE,
+				myGoalsDetails: updatedDetail,
+			};
+			apiRequest = updatedRequest;
+			isNew = false;
 		}
 
 		if (validateAddContributorForm(apiRequest, type)) {
@@ -545,7 +560,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const delayedQuery = useCallback(
 		_.debounce((request: any) => {
 			handleSaveObjective({}, 4, request); // Save as Draft
-		}, 1000),
+		}, 500),
 		[]
 	);
 	const getGoalKeyId = (_element: any, index: number) => {
