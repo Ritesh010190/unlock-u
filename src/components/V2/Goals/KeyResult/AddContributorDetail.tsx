@@ -308,7 +308,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					...krContributorDetail,
 					objectiveName: selectedGoal?.objectiveName || '',
 					goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-					assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
 				});
 			}
 		}
