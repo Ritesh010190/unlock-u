@@ -59,8 +59,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
-		fetchOkrForCurrentUser();
-	}, [cycleId]);
+		if (type === 3) {
+			fetchOkrForCurrentUser();
+		}
+	}, [type]);
 	const fetchOkrForCurrentUser = async () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		const response = await props.fetchObjectiveList(data);
@@ -308,7 +310,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					...krContributorDetail,
 					objectiveName: selectedGoal?.objectiveName || '',
 					goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-					assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
 				});
 			}
 		}
