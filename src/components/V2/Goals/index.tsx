@@ -174,7 +174,7 @@ export const Goals: React.FC<any> = (props) => {
 		setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getObjectiveList(data);
+			props.getDashboardDetail(data, isLoader);
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
