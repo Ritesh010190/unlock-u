@@ -454,9 +454,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
 				const { showAttributeDrawer, actionType, okr, kr } = goalDetail || {};
 				if (showAttributeDrawer && (actionType === 'editKR' || actionType === 'addNewKr')) {
-					const goalKeyId = kr?.goalKeyId ? kr?.goalKeyId : 0;
+					const details = kr ? kr : okr;
+					const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
 					let sourceType = Enums.TWO;
-					const sourceId = kr.source && kr.source > 0 ? kr.source : goalKeyId;
+					const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
 					const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
 					const resp = await props.checkAlignStatus(apiData);
 					const { entity } = resp.data;
