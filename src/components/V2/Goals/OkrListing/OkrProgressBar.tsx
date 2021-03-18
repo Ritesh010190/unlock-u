@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState, useCallback } from 'react';
+import React, { Fragment, useState } from 'react';
 import _ from 'lodash';
 import {
 	Box,
@@ -27,7 +27,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		value: okr.score,
 		dueDate: okr.dueDate,
 	});
-	const anchorRef = useRef<any>(null);
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
@@ -86,12 +85,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			});
 		}
 	};
-	const delayedQuery = useCallback(
-		_.debounce((request: any) => {
-			updateProgress(request.goalKeyId, request.assignmentTypeId, request.newValue, request.currentYear);
-		}, 1000),
-		[]
-	);
+
+	const delayedQuery = (request: any) => {
+		updateProgress(request.goalKeyId, request.assignmentTypeId, request.newValue, request.currentYear);
+	};
 
 	const AntSwitch = withStyles((theme) => ({
 		root: {
