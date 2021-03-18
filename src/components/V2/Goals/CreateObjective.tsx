@@ -179,7 +179,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const addNewKR = (formData: any, okrDetails: any) => {
 		const length = okrDetails.myGoalsDetails.length;
 		const index = formData ? okrDetails.myGoalsDetails.findIndex((data: any) => data.id === formData.id) : -1;
-		console.log(formData, okrDetails, index);
 		if (index + Enums.ONE === length) {
 			const updatedGoalDetail = [
 				...okrDetails.myGoalsDetails,
