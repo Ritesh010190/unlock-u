@@ -176,22 +176,21 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param krIndex
 	 * @param formData
 	 */
-	const addNewKR = (formData: any) => {
-		const length = objectiveDetail.myGoalsDetails.length;
-		const index = objectiveDetail.myGoalsDetails.findIndex((data: any) => data.id === formData.id);
-
+	const addNewKR = (formData: any, okrDetails: any) => {
+		const length = okrDetails.myGoalsDetails.length;
+		const index = formData ? okrDetails.myGoalsDetails.findIndex((data: any) => data.id === formData.id) : -1;
 		if (index + Enums.ONE === length) {
 			const updatedGoalDetail = [
-				...objectiveDetail.myGoalsDetails,
+				...okrDetails.myGoalsDetails,
 				{
 					...keyDetailObject,
 					id: createUUID(),
-					dueDate: objectiveDetail.endDate,
-					startDate: objectiveDetail.startDate,
+					dueDate: okrDetails.endDate,
+					startDate: okrDetails.startDate,
 				},
 			];
 			setObjectiveDetail({
-				...objectiveDetail,
+				...okrDetails,
 				myGoalsDetails: [...updatedGoalDetail],
 			});
 		}
@@ -549,11 +548,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 			} else {
 				if (response !== 'error' && response?.goalObjectiveId) {
 					setAutoSaveData(response ? response : {});
+					if (!apiRequest?.isTyped) {
+						const { myGoalsDetails } = apiRequest;
+						const formData =
+							myGoalsDetails && myGoalsDetails.length && myGoalsDetails.find((item: any) => item?.isTyped);
+						addNewKR(formData, apiRequest);
+					}
 				}
 				setIsAutoSaving(false);
 				setTimeout(() => {
 					setIsAutoSaving(null);
-				}, 5000);
+				}, 1500);
 			}
 		}
 	};

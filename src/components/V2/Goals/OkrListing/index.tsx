@@ -601,6 +601,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			let respData = resp.data.entity;
+			let newScore = 0;
+			if (respData?.score) {
+				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
+			}
 			//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
 			let updatedList = [];
@@ -611,7 +615,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.currentValue = value;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
-						item.score = Boolean(respData.score) ? respData.score : 0;
+						item.score = newScore;
 					}
 					return item;
 				});
@@ -623,7 +627,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							keys.currentValue = value;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
-							keys.score = Boolean(respData.score) ? respData.score : 0;
+							keys.score = newScore;
 						}
 						return keys;
 					});

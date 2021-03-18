@@ -1,5 +1,4 @@
 import React, { Fragment, useState } from 'react';
-import _ from 'lodash';
 import {
 	Box,
 	ClickAwayListener,
