@@ -565,7 +565,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const delayedQuery = useCallback(
 		_.debounce((request: any) => {
 			handleSaveObjective({}, 4, request); // Save as Draft
-		}, 1000),
+		}, 500),
 		[]
 	);
 	const getGoalKeyId = (_element: any, index: number) => {
