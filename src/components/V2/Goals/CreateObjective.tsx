@@ -558,14 +558,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsAutoSaving(false);
 				setTimeout(() => {
 					setIsAutoSaving(null);
-				}, 1500);
+				}, 1000);
 			}
 		}
 	};
 	const delayedQuery = useCallback(
 		_.debounce((request: any) => {
 			handleSaveObjective({}, 4, request); // Save as Draft
-		}, 1500),
+		}, 1000),
 		[]
 	);
 	const getGoalKeyId = (_element: any, index: number) => {
