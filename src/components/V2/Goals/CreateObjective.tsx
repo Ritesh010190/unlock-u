@@ -155,6 +155,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param event
 	 */
 	const handleObjectiveNameChange = (event: any) => {
+		event.persist();
 		const { value } = event.target;
 		const { myGoalsDetails } = objectiveDetail;
 		setGoalFormError(defaultFormError);
@@ -565,7 +566,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const delayedQuery = useCallback(
 		_.debounce((request: any) => {
 			handleSaveObjective({}, 4, request); // Save as Draft
-		}, 500),
+		}, 1000),
 		[]
 	);
 	const getGoalKeyId = (_element: any, index: number) => {

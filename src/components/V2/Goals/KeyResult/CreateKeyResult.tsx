@@ -276,7 +276,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							helperText={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''}
 							rows={2}
 							placeholder={t('TypeKeyResultName')}
-							InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true, autoFocus: true }}
+							InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 							disabled={
 								(!objectiveDetail?.objectiveName &&
 									objectiveDetail?.objectiveName?.length === 0 &&
