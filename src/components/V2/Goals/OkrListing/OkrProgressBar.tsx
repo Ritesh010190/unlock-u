@@ -19,6 +19,7 @@ import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } f
 import { Enums } from '../../../../config/enums';
 import AutoSaveIcon from '../../../../images/save.gif';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import _ from 'lodash';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser } = props;
@@ -85,9 +86,42 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 	};
 
-	const delayedQuery = (request: any) => {
-		updateProgress(request.goalKeyId, request.assignmentTypeId, request.newValue, request.currentYear);
-	};
+	const [fieldProgress, setFieldProgress] = useState<any>({
+		goalKeyId: 0,
+		assignmentTypeId: 0,
+		newValue: 0,
+		currentYear: 0,
+	});
+	React.useEffect(() => {
+		if (fieldProgress.goalKeyId > 0) {
+			updateProgress(
+				fieldProgress.goalKeyId,
+				fieldProgress.assignmentTypeId,
+				fieldProgress.newValue,
+				fieldProgress.currentYear
+			);
+		}
+	}, [fieldProgress.newValue]);
+	const delayedQuery = React.useCallback(
+		_.debounce((request: any) => {
+			setFieldProgress({
+				goalKeyId: request.goalKeyId,
+				assignmentTypeId: request.assignmentTypeId,
+				newValue: request.newValue,
+				currentYear: request.currentYear,
+			});
+		}, 1000),
+		[]
+	);
+
+	// const delayedQuery = _.debounce((request: any) => {
+	// 	setSss(request.newValue);
+	// 	//updateProgress(request.goalKeyId, request.assignmentTypeId, request.newValue, request.currentYear);
+	// }, 1000);
+
+	// const delayedQuery = (request: any) => {
+	// 	updateProgress(request.goalKeyId, request.assignmentTypeId, request.newValue, request.currentYear);
+	// };
 
 	const AntSwitch = withStyles((theme) => ({
 		root: {
