@@ -41,7 +41,13 @@ export const OKRCKEditor = (props) => {
 				editor={ClassicEditor}
 				data={value}
 				placeholder={placeholder}
-				config={{ toolbar: [] }}
+				config={{
+					toolbar: [],
+					link: {
+						defaultProtocol: 'https://',
+						addTargetToExternalLinks: true,
+					},
+				}}
 				onChange={(event, editor) => {
 					const data = editor.getData();
 					setValue(data);
