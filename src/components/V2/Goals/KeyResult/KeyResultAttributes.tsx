@@ -36,7 +36,8 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import { OKRTextEditor } from '../../../Common/OKRTextEditor';
+// import { OKRTextEditor } from '../../../Common/OKRTextEditor';
+import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -674,7 +675,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box> */}
 							<Box className='obj-desc'>
-								<OKRTextEditor
+								<OKRCKEditor
+									className={'text-editor'}
+									toolbarClassName={'text-editor-toolbar'}
+									editorClassName={'text-editor-textarea'}
+									label={t('description')}
+									placeholder={t('objectiveDescPlaceholder')}
+									description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
+									handleEditorChange={(value: any) => {
+										updateKeyAttrDetail(
+											'keyNotes',
+											value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
+										);
+									}}
+								/>
+								{/* <OKRTextEditor
 									className={'text-editor'}
 									toolbarClassName={'text-editor-toolbar'}
 									editorClassName={'text-editor-textarea'}
@@ -691,7 +706,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
 										);
 									}}
-								/>
+								/> */}
 							</Box>
 							<Box className='date-settings'>
 								<DatePicker

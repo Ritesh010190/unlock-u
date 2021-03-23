@@ -7,7 +7,8 @@ import { Enums } from '../../../config/enums';
 import { formatDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { OKRTextEditor } from '../../Common/OKRTextEditor';
+// import { OKRTextEditor } from '../../Common/OKRTextEditor';
+import { OKRCKEditor } from '../../Common/OKRCKEditor';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -61,7 +62,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				)}
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					<Box className='obj-desc'>
-						<OKRTextEditor
+						<OKRCKEditor
+							className={'text-editor'}
+							toolbarClassName={'text-editor-toolbar'}
+							editorClassName={'text-editor-textarea'}
+							label={t('description')}
+							placeholder={t('objectiveDescPlaceholder')}
+							description={
+								goalsAttribute.objectiveDescription
+									? goalsAttribute.objectiveDescription
+									: objectiveDetail.objectiveDescription
+							}
+							handleEditorChange={(value: any) => {
+								setIsSaveDisabled(false);
+								setGoalsAttribute({
+									...goalsAttribute,
+									objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
+								});
+							}}
+						/>
+						{/* <OKRTextEditor
 							className={'text-editor'}
 							toolbarClassName={'text-editor-toolbar'}
 							editorClassName={'text-editor-textarea'}
@@ -83,7 +103,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
 								});
 							}}
-						/>
+						/> */}
 					</Box>
 
 					{/* <TextField
