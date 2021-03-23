@@ -12,7 +12,6 @@ import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import AutoSaveIcon from '../../../../images/save.gif';
 
 interface keyResultFormDataProps {
 	index: Number;

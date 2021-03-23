@@ -548,12 +548,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 				});
 			} else {
 				if (response !== 'error' && response?.goalObjectiveId) {
-					setAutoSaveData(response ? response : {});
 					if (!apiRequest?.isTyped) {
 						const { myGoalsDetails } = apiRequest;
 						const formData =
 							myGoalsDetails && myGoalsDetails.length && myGoalsDetails.find((item: any) => item?.isTyped);
 						addNewKR(formData, apiRequest);
+						setAutoSaveData(response ? response : {});
 					}
 				}
 				setIsAutoSaving(false);
