@@ -1,5 +1,5 @@
-import React, { Fragment } from 'react';
-import { Box, FormControlLabel, FormLabel, Switch, Typography } from '@material-ui/core';
+import React, { Fragment, useEffect } from 'react';
+import { Box, FormControlLabel, FormLabel, Switch, Typography, TextField } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
 import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
@@ -27,6 +27,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
+
+	useEffect(() => {
+		objectiveDetail.objectiveName &&
+			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
+
 	const getMinDate = (date: any) => {
 		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? date : new Date();
@@ -35,6 +42,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
+				<Box>
+					<TextField
+						className='obj-desc'
+						label={t('objectiveLabel')}
+						placeholder={t('TypeObjectiveName')}
+						InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
+						fullWidth
+						InputLabelProps={{
+							shrink: true,
+						}}
+						error={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.error) || ''}
+						helperText={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText) || ''}
+						value={goalsAttribute.objectiveName}
+						onChange={(event: any) => {
+							setIsSaveDisabled(false);
+							setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
+						}}
+					/>
+				</Box>
 				{isPrivate === 'true' && (
 					<Box className='private-check' display='flex' alignItems='center'>
 						<FormControlLabel
@@ -81,49 +107,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								});
 							}}
 						/>
-						{/* <OKRTextEditor
-							className={'text-editor'}
-							toolbarClassName={'text-editor-toolbar'}
-							editorClassName={'text-editor-textarea'}
-							rootStyle={{}}
-							editorStyle={{}}
-							toolbarStyle={{}}
-							isToolbarVisible={false}
-							label={t('description')}
-							placeholder={t('objectiveDescPlaceholder')}
-							description={
-								goalsAttribute.objectiveDescription
-									? goalsAttribute.objectiveDescription
-									: objectiveDetail.objectiveDescription
-							}
-							handleEditorChange={(value: any) => {
-								setIsSaveDisabled(false);
-								setGoalsAttribute({
-									...goalsAttribute,
-									objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
-								});
-							}}
-						/> */}
 					</Box>
-
-					{/* <TextField
-						className='obj-desc'
-						label={t('objectiveDescLabel')}
-						placeholder={t('objectiveDescPlaceholder')}
-						fullWidth
-						InputLabelProps={{
-							shrink: true,
-						}}
-						value={
-							goalsAttribute.objectiveDescription
-								? goalsAttribute.objectiveDescription
-								: objectiveDetail.objectiveDescription
-						}
-						onChange={(event: any) => {
-							setIsSaveDisabled(false);
-							setGoalsAttribute({ ...goalsAttribute, objectiveDescription: event.target.value });
-						}}
-					/> */}
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
@@ -149,8 +133,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
 							maxDate={new Date(currentCycleEndDate)}
-							error={goalAttrDateError?.error || ''}
-							helperText={goalAttrDateError?.helperText || ''}
+							error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
+							helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
