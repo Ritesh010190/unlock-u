@@ -49,6 +49,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						placeholder={t('TypeObjectiveName')}
 						InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
 						fullWidth
+						multiline
+						rows={2}
 						InputLabelProps={{
 							shrink: true,
 						}}

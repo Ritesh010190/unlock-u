@@ -670,6 +670,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
 									}}
+									fullWidth
 									multiline
 									error={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText) || ''}
