@@ -53,7 +53,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		t,
 		updateFormDetail,
 		deleteAddedKR,
-		addNewKR,
 		objectiveEndDate,
 		objectiveStartDate,
 		objectiveDetail,
@@ -61,7 +60,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setGoalDetail,
 		goalFormError,
 		setShowKr,
-		autoSaveData,
 		isAutoSaving,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
