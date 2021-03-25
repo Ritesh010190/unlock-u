@@ -5,7 +5,7 @@ export const CommonMessages: React.FC<any> = (props) => {
 	const { snackbarProps, setSnackbarProps } = props;
 	const { show, message, variant } = snackbarProps;
 	const { enqueueSnackbar } = useSnackbar();
-	console.log('');
+
 	useEffect(() => {
 		enqueueSnackbar(message, {
 			variant: variant,
