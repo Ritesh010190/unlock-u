@@ -209,6 +209,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								type={'kr'}
 								t={t}
 								updateProgress={updateProgress}
+								showEditLoader={showEditLoader}
 								currentUser={currentUser}
 							/>
 							<OkrPopperMenu
