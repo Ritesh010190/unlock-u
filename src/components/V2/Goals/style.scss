@@ -390,6 +390,19 @@
 							@include animation(slide-up 0.2s);
 						}
 					}
+					&.kr-decline-form {
+						.kr-text-field {
+							border-bottom: 1.4px solid $backgroundColor6;
+							.MuiFormLabel-root {
+								color: $backgroundColor6;
+							}
+							&:hover {
+								.MuiFormLabel-root {
+									color: $backgroundColor6 !important;
+								}
+							}
+						}
+					}
 				}
 				.obj-assign-to {
 					.MuiButton-root {
