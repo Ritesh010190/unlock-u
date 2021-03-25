@@ -246,6 +246,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
+									isOnHoverVisible={false}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>

@@ -246,6 +246,7 @@
 			overflow-y: auto;
 			@include custom-scrollbar;
 			.okr-drawer-content {
+				min-height: 65vh;
 				padding: 3.5em 2em;
 				margin: 0;
 				background-color: $backgroundColor1;
