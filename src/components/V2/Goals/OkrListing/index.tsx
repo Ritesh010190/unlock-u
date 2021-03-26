@@ -600,8 +600,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			let respData = resp?.data?.entity;
-			const { employeeId, contributorsContribution, updatedOn } = respData;
+			const respData = resp?.data?.entity;
+			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -621,7 +621,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
 										if (member.employeeId === employeeId) {
-											member.contributorsContribution = contributorsContribution || member.contributorsContribution;
+											member.contributorsContribution = score || member.contributorsContribution;
 											member.updatedOn = updatedOn;
 										}
 										return member;
@@ -643,7 +643,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
 											if (member.employeeId === employeeId) {
-												member.contributorsContribution = contributorsContribution || member.contributorsContribution;
+												member.contributorsContribution = score || member.contributorsContribution;
 												member.updatedOn = updatedOn;
 											}
 											return member;
