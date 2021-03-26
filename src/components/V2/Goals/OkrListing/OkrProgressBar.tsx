@@ -21,7 +21,7 @@ import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser } = props;
+	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData } = props;
 	const { color } = getOkrProgressDetails({
 		value: okr.score,
 		dueDate: okr.dueDate,
@@ -65,6 +65,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
+	};
+	const getCurrencyName = (metricId: any, currencyId: any) => {
+		const { metricMasters } = okrMasterData;
+		const currencyData =
+			metricMasters && metricMasters.length > 0 && metricMasters.find((item: any) => item.metricId === metricId);
+		const { metricDataMaster } = currencyData;
+		const currencyDetail =
+			metricDataMaster &&
+			metricDataMaster.length > 0 &&
+			metricDataMaster.find((item: any) => item.dataId === currencyId);
+		return currencyDetail?.name || 'Dollar';
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
@@ -203,7 +214,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								InputProps={{
 									startAdornment: (
 										<InputAdornment position='start'>
-											{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+											{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 										</InputAdornment>
 									),
 								}}
@@ -355,7 +366,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										<Typography variant='body2' className='hover-currency-tooltip'>
 											<Typography variant='body2'>(</Typography>
 											<Typography className='hover-currency-icon' variant='body2'>
-												{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+												{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 												<Typography variant='body2'>{okr.currentValue})</Typography>
 											</Typography>
 										</Typography>
@@ -542,7 +553,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										<Typography variant='body2' className='hover-currency-tooltip'>
 											<Typography variant='body2'>(</Typography>
 											<Typography className='hover-currency-icon' variant='body2'>
-												{getCurrencyIcon(okr?.currencyName ? okr?.currencyName : 'Dollar')}
+												{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 												<Typography variant='body2'>{okr.currentValue})</Typography>
 											</Typography>
 										</Typography>
@@ -626,8 +637,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>${okr.startValue}</Typography>
-						<Typography variant='body2'>${okr.targetValue}</Typography>
+						<Typography variant='body2'>
+							{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+							{okr.startValue}
+						</Typography>
+						<Typography variant='body2'>
+							{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+							{okr.targetValue}
+						</Typography>
 					</Box>
 				) : okr.metricId === 3 ? (
 					<Box className='kr-settings-value'>
