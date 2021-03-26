@@ -219,7 +219,13 @@ export default function Feedback(props) {
 		} else if (openFeedbackType === 3) {
 			handleRequestOneOnOne();
 		} else if (openFeedbackType === 4) {
-			handlePeopleRequestOneOnOne('', props.type, props.objId, props.objective, props.currentUser);
+			handlePeopleRequestOneOnOne(
+				'',
+				props.type,
+				props.objId,
+				props.objective,
+				props.currentUser || props.sourceDetails
+			);
 		} else if (openFeedbackType === 5) {
 			handleGiveFeedback();
 		}
@@ -348,6 +354,9 @@ export default function Feedback(props) {
 			props
 				.requestOneToOneFeedback(data)
 				.then((response) => {
+					if (openFeedbackType === 4) {
+						props?.resetDecline && props.resetDecline();
+					}
 					if (feedbackDetail.type !== 1) {
 						handleFeedbackClose();
 					}
@@ -369,6 +378,8 @@ export default function Feedback(props) {
 						autoHideDuration: 3000,
 					});
 				});
+		} else {
+			props?.resetDecline && props.resetDecline();
 		}
 		setModalOpen(false);
 	};

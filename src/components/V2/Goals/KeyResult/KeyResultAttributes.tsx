@@ -78,7 +78,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		dueDate: keyData.dueDate || keyAttribute?.dueDate,
 		startValue: Enums.ZERO,
 		targetValue: Enums.ZERO,
-		message: '',
+		krAssignerMessage: '',
 		metricName: '',
 		currencyName: '',
 		objectiveName: objectiveDetail?.objectiveName,
