@@ -81,7 +81,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		const { startDate, dueDate, metricId } = keyAttribute;
+		const { startDate, dueDate, metricId, keyDescription } = keyAttribute;
 		const contributorDefaultData = selectedContributorDetails ? selectedContributorDetails : krContributorDetail;
 
 		let myObj = {
@@ -97,6 +97,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
 				startDate: getDateDifference(keyData?.startDate, 'startDate'),
 				dueDate: getDateDifference(keyData?.dueDate, 'dueDate'),
+			};
+		}
+		if (keyDescription) {
+			myObj = {
+				...myObj,
+				keyResult: keyDescription,
 			};
 		}
 		if (startDate) {

@@ -89,7 +89,7 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				hideDefaultButton={false}
 				cancelBtnText={'Request 1:1'}
 				saveButtonText={'Decline'}
-				cancelBtnClass={''}
+				cancelBtnClass={'request-btn'}
 				cancelBtnIcon={''}
 				loader={loader}
 				isSaveButtonDisabled={!declineMessage ? true : false}

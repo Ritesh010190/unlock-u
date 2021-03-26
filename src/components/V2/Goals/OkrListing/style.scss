@@ -1207,8 +1207,8 @@
 
 	.progress-save-loader {
 		position: absolute;
-		left: 10;
-		bottom: 7px;
+		left: 0;
+		bottom: 5px;
 		line-height: 12px;
 	}
 
@@ -1707,6 +1707,23 @@
 	.user-message-info {
 		@include flex;
 		padding-bottom: 0.3125em;
+		.user-info {
+			.MuiTypography-body2 {
+				display: inline-block;
+				&:last-child {
+					margin-left: 0.5em;
+					&:before {
+						content: '';
+						background: $color9;
+						width: 5px;
+						height: 5px;
+						@include border-radius(5px);
+						display: inline-block;
+						margin-right: 0.5em;
+					}
+				}
+			}
+		}
 	}
 	.user-img {
 		margin-right: 0.625em;

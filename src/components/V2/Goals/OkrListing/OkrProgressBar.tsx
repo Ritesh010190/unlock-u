@@ -17,7 +17,6 @@ import {
 import './style.scss';
 import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
-import AutoSaveIcon from '../../../../images/save.gif';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 
@@ -182,7 +181,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 							<Box className='progress-save-loader'>
-								<img src={AutoSaveIcon} alt='...' />
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
 							</Box>
 						)}
 					</Fragment>
@@ -213,7 +216,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 							<Box className='progress-save-loader'>
-								<img src={AutoSaveIcon} alt='...' />
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
 							</Box>
 						)}
 					</Fragment>
@@ -242,7 +249,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 							<Box className='progress-save-loader'>
-								<img src={AutoSaveIcon} alt='...' />
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
 							</Box>
 						)}
 					</Fragment>
@@ -260,7 +271,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Typography>
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 							<Box className='progress-save-loader'>
-								<img src={AutoSaveIcon} alt='...' />
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
 							</Box>
 						)}
 					</Box>
@@ -284,7 +299,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 							<Box className='progress-save-loader'>
-								<img src={AutoSaveIcon} alt='...' />
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
 							</Box>
 						)}
 					</Fragment>
