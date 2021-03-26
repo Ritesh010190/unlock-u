@@ -59,9 +59,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
-		if (type === 3) {
-			fetchOkrForCurrentUser();
-		}
+		type === 3 && fetchOkrForCurrentUser();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 	const fetchOkrForCurrentUser = async () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -80,7 +79,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		const { startDate, dueDate, metricId } = keyAttribute;
+		const { startDate, dueDate, metricId, keyDescription } = keyAttribute;
 		const contributorDefaultData = selectedContributorDetails ? selectedContributorDetails : krContributorDetail;
 
 		let myObj = {
@@ -96,6 +95,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
 				startDate: getDateDifference(keyData?.startDate, 'startDate'),
 				dueDate: getDateDifference(keyData?.dueDate, 'dueDate'),
+			};
+		}
+		if (keyDescription) {
+			myObj = {
+				...myObj,
+				keyResult: keyDescription,
 			};
 		}
 		if (startDate) {

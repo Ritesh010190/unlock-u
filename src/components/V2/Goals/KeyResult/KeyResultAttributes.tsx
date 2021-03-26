@@ -183,6 +183,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	}, [keyData, okrMasterData]);
 
+	useEffect(() => {
+		keyData.keyDescription && updateKeyAttrDetail('keyDescription', keyData.keyDescription);
+	}, [keyData]);
+
 	const setMasterData = async () => {
 		try {
 			const { metricMasters } = okrMasterData || {};
@@ -658,22 +662,22 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
-							{/* <Box>
+							<Box className='kr-label-name'>
 								<TextField
-									className='add-kr'
 									label={t('keyResultTab')}
-									value={keyAttribute.keyDescription ? keyAttribute.keyDescription : keyData.keyDescription}
+									value={keyAttribute.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
 									}}
+									fullWidth
 									multiline
-									error={false}
-									helperText={''}
+									error={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.error) || ''}
+									helperText={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText) || ''}
 									rows={2}
 									placeholder={t('TypeKeyResultName')}
 									InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
 								/>
-							</Box> */}
+							</Box>
 							<Box className='obj-desc'>
 								<OKRCKEditor
 									className={'text-editor'}
