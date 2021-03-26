@@ -286,7 +286,7 @@
 	"errorOnGoalUpdate": "Error while updating Objective",
 	"errorOnRemovingKr": "Error while removing Key Result",
 	"krRemovedSuccess": "Key Result removed successfully!",
-	"objectiveLabel": "Objective Name",
+	"objectiveLabel": "Objective",
 	"objectivePlaceholder": "Type Objective Name",
 	"objectiveRequired": "Please enter Objective Name",
 	"objectiveMaxLengthMsg": "Objective Name should be less than 250 characters",

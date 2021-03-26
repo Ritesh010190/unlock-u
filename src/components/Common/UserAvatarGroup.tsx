@@ -26,6 +26,7 @@ interface UserAvatarGroupProps {
 	loginUserAvatar?: any;
 	currentUser?: any;
 	contributorDetailsType?: boolean;
+	isOnHoverVisible?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -39,6 +40,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		loginUserAvatar,
 		currentUser,
 		contributorDetailsType,
+		isOnHoverVisible = true,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -51,6 +53,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
+
 	return (
 		<Box className='contributors'>
 			<Box
@@ -58,8 +61,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				className='contributors-avatar-group'
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
-				onMouseOver={handleOpen}
-				onMouseLeave={handleClose}
+				onMouseOver={isOnHoverVisible && handleOpen}
+				onMouseLeave={isOnHoverVisible && handleClose}
 			>
 				{loginUserAvatar && (
 					<Avatar

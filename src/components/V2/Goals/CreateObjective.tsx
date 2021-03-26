@@ -34,7 +34,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 
-	const defaultGaolDateError = { error: '', helperText: '' };
+	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
 
 	/** ========= state hooks start ============*/
@@ -210,6 +210,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.metricName = keyAttribute.metricName ? keyAttribute.metricName : element.metricName;
 					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
 					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
+					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
 				}
 				return element;
 			});
@@ -235,6 +236,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			!isSaveDisabled &&
 			((goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
+				objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
 				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
 				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
@@ -244,6 +246,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 			: true;
 	};
 
+	const validGoalAttributeForm = (formData: any) => {
+		if (!formData.objectiveName) {
+			setGaolAttrDateError({
+				error: t('objectiveNameError'),
+				helperText: t('objectiveNameError'),
+				type: 'objectiveName',
+			});
+			return false;
+		} else if (formData.objectiveName?.trim() === '') {
+			setGaolAttrDateError({
+				error: t('objectiveNameError'),
+				helperText: t('objectiveNameError'),
+				type: 'objectiveName',
+			});
+			return false;
+		}
+		return true;
+	};
 	/** handle close objective drawer */
 	const handleDrawerClose = async (event: any, type: String) => {
 		setShowKr(false);
@@ -260,44 +280,52 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setGaolAttrDateError({
 					error: t('startDateDueDateError'),
 					helperText: t('startDateDueDateError'),
+					type: 'dueDate',
 				});
 			} else {
 				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-					setLoader(true);
-					const data = { ...goalsAttribute };
-					const response = await props.updateGoalAttributes(data);
-					if (response && response.data && response.data.status === 200) {
-						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-						setLoader(false);
+					if (validGoalAttributeForm(goalsAttribute)) {
+						setLoader(true);
+						const data = { ...goalsAttribute };
+						const response = await props.updateGoalAttributes(data);
+						if (response && response.data && response.data.status === 200) {
+							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							setLoader(false);
+							setIsSaveDisabled(true);
+							setGaolAttrDateError(defaultGaolDateError);
+							setOpenDrawer(false);
+							setGoalsAttribute({});
+							setGoalDetail({});
+							fetchOkr();
+						}
+					}
+				} else {
+					if (validGoalAttributeForm(goalsAttribute)) {
+						setObjectiveDetail({
+							...objectiveDetail,
+							objectiveName: goalsAttribute.objectiveName
+								? goalsAttribute.objectiveName
+								: objectiveDetail.objectiveName,
+							isPrivate:
+								goalsAttribute.isPrivate === false
+									? goalsAttribute.isPrivate
+									: objectiveDetail.isPrivate
+									? objectiveDetail.isPrivate
+									: goalsAttribute.isPrivate,
+							objectiveDescription: goalsAttribute.objectiveDescription
+								? goalsAttribute.objectiveDescription
+								: objectiveDetail.objectiveDescription,
+							startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
+							endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
+							myGoalsDetails: goalsAttribute.myGoalsDetails
+								? goalsAttribute.myGoalsDetails
+								: objectiveDetail.myGoalsDetails,
+						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenDrawer(false);
 						setGoalsAttribute({});
-						setGoalDetail({});
-						fetchOkr();
 					}
-				} else {
-					setObjectiveDetail({
-						...objectiveDetail,
-						isPrivate:
-							goalsAttribute.isPrivate === false
-								? goalsAttribute.isPrivate
-								: objectiveDetail.isPrivate
-								? objectiveDetail.isPrivate
-								: goalsAttribute.isPrivate,
-						objectiveDescription: goalsAttribute.objectiveDescription
-							? goalsAttribute.objectiveDescription
-							: objectiveDetail.objectiveDescription,
-						startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
-						endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
-						myGoalsDetails: goalsAttribute.myGoalsDetails
-							? goalsAttribute.myGoalsDetails
-							: objectiveDetail.myGoalsDetails,
-					});
-					setIsSaveDisabled(true);
-					setGaolAttrDateError(defaultGaolDateError);
-					setOpenDrawer(false);
-					setGoalsAttribute({});
 				}
 			}
 		} else if (type === 'close') {
