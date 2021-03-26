@@ -42,53 +42,53 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
-				<Box>
-					<TextField
-						className='obj-desc'
-						label={t('objectiveLabel')}
-						placeholder={t('TypeObjectiveName')}
-						InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
-						fullWidth
-						multiline
-						rows={2}
-						InputLabelProps={{
-							shrink: true,
-						}}
-						error={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.error) || ''}
-						helperText={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText) || ''}
-						value={goalsAttribute.objectiveName}
-						onChange={(event: any) => {
-							setIsSaveDisabled(false);
-							setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
-						}}
-					/>
-				</Box>
-				{isPrivate === 'true' && (
-					<Box className='private-check' display='flex' alignItems='center'>
-						<FormControlLabel
-							control={
-								<Switch
-									name='checkedB'
-									checked={
-										goalsAttribute.isPrivate === false
-											? goalsAttribute.isPrivate
-											: objectiveDetail.isPrivate
-											? objectiveDetail.isPrivate
-											: goalsAttribute.isPrivate
-									}
-									onChange={(event) => {
-										setIsSaveDisabled(false);
-										setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
-									}}
-									disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
-								/>
-							}
-							label='Private'
-						/>
-						<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
-					</Box>
-				)}
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
+					<Box className='obj-label-name'>
+						<TextField
+							label={t('objectiveLabel')}
+							placeholder={t('TypeObjectiveName')}
+							InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
+							fullWidth
+							multiline
+							rows={2}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							error={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.error) || ''}
+							helperText={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText) || ''}
+							value={goalsAttribute.objectiveName}
+							onChange={(event: any) => {
+								setIsSaveDisabled(false);
+								setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
+							}}
+						/>
+					</Box>
+					{isPrivate === 'true' && (
+						<Box className='private-check' display='flex' alignItems='center'>
+							<FormControlLabel
+								control={
+									<Switch
+										name='checkedB'
+										checked={
+											goalsAttribute.isPrivate === false
+												? goalsAttribute.isPrivate
+												: objectiveDetail.isPrivate
+												? objectiveDetail.isPrivate
+												: goalsAttribute.isPrivate
+										}
+										onChange={(event) => {
+											setIsSaveDisabled(false);
+											setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+										}}
+										disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+									/>
+								}
+								label='Private'
+							/>
+							<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
+						</Box>
+					)}
+
 					<Box className='obj-desc'>
 						<OKRCKEditor
 							className={'text-editor'}

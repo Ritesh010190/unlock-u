@@ -662,9 +662,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
-							<Box>
+							<Box className='kr-label-name'>
 								<TextField
-									className='add-kr'
 									label={t('keyResultTab')}
 									value={keyAttribute.keyDescription}
 									onChange={(event: any) => {

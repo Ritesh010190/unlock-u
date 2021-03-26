@@ -246,7 +246,7 @@
 			overflow-y: auto;
 			@include custom-scrollbar;
 			.okr-drawer-content {
-				padding: 3.5em 2em;
+				padding: 3.25em 2em;
 				margin: 0;
 				background-color: $backgroundColor1;
 				.okr-drawer-content-inner {
@@ -388,6 +388,19 @@
 						.MuiBox-root {
 							padding-bottom: 1.875em;
 							@include animation(slide-up 0.2s);
+						}
+					}
+					.obj-label-name {
+						.MuiInputBase-root {
+							min-height: 3.5em;
+							border-bottom: 1.4px solid $color2Light1;
+						}
+					}
+					.kr-label-name {
+						padding-bottom: 1.875em;
+						.MuiInputBase-root {
+							min-height: 3.5em;
+							border-bottom: 1.4px solid $color2Light1;
 						}
 					}
 				}
