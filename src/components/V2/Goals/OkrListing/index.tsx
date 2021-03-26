@@ -621,7 +621,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
 										if (member.employeeId === employeeId) {
-											member.contributorsContribution = score || member.contributorsContribution;
+											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
 										}
 										return member;
@@ -643,7 +643,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
 											if (member.employeeId === employeeId) {
-												member.contributorsContribution = score || member.contributorsContribution;
+												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
 											}
 											return member;
