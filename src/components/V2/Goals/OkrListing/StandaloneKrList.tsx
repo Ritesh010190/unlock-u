@@ -33,6 +33,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleAddUserClick,
 		currentUser,
 		handleBecomeAContributorClick,
+		okrMasterData,
 	} = props;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -211,6 +212,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								updateProgress={updateProgress}
 								showEditLoader={showEditLoader}
 								currentUser={currentUser}
+								okrMasterData={okrMasterData}
 							/>
 							<OkrPopperMenu
 								okr={okr}

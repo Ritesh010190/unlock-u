@@ -719,6 +719,10 @@
 		.kr-settings-value {
 			@include flex;
 			justify-content: space-between;
+			svg {
+				width: 10px;
+				height: 10px;
+			}
 		}
 		.kr-progress-action {
 			color: $color9Light1;
