@@ -39,7 +39,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 										<Box className='user-info'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
 											<Typography variant='body2'>{`${sourceContributor?.designation} Received on ${getMonthDate(
-												sourceContributor?.updatedOn
+												sourceContributor?.createdOnAssigner || new Date()
 											)}`}</Typography>
 										</Box>
 									</Box>
