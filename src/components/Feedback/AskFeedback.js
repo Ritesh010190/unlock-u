@@ -297,14 +297,17 @@ export default function AskFeedback(props) {
 									</Collapse>
 								</Fragment>
 							) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
-										/>
-									</ListItem>
-								</List>
+								keysDetail &&
+								keysDetail.length > 0 && (
+									<List>
+										<ListItem>
+											<ListItemText
+												className='active-key'
+												primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
+											/>
+										</ListItem>
+									</List>
+								)
 							)}
 						</div>
 
