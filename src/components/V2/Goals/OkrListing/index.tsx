@@ -30,6 +30,7 @@ import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
 import './style.scss';
 import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
+import Feedback from '../../../Feedback';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -123,6 +124,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [becomeAContributor, setBecomeAContributor] = useState<boolean>(false);
+	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
@@ -291,11 +293,28 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	const resetDecline = () => {
+		setFeedback({ type: 0, open: false });
+		setOpenDrawer({ open: false });
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
 	/** handle drawer close */
-	const handleDeclineDrawerClose = async (event: any, type: String, orphanKRData: any, declineMessage: any) => {
+	const handleDeclineDrawerClose = async (
+		event: any,
+		type: String,
+		orphanKRData: any,
+		declineMessage: any,
+		okr: any,
+		kr: any,
+		goalId: any,
+		goalType: any,
+		sourceContributor: any
+	) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (type === 'close') {
+		if (type === 'requestOneOnOne') {
+			setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId, sourceContributor, declineMessage });
+		} else if (type === 'close') {
 			if (declineMessage) {
 				setModalProps({
 					open: true,
@@ -1839,6 +1858,20 @@ export const OkrListing: React.FC<any> = (props) => {
 					message={objectiveModalProps.message}
 					handleCloseModal={handleCloseObjectiveModal}
 					modalOpen={objectiveModalProps.open}
+				/>
+			)}
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={feedback.okr}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={userDetail}
+					currentUser={feedback.sourceContributor}
+					sourceDetails={feedback.sourceContributor}
+					resetDecline={resetDecline}
+					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
 		</Fragment>

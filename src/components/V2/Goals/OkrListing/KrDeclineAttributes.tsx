@@ -9,6 +9,21 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [declineMessage, setDeclineMessage] = useState<any>(null);
+	const [sourceContributor, setSourceContributor] = useState<any>();
+	const goalId = KRType === 'WithParent' ? okr.goalObjectiveId : keyData.goalKeyId;
+	const goalType = KRType === 'WithParent' ? 'kr' : 'okr';
+
+	useEffect(() => {
+		const { contributors } = kr;
+		if (contributors) {
+			const sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			setSourceContributor(sourceData);
+		} else {
+			const { contributors } = okr;
+			const sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			setSourceContributor(sourceData);
+		}
+	}, [okr, kr]);
 
 	useEffect(() => {
 		const objectiveData = clone(okr);
@@ -32,12 +47,53 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				children={
 					<KrDeclineAttributesDetail {...props} declineMessage={declineMessage} setDeclineMessage={setDeclineMessage} />
 				}
-				handleDrawerClose={(event: any) => handleDeclineDrawerClose(event, 'close', orphanKRData, declineMessage)}
-				handleSaveClick={(event: any) => handleDeclineDrawerClose(event, 'save', orphanKRData, declineMessage)}
-				handleCancelClick={(event: any) => handleDeclineDrawerClose(event, 'close', orphanKRData, declineMessage)}
+				handleDrawerClose={(event: any) =>
+					handleDeclineDrawerClose(
+						event,
+						'close',
+						orphanKRData,
+						declineMessage,
+						okr,
+						keyData,
+						goalId,
+						goalType,
+						sourceContributor
+					)
+				}
+				handleSaveClick={(event: any) =>
+					handleDeclineDrawerClose(
+						event,
+						'save',
+						orphanKRData,
+						declineMessage,
+						okr,
+						keyData,
+						goalId,
+						goalType,
+						sourceContributor
+					)
+				}
+				handleCancelClick={(event: any) =>
+					handleDeclineDrawerClose(
+						event,
+						'requestOneOnOne',
+						orphanKRData,
+						declineMessage,
+						okr,
+						kr,
+						goalId,
+						goalType,
+						sourceContributor
+					)
+				}
 				hideDefaultButton={false}
+				cancelBtnText={'Request 1:1'}
+				saveButtonText={'Decline'}
+				cancelBtnClass={''}
+				cancelBtnIcon={''}
 				loader={loader}
 				isSaveButtonDisabled={!declineMessage ? true : false}
+				isCancelButtonDisabled={false}
 			/>
 		</Fragment>
 	);
