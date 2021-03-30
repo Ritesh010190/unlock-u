@@ -59,7 +59,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
-		type === 3 && fetchOkrForCurrentUser();
+		if (type === 3) {
+			fetchOkrForCurrentUser();
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 	const fetchOkrForCurrentUser = async () => {
@@ -748,14 +750,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
 						className='kr-text-field'
-						value={krContributorDetail?.message}
+						value={krContributorDetail?.krAssignerMessage}
 						onChange={(event: any) => {
 							const { value } = event.target;
-							setKRContributorDetail({ ...krContributorDetail, message: value });
+							setKRContributorDetail({ ...krContributorDetail, krAssignerMessage: value });
 							type === 1 &&
 								setKRContributorDetailDashboard({
 									...krContributorDetailDashboard,
-									message: value,
+									krAssignerMessage: value,
 								});
 						}}
 						multiline

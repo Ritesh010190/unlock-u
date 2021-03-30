@@ -246,7 +246,8 @@
 			overflow-y: auto;
 			@include custom-scrollbar;
 			.okr-drawer-content {
-				padding: 3.25em 2em;
+				min-height: 65vh;
+				padding: 3.5em 2em;
 				margin: 0;
 				background-color: $backgroundColor1;
 				.okr-drawer-content-inner {
@@ -390,6 +391,19 @@
 							@include animation(slide-up 0.2s);
 						}
 					}
+					&.kr-decline-form {
+						.kr-text-field {
+							border-bottom: 1.4px solid $backgroundColor6;
+							.MuiFormLabel-root {
+								color: $backgroundColor6;
+							}
+							&:hover {
+								.MuiFormLabel-root {
+									color: $backgroundColor6 !important;
+								}
+							}
+						}
+					}
 					.obj-label-name {
 						.MuiInputBase-root {
 							min-height: 3.5em;
@@ -442,6 +456,22 @@
 		}
 		.drawer-footer-actions {
 			padding: 0.75em 5em 2.25em;
+			.request-btn {
+				padding-left: 2.5em;
+				padding-right: 1em;
+				margin-left: 2.125em;
+				background-color: $backgroundColor1;
+				border-radius: 2em;
+				border: 1px solid $color2Light1;
+				background-image: url(../../../images/request-one-2-one.svg);
+				background-position: 1em center;
+				background-repeat: no-repeat;
+				background-size: 18px;
+				@include transition;
+				&:hover {
+					box-shadow: 6px 9px 26px $color2Light1;
+				}
+			}
 		}
 		.kr-assign-contributor-attr {
 			.drawer-footer-actions {
