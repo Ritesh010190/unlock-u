@@ -719,6 +719,10 @@
 		.kr-settings-value {
 			@include flex;
 			justify-content: space-between;
+			svg {
+				width: 10px;
+				height: 10px;
+			}
 		}
 		.kr-progress-action {
 			color: $color9Light1;
@@ -1207,8 +1211,8 @@
 
 	.progress-save-loader {
 		position: absolute;
-		left: 10;
-		bottom: 7px;
+		left: 0;
+		bottom: 5px;
 		line-height: 12px;
 	}
 
@@ -1689,5 +1693,67 @@
 	}
 	.public-DraftEditorPlaceholder-root {
 		padding: 0px !important;
+	}
+}
+.message-trail {
+	padding-bottom: 1.5em;
+	.message-trail-label {
+		color: $color9;
+	}
+	.MuiList-root {
+		.MuiListItem-gutters {
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 0px;
+		}
+	}
+
+	.user-message-info {
+		@include flex;
+		padding-bottom: 0.3125em;
+		.user-info {
+			.MuiTypography-body2 {
+				display: inline-block;
+				&:last-child {
+					margin-left: 0.5em;
+					&:before {
+						content: '';
+						background: $color9;
+						width: 5px;
+						height: 5px;
+						@include border-radius(5px);
+						display: inline-block;
+						margin-right: 0.5em;
+					}
+				}
+			}
+		}
+	}
+	.user-img {
+		margin-right: 0.625em;
+	}
+	.user-message-description {
+		padding-left: 3em;
+	}
+	.message-trail-first-label {
+		.first-label-row {
+			position: relative;
+			&::before {
+				content: '';
+				position: absolute;
+				width: 1.4px;
+				height: calc(100% - 50px);
+				top: 51px;
+				left: 20px;
+				background: #cdcdcd;
+			}
+		}
+	}
+	.message-trail-second-label {
+		padding-left: 3em;
+		padding-top: 1.25em;
+		.user-message-description {
+			padding-left: 0px;
+		}
 	}
 }

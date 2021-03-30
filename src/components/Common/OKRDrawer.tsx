@@ -23,6 +23,9 @@ interface OKRDrawerProps {
 	loader?: boolean;
 	cancelBtnText?: String;
 	saveButtonText?: String;
+	cancelBtnClass?: string;
+	cancelBtnIcon?: React.ReactNode;
+	isCancelButtonDisabled?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -41,6 +44,9 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		loader,
 		cancelBtnText,
 		saveButtonText,
+		cancelBtnClass,
+		cancelBtnIcon,
+		isCancelButtonDisabled,
 	} = props;
 
 	return (
@@ -67,7 +73,9 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						{!Boolean(hideDefaultButton) ? (
 							<Fragment>
 								<OKRButton
-									className='button-blue-text'
+									icon={cancelBtnIcon}
+									disabled={isCancelButtonDisabled || false}
+									className={cancelBtnClass || 'button-blue-text'}
 									text={cancelBtnText || 'Cancel'}
 									handleClick={handleCancelClick}
 								/>

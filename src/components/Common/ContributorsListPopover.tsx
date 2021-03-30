@@ -27,7 +27,7 @@ interface ContributorDetailsProps {
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
-	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar } = props;
+	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -38,7 +38,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	const loggedInUserDetail = getUserDetails();
+	const loggedInUserDetail = currentUser ? currentUser : getUserDetails();
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
