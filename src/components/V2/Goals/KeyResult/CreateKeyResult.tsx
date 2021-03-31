@@ -153,6 +153,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
+			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
 			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;
@@ -168,6 +169,21 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
+		}
+		if (formData.keyDescription === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyDescription',
+			});
+			return false;
+		} else if (formData.keyDescription.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyDescription',
+			});
+			return false;
 		}
 		return true;
 	};

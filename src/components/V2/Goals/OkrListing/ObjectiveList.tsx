@@ -42,6 +42,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showApiMsgs,
 		currentUser,
 		handleBecomeAContributorClick,
+		okrMasterData,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -246,6 +247,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
+									isOnHoverVisible={false}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
@@ -286,6 +288,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}
+									okrMasterData={okrMasterData}
 								/>
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
@@ -466,6 +469,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													updateProgress={updateProgress}
 													showEditLoader={showEditLoader}
 													currentUser={currentUser}
+													okrMasterData={okrMasterData}
 												/>
 												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<OkrPopperMenu
