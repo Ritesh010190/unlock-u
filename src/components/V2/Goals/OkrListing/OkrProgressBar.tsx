@@ -67,15 +67,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setOpenProgressDetail(false);
 	};
 	const getCurrencyName = (metricId: any, currencyId: any) => {
-		const { metricMasters } = okrMasterData;
-		const currencyData =
-			metricMasters && metricMasters.length > 0 && metricMasters.find((item: any) => item.metricId === metricId);
-		const { metricDataMaster } = currencyData;
-		const currencyDetail =
-			metricDataMaster &&
-			metricDataMaster.length > 0 &&
-			metricDataMaster.find((item: any) => item.dataId === currencyId);
-		return currencyDetail?.name || 'Dollar';
+		const defaultName = 'Dollar';
+		if (metricId === Enums.TWO && okrMasterData && okrMasterData.length > 0) {
+			const { metricMasters } = okrMasterData;
+			const currencyData =
+				metricMasters && metricMasters.length > 0 && metricMasters.find((item: any) => item.metricId === metricId);
+			const { metricDataMaster } = currencyData;
+			const currencyDetail =
+				metricDataMaster &&
+				metricDataMaster.length > 0 &&
+				metricDataMaster.find((item: any) => item.dataId === currencyId);
+			return currencyDetail?.name || defaultName;
+		}
+		return defaultName;
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
