@@ -34,41 +34,51 @@
 		.create-obj {
 			min-height: 4.25em;
 			margin-bottom: 0.5em;
-			.obj-field {
-				.add-objective {
-					width: 70%;
-					textarea {
-						font-weight: $fontWeightMed;
-					}
+			@include flex;
+			justify-content: space-between;
+			align-items: center;
+			.okr-col1 {
+				width: 54%;
+			}
+			.okr-col2 {
+				width: 19%;
+			}
+			.okr-col3 {
+				width: 15%;
+				.MuiInputLabel-root {
+					display: none;
 				}
-				.obj-field-right {
-					width: 24%;
-					.MuiInputLabel-root {
+				.date-settings {
+					@include animation(fade-in 1.1s);
+					input {
+						padding: 0;
+						width: 4.5em;
+					}
+					.MuiInput-underline:before,
+					.MuiInput-underline:after {
 						display: none;
 					}
-					.date-settings {
-						@include animation(fade-in 1.1s);
-						input {
-							padding: 0;
-							width: 4.5em;
+					button {
+						svg {
+							width: 1em;
+							height: 1em;
+							path {
+								fill: $color1;
+							}
 						}
-						.MuiInput-underline:before,
-						.MuiInput-underline:after {
+						.MuiTouchRipple-root {
 							display: none;
 						}
-						button {
-							svg {
-								width: 1em;
-								height: 1em;
-								path {
-									fill: $color1;
-								}
-							}
-							.MuiTouchRipple-root {
-								display: none;
-							}
-						}
 					}
+				}
+			}
+			.okr-col4 {
+				width: 23%;
+			}
+			.add-objective {
+				width: 70%;
+				textarea {
+					font-weight: $fontWeightMed;
 				}
 			}
 		}

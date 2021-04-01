@@ -6,6 +6,7 @@ import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -48,7 +49,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card'>
 				<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleCloseCreateGoal} />
 				<Box className='create-obj'>
-					<Box className='obj-field' display='flex' justifyContent='space-between'>
+					<Box className='okr-col1'>
 						<TextField
 							className='add-objective'
 							value={objectiveDetail?.objectiveName}
@@ -62,46 +63,50 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							autoFocus={true}
 						/>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-							<Box className='obj-field-right'>
-								<Box className='date-settings'>
-									<Box className='calender-date'>
-										<DatePicker
-											value={objectiveDetail.endDate}
-											handleDateChange={handleDateChange}
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(currentCycleEndDate)}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-											module='goal'
-										/>
-									</Box>
-									<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
-								</Box>
+							<Box className='okr-field-actions'>
+								<OKRButton
+									title={t('goalAttributeText')}
+									className='settings-btn'
+									icon={<SettingsIcon />}
+									handleClick={handleDrawerOpen}
+								/>
 							</Box>
 						) : (
 							<></>
 						)}
 					</Box>
-					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-						<Box className='okr-field-actions'>
-							<OKRButton
-								title={t('goalAttributeText')}
-								className='settings-btn'
-								icon={<SettingsIcon />}
-								handleClick={handleDrawerOpen}
-							/>
-						</Box>
-					) : (
-						<></>
-					)}
+					<Box className='okr-col2'>
+						<UserAvatarGroup />
+					</Box>
+					<Box className='okr-col3'>
+						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+							<Box className='date-settings'>
+								<Box className='calender-date'>
+									<DatePicker
+										value={objectiveDetail.endDate}
+										handleDateChange={handleDateChange}
+										name={''}
+										showLabel={false}
+										minDate={new Date()}
+										maxDate={new Date(currentCycleEndDate)}
+										error={''}
+										helperText={''}
+										format='MMM d'
+										open={openCalender}
+										handleKeyboardButtonClick={handleKeyboardButtonClick}
+										disableToolbar={false}
+										durationCycleDetail={durationCycleDetail}
+										handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+										module='goal'
+									/>
+								</Box>
+								<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					<Box className='okr-col4'></Box>
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number) => (
