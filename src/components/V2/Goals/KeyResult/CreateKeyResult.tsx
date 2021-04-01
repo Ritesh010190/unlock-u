@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, TextField } from '@material-ui/core';
+import { Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -12,6 +12,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -277,53 +278,69 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 			{!Boolean(goalDetail.okr) && (
 				<Box className='create-kr'>
-					<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-						<TextField
-							className='add-kr'
-							value={keyData.keyDescription}
-							onChange={handleKRNameChange}
-							multiline
-							error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
-							helperText={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''}
-							rows={2}
-							placeholder={t('TypeKeyResultName')}
-							InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-							disabled={
-								!objectiveDetail?.objectiveName &&
-								objectiveDetail?.objectiveName?.length === 0 &&
-								!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')
-							}
-						/>
+					<Box className='create-obj-col'>
+						<Box className='okr-col1'>
+							<TextField
+								className='add-kr'
+								value={keyData.keyDescription}
+								onChange={handleKRNameChange}
+								multiline
+								error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
+								helperText={
+									(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
+								}
+								rows={2}
+								placeholder={t('TypeKeyResultName')}
+								InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+								disabled={
+									!objectiveDetail?.objectiveName &&
+									objectiveDetail?.objectiveName?.length === 0 &&
+									!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')
+								}
+							/>
+						</Box>
 						{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-							<Box className='kr-field-right' display='flex' justifyContent='space-between'>
-								<Box className='date-settings'>
-									<Box className='calender-date'>
-										<DatePicker
-											value={keyData.dueDate}
-											handleDateChange={handleKRDateChange}
-											name={''}
-											showLabel={false}
-											minDate={new Date(objectiveStartDate || new Date())}
-											maxDate={new Date(objectiveEndDate || new Date())}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											disableToolbar={false}
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-											module='add-key'
-										/>
+							<Fragment>
+								<Box className='okr-col2'>
+									<UserAvatarGroup />
+								</Box>
+								<Box className='okr-col3'>
+									<Box className='date-settings'>
+										<Box className='calender-date'>
+											<DatePicker
+												value={keyData.dueDate}
+												handleDateChange={handleKRDateChange}
+												name={''}
+												showLabel={false}
+												minDate={new Date(objectiveStartDate || new Date())}
+												maxDate={new Date(objectiveEndDate || new Date())}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												disableToolbar={false}
+												open={openCalender}
+												handleKeyboardButtonClick={handleKeyboardButtonClick}
+												durationCycleDetail={durationCycleDetail}
+												handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+												module='add-key'
+											/>
+										</Box>
 									</Box>
 								</Box>
-								<OKRButton
-									title={t('deleteKeyResult')}
-									className='delete-btn'
-									handleClick={(event) => deleteAddedKR(event, keyData)}
-									icon={<DeleteIcon />}
-								/>
-							</Box>
+								<Box className='okr-col4'>
+									<Box className='obj-progress'>
+										<Typography>0%</Typography>
+										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+										<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+									</Box>
+									<OKRButton
+										title={t('deleteKeyResult')}
+										className='delete-btn'
+										handleClick={(event) => deleteAddedKR(event, keyData)}
+										icon={<DeleteIcon />}
+									/>
+								</Box>
+							</Fragment>
 						) : (
 							<></>
 						)}

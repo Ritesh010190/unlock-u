@@ -1,5 +1,5 @@
-import React from 'react';
-import { Box, Collapse, TextField, Typography } from '@material-ui/core';
+import React, { Fragment } from 'react';
+import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
@@ -49,64 +49,74 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card'>
 				<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleCloseCreateGoal} />
 				<Box className='create-obj'>
-					<Box className='okr-col1'>
-						<TextField
-							className='add-objective'
-							value={objectiveDetail?.objectiveName}
-							onChange={handleObjectiveNameChange}
-							multiline
-							error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
-							helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
-							rows={2}
-							placeholder={t('TypeObjectiveName')}
-							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
-							autoFocus={true}
-						/>
+					<Box className='create-obj-col'>
+						<Box className='okr-col1'>
+							<TextField
+								className='add-objective'
+								value={objectiveDetail?.objectiveName}
+								onChange={handleObjectiveNameChange}
+								multiline
+								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
+								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
+								rows={2}
+								placeholder={t('TypeObjectiveName')}
+								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
+								autoFocus={true}
+							/>
+						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-							<Box className='okr-field-actions'>
-								<OKRButton
-									title={t('goalAttributeText')}
-									className='settings-btn'
-									icon={<SettingsIcon />}
-									handleClick={handleDrawerOpen}
-								/>
-							</Box>
-						) : (
-							<></>
-						)}
-					</Box>
-					<Box className='okr-col2'>
-						<UserAvatarGroup />
-					</Box>
-					<Box className='okr-col3'>
-						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-							<Box className='date-settings'>
-								<Box className='calender-date'>
-									<DatePicker
-										value={objectiveDetail.endDate}
-										handleDateChange={handleDateChange}
-										name={''}
-										showLabel={false}
-										minDate={new Date()}
-										maxDate={new Date(currentCycleEndDate)}
-										error={''}
-										helperText={''}
-										format='MMM d'
-										open={openCalender}
-										handleKeyboardButtonClick={handleKeyboardButtonClick}
-										disableToolbar={false}
-										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-										module='goal'
-									/>
+							<Fragment>
+								<Box className='okr-col2'>
+									<UserAvatarGroup />
 								</Box>
-								<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
-							</Box>
+								<Box className='okr-col3'>
+									<Box className='date-settings'>
+										<Box className='calender-date'>
+											<DatePicker
+												value={objectiveDetail.endDate}
+												handleDateChange={handleDateChange}
+												name={''}
+												showLabel={false}
+												minDate={new Date()}
+												maxDate={new Date(currentCycleEndDate)}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												open={openCalender}
+												handleKeyboardButtonClick={handleKeyboardButtonClick}
+												disableToolbar={false}
+												durationCycleDetail={durationCycleDetail}
+												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+												module='goal'
+											/>
+										</Box>
+										<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
+									</Box>
+								</Box>
+								<Box className='okr-col4'>
+									<Box className='obj-progress'>
+										<Typography>0%</Typography>
+										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+										<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+									</Box>
+								</Box>
+							</Fragment>
 						) : (
 							<></>
 						)}
 					</Box>
-					<Box className='okr-col4'></Box>
+					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+						<Box className='okr-field-actions'>
+							<OKRButton
+								title={t('goalAttributeText')}
+								className='settings-btn'
+								icon={<SettingsIcon />}
+								handleClick={handleDrawerOpen}
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number) => (
