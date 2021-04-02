@@ -581,8 +581,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 						const formData =
 							myGoalsDetails && myGoalsDetails.length && myGoalsDetails.find((item: any) => item?.isTyped);
 						addNewKR(formData, apiRequest);
-						setAutoSaveData(response ? response : {});
 					}
+					setAutoSaveData(response ? response : {});
 				}
 				setIsAutoSaving(false);
 				setTimeout(() => {
@@ -591,9 +591,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 			}
 		}
 	};
+	const [autoSave, setAutoSave] = useState<any>(null);
+	useEffect(() => {
+		autoSave && handleSaveObjective({}, 4, autoSave); // Save as Draft
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [autoSave]);
 	const delayedQuery = useCallback(
 		_.debounce((request: any) => {
-			handleSaveObjective({}, 4, request); // Save as Draft
+			setAutoSave(request);
 		}, 1000),
 		[]
 	);
