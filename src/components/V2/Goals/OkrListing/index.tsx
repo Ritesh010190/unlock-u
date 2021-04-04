@@ -24,7 +24,7 @@ import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getFullName, getUserDetails, isCurrentCycle } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
 import './style.scss';
@@ -130,6 +130,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	const currentYear: any = getLocalStorageItem('year') || null;
 
 	useEffect(() => {
+		setTimeout(() => {
+			checkRedirectToUrl();
+		}, 2000);
+
 		window.addEventListener('scroll', scrollList);
 		addClassWelcome();
 		return () => {
@@ -1343,6 +1347,57 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		return true;
 	};
+	const checkRedirectToUrl = async () => {
+		let redirectUrl: any = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			removeLocalStorageItem('redirectUrl');
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				if (redirectUrl.url.includes('krAssignment')) {
+					const itemArray = redirectUrl.url.split('/');
+					const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+					const acceptDecline = itemArray[5] ? itemArray[5] : 0;
+					if (itemArray[1] === '2') {
+						Promise.allSettled([props.getOkrDetail(okrId), props.getKrDetail(krId)]).then((response: any) => {
+							if (response) {
+								let getOKRDetail =
+									Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+								let getKRDetail =
+									Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+								if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+									setOpenDrawer({
+										open: true,
+										okr: getOKRDetail.data.entity,
+										kr: getKRDetail.data.entity,
+										type: acceptDecline,
+										KRType: 'WithParent',
+									});
+								}
+							}
+						});
+					} else {
+						const krDetail = await props.getKrDetail(krId);
+						if (krDetail.status === 200) {
+							setOpenDrawer({
+								open: true,
+								okr: krDetail.data.entity,
+								kr: {},
+								type: acceptDecline,
+								KRType: 'Standalone',
+							});
+						}
+					}
+					//setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
+					//setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
+
+					//setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })
+					//setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
+				}
+			}
+		}
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}

@@ -70,7 +70,14 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		return true;
 	};
 	const handleDrawerCloseClick = (event: any, type: any) => {
-		if (validateAddContributorForm(orphanKRData)) {
+		if (type === 'close') {
+			setKRAttrDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			handleDrawerClose(event, type, orphanKRData);
+		} else if (validateAddContributorForm(orphanKRData)) {
 			setKRAttrDateError({
 				error: '',
 				helperText: '',
