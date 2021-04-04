@@ -29,9 +29,6 @@ import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
-import { KrDeclineAttributes } from '../V2/Goals/OkrListing/KrDeclineAttributes';
-import { KrAcceptAttributeDetail } from '../V2/Goals/OkrListing/KrAcceptAttributesDetail';
-import { KrAcceptAttributes } from '../V2/Goals/OkrListing/KrAcceptAttributes';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
