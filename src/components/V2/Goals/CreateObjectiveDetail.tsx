@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
@@ -7,6 +7,7 @@ import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { getUserDetails, getUserName } from '../../../config/utils';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -33,7 +34,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		goalFormError,
 		setShowKr,
 	} = props;
-
+	const loginUserAvatar = getUserDetails();
 	const isDisabled = () => {
 		return Boolean(objectiveDetail) &&
 			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
@@ -67,7 +68,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
 								<Box className='okr-col2'>
-									<UserAvatarGroup />
+									<Avatar
+										className='contributor-owner'
+										key={`user-icon-${loginUserAvatar.employeeId}`}
+										alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+										src={loginUserAvatar.imagePath || ''}
+									>
+										{getUserName({
+											firstName: loginUserAvatar.firstName || '',
+											lastName: loginUserAvatar.lastName || '',
+											fullName: loginUserAvatar.fullName || '',
+										})}
+									</Avatar>
 								</Box>
 								<Box className='okr-col3'>
 									<Box className='date-settings'>

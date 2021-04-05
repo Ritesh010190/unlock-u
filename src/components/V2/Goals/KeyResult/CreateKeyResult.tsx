@@ -1,18 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Slider, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
-import { formatDate, getDifferenceBetweenDates } from '../../../../config/utils';
+import { formatDate, getDifferenceBetweenDates, getUserDetails, getUserName } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -62,7 +61,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKr,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
-
+	const loginUserAvatar = getUserDetails();
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -302,7 +301,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 							<Fragment>
 								<Box className='okr-col2'>
-									<UserAvatarGroup />
+									<Avatar
+										className='contributor-owner'
+										key={`user-icon-${loginUserAvatar.employeeId}`}
+										alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+										src={loginUserAvatar.imagePath || ''}
+									>
+										{getUserName({
+											firstName: loginUserAvatar.firstName || '',
+											lastName: loginUserAvatar.lastName || '',
+											fullName: loginUserAvatar.fullName || '',
+										})}
+									</Avatar>
 								</Box>
 								<Box className='okr-col3'>
 									<Box className='date-settings'>
@@ -331,7 +341,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<Box className='obj-progress'>
 										<Typography>0%</Typography>
 										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+										<Typography variant='body2'>{t('noMetricSelected')}</Typography>
 									</Box>
 									<OKRButton
 										title={t('deleteKeyResult')}
