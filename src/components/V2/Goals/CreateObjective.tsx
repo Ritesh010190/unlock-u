@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import _ from 'lodash';
+import { debounce } from 'lodash';
 import { DurationCycleDetailProps } from './dataTypes';
 import { GoalAttributes } from './GoalAttributes';
 import { Enums } from '../../../config/enums';
@@ -188,6 +188,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					id: createUUID(),
 					dueDate: okrDetails.endDate,
 					startDate: okrDetails.startDate,
+					isNewKey: true,
 				},
 			];
 			setObjectiveDetail({
@@ -233,6 +234,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
 					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
+					element.isNewKey = false;
 				}
 				return element;
 			});
@@ -241,6 +243,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				if (element.id === item.id) {
 					if (key === 'keyDescription' || key === 'dueDate') {
 						element.isTyped = true;
+						element.isNewKey = false;
 					}
 					element[key] = value;
 				} else {
@@ -543,10 +546,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				isNew = false;
 			}
 		} else if (type === 3 && autoSaveData) {
-			const { myGoalsDetails } = objectiveDetail;
 			const updatedDetail =
-				myGoalsDetails && myGoalsDetails.length > 0
-					? myGoalsDetails.map((element: any, index: number) => {
+				objectiveDetail.myGoalsDetails && objectiveDetail.myGoalsDetails.length > 0
+					? objectiveDetail.myGoalsDetails.map((element: any, index: number) => {
 							element.goalKeyId = getGoalKeyId(element, index);
 							return element;
 					  })
@@ -582,6 +584,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							myGoalsDetails && myGoalsDetails.length && myGoalsDetails.find((item: any) => item?.isTyped);
 						addNewKR(formData, apiRequest);
 					}
+
 					setAutoSaveData(response ? response : {});
 				}
 				setIsAutoSaving(false);
@@ -592,16 +595,31 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 	};
 	const [autoSave, setAutoSave] = useState<any>(null);
-	useEffect(() => {
-		autoSave && handleSaveObjective({}, 4, autoSave); // Save as Draft
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [autoSave]);
-	const delayedQuery = useCallback(
-		_.debounce((request: any) => {
-			setAutoSave(request);
+	// useEffect(() => {
+	// 	autoSave && handleSaveObjective({}, 4, autoSave); // Save as Draft
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [autoSave]);
+
+	const debouncedSave = useCallback(
+		debounce(async (autoSaveNew: any) => {
+			handleSaveObjective({}, 4, autoSaveNew);
 		}, 1000),
 		[]
 	);
+
+	useEffect(() => {
+		if (autoSave) {
+			debouncedSave(autoSave);
+		}
+	}, [autoSave, debouncedSave]);
+
+	// const delayedQuery = useCallback(
+	// 	_.debounce((request: any) => {
+	// 		setAutoSave(request);
+	// 	}, 1000),
+	// 	[]
+	// );
+
 	const getGoalKeyId = (_element: any, index: number) => {
 		const { myGoalsDetails } = autoSaveData ? autoSaveData : { myGoalsDetails: [] };
 		if (myGoalsDetails && myGoalsDetails.length) {
@@ -621,7 +639,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 						return element;
 				  })
 				: [];
-		delayedQuery({
+		// delayedQuery({
+
+		// });
+
+		setAutoSave({
 			...obj,
 			goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
 			goalStatusId: Enums.ONE,
