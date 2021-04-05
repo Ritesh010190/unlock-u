@@ -68,16 +68,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 	const getCurrencyName = (metricId: any, currencyId: any) => {
 		const defaultName = 'Dollar';
-		if (metricId === Enums.TWO && okrMasterData && okrMasterData.length > 0) {
+		if (metricId === Enums.TWO && okrMasterData && okrMasterData?.metricMasters) {
 			const { metricMasters } = okrMasterData;
 			const currencyData =
 				metricMasters && metricMasters.length > 0 && metricMasters.find((item: any) => item.metricId === metricId);
-			const { metricDataMaster } = currencyData;
-			const currencyDetail =
-				metricDataMaster &&
-				metricDataMaster.length > 0 &&
-				metricDataMaster.find((item: any) => item.dataId === currencyId);
-			return currencyDetail?.name || defaultName;
+			if (currencyData) {
+				const { metricDataMaster } = currencyData;
+				const currencyDetail =
+					metricDataMaster &&
+					metricDataMaster.length > 0 &&
+					metricDataMaster.find((item: any) => item.dataId === currencyId);
+				return currencyDetail?.name || defaultName;
+			}
+			return defaultName;
 		}
 		return defaultName;
 	};
