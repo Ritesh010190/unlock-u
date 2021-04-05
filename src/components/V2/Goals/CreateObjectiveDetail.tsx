@@ -6,8 +6,8 @@ import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getUserDetails, getUserName } from '../../../config/utils';
+import { AvatarGroup, Skeleton } from '@material-ui/lab';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -67,19 +67,29 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
-								<Box className='okr-col2'>
-									<Avatar
-										className='contributor-owner'
-										key={`user-icon-${loginUserAvatar.employeeId}`}
-										alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-										src={loginUserAvatar.imagePath || ''}
-									>
-										{getUserName({
-											firstName: loginUserAvatar.firstName || '',
-											lastName: loginUserAvatar.lastName || '',
-											fullName: loginUserAvatar.fullName || '',
-										})}
-									</Avatar>
+								<Box className='okr-col2 contributors'>
+									<Box className='contributors-avatar-group'>
+										<Avatar
+											className='contributor-owner'
+											key={`user-icon-${loginUserAvatar.employeeId}`}
+											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+											src={loginUserAvatar.imagePath || ''}
+										>
+											{getUserName({
+												firstName: loginUserAvatar.firstName || '',
+												lastName: loginUserAvatar.lastName || '',
+												fullName: loginUserAvatar.fullName || '',
+											})}
+										</Avatar>
+										<AvatarGroup max={3} className='contributor-list'>
+											<Skeleton variant='circle' animation={false}>
+												<Avatar />
+											</Skeleton>
+											<Skeleton variant='circle' animation={false}>
+												<Avatar />
+											</Skeleton>
+										</AvatarGroup>
+									</Box>
 								</Box>
 								<Box className='okr-col3'>
 									<Box className='date-settings'>

@@ -16,8 +16,13 @@
 		}
 		.okr-col2 {
 			width: 19%;
-			.contributors {
+			&.contributors {
 				@include animation(fade-in 1.1s);
+				.contributors-avatar-group {
+					.MuiSkeleton-root {
+						background: #efefef;
+					}
+				}
 			}
 		}
 		.okr-col3 {
