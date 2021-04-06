@@ -53,6 +53,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
 	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
+	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -128,6 +129,33 @@ export const Goals: React.FC<any> = (props) => {
 
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+
+				//==== check is highlightGoal is set and goal is exits in the list
+				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
+				if (getLocalStorageItem('highlightGoal')) {
+					highlightGoalId = parseInt(highlightGoalId);
+					setHighlightGoalId(highlightGoalId);
+
+					setTimeout(() => {
+						var element = document.getElementById('myGoal' + highlightGoalId);
+						if (element) {
+							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+						}
+					}, 2000);
+
+					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
+						setTimeout(() => {
+							//removeLocalStorageItem('highlightGoal');
+							//removeLocalStorageItem('goalType');
+						}, 20000);
+					} else {
+						setTimeout(() => {
+							setHighlightGoalId(0);
+							//removeLocalStorageItem('highlightGoal');
+							//removeLocalStorageItem('goalType');
+						}, 7000);
+					}
+				}
 
 				const maxObjectiveIdLocal: any = getLocalStorageItem('maxGoalObjectiveId') || 0;
 				if (maxObjectiveIdLocal) {
@@ -598,6 +626,8 @@ export const Goals: React.FC<any> = (props) => {
 						sortingColumn={sortingColumn}
 						sortOrder={sortOrder}
 						maxObjectiveId={maxObjectiveId}
+						highlightGoalId={highlightGoalId}
+						setHighlightGoalId={setHighlightGoalId}
 						setIsGoalCreated={setIsGoalCreated}
 						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 						setFormSubmit={setFormSubmit}

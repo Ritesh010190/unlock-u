@@ -89,8 +89,12 @@ export default function Notification(props) {
 		if (Boolean(redirectUrl)) {
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				readNotifications('', redirectUrl);
-				removeLocalStorageItem('redirectUrl');
+				if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+					//it's for email redirection to open accept/decline KR
+				} else {
+					readNotifications('', redirectUrl);
+					removeLocalStorageItem('redirectUrl');
+				}
 			}
 		}
 	};
@@ -299,6 +303,16 @@ export default function Notification(props) {
 					history.push(HOME);
 					props.updateRoute(HOME);
 				}
+			} else if (item.url && item.url.includes('KRAcceptDecline')) {
+				removeLocalStorageItem('currentUser');
+				const itemArray = item.url.split('/');
+				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+
+				setLocalStorageItem('highlightGoal', krId);
+				setLocalStorageItem('goalType', objId > 0 ? 1 : 2);
+				handleNotificationClose();
+				history.push(HOME);
 			}
 		} catch (err) {}
 	};
@@ -345,6 +359,22 @@ export default function Notification(props) {
 			text
 		);
 	};
+	const checkKrAssignment = (notification) => {
+		const itemArray = notification.url.split('/');
+		const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
+		let flag = false;
+		if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
+			if (type > 0) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+		} else {
+			flag = false;
+		}
+		return flag;
+	};
+
 	const checkRequestOneOnOneType = (notification) => {
 		const itemArray = notification.url.split('/');
 		const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
@@ -394,6 +424,28 @@ export default function Notification(props) {
 				.catch((error) => {
 					console.error(error);
 				});
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const requestKrAssignment = async (notification, status) => {
+		try {
+			const itemArray = notification.url.split('/');
+			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+			if (krId > 0) {
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: `krAssignmentOpenDrawer/${krId}/${okrId}/${status}`,
+					})
+				);
+				handleNotificationClose();
+				history.push(HOME);
+				props.updateRoute(HOME);
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -463,14 +515,35 @@ export default function Notification(props) {
 															color='primary'
 															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
 														>
-															{t('requestOneOnOneForAccept')}
+															{t('acceptLabel')}
 														</Button>
 														<Button
 															className='btn2'
 															color='primary'
 															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
 														>
-															{t('requestOneOnOneForReject')}
+															{t('rejectLabel')}
+														</Button>
+													</Box>
+												</ListItemText>
+											) : checkKrAssignment(item) ? (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+													<Box className='notification-actions'>
+														<Button
+															className='btn1'
+															color='primary'
+															onClick={() => requestKrAssignment(item, 'accept')}
+														>
+															{t('acceptLabel')}
+														</Button>
+														<Button
+															className='btn2'
+															color='primary'
+															onClick={() => requestKrAssignment(item, 'decline')}
+														>
+															{t('rejectLabel')}
 														</Button>
 													</Box>
 												</ListItemText>

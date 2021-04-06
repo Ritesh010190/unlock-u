@@ -13,6 +13,7 @@ import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from './ListTooltip';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -43,6 +44,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		currentUser,
 		handleBecomeAContributorClick,
 		okrMasterData,
+		highlightGoalId,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -154,6 +156,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setNewKeyList([]);
 		setIsAddClicked(false);
 		showActionButton(e, okr, expand);
+	};
+
+	const expendKeyResult = (goal: any) => {
+		if (
+			getLocalStorageItem('goalType') &&
+			getLocalStorageItem('goalType') === '2' &&
+			goal.myGoalsDetails.length > 0 &&
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
+		) {
+			return true;
+		} else {
+			return false;
+		}
 	};
 
 	return (
@@ -305,7 +320,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 						</List>
 					</Box>
-					<Collapse className='okr-keys-listing' in={okr.expand}>
+					<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any) => (
 								<Box
