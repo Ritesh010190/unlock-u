@@ -34,7 +34,13 @@ export const UserSearchListPopover: React.FC<any> = (props) => {
 								return (
 									<MenuItem key={`filter${idx}`}>
 										<ListItemText>{user}</ListItemText>
-										<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+										<Button
+											className='cancel-btn'
+											onClick={() => {
+												handleClose();
+												clearSearch(user);
+											}}
+										>
 											<CancelIcon />
 										</Button>
 									</MenuItem>
