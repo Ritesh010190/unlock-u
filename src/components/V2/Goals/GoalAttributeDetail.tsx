@@ -24,6 +24,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGaolAttrDateError,
 		goalDetail,
 		updateGoalDueDate,
+		updateGoalStartDate,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -116,20 +117,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							durationCycleDetail={durationCycleDetail}
 							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
-								setIsSaveDisabled(false);
-								setGaolAttrDateError({});
-
-								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
-										new Date(formatDate(date) || new Date()),
-										'days'
-									);
-									return {
-										...item,
-										startDate: !datesDifferenceInDays ? formatDate(date) : item.startDate,
-									};
-								});
-								setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalStartDate(date, true);
+								} else {
+									updateGoalStartDate(date, false);
+								}
 							}}
 							name={''}
 							showLabel={false}
@@ -141,24 +133,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
-								setIsSaveDisabled(false);
-								setGaolAttrDateError({});
-
-								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
-										new Date(formatDate(detail.endOfMonthDate) || new Date()),
-										'days'
-									);
-									return {
-										...item,
-										startDate: !datesDifferenceInDays ? formatDate(detail.endOfMonthDate) : item.startDate,
-									};
-								});
-								setGoalsAttribute({
-									...goalsAttribute,
-									startDate: formatDate(detail.endOfMonthDate),
-									myGoalsDetails: [...updatedData],
-								});
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalStartDate(detail, true);
+								} else {
+									updateGoalStartDate(detail, false);
+								}
 							}}
 						/>
 						<DatePicker
