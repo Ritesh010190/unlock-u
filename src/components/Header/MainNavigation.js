@@ -2,13 +2,10 @@ import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link, Typography } from '@material-ui/core';
-import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-url';
+import { HOME, MY_GOAL, INSIGHT } from '../../config/app-url';
 import { HomeHoverIcon, HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
-import { isPermission, isModulePermission } from '../../config/utils';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import HomeGrayImage from '../../images/home-gray.svg';
-import HomeBlueImage from '../../images/home-blue.svg';
+import { isModulePermission } from '../../config/utils';
 
 export default function MainNavigation(props) {
 	const { currentRoute, updateRoute, location, resetOkr } = props;

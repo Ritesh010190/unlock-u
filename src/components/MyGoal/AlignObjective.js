@@ -6,8 +6,6 @@ import {
 	Typography,
 	FormControl,
 	Button,
-	Select,
-	MenuItem,
 	List,
 	ListItem,
 	FormControlLabel,
@@ -28,7 +26,6 @@ import Contributors from './Contributors';
 import AlertDialog from '../Common/Dialog';
 import noFound from '../../images/no-found.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
-import { IS_VISIBLE } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
 
 export const AlignObjective = (props) => {
