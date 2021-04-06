@@ -64,6 +64,15 @@ export default function MyUserHead(props) {
 			setSearchValue('');
 		}
 	};
+	const [open, setOpen] = useState(false);
+	const handleOpen = (event) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	/*=========== Search User end ==============*/
 
 	/*===== fetch Designation =========*/
@@ -128,16 +137,7 @@ export default function MyUserHead(props) {
 	if (scrolled) {
 		x.push('scrolled');
 	}
-	const [open, setOpen] = useState(false);
-
-	const handleOpen = (event) => {
-		setAnchorEl(event.currentTarget);
-		setOpen(true);
-	};
-	const handleClose = () => {
-		setOpen(false);
-		setAnchorEl(null);
-	};
+	
 	return (
 		<div className={x.join(' ')}>
 			<div className='global-header'>
