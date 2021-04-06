@@ -609,6 +609,7 @@
 	"startCurrentSameError": "Current and Target value is same",
 	"noMetricSelected" : "No Metric Selected",
 	"goalDueDateUpdate": "As the edited objective due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
+	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
 	"description": "Description",
 	"becomeAContributor": "Become a Contributor",
