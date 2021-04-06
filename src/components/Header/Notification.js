@@ -299,6 +299,32 @@ export default function Notification(props) {
 					history.push(HOME);
 					props.updateRoute(HOME);
 				}
+			} else if (item.url && item.url.includes('KRAcceptDecline')) {
+				removeLocalStorageItem('currentUser');
+				const itemArray = item.url.split('/');
+				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+
+				setLocalStorageItem('goalType', objId === 0 ? 1 : 2);
+				setLocalStorageItem('highlightGoal', krId);
+				handleNotificationClose();
+				history.push(HOME);
+			} else if (item.url && item.url.toLowerCase().includes('krassignment')) {
+				const itemArray = item.url.split('/');
+				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const status = itemArray[4] ? parseInt(itemArray[4]) : 0;
+				if (krId > 0) {
+					removeLocalStorageItem('currentUser');
+					setLocalStorageItem(
+						'redirectUrl',
+						JSON.stringify({
+							url: `${item.url}/${status}`,
+						})
+					);
+					handleNotificationClose();
+					history.push(HOME);
+					props.updateRoute(HOME);
+				}
 			}
 		} catch (err) {}
 	};
@@ -349,7 +375,7 @@ export default function Notification(props) {
 		const itemArray = notification.url.split('/');
 		const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
 		let flag = false;
-		if (notification.url && notification.url.includes('krAssignment')) {
+		if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
 			if (type > 0) {
 				flag = true;
 			} else {

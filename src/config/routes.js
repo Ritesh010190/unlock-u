@@ -147,11 +147,21 @@ export default function AppRoutes(props) {
 				);
 				setLocalStorageItem('empId', empId);
 			}
-		} else if (urlType === 'krAssignment') {
+		} else if (urlType === 'krassignment') {
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
 					url: url,
+				})
+			);
+			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'kracceptdecline') {
+			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `KRAcceptDecline/${type}/${id}`,
 				})
 			);
 			setLocalStorageItem('empId', empId);

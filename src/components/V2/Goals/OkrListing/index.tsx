@@ -64,6 +64,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		isLocked,
 		scrollTo,
 		setShowAlignGoal,
+		setHighlightGoalId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1353,7 +1354,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('redirectUrl');
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				if (redirectUrl.url.includes('krAssignment')) {
+				if (redirectUrl.url.toLowerCase().includes('krassignment')) {
 					const itemArray = redirectUrl.url.split('/');
 					const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 					const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
@@ -1388,11 +1389,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							});
 						}
 					}
-					//setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
-					//setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
-
-					//setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })
-					//setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
 				}
 			}
 		}
@@ -1749,6 +1745,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleAddUserClick={handleAddUserClick}
 																	handleBecomeAContributorClick={handleBecomeAContributorClick}
 																	maxObjectiveId={props.maxObjectiveId}
+																	highlightGoalId={props.highlightGoalId}
+																	setHighlightGoalId={setHighlightGoalId}
 																	addNewKeyResult={addNewKeyResult}
 																	saveChanges={saveChanges}
 																	handleDeleteOkr={handleDeleteOkr}
@@ -1828,6 +1826,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleAddUserClick={handleAddUserClick}
 																	handleBecomeAContributorClick={handleBecomeAContributorClick}
 																	maxObjectiveId={props.maxObjectiveId}
+																	highlightGoalId={props.highlightGoalId}
 																	addNewKeyResult={addNewKeyResult}
 																	saveChanges={saveChanges}
 																	handleDeleteOkr={handleDeleteOkr}
