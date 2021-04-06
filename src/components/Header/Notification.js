@@ -89,8 +89,12 @@ export default function Notification(props) {
 		if (Boolean(redirectUrl)) {
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				readNotifications('', redirectUrl);
-				removeLocalStorageItem('redirectUrl');
+				if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+					//it's for email redirection to open accept/decline KR
+				} else {
+					readNotifications('', redirectUrl);
+					removeLocalStorageItem('redirectUrl');
+				}
 			}
 		}
 	};
@@ -302,29 +306,13 @@ export default function Notification(props) {
 			} else if (item.url && item.url.includes('KRAcceptDecline')) {
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url.split('/');
-				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 
-				setLocalStorageItem('goalType', objId === 0 ? 1 : 2);
 				setLocalStorageItem('highlightGoal', krId);
+				setLocalStorageItem('goalType', objId > 0 ? 1 : 2);
 				handleNotificationClose();
 				history.push(HOME);
-			} else if (item.url && item.url.toLowerCase().includes('krassignment')) {
-				const itemArray = item.url.split('/');
-				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-				const status = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				if (krId > 0) {
-					removeLocalStorageItem('currentUser');
-					setLocalStorageItem(
-						'redirectUrl',
-						JSON.stringify({
-							url: `${item.url}/${status}`,
-						})
-					);
-					handleNotificationClose();
-					history.push(HOME);
-					props.updateRoute(HOME);
-				}
 			}
 		} catch (err) {}
 	};
@@ -441,16 +429,17 @@ export default function Notification(props) {
 		}
 	};
 
-	const requestKrAssignment = async (_event, notification, status) => {
+	const requestKrAssignment = async (notification, status) => {
 		try {
 			const itemArray = notification.url.split('/');
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 			if (krId > 0) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
-						url: `${notification.url}/${status}`,
+						url: `krAssignmentOpenDrawer/${krId}/${okrId}/${status}`,
 					})
 				);
 				handleNotificationClose();
@@ -545,14 +534,14 @@ export default function Notification(props) {
 														<Button
 															className='btn1'
 															color='primary'
-															onClick={(event) => requestKrAssignment(event, item, 'accept')}
+															onClick={() => requestKrAssignment(item, 'accept')}
 														>
 															{t('acceptLabel')}
 														</Button>
 														<Button
 															className='btn2'
 															color='primary'
-															onClick={(event) => requestKrAssignment(event, item, 'decline')}
+															onClick={() => requestKrAssignment(item, 'decline')}
 														>
 															{t('rejectLabel')}
 														</Button>

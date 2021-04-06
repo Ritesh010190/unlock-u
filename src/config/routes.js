@@ -148,20 +148,28 @@ export default function AppRoutes(props) {
 				setLocalStorageItem('empId', empId);
 			}
 		} else if (urlType === 'krassignment') {
-			setLocalStorageItem(
-				'redirectUrl',
-				JSON.stringify({
-					url: url,
-				})
-			);
+			const krId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const okrId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const acceptDecline = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			const status = acceptDecline === 1 ? 'accept' : acceptDecline === 2 ? 'decline' : '';
+			if (krId > 0) {
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: `krAssignmentOpenDrawer/${krId}/${okrId}/${status}`,
+					})
+				);
+			}
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'kracceptdecline') {
-			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
-			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			const type = Boolean(urlItem[1]) ? parseInt(urlItem[1]) : 0;
+			const krId = Boolean(urlItem[2]) ? parseInt(urlItem[2]) : 0;
+			const objId = Boolean(urlItem[3]) ? parseInt(urlItem[3]) : 0;
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
-					url: `KRAcceptDecline/${type}/${id}`,
+					url: `KRAcceptDecline/${type}/${krId}/${objId}`,
 				})
 			);
 			setLocalStorageItem('empId', empId);

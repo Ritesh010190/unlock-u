@@ -1353,41 +1353,39 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (Boolean(redirectUrl)) {
 			removeLocalStorageItem('redirectUrl');
 			redirectUrl = JSON.parse(redirectUrl);
-			if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				if (redirectUrl.url.toLowerCase().includes('krassignment')) {
-					const itemArray = redirectUrl.url.split('/');
-					const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-					const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-					const acceptDecline = itemArray[5] ? itemArray[5] : 0;
-					if (itemArray[1] === '2') {
-						Promise.allSettled([props.getOkrDetail(okrId), props.getKrDetail(krId)]).then((response: any) => {
-							if (response) {
-								let getOKRDetail =
-									Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
-								let getKRDetail =
-									Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-								if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-									setOpenDrawer({
-										open: true,
-										okr: getOKRDetail.data.entity,
-										kr: getKRDetail.data.entity,
-										type: acceptDecline,
-										KRType: 'WithParent',
-									});
-								}
+			if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+				const itemArray = redirectUrl.url.split('/');
+				const krId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const okrId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const acceptDecline = itemArray[3] ? itemArray[3] : 0;
+				if (okrId > 0) {
+					Promise.allSettled([props.getOkrDetail(okrId), props.getKrDetail(krId)]).then((response: any) => {
+						if (response) {
+							let getOKRDetail =
+								Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+							let getKRDetail =
+								Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+							if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+								setOpenDrawer({
+									open: true,
+									okr: getOKRDetail.data.entity,
+									kr: getKRDetail.data.entity,
+									type: acceptDecline,
+									KRType: 'WithParent',
+								});
 							}
-						});
-					} else {
-						const krDetail = await props.getKrDetail(krId);
-						if (krDetail.status === 200) {
-							setOpenDrawer({
-								open: true,
-								okr: krDetail.data.entity,
-								kr: {},
-								type: acceptDecline,
-								KRType: 'Standalone',
-							});
 						}
+					});
+				} else {
+					const krDetail = await props.getKrDetail(krId);
+					if (krDetail.status === 200) {
+						setOpenDrawer({
+							open: true,
+							okr: krDetail.data.entity,
+							kr: {},
+							type: acceptDecline,
+							KRType: 'Standalone',
+						});
 					}
 				}
 			}

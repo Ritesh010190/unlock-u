@@ -167,9 +167,6 @@ export default function TenureNavigation(props) {
 				} else if (redirectUrl.url.toLowerCase().includes('kracceptdecline')) {
 					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
-				} else if (redirectUrl.url.toLowerCase().includes('krassignment')) {
-					setLocalStorageItem('LoginAs', 'user');
-					history.push(HOME);
 				} else if (redirectUrl.url.includes('Comments')) {
 					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
