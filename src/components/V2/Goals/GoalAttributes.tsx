@@ -39,7 +39,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		message: '',
 		module: '',
 		date: '',
-		isCancel: false
+		isCancel: false,
 	});
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
@@ -60,12 +60,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			});
 
 			let contributerDatesMismatch = false;
-			for (let ii = 0; ii < okr?.myGoalsDetails?.length; ii++){
-				for (let jj = 0; jj < okr?.myGoalsDetails[ii]?.contributors?.length; jj++){
-					let datesDifference = moment(new Date(okr?.myGoalsDetails[ii]?.contributors[jj]?.dueDate || new Date())).isAfter(
-						new Date(formatDate(date) || new Date()),
-						'days'
-					);
+			for (let ii = 0; ii < okr?.myGoalsDetails?.length; ii++) {
+				for (let jj = 0; jj < okr?.myGoalsDetails[ii]?.contributors?.length; jj++) {
+					let datesDifference = moment(
+						new Date(okr?.myGoalsDetails[ii]?.contributors[jj]?.dueDate || new Date())
+					).isAfter(new Date(formatDate(date) || new Date()), 'days');
 					if (datesDifference) {
 						contributerDatesMismatch = true;
 						break;
@@ -80,7 +79,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					message: t('contributerDateMismatch'),
 					module: '',
 					date,
-					isCancel: true
+					isCancel: true,
 				});
 				return false;
 			}
@@ -91,7 +90,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					type: '',
 					message: t('goalDueDateUpdate'),
 					module: '',
-					date
+					date,
 				});
 			} else {
 				updateDueDate(date);
@@ -117,6 +116,75 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		});
 		setGoalsAttribute({ ...goalsAttribute, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
 	};
+	const updateGoalStartDate = (date: any, type: Boolean) => {
+		if (type) {
+			const { okr } = goalDetail;
+			const updatedData = okr.myGoalsDetails.find((item: any) => {
+				const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isBefore(
+					new Date(formatDate(date) || new Date()),
+					'days'
+				);
+				return datesDifferenceInDays ? item : null;
+			});
+
+			let contributerDatesMismatch = false;
+			for (let ii = 0; ii < okr?.myGoalsDetails?.length; ii++) {
+				for (let jj = 0; jj < okr?.myGoalsDetails[ii]?.contributors?.length; jj++) {
+					let datesDifference = moment(
+						new Date(okr?.myGoalsDetails[ii]?.contributors[jj]?.startDate || new Date())
+					).isBefore(new Date(formatDate(date) || new Date()), 'days');
+
+					if (datesDifference) {
+						contributerDatesMismatch = true;
+						break;
+					}
+				}
+			}
+
+			if (contributerDatesMismatch) {
+				setGoalAttributeModalProps({
+					open: true,
+					type: '',
+					message: t('contributerDateMismatch'),
+					module: '',
+					date,
+					isCancel: true,
+				});
+				return false;
+			}
+
+			if (updatedData) {
+				setGoalAttributeModalProps({
+					open: true,
+					type: '',
+					message: t('goalDueDateUpdate'),
+					module: '',
+					date,
+				});
+			} else {
+				updateStartDate(date);
+			}
+		} else {
+			updateStartDate(date);
+			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
+		}
+	};
+	const updateStartDate = (date: any) => {
+		setIsSaveDisabled(false);
+		setGaolAttrDateError({});
+
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isBefore(
+				new Date(formatDate(date) || new Date()),
+				'days'
+			);
+			return {
+				...item,
+				startDate: datesDifferenceInDays ? formatDate(date) : item.startDate,
+			};
+		});
+		setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });
+	};
 
 	return (
 		<Fragment>
@@ -139,6 +207,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setGaolAttrDateError={setGaolAttrDateError}
 						setGoalAttributeModalProps={setGoalAttributeModalProps}
 						updateGoalDueDate={updateGoalDueDate}
+						updateGoalStartDate={updateGoalStartDate}
 						{...props}
 					/>
 				}
