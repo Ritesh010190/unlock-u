@@ -64,6 +64,15 @@ export default function MyUserHead(props) {
 			setSearchValue('');
 		}
 	};
+	const [open, setOpen] = useState(false);
+	const handleOpen = (event) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	/*=========== Search User end ==============*/
 
 	/*===== fetch Designation =========*/
@@ -128,16 +137,7 @@ export default function MyUserHead(props) {
 	if (scrolled) {
 		x.push('scrolled');
 	}
-	const [open, setOpen] = useState(false);
-
-	const handleOpen = (event) => {
-		setAnchorEl(event.currentTarget);
-		setOpen(true);
-	};
-	const handleClose = () => {
-		setOpen(false);
-		setAnchorEl(null);
-	};
+	
 	return (
 		<div className={x.join(' ')}>
 			<div className='global-header'>
@@ -270,26 +270,30 @@ export default function MyUserHead(props) {
 								{searchTextArray.map((user, idx) => {
 									console.log(user.length);
 									if (idx < 3)
-										return <ListItem key={`filter${idx}`}>
-											{user.length > 20 ? (
-												<Tooltip title={user} arrow>
+										return (
+											<ListItem key={`filter${idx}`}>
+												{user.length > 20 ? (
+													<Tooltip title={user} arrow>
 														<Typography>{user.substring(0, 20) + '...'}</Typography>
-												</Tooltip>
-											) : (
-												<Typography>{user}</Typography>
-											)}
+													</Tooltip>
+												) : (
+													<Typography>{user}</Typography>
+												)}
 
-											<Button className='cancel-btn' onClick={() => clearSearch(user)}>
-												<CancelIcon />
-											</Button>
-										</ListItem>
+												<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+													<CancelIcon />
+												</Button>
+											</ListItem>
+										);
 								})}
 								{searchTextArray && searchTextArray.length > 3 && (
-									<ListItem className='search-more'
+									<ListItem
+										className='search-more'
 										aria-owns={open ? 'mouse-over-popover' : undefined}
 										aria-haspopup='true'
 										onMouseOver={isOnHoverVisible && handleOpen}
-										onMouseLeave={isOnHoverVisible && handleClose}>
+										onMouseLeave={isOnHoverVisible && handleClose}
+									>
 										<Typography variant='span'>{searchTextArray.length - 3}+</Typography>
 										<UserSearchListPopover
 											{...props}
