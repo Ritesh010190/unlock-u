@@ -6,13 +6,20 @@ import DatePicker from '../../../Common/DatePicker';
 import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
-import { formatDate, getDifferenceBetweenDates, getUserDetails, getUserName } from '../../../../config/utils';
+import {
+	formatDate,
+	getCurrentUserDetails,
+	getDifferenceBetweenDates,
+	getUserDetails,
+	getUserName,
+} from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
+import { OkrProgressBar } from '../OkrListing/OkrProgressBar';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -42,6 +49,7 @@ interface CreateKeyResultProps {
 	goalFormError?: any;
 	fetchOkr: () => void;
 	setShowKr?: any;
+	okrMasterData?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -73,6 +81,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const year = getLocalStorageItem('currentYear');
+	const currentUser: any = getCurrentUserDetails();
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
@@ -349,11 +358,26 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col4'>
-									<Box className='obj-progress'>
-										<Typography>0%</Typography>
-										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='body2'>{t('noMetricSelected')}</Typography>
-									</Box>
+									{keyData.metricId ? (
+										<OkrProgressBar
+											parentOkr={objectiveDetail}
+											okr={keyData}
+											type={'kr'}
+											t={t}
+											createKr={true}
+											updateProgress={() => {}}
+											showEditLoader={() => {}}
+											currentUser={currentUser}
+											okrMasterData={props.okrMasterData}
+										/>
+									) : (
+										<Box className='obj-progress'>
+											<Typography>0%</Typography>
+											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+											<Typography variant='body2'>{t('noMetricSelected')}</Typography>
+										</Box>
+									)}
+
 									<OKRButton
 										title={t('deleteKeyResult')}
 										className='delete-btn'
