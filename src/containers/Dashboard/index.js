@@ -33,6 +33,8 @@ import {
 	updateKrProgressValue,
 	becomeContributor,
 	fetchObjectiveList,
+	getKrDetail,
+	getOkrDetail,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -155,6 +157,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateKrProgressValue,
 			becomeContributor,
 			fetchObjectiveList,
+			getKrDetail,
+			getOkrDetail,
 		},
 		dispatch
 	);
