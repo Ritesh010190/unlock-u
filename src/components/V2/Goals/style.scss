@@ -59,7 +59,6 @@
 			.obj-progress {
 				width: 100%;
 				max-width: 170px;
-				min-height: 60px;
 				@include animation(fade-in 1.1s);
 			}
 		}

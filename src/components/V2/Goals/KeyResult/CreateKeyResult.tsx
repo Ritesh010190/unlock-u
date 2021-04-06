@@ -372,7 +372,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										/>
 									) : (
 										<Box className='obj-progress'>
-											<Typography>0%</Typography>
 											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
 											<Typography variant='body2'>{t('noMetricSelected')}</Typography>
 										</Box>
