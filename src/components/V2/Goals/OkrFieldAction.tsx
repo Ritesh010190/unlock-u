@@ -26,7 +26,11 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-				<img src={AutoSaveIcon} alt='...' />
+				<Box className='spinner'>
+					<Box className='bounce1'></Box>
+					<Box className='bounce2'></Box>
+					<Box className='bounce3'></Box>
+				</Box>
 			)}
 
 			{/* Not in Scope */}
