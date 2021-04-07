@@ -620,5 +620,7 @@
 	"contributorAssignedToKrStartDate": "Start date cannot be changed as you have contributors who are assisting you",
 	"booleanProgressUpdated": "Awesome! You progress bar would complete only when all your contributors achieve their OKRs too. They may appreciate you following up with them.",
 	"declinedUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in decline state. You can always update it directly from the contributor list and resend the updated OKR.",
-	"pendingUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in pending state. You can always update it directly from the contributor list and resend the updated OKR."
+	"pendingUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in pending state. You can always update it directly from the contributor list and resend the updated OKR.",
+	"createObjective" :"Create Objective",
+	"createAddAnother":"Create & Add Another"
 }
