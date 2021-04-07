@@ -21,7 +21,7 @@ import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData } = props;
+	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData, createKr } = props;
 	const { color } = getOkrProgressDetails({
 		value: okr.score,
 		dueDate: okr.dueDate,
@@ -582,7 +582,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return (
 									<Fragment>
 										<Typography variant='h4'>{okr.score}%</Typography>
-										<Typography variant='body2'>({okr.currentValue})</Typography>
+										<Typography variant='body2'>{okr.currentValue}</Typography>
 									</Fragment>
 								);
 							}}
@@ -696,7 +696,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					/>
 					{okr.goalProgressTime && <Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
 				</Box>
-			) : currentUser ? (
+			) : currentUser || createKr ? (
 				getProgressForPeople()
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case
