@@ -137,7 +137,7 @@ export default function MyUserHead(props) {
 	if (scrolled) {
 		x.push('scrolled');
 	}
-	
+
 	return (
 		<div className={x.join(' ')}>
 			<div className='global-header'>
@@ -268,7 +268,6 @@ export default function MyUserHead(props) {
 						<div className='contributors-chip user-contributors-chip'>
 							<List>
 								{searchTextArray.map((user, idx) => {
-									console.log(user.length);
 									if (idx < 3)
 										return (
 											<ListItem key={`filter${idx}`}>

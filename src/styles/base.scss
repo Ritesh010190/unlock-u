@@ -2246,3 +2246,14 @@ body {
 		}
 	}
 }
+/**loader of drawer area**/
+.okr-drawer-area{
+	div[class*="makeStyles-root-"] {
+		position: relative!important;
+	}
+	.MuiLinearProgress-root{
+		width:100%;
+		left:0px;
+		position: absolute!important;
+	}	
+}
