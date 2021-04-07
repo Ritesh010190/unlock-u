@@ -137,7 +137,7 @@ export default function MyUserHead(props) {
 	if (scrolled) {
 		x.push('scrolled');
 	}
-	
+
 	return (
 		<div className={x.join(' ')}>
 			<div className='global-header'>
