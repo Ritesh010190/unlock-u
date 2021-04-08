@@ -12,7 +12,7 @@ export default function AlertDialog(props) {
 		} else if (module === 'changePassword') {
 			return type === 1 ? t('cancelBtn') : t('proceedBtn');
 		} else {
-			return type === 1 ? t('noLabel') : t('yesLabel');
+			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}
 	};
 

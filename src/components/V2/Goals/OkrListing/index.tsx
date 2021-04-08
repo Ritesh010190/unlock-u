@@ -1460,7 +1460,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							<OKRButton
 								disabled={false}
 								className='button-blue-filled'
-								text={t('addBtn')}
+								text={t('send')}
 								handleClick={(event: any) => {
 									const datesDifferenceInDays = moment(
 										new Date(krContributorDetailDashboard.startDate || new Date())
@@ -1479,6 +1479,16 @@ export const OkrListing: React.FC<any> = (props) => {
 									}
 								}}
 							/>
+						</Box>
+					)}
+					{becomeAContributor && (
+						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+							<OKRButton
+								className='button-blue-text'
+								text={t('cancelBtn')}
+								handleClick={(event: any) => handleAddContributor(event, 'close')}
+							/>
+							<OKRButton disabled={false} className='button-blue-filled' text={t('addmeBtn')} />
 						</Box>
 					)}
 				</OKRDrawer>
