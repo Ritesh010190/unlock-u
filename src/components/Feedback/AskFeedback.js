@@ -228,9 +228,11 @@ export default function AskFeedback(props) {
 	const callbackRef = useCallback((inputElement) => {
 		setTimeout(() => {
 			if (inputElement) {
-				//inputElement.focus();
+				inputElement.value = '';
+				inputElement.value = formData.message;
+				inputElement.focus();
 			}
-		}, 2000);
+		}, 100);
 	}, []);
 	/* ---- Not in Use --- Commented code 
 	const givenByDetail = (feedback) => {
