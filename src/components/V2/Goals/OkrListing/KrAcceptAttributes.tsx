@@ -110,6 +110,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				hideDefaultButton={false}
 				loader={loader}
 				isSaveButtonDisabled={false}
+				saveButtonText={'Accept'}
 			/>
 		</Fragment>
 	);
