@@ -1422,8 +1422,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<Box className='okr-drawer-content'>
-						<Box className='okr-drawer-content-inner'>
+					{/*<Box className='okr-drawer-content'>
+						<Box className='okr-drawer-content-inner'>*/}
 							<AddContributorDetail
 								{...props}
 								type={becomeAContributor ? 3 : 1}
@@ -1448,8 +1448,8 @@ export const OkrListing: React.FC<any> = (props) => {
 										: objectiveKRDetails.okrDetails
 								}
 							/>
-						</Box>
-					</Box>
+						{/*</Box>
+					</Box>*/}
 					{!becomeAContributor && (
 						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 							<OKRButton
@@ -1479,16 +1479,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									}
 								}}
 							/>
-						</Box>
-					)}
-					{becomeAContributor && (
-						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-							<OKRButton
-								className='button-blue-text'
-								text={t('cancelBtn')}
-								handleClick={(event: any) => handleAddContributor(event, 'close')}
-							/>
-							<OKRButton disabled={false} className='button-blue-filled' text={t('addmeBtn')} />
 						</Box>
 					)}
 				</OKRDrawer>
