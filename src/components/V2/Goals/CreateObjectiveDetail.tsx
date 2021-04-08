@@ -1,11 +1,13 @@
-import React from 'react';
-import { Box, Collapse, TextField, Typography } from '@material-ui/core';
+import React, { Fragment } from 'react';
+import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
+import { getUserDetails, getUserName } from '../../../config/utils';
+import { AvatarGroup, Skeleton } from '@material-ui/lab';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -34,7 +36,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		autoSaveData,
 		isAutoSaving,
 	} = props;
-
+	const loginUserAvatar = getUserDetails();
 	const isDisabled = () => {
 		return Boolean(objectiveDetail) &&
 			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
@@ -50,44 +52,78 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card'>
 				<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleCloseCreateGoal} />
 				<Box className='create-obj'>
-					<Box className='obj-field' display='flex' justifyContent='space-between'>
-						<TextField
-							className='add-objective'
-							value={objectiveDetail?.objectiveName}
-							onChange={handleObjectiveNameChange}
-							multiline
-							error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
-							helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
-							rows={2}
-							placeholder={t('TypeObjectiveName')}
-							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
-							autoFocus={true}
-						/>
+					<Box className='create-obj-col'>
+						<Box className='okr-col1'>
+							<TextField
+								className='add-objective'
+								value={objectiveDetail?.objectiveName}
+								onChange={handleObjectiveNameChange}
+								multiline
+								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
+								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
+								rows={2}
+								placeholder={t('TypeObjectiveName')}
+								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
+								autoFocus={true}
+							/>
+						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-							<Box className='obj-field-right'>
-								<Box className='date-settings'>
-									<Box className='calender-date'>
-										<DatePicker
-											value={objectiveDetail.endDate}
-											handleDateChange={handleDateChange}
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(currentCycleEndDate)}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-											module='goal'
-										/>
+							<Fragment>
+								<Box className='okr-col2 contributors'>
+									<Box className='contributors-avatar-group'>
+										<Avatar
+											className='contributor-owner'
+											key={`user-icon-${loginUserAvatar.employeeId}`}
+											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+											src={loginUserAvatar.imagePath || ''}
+										>
+											{getUserName({
+												firstName: loginUserAvatar.firstName || '',
+												lastName: loginUserAvatar.lastName || '',
+												fullName: loginUserAvatar.fullName || '',
+											})}
+										</Avatar>
+										<AvatarGroup max={3} className='contributor-list'>
+											<Skeleton variant='circle' animation={false}>
+												<Avatar />
+											</Skeleton>
+											<Skeleton variant='circle' animation={false}>
+												<Avatar />
+											</Skeleton>
+										</AvatarGroup>
 									</Box>
-									<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
 								</Box>
-							</Box>
+								<Box className='okr-col3'>
+									<Box className='date-settings'>
+										<Box className='calender-date'>
+											<DatePicker
+												value={objectiveDetail.endDate}
+												handleDateChange={handleDateChange}
+												name={''}
+												showLabel={false}
+												minDate={new Date()}
+												maxDate={new Date(currentCycleEndDate)}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												open={openCalender}
+												handleKeyboardButtonClick={handleKeyboardButtonClick}
+												disableToolbar={false}
+												durationCycleDetail={durationCycleDetail}
+												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+												module='goal'
+											/>
+										</Box>
+										<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
+									</Box>
+								</Box>
+								<Box className='okr-col4'>
+									<Box className='obj-progress'>
+										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+										<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+									</Box>
+								</Box>
+							</Fragment>
 						) : (
 							<></>
 						)}

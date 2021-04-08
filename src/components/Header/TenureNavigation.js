@@ -160,8 +160,11 @@ export default function TenureNavigation(props) {
 					history.push(USER_VIEW);
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				//further redirect will happen in header/Notification.jd
+				//further redirect will happen in header/Notification.js
 				if (redirectUrl.url.includes('Feedback')) {
+					setLocalStorageItem('LoginAs', 'user');
+					history.push(HOME);
+				} else if (redirectUrl.url.toLowerCase().includes('kracceptdecline')) {
 					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Comments')) {
