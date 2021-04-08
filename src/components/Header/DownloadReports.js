@@ -22,38 +22,44 @@ export default function DownloadReports(props) {
 
 	const [statusReportData, setStatusReportData] = useState([]);
 	const statusReport = async () => {
-		setStatusLoader(true);
-		const data = `cycle=${cycleId}&year=${selectedYear}`;
-		await props
-			.fetchStatusReport(data)
-			.then((r) => setStatusReportData(r.data.entity))
-			.catch((e) => console.log(e));
-		statusRef.current.link.click();
-		setStatusLoader(false);
+		if (!statusLoader) {
+			setStatusLoader(true);
+			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			await props
+				.fetchStatusReport(data)
+				.then((r) => setStatusReportData(r.data.entity))
+				.catch((e) => console.log(e));
+			statusRef.current.link.click();
+			setStatusLoader(false);
+		}
 	};
 
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const quarterReport = async () => {
-		setQuarterLoader(true);
-		const data = `cycle=${cycleId}&year=${selectedYear}`;
-		await props
-			.fetchQuarterReport(data)
-			.then((r) => setQuarterReportData(r.data.entity))
-			.catch((e) => console.log(e));
-		quarterRef.current.link.click();
-		setQuarterLoader(false);
+		if (!quarterLoader) {
+			setQuarterLoader(true);
+			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			await props
+				.fetchQuarterReport(data)
+				.then((r) => setQuarterReportData(r.data.entity))
+				.catch((e) => console.log(e));
+			quarterRef.current.link.click();
+			setQuarterLoader(false);
+		}
 	};
 
 	const [progressReportData, setProgressReportData] = useState([]);
 	const progressReport = async () => {
-		setProgressLoader(true);
-		const data = `cycle=${cycleId}&year=${selectedYear}`;
-		await props
-			.fetchProgressReport(data)
-			.then((r) => setProgressReportData(r.data.entity))
-			.catch((e) => console.log(e));
-		progressRef.current.link.click();
-		setProgressLoader(false);
+		if (!progressLoader) {
+			setProgressLoader(true);
+			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			await props
+				.fetchProgressReport(data)
+				.then((r) => setProgressReportData(r.data.entity))
+				.catch((e) => console.log(e));
+			progressRef.current.link.click();
+			setProgressLoader(false);
+		}
 	};
 
 	return (
