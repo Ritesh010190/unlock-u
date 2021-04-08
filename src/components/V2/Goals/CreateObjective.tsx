@@ -385,7 +385,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'Goal',
-				message: t('unSavedItemAlert'),
+				message: t('unSavedItemAlertMessage'),
 				module: 'createMyGoal',
 				details: { id: '' },
 			});
