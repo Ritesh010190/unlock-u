@@ -1422,65 +1422,65 @@ export const OkrListing: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					{/*<Box className='okr-drawer-content'>
-						<Box className='okr-drawer-content-inner'>*/}
-							<AddContributorDetail
-								{...props}
-								type={becomeAContributor ? 3 : 1}
-								goalList={myGoalList}
-								krContributorDetailDashboard={krContributorDetailDashboard}
-								setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-								defaultKRDashboardDateError={krAttrDateError}
-								onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-								onSaveContributorDetailClick={onSaveContributorDetailClick}
-								onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-								selectedContributorDetails={selectedContributorDetails}
-								getCurrencyIcon={getCurrencyIcon}
-								objectiveDetail={objectiveKRDetails.okrDetails}
-								keyAttribute={
-									objectiveKRDetails && objectiveKRDetails.krDetails
-										? objectiveKRDetails.krDetails
-										: objectiveKRDetails.okrDetails
-								}
-								keyData={
-									objectiveKRDetails && objectiveKRDetails.krDetails
-										? objectiveKRDetails.krDetails
-										: objectiveKRDetails.okrDetails
-								}
-							/>
-						{/*</Box>
-					</Box>*/}
-					{!becomeAContributor && (
-						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-							<OKRButton
-								className='button-blue-text'
-								text={t('cancelBtn')}
-								handleClick={(event: any) => handleAddContributor(event, 'close')}
-							/>
-							<OKRButton
-								disabled={false}
-								className='button-blue-filled'
-								text={t('send')}
-								handleClick={(event: any) => {
-									const datesDifferenceInDays = moment(
-										new Date(krContributorDetailDashboard.startDate || new Date())
-									).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
-									if (Boolean(datesDifferenceInDays)) {
-										setKRAttrDateError({
-											error: t('startDateDueDateError'),
-											helperText: t('startDateDueDateError'),
-											type: 'Date',
-										});
-									} else {
-										if (validateAddContributorForm(krContributorDetailDashboard)) {
-											setKRAttrDateError(defaultKRDateError);
-											onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetailDashboard);
+					<Fragment>
+						<AddContributorDetail
+							{...props}
+							type={becomeAContributor ? 3 : 1}
+							goalList={myGoalList}
+							krContributorDetailDashboard={krContributorDetailDashboard}
+							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+							defaultKRDashboardDateError={krAttrDateError}
+							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+							onSaveContributorDetailClick={onSaveContributorDetailClick}
+							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+							selectedContributorDetails={selectedContributorDetails}
+							getCurrencyIcon={getCurrencyIcon}
+							objectiveDetail={objectiveKRDetails.okrDetails}
+							keyAttribute={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
+							keyData={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
+						/>
+
+						{!becomeAContributor && (
+							<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+								<OKRButton
+									className='button-blue-text'
+									text={t('cancelBtn')}
+									handleClick={(event: any) => handleAddContributor(event, 'close')}
+								/>
+								<OKRButton
+									disabled={false}
+									className='button-blue-filled'
+									text={t('send')}
+									handleClick={(event: any) => {
+										const datesDifferenceInDays = moment(
+											new Date(krContributorDetailDashboard.startDate || new Date())
+										).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+										if (Boolean(datesDifferenceInDays)) {
+											setKRAttrDateError({
+												error: t('startDateDueDateError'),
+												helperText: t('startDateDueDateError'),
+												type: 'Date',
+											});
+										} else {
+											if (validateAddContributorForm(krContributorDetailDashboard)) {
+												setKRAttrDateError(defaultKRDateError);
+												onSaveContributorDetailClick &&
+													onSaveContributorDetailClick(event, krContributorDetailDashboard);
+											}
 										}
-									}
-								}}
-							/>
-						</Box>
-					)}
+									}}
+								/>
+							</Box>
+						)}
+					</Fragment>
 				</OKRDrawer>
 			) : (
 				<></>
