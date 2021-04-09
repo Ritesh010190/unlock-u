@@ -74,6 +74,7 @@ export default function TenureNavigation(props) {
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
+	const [currentCycleId, setCurrentCycleId] = useState(0);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
@@ -208,6 +209,7 @@ export default function TenureNavigation(props) {
 			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
+				setCurrentCycleId(organisationCycleId);
 
 				if (!getLocalStorageItem('year')) {
 					setLocalStorageItem('currentYear', year);
@@ -232,24 +234,32 @@ export default function TenureNavigation(props) {
 	};
 
 	const setStepperDetail = (data) => {
-		let updatedDetail = [];
-		setYearAndQuarter(data);
-		data.cycleDetails.forEach((item) => {
-			if (item.quarterDetails && item.quarterDetails.length > 0) {
-				item.quarterDetails.reverse().forEach((q, idx) => {
-					const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
-					const navId = getLocalStorageItem('navigationId');
-					json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
-					json.label = `${q.symbol} ${item.year}`;
-					json.id = `${idx + 1}${item.year}`;
-					json.organisationCycleId = q.organisationCycleId;
-					json.endDate = q.endDate;
-					json.startDate = q.startDate;
-					updatedDetail = [...updatedDetail, json];
-				});
-			}
-		});
-		setStepper(updatedDetail);
+		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
+		if (cycleDetails) {
+			const { organisationCycleId } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
+
+			let updatedDetail = [];
+			setYearAndQuarter(data);
+			data.cycleDetails.forEach((item) => {
+				if (item.quarterDetails && item.quarterDetails.length > 0) {
+					item.quarterDetails.reverse().forEach((q, idx) => {
+						if (q.organisationCycleId <= organisationCycleId) {
+							const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
+							const navId = getLocalStorageItem('navigationId');
+							json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
+							json.label = `${q.symbol} ${item.year}`;
+							json.id = `${idx + 1}${item.year}`;
+							json.organisationCycleId = q.organisationCycleId;
+							json.endDate = q.endDate;
+							json.startDate = q.startDate;
+							//json.hide = q.organisationCycleId > currentCycleId ? true : false;
+							updatedDetail = [...updatedDetail, json];
+						}
+					});
+				}
+			});
+			setStepper(updatedDetail);
+		}
 	};
 
 	const handleTenureList = () => {
@@ -337,14 +347,17 @@ export default function TenureNavigation(props) {
 													<List component='nav' aria-label={t('HeaderTenureNavigation')}>
 														{keys.quarterDetails &&
 															keys.quarterDetails
-																.map((quarter, qid) => (
-																	<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
-																		<ListItemText
-																			primary={`${quarter.symbol} ${keys.year}`}
-																			onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
-																		/>
-																	</ListItem>
-																))
+																.map(
+																	(quarter, qid) =>
+																		quarter.organisationCycleId <= currentCycleId && (
+																			<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																				<ListItemText
+																					primary={`${quarter.symbol} ${keys.year}`}
+																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																				/>
+																			</ListItem>
+																		)
+																)
 																.reverse()}
 													</List>
 												</ExpansionPanelDetails>
