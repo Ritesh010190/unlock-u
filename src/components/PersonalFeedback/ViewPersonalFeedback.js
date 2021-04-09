@@ -160,8 +160,8 @@ const ViewPersonalFeedback = (props) => {
 									data={data}
 									userDetail={userDetail}
 									formData={data}
-									onChangePraiseRating={() => { }}
-									onChangeGrowthOpportunityRating={() => { }}
+									onChangePraiseRating={() => {}}
+									onChangeGrowthOpportunityRating={() => {}}
 									currentUser={currentUser}
 									setFormDataUpdated={setFormDataUpdated}
 									fetchGiveFeedback={() =>
@@ -199,7 +199,7 @@ const ViewPersonalFeedback = (props) => {
 						</Typography>
 						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 						{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
-						<Typography>{t('needToType')}</Typography>
+							<Typography>{t('needToType')}</Typography>
 						) : (
 							<></>
 						)}
