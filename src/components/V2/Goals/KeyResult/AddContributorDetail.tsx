@@ -898,7 +898,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<OKRButton
 								disabled={false}
 								className='button-blue-filled'
-								text={t('addBtn')}
+								text={t('addmeBtn')}
 								handleClick={onHandleSaveClick}
 							/>
 						</Box>
