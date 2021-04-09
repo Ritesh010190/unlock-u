@@ -26,6 +26,8 @@ import {
 	acceptKrApi,
 	updateKrProgressValueApi,
 	becomeContributorApi,
+	getKrDetailAPI,
+	getOkrDetailAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -448,5 +450,15 @@ export const becomeContributor = (data) => {
 export const fetchObjectiveList = (data) => {
 	return () => {
 		return dashboardMyGoalAPI(data);
+	};
+};
+export const getKrDetail = (data) => {
+	return () => {
+		return getKrDetailAPI(data);
+	};
+};
+export const getOkrDetail = (data) => {
+	return () => {
+		return getOkrDetailAPI(data);
 	};
 };

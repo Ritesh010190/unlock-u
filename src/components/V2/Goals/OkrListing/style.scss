@@ -554,7 +554,13 @@
 			}
 		}
 	}
-	/*Progress bar css*/
+	.no-record-message {
+		padding-top: 1em;
+	}
+}
+/*Progress bar css*/
+.my-obj-listing,
+.create-okr-card {
 	.obj-progress {
 		button {
 			padding: 0;
@@ -730,9 +736,6 @@
 				color: $color9;
 			}
 		}
-	}
-	.no-record-message {
-		padding-top: 1em;
 	}
 }
 .date-settings {
@@ -1442,7 +1445,7 @@
 		margin: 0 auto;
 		&.sticky-wrapelement {
 			padding-top: 65px;
-			padding-bottom: 65px;
+			padding-bottom: 80px;
 			&:before {
 				content: '';
 				width: 100%;
@@ -1757,3 +1760,10 @@
 		}
 	}
 }
+
+.okr-right-panel.add-contributor-panel{
+       .drawer-footer-actions + .drawer-footer-actions{
+              padding: 0;
+	   }
+}
+

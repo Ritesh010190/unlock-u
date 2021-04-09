@@ -24,7 +24,7 @@ import { KrDeclineAttributes } from './KrDeclineAttributes';
 import { getFullName, getUserDetails, isCurrentCycle } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
 import './style.scss';
@@ -64,6 +64,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		isLocked,
 		scrollTo,
 		setShowAlignGoal,
+		setHighlightGoalId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -130,6 +131,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	const currentYear: any = getLocalStorageItem('year') || null;
 
 	useEffect(() => {
+		setTimeout(() => {
+			checkRedirectToUrl();
+		}, 2000);
+
 		window.addEventListener('scroll', scrollList);
 		addClassWelcome();
 		return () => {
@@ -1343,6 +1348,50 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		return true;
 	};
+	const checkRedirectToUrl = async () => {
+		let redirectUrl: any = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			removeLocalStorageItem('redirectUrl');
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+				const itemArray = redirectUrl.url.split('/');
+				const krId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const okrId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const acceptDecline = itemArray[3] ? itemArray[3] : 0;
+				if (okrId > 0) {
+					Promise.allSettled([props.getOkrDetail(okrId), props.getKrDetail(krId)]).then((response: any) => {
+						if (response) {
+							let getOKRDetail =
+								Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+							let getKRDetail =
+								Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+							if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+								setOpenDrawer({
+									open: true,
+									okr: getOKRDetail.data.entity,
+									kr: getKRDetail.data.entity,
+									type: acceptDecline,
+									KRType: 'WithParent',
+								});
+							}
+						}
+					});
+				} else {
+					const krDetail = await props.getKrDetail(krId);
+					if (krDetail.status === 200) {
+						setOpenDrawer({
+							open: true,
+							okr: krDetail.data.entity,
+							kr: {},
+							type: acceptDecline,
+							KRType: 'Standalone',
+						});
+					}
+				}
+			}
+		}
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -1373,65 +1422,65 @@ export const OkrListing: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<Box className='okr-drawer-content'>
-						<Box className='okr-drawer-content-inner'>
-							<AddContributorDetail
-								{...props}
-								type={becomeAContributor ? 3 : 1}
-								goalList={myGoalList}
-								krContributorDetailDashboard={krContributorDetailDashboard}
-								setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-								defaultKRDashboardDateError={krAttrDateError}
-								onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-								onSaveContributorDetailClick={onSaveContributorDetailClick}
-								onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-								selectedContributorDetails={selectedContributorDetails}
-								getCurrencyIcon={getCurrencyIcon}
-								objectiveDetail={objectiveKRDetails.okrDetails}
-								keyAttribute={
-									objectiveKRDetails && objectiveKRDetails.krDetails
-										? objectiveKRDetails.krDetails
-										: objectiveKRDetails.okrDetails
-								}
-								keyData={
-									objectiveKRDetails && objectiveKRDetails.krDetails
-										? objectiveKRDetails.krDetails
-										: objectiveKRDetails.okrDetails
-								}
-							/>
-						</Box>
-					</Box>
-					{!becomeAContributor && (
-						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-							<OKRButton
-								className='button-blue-text'
-								text={t('cancelBtn')}
-								handleClick={(event: any) => handleAddContributor(event, 'close')}
-							/>
-							<OKRButton
-								disabled={false}
-								className='button-blue-filled'
-								text={t('addBtn')}
-								handleClick={(event: any) => {
-									const datesDifferenceInDays = moment(
-										new Date(krContributorDetailDashboard.startDate || new Date())
-									).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
-									if (Boolean(datesDifferenceInDays)) {
-										setKRAttrDateError({
-											error: t('startDateDueDateError'),
-											helperText: t('startDateDueDateError'),
-											type: 'Date',
-										});
-									} else {
-										if (validateAddContributorForm(krContributorDetailDashboard)) {
-											setKRAttrDateError(defaultKRDateError);
-											onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetailDashboard);
+					<Fragment>
+						<AddContributorDetail
+							{...props}
+							type={becomeAContributor ? 3 : 1}
+							goalList={myGoalList}
+							krContributorDetailDashboard={krContributorDetailDashboard}
+							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+							defaultKRDashboardDateError={krAttrDateError}
+							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+							onSaveContributorDetailClick={onSaveContributorDetailClick}
+							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+							selectedContributorDetails={selectedContributorDetails}
+							getCurrencyIcon={getCurrencyIcon}
+							objectiveDetail={objectiveKRDetails.okrDetails}
+							keyAttribute={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
+							keyData={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
+						/>
+
+						{!becomeAContributor && (
+							<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+								<OKRButton
+									className='button-blue-text'
+									text={t('cancelBtn')}
+									handleClick={(event: any) => handleAddContributor(event, 'close')}
+								/>
+								<OKRButton
+									disabled={false}
+									className='button-blue-filled'
+									text={t('send')}
+									handleClick={(event: any) => {
+										const datesDifferenceInDays = moment(
+											new Date(krContributorDetailDashboard.startDate || new Date())
+										).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+										if (Boolean(datesDifferenceInDays)) {
+											setKRAttrDateError({
+												error: t('startDateDueDateError'),
+												helperText: t('startDateDueDateError'),
+												type: 'Date',
+											});
+										} else {
+											if (validateAddContributorForm(krContributorDetailDashboard)) {
+												setKRAttrDateError(defaultKRDateError);
+												onSaveContributorDetailClick &&
+													onSaveContributorDetailClick(event, krContributorDetailDashboard);
+											}
 										}
-									}
-								}}
-							/>
-						</Box>
-					)}
+									}}
+								/>
+							</Box>
+						)}
+					</Fragment>
 				</OKRDrawer>
 			) : (
 				<></>
@@ -1694,6 +1743,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleAddUserClick={handleAddUserClick}
 																	handleBecomeAContributorClick={handleBecomeAContributorClick}
 																	maxObjectiveId={props.maxObjectiveId}
+																	highlightGoalId={props.highlightGoalId}
+																	setHighlightGoalId={setHighlightGoalId}
 																	addNewKeyResult={addNewKeyResult}
 																	saveChanges={saveChanges}
 																	handleDeleteOkr={handleDeleteOkr}
@@ -1773,6 +1824,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleAddUserClick={handleAddUserClick}
 																	handleBecomeAContributorClick={handleBecomeAContributorClick}
 																	maxObjectiveId={props.maxObjectiveId}
+																	highlightGoalId={props.highlightGoalId}
 																	addNewKeyResult={addNewKeyResult}
 																	saveChanges={saveChanges}
 																	handleDeleteOkr={handleDeleteOkr}
