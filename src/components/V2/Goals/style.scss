@@ -332,7 +332,7 @@
 							}
 						}
 					}
-					.obj-name-action {
+					.desc-action {
 						@include flex;
 						align-items: center;
 						justify-content: space-between;
@@ -488,7 +488,6 @@
 						}
 					}
 					.kr-label-name {
-						padding-bottom: 1.875em;
 						.MuiInputBase-root {
 							min-height: 3.5em;
 							border-bottom: 1.4px solid $color2Light1;

@@ -38,7 +38,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
-	const [descField, setDescField] = useState<boolean>(false);
+	const [objDesc, setObjDesc] = useState<boolean>(false);
 
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
@@ -50,8 +50,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? date : new Date();
 	};
-	const handleChange = () => {
-		setDescField((prev) => !prev);
+	const handleDescChange = () => {
+		setObjDesc((prev) => !prev);
 	};
 
 	return (
@@ -78,9 +78,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 						/>
 					</Box>
-					<Box className='obj-name-action'>
-						<Button className={`button-blue-text ${descField ? 'active' : ''}`} onClick={handleChange}>
-							{descField ? <DashIcon /> : <AddIconSvg />}
+					<Box className='desc-action'>
+						<Button className={`button-blue-text ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
+							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
 						{isPrivate === 'true' && (
@@ -109,7 +109,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 						)}
 					</Box>
-					<Collapse in={descField}>
+					<Collapse in={objDesc}>
 						<Box className='obj-desc'>
 							<OKRCKEditor
 								className={'text-editor'}
