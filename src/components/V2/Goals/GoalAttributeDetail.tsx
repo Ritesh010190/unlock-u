@@ -1,8 +1,18 @@
-import React, { Fragment, useEffect } from 'react';
-import { Box, FormControlLabel, FormLabel, Switch, Typography, TextField } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
+import {
+	Box,
+	FormControlLabel,
+	FormLabel,
+	Switch,
+	Typography,
+	TextField,
+	Grid,
+	Button,
+	Collapse,
+} from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
-import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon, IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { formatDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
@@ -28,6 +38,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
+	const [descField, setDescField] = useState<boolean>(false);
 
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
@@ -38,6 +49,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const getMinDate = (date: any) => {
 		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? date : new Date();
+	};
+	const handleChange = () => {
+		setDescField((prev) => !prev);
 	};
 
 	return (
@@ -64,53 +78,60 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 						/>
 					</Box>
-					{isPrivate === 'true' && (
-						<Box className='private-check' display='flex' alignItems='center'>
-							<FormControlLabel
-								control={
-									<Switch
-										name='checkedB'
-										checked={
-											goalsAttribute.isPrivate === false
-												? goalsAttribute.isPrivate
-												: objectiveDetail.isPrivate
-												? objectiveDetail.isPrivate
-												: goalsAttribute.isPrivate
-										}
-										onChange={(event) => {
-											setIsSaveDisabled(false);
-											setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
-										}}
-										disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
-									/>
-								}
-								label='Private'
-							/>
-							<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
-						</Box>
-					)}
-
-					<Box className='obj-desc'>
-						<OKRCKEditor
-							className={'text-editor'}
-							toolbarClassName={'text-editor-toolbar'}
-							editorClassName={'text-editor-textarea'}
-							label={t('description')}
-							placeholder={t('objectiveDescPlaceholder')}
-							description={
-								goalsAttribute.objectiveDescription
-									? goalsAttribute.objectiveDescription
-									: objectiveDetail.objectiveDescription
-							}
-							handleEditorChange={(value: any) => {
-								setIsSaveDisabled(false);
-								setGoalsAttribute({
-									...goalsAttribute,
-									objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
-								});
-							}}
-						/>
+					<Box className='obj-name-action'>
+						<Button className={`button-blue-text ${descField ? 'active' : ''}`} onClick={handleChange}>
+							{descField ? <DashIcon /> : <AddIconSvg />}
+							{t('objectiveDescLabel')}
+						</Button>
+						{isPrivate === 'true' && (
+							<Typography component='div'>
+								<Grid component='label' container alignItems='center' spacing={1}>
+									<Grid item>{t('publicLabel')}</Grid>
+									<Grid item>
+										<Switch
+											name='checkedB'
+											checked={
+												goalsAttribute.isPrivate === false
+													? goalsAttribute.isPrivate
+													: objectiveDetail.isPrivate
+													? objectiveDetail.isPrivate
+													: goalsAttribute.isPrivate
+											}
+											onChange={(event) => {
+												setIsSaveDisabled(false);
+												setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+											}}
+											disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+										/>
+									</Grid>
+									<Grid item>{t('privateLabel')}</Grid>
+								</Grid>
+							</Typography>
+						)}
 					</Box>
+					<Collapse in={descField}>
+						<Box className='obj-desc'>
+							<OKRCKEditor
+								className={'text-editor'}
+								toolbarClassName={'text-editor-toolbar'}
+								editorClassName={'text-editor-textarea'}
+								label={t('objectiveDescLabel')}
+								placeholder={t('objectiveDescPlaceholder')}
+								description={
+									goalsAttribute.objectiveDescription
+										? goalsAttribute.objectiveDescription
+										: objectiveDetail.objectiveDescription
+								}
+								handleEditorChange={(value: any) => {
+									setIsSaveDisabled(false);
+									setGoalsAttribute({
+										...goalsAttribute,
+										objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
+									});
+								}}
+							/>
+						</Box>
+					</Collapse>
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
