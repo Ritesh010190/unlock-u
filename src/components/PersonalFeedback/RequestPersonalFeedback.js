@@ -459,7 +459,7 @@ const RequestPersonalFeedback = (props) => {
 								key={`requestPF_${data.feedbackRequestId}`}
 							>
 								{Boolean(expandRequestFeedback) &&
-									expandRequestFeedback.feedbackRequestId === data.feedbackRequestId ? (
+								expandRequestFeedback.feedbackRequestId === data.feedbackRequestId ? (
 									<Box className='feedback-comments active'>
 										<Box
 											className='comments-zoom-in animate animate-fadeIn'

@@ -954,7 +954,8 @@ const GivePersonalFeedback = (props) => {
 									{t('CommonOOPS')}
 								</Typography>
 								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
-								{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
+								{(Boolean(givePFList) && givePFList.length > 0) ||
+								(Boolean(searchFeedback) && searchFeedback.trim()) ? (
 									<Typography>{t('needToType')}</Typography>
 								) : (
 									<></>
