@@ -133,6 +133,9 @@
 			.okr-field-actions {
 				padding-left: 1.5em;
 			}
+			.add-kr {
+				width: 84%;
+			}
 		}
 		.okr-field-actions {
 			margin-top: -0.5em;
@@ -158,25 +161,25 @@
 					}
 				}
 			}
-			.button-blue-filled{
-				padding:0.625em 1.25em;
+			.button-blue-filled {
+				padding: 0.625em 1.25em;
 			}
-			.create-add-another{
-				height:40px;
+			.create-add-another {
+				height: 40px;
 				line-height: 40px;
-				svg{
+				svg {
 					width: 0.6875em;
 					margin-right: 0.625em;
-					path{
-						fill:$color1;
-						stroke:$color1
+					path {
+						fill: $color1;
+						stroke: $color1;
 					}
 				}
-				&.Mui-disabled{
-					svg{
-						path{
-							fill:rgba(0, 0, 0, 0.26);
-							stroke:rgba(0, 0, 0, 0.26);
+				&.Mui-disabled {
+					svg {
+						path {
+							fill: rgba(0, 0, 0, 0.26);
+							stroke: rgba(0, 0, 0, 0.26);
 						}
 					}
 				}
