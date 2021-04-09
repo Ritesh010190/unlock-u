@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
@@ -53,6 +53,17 @@ const RequestPersonalFeedback = (props) => {
 		feedbackRequestId: '',
 	});
 	const [expandRequestFeedback, setExpandRequestFeedback] = useState(null);
+
+	// Reset focus on textbox on drawer open
+	const callbackRef = useCallback((inputElement) => {
+		setTimeout(() => {
+			if (inputElement) {
+				inputElement.value = '';
+				inputElement.value = formData.requestRemark;
+				inputElement.focus();
+			}
+		}, 100);
+	}, []);
 
 	useEffect(() => {
 		getAPICall();
@@ -374,6 +385,7 @@ const RequestPersonalFeedback = (props) => {
 						rows={4}
 						placeholder={t('typeMessageHere')}
 						value={formData.requestRemark}
+						inputRef={callbackRef}
 						onChange={setMessageValue}
 						error={formData.requestRemark.trim() === ''}
 						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
