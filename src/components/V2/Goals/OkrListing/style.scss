@@ -1445,7 +1445,7 @@
 		margin: 0 auto;
 		&.sticky-wrapelement {
 			padding-top: 65px;
-			padding-bottom: 65px;
+			padding-bottom: 80px;
 			&:before {
 				content: '';
 				width: 100%;
@@ -1760,3 +1760,10 @@
 		}
 	}
 }
+
+.okr-right-panel.add-contributor-panel{
+       .drawer-footer-actions + .drawer-footer-actions{
+              padding: 0;
+	   }
+}
+
