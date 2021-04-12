@@ -135,19 +135,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										  ]
 										: !currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
-												<MenuItem
-													key={'req-feedback-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
-													}}
-												>
-													<ListItemIcon>
-														<AskFeedbackIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('requestFeedback')} />
-												</MenuItem>,
+												((goalType === 'okr' && !okr.isLastStatusDraft) ||
+													(goalType === 'kr' && !kr.isLastStatusDraft)) && (
+													<MenuItem
+														key={'req-feedback-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<AskFeedbackIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('requestFeedback')} />
+													</MenuItem>
+												),
 												((goalType === 'okr' && okr.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 													<MenuItem
 														key={'read-feedback-okr'}
@@ -163,19 +166,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('menuItemReadFeedback')} />
 													</MenuItem>
 												),
-												<MenuItem
-													key={'req-one-on-one-kr-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-													}}
-												>
-													<ListItemIcon>
-														<RequestOneOnOneIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('requestOnetoOne')} />
-												</MenuItem>,
+												((goalType === 'okr' && !okr.isLastStatusDraft) ||
+													(goalType === 'kr' && !kr.isLastStatusDraft)) && (
+													<MenuItem
+														key={'req-one-on-one-kr-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<RequestOneOnOneIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('requestOnetoOne')} />
+													</MenuItem>
+												),
 												!isLocked && (
 													<MenuItem
 														key={'delete-okr'}
