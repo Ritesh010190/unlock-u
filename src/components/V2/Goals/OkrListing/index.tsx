@@ -31,6 +31,7 @@ import './style.scss';
 import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
+import { OkrListingTabs } from './OkrListingTabs';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1543,6 +1544,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{/* <Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
 							</Typography> */}
+								<OkrListingTabs />
 								{!showAddGoal && (
 									<Box className='goal-okr-filter'>
 										{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
