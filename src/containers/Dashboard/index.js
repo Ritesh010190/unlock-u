@@ -35,6 +35,7 @@ import {
 	fetchObjectiveList,
 	getKrDetail,
 	getOkrDetail,
+	getUserTeamsData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -159,6 +160,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchObjectiveList,
 			getKrDetail,
 			getOkrDetail,
+			getUserTeamsData,
 		},
 		dispatch
 	);
