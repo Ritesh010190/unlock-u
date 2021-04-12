@@ -287,7 +287,7 @@
 		}
 		.drawer-content {
 			max-height: calc(100vh - 4em);
-			overflow-y: auto;
+			overflow-y: scroll;
 			@include custom-scrollbar;
 			.okr-drawer-content {
 				min-height: 65vh;
@@ -332,6 +332,35 @@
 							}
 						}
 					}
+					.desc-action {
+						@include flex;
+						align-items: center;
+						justify-content: space-between;
+						padding-bottom: 1em;
+						.button-blue-text {
+							margin-right: 0;
+							@include transition;
+							svg {
+								width: 0.75em;
+								height: 0.75em;
+								margin-right: 0.325em;
+								path {
+									fill: $color1;
+								}
+							}
+							&.active {
+								color: $color9Light1;
+								svg {
+									path {
+										fill: $color9Light1;
+									}
+								}
+							}
+						}
+						.MuiSwitch-root {
+							margin-right: 0;
+						}
+					}
 				}
 				.okr-attributes-form {
 					.MuiFormLabel-root {
@@ -358,8 +387,12 @@
 					}
 					.obj-desc {
 						padding-bottom: 1.875em;
+						.ck-content {
+							padding: 0;
+						}
 						.MuiFormLabel-root {
 							display: block;
+							padding-bottom: 0;
 						}
 					}
 					.date-settings {
@@ -455,7 +488,6 @@
 						}
 					}
 					.kr-label-name {
-						padding-bottom: 1.875em;
 						.MuiInputBase-root {
 							min-height: 3.5em;
 							border-bottom: 1.4px solid $color2Light1;

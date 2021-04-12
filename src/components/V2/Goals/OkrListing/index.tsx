@@ -1131,10 +1131,17 @@ export const OkrListing: React.FC<any> = (props) => {
 				showApiMsgs(t('atLeast1KrMsg'), 'error');
 			}
 		} else if (saveType === 1) {
-			const newList = [...myGoalList];
-			const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
-			newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
-			setMyGoalList(newList);
+			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
+				const newList = [...myArchiveGoalList];
+				const goalListIndex = myArchiveGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+				setArchiveMyGoalList(newList);
+			} else {
+				const newList = [...myGoalList];
+				const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+				setMyGoalList(newList);
+			}
 		}
 	};
 
