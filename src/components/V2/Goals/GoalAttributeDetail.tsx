@@ -76,7 +76,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
-			if (goalsAttribute.goalTypeId == 1) {
+			if (goalsAttribute.goalTypeId === 1) {
 				getUserTeams();
 			}
 		}
@@ -99,7 +99,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const getUserTeams = async () => {
-		const apiRes = await props.getUserTeamsData('?goalType=0');
+		const apiRes = await props.getUserTeamsData('?goalType=1');
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamDetails(apiRes?.data?.entityList || []);
 			prepareTeamData(apiRes?.data?.entityList || []);
@@ -274,7 +274,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						)}
-						{currentGoalId == 1 && (
+						{currentGoalId === 1 && (
 							<TeamsOkr
 								{...props}
 								setSelectedTeams={setSelectedTeams}
