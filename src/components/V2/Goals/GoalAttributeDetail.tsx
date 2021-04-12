@@ -1,7 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Box,
-	FormControlLabel,
 	FormLabel,
 	Switch,
 	Typography,
@@ -9,16 +8,28 @@ import {
 	Grid,
 	Button,
 	Collapse,
+	ButtonGroup,
+	ListItemAvatar,
+	ListItemText,
+	Avatar,
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
-import { AddIconSvg, DashIcon, IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
+import {
+	AddIconSvg,
+	DashIcon,
+	IndividualIcon,
+	TeamIcon,
+	ObjectiveIcon,
+	LinkingIcon,
+} from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { formatDate } from '../../../config/utils';
+import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
+import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -31,7 +42,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setIsSaveDisabled,
 		setGoalsAttribute,
 		goalsAttribute,
-		setGaolAttrDateError,
 		goalDetail,
 		updateGoalDueDate,
 		updateGoalStartDate,
@@ -40,11 +50,38 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const isPrivate = getLocalStorageItem('isPrivate');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
 
+	const [currentGoalId, setCurrentGoalId] = useState<number>(2);
+	const [teamDetails, setTeamDetails] = useState<any>(null);
+	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
+	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
+	const [treeNodesData, setTreeNodesData] = React.useState<NodesProps[] | null>(null);
+	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
+	const loggedInUserDetail = getUserDetails();
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
 			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
+
+	useEffect(() => {
+		selectedTeams &&
+			selectedTeams.length > 0 &&
+			setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: selectedTeams });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedTeams]);
+
+	useEffect(() => {
+		if (objectiveDetail.teamOkrRequests?.length > 0) {
+			goalsAttribute.goalTypeId = 1;
+		}
+		if (goalsAttribute && goalsAttribute.goalTypeId) {
+			setCurrentGoalId(goalsAttribute.goalTypeId);
+			if (goalsAttribute.goalTypeId == 1) {
+				getUserTeams();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalsAttribute]);
 
 	const getMinDate = (date: any) => {
 		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
@@ -52,6 +89,84 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 	const handleDescChange = () => {
 		setObjDesc((prev) => !prev);
+	};
+
+	const onHandleAssignmentTypeClick = (event: any, item: any) => {
+		setCurrentGoalId(item.goalTypeId);
+		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
+			getUserTeams();
+		}
+	};
+
+	const getUserTeams = async () => {
+		const apiRes = await props.getUserTeamsData('?goalType=0');
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setTeamDetails(apiRes?.data?.entityList || []);
+			prepareTeamData(apiRes?.data?.entityList || []);
+		}
+	};
+
+	const prepareTeamData = (data: any) => {
+		let completeOrgData: NodesProps[] = [];
+		for (let ii = 0; ii < data?.length; ii++) {
+			let orgData = data[ii];
+			let teamObj = {
+				id: orgData.organisationId,
+				fullname: orgData.organisationName,
+				teamCount: orgData.teamCount,
+				membersCount: orgData.membersCount,
+				children: [
+					{
+						id: '',
+						fullname: '',
+					},
+				],
+				secondaryText: 'Department',
+				imagePath: orgData.imagePath,
+			};
+			let orgEmpData = orgData.subTeamDetails;
+			let childrenData = [];
+			for (let jj = 0; jj < orgEmpData?.length; jj++) {
+				let childObj = {
+					id: orgEmpData[jj].organisationId,
+					fullname: orgEmpData[jj].organisationName,
+					teamCount: orgEmpData[jj].teamCount,
+					membersCount: orgEmpData[jj].membersCount,
+					checked: selectedValues?.includes(orgEmpData[jj].organisationId),
+					secondaryText: 'Team',
+					imagePath: orgEmpData[jj].imagePath,
+				};
+				childrenData.push(childObj);
+			}
+			teamObj.children = childrenData;
+			completeOrgData.push(teamObj);
+		}
+		setTreeNodesData(completeOrgData);
+		setCompleteOrgData(completeOrgData);
+		/*for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
+			setSelectedValues(objectiveDetail.teamOkrRequests[aa].teamId);
+			for (let bb = 0; bb < dataForTree.length; bb++) {
+				for (let cc = 0; cc < dataForTree[bb].children.length; cc++) {
+					if (dataForTree[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
+						dataForTree[bb].children[cc].checked = true;
+					}
+				}
+			}
+		}*/
+	};
+
+	const searchNode = (searchString: any) => {
+		let filteredData: any = [];
+		if (searchString.target.value.length > 3) {
+			for (let kk = 0; kk < teamDetails.length; kk++) {
+				if (completeOrgData[kk].fullname.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
+					filteredData.push(completeOrgData[kk]);
+				}
+			}
+			setTreeNodesData(filteredData);
+		} else {
+			setTreeNodesData(completeOrgData);
+		}
 	};
 
 	return (
@@ -132,6 +247,80 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					</Collapse>
+					<Box className='assignment-type-div'>
+						{!objectiveDetail.isPrivate && (
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+								<Box className='kr-field-row assigned-btn'>
+									<FormLabel component='legend'>
+										{t('ObjectiveFor')}
+										<ObjectiveIcon />
+									</FormLabel>
+									{goalTypes && goalTypes.length ? (
+										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+											{goalTypes.map((item: any) => (
+												<OKRButton
+													className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+														item.goalTypeId === currentGoalId ? 'active' : ''
+													}`}
+													handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+													text={item.name}
+													icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+												/>
+											))}
+										</ButtonGroup>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
+						)}
+						{currentGoalId == 1 && (
+							<TeamsOkr
+								{...props}
+								setSelectedTeams={setSelectedTeams}
+								selectedTeams={selectedTeams}
+								selectedValues={selectedValues}
+								setSelectedValues={setSelectedValues}
+								treeNodesData={treeNodesData}
+								searchNode={searchNode}
+								setTreeNodesData={setTreeNodesData}
+							></TeamsOkr>
+						)}
+					</Box>
+
+					<Box>
+						<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+							<Box className='kr-field-row assigned-btn'>
+								<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+								<Box className=' teams-listing'>
+									<ListItemAvatar>
+										{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												src={loggedInUserDetail.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: loggedInUserDetail.firstName,
+													lastName: loggedInUserDetail.lastName,
+													fullName: loggedInUserDetail.fullname,
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<Box className='contributor-info'>
+										<ListItemText
+											className='contributor-name'
+											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+										/>
+										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
@@ -190,25 +379,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 						/>
 					</Box>
-					{!objectiveDetail.isPrivate ? (
-						<Box className='obj-assign-to'>
-							<FormLabel component='legend'>Who would you want to assign to?</FormLabel>
-							{goalTypes &&
-								goalTypes.map((item: any) => (
-									<Fragment key={item.goalTypeId}>
-										<OKRButton
-											className={`assign-${item?.name?.toLowerCase()} ${item.goalTypeId === 2 ? 'active' : ''}`}
-											handleClick={() => setGoalsAttribute({ ...goalsAttribute, goalTypeId: item.goalTypeId })}
-											text={item.name}
-											icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-											disabled
-										/>
-									</Fragment>
-								))}
+
+					<Box>
+						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+							<Box className='kr-field-row assigned-btn'>
+								<Box className='link-objective-label'>
+									<LinkingIcon />
+									{t('linkObjeativeTitle')}
+								</Box>
+								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>
+							</Box>
 						</Box>
-					) : (
-						<></>
-					)}
+					</Box>
 				</form>
 			</Box>
 		</Box>

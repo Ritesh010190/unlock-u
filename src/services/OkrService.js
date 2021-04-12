@@ -30,6 +30,7 @@ import {
 	BECOME_CONTRIBUTOR,
 	GET_KR_DETAIL,
 	GET_OKR_DETAIL,
+	GET_USER_TEAMS,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -72,3 +73,5 @@ export const updateKrProgressValueApi = (data) => putRequest(`${UPDATE_KR_PROGRE
 export const becomeContributorApi = (data) => postRequest(`${BECOME_CONTRIBUTOR}`, data);
 export const getKrDetailAPI = (data) => getRequest(`${GET_KR_DETAIL}/${data}`, data);
 export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`, data);
+
+export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
