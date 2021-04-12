@@ -106,6 +106,8 @@ export const Goals: React.FC<any> = (props) => {
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
+		owner: userDetail?.employeeId || Enums.ZERO,
+		teamOkrRequests: [],
 	};
 
 	useEffect(() => {

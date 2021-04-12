@@ -2155,36 +2155,36 @@ body {
 		}
 	}
 }
-.users-wrapper{
+.users-wrapper {
 	.user-head-action {
-		.search-btn{
-			.MuiInputBase-root.Mui-focused{
+		.search-btn {
+			.MuiInputBase-root.Mui-focused {
 				padding-right: 10px;
 			}
 		}
-		.user-contributors-chip{
+		.user-contributors-chip {
 			right: 4em;
-			
-			ul{
-				flex-wrap:nowrap;
-				li.clear-all{
-                  min-width: 88px;
-				  margin-left:0;
+
+			ul {
+				flex-wrap: nowrap;
+				li.clear-all {
+					min-width: 88px;
+					margin-left: 0;
 				}
-				li.search-more{
+				li.search-more {
 					width: 30px;
 					height: 30px;
 					border-radius: 100%;
 					text-align: center;
 					justify-content: center;
 					background: $backgroundColor1;
-					border:1px solid $color2;
+					border: 1px solid $color2;
 					font-size: 12px;
 					font-weight: $fontWeightMed;
 				}
-				li{
-					button{
-						width:20px;
+				li {
+					button {
+						width: 20px;
 					}
 				}
 			}
@@ -2198,7 +2198,7 @@ body {
 	min-width: 280px;
 	max-width: 280px;
 	z-index: 99999;
-    margin-right: -10px!important;
+	margin-right: -10px !important;
 	ul.search-details-list {
 		padding: 0px 0;
 		position: relative;
@@ -2207,53 +2207,51 @@ body {
 		width: 100%;
 		border-radius: 0.375em;
 		@include custom-scrollbar;
-		
+
 		li {
 			@include flex;
 			justify-content: space-between;
-			padding: .7em 1em!important;
+			padding: 0.7em 1em !important;
 			cursor: initial;
 			border-bottom: 1px solid $color2Light3;
 			align-items: flex-start;
 			font-size: 14px;
-			.MuiListItemText-root{
-				max-width:90%;
+			.MuiListItemText-root {
+				max-width: 90%;
 				cursor: text;
-				.MuiTypography-root{
+				.MuiTypography-root {
 					word-break: break-all;
 					display: inline-block;
 					max-width: 100%;
 					width: 100%;
 					white-space: initial;
-                   }
-				
+				}
 			}
-			.MuiButtonBase-root{
+			.MuiButtonBase-root {
 				padding: 2px;
 				background: none;
-				width:15px;
-				.MuiTouchRipple-root{
+				width: 15px;
+				.MuiTouchRipple-root {
 					display: none;
 				}
 			}
-            &:last-child{
+			&:last-child {
 				border-bottom: 0px;
 			}
 			&:hover {
 				background-color: $color9Light2;
 			}
-			
 		}
 	}
 }
 /**loader of drawer area**/
-.okr-drawer-area{
-	div[class*="makeStyles-root-"] {
-		position: relative!important;
+.okr-drawer-area {
+	div[class*='makeStyles-root-'] {
+		position: relative !important;
 	}
-	.MuiLinearProgress-root{
-		width:100%;
-		left:0px;
-		position: absolute!important;
-	}	
+	.MuiLinearProgress-root {
+		width: 100%;
+		left: 0px;
+		position: absolute !important;
+	}
 }

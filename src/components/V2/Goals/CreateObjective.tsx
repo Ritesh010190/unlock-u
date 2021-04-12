@@ -334,6 +334,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					}
 				} else {
 					if (validGoalAttributeForm(goalsAttribute)) {
+						if (goalsAttribute.teamOkrRequests?.length > 0) {
+							objectiveDetail.goalTypeId = 1;
+						}
 						setObjectiveDetail({
 							...objectiveDetail,
 							objectiveName: goalsAttribute.objectiveName
@@ -353,6 +356,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							myGoalsDetails: goalsAttribute.myGoalsDetails
 								? goalsAttribute.myGoalsDetails
 								: objectiveDetail.myGoalsDetails,
+								teamOkrRequests: goalsAttribute.teamOkrRequests ? goalsAttribute.teamOkrRequests : objectiveDetail.teamOkrRequests
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
