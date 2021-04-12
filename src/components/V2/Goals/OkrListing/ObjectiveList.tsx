@@ -146,6 +146,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				setIsAddClicked(false);
 			}
 		} else {
+			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
+				okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			}
 			saveChanges(event, okr, saveType);
 			setNewKeyList([]);
 			setIsAddClicked(false);
@@ -169,6 +172,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else {
 			return false;
 		}
+	};
+
+	const getActionRequiredOkr = () => {
+		return (
+			<Box className='action-message-wrap'>
+				<Box className='action-message'>
+					<InfoIcon />
+					<Typography variant='body2'>Action Required</Typography>
+				</Box>
+				<Box className='draft-action-message'>
+					<InfoIcon />
+					<Typography variant='body2' className='drafted-alert'>
+						{t('savedAsDraft')}
+					</Typography>
+				</Box>
+			</Box>
+		);
 	};
 
 	return (
@@ -217,19 +237,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && (
-										<Box className='action-message-wrap'>
-											<Box className='action-message'>
-												<InfoIcon />
-												<Typography variant='body2'>Action Required</Typography>
-											</Box>
-											<Box className='draft-action-message'>
-												<InfoIcon />
-												<Typography variant='body2' className='drafted-alert'>
-													{t('savedAsDraft')}
-												</Typography>
-											</Box>
-										</Box>
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										getActionRequiredOkr()
+									) : okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+										getActionRequiredOkr()
+									) : (
+										<></>
 									)}
 									{!showArchiveList &&
 										!isLocked &&
@@ -564,7 +577,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					{okr.expand && (
 						<Box className='drafted-okr-actions'>
 							<Box>
-								{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked && (
+								{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
 									<Fragment>
 										<OKRButton
 											className='button-blue-text draft-btn'
@@ -579,22 +592,42 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											text={'Delete Draft'}
 										/>
 									</Fragment>
+								) : showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+									<Fragment>
+										<OKRButton
+											className='button-blue-text draft-btn'
+											icon={<SaveAsDraft />}
+											text={t('saveAsDraft')}
+											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+										/>
+										<OKRButton
+											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
+											className='button-gray-text draft-delete-btn'
+											icon={<DeleteIcon />}
+											text={'Delete Draft'}
+										/>
+									</Fragment>
+								) : (
+									<></>
 								)}
 							</Box>
-							{!isLocked && (okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT || isAddClicked) && (
-								<Box>
-									<OKRButton
-										className='button-blue-text'
-										text={'Cancel'}
-										handleClick={(e: any) => saveChanges(e, okr, 1)}
-									/>
-									<OKRButton
-										className='button-blue-filled'
-										text={t('saveAndExitBtn')}
-										handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
-									/>
-								</Box>
-							)}
+							{!isLocked &&
+								(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+									isAddClicked ||
+									(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)) && (
+									<Box>
+										<OKRButton
+											className='button-blue-text'
+											text={'Cancel'}
+											handleClick={(e: any) => saveChanges(e, okr, 1)}
+										/>
+										<OKRButton
+											className='button-blue-filled'
+											text={t('saveAndExitBtn')}
+											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
+										/>
+									</Box>
+								)}
 						</Box>
 					)}
 				</Box>
