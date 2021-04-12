@@ -28,6 +28,7 @@ import {
 	becomeContributorApi,
 	getKrDetailAPI,
 	getOkrDetailAPI,
+	getUserTeamsDataApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -460,5 +461,11 @@ export const getKrDetail = (data) => {
 export const getOkrDetail = (data) => {
 	return () => {
 		return getOkrDetailAPI(data);
+	};
+};
+
+export const getUserTeamsData = (data) => {
+	return () => {
+		return getUserTeamsDataApi(data);
 	};
 };
