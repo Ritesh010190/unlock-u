@@ -151,7 +151,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			if (selectedValues.includes(nodeData.id)) {
 				selVal = selectedValues.filter((nodeId: string) => nodeData.id !== nodeId);
 				added = false;
-				let updatedTeams =selectedTeams.filter((person: any) => person.teamId != nodeData.id);
+				let updatedTeams =selectedTeams.filter((person: any) => person.teamId !== nodeData.id);
 				setSelectedTeams([...updatedTeams]);
 			} else {
 				let nodesToSave = {
