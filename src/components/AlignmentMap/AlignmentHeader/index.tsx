@@ -43,7 +43,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			closePopup();
 		};
 	}, [props]);
-	
 
 	/**
 	 *
@@ -132,7 +131,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										</Typography>
 										<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange}/>
 								</Fragment>
-							)}				
+							)}
 						</Box>
 						<Box className={`content-header-right`}>
 							{listOkrResult && listOkrResult.isLocked && !currentUser && (
@@ -146,7 +145,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							)}
 							{!isLocked && !currentUser && isCurrentCycle() && (
 								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							) }
+							)}
 							{!isLocked && !currentUser && isCurrentCycle() && (
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
