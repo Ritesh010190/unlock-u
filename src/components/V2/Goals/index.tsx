@@ -86,6 +86,7 @@ export const Goals: React.FC<any> = (props) => {
 		assignmentTypeId: Enums.TWO,
 		krStatusId: Enums.TWO,
 		goalStatusId: Enums.TWO,
+		isNewKey: true,
 	};
 	const goalDetailObject = {
 		goalObjectiveId: Enums.ZERO,
@@ -105,6 +106,8 @@ export const Goals: React.FC<any> = (props) => {
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
+		owner: userDetail?.employeeId || Enums.ZERO,
+		teamOkrRequests: [],
 	};
 
 	useEffect(() => {
@@ -459,8 +462,7 @@ export const Goals: React.FC<any> = (props) => {
 
 			return item;
 		});
-
-		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
+		const filterData = updatedGoalDetail.filter((elem: any) => !elem.isNewKey);
 
 		let data = { ...objectiveDetail, myGoalsDetails: filterData };
 		/** set default data to save goals */
