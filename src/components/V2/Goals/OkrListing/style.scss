@@ -1957,6 +1957,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 .assignment-type-div {
 	position: relative;
+	margin-bottom: 1.875em;
 	.teams-data {
 		position: absolute;
 	}
@@ -1965,8 +1966,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 	background: unset;
 }
 .owner-detail {
-	padding-top: 2em;
-	padding-bottom: 2em;
+	padding-bottom: 1.875em;
 }
 
 .MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover,
