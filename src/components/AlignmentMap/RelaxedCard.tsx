@@ -3,7 +3,7 @@ import * as React from 'react';
 import '../../styles/alignmentMap.scss';
 import OKRFlag from '../../images/okrFlag.svg';
 import calendarSmall from '../../images/calendarSmall.svg';
-import { KebabIcon } from '../../config/svg/CommonSvg';
+import { KebabIcon, SettingIcon, ShareIconSmall, CreateDoc } from '../../config/svg/CommonSvg';
 import krFlag from '../../images/krFlag.svg';
 import cardLink from '../../images/cardLink.svg';
 import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
@@ -36,6 +36,28 @@ const RelaxedCard: React.SFC<any> = (props: any) => {
 
                 <Box className="okrType">
                     <Box className="okrCategory">Performance M</Box>
+                    <Box className="hoverIcons">
+                        <IconButton
+                            size="small"
+                            aria-haspopup='true'
+                            className="icons">
+                            <SettingIcon />
+                        </IconButton>
+
+                        <IconButton
+                            size="small"
+                            aria-haspopup='true'
+                            className="icons">
+                            <ShareIconSmall />
+                        </IconButton>
+                        
+                        <IconButton
+                            size="small"
+                            aria-haspopup='true'
+                            className="icons">
+                            <CreateDoc />
+                        </IconButton>
+                    </Box>
                 </Box>
 
                 <Box className="alignedRow">
