@@ -1767,3 +1767,198 @@
 	   }
 }
 
+
+/*tree structure */
+.k-treeview {
+    padding: 0px 0px;
+    border-width: 0;
+    background: none;
+    box-sizing: border-box;
+    outline: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.4285714286;
+    display: block;
+    cursor: default;
+	max-height:350px;
+	min-width:500px;
+    overflow: auto;
+    white-space: nowrap;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+
+ul.k-treeview-lines.k-group {
+    margin: 0;
+    padding: 0;
+    background: none;
+    list-style: none;
+    position: relative;
+	li.k-item.k-treeview-item {
+		outline-style: none;
+		margin: 0;
+		padding: 0 0 0 16px;
+		border-width: 0;
+		display: block;
+		.k-mid {
+			display: flex;
+			-ms-flex-direction: row;
+			flex-direction: row;
+			-ms-flex-align: center;
+			align-items: center;
+			-ms-flex-line-pack: center;
+			align-content: center;
+			.k-checkbox-wrapper {
+				margin-right: 4px;
+			}
+		}
+		.k-animation-container.k-animation-container-relative {
+			border-left: 1px solid #000;
+			margin-left:0.35em;
+		}
+	}
+}
+}
+.okr-assign-btn-grp.kr-assign-contributor-attr {
+	background: transparent;
+    margin: 0;
+    box-shadow: none;
+	border-radius: 0.5em;
+    animation: fade-in 1.1s;
+}
+.teams-listing{
+	display: flex;
+	padding: 0.5em 0 0.5em 0em;
+}
+.k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item
+{
+
+		padding:1em 0 1em 1.30em;
+	}
+
+
+.k-treeview ul.k-treeview-lines.k-group li.k-item.k-treeview-item .k-mid .parent-team-listing{
+	margin-right:1em;
+}
+
+.contributor-details-popover .search-btn{
+border:0;
+}
+.search-area{
+	width:100%;
+}
+
+.teams-list .MuiCollapse-wrapperInner li{
+	position: relative;;
+}
+.teams-list{
+	ul li{
+		ul.MuiTreeItem-group{
+			margin:0em;
+			li{
+				.MuiTreeItem-content{
+					padding-left:2em;
+				}} 
+		}
+	}
+	
+}
+.teams-listing .MuiListItemText-root{
+display:flex;
+}
+p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock{
+	padding: 0 0.625em 0 0.625em;
+    color: #626262;
+    background: rgba(98, 98, 98, 0.1);
+    font-size: 10px;
+    line-height: 16px;
+    font-weight: 500;
+    border-radius: 0.3em;
+    margin-left: 0.625em;
+    letter-spacing: 0.1px;
+    display: flex;
+    align-items: center;
+}
+
+.teams-list .MuiCollapse-wrapperInner li::before{content: "";
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: 22px;
+    width: 15px;
+    height: 1px;
+    background: #A1ABB9	;
+}
+.teams-list ul li.Mui-expanded::before{
+	content: "";
+    position: absolute;
+    top: 40px;
+    left: 21px;
+    width: 1px;
+    height: calc(100% - 75px);
+    background: #A1ABB9;
+    z-index: 9999;
+}
+.teams-list ul li.Mui-expanded{
+	position: relative;
+}
+.teams-list .MuiTreeItem-content:hover{
+	background: #EFEFEF;	
+}
+.teams-list .MuiTreeItem-label:hover{
+	background:none;
+}
+.teams-list .MuiTreeItem-content{
+	padding-left:1em;
+
+}
+.teams-list .k-checkbox-wrapper{
+	display:flex
+}
+.kr-assign-contributor-attr .kr-field-row.assigned-btn{padding-bottom:0;}
+.assigned-btn .MuiButton-label span{padding-right:0.5em;}
+.teams-list .MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover, .MuiTreeItem-root.Mui-selected:focus > .MuiTreeItem-content .MuiTreeItem-label,
+.teams-list .MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label,
+.teams-list .MuiTreeItem-root:focus > .MuiTreeItem-content .MuiTreeItem-label{
+	background-color: unset;
+}
+
+.checkall {
+	color:blue;
+}
+.teams-data-list {
+	.k-checkbox-wrapper{
+		width:100%;
+	}
+	
+	.k-in{
+	width:100%;
+	.contributor-info{
+		width:65%;
+	}
+	.checkall {
+		color: #39A3FA;
+		font-weight:400;
+		
+	}
+}
+}
+.assignment-type-div{
+	position: relative;
+	.teams-data{
+		position: absolute;
+	}
+}
+.teams-list ul li.Mui-selected{
+	background: unset;
+}
+.owner-detail{
+	padding-top:2em;
+	padding-bottom:2em;
+}
+
+.MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover, .MuiTreeItem-root.Mui-selected:focus > .MuiTreeItem-content .MuiTreeItem-label {
+	background-color: unset !important;
+}
+.link-objective-label{
+	color: #39A3FA;
+}
