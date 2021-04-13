@@ -271,7 +271,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setIsAcceptKRFormUpdated(false);
 			const response = await acceptKr(apiRequest);
 			setLoader(false);
-			if (response && response.status === Enums.STATUS_SUCCESS) {
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setOpenDrawer({ open: false });
 				setModalProps({ open: false, type: '', message: '', module: '' });
 				enqueueSnackbar(response?.data?.messageList?.Result, {
@@ -358,7 +358,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setLoader(true);
 			const response = await acceptKr(apiRequest);
 			setLoader(false);
-			if (response && response.status === Enums.STATUS_SUCCESS) {
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setOpenDrawer({ open: false });
 				setModalProps({ open: false, type: '', message: '', module: '' });
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
