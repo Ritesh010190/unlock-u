@@ -529,7 +529,6 @@ export default function Notification(props) {
 											) : checkKrAssignment(item) ? (
 												<ListItemText onClick={(e) => readNotifications(e, item)}>
 													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 													<Box className='notification-actions'>
 														<Button
 															className='btn1'
@@ -546,6 +545,7 @@ export default function Notification(props) {
 															{t('rejectLabel')}
 														</Button>
 													</Box>
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 												</ListItemText>
 											) : (
 												<ListItemText onClick={(e) => readNotifications(e, item)}>

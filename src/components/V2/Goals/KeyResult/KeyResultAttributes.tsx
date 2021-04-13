@@ -2,7 +2,9 @@
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import {
 	Box,
+	Button,
 	ClickAwayListener,
+	Collapse,
 	FormLabel,
 	Grow,
 	InputAdornment,
@@ -38,6 +40,7 @@ import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
+import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -104,6 +107,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isTargetValueUpdated, setIsTargetValueUpdated] = useState<Boolean>(false);
 	const [isStartValueUpdated, setIsStartValueUpdated] = useState<Boolean>(false);
 	const [isContributorUpdated, setIsContributorUpdated] = useState<Boolean>(false);
+	const [krDesc, setKrDesc] = useState<boolean>(false);
 
 	const [modalProps, setModalProps] = useState({
 		open: false,
@@ -316,7 +320,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					open: true,
 					type: 'AddKRContributor',
 					message:
-						'All selected contributors metric will get rest on changing the metric type. Are you sure you still want to proceed?',
+						'All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?',
 					module: 'user',
 					event,
 					data,
@@ -644,7 +648,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const datesDifferenceInDays = moment(new Date(okrDate)).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? okrDate : date;
 	};
-
+	const handleDescChange = () => {
+		setKrDesc((prev) => !prev);
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -678,22 +684,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
 								/>
 							</Box>
-							<Box className='obj-desc'>
-								<OKRCKEditor
-									className={'text-editor'}
-									toolbarClassName={'text-editor-toolbar'}
-									editorClassName={'text-editor-textarea'}
-									label={t('description')}
-									placeholder={t('objectiveDescPlaceholder')}
-									description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
-									handleEditorChange={(value: any) => {
-										updateKeyAttrDetail(
-											'keyNotes',
-											value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
-										);
-									}}
-								/>
-								{/* <OKRTextEditor
+							<Box className='desc-action'>
+								<Button className={`button-blue-text ${krDesc ? 'active' : ''}`} onClick={handleDescChange}>
+									{krDesc ? <DashIcon /> : <AddIconSvg />}
+									{t('objectiveDescLabel')}
+								</Button>
+							</Box>
+							<Collapse in={krDesc}>
+								<Box className='obj-desc'>
+									<OKRCKEditor
+										className={'text-editor'}
+										toolbarClassName={'text-editor-toolbar'}
+										editorClassName={'text-editor-textarea'}
+										label={t('objectiveDescLabel')}
+										placeholder={t('objectiveDescPlaceholder')}
+										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
+										handleEditorChange={(value: any) => {
+											updateKeyAttrDetail(
+												'keyNotes',
+												value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
+											);
+										}}
+									/>
+									{/* <OKRTextEditor
 									className={'text-editor'}
 									toolbarClassName={'text-editor-toolbar'}
 									editorClassName={'text-editor-textarea'}
@@ -711,7 +724,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										);
 									}}
 								/> */}
-							</Box>
+								</Box>
+							</Collapse>
 							<Box className='date-settings'>
 								<DatePicker
 									id={'kr-start-date'}
