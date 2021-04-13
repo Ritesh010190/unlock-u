@@ -4,7 +4,17 @@ import { AlignmentMap } from '../../components/AlignmentMap';
 import { withRouter } from 'react-router-dom';
 import { getAlignmentList, resetAlignment } from '../../action/alignment';
 import { updateStatus, getOkrStatusList } from '../../action/myGoal';
-
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+} from '../../action/personalFeedback';
 const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
@@ -19,6 +29,15 @@ const mapDispatchToProps = (dispatch) =>
 			resetAlignment,
 			updateStatus,
 			getOkrStatusList,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
 		},
 		dispatch
 	);
