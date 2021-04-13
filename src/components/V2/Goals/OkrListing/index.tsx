@@ -32,6 +32,7 @@ import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs } from './OkrListingTabs';
+import { TabPanel } from '@material-ui/lab';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -66,6 +67,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		scrollTo,
 		setShowAlignGoal,
 		setHighlightGoalId,
+		tabValue,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1543,7 +1545,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								</Select>
 								{/* <Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
-							</Typography> */}
+								</Typography> */}
 								<OkrListingTabs />
 								{!showAddGoal && (
 									<Box className='goal-okr-filter'>
@@ -1680,6 +1682,14 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Fragment>
 			)}
+			<Box className='okr-tab-content'>
+				<TabPanel value={tabValue} index={0}>
+					Item One
+				</TabPanel>
+				<TabPanel value={tabValue} index={1}>
+					Item Two
+				</TabPanel>
+			</Box>
 
 			{props.listOkrResult &&
 			props.listOkrResult.myGoalOkrResponses &&
