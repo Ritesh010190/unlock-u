@@ -59,7 +59,10 @@ export default function MainNavigation(props) {
 					<Link>{t('peopleMap')}</Link>
 				</MenuItem>
 			)} */}
-			<MenuItem className={currentRoute === ALIGNMENTMAPS ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, ALIGNMENTMAPS)}>
+			<MenuItem
+				className={currentRoute === ALIGNMENTMAPS ? 'active' : ''}
+				onClick={(e) => updateCurrentRoute(e, ALIGNMENTMAPS)}
+			>
 				<Link>{t('Alignment Maps')}</Link>
 			</MenuItem>
 			<MenuItem className={currentRoute === INSIGHT ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, INSIGHT)}>
