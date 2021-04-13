@@ -1,12 +1,21 @@
 @import '../../styles/globalVariable.scss';
 .alignment-tab-panel{
-	padding: 20px 3% 0;
-	
+	padding: 0px 3% 0;
+	position: -webkit-sticky;
+    position: sticky;
+	top: 9.7em;
 }
 .tabs-secondary{
-	padding: 0px 0 20px;
+	padding: 20px 0 20px;
 	@include flex;
 	align-items: center;
+	position: -webkit-sticky;
+    position: sticky;
+	top: 9.7em;
+	left: 0;
+	width: 100%;
+	z-index: 9;		
+	background: rgba(229,240,255,0.9);
 	.secondary-filters{
 		@include flex;
 		max-width: 200px;

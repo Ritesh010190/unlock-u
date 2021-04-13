@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { OKRButton } from '../../Common/OKRButton';
 import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
+import { GoalsActionItem } from './GoalsActionItem';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -113,6 +115,19 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const handleTabChange = (event: any, newValue: Number) => {
         setTabValue(newValue);
     };
+	const scrollListHeader = (e: any) => {
+		let listobjelement = document.getElementById('secondary-tab');
+		let listtopPos = listobjelement?.offsetTop;
+		listtopPos = listtopPos ? listtopPos - 148 : 0;
+		if (window.pageYOffset > listtopPos) {
+			listobjelement?.classList.add('sticky-list-head');
+		} else {
+			listobjelement?.classList.remove('sticky-list-head');
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollListHeader);
+	});
 	return (
 		<Fragment>
 			<Box
@@ -156,6 +171,15 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									<AddIconSvg />
 								</Button>
 							)}
+							<GoalsActionItem
+								open={open}
+								anchorEl={anchorEl}
+								closePopup={closePopup}
+								{...props}
+								setShowAlignGoal={setShowAlignGoal}
+								showAddGoalForm={showAddGoalForm}
+								scrollTo={scrollTo}
+							/>
 							{modalProps.open && (
 								<AlertDialog
 									module='myGoal'
@@ -172,38 +196,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			</Box>
 			<Box className='alignment-tab-panel'>
                 <AlignmentMapTabPanel value={tabValue} index={0}>
-				         <Box className='tabs-secondary'>
-							 <List className='secondary-filters'>
-							      <ListItem className='active'>
-								         <OKRButton icon={<RelaxedIcon/>}></OKRButton>
-								  </ListItem>
-								  <ListItem>
-								         <OKRButton icon={<CompactIcon/>}></OKRButton>
-								  </ListItem>
-								  <ListItem>
-								         <OKRButton icon={<UltraCompactIcon/>}></OKRButton>
-								  </ListItem> 
-								  <ListItem>
-								         <OKRButton icon={<ExpandIcon/>}></OKRButton>
-								  </ListItem>
-							 </List>
-							 <ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
-								
-									<OKRButton
-										key='okrView'
-										className='active'
-										text='OkR View'
-									/>
-									<OKRButton
-										key='peopleView'
-										className=''
-										text='People View'
-									/>
-						
-							</ButtonGroup>
-						 </Box>
+				         <AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange}>
+						 </AlignmentMapSecondaryTabs>
+						 asdas
 				</AlignmentMapTabPanel>
                 <AlignmentMapTabPanel value={tabValue} index={1}>
+				<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange}>
+						 </AlignmentMapSecondaryTabs>
                     Test 2
                 </AlignmentMapTabPanel>
             </Box>
