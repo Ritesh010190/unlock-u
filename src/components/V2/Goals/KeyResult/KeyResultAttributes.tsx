@@ -320,7 +320,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					open: true,
 					type: 'AddKRContributor',
 					message:
-						'All selected contributors metric will get rest on changing the metric type. Are you sure you still want to proceed?',
+						'All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?',
 					module: 'user',
 					event,
 					data,
