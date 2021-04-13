@@ -1,5 +1,5 @@
 import React, { useRef, useState, Fragment, useEffect } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, ButtonGroup, List, ListItem, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -7,13 +7,16 @@ import { isCurrentCycle } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import './style.scss';
+import { useTranslation } from 'react-i18next';
+import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
+import { OKRButton } from '../../Common/OKRButton';
+import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		showAddGoalForm,
 		listOkrResult,
-		t,
 		year,
 		currentCycleId,
 		listOkrSuccess,
@@ -22,6 +25,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		showArchiveList,
 		setShowAlignGoal,
 	} = props;
+	const { t } = useTranslation();
+	const [tabValue, setTabValue] = useState<Number>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -106,27 +111,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
-	
+	const handleTabChange = (event: any, newValue: Number) => {
+        setTabValue(newValue);
+    };
 	return (
 		<Fragment>
 			<Box
-				className='alignmentmap-header'
+				className='content-header content-header-primary'
 				display='flex'
 				alignItems='center'
 				justifyContent='space-between'
 				id=''
 			>			
-					<Fragment>
-						<Box className='alignmentmap-header-top'>						
+					<Box className='content-header-wrap'>					
 						<Box className='content-header-left'>
 							{!currentUser && (
 								<Fragment>
-									<Box className='header-title'>
-										<Typography variant='h2' className='my-name'>
-											Alignment Map
+										<Typography variant='h3' className='page-title'>
+											{t('alignmentMap')}
 										</Typography>
-										
-									</Box>
+										<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange}/>
 								</Fragment>
 							)}				
 						</Box>
@@ -153,9 +157,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									<AddIconSvg />
 								</Button>
 							)}
-
-							
-
 							{modalProps.open && (
 								<AlertDialog
 									module='myGoal'
@@ -165,13 +166,48 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								/>
 							)}
 						</Box>
-						</Box>
-						<Box className='alignment-header-bottom'>
-							</Box>
-					</Fragment>
+						
+						
+					</Box>
 			
 			</Box>
-			{/* )} */}
+			<Box className='alignment-tab-panel'>
+                <AlignmentMapTabPanel value={tabValue} index={0}>
+				         <Box className='tabs-secondary'>
+							 <List className='secondary-filters'>
+							      <ListItem className='active'>
+								         <OKRButton icon={<RelaxedIcon/>}></OKRButton>
+								  </ListItem>
+								  <ListItem>
+								         <OKRButton icon={<CompactIcon/>}></OKRButton>
+								  </ListItem>
+								  <ListItem>
+								         <OKRButton icon={<UltraCompactIcon/>}></OKRButton>
+								  </ListItem> 
+								  <ListItem>
+								         <OKRButton icon={<ExpandIcon/>}></OKRButton>
+								  </ListItem>
+							 </List>
+							 <ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
+								
+									<OKRButton
+										key='okrView'
+										className='active'
+										text='OkR View'
+									/>
+									<OKRButton
+										key='peopleView'
+										className=''
+										text='People View'
+									/>
+						
+							</ButtonGroup>
+						 </Box>
+				</AlignmentMapTabPanel>
+                <AlignmentMapTabPanel value={tabValue} index={1}>
+                    Test 2
+                </AlignmentMapTabPanel>
+            </Box>
 		</Fragment>
 	);
 };

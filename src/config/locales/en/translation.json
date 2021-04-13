@@ -628,5 +628,6 @@
 	"declinedUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in decline state. You can always update it directly from the contributor list and resend the updated OKR.",
 	"pendingUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in pending state. You can always update it directly from the contributor list and resend the updated OKR.",
 	"createObjective" :"Create Objective",
-	"createAddAnother":"Create & Add Another"
+	"createAddAnother":"Create & Add Another",
+	"alignmentMap":"Alignment Map"
 }
