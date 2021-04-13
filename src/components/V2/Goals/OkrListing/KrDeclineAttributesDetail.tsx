@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Avatar, Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import DeclineImage from '../../../../images/decline-img.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
@@ -19,6 +19,15 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 			setSourceContributor(sourceData);
 		}
 	}, [okr, kr]);
+
+	const callbackRef = useCallback((inputElement) => {
+		setTimeout(() => {
+			if (inputElement) {
+				inputElement.value = '';
+				inputElement.focus();
+			}
+		}, 100);
+	}, []);
 
 	return (
 		<Box className='okr-drawer-content'>
@@ -57,6 +66,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							value={declineMessage}
 							multiline
 							rows={2}
+							inputRef={callbackRef}
 							label='Add Message'
 							placeholder='Type your message...'
 							InputProps={{ 'aria-label': 'Type your message...', disableUnderline: true }}
