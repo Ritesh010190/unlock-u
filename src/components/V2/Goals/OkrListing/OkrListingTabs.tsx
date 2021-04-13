@@ -1,9 +1,9 @@
-import React, { Fragment, useState } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { AllOkrsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
 
-const OkrTabPanel: React.FC<any> = (props) => {
+export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
 
 	return (
@@ -14,7 +14,7 @@ const OkrTabPanel: React.FC<any> = (props) => {
 			aria-labelledby={`notification-tab-${index}`}
 			{...other}
 		>
-			{value === index && <Box p={3}>{children}</Box>}
+			{value === index && <Box p={0}>{children}</Box>}
 		</Box>
 	);
 };
@@ -25,7 +25,7 @@ OkrTabPanel.propTypes = {
 	value: PropTypes.any.isRequired,
 };
 
-function a11yProps(index: any) {
+function a11yProps(index: number) {
 	return {
 		id: `okr-tab-${index}`,
 		'aria-controls': `okr-tabpanel-${index}`,
@@ -33,22 +33,11 @@ function a11yProps(index: any) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const [tabValue, setTabValue] = useState<Number>(0);
-	const handleTabChange = (event: any, newValue: Number) => {
-		setTabValue(newValue);
-	};
+	const { tabValue, handleTabChange } = props;
 	return (
-		<Fragment>
-			<Tabs className='okr-lists-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-				<Tab icon={<AllOkrsIcon />} label='All' />
-				<Tab icon={<TeamIcon />} label='Team OKRs' />
-			</Tabs>
-			<OkrTabPanel value={tabValue} index={0}>
-				test 1
-			</OkrTabPanel>
-			<OkrTabPanel value={tabValue} index={0}>
-				test 2
-			</OkrTabPanel>
-		</Fragment>
+		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+			<Tab icon={<AllOkrsIcon />} label='All' {...a11yProps(0)} />
+			<Tab icon={<TeamIcon />} label='Team OKRs' {...a11yProps(1)} />
+		</Tabs>
 	);
 };
