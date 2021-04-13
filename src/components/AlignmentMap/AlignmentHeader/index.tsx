@@ -38,7 +38,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			closePopup();
 		};
 	}, [props]);
-	
 
 	/**
 	 *
@@ -106,18 +105,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 		setModalProps({ open: false, message: '' });
 	};
-	
+
 	return (
 		<Fragment>
-			<Box
-				className='alignmentmap-header'
-				display='flex'
-				alignItems='center'
-				justifyContent='space-between'
-				id=''
-			>			
-					<Fragment>
-						<Box className='alignmentmap-header-top'>						
+			<Box className='alignmentmap-header' display='flex' alignItems='center' justifyContent='space-between' id=''>
+				<Fragment>
+					<Box className='alignmentmap-header-top'>
 						<Box className='content-header-left'>
 							{!currentUser && (
 								<Fragment>
@@ -125,10 +118,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										<Typography variant='h2' className='my-name'>
 											Alignment Map
 										</Typography>
-										
 									</Box>
 								</Fragment>
-							)}				
+							)}
 						</Box>
 						<Box className={`content-header-right`}>
 							{listOkrResult && listOkrResult.isLocked && !currentUser && (
@@ -142,7 +134,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							)}
 							{!isLocked && !currentUser && isCurrentCycle() && (
 								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							) }
+							)}
 							{!isLocked && !currentUser && isCurrentCycle() && (
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
@@ -154,8 +146,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								</Button>
 							)}
 
-							
-
 							{modalProps.open && (
 								<AlertDialog
 									module='myGoal'
@@ -165,11 +155,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								/>
 							)}
 						</Box>
-						</Box>
-						<Box className='alignment-header-bottom'>
-							</Box>
-					</Fragment>
-			
+					</Box>
+					<Box className='alignment-header-bottom'></Box>
+				</Fragment>
 			</Box>
 			{/* )} */}
 		</Fragment>
