@@ -193,12 +193,12 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('1to1FeedbackPF')} />
 											</MenuItem>
-											<MenuItem onClick={(e: any) => updateCurrentRoute(e, HOME)}>
+											{/*<MenuItem onClick={(e: any) => updateCurrentRoute(e, HOME)}>
 												<ListItemIcon>
 													<OkrIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('goals')} />
-											</MenuItem>
+						                     </MenuItem>*/}
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>
