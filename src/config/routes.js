@@ -23,6 +23,7 @@ import {
 	USER_ROUTES,
 	ADMIN_ROUTES,
 	INSIGHT,
+	ALIGNMENTMAPS,
 	USER_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
@@ -305,6 +306,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 				<PrivateRoute path={INSIGHT} exact component={Reports} />
+				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 			</RenderRoute>
 		</Switch>
 	);
