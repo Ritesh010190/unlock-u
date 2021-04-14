@@ -109,6 +109,7 @@
 		"react-avatar-editor": "11.0.9",
 		"react-beautiful-dnd": "^13.0.0",
 		"react-bootstrap-typeahead": "^5.1.0",
+		"react-circular-progressbar": "^2.0.4",
 		"react-csv": "^2.0.3",
 		"react-dom": "^16.13.1",
 		"react-donut-chart": "^1.1.8",
