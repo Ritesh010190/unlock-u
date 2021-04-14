@@ -1,0 +1,78 @@
+@import '../../styles/globalVariable.scss';
+.alignment-tab-panel{
+	padding: 0px 3% 0;
+	//position: -webkit-sticky;
+    //position: sticky;
+	//top: 9.8em;
+}
+.tabs-secondary{
+	padding: 1em 0 1em;
+	@include flex;
+	align-items: center;
+	position: -webkit-sticky;
+    position: sticky;
+	top: 9.78em;
+	left: 0;
+	width: 100%;
+	z-index: 9;		
+	background: rgba(229,240,255,0.9);
+	.secondary-filters{
+		@include flex;
+		max-width: 12.5em;
+		padding:0px;
+		margin-right: 1.45em;
+		.MuiListItem-root{
+			padding:0px;
+			margin-right: 0.5em;
+			.MuiButton-root{
+				min-width: 2.25em;
+				min-height: 2em;
+			}
+			&.active{
+				.MuiButton-root{
+					background: $backgroundColor1;
+					@include border-radius(6px);
+					@include box-shadow(0px 0px 10px #CDE2FF);
+					svg{
+						rect,
+							path{
+							stroke: $color1;
+						}
+						
+					}
+				}
+			}
+		}
+}
+}
+.tab-btn-group{
+		.MuiButton-root {
+			@include btn;
+			background-color: $backgroundColor1;
+			border: 1px solid $color2Light1!important;
+			color: $color3;
+			border-radius: 3em;
+			font-weight: normal;
+			@include transition;
+			min-width: 5.125em;
+			font-size: $textSize3;
+			&:hover{
+				background:$backgroundColor1 ;
+				&.active{
+				background:$color1 ;
+				}
+			}
+			&.active {
+				background-color: $color1;
+				color: $backgroundColor1;
+			}
+			&:not(:last-child) {
+				border-top-right-radius: 0;
+				border-bottom-right-radius: 0;
+			}
+			&:not(:first-child) {
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+			}
+		}	
+}

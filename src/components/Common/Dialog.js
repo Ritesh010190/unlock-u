@@ -8,7 +8,7 @@ export default function AlertDialog(props) {
 	const { t } = useTranslation();
 	const getButtonText = (type) => {
 		if (module === 'createMyGoal') {
-			return type === 1 ? t('discard') : t('saveAsDraft');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'changePassword') {
 			return type === 1 ? t('cancelBtn') : t('proceedBtn');
 		} else {
@@ -40,10 +40,18 @@ export default function AlertDialog(props) {
 			<DialogActions>
 				{!isCancel ? (
 					<Fragment>
-						<Button className='button-blue-text' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+						<Button
+							className='button-blue-text'
+							onClick={(e) => handleCloseModal(e, module === 'createMyGoal' ? 1 : 2)}
+							color='primary'
+						>
 							{getButtonText(1)}
 						</Button>
-						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+						<Button
+							className='button-blue-filled'
+							onClick={(e) => handleCloseModal(e, module === 'createMyGoal' ? 2 : 1)}
+							color='primary'
+						>
 							{getButtonText(2)}
 						</Button>
 					</Fragment>

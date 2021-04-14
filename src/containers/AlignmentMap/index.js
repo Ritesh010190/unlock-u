@@ -2,11 +2,44 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-
+import { getAlignmentList, resetAlignment } from '../../action/alignment';
+import { updateStatus, getOkrStatusList } from '../../action/myGoal';
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+} from '../../action/personalFeedback';
 const mapStateToProps = (state) => {
-	return {};
+	return {
+		alignStatus: state.alignReducer.alignStatus,
+		alignResult: state.alignReducer.alignResult,
+	};
 };
 
-const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			getAlignmentList,
+			resetAlignment,
+			updateStatus,
+			getOkrStatusList,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
+		},
+		dispatch
+	);
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(AlignmentMap));
