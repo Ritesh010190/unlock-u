@@ -2,14 +2,11 @@ import React, { Fragment, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
-import { Typography } from '@material-ui/core';
-import RelaxedCard from './RelaxedCard';
 
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getCurrentUserDetails, getQuarterStartEnd, getUserDetails } from '../../config/utils';
 import { AlignmentHeader } from './AlignmentHeader';
 import './style.scss';
-import { AlignmentListing } from './AlignmentListing';
 
 export const AlignmentMap: React.FC<any> = (props) => {
 	const { alignResult, alignStatus, getAlignmentList, resetAlignment, updateStatus, getOkrStatusList } = props;
@@ -53,7 +50,6 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<AlignmentHeader {...props} />
-			
 		</Fragment>
 	);
 };

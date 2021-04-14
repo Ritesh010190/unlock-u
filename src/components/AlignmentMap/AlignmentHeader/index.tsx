@@ -1,5 +1,5 @@
 import React, { useRef, useState, Fragment, useEffect } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import './style.scss';
@@ -10,17 +10,7 @@ import { AlignmentListing } from '../AlignmentListing';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		showAddGoalForm,
-		listOkrResult,
-		year,
-		currentCycleId,
-		listOkrSuccess,
-		scrollTo,
-		isLocked,
-		showArchiveList,
-		setShowAlignGoal,
-	} = props;
+	const { showAddGoalForm, listOkrResult, year, currentCycleId, scrollTo, isLocked, setShowAlignGoal } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
