@@ -4,7 +4,7 @@ import StandaloneCard from './StandaloneCard';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const { alignResult, alignStatus, getAlignmentList, resetAlignment } = props;
-
+	console.log(alignResult)
 	return (
 		<Fragment>
 			{alignResult && alignResult?.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 ? (
@@ -12,15 +12,16 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						
 						{okr.assignmentTypeId === 1 ? (
-							<StandaloneCard okr={okr} {...props} />
-						) : (
 							<ObjectiveCard okr={okr} {...props} />
+						) : (
+							<StandaloneCard okr={okr} {...props} />
 						)}
 					</Fragment>
 				))
 			) : (
 				<></>
 			)}
+			{/* <StandaloneCard /> */}
 		</Fragment>
 	);
 };
