@@ -1,78 +1,123 @@
 @import '../../styles/globalVariable.scss';
-.alignment-tab-panel{
+
+.alignment-tab-panel {
 	padding: 0px 3% 0;
 	position: -webkit-sticky;
-    position: sticky;
+	position: sticky;
 	top: 9.78em;
 }
-.tabs-secondary{
+
+.tabs-secondary {
 	padding: 1em 0 1em;
 	@include flex;
 	align-items: center;
 	position: -webkit-sticky;
-    position: sticky;
+	position: sticky;
 	top: 9.78em;
 	left: 0;
 	width: 100%;
-	z-index: 9;		
-	background: rgba(229,240,255,0.9);
-	.secondary-filters{
+	z-index: 9;
+	background: rgba(229, 240, 255, 0.9);
+
+	.secondary-filters {
 		@include flex;
 		max-width: 12.5em;
-		padding:0px;
+		padding: 0px;
 		margin-right: 1.45em;
-		.MuiListItem-root{
-			padding:0px;
+
+		.MuiListItem-root {
+			padding: 0px;
 			margin-right: 0.5em;
-			.MuiButton-root{
+            position: relative;
+			z-index:2;
+			.MuiButton-root {
 				min-width: 2.25em;
 				min-height: 2em;
+				@include border-radius(6px);
+				.MuiTouchRipple-root{
+					display: none!important;
+				}
+				&:hover{
+					background: transparent;
+				}
 			}
-			&.active{
-				.MuiButton-root{
-					background: $backgroundColor1;
-					@include border-radius(6px);
-					@include box-shadow(0px 0px 10px #CDE2FF);
-					svg{
+
+			&.active {
+				.MuiButton-root {
+
+					svg {
+
 						rect,
-							path{
+						path {
 							stroke: $color1;
 						}
-						
+
 					}
 				}
 			}
+			&:first-child.active ~ .active-color {
+				transform: translateX(0);
+			}
+			&:nth-child(2).active ~ .active-color {
+				transform: translateX(122%);
+			}
+			&:nth-child(3).active ~ .active-color {
+				transform: translateX(244%);
+			}
+			&:nth-child(4).active ~ .active-color {
+				transform: translateX(370%);
+			}
+			&.active-color {
+				//content: '';
+				position: absolute;
+				display: flex;
+				height: 2em;
+				width: 2.25em;
+				background: $backgroundColor1;
+				@include border-radius(6px);
+				@include box-shadow(0px 0px 10px #CDE2FF);
+				z-index: 1;
+				transition: 0.25s ease-out;
+			}
 		}
+
+		
+	}
 }
-}
-.tab-btn-group{
-		.MuiButton-root {
-			@include btn;
-			background-color: $backgroundColor1;
-			border: 1px solid $color2Light1!important;
-			color: $color3;
-			border-radius: 3em;
-			font-weight: normal;
-			@include transition;
-			min-width: 5.125em;
-			font-size: $textSize3;
-			&:hover{
-				background:$backgroundColor1 ;
-				&.active{
-				background:$color1 ;
-				}
-			}
+
+.tab-btn-group {
+	.MuiButton-root {
+		@include btn;
+		background-color: $backgroundColor1;
+		border: 1px solid $color2Light1 !important;
+		color: $color3;
+		border-radius: 3em;
+		font-weight: normal;
+		@include transition;
+		min-width: 5.125em;
+		font-size: $textSize3;
+
+		&:hover {
+			background: $backgroundColor1;
+
 			&.active {
-				background-color: $color1;
-				color: $backgroundColor1;
+				background: $color1;
 			}
-			&:not(:last-child) {
-				border-top-right-radius: 0;
-				border-bottom-right-radius: 0;
-			}
-			&:not(:first-child) {
-				border-top-left-radius: 0;
-				border-bottom-left-radius: 0;
-			}
-		}	
+		}
+
+		&.active {
+			background-color: $color1;
+			color: $backgroundColor1;
+		}
+
+		&:not(:last-child) {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		&:not(:first-child) {
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+	}
 }

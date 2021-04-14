@@ -22,6 +22,9 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								  <ListItem>
 								         <OKRButton icon={<ExpandIcon/>} title={'Expand All'}></OKRButton>
 								  </ListItem>
+                                  <ListItem className='active-color'>
+
+                                  </ListItem>
 							 </List>
 							 <ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
 								
