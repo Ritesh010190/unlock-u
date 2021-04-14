@@ -8,5 +8,21 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 export const AlignmentListing: React.FC<any> = (props) => {
 	const { alignResult, alignStatus, getAlignmentList, resetAlignment } = props;
 
-	return <Fragment>{alignResult && alignResult.myGoalOkrResponses && <Typography></Typography>}</Fragment>;
+	return (
+		<Fragment>
+			{alignResult && alignResult?.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 ? (
+				alignResult.myGoalOkrResponses.map((okr: any, index: number) => (
+					<Fragment>
+						{okr.assignmentTypeId === 1 ? (
+							<Typography>StandAlone {okr.keyDescription}</Typography>
+						) : (
+							<Typography>Normal OKR {okr.objectiveName}</Typography>
+						)}
+					</Fragment>
+				))
+			) : (
+				<></>
+			)}
+		</Fragment>
+	);
 };

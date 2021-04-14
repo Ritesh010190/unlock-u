@@ -13,6 +13,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { GoalsActionItem } from './GoalsActionItem';
+import { AlignmentListing } from '../AlignmentListing';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -113,8 +114,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setModalProps({ open: false, message: '' });
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
-        setTabValue(newValue);
-    };
+		setTabValue(newValue);
+	};
 	const scrollListHeader = (e: any) => {
 		let listobjelement = document.getElementById('secondary-tab');
 		let listtopPos = listobjelement?.offsetTop;
@@ -136,76 +137,72 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				alignItems='center'
 				justifyContent='space-between'
 				id=''
-			>			
-					<Box className='content-header-wrap'>					
-						<Box className='content-header-left'>
-							{!currentUser && (
-								<Fragment>
-										<Typography variant='h3' className='page-title'>
-											{t('alignmentMap')}
-										</Typography>
-										<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange}/>
-								</Fragment>
-							)}
-						</Box>
-						<Box className={`content-header-right`}>
-							{listOkrResult && listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
-							{!isLocked && !currentUser && isCurrentCycle() && (
-								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							)}
-							{!isLocked && !currentUser && isCurrentCycle() && (
-								<Button
-									className={open ? 'add-btn active' : 'add-btn'}
-									color='primary'
-									ref={anchorRef}
-									onClick={handleToggle}
-								>
-									<AddIconSvg />
-								</Button>
-							)}
-							<GoalsActionItem
-								open={open}
-								anchorEl={anchorEl}
-								closePopup={closePopup}
-								{...props}
-								setShowAlignGoal={setShowAlignGoal}
-								showAddGoalForm={showAddGoalForm}
-								scrollTo={scrollTo}
-							/>
-							{modalProps.open && (
-								<AlertDialog
-									module='myGoal'
-									message={modalProps.message}
-									handleCloseModal={handleCloseModal}
-									modalOpen={modalProps.open}
-								/>
-							)}
-						</Box>
-						
-						
+			>
+				<Box className='content-header-wrap'>
+					<Box className='content-header-left'>
+						{!currentUser && (
+							<Fragment>
+								<Typography variant='h3' className='page-title'>
+									{t('alignmentMap')}
+								</Typography>
+								<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange} />
+							</Fragment>
+						)}
 					</Box>
-			
+					<Box className={`content-header-right`}>
+						{listOkrResult && listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
+						{!isLocked && !currentUser && isCurrentCycle() && (
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						)}
+						{!isLocked && !currentUser && isCurrentCycle() && (
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								ref={anchorRef}
+								onClick={handleToggle}
+							>
+								<AddIconSvg />
+							</Button>
+						)}
+						<GoalsActionItem
+							open={open}
+							anchorEl={anchorEl}
+							closePopup={closePopup}
+							{...props}
+							setShowAlignGoal={setShowAlignGoal}
+							showAddGoalForm={showAddGoalForm}
+							scrollTo={scrollTo}
+						/>
+						{modalProps.open && (
+							<AlertDialog
+								module='myGoal'
+								message={modalProps.message}
+								handleCloseModal={handleCloseModal}
+								modalOpen={modalProps.open}
+							/>
+						)}
+					</Box>
+				</Box>
 			</Box>
+
 			<Box className='alignment-tab-panel'>
-                <AlignmentMapTabPanel value={tabValue} index={0}>
-				         <AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange}>
-						 </AlignmentMapSecondaryTabs>
-						 asdas
+				<AlignmentMapTabPanel value={tabValue} index={0}>
+					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
+					<AlignmentListing {...props} tabValue={tabValue} />
 				</AlignmentMapTabPanel>
-                <AlignmentMapTabPanel value={tabValue} index={1}>
-				<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange}>
-						 </AlignmentMapSecondaryTabs>
-                    Test 2
-                </AlignmentMapTabPanel>
-            </Box>
+				<AlignmentMapTabPanel value={tabValue} index={1}>
+					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
+					Teams OKR
+				</AlignmentMapTabPanel>
+			</Box>
 		</Fragment>
 	);
 };
