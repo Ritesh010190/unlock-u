@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import {
+	Avatar,
 	Box,
 	Button,
 	ClickAwayListener,
@@ -8,17 +9,20 @@ import {
 	FormLabel,
 	Grow,
 	InputAdornment,
+	ListItemAvatar,
+	ListItemText,
 	MenuItem,
 	MenuList,
 	Paper,
 	Popper,
 	TextField,
+	Typography,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
-import { formatDate, getFullName } from '../../../../config/utils';
+import { formatDate, getFullName, getUserDetails, getUserName } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
@@ -118,6 +122,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		data: { metricId: '' },
 	});
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
+	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
@@ -726,6 +731,39 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/> */}
 								</Box>
 							</Collapse>
+							<Box>
+								<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+									<Box className='kr-field-row assigned-btn'>
+										<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+										<Box className=' teams-listing'>
+											<ListItemAvatar>
+												{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+														src={loggedInUserDetail.imagePath}
+													/>
+												) : (
+													<Avatar className='avatar-default'>
+														{getUserName({
+															firstName: loggedInUserDetail.firstName,
+															lastName: loggedInUserDetail.lastName,
+															fullName: loggedInUserDetail.fullname,
+														})}
+													</Avatar>
+												)}
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText
+													className='contributor-name'
+													primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												/>
+												<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='date-settings'>
 								<DatePicker
 									id={'kr-start-date'}
