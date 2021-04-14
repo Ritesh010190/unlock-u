@@ -1,0 +1,120 @@
+@import '../styles/globalVariable.scss';
+
+.relaxedCard {
+	margin:15px;
+	max-width: 500px;
+	border: 1px solid #9cd3ff;
+	border-radius: 6px;
+	box-shadow: 0px 0px 5px rgba(41, 41, 41, 0.1);
+	background-color: $backgroundColor1;
+	padding: 10px;
+	position: relative;
+	* {
+		box-sizing: border-box;
+	}
+
+	.cardHeader {
+		display: flex;
+		align-items: top;
+		padding: 0 10px;
+		.cardFlag {
+			min-width: 21px;
+			margin-right: 10px;
+		}
+		.kebabIcon{
+			max-width: 20px;
+		}
+		.cardTitle{
+			margin-right: 15px;
+		}
+	}
+	.okrType {
+		display: flex;
+		margin: 15px 0 25px 10px;
+		.okrCategory {
+			border-radius: 3px;
+			background-color: #fde1cd;
+			color: #a64a08;
+			font-weight: 700;
+			font-size: 12px;
+			padding: 2px 10px;
+		}
+	}
+
+	.alignedRow {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 10px;
+		.usersAligned {
+			display: flex;
+			align-items: center;
+		}
+	}
+
+	.cycleProgress {
+		display: flex;
+		align-items: center;
+	}
+
+	.quaterCycle {
+		display: flex;
+		flex-direction: column;
+		margin-right: 18px;
+		.dateBox {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			font-size: 16px;
+		}
+		.cycle {
+			flex: 1;
+			font-size: 12px;
+			color: #626262;
+		}
+	}
+	.progressChart {
+		max-width: 58px;
+	}
+	.krList {
+		display: flex;
+		flex-direction: column;
+		margin-top: 20px;
+		.item {
+			margin-top: 5px;
+			background: #f1f3f4;
+			border: 1px solid #cde4ef;
+			border-radius: 6px;
+			padding: 5px 8px;
+			display: flex;
+			align-items: center;
+			.details {
+				flex: 1;
+				overflow: hidden;
+				white-space: pre;
+				text-overflow: ellipsis;
+				margin-left: 6px;
+				font-size: 14px;
+			}
+			.percentage {
+				background: #ffffff;
+				opacity: 0.5;
+				border: 1px solid rgba(98, 98, 98, 0.3);
+				box-sizing: border-box;
+				border-radius: 6px;
+				color: #ff9401;
+				font-weight: 700;
+				padding: 3px 8px;
+				margin: 0 5px;
+			}
+			.krOption {
+				// max-width: 20px;
+			}
+		}
+	}
+	.connectLink {
+		position: absolute;
+		top: 10px;
+		right: -20px;
+	}
+}
