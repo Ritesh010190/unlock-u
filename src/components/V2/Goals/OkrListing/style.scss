@@ -2006,3 +2006,74 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 .link-objective-label {
 	color: #39a3fa;
 }
+.okr-card-main{
+	width:100%;
+	grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 1.875rem;
+	display: grid;
+	.okr-card-data{
+		grid-row-gap: 1.25rem;
+		margin-top:1.5em;
+		border-radius: 6px;
+		min-height:157px;
+	}
+}
+
+.obj-progress{
+	.MuiLinearProgress-root {
+		height: 15px;
+		border-radius: 15px;
+	}
+	.MuiLinearProgress-colorPrimary .MuiLinearProgress-barColorPrimary {
+		border-radius: 15px;
+	}
+	.MuiLinearProgress-colorPrimary {
+		background-color: #dcdbdc;
+		&.green{
+			.MuiLinearProgress-barColorPrimary {
+				background-color: #60A917;
+			}
+		}
+		&.red{
+			.MuiLinearProgress-barColorPrimary {
+				background-color: #ff2200;
+			}
+		}
+		&.yellow{
+			.MuiLinearProgress-barColorPrimary {
+				background-color: #ffc200;
+			}
+		}
+		&.grey{
+			.MuiLinearProgress-barColorPrimary {
+				background-color: #bdbdbd;
+			}
+		}
+	}
+	.progress-text {
+		&.green{
+			color: #60A917;
+		}
+		&.grey{
+			color: #bdbdbd;
+		}
+		&.yellow{
+			color: #ffc200;
+		}
+		&.red{
+			color: #ff2200;
+		}
+	}
+	.disp-flex {
+		display: flex;
+	}
+	.progress-text{
+		width:85%
+	}
+	.text-percentage{
+		width: 15%;
+		font-weight: bold;
+		font-size: 20px;
+		line-height: 22px;
+	}
+}

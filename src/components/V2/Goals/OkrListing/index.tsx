@@ -32,6 +32,7 @@ import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
+import { OkrCard } from '../OkrCard';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1904,7 +1905,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={1}>
-					Test 2
+				<OkrCard></OkrCard>
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
