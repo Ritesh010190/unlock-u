@@ -147,7 +147,7 @@
 		min-width: auto;
 		min-height: 60px;
 		opacity: 1;
-		font-size: 1em;
+		font-size: $textSize3;
 		margin: 0 0.5em;
 		.MuiTab-wrapper {
 			@include flex;

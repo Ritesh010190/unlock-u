@@ -53,7 +53,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<AlignmentHeader {...props} />
-			<RelaxedCard />
+			
 		</Fragment>
 	);
 };
