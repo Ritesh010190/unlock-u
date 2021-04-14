@@ -11,16 +11,16 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
         <Box className='tabs-secondary' id="secondary-tab">
 							 <List className='secondary-filters'>
 							      <ListItem className='active'>
-								         <OKRButton icon={<RelaxedIcon/>}></OKRButton>
+								         <OKRButton icon={<RelaxedIcon/>} title={'Relaxed'}></OKRButton>
 								  </ListItem>
 								  <ListItem>
-								         <OKRButton icon={<CompactIcon/>}></OKRButton>
+								         <OKRButton icon={<CompactIcon/>} title={'Compact'}></OKRButton>
 								  </ListItem>
 								  <ListItem>
-								         <OKRButton icon={<UltraCompactIcon/>}></OKRButton>
+								         <OKRButton icon={<UltraCompactIcon/>} title={'Ultra Compact'}></OKRButton>
 								  </ListItem> 
 								  <ListItem>
-								         <OKRButton icon={<ExpandIcon/>}></OKRButton>
+								         <OKRButton icon={<ExpandIcon/>} title={'Expand All'}></OKRButton>
 								  </ListItem>
 							 </List>
 							 <ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
