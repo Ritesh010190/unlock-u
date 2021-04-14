@@ -356,7 +356,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 							myGoalsDetails: goalsAttribute.myGoalsDetails
 								? goalsAttribute.myGoalsDetails
 								: objectiveDetail.myGoalsDetails,
-								teamOkrRequests: goalsAttribute.teamOkrRequests ? goalsAttribute.teamOkrRequests : objectiveDetail.teamOkrRequests
+							teamOkrRequests: goalsAttribute.teamOkrRequests
+								? goalsAttribute.teamOkrRequests
+								: objectiveDetail.teamOkrRequests,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
@@ -488,10 +490,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const validateAddContributorForm = (formData: any, type: Number) => {
 		setSnackbarProps({});
-		if (!formData.objectiveName) {
-			setSnackbarProps({ show: true, message: t('objectiveNameError'), variant: 'error' });
-			return false;
-		} else if (formData.objectiveName.trim() === '') {
+		if (!formData.objectiveName || formData.objectiveName.trim() === '') {
 			setSnackbarProps({ show: true, message: t('objectiveNameError'), variant: 'error' });
 			return false;
 		}
