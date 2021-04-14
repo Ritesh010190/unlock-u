@@ -28,4 +28,8 @@ export const USER_ROUTES = [
 	'terms-of-use',
 	'type-script-poc',
 	'alignment-maps',
+	'test-sync',
+	'test-sync-2',
 ];
+export const TEST = '/test-sync';
+export const TEST2 = '/test-sync-2';

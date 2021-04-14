@@ -28,6 +28,8 @@ import {
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
+	TEST,
+	TEST2,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -40,7 +42,8 @@ import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
-// import Organizations from '../components/Admin/Organizations';
+import Syncfusion from '../components/AlignmentMap/Syncfusion/';
+import SyncfusionFunc from '../components/AlignmentMap/Syncfusion/FuncComp';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -306,6 +309,8 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 				<PrivateRoute path={INSIGHT} exact component={Reports} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
+				<PrivateRoute path={TEST} exact component={Syncfusion} />
+				<PrivateRoute path={TEST2} exact component={SyncfusionFunc} />
 			</RenderRoute>
 		</Switch>
 	);

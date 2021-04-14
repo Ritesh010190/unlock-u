@@ -1,0 +1,140 @@
+.diagram-component {
+  width: 400px;
+  height: 400px;
+  border: solid 1px black;
+  background-color: white;
+}
+.child-div {
+  width: 70%;
+  padding: 0;
+  text-align: center;
+  white-space: normal;
+}
+.child-div img {
+  max-height: 100%;
+  border-radius: 50%;
+  max-width: 30%;
+}
+.fl-right {
+  float: right;
+}
+.main-div {
+  padding: 10px;
+  border: 1px solid #bad9f5;
+  border-radius: 10px;
+  padding-bottom: 0px;
+}
+.main-div .disp-block {
+  display: block;
+}
+.main-div .disp-flex {
+  display: flex;
+}
+.main-div .expertise .expertise-li {
+  border-radius: 5px;
+  line-height: 12px;
+  font-size: 12px;
+  padding: 5px;
+  font-weight: bold;
+  margin: 2px;
+}
+.main-div .expertise .orange {
+  color: #e26610;
+  background: #fde1cd;
+}
+.main-div .expertise .green {
+  color: #88961c;
+  background: #e5eabe;
+}
+.main-div .expertise .gray {
+  background: #e3e5e5;
+}
+.main-div .parent-div .heading {
+  margin-bottom: 10px;
+}
+.main-div .parent-div .heading .heading-text {
+  font-weight: bold;
+  font-size: 14px;
+}
+.main-div .parent-div .mid-content {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.main-div .parent-div .image-section {
+  width: 40%;
+}
+.main-div .parent-div .image-section .user-image {
+  border-radius: 50%;
+  vertical-align: middle;
+  border: 1px solid #000;
+}
+.main-div .parent-div .image-section .main-image {
+  max-height: 40px;
+  margin-right: 8px;
+}
+.main-div .parent-div .image-section .child-image {
+  max-height: 30px;
+  margin-left: -5px;
+}
+.main-div .parent-div .date-section .date-heading {
+  font-size: 14px;
+}
+.main-div .parent-div .date-section .date-sub-heading {
+  font-size: 12px;
+  color: #656565;
+}
+.main-div .parent-div .bottom-content ul {
+  list-style: none;
+  padding: 0px;
+}
+.main-div .parent-div .bottom-content ul li {
+  background-color: #f1f3f4;
+  margin: 3px;
+  padding: 5px;
+  border-radius: 2px;
+  border: 1px solid #dae4e9;
+}
+.main-div .parent-div .bottom-content ul li span.percentage {
+  border: 1px solid #7f7f7f;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 7px 2px 6px;
+}
+.main-div .parent-div .bottom-content ul .red {
+  color: red;
+}
+.main-div .parent-div .bottom-content ul .green {
+  color: green;
+}
+.main-div .parent-div .circle {
+  line-height: 16px;
+  font-size: 10px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  padding: 5px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #39a3fa;
+  color: #ffffff;
+}
+.progress-section {
+  width: 30%;
+  position: absolute;
+  right: 0px;
+  top: 93px;
+}
+.dot_icon i {
+  -ms-transform: rotate(90deg);
+  /* IE 9 */
+  transform: rotate(90deg);
+  font-size: 14px;
+  color: #7f7f7f !important;
+}
+.width-90 {
+  width: 90%;
+}
+.width-10 {
+  width: 10%;
+}
