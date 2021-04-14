@@ -1,18 +1,11 @@
 import React, { useRef, useState, Fragment, useEffect } from 'react';
-import { Box, Button, ButtonGroup, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { isCurrentCycle } from '../../../config/utils';
-import AlertDialog from '../../Common/Dialog';
-import PersonalFeedbackMenu from '../../PersonalFeedback';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
-import { OKRButton } from '../../Common/OKRButton';
-import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
-import { GoalsActionItem } from './GoalsActionItem';
 import { AlignmentListing } from '../AlignmentListing';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
@@ -150,45 +143,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className={`content-header-right`}>
-						{listOkrResult && listOkrResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
-								onClick={() => sendUnlockRequest()}
-							>
-								<LockIcon />
-							</Button>
-						)}
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						)}
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								ref={anchorRef}
-								onClick={handleToggle}
-							>
-								<AddIconSvg />
-							</Button>
-						)}
-						<GoalsActionItem
-							open={open}
-							anchorEl={anchorEl}
-							closePopup={closePopup}
-							{...props}
-							setShowAlignGoal={setShowAlignGoal}
-							showAddGoalForm={showAddGoalForm}
-							scrollTo={scrollTo}
-						/>
-						{modalProps.open && (
-							<AlertDialog
-								module='myGoal'
-								message={modalProps.message}
-								handleCloseModal={handleCloseModal}
-								modalOpen={modalProps.open}
-							/>
-						)}
+						
 					</Box>
 				</Box>
 			</Box>
