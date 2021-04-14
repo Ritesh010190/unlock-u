@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
+import AlignmentImage from '../../../images/alignment-bg.svg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -133,7 +135,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className={`content-header-right`}>
-						
+
 					</Box>
 				</Box>
 			</Box>
@@ -145,7 +147,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				</AlignmentMapTabPanel>
 				<AlignmentMapTabPanel value={tabValue} index={1}>
 					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
-					Teams OKR
+
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						</Box>
+					</Box>
 				</AlignmentMapTabPanel>
 			</Box>
 		</Fragment>

@@ -53,7 +53,7 @@
 		z-index: 99;
 		transition: all 0.3s ease-in-out;
 		padding-bottom: 0;
-		background: rgba(229,240,255,0.9);
+		background: $color12Light1;
 		.content-header-wrap{
 			position: relative;
 			&:after {

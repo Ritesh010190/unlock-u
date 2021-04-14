@@ -17,7 +17,7 @@
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	background: rgba(229, 240, 255, 0.9);
+	background: $color12Light1;
 
 	.secondary-filters {
 		@include flex;
@@ -118,6 +118,14 @@
 		&:not(:first-child) {
 			border-top-left-radius: 0;
 			border-bottom-left-radius: 0;
+		}
+	}
+}
+.wrapper.user-wrapper.alignment-maps-wrapper{
+	background: $color12;
+	.welcome-content{
+		object{
+			margin-bottom: 0.3125em;
 		}
 	}
 }
