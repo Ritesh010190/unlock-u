@@ -10,13 +10,17 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
+	OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 // import { IconButton, DirectionalHint } from "office-ui-fabric-react";
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
-import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
+import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
+// import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
 import { localBindData } from './diagram-data';
+import FullCard from './FullCard';
+import StandaloneCard from './StandaloneCard';
 
 const SAMPLE_CSS = `.image-pattern-style {
         background-color: white;
@@ -91,7 +95,7 @@ export default class Syncfusion extends SampleBase {
 		this.state = {};
 		template = this.diagramTemplate;
 	}
-	lock() {
+	/* lock() {
 		let lock1 = document.getElementById('lock');
 		if (lock1.checked) {
 			diagramInstance.layout.connectionPointOrigin = false;
@@ -100,107 +104,41 @@ export default class Syncfusion extends SampleBase {
 			diagramInstance.layout.connectionPointOrigin = true;
 			// ConnectionPointOrigin.SamePoint;
 		}
+	} */
+
+	onItemClick(args) {
+		switch (args.item.text) {
+			case 'Zoom In':
+				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
+				diagramInstance.zoomTo(zoomin);
+				break;
+			case 'Zoom Out':
+				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
+				diagramInstance.zoomTo(zoomout);
+				break;
+			case 'Reset':
+				diagramInstance.reset();
+				diagramInstance.fitToPage();
+				break;
+			default:
+				break;
+		}
 	}
-	getIcon = (data) => {
-		return <button className='fl-right dot_icon'> More </button>;
-	};
+
 	diagramTemplate = (data) => {
-		console.log('data', data);
-		let backgroundColor1 = '#fff';
-		if (data.data.color) {
-			//backgroundColor1 = data.data.color;
+		console.log('data', data, data.data);
+		// let backgroundColor1 = '#fff';
+		// if (data.data.color) {
+		//backgroundColor1 = data.data.color;
+		// }
+		// let shape = 'square';
+		// if (data.shpae) {
+		// 	shape = data.shape;
+		// }
+		if (data.data.type && data.data.type === 'standalone') {
+			return <StandaloneCard data={data} />;
 		}
-		let shape = 'square';
-		if (data.shpae) {
-			shape = data.shape;
-		}
-		return (
-			<div>
-				<div style='marging-left:15rem' className='main-div' style={{ backgroundColor: backgroundColor1 }}>
-					<div class='parent-div'>
-						<div class='heading'>
-							<div class='disp-flex'>
-								<span class='width-90 heading-text'>{data.data.heading}</span>
-								<span class='width-10'>{this.getIcon(data)}</span>
-							</div>
-						</div>
-						<div class='expertise'>
-							<div class='disp-flex'>
-								<span class='expertise-li orange'>{data.data.expertise[0].label}</span>
-								<span class='expertise-li green'>Recruitment</span>
-								<span class='expertise-li gray'>+2</span>
-							</div>
-						</div>
-						<div class='content'>
-							<div class='mid-content disp-flex'>
-								<div class='image-section'>
-									<img
-										class='user-image main-image'
-										src='https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2018/11/12132314/AnneJorunn.jpg'
-									/>
-									<img
-										class='user-image child-image'
-										src='https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2018/11/12132314/AnneJorunn.jpg'
-									/>
-									<img
-										class='user-image child-image'
-										src='https://wp-assets.highcharts.com/www-highcharts-com/blog/wp-content/uploads/2018/11/12132314/AnneJorunn.jpg'
-									/>
-									<span class='circle'>2</span>
-								</div>
-								<div class='date-section'>
-									<span class='date-heading-section disp-block'>
-										<span class='date-heading'>{data.data.dateData.date}</span>
-										<span class='date-icon'></span>
-									</span>
-									<span class='date-sub-heading disp-block'>
-										<span>Cycle: {data.data.dateData.cycle.value}</span>
-									</span>
-								</div>
-								<div class='progress-section'>
-									<ProgressBarComponent
-										id={'circular' + data.data.Id}
-										type='Circular'
-										height='80px'
-										width='80px'
-										trackThickness={10}
-										progressThickness={10}
-										value={parseInt(data.data.progess)}
-										showProgressValue={true}
-										trackColor='lightgrey'
-										progressColor={getProgressColor(parseInt(data.data.progess))}
-										labelStyle={{
-											color: '#000000',
-											size: '12px',
-											fontWeight: 'bold',
-										}}
-										cornerRadius='Round'
-									></ProgressBarComponent>
-								</div>
-							</div>
-							<div class='bottom-content'>
-								<ul>
-									<li>
-										<span class='text'>{data.data.okrList[0].text}</span>
-										<div class='fl-right disp-flex'>
-											<span class='percentage red'>20%</span>
-											<span class='dot-icon'>{this.getIcon(data)}</span>
-										</div>
-									</li>
-									<li>
-										<span class='text'>Introduce Okr</span>
-										<div class='fl-right  disp-flex'>
-											<span class='percentage green'>80%</span>
-											<span class='dot-icon'>{this.getIcon(data)}</span>
-										</div>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		);
+		return <FullCard data={data} />;
 	};
 	rendereComplete() {}
 	RenameCard = (data) => {
@@ -231,6 +169,38 @@ export default class Syncfusion extends SampleBase {
 			<div className='control-pane diagram-control-pane'>
 				<style>{SAMPLE_CSS}</style>
 				<MenuComponent items={this.menuItems} />
+				<div className='control-panel'>
+					<div className='control-section'>
+						<div className='content-wrapper' style={{ width: '100%' }}>
+							<ToolbarComponent
+								id='toolbar_diagram'
+								clicked={this.onItemClick}
+								items={[
+									{
+										type: 'Button',
+										tooltipText: 'ZoomIn',
+										text: 'Zoom In',
+										prefixIcon: 'e-diagram-icons e-diagram-zoomin',
+									},
+									{ type: 'Separator' },
+									{
+										type: 'Button',
+										tooltipText: 'ZoomOut',
+										text: 'Zoom Out',
+										prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+									},
+									{ type: 'Separator' },
+									{
+										type: 'Button',
+										tooltipText: 'Reset',
+										text: 'Reset',
+										prefixIcon: 'e-diagram-icons e-diagram-reset',
+									},
+								]}
+							/>
+						</div>
+					</div>
+				</div>
 				<div className='col-lg-8 control-section'>
 					<div className='content-wrapper' style={{ width: '100%' }}>
 						<DiagramComponent
@@ -262,9 +232,10 @@ export default class Syncfusion extends SampleBase {
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
 								type: 'ComplexHierarchicalTree',
-								orientation: 'LeftToRight',
-								horizontalSpacing: 150,
-								verticalSpacing: 80,
+								// orientation: 'LeftToRight',
+								orientation: 'RightToLeft',
+								horizontalSpacing: 350,
+								verticalSpacing: 150,
 								arrangement: ChildArrangement.Linear,
 								getLayoutInfo: (node, options) => {
 									/* tslint:disable:no-string-literal */
@@ -292,6 +263,28 @@ export default class Syncfusion extends SampleBase {
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
+						{/* <div
+							className='col-lg-4'
+							style={{
+								width: '50%',
+								padding: '0px',
+								right: '30px',
+								bottom: '20px',
+								border: '#eeeeee',
+								borderStyle: 'solid',
+								boxShadow: '0px 2px 2px rgba(0,0,0,0.3)',
+								background: '#f7f7f7',
+								position: 'absolute',
+							}}
+						>
+							<OverviewComponent
+								id='overview'
+								style={{ top: '30px' }}
+								sourceID='diagram'
+								width={'100%'}
+								height={'150px'}
+							/>
+						</div> */}
 					</div>
 				</div>
 
@@ -317,11 +310,11 @@ function nodeDefaults(obj, diagram) {
 		fill: 'lightgray',
 		offset: { x: 0.5, y: 1 },
 	};
-	obj.expandIcon.verticalAlignment = 'Center';
-	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+	obj.expandIcon.verticalAlignment = 'Top';
+	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 100 };
 	obj.collapseIcon.offset = { x: 0.5, y: 1 };
-	obj.collapseIcon.verticalAlignment = 'Center';
-	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+	obj.collapseIcon.verticalAlignment = 'Top';
+	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 100 };
 	obj.collapseIcon.height = 10;
 	obj.collapseIcon.width = 10;
 	obj.collapseIcon.shape = 'Plus';
@@ -340,19 +333,7 @@ function connectorDefaults(connector, diagram) {
 	connector.cornerRadius = 100;
 	connector.targetDecorator.height = 7;
 	connector.targetDecorator.width = 7;
-	connector.style = { strokeColor: '#f1f2f3', strokeWidth: 2 };
+	connector.style = { strokeColor: '#1385c6', strokeWidth: 3 };
 
 	return connector;
-}
-
-function getProgressColor(data) {
-	let color = 'red';
-	if (data > 0 && data <= 30) {
-		color = 'maroon';
-	} else if (data > 30 && data < 70) {
-		color = 'red';
-	} else {
-		color = 'green';
-	}
-	return color;
 }
