@@ -1,5 +1,5 @@
 import React, { useRef, useState, Fragment, useEffect } from 'react';
-import { Box, Button, ButtonGroup, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -9,25 +9,13 @@ import PersonalFeedbackMenu from '../../PersonalFeedback';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
-import { OKRButton } from '../../Common/OKRButton';
-import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { GoalsActionItem } from './GoalsActionItem';
 import { AlignmentListing } from '../AlignmentListing';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		showAddGoalForm,
-		listOkrResult,
-		year,
-		currentCycleId,
-		listOkrSuccess,
-		scrollTo,
-		isLocked,
-		showArchiveList,
-		setShowAlignGoal,
-	} = props;
+	const { showAddGoalForm, listOkrResult, year, currentCycleId, scrollTo, isLocked, setShowAlignGoal } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
