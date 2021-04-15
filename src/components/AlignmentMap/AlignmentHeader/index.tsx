@@ -9,6 +9,7 @@ import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import RelaxedMap from '../RelaxedMap';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -141,7 +142,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			<Box className='alignment-tab-panel'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
 					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
-					<AlignmentListing {...props} tabValue={tabValue} />
+					{/* <AlignmentListing {...props} tabValue={tabValue} /> */}
+					<RelaxedMap {...props} tabValue={tabValue} />
 				</AlignmentMapTabPanel>
 				<AlignmentMapTabPanel value={tabValue} index={1}>
 					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />

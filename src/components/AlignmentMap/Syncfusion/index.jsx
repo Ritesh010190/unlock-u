@@ -210,7 +210,7 @@ export default class Syncfusion extends SampleBase {
 							height={'800px'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
-							backgroundColor='#6BA5D7'
+							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
 								id: 'Id',
@@ -336,11 +336,11 @@ function connectorDefaults(connector, diagram) {
 	connector.targetDecorator.height = 7;
 	connector.targetDecorator.width = 7;
 	connector.style = { strokeColor: '#1385c6', strokeWidth: 3 };
-	connector.ports = {
-		sourcePoint: { x: 400, y: -500 },
-		targetPoint: { x: 200, y: 400 },
-	};
-	connector.sourcePoint = { x: -400, y: -500 };
+	// connector.ports = {
+	// 	sourcePoint: { x: 400, y: -500 },
+	// 	targetPoint: { x: 200, y: 400 },
+	// };
+	// connector.sourcePoint = { x: -400, y: -500 };
 
 	return connector;
 }

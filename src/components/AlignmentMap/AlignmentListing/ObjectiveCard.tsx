@@ -16,7 +16,9 @@ import { getMonthDate } from '../../../config/utils';
 export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
-	const { okr, currentUser } = props;
+	const { currentUser, data } = props;
+	const okr = data.data;
+	console.log('okr', okr);
 	return (
 		<React.Fragment>
 			<Box className='relaxedCard'>
@@ -24,7 +26,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					<Box className='cardFlag'>
 						<img src={OKRFlag} />
 					</Box>
-					<Typography className='cardTitle'>{okr?.objectiveName}</Typography>
+					<Typography className='cardTitle'>{okr?.name}</Typography>
 
 					<Box>
 						<IconButton size='small' aria-haspopup='true' className='kebabIcon'>
@@ -38,8 +40,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<UserAvatarGroup
 							{...props}
 							contributorDetails={
-								okr.contributors && okr.contributors.length
-									? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+								okr.okrViewContributors && okr.okrViewContributors.length
+									? okr.okrViewContributors.filter(
+											(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+									  )
 									: []
 							}
 							addButtonClassName='add-btn'
@@ -61,7 +65,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<img src={calendarSmall} />
 								</Box>
 							</Box>
-							<Box className='cycle'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Box>
+							<Box className='cycle'>{okr.cycle ? `Cycle: ${okr.cycle}` : ''}</Box>
 						</Box>
 
 						<Box className='progressChart'>
