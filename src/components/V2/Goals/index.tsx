@@ -454,6 +454,7 @@ export const Goals: React.FC<any> = (props) => {
 				item.metricId = noUnit?.metricId;
 			}
 			setGoalStatusId(type, item);
+			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
