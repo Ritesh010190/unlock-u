@@ -9,10 +9,9 @@ import {
 	Paper,
 	Popper,
 } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 // import { getUserDetails } from '../../../config/utils';
-import { GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const { t, isLocked, currentUser, handleMenuAction, team } = props;
@@ -59,7 +58,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemIcon>
-												<GiveFeedbackIcon />
+												<ViewOkrIcon />
 											</ListItemIcon>
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>,
@@ -74,7 +73,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												}}
 											>
 												<ListItemIcon>
-													<GiveFeedbackIcon />
+													<NudgeTeamIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('nudgeTeam')} />
 											</MenuItem>,
