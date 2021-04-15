@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
 import { Box, LinearProgress } from '@material-ui/core';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
@@ -23,14 +22,25 @@ import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 
-const useStyles = makeStyles((theme) => ({
-	avatar: {
-		backgroundColor: amber[900],
-	},
-}));
+const getRandomBackgroundColor = () => {
+	const randomIndex = Math.floor(Math.random() * 10);
+	const colorArr: any = [
+		amber[300],
+		blue[300],
+		blueGrey[300],
+		brown[300],
+		cyan[300],
+		deepOrange[300],
+		deepPurple[300],
+		green[300],
+		grey[300],
+		indigo[300],
+	];
+	return colorArr[randomIndex];
+};
 const getRandomColor = () => {
 	const randomIndex = Math.floor(Math.random() * 10);
-	const colorArr: String[] = [
+	const colorArr: any = [
 		amber[900],
 		blue[900],
 		blueGrey[900],
@@ -46,7 +56,6 @@ const getRandomColor = () => {
 };
 
 export const OkrCard: React.FC<any> = (props) => {
-	const classes = useStyles();
 	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs } = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 
@@ -103,7 +112,13 @@ export const OkrCard: React.FC<any> = (props) => {
 					<Card className='okr-card-data' key={team.teamId}>
 						<CardHeader
 							avatar={
-								<Avatar className={classes.avatar} src={team?.teamLogo}>
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(),
+										color: getRandomColor(),
+									}}
+									src={team?.teamLogo}
+								>
 									{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 								</Avatar>
 							}
