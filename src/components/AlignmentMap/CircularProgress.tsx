@@ -19,7 +19,7 @@ const CircularProgress: React.SFC<CircularProgressProps> = (props) => {
 			strokeWidth={12}
 			value={props.percentage}
 			text={`${props.percentage}%`}
-		/>
+		></CircularProgressbar>
 	);
 };
 

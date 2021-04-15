@@ -3,6 +3,8 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { getEndDateForEveryMonthForQuarter } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DurationCycleDetailProps } from '../../V2/Goals/dataTypes';
+import CompactObjectveCard from './CompactObjectiveCard';
+import CompactStandaloneCard from './CompactStandaloneCard';
 import ObjectiveCard from './ObjectiveCard';
 import StandaloneCard from './StandaloneCard';
 
