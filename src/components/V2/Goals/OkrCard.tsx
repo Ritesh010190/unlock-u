@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import { Box, LinearProgress } from '@material-ui/core';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
 import CardContent from '@material-ui/core/CardContent';
 import Avatar from '@material-ui/core/Avatar';
-import IconButton from '@material-ui/core/IconButton';
 import Typography from '@material-ui/core/Typography';
 import {
 	amber,
@@ -19,9 +18,12 @@ import {
 	grey,
 	indigo,
 } from '@material-ui/core/colors';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { OkrPopperMenu } from './OkrPopperMenu';
+import { OKRButton } from '../../Common/OKRButton';
+import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { CancelIcon } from '../../../config/svg/Action';
 
 const useStyles = makeStyles((theme) => ({
 	avatar: {
@@ -47,7 +49,7 @@ const getRandomColor = () => {
 
 export const OkrCard: React.FC<any> = (props) => {
 	const classes = useStyles();
-	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs } = props;
+	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs, okr, t, currentUser } = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 
 	useEffect(() => {
@@ -97,50 +99,70 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='okr-card-main'>
-			{teamDetails && teamDetails?.length ? (
-				teamDetails.map((team: any) => (
-					<Card className='okr-card-data' key={team.teamId}>
-						<CardHeader
-							avatar={
-								<Avatar className={classes.avatar} src={team?.teamLogo}>
-									{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-								</Avatar>
-							}
-							action={
-								<IconButton aria-label='settings'>
-									<MoreVertIcon />
-								</IconButton>
-							}
-							title={team.teamName}
-							subheader={team.leaderName}
-						/>
-						<CardContent>
-							<Box className='obj-progress'>
-								<div className={`progress-main disp-flex `}>
-									<Typography
-										variant='body2'
-										className={`progress-text disp-flex ${getCardColor(team?.progress || 0)}`}
-									>
-										{`${team?.progress || 0}% Progress in last 7 Days`}
-									</Typography>
-									<Typography variant='body2' className='text-percentage disp-flex'>
-										{`${team?.progress || 0}%`}
-									</Typography>
-								</div>
-								<LinearProgress
-									className={`linear-slider ${getCardColor(team?.progress || 0)}`}
-									variant='determinate'
-									value={team?.progress || 0}
-								/>
-								<Typography variant='body2'>{}</Typography>
-							</Box>
-						</CardContent>
-					</Card>
-				))
-			) : (
-				<Box>No Teams Available</Box>
-			)}
-		</Box>
+		<Fragment>
+			<Box className='okr-tabpanel-actions'>
+				<Box className='teams-filter'>
+					<Box className='teams-filter-btns'>
+						<OKRButton className='all-teams-btn active' text='All' />
+						<OKRButton className='team-btn' text='Performance Management' />
+						<OKRButton className='team-btn' text='Recruitment' />
+					</Box>
+					<Box className='teams-filter-dropdown'>
+						<OKRButton icon={<DownFilledArrow />} />
+					</Box>
+				</Box>
+				<Box className='nudge-message-box'>
+					<Box className='nudge-bar'>
+						<Typography variant='body2'>
+							2 items need your attention. Take the next few mins to update progress.
+						</Typography>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+					</Box>
+				</Box>
+			</Box>
+			<Box className='okr-card-main'>
+				{teamDetails && teamDetails?.length ? (
+					teamDetails.map((team: any) => (
+						<Card className='okr-card-data' key={team.teamId}>
+							<CardHeader
+								avatar={
+									<Avatar className={classes.avatar} src={team?.teamLogo}>
+										{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+									</Avatar>
+								}
+								action={<OkrPopperMenu okr={okr} type={1} t={t} currentUser={currentUser} {...props} />}
+								title={team.teamName}
+								subheader={team.leaderName}
+							/>
+							<CardContent>
+								<Box className='obj-progress'>
+									<div className={`progress-main disp-flex `}>
+										<Typography
+											variant='body2'
+											className={`progress-text disp-flex ${getCardColor(team?.progress || 0)}`}
+										>
+											{`${team?.progress || 0}% Progress in last 7 Days`}
+										</Typography>
+										<Typography variant='body2' className='text-percentage disp-flex'>
+											{`${team?.progress || 0}%`}
+										</Typography>
+									</div>
+									<LinearProgress
+										className={`linear-slider ${getCardColor(team?.progress || 0)}`}
+										variant='determinate'
+										value={team?.progress || 0}
+									/>
+									<Typography variant='body2'>{}</Typography>
+								</Box>
+							</CardContent>
+						</Card>
+					))
+				) : (
+					<Box>
+						<Typography>No Teams Available</Typography>
+					</Box>
+				)}
+			</Box>
+		</Fragment>
 	);
 };
