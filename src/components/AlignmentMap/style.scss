@@ -384,3 +384,27 @@
 		}
 	}
 }
+.date-settings.alignment-date-settings{
+	.calender-date{
+		.MuiTextField-root{
+         width:100%;
+		}
+		.MuiInputAdornment-positionEnd{
+			right:0;
+		}
+	}	
+	.MuiInputLabel-root{
+		display: none;
+	}
+	input{
+		padding: 0;
+    width: 4.5em;
+	}
+	button {
+		padding: 0;
+		min-width: auto;
+		.MuiTouchRipple-root{
+			display: none;
+		}
+	}
+}
