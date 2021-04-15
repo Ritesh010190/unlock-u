@@ -1,6 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import { Box, LinearProgress } from '@material-ui/core';
+import { Box, LinearProgress, Link } from '@material-ui/core';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
 import CardContent from '@material-ui/core/CardContent';
@@ -24,15 +23,28 @@ import { OkrPopperMenu } from './OkrPopperMenu';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../../../config/app-url';
 
-const useStyles = makeStyles((theme) => ({
-	avatar: {
-		backgroundColor: amber[900],
-	},
-}));
+const getRandomBackgroundColor = () => {
+	const randomIndex = Math.floor(Math.random() * 10);
+	const colorArr: any = [
+		amber[300],
+		blue[300],
+		blueGrey[300],
+		brown[300],
+		cyan[300],
+		deepOrange[300],
+		deepPurple[300],
+		green[300],
+		grey[300],
+		indigo[300],
+	];
+	return colorArr[randomIndex];
+};
 const getRandomColor = () => {
 	const randomIndex = Math.floor(Math.random() * 10);
-	const colorArr: String[] = [
+	const colorArr: any = [
 		amber[900],
 		blue[900],
 		blueGrey[900],
@@ -48,8 +60,7 @@ const getRandomColor = () => {
 };
 
 export const OkrCard: React.FC<any> = (props) => {
-	const classes = useStyles();
-	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs, okr, t, currentUser } = props;
+	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs } = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 
 	useEffect(() => {
@@ -75,27 +86,37 @@ export const OkrCard: React.FC<any> = (props) => {
 						const messages = keys.map((item) => messageList[item]);
 						showApiMsgs(messages, 'error');
 					}
-					setTeamDetails(null);
+					setTeamDetails([]);
 				}
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team Okr for the particular EmployeeId.', 'error');
-				setTeamDetails(null);
+				setTeamDetails([]);
 			});
 	};
 
-	const getCardColor = (score: number) => {
+	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
-		if (score > 0) {
-			if (score >= 20 && score <= 30) {
+		if (progress) {
+			if (progress === '#ffc200') {
 				colorClass = 'yellow';
-			} else if (score > 30) {
+			} else if (progress === '#ff2200') {
 				colorClass = 'red';
-			} else if (score < 20) {
+			} else if (progress === '#60A917') {
 				colorClass = 'green';
 			}
 		}
 		return colorClass;
+	};
+	const redirectToPeoplePage = (event: any, team: any) => {
+		const { employeeId } = userDetail;
+		const { leaderEmployeeId } = team;
+		if (employeeId !== leaderEmployeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
 	};
 
 	return (
