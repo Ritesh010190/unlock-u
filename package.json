@@ -140,8 +140,8 @@
 		"eject": "react-scripts eject",
 		"test": "react-scripts test",
 		"coverage": "react-scripts test --coverage --watchAll=false",
-		"lint": "eslint src/**/*.js",
-		"format": "prettier --write --ignore-unknown src/**/*.js",
+		"lint": "eslint src/**/*.{js,jsx,ts,tsx}",
+		"format": "prettier --write --ignore-unknown src/**/*.{js,jsx,ts,tsx}",
 		"pre-commit": "set CI=true && npm run format && npm run lint"
 	},
 	"husky": {
