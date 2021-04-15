@@ -7,7 +7,7 @@ import ObjectiveCard from './ObjectiveCard';
 import StandaloneCard from './StandaloneCard';
 
 export const AlignmentListing: React.FC<any> = (props) => {
-	const { alignResult, alignStatus, getAlignmentList, resetAlignment, tabFilter,tabView } = props;
+	const { alignResult, alignStatus, getAlignmentList, resetAlignment, tabFilter, tabView } = props;
 
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -72,19 +72,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					)}
 				</Box>
 			) : tabFilter === 'compact' ? (
-				<Box className='compact-tab'>
-					compact
-				</Box>
+				<Box className='compact-tab'>compact</Box>
 			) : tabFilter === 'ultracompact' ? (
-				<Box className='ultraCompact-tab'>
-					Ultra Compact
-				</Box>
+				<Box className='ultraCompact-tab'>Ultra Compact</Box>
 			) : (
 				<></>
-			)
-			}
-
-
+			)}
 		</Fragment>
 	);
 };
