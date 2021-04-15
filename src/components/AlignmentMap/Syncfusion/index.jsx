@@ -232,8 +232,10 @@ export default class Syncfusion extends SampleBase {
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
 								type: 'ComplexHierarchicalTree',
-								// orientation: 'LeftToRight',
-								orientation: 'RightToLeft',
+								enableAnimation: true,
+								// type: 'HierarchicalTree',
+								orientation: 'LeftToRight',
+								// orientation: 'RightToLeft',
 								horizontalSpacing: 350,
 								verticalSpacing: 150,
 								arrangement: ChildArrangement.Linear,
@@ -310,10 +312,10 @@ function nodeDefaults(obj, diagram) {
 		fill: 'lightgray',
 		offset: { x: 0.5, y: 1 },
 	};
-	obj.expandIcon.verticalAlignment = 'Top';
+	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 100 };
 	obj.collapseIcon.offset = { x: 0.5, y: 1 };
-	obj.collapseIcon.verticalAlignment = 'Top';
+	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 100 };
 	obj.collapseIcon.height = 10;
 	obj.collapseIcon.width = 10;
@@ -334,6 +336,11 @@ function connectorDefaults(connector, diagram) {
 	connector.targetDecorator.height = 7;
 	connector.targetDecorator.width = 7;
 	connector.style = { strokeColor: '#1385c6', strokeWidth: 3 };
+	connector.ports = {
+		sourcePoint: { x: 400, y: -500 },
+		targetPoint: { x: 200, y: 400 },
+	};
+	connector.sourcePoint = { x: -400, y: -500 };
 
 	return connector;
 }
