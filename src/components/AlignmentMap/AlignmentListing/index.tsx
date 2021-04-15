@@ -37,49 +37,51 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 	return (
 		<Fragment>
-			{tabFilter === 'relaxed' ? (
-				<Box className='relaxed-tab'>
-					{alignResult && alignResult?.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 ? (
-						alignResult.myGoalOkrResponses.map((okr: any, index: number) => (
-							<Fragment>
-								{okr.assignmentTypeId === 1 ? (
-									<StandaloneCard
-										okr={okr}
-										{...props}
-										isLocked={props.alignResult && props.alignResult.isLocked}
-										currentCycleEndDate={currentCycleEndDate}
-										handleDateChange={handleDateChange}
-										openCalender={openCalender}
-										handleKeyboardButtonClick={handleKeyboardButtonClick}
-										durationCycleDetail={durationCycleDetail}
-										handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-									/>
-								) : (
-									<ObjectiveCard
-										okr={okr}
-										{...props}
-										isLocked={props.alignResult && props.alignResult.isLocked}
-										currentCycleEndDate={currentCycleEndDate}
-										handleDateChange={handleDateChange}
-										openCalender={openCalender}
-										handleKeyboardButtonClick={handleKeyboardButtonClick}
-										durationCycleDetail={durationCycleDetail}
-										handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-									/>
-								)}
-							</Fragment>
-						))
-					) : (
-						<></>
-					)}
-				</Box>
-			) : tabFilter === 'compact' ? (
-				<Box className='compact-tab'>compact</Box>
-			) : tabFilter === 'ultracompact' ? (
-				<Box className='ultraCompact-tab'>Ultra Compact</Box>
-			) : (
-				<></>
-			)}
+			<Box className='tabpanel-inner'>
+				{tabFilter === 'relaxed' ? (
+					<Box className='relaxed-tab'>
+						{alignResult && alignResult?.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 ? (
+							alignResult.myGoalOkrResponses.map((okr: any, index: number) => (
+								<Fragment>
+									{okr.assignmentTypeId === 1 ? (
+										<StandaloneCard
+											okr={okr}
+											{...props}
+											isLocked={props.alignResult && props.alignResult.isLocked}
+											currentCycleEndDate={currentCycleEndDate}
+											handleDateChange={handleDateChange}
+											openCalender={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											durationCycleDetail={durationCycleDetail}
+											handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+										/>
+									) : (
+										<ObjectiveCard
+											okr={okr}
+											{...props}
+											isLocked={props.alignResult && props.alignResult.isLocked}
+											currentCycleEndDate={currentCycleEndDate}
+											handleDateChange={handleDateChange}
+											openCalender={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											durationCycleDetail={durationCycleDetail}
+											handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+										/>
+									)}
+								</Fragment>
+							))
+						) : (
+							<></>
+						)}
+					</Box>
+				) : tabFilter === 'compact' ? (
+					<Box className='compact-tab'>compact</Box>
+				) : tabFilter === 'ultracompact' ? (
+					<Box className='ultraCompact-tab'>Ultra Compact</Box>
+				) : (
+					<></>
+				)}
+			</Box>
 		</Fragment>
 	);
 };

@@ -6,6 +6,9 @@
 	position: sticky;
 	top: 9.78em;
 }
+.tabpanel-inner{
+	padding:1.25em 0 0 0;
+}
 
 .tabs-secondary {
 	padding: 1em 0 1em;
@@ -123,6 +126,22 @@
 			margin-bottom: 0.3125em;
 		}
 	}
+	.main-wrapper{
+		&::before{
+			content: '';	
+			background:
+			linear-gradient(90deg, #CEE3FF (40px - 2px), transparent 1%) center,
+			linear-gradient(#CEE3FF (40px - 2px), transparent 1%) center,
+			#7580ff;
+			background-size: 40px 40px;
+			position: absolute;
+			left: 0;
+			top: 14em;
+			width: 100%;
+			height: calc(100% - 13em);
+		}
+	}
+	
 }
 
 .relaxedCard {
