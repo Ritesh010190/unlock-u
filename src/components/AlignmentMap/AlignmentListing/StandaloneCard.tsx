@@ -3,26 +3,29 @@ import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import calendarSmall from '../../../images/calendarSmall.svg';
 import { KebabIcon } from '../../../config/svg/CommonSvg';
-import krFlag from '../../images/krFlag.svg';
 import cardLink from '../../images/cardLink.svg';
 import { AddIconSvg, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
-import OKRFlag from '../../../images/okrFlag.svg';
+import krFlag from '../../../images/krFlag.svg';
 import settingIcon from '../../../images/settingIcon.svg';
 import infoIcon from '../../../images/infoIcon.svg';
 import CircularProgress from '../CircularProgress';
+import { Enums } from '../../../config/enums';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { getMonthDate } from '../../../config/utils';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
+	const { okr, isLocked, currentUser } = props;
 	return (
 		<React.Fragment>
 			<Box className='standaloneCard'>
 				<Box className='wrapper-grey'>
 					<Box className='cardHeader'>
 						<Box className='cardFlag'>
-							<img src={OKRFlag} />
+							<img src={krFlag} />
 						</Box>
 						<Box className='okrTitle'>
-							<Typography>Increase the % of closed positions from internal recommendations from 10% to 25%</Typography>
+							<Typography>{okr?.keyDescription}</Typography>
 						</Box>
 						<Box>
 							<IconButton size='small' aria-haspopup='true' className='kebabIcon'>
@@ -31,41 +34,63 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 
-					<Box className='actionKeyResult'>
-						<Box className='keyRes'>
-							<img src={settingIcon} /> Key Result
-						</Box>
+					{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
+						<Box className='actionKeyResult'>
+							<Box className='keyRes'>
+								<img src={settingIcon} /> Key Result
+							</Box>
 
-						<Box className='actions'>
-							<img src={infoIcon} /> Action Required
-						</Box>
+							<Box className='actions'>
+								<img src={infoIcon} /> Action Required
+							</Box>
 
-						<Box className='okrActionsBtn'>
-							<Button className='btn button-accept'>Accept</Button>
-							<Button className='btn button-decline'>Decline</Button>
+							<Box className='okrActionsBtn'>
+								<Button className='btn button-accept'>Accept</Button>
+								<Button className='btn button-decline'>Decline</Button>
+							</Box>
 						</Box>
-					</Box>
-
+					)}
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
-							<Avatar key={0} alt={'VR'} className='baseUser'>
-								VR
-							</Avatar>
+							<UserAvatarGroup
+								{...props}
+								contributorDetails={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.filter(
+												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+										  )
+										: []
+								}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								handleAddUserClick={() => {}}
+								max={3}
+								loginUserAvatar={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.find((item: any) => item.isSource)
+											? okr.contributors.find((item: any) => item.isSource)
+											: okr
+										: okr
+								}
+								currentUser={currentUser}
+								contributorDetailsType={true}
+							/>
 						</Box>
 
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='dateBox'>
-									Mar 19
+									{getMonthDate(okr?.dueDate)}
 									<Box className='calendarIcon'>
 										<img src={calendarSmall} />
 									</Box>
 								</Box>
-								<Box className='cycle'>Cycle: Q1, 2021</Box>
+								<Box className='cycle'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Box>
 							</Box>
 
 							<Box className='progressChart'>
-								<CircularProgress percentage={0} />
+								<CircularProgress percentage={okr?.score} />
 							</Box>
 						</Box>
 					</Box>
