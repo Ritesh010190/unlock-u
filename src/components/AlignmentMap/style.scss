@@ -129,3 +129,258 @@
 		}
 	}
 }
+
+.relaxedCard {
+	max-width: 31.25em;
+	border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 0px 10px $backgroundColor15);
+	background-color: $backgroundColor1;
+	padding: 0.625em;
+	position: relative;
+	* {
+		box-sizing: border-box;
+	}
+
+	.cardHeader {
+		@include flex;
+		align-items: top;
+		padding: 0 10px;
+		.cardFlag {
+			min-width: 1.3125;
+			margin-right: 10px;
+		}
+		.kebabIcon {
+			max-width: 20px;
+		}
+		.cardTitle {
+			margin-right: 15px;
+		}
+	}
+	.okrType {
+		@include flex;
+		margin: 15px 0 25px 10px;
+		.okrCategory {
+			border-radius: 3px;
+			background-color: $backgroundColor16;
+			color: $backgroundColor17;
+			font-weight: 700;
+			font-size: 0.75em;
+			padding: 2px 10px;
+		}
+		.hoverIcons {
+			display: none;
+			.icons {
+				margin-left: 1.0625em;
+			}
+		}
+	}
+
+	.alignedRow {
+		@include flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 0.625em;
+		.usersAligned {
+			@include flex;
+			align-items: center;
+		}
+	}
+
+	.cycleProgress {
+		@include flex;
+		align-items: center;
+	}
+
+	.quaterCycle {
+		@include flex;
+		flex-direction: column;
+		margin-right: 1.125em;
+		.dateBox {
+			@include flex;
+			justify-content: space-between;
+			align-items: center;
+			font-size: 1em;
+		}
+		.cycle {
+			flex: 1;
+			font-size: 0.75em;
+			color: $color9;
+		}
+	}
+	.progressChart {
+		max-width: 3.625em;
+	}
+	.krList {
+		@include flex;
+		flex-direction: column;
+		margin-top: 1.25em;
+		.item {
+			margin-top: 5px;
+			background: #f1f3f4;
+			border: 1px solid #cde4ef;
+			border-radius: 6px;
+			padding: 5px 8px;
+			@include flex;
+			align-items: center;
+			.details {
+				flex: 1;
+				overflow: hidden;
+				white-space: pre;
+				text-overflow: ellipsis;
+				margin-left: 6px;
+				font-size: 0.875em;
+			}
+			.percentage {
+				background: #ffffff;
+				opacity: 0.5;
+				border: 1px solid rgba(98, 98, 98, 0.3);
+				box-sizing: border-box;
+				border-radius: 6px;
+				color: #ff9401;
+				font-weight: 700;
+				padding: 3px 8px;
+				margin: 0 0.3125em;
+			}
+			.krOption {
+				// max-width: 20px;
+			}
+		}
+	}
+	.connectLink {
+		position: absolute;
+		top: 0.625em;
+		right: -1.25em;
+	}
+	&:hover {
+		.okrType {
+			.hoverIcons {
+				display: block;
+			}
+		}
+	}
+}
+
+.standaloneCard {
+	background-color: $backgroundColor1;
+	border: 1px solid $backgroundColor13;
+	@include box-shadow(0px 0px 10px $backgroundColor15);
+	@include border-radius(0.375em);
+	padding: 0.625em;
+	max-width: 31.25em;
+	.wrapper-grey {
+		background-color: $backgroundColor9;
+		@include border-radius(6px);
+		border: 1px solid $backgroundColor12;
+		padding: 6px 7px;
+		.cardHeader {
+			@include flex;
+			align-items: top;
+			justify-content: space-between;
+			margin-bottom: $textSize2;
+			.cardFlag {
+				min-width: 1.3125em;
+				margin-right: 0.625em;
+			}
+			.okrTitle {
+				flex: 1;
+			}
+		}
+		.actionKeyResult {
+			@include flex;
+			align-items: top;
+			padding-left: 1.25em;
+			.keyRes {
+				background-color: #e3e5e5;
+				@include flex;
+				padding: 0px 5px 0px 10px;
+				color: $color9;
+				font-size: $textSize2;
+				font-weight: 700;
+				margin-right: 5px;
+				@include border-radius(0.375em);
+				@include align-items-center;
+				img {
+					margin-right: 0.3125em;
+					max-height: 0.6875em;
+				}
+			}
+			.actions {
+				opacity: 1;
+				visibility: visible;
+				@include transition;
+				color: $color9;
+				font-size: $textSize2;
+				font-weight: 700;
+				margin-right: 0.3125em;
+				@include align-items-center;
+				img {
+					margin-right: 0.3125em;
+					max-width: 1em;
+				}
+			}
+			.okrActionsBtn {
+				opacity: 0;
+				visibility: hidden;
+				@include transition;
+				.btn {
+					margin-right: 0.3125em;
+					&:hover {
+						@include box-shadow(0px 0px 0 #000);
+						background-color: transparent;
+					}
+				}
+			}
+		}
+		.alignedRow {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 1.25em;
+			margin-top: 0.9375em;
+			.usersAligned {
+				display: flex;
+				align-items: center;
+			}
+			.cycleProgress {
+				display: flex;
+				align-items: center;
+				.progressChart {
+					max-width: 3.625em;
+				}
+			}
+
+			.quaterCycle {
+				display: flex;
+				flex-direction: column;
+				margin-right: 1.125em;
+				.dateBox {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+					font-size: 1em;
+				}
+				.cycle {
+					flex: 1;
+					font-size: 0.75em;
+					color: #626262;
+				}
+			}
+		}
+	}
+	&:hover {
+		.wrapper-grey {
+			.actionKeyResult {
+				.actions {
+					opacity: 0;
+					visibility: hidden;
+					display: none;
+				}
+				.okrActionsBtn {
+					opacity: 1;
+					visibility: visible;
+				}
+			}
+		}
+	}
+}
