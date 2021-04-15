@@ -20,7 +20,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{/* <StandaloneCard /> */}
+			<StandaloneCard />
 		</Fragment>
 	);
 };
