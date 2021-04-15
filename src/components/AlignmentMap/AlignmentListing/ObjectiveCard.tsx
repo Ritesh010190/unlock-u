@@ -9,10 +9,14 @@ import cardLink from '../../../images/cardLink.svg';
 import { AddIconSvg, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
 import CircularProgress from '../CircularProgress';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { Enums } from '../../../config/enums';
+import { getMonthDate } from '../../../config/utils';
 
 export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
+	const { okr, currentUser } = props;
 	return (
 		<React.Fragment>
 			<Box className='relaxedCard'>
@@ -20,9 +24,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					<Box className='cardFlag'>
 						<img src={OKRFlag} />
 					</Box>
-					<Typography className='cardTitle'>
-						Implement regular usage of OKRs by end of quarter to increase alignment
-					</Typography>
+					<Typography className='cardTitle'>{okr?.objectiveName}</Typography>
 
 					<Box>
 						<IconButton size='small' aria-haspopup='true' className='kebabIcon'>
@@ -31,75 +33,60 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 
-				<Box className='okrType'>
-					<Box className='okrCategory'>Performance M</Box>
-				</Box>
-
 				<Box className='alignedRow'>
 					<Box className='usersAligned'>
-						<Avatar
-							key={0}
-							alt={'VR'}
-							className='baseUser'
-							// src={ProfileIcon}
-						>
-							VR
-						</Avatar>
-						<Box className='UsersAligned'>
-							<AvatarGroup max={10} className='contributor-list'>
-								{[0, 1, 2].map((item, index) => (
-									<Avatar
-										// className={}
-										key={`user-icon-${index}`}
-										alt={`${index} ${index}`}
-										// src={item.imagePath || ''}
-									>
-										VR
-									</Avatar>
-								))}
-							</AvatarGroup>
-						</Box>
+						<UserAvatarGroup
+							{...props}
+							contributorDetails={
+								okr.contributors && okr.contributors.length
+									? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+									: []
+							}
+							addButtonClassName='add-btn'
+							avatarClassName=''
+							isButtonVisible={false}
+							max={3}
+							loginUserAvatar={okr}
+							currentUser={currentUser}
+							contributorDetailsType={true}
+							isOnHoverVisible={false}
+						/>
 					</Box>
 
 					<Box className='cycleProgress'>
 						<Box className='quaterCycle'>
 							<Box className='dateBox'>
-								Mar 19
+								{getMonthDate(okr?.dueDate)}
 								<Box className='calendarIcon'>
 									<img src={calendarSmall} />
 								</Box>
 							</Box>
-							<Box className='cycle'>Cycle: Q1, 2021</Box>
+							<Box className='cycle'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Box>
 						</Box>
 
 						<Box className='progressChart'>
-							<CircularProgress percentage={66} />
+							<CircularProgress percentage={okr?.score} />
 						</Box>
 					</Box>
 				</Box>
 
 				<Box className='krList'>
-					{[0, 1].map((item, index) => (
-						<Box className='item' key={index}>
-							<img src={krFlag} />
-							<Tooltip
-								arrow
-								placement='top'
-								title='Increase each store weekly sales from $10K to Increase each store weekly sales from $10K to'
-							>
-								<Typography className='details'>
-									Increase each store weekly sales from $10K to Increase each store weekly sales from $10K to
-								</Typography>
-							</Tooltip>
-							<Box className='percentage'>30%</Box>
-							<IconButton
-								size='small'
-								// className="krOption"
-							>
-								<KebabIcon />
-							</IconButton>
-						</Box>
-					))}
+					{okr.myGoalsDetails &&
+						okr.myGoalsDetails.map((kr: any, index: Number) => (
+							<Box className='item' key={`kr_${kr?.goalKeyId}`}>
+								<img src={krFlag} />
+								<Tooltip arrow placement='top' title={kr?.keyNotes}>
+									<Typography className='details'>{kr?.keyDescription}</Typography>
+								</Tooltip>
+								<Box className='percentage'>{kr?.score}</Box>
+								<IconButton
+									size='small'
+									// className="krOption"
+								>
+									<KebabIcon />
+								</IconButton>
+							</Box>
+						))}
 				</Box>
 
 				<Box className='connectLink'>
