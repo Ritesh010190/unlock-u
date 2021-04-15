@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, LinearProgress } from '@material-ui/core';
+import { Box, LinearProgress, Link } from '@material-ui/core';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
 import CardContent from '@material-ui/core/CardContent';
@@ -21,6 +21,8 @@ import {
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../../../config/app-url';
 
 const getRandomBackgroundColor = () => {
 	const randomIndex = Math.floor(Math.random() * 10);
@@ -82,32 +84,42 @@ export const OkrCard: React.FC<any> = (props) => {
 						const messages = keys.map((item) => messageList[item]);
 						showApiMsgs(messages, 'error');
 					}
-					setTeamDetails(null);
+					setTeamDetails([]);
 				}
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team Okr for the particular EmployeeId.', 'error');
-				setTeamDetails(null);
+				setTeamDetails([]);
 			});
 	};
 
-	const getCardColor = (score: number) => {
+	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
-		if (score > 0) {
-			if (score >= 20 && score <= 30) {
+		if (progress) {
+			if (progress === '#ffc200') {
 				colorClass = 'yellow';
-			} else if (score > 30) {
+			} else if (progress === '#ff2200') {
 				colorClass = 'red';
-			} else if (score < 20) {
+			} else if (progress === '#60A917') {
 				colorClass = 'green';
 			}
 		}
 		return colorClass;
 	};
+	const redirectToPeoplePage = (event: any, team: any) => {
+		const { employeeId } = userDetail;
+		const { leaderEmployeeId } = team;
+		if (employeeId !== leaderEmployeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 
 	return (
 		<Box className='okr-card-main'>
-			{teamDetails && teamDetails?.length ? (
+			{teamDetails && teamDetails?.length > 0 ? (
 				teamDetails.map((team: any) => (
 					<Card className='okr-card-data' key={team.teamId}>
 						<CardHeader
@@ -128,33 +140,54 @@ export const OkrCard: React.FC<any> = (props) => {
 								</IconButton>
 							}
 							title={team.teamName}
-							subheader={team.leaderName}
+							subheader={
+								<Typography variant='body2'>
+									{`Leader - `}
+									<Link
+										href='#'
+										onClick={(event: any) => {
+											event.preventDefault();
+											redirectToPeoplePage(event, team);
+										}}
+									>
+										{team.leaderName}
+									</Link>
+								</Typography>
+							}
 						/>
 						<CardContent>
 							<Box className='obj-progress'>
 								<div className={`progress-main disp-flex `}>
-									<Typography
-										variant='body2'
-										className={`progress-text disp-flex ${getCardColor(team?.progress || 0)}`}
-									>
-										{`${team?.progress || 0}% Progress in last 7 Days`}
-									</Typography>
+									{team?.keyCount && team?.keyCount > 0 ? (
+										<Typography
+											variant='body2'
+											className={`progress-text disp-flex ${getCardColor(team?.progressCode)}`}
+										>
+											{`${team?.progress || 0}% Progress in last 7 Days`}
+										</Typography>
+									) : (
+										<Typography variant='body2' className='progress-text disp-flex'>
+											{`OKRs not yet created`}
+										</Typography>
+									)}
 									<Typography variant='body2' className='text-percentage disp-flex'>
-										{`${team?.progress || 0}%`}
+										{`${team?.keyCount && team?.keyCount > 0 ? team?.progress || 0 : 0}%`}
 									</Typography>
 								</div>
 								<LinearProgress
-									className={`linear-slider ${getCardColor(team?.progress || 0)}`}
+									className={`linear-slider ${getCardColor(team?.progressCode)}`}
 									variant='determinate'
-									value={team?.progress || 0}
+									value={team?.keyCount && team?.keyCount > 0 ? team?.progress || 0 : 0}
 								/>
 								<Typography variant='body2'>{}</Typography>
 							</Box>
 						</CardContent>
 					</Card>
 				))
-			) : (
+			) : teamDetails && teamDetails.length === 0 ? (
 				<Box>No Teams Available</Box>
+			) : (
+				<Box>Loading...</Box>
 			)}
 		</Box>
 	);
