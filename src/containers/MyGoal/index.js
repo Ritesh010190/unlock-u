@@ -27,6 +27,7 @@ import {
 	becomeContributor,
 	fetchObjectiveList,
 	getMyTeamDetails,
+	updateNudgeTeams,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 // import MyGoal from '../../components/MyGoal';
@@ -146,6 +147,7 @@ const mapDispatchToProps = (dispatch) =>
 			becomeContributor,
 			fetchObjectiveList,
 			getMyTeamDetails,
+			updateNudgeTeams,
 		},
 		dispatch
 	);
