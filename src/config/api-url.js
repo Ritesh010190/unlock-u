@@ -86,6 +86,7 @@ export const GET_OKR_DETAIL = `${OkrManagement}/MyGoals/GoalObjectiveDetail`;
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 export const MY_GOAL_DETAIL = `${OkrManagement}/Dashboard/GetGoalDetail`;
 export const MY_TEAM_OKR_VIEW = `${OkrManagement}/Dashboard/TeamOkrView`;
+export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentGoalMap`;
