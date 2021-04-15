@@ -732,42 +732,38 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Box>
 							</Collapse>
 							<Box>
-                        <Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-                            <Box className='kr-field-row assigned-btn'>
-                                <FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-                                <Box className=' teams-listing' >
-                                    <ListItemAvatar>
-                                        {loggedInUserDetail && loggedInUserDetail.imagePath ? (
-                                            <Avatar
-                                                className='avatar-default'
-                                                alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-                                                src={loggedInUserDetail.imagePath}
-                                            />
-                                        ) : (
-                                            <Avatar className='avatar-default'>
-                                                {getUserName({
-                                                    firstName: loggedInUserDetail.firstName,
-                                                    lastName: loggedInUserDetail.lastName,
-                                                    fullName: loggedInUserDetail.fullname,
-                                                })}
-                                            </Avatar>
-                                        )}
-                                    </ListItemAvatar>
-                                    <Box className='contributor-info'>
-                                        <ListItemText
-                                            className='contributor-name'
-                                            primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-
-                                        />
-                                        <Typography variant='body2'>
-                                            {loggedInUserDetail.designation}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            </Box>
-
-                        </Box>
-                    </Box>
+								<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+									<Box className='kr-field-row assigned-btn'>
+										<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+										<Box className=' teams-listing'>
+											<ListItemAvatar>
+												{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+														src={loggedInUserDetail.imagePath}
+													/>
+												) : (
+													<Avatar className='avatar-default'>
+														{getUserName({
+															firstName: loggedInUserDetail.firstName,
+															lastName: loggedInUserDetail.lastName,
+															fullName: loggedInUserDetail.fullname,
+														})}
+													</Avatar>
+												)}
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText
+													className='contributor-name'
+													primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												/>
+												<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='date-settings'>
 								<DatePicker
 									id={'kr-start-date'}

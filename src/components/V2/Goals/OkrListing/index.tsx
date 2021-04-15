@@ -32,6 +32,7 @@ import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
+import { Dashboard } from '../../Dashboard';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1685,6 +1686,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			<Box className='okr-tab-panel'>
 				<OkrTabPanel value={tabValue} index={0}>
+					<Dashboard />
 					{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
