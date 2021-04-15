@@ -1804,6 +1804,7 @@
 		background-color: $color1;
 	}
 }
+
 .okr-right-panel.add-contributor-panel {
 	.drawer-footer-actions + .drawer-footer-actions {
 		padding: 0;
@@ -1870,6 +1871,18 @@
 .teams-listing {
 	display: flex;
 	padding: 0.5em 0 0.5em 0em;
+	.contributor-info {
+		.contributor-name {
+			.MuiTypography-body2 {
+				padding: 0 0.625em;
+				background: #e3e5e5;
+				@include border-radius(3px);
+				margin-left: 0.325em;
+				letter-spacing: 0.1px;
+				font-size: $textSize4;
+			}
+		}
+	}
 }
 .k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item {
 	padding: 1em 0 1em 1.3em;
@@ -1903,6 +1916,7 @@
 }
 .teams-listing .MuiListItemText-root {
 	display: flex;
+	align-items: center;
 }
 p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
 	padding: 0 0.625em 0 0.625em;
@@ -1987,6 +2001,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 .assignment-type-div {
 	position: relative;
+	margin-bottom: 1.875em;
 	.teams-data {
 		position: absolute;
 	}
@@ -1995,8 +2010,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 	background: unset;
 }
 .owner-detail {
-	padding-top: 2em;
-	padding-bottom: 2em;
+	padding-bottom: 1.875em;
 }
 
 .MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover,
