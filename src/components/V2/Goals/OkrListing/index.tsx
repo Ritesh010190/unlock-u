@@ -1905,7 +1905,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={1}>
-				<OkrCard></OkrCard>
+					<OkrCard {...props} userDetail={userDetail} showApiMsgs={showApiMsgs} />
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
