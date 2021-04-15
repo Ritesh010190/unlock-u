@@ -183,10 +183,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 						<SearchIcon />
 					</div>
 					<InputBase
-						placeholder={'Search Teams'}
+						placeholder={'Search Team'}
 						className='search-area'
 						autoFocus={true}
-						inputProps={{ 'aria-label': 'Search Teams' }}
+						inputProps={{ 'aria-label': 'Search Team' }}
 						onChange={(e) => onSearchData(e)}
 					/>
 				</div>

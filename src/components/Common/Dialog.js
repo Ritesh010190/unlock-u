@@ -8,7 +8,7 @@ export default function AlertDialog(props) {
 	const { t } = useTranslation();
 	const getButtonText = (type) => {
 		if (module === 'createMyGoal') {
-			return type === 1 ? t('discard') : t('saveAsDraft');
+			return type === 1 ? t('yesLabel') : t('noLabel');
 		} else if (module === 'changePassword') {
 			return type === 1 ? t('cancelBtn') : t('proceedBtn');
 		} else {

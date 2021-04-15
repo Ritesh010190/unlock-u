@@ -107,7 +107,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const prepareTeamData = (data: any) => {
-		let completeOrgData: NodesProps[] = [];
+		let completeOrgData: any = [];
 		for (let ii = 0; ii < data?.length; ii++) {
 			let orgData = data[ii];
 			let teamObj = {
@@ -132,7 +132,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					fullname: orgEmpData[jj].organisationName,
 					teamCount: orgEmpData[jj].teamCount,
 					membersCount: orgEmpData[jj].membersCount,
-					checked: selectedValues?.includes(orgEmpData[jj].organisationId),
+					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
 					secondaryText: 'Team',
 					imagePath: orgEmpData[jj].imagePath,
 				};
@@ -143,16 +143,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
-		/*for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
+		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
 			setSelectedValues(objectiveDetail.teamOkrRequests[aa].teamId);
-			for (let bb = 0; bb < dataForTree.length; bb++) {
-				for (let cc = 0; cc < dataForTree[bb].children.length; cc++) {
-					if (dataForTree[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
-						dataForTree[bb].children[cc].checked = true;
+			for (let bb = 0; bb < completeOrgData.length; bb++) {
+				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
+					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
+						completeOrgData[bb].children[cc].checked = true;
 					}
 				}
 			}
-		}*/
+		}
 	};
 
 	const searchNode = (searchString: any) => {
@@ -314,6 +314,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										<ListItemText
 											className='contributor-name'
 											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+											secondary={<Typography variant='body2'>Myself</Typography>}
 										/>
 										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
 									</Box>
@@ -380,7 +381,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					<Box>
+					<Box hidden>
 						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
 							<Box className='kr-field-row assigned-btn'>
 								<Box className='link-objective-label'>
