@@ -142,46 +142,71 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='okr-card-main'>
-				{teamDetails && teamDetails?.length ? (
+				{teamDetails && teamDetails?.length > 0 ? (
 					teamDetails.map((team: any) => (
 						<Card className='okr-card-data' key={team.teamId}>
 							<CardHeader
 								avatar={
-									<Avatar className={classes.avatar} src={team?.teamLogo}>
+									<Avatar
+										style={{
+											backgroundColor: getRandomBackgroundColor(),
+											color: getRandomColor(),
+										}}
+										src={team?.teamLogo}
+									>
 										{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 									</Avatar>
 								}
 								action={<OkrPopperMenu okr={okr} type={1} t={t} currentUser={currentUser} {...props} />}
 								title={team.teamName}
-								subheader={team.leaderName}
+								subheader={
+									<Typography variant='body2'>
+										{`Leader - `}
+										<Link
+											href='#'
+											onClick={(event: any) => {
+												event.preventDefault();
+												redirectToPeoplePage(event, team);
+											}}
+										>
+											{team.leaderName}
+										</Link>
+									</Typography>
+								}
 							/>
 							<CardContent>
 								<Box className='obj-progress'>
 									<div className={`progress-main disp-flex `}>
-										<Typography
-											variant='body2'
-											className={`progress-text disp-flex ${getCardColor(team?.progress || 0)}`}
-										>
-											{`${team?.progress || 0}% Progress in last 7 Days`}
-										</Typography>
+										{team?.keyCount && team?.keyCount > 0 ? (
+											<Typography
+												variant='body2'
+												className={`progress-text disp-flex ${getCardColor(team?.progressCode)}`}
+											>
+												{`${team?.progress || 0}% Progress in last 7 Days`}
+											</Typography>
+										) : (
+											<Typography variant='body2' className='progress-text disp-flex'>
+												{`OKRs not yet created`}
+											</Typography>
+										)}
 										<Typography variant='body2' className='text-percentage disp-flex'>
-											{`${team?.progress || 0}%`}
+											{`${team?.keyCount && team?.keyCount > 0 ? team?.progress || 0 : 0}%`}
 										</Typography>
 									</div>
 									<LinearProgress
-										className={`linear-slider ${getCardColor(team?.progress || 0)}`}
+										className={`linear-slider ${getCardColor(team?.progressCode)}`}
 										variant='determinate'
-										value={team?.progress || 0}
+										value={team?.keyCount && team?.keyCount > 0 ? team?.progress || 0 : 0}
 									/>
 									<Typography variant='body2'>{}</Typography>
 								</Box>
 							</CardContent>
 						</Card>
 					))
+				) : teamDetails && teamDetails.length === 0 ? (
+					<Box>No Teams Available</Box>
 				) : (
-					<Box>
-						<Typography>No Teams Available</Typography>
-					</Box>
+					<Box>Loading...</Box>
 				)}
 			</Box>
 		</Fragment>
