@@ -86,6 +86,7 @@ export const Goals: React.FC<any> = (props) => {
 		assignmentTypeId: Enums.TWO,
 		krStatusId: Enums.TWO,
 		goalStatusId: Enums.TWO,
+		isNewKey: true,
 	};
 	const goalDetailObject = {
 		goalObjectiveId: Enums.ZERO,
@@ -448,6 +449,7 @@ export const Goals: React.FC<any> = (props) => {
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
+			item.keyDescription = item?.keyDescription?.trim();
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
@@ -461,10 +463,9 @@ export const Goals: React.FC<any> = (props) => {
 
 			return item;
 		});
+		const filterData = updatedGoalDetail.filter((elem: any) => !elem.isNewKey);
 
-		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
-
-		let data = { ...objectiveDetail, myGoalsDetails: filterData };
+		let data = { ...objectiveDetail, objectiveName: objectiveDetail?.objectiveName.trim(), myGoalsDetails: filterData };
 		/** set default data to save goals */
 		setDefaultData(data, okrMasterData, type);
 

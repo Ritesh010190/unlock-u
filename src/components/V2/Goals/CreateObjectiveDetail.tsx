@@ -34,6 +34,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		formSubmit,
 		goalFormError,
 		setShowKr,
+		autoSaveData,
+		isAutoSaving,
 	} = props;
 	const loginUserAvatar = getUserDetails();
 	const isDisabled = () => {
@@ -135,6 +137,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								icon={<SettingsIcon />}
 								handleClick={handleDrawerOpen}
 							/>
+							{objectiveDetail?.isTyped && isAutoSaving ? (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							) : (
+								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+							)}
 						</Box>
 					) : (
 						<></>
@@ -158,6 +169,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
 							goalFormError={goalFormError}
 							setShowKr={setShowKr}
+							autoSaveData={autoSaveData}
+							isAutoSaving={isAutoSaving}
 							{...props}
 						/>
 					))
@@ -178,6 +191,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							className='button-blue-text draft-btn'
 							icon={<SaveAsDraft />}
 							text={t('saveAsDraft')}
+							disabled={isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => handleSaveObjective(event, 3)}
 						/>
 					</Box>
@@ -194,13 +208,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							className='button-blue-text create-add-another'
 							icon={<AddIconSvg />}
 							text={t('createAddAnother')}
-							disabled={isDisabled() || formSubmit}
+							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => handleSaveObjective(event, 1)}
 						/>
 						<OKRButton
 							className='button-blue-filled'
 							text={t('createObjective')}
-							disabled={isDisabled() || formSubmit}
+							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => handleSaveObjective(event, 2)}
 						/>
 					</Box>

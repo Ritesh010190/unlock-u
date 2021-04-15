@@ -138,7 +138,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				id='goal-header'
 			>
 				{listOkrSuccess === 'success' && (
-					<Fragment>
+					<Box className='content-header-wrap'>
 						<Box className='content-header-left'>
 							{!currentUser && (
 								<Fragment>
@@ -201,7 +201,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								/>
 							)}
 						</Box>
-					</Fragment>
+					</Box>
 				)}
 			</Box>
 			{/* )} */}

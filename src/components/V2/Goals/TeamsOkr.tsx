@@ -151,6 +151,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			if (selectedValues.includes(nodeData.id)) {
 				selVal = selectedValues.filter((nodeId: string) => nodeData.id !== nodeId);
 				added = false;
+				let updatedTeams = selectedTeams.filter((person: any) => person.teamId !== nodeData.id);
+				setSelectedTeams([...updatedTeams]);
 			} else {
 				let nodesToSave = {
 					teamId: nodeData.id,
@@ -181,10 +183,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 						<SearchIcon />
 					</div>
 					<InputBase
-						placeholder={'Search Teams'}
+						placeholder={'Search Team'}
 						className='search-area'
 						autoFocus={true}
-						inputProps={{ 'aria-label': 'Search Teams' }}
+						inputProps={{ 'aria-label': 'Search Team' }}
 						onChange={(e) => onSearchData(e)}
 					/>
 				</div>
