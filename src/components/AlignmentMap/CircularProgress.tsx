@@ -14,12 +14,14 @@ const CircularProgress: React.SFC<CircularProgressProps> = (props) => {
 				textSize: '20px',
 				trailColor: '#E3E6EA',
 				pathColor: props.percentage > 0 ? '#FF9401' : '',
-				textColor: '#292929',
+				textColor: '#292929'
 			})}
 			strokeWidth={12}
 			value={props.percentage}
 			text={`${props.percentage}%`}
-		/>
+		>
+
+		</CircularProgressbar>
 	);
 };
 
