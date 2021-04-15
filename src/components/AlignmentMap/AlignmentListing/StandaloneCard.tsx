@@ -16,7 +16,17 @@ import DatePicker from '../../Common/DatePicker';
 import { getMonthDate } from '../../../config/utils';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
-	const { okr, isLocked, currentUser, handleDateChange, openCalender, handleKeyboardButtonClick, durationCycleDetail, handleKREndOfMonthDateSelection,currentCycleEndDate } = props;
+	const {
+		okr,
+		isLocked,
+		currentUser,
+		handleDateChange,
+		openCalender,
+		handleKeyboardButtonClick,
+		durationCycleDetail,
+		handleKREndOfMonthDateSelection,
+		currentCycleEndDate,
+	} = props;
 
 	return (
 		<React.Fragment>
@@ -59,14 +69,14 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.contributors && okr.contributors.length
 										? okr.contributors.filter(
-											(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
-										)
+												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+										  )
 										: []
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
-								handleAddUserClick={() => { }}
+								handleAddUserClick={() => {}}
 								max={3}
 								loginUserAvatar={
 									okr.contributors && okr.contributors.length

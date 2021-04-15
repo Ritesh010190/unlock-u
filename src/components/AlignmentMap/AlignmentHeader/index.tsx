@@ -15,6 +15,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { showAddGoalForm, listOkrResult, year, currentCycleId, scrollTo, isLocked, setShowAlignGoal } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
+	const [tabFilter, setTabFilter] = useState<String>('relaxed');
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -140,12 +141,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 			<Box className='alignment-tab-panel'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
-					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
-					<AlignmentListing {...props} tabValue={tabValue} />
+					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} setTabFilter={setTabFilter} tabFilter={tabFilter} />
+					<AlignmentListing {...props} tabValue={tabValue} tabFilter={tabFilter}/>
 				</AlignmentMapTabPanel>
-				<AlignmentMapTabPanel value={tabValue} index={1}>
-					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
-
+				{/*<AlignmentMapTabPanel value={tabValue} index={1}>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<AnimatedIcon
@@ -159,7 +158,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
 						</Box>
 					</Box>
-				</AlignmentMapTabPanel>
+						</AlignmentMapTabPanel>*/}
 			</Box>
 		</Fragment>
 	);

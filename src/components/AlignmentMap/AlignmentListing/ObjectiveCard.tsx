@@ -17,7 +17,16 @@ import DatePicker from '../../Common/DatePicker';
 export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
-	const { okr, currentUser,handleDateChange, openCalender, handleKeyboardButtonClick, durationCycleDetail, handleKREndOfMonthDateSelection,currentCycleEndDate } = props;
+	const {
+		okr,
+		currentUser,
+		handleDateChange,
+		openCalender,
+		handleKeyboardButtonClick,
+		durationCycleDetail,
+		handleKREndOfMonthDateSelection,
+		currentCycleEndDate,
+	} = props;
 	return (
 		<React.Fragment>
 			<Box className='relaxedCard'>
@@ -58,29 +67,29 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='quaterCycle'>
 							<Box className='date-settings alignment-date-settings'>
 								<Box className='calender-date'>
-								<DatePicker
-											currentCycleEndDate={currentCycleEndDate}
-											value={getMonthDate(okr?.dueDate)}
-											handleDateChange={(date: any) => handleDateChange(date, okr)}
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(currentCycleEndDate)}
-											//error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={(detail: any) =>
-												handleKREndOfMonthDateSelection(detail.endOfMonthDate)
-											}
-											module='goal'
-										/>		
-										</Box>
-										<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
-										</Box>
+									<DatePicker
+										currentCycleEndDate={currentCycleEndDate}
+										value={getMonthDate(okr?.dueDate)}
+										handleDateChange={(date: any) => handleDateChange(date, okr)}
+										name={''}
+										showLabel={false}
+										minDate={new Date()}
+										maxDate={new Date(currentCycleEndDate)}
+										//error={''}
+										helperText={''}
+										format='MMM d'
+										open={openCalender}
+										handleKeyboardButtonClick={handleKeyboardButtonClick}
+										disableToolbar={false}
+										durationCycleDetail={durationCycleDetail}
+										handleEndOfMonthDateSelection={(detail: any) =>
+											handleKREndOfMonthDateSelection(detail.endOfMonthDate)
+										}
+										module='goal'
+									/>
+								</Box>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+							</Box>
 						</Box>
 
 						<Box className='progressChart'>
