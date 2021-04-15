@@ -17,7 +17,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : (
 							// <ObjectiveCard okr={okr} {...props} />
 							// <CompactObjectveCard/>
-							<CompactStandaloneCard/>
+							<CompactStandaloneCard />
 						)}
 					</Fragment>
 				))
