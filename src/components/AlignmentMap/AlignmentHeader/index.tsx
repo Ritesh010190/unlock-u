@@ -134,9 +134,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							</Fragment>
 						)}
 					</Box>
-					<Box className={`content-header-right`}>
-
-					</Box>
+					<Box className={`content-header-right`}></Box>
 				</Box>
 			</Box>
 
@@ -150,7 +148,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+							<AnimatedIcon
+								className=''
+								width='519'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
 						</Box>

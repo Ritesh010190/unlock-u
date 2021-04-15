@@ -42,8 +42,9 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	}, [history.location]);
 
 	const getAlignmentData = () => {
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail && userDetail.organisationId
-			}&year=${selectedYear}`;
+		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${
+			userDetail && userDetail.organisationId
+		}&year=${selectedYear}`;
 		getAlignmentList(data);
 	};
 
