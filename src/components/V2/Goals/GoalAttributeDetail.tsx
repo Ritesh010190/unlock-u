@@ -143,8 +143,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
+		let selVal: string[] = []
 		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
-			setSelectedValues(objectiveDetail.teamOkrRequests[aa].teamId);
+			selVal.push(objectiveDetail.teamOkrRequests[aa].teamId)
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
 				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
 					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
@@ -153,6 +154,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		}
+		setSelectedValues(selVal);
 	};
 
 	const searchNode = (searchString: any) => {
@@ -257,16 +259,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</FormLabel>
 									{goalTypes && goalTypes.length ? (
 										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-											{goalTypes.map((item: any) => (
-												<OKRButton
-													className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-														item.goalTypeId === currentGoalId ? 'active' : ''
-													}`}
-													handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
-													text={item.name}
-													icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-												/>
-											))}
+											{goalTypes.map((item: any) =>
+                                                item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
+                                                    ''
+                                                ) : (
+                                                    <OKRButton
+                                                        className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+                                                            item.goalTypeId === currentGoalId ? 'active' : ''
+                                                        }`}
+                                                        handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+                                                        text={item.name}
+                                                        icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+                                                    />
+                                                )
+                                            )}
 										</ButtonGroup>
 									) : (
 										<></>
@@ -274,18 +280,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						)}
-						{currentGoalId === 1 && (
-							<TeamsOkr
-								{...props}
-								setSelectedTeams={setSelectedTeams}
-								selectedTeams={selectedTeams}
-								selectedValues={selectedValues}
-								setSelectedValues={setSelectedValues}
-								treeNodesData={treeNodesData}
-								searchNode={searchNode}
-								setTreeNodesData={setTreeNodesData}
-							></TeamsOkr>
-						)}
+						{currentGoalId === 1 && !goalsAttribute.isPrivate && (
+                            <TeamsOkr
+                                {...props}
+                                setSelectedTeams={setSelectedTeams}
+                                selectedTeams={selectedTeams}
+                                selectedValues={selectedValues}
+                                setSelectedValues={setSelectedValues}
+                                treeNodesData={treeNodesData}
+                                searchNode={searchNode}
+                                setTreeNodesData={setTreeNodesData}
+                            ></TeamsOkr>
+                        )}
 					</Box>
 
 					<Box>
