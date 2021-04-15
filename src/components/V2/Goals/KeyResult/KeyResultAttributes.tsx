@@ -112,6 +112,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isStartValueUpdated, setIsStartValueUpdated] = useState<Boolean>(false);
 	const [isContributorUpdated, setIsContributorUpdated] = useState<Boolean>(false);
 	const [krDesc, setKrDesc] = useState<boolean>(false);
+	const loggedInUserDetail = getUserDetails();
 
 	const [modalProps, setModalProps] = useState({
 		open: false,
@@ -122,7 +123,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		data: { metricId: '' },
 	});
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
-	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
@@ -731,43 +731,38 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/> */}
 								</Box>
 							</Collapse>
-							<Box>
-                        <Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-                            <Box className='kr-field-row assigned-btn'>
-                                <FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-                                <Box className=' teams-listing' >
-                                    <ListItemAvatar>
-                                        {loggedInUserDetail && loggedInUserDetail.imagePath ? (
-                                            <Avatar
-                                                className='avatar-default'
-                                                alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-                                                src={loggedInUserDetail.imagePath}
-                                            />
-                                        ) : (
-                                            <Avatar className='avatar-default'>
-                                                {getUserName({
-                                                    firstName: loggedInUserDetail.firstName,
-                                                    lastName: loggedInUserDetail.lastName,
-                                                    fullName: loggedInUserDetail.fullname,
-                                                })}
-                                            </Avatar>
-                                        )}
-                                    </ListItemAvatar>
-                                    <Box className='contributor-info'>
-                                        <ListItemText
-                                            className='contributor-name'
-                                            primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-
-                                        />
-                                        <Typography variant='body2'>
-                                            {loggedInUserDetail.designation}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            </Box>
-
-                        </Box>
-                    </Box>
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+								<Box className='kr-field-row assigned-btn'>
+									<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+									<Box className=' teams-listing'>
+										<ListItemAvatar>
+											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
+										</ListItemAvatar>
+										<Box className='contributor-info'>
+											<ListItemText
+												className='contributor-name'
+												primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												secondary={<Typography variant='body2'>Myself</Typography>}
+											/>
+											<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='date-settings'>
 								<DatePicker
 									id={'kr-start-date'}

@@ -1,17 +1,14 @@
 import React, { useRef, useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { isCurrentCycle } from '../../../config/utils';
-import AlertDialog from '../../Common/Dialog';
-import PersonalFeedbackMenu from '../../PersonalFeedback';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
-import { GoalsActionItem } from './GoalsActionItem';
 import { AlignmentListing } from '../AlignmentListing';
+import AlignmentImage from '../../../images/alignment-bg.svg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -137,47 +134,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							</Fragment>
 						)}
 					</Box>
-					<Box className={`content-header-right`}>
-						{listOkrResult && listOkrResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
-								onClick={() => sendUnlockRequest()}
-							>
-								<LockIcon />
-							</Button>
-						)}
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						)}
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								ref={anchorRef}
-								onClick={handleToggle}
-							>
-								<AddIconSvg />
-							</Button>
-						)}
-						<GoalsActionItem
-							open={open}
-							anchorEl={anchorEl}
-							closePopup={closePopup}
-							{...props}
-							setShowAlignGoal={setShowAlignGoal}
-							showAddGoalForm={showAddGoalForm}
-							scrollTo={scrollTo}
-						/>
-						{modalProps.open && (
-							<AlertDialog
-								module='myGoal'
-								message={modalProps.message}
-								handleCloseModal={handleCloseModal}
-								modalOpen={modalProps.open}
-							/>
-						)}
-					</Box>
+					<Box className={`content-header-right`}></Box>
 				</Box>
 			</Box>
 
@@ -188,7 +145,20 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				</AlignmentMapTabPanel>
 				<AlignmentMapTabPanel value={tabValue} index={1}>
 					<AlignmentMapSecondaryTabs {...props} tabValue={tabValue} handleTabChange={handleTabChange} />
-					Teams OKR
+
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='519'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						</Box>
+					</Box>
 				</AlignmentMapTabPanel>
 			</Box>
 		</Fragment>

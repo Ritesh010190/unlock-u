@@ -15,13 +15,13 @@ import CircularProgress from '../CircularProgress';
 const StandaloneCard: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
-			<Box className="standaloneCard">
-				<Box className="wrapper-grey">
-					<Box className="cardHeader">
-						<Box className="cardFlag">
+			<Box className='standaloneCard'>
+				<Box className='wrapper-grey'>
+					<Box className='cardHeader'>
+						<Box className='cardFlag'>
 							<img src={OKRFlag} />
 						</Box>
-						<Box className="okrTitle">
+						<Box className='okrTitle'>
 							<Typography>Increase the % of closed positions from internal recommendations from 10% to 25%</Typography>
 						</Box>
 						<Box>
@@ -31,27 +31,24 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 
-					<Box className="actionKeyResult">
-						<Box className="keyRes">
+					<Box className='actionKeyResult'>
+						<Box className='keyRes'>
 							<img src={settingIcon} /> Key Result
 						</Box>
 
-						<Box className="actions">
+						<Box className='actions'>
 							<img src={infoIcon} /> Action Required
 						</Box>
 
-						<Box className="okrActionsBtn">
-							<Button className="btn button-accept">Accept</Button>
-							<Button className="btn button-decline">Decline</Button>
+						<Box className='okrActionsBtn'>
+							<Button className='btn button-accept'>Accept</Button>
+							<Button className='btn button-decline'>Decline</Button>
 						</Box>
 					</Box>
 
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
-							<Avatar
-								key={0}
-								alt={'VR'}
-								className='baseUser'>
+							<Avatar key={0} alt={'VR'} className='baseUser'>
 								VR
 							</Avatar>
 						</Box>
@@ -60,7 +57,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='dateBox'>
 									Mar 19
-								<Box className='calendarIcon'>
+									<Box className='calendarIcon'>
 										<img src={calendarSmall} />
 									</Box>
 								</Box>
@@ -72,10 +69,9 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
-
 				</Box>
 			</Box>
 		</React.Fragment>
-	)
+	);
 };
 export default StandaloneCard;

@@ -53,7 +53,7 @@
 		z-index: 99;
 		transition: all 0.3s ease-in-out;
 		padding-bottom: 0;
-		background: rgba(229,240,255,0.9);
+		background: $color12Light1;
 		.content-header-wrap{
 			position: relative;
 			&:after {
@@ -63,7 +63,8 @@
 				position: absolute;
 				top: 100%;
 				left: 0;
-				background: linear-gradient(90deg, rgba(161, 171, 185, 0.5) 90.37%, rgba(229, 240, 255, 0) 100%);
+				//background: linear-gradient(90deg, rgba(161, 171, 185, 0.5) 90.37%, rgba(229, 240, 255, 0) 100%);
+				background: rgba(161, 171, 185, 0.5);
 			}
 		}
 		.page-title{
@@ -147,7 +148,7 @@
 		min-width: auto;
 		min-height: 60px;
 		opacity: 1;
-		font-size: 1em;
+		font-size: $textSize3;
 		margin: 0 0.5em;
 		.MuiTab-wrapper {
 			@include flex;
