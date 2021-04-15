@@ -60,7 +60,7 @@ const getRandomColor = () => {
 };
 
 export const OkrCard: React.FC<any> = (props) => {
-	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs } = props;
+	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs, okr, t, currentUser } = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 
 	useEffect(() => {
