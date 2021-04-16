@@ -604,7 +604,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const debouncedSave = useCallback(
 		debounce(async (autoSaveNew: any) => {
-			await handleSaveObjective({}, 4, autoSaveNew);
+			if (autoSaveNew?.goalTypeId !== Enums.ONE) {
+				await handleSaveObjective({}, 4, autoSaveNew);
+			} else {
+				if (!autoSaveNew?.isTyped) {
+					const { myGoalsDetails } = autoSaveNew;
+					const formData = myGoalsDetails && myGoalsDetails.length && myGoalsDetails.find((item: any) => item?.isTyped);
+					addNewKR(formData, autoSaveNew);
+				}
+			}
 		}, 1200),
 		[]
 	);
