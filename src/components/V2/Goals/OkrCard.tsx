@@ -263,17 +263,19 @@ export const OkrCard: React.FC<any> = (props) => {
 								handleClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}
 							/>
 						)}
-						{/* {teamDetails && teamDetails?.length > 0 ? (
-							teamDetails.map((team: any) => (
+						{teamDetails && teamDetails?.length >= 2 ? (
+							[0, 1].map((team: any) => (
 								<OKRButton
-									className={`team-btn ${teamsOKR?.teamId === team?.teamId ? 'active' : ''}`}
-									text={team.teamName}
-									handleClick={(event: any) => viewSelectedTeamsOkr(event, team, team.teamName)}
+									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+									text={teamDetails[team].teamName}
+									handleClick={(event: any) =>
+										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+									}
 								/>
 							))
 						) : (
 							<></>
-						)} */}
+						)}
 					</Box>
 					{teamDetails && teamDetails?.length > 2 && (
 						<Fragment>
@@ -292,7 +294,7 @@ export const OkrCard: React.FC<any> = (props) => {
 										<Paper>
 											<ClickAwayListener onClickAway={handleClose}>
 												<MenuList id='menu-list-grow'>
-													{teamDetails.map((team: any) => (
+													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
 														<MenuItem>
 															<ListItemAvatar>
 																<Avatar
