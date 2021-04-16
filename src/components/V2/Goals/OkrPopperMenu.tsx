@@ -28,7 +28,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
 	const keyData = type === 2 || type === 4 ? kr : okr;
-	const goalId = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
+	const goalId = type === 1 ? okr?.goalObjectiveId : keyData?.goalKeyId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
 
 	const userDetail: any = getUserDetails();
@@ -135,8 +135,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										  ]
 										: !currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
-												((goalType === 'okr' && !okr.isLastStatusDraft) ||
-													(goalType === 'kr' && !kr.isLastStatusDraft)) && (
+												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
+													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
 													<MenuItem
 														key={'req-feedback-okr'}
 														onClick={() => {
@@ -151,7 +151,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestFeedback')} />
 													</MenuItem>
 												),
-												((goalType === 'okr' && okr.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
+												((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 													<MenuItem
 														key={'read-feedback-okr'}
 														onClick={() => {
@@ -166,8 +166,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('menuItemReadFeedback')} />
 													</MenuItem>
 												),
-												((goalType === 'okr' && !okr.isLastStatusDraft) ||
-													(goalType === 'kr' && !kr.isLastStatusDraft)) && (
+												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
+													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
 													<MenuItem
 														key={'req-one-on-one-kr-okr'}
 														onClick={() => {
