@@ -213,7 +213,7 @@ export default class RelaxedMap extends SampleBase {
 								},
 							}}
 							//Disables all interactions except zoom/pan
-							tool={DiagramTools.ZoomPan}
+							// tool={DiagramTools.ZoomPan}
 							//Configures automatic layout
 							layout={{
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
@@ -221,11 +221,12 @@ export default class RelaxedMap extends SampleBase {
 								enableAnimation: true,
 								type: 'ComplexHierarchicalTree',
 								// type: 'HierarchicalTree',
-								orientation: 'LeftToRight',
-								// orientation: 'RightToLeft',
+								// orientation: 'LeftToRight',
+								orientation: 'TopToBottom',
 								horizontalSpacing: 350,
 								verticalSpacing: 150,
 								arrangement: ChildArrangement.Linear,
+								// arrangement: ChildArrangement.NonLinear,
 								getLayoutInfo: (node, options) => {
 									/* tslint:disable:no-string-literal */
 									if (node.data['TextToShow'] === 'General Manager') {
@@ -237,6 +238,16 @@ export default class RelaxedMap extends SampleBase {
 									}
 								},
 							}}
+							// layout={{
+							// 	type: 'ComplexHierarchicalTree',
+							// 	connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
+							// 	horizontalSpacing: 40,
+							// 	verticalSpacing: 40,
+							// 	horizontalAlignment: 'Left',
+							// 	verticalAlignment: 'Top',
+							// 	margin: { left: 0, right: 0, top: 0, bottom: 0 },
+							// 	orientation: 'TopToBottom',
+							// }}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
@@ -300,18 +311,20 @@ function nodeDefaults(obj, diagram) {
 		offset: { x: 0.5, y: 1 },
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
-	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 100 };
+	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.offset = { x: 0.5, y: 1 };
 	obj.collapseIcon.verticalAlignment = 'Center';
-	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 100 };
+	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 10;
 	obj.collapseIcon.width = 10;
 	obj.collapseIcon.shape = 'Plus';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'lightgray';
 	obj.width = 350;
-	// obj.height = 250;
-	//obj.isExpanded = false;
+	obj.height = 150;
+	obj.offsetX = 500;
+	obj.offsetY = 300;
+	// obj.isExpanded = true;
 	return obj;
 }
 //sets default value for Connector.
