@@ -129,16 +129,17 @@
 	.main-wrapper{
 		&::before{
 			content: '';	
-			background:
-			linear-gradient(90deg, #CEE3FF (40px - 2px), transparent 1%) center,
-			linear-gradient(#CEE3FF (40px - 2px), transparent 1%) center,
+			background: url(../../images/alignment-map-bg-3.png) repeat 0 0;
+			/*background:
+			radial-gradient(90deg, #CEE3FF (40px - 2px), transparent 1%) center,
+			radial-gradient(#CEE3FF (40px - 2px), transparent 1%) center,
 			#7580ff;
-			background-size: 40px 40px;
+			background-size: 40px 40px;*/
 			position: absolute;
 			left: 0;
-			top: 14em;
+			top: 10em;
 			width: 100%;
-			height: calc(100% - 13em);
+			height: calc(100% - 10em);
 		}
 	}
 	
