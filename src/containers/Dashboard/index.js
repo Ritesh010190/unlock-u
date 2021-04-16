@@ -38,6 +38,7 @@ import {
 	getUserTeamsData,
 	getMyTeamDetails,
 	updateNudgeTeams,
+	getMyTeamOKRDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -165,6 +166,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserTeamsData,
 			getMyTeamDetails,
 			updateNudgeTeams,
+			getMyTeamOKRDetails,
 		},
 		dispatch
 	);

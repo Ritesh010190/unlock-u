@@ -33,6 +33,7 @@ import {
 	GET_USER_TEAMS,
 	MY_TEAM_OKR_VIEW,
 	NUDGE_TEAM,
+	MY_TEAM_OKR_DETAILS_VIEW,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -53,6 +54,7 @@ export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data
 export const getGoalsDetailsAPI = (data) => getRequest(`${MY_GOAL_DETAIL}?${data}`, data);
 export const getMyTeamDetailsAPI = (data) => getRequest(`${MY_TEAM_OKR_VIEW}?${data}`, data);
 export const updateNudgeTeamsAPI = (data) => postRequest(`${NUDGE_TEAM}`, data);
+export const getMyTeamOKRDetailsAPI = (data) => getRequest(`${MY_TEAM_OKR_DETAILS_VIEW}?${data}`, data);
 
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);

@@ -31,6 +31,7 @@ import {
 	getUserTeamsDataApi,
 	getMyTeamDetailsAPI,
 	updateNudgeTeamsAPI,
+	getMyTeamOKRDetailsAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -481,5 +482,11 @@ export const getMyTeamDetails = (data) => {
 export const updateNudgeTeams = (data) => {
 	return () => {
 		return updateNudgeTeamsAPI(data);
+	};
+};
+
+export const getMyTeamOKRDetails = (data) => {
+	return () => {
+		return getMyTeamOKRDetailsAPI(data);
 	};
 };

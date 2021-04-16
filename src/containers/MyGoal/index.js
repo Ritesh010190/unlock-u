@@ -28,6 +28,7 @@ import {
 	fetchObjectiveList,
 	getMyTeamDetails,
 	updateNudgeTeams,
+	getMyTeamOKRDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 // import MyGoal from '../../components/MyGoal';
@@ -148,6 +149,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchObjectiveList,
 			getMyTeamDetails,
 			updateNudgeTeams,
+			getMyTeamOKRDetails,
 		},
 		dispatch
 	);

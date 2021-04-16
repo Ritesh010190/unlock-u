@@ -17,7 +17,7 @@ import {
 	grey,
 	indigo,
 } from '@material-ui/core/colors';
-import { getUserName } from '../../../config/utils';
+import { getFullName, getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
@@ -61,7 +61,17 @@ const getRandomColor = () => {
 };
 
 export const OkrCard: React.FC<any> = (props) => {
-	const { getMyTeamDetails, userDetail, currentCycleId, year, showApiMsgs, t, currentUser, updateNudgeTeams } = props;
+	const {
+		getMyTeamDetails,
+		userDetail,
+		currentCycleId,
+		year,
+		showApiMsgs,
+		t,
+		currentUser,
+		updateNudgeTeams,
+		getMyTeamOKRDetails,
+	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({
@@ -103,6 +113,19 @@ export const OkrCard: React.FC<any> = (props) => {
 				setTeamDetails([]);
 			});
 	};
+	const getMyTeamOKR = (teamDetails: any) => {
+		const { teamId } = teamDetails;
+		if (teamId) {
+			setTeamsOKR(teamDetails);
+			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
+				.then((response: any) => {
+					console.log(response);
+				})
+				.catch((error: any) => {
+					console.log(error);
+				});
+		}
+	};
 
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -137,13 +160,13 @@ export const OkrCard: React.FC<any> = (props) => {
 			setTeamsOKR(null);
 		} else {
 			// viewTeams OKR
-			setTeamsOKR(selectedTeamDetails);
+			getMyTeamOKR(selectedTeamDetails);
 		}
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any) => {
 		if (menuName === 'viewOKR') {
 			// viewTeams OKR
-			setTeamsOKR(selectedTeamDetails);
+			getMyTeamOKR(selectedTeamDetails);
 		} else if (menuName === 'nudgeTeam') {
 			setModalProps({
 				open: true,
@@ -193,8 +216,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		const filterData =
 			teamDetails && teamDetails?.length > 0
 				? teamDetails.map((item: any) => {
-						// item?.keyCount > 0 &&
-						if (item.progress === Enums.ONE || item.progress === Enums.TWO) {
+						if (item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO)) {
 							return item;
 						}
 				  })
@@ -268,8 +290,8 @@ export const OkrCard: React.FC<any> = (props) => {
 									avatar={
 										<Avatar
 											style={{
-												backgroundColor: getRandomBackgroundColor(),
-												color: getRandomColor(),
+												backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+												color: team?.teamLogo ? 'transparent' : getRandomColor(),
 											}}
 											src={team?.teamLogo}
 										>
@@ -297,7 +319,10 @@ export const OkrCard: React.FC<any> = (props) => {
 													redirectToPeoplePage(event, team);
 												}}
 											>
-												{team.leaderName}
+												{getFullName({
+													firstName: team?.leaderDetails?.firstName,
+													lastName: team?.leaderDetails?.lastName,
+												})}
 											</Link>
 										</Typography>
 									}
