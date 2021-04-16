@@ -1561,3 +1561,26 @@
 		}
 	}
 }
+.team-list-menu {
+	.MuiPaper-elevation1 {
+		ul {
+			li {
+				padding: 10px !important;
+			}
+		}
+	}
+	.MuiListItemAvatar-root {
+		min-width: auto;
+		.MuiAvatar-root {
+			margin-right: 5px;
+			width: 24px;
+			height: 24px;
+			@include flex;
+			align-items: center;
+			justify-content: center;
+			font-size: $textSize4;
+			line-height: $lineHeightSmall2;
+			font-weight: $fontWeightBold;
+		}
+	}
+}
