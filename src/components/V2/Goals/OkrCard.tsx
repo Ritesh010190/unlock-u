@@ -1,5 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, LinearProgress, Link } from '@material-ui/core';
+import {
+	Box,
+	ClickAwayListener,
+	Grow,
+	LinearProgress,
+	Link,
+	ListItemAvatar,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+} from '@material-ui/core';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
 import CardContent from '@material-ui/core/CardContent';
@@ -71,6 +83,22 @@ export const OkrCard: React.FC<any> = (props) => {
 		module: '',
 		details: { teamId: 0 },
 	});
+	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+	const handleToggle = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		setOpenTeamMenu(anchorEl ? false : true);
+	};
+
+	const handleClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setAnchorEl(null);
+		setOpenTeamMenu(false);
+	};
 
 	useEffect(() => {
 		getTeamDetails();
@@ -201,7 +229,6 @@ export const OkrCard: React.FC<any> = (props) => {
 				: 0;
 		return (filterData && filterData.length) || 0;
 	};
-
 	return (
 		<Fragment>
 			<Box className='okr-tabpanel-actions'>
@@ -214,7 +241,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								handleClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}
 							/>
 						)}
-						{teamDetails && teamDetails?.length > 0 ? (
+						{/* {teamDetails && teamDetails?.length > 0 ? (
 							teamDetails.map((team: any) => (
 								<OKRButton
 									className={`team-btn ${teamsOKR?.teamId === team?.teamId ? 'active' : ''}`}
@@ -224,12 +251,48 @@ export const OkrCard: React.FC<any> = (props) => {
 							))
 						) : (
 							<></>
-						)}
+						)} */}
 					</Box>
 					{teamDetails && teamDetails?.length > 2 && (
-						<Box className='teams-filter-dropdown'>
-							<OKRButton icon={<DownFilledArrow />} />
-						</Box>
+						<Fragment>
+							<Box className='teams-filter-dropdown'>
+								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+							</Box>
+							<Popper
+								className='popper-menu-list team-list-menu'
+								open={openTeamMenu}
+								anchorEl={anchorEl}
+								placement='bottom-end'
+								transition
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<Paper>
+											<ClickAwayListener onClickAway={handleClose}>
+												<MenuList id='menu-list-grow'>
+													{teamDetails.map((team: any) => (
+														<MenuItem>
+															<ListItemAvatar>
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(),
+																		color: getRandomColor(),
+																	}}
+																	src={team?.teamLogo}
+																>
+																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																</Avatar>
+															</ListItemAvatar>
+															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+														</MenuItem>
+													))}
+												</MenuList>
+											</ClickAwayListener>
+										</Paper>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
 					)}
 				</Box>
 				<Box className='nudge-message-box'>
