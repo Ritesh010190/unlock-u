@@ -51,7 +51,9 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 								<MenuList id='menu-list-grow'>
 									{!currentUser && [
 										<MenuItem
-											onClick={() => {
+											onClick={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
 												setAnchorEl(null);
 												setOpenMenu(false);
 												handleMenuAction('viewOKR', team);
@@ -66,7 +68,9 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 									{!isLocked &&
 										!currentUser && [
 											<MenuItem
-												onClick={() => {
+												onClick={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
 													setAnchorEl(null);
 													setOpenMenu(false);
 													handleMenuAction('nudgeTeam', team);
