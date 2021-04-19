@@ -2,7 +2,7 @@ import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, KebabIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import cardLink from '../../../images/cardLink.svg';
 import CircularProgress from '../CircularProgress';
@@ -30,7 +30,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	console.log('okr', okr);
 	return (
 		<React.Fragment>
-			<Box className='relaxedCard'>
+			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
 						<Box className='cardHeader-col1'>
@@ -39,7 +39,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 							<Tooltip title={'Description'} arrow>
 								<Typography variant='h4' className='cardTitle'>
-									{okr?.name}Implement regular usage of OKRs by end of quarter to increase alignment
+									{okr?.name}
 								</Typography>
 							</Tooltip>
 						</Box>
@@ -52,6 +52,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 						</Box>
+					{/*	<Box className='action-message-wrap'>
+							<Box className='action-message'>
+								<InfoIcon />
+								<Typography variant='body2'>Action Required</Typography>
+							</Box>
+
+							
+	                </Box>*/}
 					</Box>
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
