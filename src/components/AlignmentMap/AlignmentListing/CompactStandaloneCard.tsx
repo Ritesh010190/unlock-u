@@ -1,4 +1,4 @@
-import { Box, Button, IconButton,  List,  ListItem,  Tooltip, Typography } from '@material-ui/core';
+import { Box, Button, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { KebabIcon, IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
@@ -6,7 +6,7 @@ import CircularProgress from '../CircularProgress';
 import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 
-export interface CompactStandaloneCardProps { }
+export interface CompactStandaloneCardProps {}
 
 const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 	return (
@@ -27,7 +27,6 @@ const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 							<Box className='okr-after-edit'>
 								<Tooltip title={'Description'} arrow>
 									<Typography variant='h4' className='cardTitle'>
-
 										Increase the % of closed positions from internal recommendations from 10% to 25%
 									</Typography>
 								</Tooltip>
@@ -41,7 +40,7 @@ const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-					 {/*<List className='card-key-result'>
+						{/*<List className='card-key-result'>
 						   <ListItem>
 							   <Typography variant='body2'>
 							      3 Key Results
@@ -64,13 +63,9 @@ const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 								<OKRButton className='button-decline' text={'Decline'} />
 							</Box>
 						</Box>
-
 					</Box>
-
-
 				</Box>
 			</Box>
-
 		</React.Fragment>
 	);
 };

@@ -7,7 +7,7 @@ import cardLink from '../../../images/cardLink.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 
-export interface CompactObjectveCardProps { }
+export interface CompactObjectveCardProps {}
 
 const CompactObjectveCard: React.SFC<CompactObjectveCardProps> = () => {
 	return (
@@ -41,27 +41,18 @@ const CompactObjectveCard: React.SFC<CompactObjectveCardProps> = () => {
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
 					</Box>
-                    <Box className='card-toggle'>
-                       <List className='card-key-result'>
-						   <ListItem>
-							   <Typography variant='body2'>
-							      3 Key Results
-							   </Typography>       
-						   </ListItem>
-						   <ListItem>
-						   <IndividualSmallIcon />  <Typography variant='body2'>
-							    5
-							   </Typography>
-						   </ListItem>
-					   </List>
-						
-						
+					<Box className='card-toggle'>
+						<List className='card-key-result'>
+							<ListItem>
+								<Typography variant='body2'>3 Key Results</Typography>
+							</ListItem>
+							<ListItem>
+								<IndividualSmallIcon /> <Typography variant='body2'>5</Typography>
+							</ListItem>
+						</List>
 					</Box>
-					
-
 				</Box>
 			</Box>
-		
 		</React.Fragment>
 	);
 };
