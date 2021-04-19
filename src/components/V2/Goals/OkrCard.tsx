@@ -38,6 +38,7 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
+import { OkrCardDetails } from './OkrCardDetails';
 
 const getRandomBackgroundColor = () => {
 	const randomIndex = Math.floor(Math.random() * 10);
@@ -357,7 +358,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses?.length > 0 ? (
 					<Box>{`${teamsOKR?.teamName}'s OKR details is in-progress`}</Box>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
-					<Box>No OKR Available</Box>
+					<Box><OkrCardDetails></OkrCardDetails></Box>
 				) : (
 					<Box>Loading...</Box>
 				)
