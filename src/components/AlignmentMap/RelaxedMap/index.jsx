@@ -213,7 +213,7 @@ export default class RelaxedMap extends SampleBase {
 								},
 							}}
 							//Disables all interactions except zoom/pan
-							// tool={DiagramTools.ZoomPan}
+							 tool={DiagramTools.ZoomPan}
 							//Configures automatic layout
 							layout={{
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
