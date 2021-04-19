@@ -13,8 +13,6 @@ import {
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { SearchIcon, ExpandArrowIcon } from '../../../config/svg/CommonSvg';
 
-
-
 export interface NodesProps {
 	id: string;
 	fullname: string;
@@ -40,11 +38,11 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 	const nodeTemplate = (data: any) => {
 		return getUserInfoSection(data);
-	}
+	};
 
 	const nodeChecked = (data: any) => {
 		console.log(data);
-	}
+	};
 
 	const onSearchData = (searchString: any) => {
 		searchNode(searchString);
@@ -78,7 +76,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
 					</Typography>
 				</Box>
-
 			</Box>
 		);
 	};
@@ -102,7 +99,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					{treeNodesData != null && treeNodesData.length > 0 ? (
 						<TreeViewComponent
 							showCheckBox={true}
-							fields={fields} allowEditing allowDragAndDrop
+							fields={fields}
+							allowEditing
+							allowDragAndDrop
 							nodeTemplate={nodeTemplate}
 							nodeChecked={nodeChecked}
 						/>
@@ -112,6 +111,5 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				</div>
 			</Box>
 		</Box>
-
-	)
-}
+	);
+};
