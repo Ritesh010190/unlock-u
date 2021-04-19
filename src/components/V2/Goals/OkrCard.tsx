@@ -95,6 +95,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	});
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -145,12 +146,26 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
 			setTeamsOKR(teamDetails);
+			setTeamsOKRDetails(null);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
-					console.log(response);
+					const { data } = response;
+					if (data && data?.status === Enums.STATUS_SUCCESS && response?.data?.entity) {
+						const { entity } = data;
+						setTeamsOKRDetails(entity);
+					} else {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'error');
+						}
+						setTeamsOKRDetails([]);
+					}
 				})
-				.catch((error: any) => {
-					console.log(error);
+				.catch((_error: any) => {
+					showApiMsgs('There is no Okr for the particular Team.', 'error');
+					setTeamsOKRDetails([]);
 				});
 		}
 	};
@@ -243,14 +258,13 @@ export const OkrCard: React.FC<any> = (props) => {
 	const getAttentionTeamsCount = () => {
 		const filterData =
 			teamDetails && teamDetails?.length > 0
-				? teamDetails.map((item: any) => {
-						if (item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO)) {
-							return item;
-						}
-				  })
+				? teamDetails.filter(
+						(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
+				  )
 				: 0;
 		return (filterData && filterData.length) || 0;
 	};
+
 	return (
 		<Fragment>
 			<Box className='okr-tabpanel-actions'>
@@ -340,7 +354,13 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			{teamsOKR ? (
-				<Box>{`${teamsOKR?.teamName}'s OKR details is in-progress`}</Box>
+				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses?.length > 0 ? (
+					<Box>{`${teamsOKR?.teamName}'s OKR details is in-progress`}</Box>
+				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
+					<Box>No OKR Available</Box>
+				) : (
+					<Box>Loading...</Box>
+				)
 			) : (
 				<Box className='okr-card-main'>
 					{teamDetails && teamDetails?.length > 0 ? (
