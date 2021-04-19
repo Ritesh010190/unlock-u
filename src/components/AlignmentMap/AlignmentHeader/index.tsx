@@ -142,7 +142,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 			<Box className='alignment-tab-panel'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
-					
 					<AlignmentMapSecondaryTabs
 						{...props}
 						tabValue={tabValue}

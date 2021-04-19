@@ -13,15 +13,19 @@ import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
-	const { currentUser, data, handleDateChange,
+	const {
+		currentUser,
+		data,
+		handleDateChange,
 		openCalender,
 		handleKeyboardButtonClick,
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
-		currentCycleEndDate } = props;
+		currentCycleEndDate,
+	} = props;
 	const okr = data.data;
 	console.log('okr', okr);
 	return (
@@ -34,7 +38,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<img src={OKRFlag} />
 							</Box>
 							<Tooltip title={'Description'} arrow>
-								<Typography variant='h4' className='cardTitle'>{okr?.name}Implement regular usage of OKRs by end of quarter to increase alignment</Typography>
+								<Typography variant='h4' className='cardTitle'>
+									{okr?.name}Implement regular usage of OKRs by end of quarter to increase alignment
+								</Typography>
 							</Tooltip>
 						</Box>
 						<Box className='cardHeader-col2'>
@@ -44,11 +50,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					<Box className='card-toggle'>
 						<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
 						<Box className='okr-field-actions'>
-							<OKRButton
-								className='settings-btn'
-								icon={<SettingsIcon />}
-								title={'Attributes'}
-							/>
+							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 						</Box>
 					</Box>
 					<Box className='alignedRow'>
@@ -58,8 +60,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-											(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-										)
+												(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+										  )
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -110,14 +112,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='kr-list'>
-					
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.goalKeyId}`}>
 								<Box className='kr-item-col1'>
 									<img src={krFlag} />
 									<Tooltip arrow placement='top' title={kr?.keyNotes}>
-										<Typography variant='h4' className='kr-details'>{kr?.keyDescription}</Typography>
+										<Typography variant='h4' className='kr-details'>
+											{kr?.keyDescription}
+										</Typography>
 									</Tooltip>
 								</Box>
 								<Box className='kr-item-col2'>
