@@ -2,7 +2,7 @@ import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, InfoIcon, KebabIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import cardLink from '../../../images/cardLink.svg';
 import CircularProgress from '../CircularProgress';
@@ -12,6 +12,8 @@ import { getMonthDate } from '../../../config/utils';
 import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { LeftArrowIcon } from '../../../config/svg/GlobalSvg';
 
 export interface RelaxedCardProps {}
 
@@ -33,15 +35,24 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
+						<IconButton className='connect-icon'>
+							<IndividualSmallIcon />
+						</IconButton>
+						<IconButton className='connect-icon connect-icon-arrow'>
+							<RightArrowIcon />
+						</IconButton>
+
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
 								<img src={OKRFlag} />
 							</Box>
-							<Tooltip title={'Description'} arrow>
-								<Typography variant='h4' className='cardTitle'>
-									{okr?.name}
-								</Typography>
-							</Tooltip>
+							<Box className='okr-after-edit'>
+								<Tooltip title={'Description'} arrow>
+									<Typography variant='h4' className='cardTitle'>
+										{okr?.name}
+									</Typography>
+								</Tooltip>
+							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
@@ -120,6 +131,24 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='kr-list'>
+					<Box className='kr-item'>
+						<IconButton className='connect-icon connect-icon-link'>
+							<LinkIcon />
+						</IconButton>
+						<Box className='kr-item-col1'>
+							<img src={krFlag} />
+							<Tooltip arrow placement='top' title={'d'}>
+								<Typography variant='h4' className='kr-details'>
+									sdsads
+								</Typography>
+							</Tooltip>
+						</Box>
+						<Box className='kr-item-col2'>
+							<Typography className='kr-percentage'>s</Typography>
+
+							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+						</Box>
+					</Box>
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.goalKeyId}`}>
@@ -138,10 +167,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						))}
-				</Box>
-
-				<Box className='connectLink'>
-					<img src={cardLink} />
 				</Box>
 			</Box>
 		</React.Fragment>

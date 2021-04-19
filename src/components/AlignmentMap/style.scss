@@ -178,6 +178,7 @@
 		align-items: top;
 		justify-content: space-between;
 		padding: 0 0 0.875em;
+		position: relative;
 		.cardHeader-col1{
 			@include flex;
 			align-items: top;
@@ -258,25 +259,6 @@
 			}
 		}
 	}
-	.okrType {
-		@include flex;
-		margin: 15px 0 25px 10px;
-		.okrCategory {
-			border-radius: 3px;
-			background-color: $backgroundColor16;
-			color: $backgroundColor17;
-			font-weight: 700;
-			font-size: 0.75em;
-			padding: 2px 10px;
-		}
-		.hoverIcons {
-			display: none;
-			.icons {
-				margin-left: 1.0625em;
-			}
-		}
-	}
-
 	.alignedRow {
 		@include flex;
 		align-items: center;
@@ -324,6 +306,11 @@
 			@include flex;
 			align-items: center;
 			justify-content: space-between;
+			position: relative;
+			.connect-icon.connect-icon-link{
+				left: -2.0625em;
+				top: 0.25em;
+			}
 			.kr-item-col1{
 			   @include flex;
 			    align-items: flex-start;
@@ -361,18 +348,54 @@
 			}
 		}
 	}
-	.connectLink {
+	.connect-icon {
 		position: absolute;
-		top: 0.625em;
-		right: -1.25em;
-	}
-	&:hover {
-		.okrType {
-			.hoverIcons {
-				display: block;
+		top: 0;
+		right: -1.875em;
+		width:24px;
+		height:24px;
+		border-radius: 100%;
+		border: 1.4px solid $color1;
+		background: $backgroundColor1!important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0px;
+		.MuiTouchRipple-root{
+			display: none;
+		}
+		svg{
+			path{
+				fill:$color1;
+				//stroke:#39A3FA;
+			}
+		}
+		&.connect-icon-arrow{
+			right:auto;
+			left:-2.625em;
+			svg{
+				width:11px;
+				transform: rotate(180deg);
+				margin-left: -2px;
+				path{
+					stroke: $color1;
+				}
+			}
+		}
+		&.connect-icon-link{
+			right:auto;
+			left:-2.5em;
+			svg{
+				width:11px;
+				transform: rotate(180deg);
+				margin-left: -2px;
+				path{
+					stroke: $color1;
+				}
 			}
 		}
 	}
+	
 }
 
 .orphan-card{
@@ -384,7 +407,7 @@
 	}
 	.cardHeader {
 		.cardTitle{
-			font-weight: 400;
+			font-weight: $fontWeightReg;
 		}
 	}
 	.card-toggle{
@@ -393,6 +416,9 @@
 	}
 	.alignedRow{
        padding: 0 17px 0 12px;
+	}
+	.connect-icon{
+		right:-2.5em;
 	}
 	&:hover{
 		.action-message-wrap {
@@ -421,7 +447,7 @@
 	}
 	input{
 		padding: 0;
-    width: 4.5em;
+        width: 4.5em;
 	}
 	button {
 		padding: 0;

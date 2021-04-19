@@ -2,7 +2,7 @@ import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import calendarSmall from '../../../images/calendarSmall.svg';
-import { InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import cardLink from '../../images/cardLink.svg';
 import { AddIconSvg, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
@@ -35,16 +35,24 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card orphan-card'>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='cardHeader'>
+						<IconButton className='connect-icon'>
+							<IndividualSmallIcon />
+						</IconButton>
+						<IconButton className='connect-icon connect-icon-link'>
+							<LinkIcon />
+						</IconButton>
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
 								<img src={krFlag} />
 							</Box>
-							<Tooltip title={'Description'} arrow>
-								<Typography variant='h4' className='cardTitle'>
-									{okr?.keyDescription}
-									Increase the % of closed positions from internal recommendations from 10% to 25%
-								</Typography>
-							</Tooltip>
+							<Box className='okr-after-edit'>
+								<Tooltip title={'Description'} arrow>
+									<Typography variant='h4' className='cardTitle'>
+										{okr?.keyDescription}
+										Increase the % of closed positions from internal recommendations from 10% to 25%
+									</Typography>
+								</Tooltip>
+							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
