@@ -11,6 +11,7 @@ import AlignmentImage from '../../../images/alignment-bg.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import RelaxedMap from '../RelaxedMap';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
+import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -150,7 +151,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
 					/>
-					<CompactObjectveCard />
 					<RelaxedMap {...props} tabValue={tabValue} />
 					{/* <AlignmentListing {...props} tabValue={tabValue} tabFilter={tabFilter} /> */}
 				</AlignmentMapTabPanel>

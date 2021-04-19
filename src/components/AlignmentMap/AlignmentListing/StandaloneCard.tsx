@@ -62,7 +62,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 						{/*<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-	</Box>*/}
+	                    </Box>*/}
 						<Box className='action-message-wrap'>
 							<Box className='action-message'>
 								<InfoIcon />
