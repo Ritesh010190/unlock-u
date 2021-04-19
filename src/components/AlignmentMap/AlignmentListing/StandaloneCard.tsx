@@ -51,8 +51,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-					 <OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-					    {/*<Box className='okr-field-actions'>
+						<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+						{/*<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 	</Box>*/}
 						<Box className='action-message-wrap'>
@@ -62,15 +62,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='orphen-action-btn'>
-								<OKRButton
-									className='button-accept'
-									text={'Accept'}
-
-								/>
-								<OKRButton
-									className='button-decline'
-									text={'Decline'}
-								/>
+								<OKRButton className='button-accept' text={'Accept'} />
+								<OKRButton className='button-decline' text={'Decline'} />
 							</Box>
 						</Box>
 					</Box>

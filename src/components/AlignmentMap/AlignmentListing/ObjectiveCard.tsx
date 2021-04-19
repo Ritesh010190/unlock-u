@@ -52,7 +52,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 						</Box>
-					{/*	<Box className='action-message-wrap'>
+						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
 								<InfoIcon />
 								<Typography variant='body2'>Action Required</Typography>
