@@ -26,6 +26,9 @@ import {
 	updateKrProgressValue,
 	becomeContributor,
 	fetchObjectiveList,
+	getMyTeamDetails,
+	updateNudgeTeams,
+	getMyTeamOKRDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 // import MyGoal from '../../components/MyGoal';
@@ -144,6 +147,9 @@ const mapDispatchToProps = (dispatch) =>
 			updateKrProgressValue,
 			becomeContributor,
 			fetchObjectiveList,
+			getMyTeamDetails,
+			updateNudgeTeams,
+			getMyTeamOKRDetails,
 		},
 		dispatch
 	);
