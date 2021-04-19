@@ -35,136 +35,153 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			}
 		}
 		return colorClass;
-	}
+	};
 	return (
 		<Box className='okr-card-main'>
-
 			<Card className='okr-card-data'>
 				<CardHeader
 					avatar={
-						<Avatar aria-label="recipe" className={classes.avatar}>
+						<Avatar aria-label='recipe' className={classes.avatar}>
 							R
 						</Avatar>
 					}
 					action={
-						<IconButton aria-label="settings">
+						<IconButton aria-label='settings'>
 							<MoreVertIcon />
 						</IconButton>
 					}
-					title="Shrimp and Chorizo Paella"
-					subheader="September 14, 2016"
+					title='Shrimp and Chorizo Paella'
+					subheader='September 14, 2016'
 				/>
 				<CardContent>
 					<Box className='obj-progress'>
 						<div className={`progress-main disp-flex `}>
-							<Typography variant='body2' className={`progress-text disp-flex ${getCardColor(progress)}`}>{"0% Progress in last 7 Days"}</Typography>
-							<Typography variant='body2' className="text-percentage disp-flex">{progress + "%"}</Typography>
+							<Typography variant='body2' className={`progress-text disp-flex ${getCardColor(progress)}`}>
+								{'0% Progress in last 7 Days'}
+							</Typography>
+							<Typography variant='body2' className='text-percentage disp-flex'>
+								{progress + '%'}
+							</Typography>
 						</div>
-						<LinearProgress className={`linear-slider ${getCardColor(progress)}`} variant="determinate" value={progress} />
-						<Typography variant='body2'>{ }</Typography>
+						<LinearProgress
+							className={`linear-slider ${getCardColor(progress)}`}
+							variant='determinate'
+							value={progress}
+						/>
+						<Typography variant='body2'>{}</Typography>
 					</Box>
 				</CardContent>
 			</Card>
 
 			<Box className='okr-card-inner'>
-
 				<Card className='okr-card-data okr-card-progress'>
-
 					<CardContent>
 						<Box className='obj-progress'>
-							<Typography variant="h3" component="h2">
+							<Typography variant='h3' component='h2'>
 								02% <br></br> ON TRACK
 							</Typography>
-							<Typography>
-								16%
-							</Typography>
+							<Typography>16%</Typography>
 							<div className='bottom-div'>
 								<div className={`progress-main disp-flex `}>
-									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>{"OKRs"}</Typography>
-									<Typography variant='body2' className="text-percentage disp-flex">{progress}</Typography>
+									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>
+										{'OKRs'}
+									</Typography>
+									<Typography variant='body2' className='text-percentage disp-flex'>
+										{progress}
+									</Typography>
 								</div>
-								<LinearProgress className={`linear-slider ${getCardColor(progress)}`} variant="determinate" value={progress} />
-								<Typography variant='body2'>{ }</Typography>
-
+								<LinearProgress
+									className={`linear-slider ${getCardColor(progress)}`}
+									variant='determinate'
+									value={progress}
+								/>
+								<Typography variant='body2'>{}</Typography>
 							</div>
 						</Box>
 					</CardContent>
 				</Card>
 
 				<Card className='okr-card-data okr-card-progress'>
-
 					<CardContent>
 						<Box className='obj-progress'>
-							<Typography variant="h3" component="h2">
+							<Typography variant='h3' component='h2'>
 								02% ON TRACK
 							</Typography>
-							<Typography>
-								16%
-							</Typography>
+							<Typography>16%</Typography>
 							<div className='bottom-div'>
 								<div className={`progress-main disp-flex `}>
-									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>{"OKRs"}</Typography>
-									<Typography variant='body2' className="text-percentage disp-flex">{progress}</Typography>
+									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>
+										{'OKRs'}
+									</Typography>
+									<Typography variant='body2' className='text-percentage disp-flex'>
+										{progress}
+									</Typography>
 								</div>
-								<LinearProgress className={`linear-slider ${getCardColor(progress)}`} variant="determinate" value={progress} />
-								<Typography variant='body2'>{ }</Typography>
-
+								<LinearProgress
+									className={`linear-slider ${getCardColor(progress)}`}
+									variant='determinate'
+									value={progress}
+								/>
+								<Typography variant='body2'>{}</Typography>
 							</div>
 						</Box>
 					</CardContent>
 				</Card>
 
-				
 				<Card className='okr-card-data okr-card-progress'>
-
 					<CardContent>
 						<Box className='obj-progress'>
-							<Typography variant="h3" component="h2">
+							<Typography variant='h3' component='h2'>
 								02% ON TRACK
 							</Typography>
-							<Typography>
-								16%
-							</Typography>
+							<Typography>16%</Typography>
 							<div className='bottom-div'>
 								<div className={`progress-main disp-flex `}>
-									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>{"OKRs"}</Typography>
-									<Typography variant='body2' className="text-percentage disp-flex">{progress}</Typography>
+									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>
+										{'OKRs'}
+									</Typography>
+									<Typography variant='body2' className='text-percentage disp-flex'>
+										{progress}
+									</Typography>
 								</div>
-								<LinearProgress className={`linear-slider ${getCardColor(progress)}`} variant="determinate" value={progress} />
-								<Typography variant='body2'>{ }</Typography>
-
+								<LinearProgress
+									className={`linear-slider ${getCardColor(progress)}`}
+									variant='determinate'
+									value={progress}
+								/>
+								<Typography variant='body2'>{}</Typography>
 							</div>
 						</Box>
 					</CardContent>
 				</Card>
 
-				
 				<Card className='okr-card-data okr-card-progress'>
-
 					<CardContent>
 						<Box className='obj-progress'>
-							<Typography variant="h4" component="h2">
+							<Typography variant='h4' component='h2'>
 								Not Started
 							</Typography>
-							<Typography>
-								Quickly start to achieve your objective
-							</Typography>
+							<Typography>Quickly start to achieve your objective</Typography>
 							<div className='bottom-div'>
 								<div className={`progress-main disp-flex `}>
-									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>{"OKRs"}</Typography>
-									<Typography variant='body2' className="text-percentage disp-flex">{progress}</Typography>
+									<Typography variant='body2' className={`text-okr disp-flex ${getCardColor(progress)}`}>
+										{'OKRs'}
+									</Typography>
+									<Typography variant='body2' className='text-percentage disp-flex'>
+										{progress}
+									</Typography>
 								</div>
-								<LinearProgress className={`linear-slider ${getCardColor(progress)}`} variant="determinate" value={progress} />
-								<Typography variant='body2'>{ }</Typography>
-
+								<LinearProgress
+									className={`linear-slider ${getCardColor(progress)}`}
+									variant='determinate'
+									value={progress}
+								/>
+								<Typography variant='body2'>{}</Typography>
 							</div>
 						</Box>
 					</CardContent>
 				</Card>
-
-				
 			</Box>
-
 		</Box>
 	);
-}
+};

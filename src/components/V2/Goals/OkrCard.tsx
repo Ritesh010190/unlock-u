@@ -358,7 +358,9 @@ export const OkrCard: React.FC<any> = (props) => {
 				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses?.length > 0 ? (
 					<Box>{`${teamsOKR?.teamName}'s OKR details is in-progress`}</Box>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
-					<Box><OkrCardDetails></OkrCardDetails></Box>
+					<Box>
+						<OkrCardDetails></OkrCardDetails>
+					</Box>
 				) : (
 					<Box>Loading...</Box>
 				)
