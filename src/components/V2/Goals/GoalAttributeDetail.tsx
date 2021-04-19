@@ -31,6 +31,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
 
+import  {TT}  from '../../../components/V2/Goals/TT';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
