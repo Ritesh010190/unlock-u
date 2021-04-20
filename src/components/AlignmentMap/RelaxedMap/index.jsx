@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {
+	Node,
 	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
@@ -93,7 +94,7 @@ export default class RelaxedMap extends SampleBase {
 		this.state = {};
 		template = this.diagramTemplate;
 		const { alignResult } = props;
-		console.log(props.alignResult);
+		console.log(props);
 	}
 	onItemClick(args) {
 		switch (args.item.text) {
@@ -115,11 +116,11 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log('data', data.data);
-		// if (data.data && data.data.objectiveTypeId === 1) {
-		// return <StandaloneCard data={data} />;
-		// }
-		return <ObjectiveCard data={data} />;
+		// console.log('data', this.props, data.data);
+		if (data.data && data.data.objectiveTypeId === 1) {
+			return <StandaloneCard data={data} {...this.props} />;
+		}
+		return <ObjectiveCard data={data} {...this.props} />;
 		// return <div>{data.data.name}</div>;
 	};
 	rendereComplete() {}
@@ -187,13 +188,13 @@ export default class RelaxedMap extends SampleBase {
 						</div>
 					</div>
 				</div>
-				<div className='col-lg-8 control-section'>
+				<div className='col-lg-8 control-section flex'>
 					<div className='content-wrapper' style={{ width: '100%' }}>
 						<DiagramComponent
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
-							height={'800px'}
+							height={'1500px'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'
@@ -214,6 +215,7 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							//Disables all interactions except zoom/pan
 							// tool={DiagramTools.ZoomPan}
+							// tool={DiagramTools.click}
 							//Configures automatic layout
 							layout={{
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
@@ -221,8 +223,8 @@ export default class RelaxedMap extends SampleBase {
 								enableAnimation: true,
 								type: 'ComplexHierarchicalTree',
 								// type: 'HierarchicalTree',
-								// orientation: 'LeftToRight',
-								orientation: 'TopToBottom',
+								orientation: 'LeftToRight',
+								// orientation: 'TopToBottom',
 								horizontalSpacing: 350,
 								verticalSpacing: 150,
 								arrangement: ChildArrangement.Linear,
@@ -238,16 +240,6 @@ export default class RelaxedMap extends SampleBase {
 									}
 								},
 							}}
-							// layout={{
-							// 	type: 'ComplexHierarchicalTree',
-							// 	connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-							// 	horizontalSpacing: 40,
-							// 	verticalSpacing: 40,
-							// 	horizontalAlignment: 'Left',
-							// 	verticalAlignment: 'Top',
-							// 	margin: { left: 0, right: 0, top: 0, bottom: 0 },
-							// 	orientation: 'TopToBottom',
-							// }}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
@@ -256,6 +248,9 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							click={(args) => {
+								onDiagramClick(args);
+							}}
 							//   created={() => {
 							//     //fits the diagram content within the viewport
 							//     diagramInstance.fitToPage();
@@ -263,28 +258,6 @@ export default class RelaxedMap extends SampleBase {
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
-						{/* <div
-							className='col-lg-4'
-							style={{
-								width: '50%',
-								padding: '0px',
-								right: '30px',
-								bottom: '20px',   
-								border: '#eeeeee',
-								borderStyle: 'solid',
-								boxShadow: '0px 2px 2px rgba(0,0,0,0.3)',
-								background: '#f7f7f7',
-								position: 'absolute',
-							}}
-						>
-							<OverviewComponent
-								id='overview'
-								style={{ top: '30px' }}
-								sourceID='diagram'
-								width={'100%'}
-								height={'150px'}
-							/>
-						</div> */}
 					</div>
 				</div>
 
@@ -297,6 +270,7 @@ export default class RelaxedMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	//obj.backgroundColor = obj.data.color;
+	console.log('oooooobbbbbhhhh', Node);
 	obj.style = {
 		fill: 'none',
 		strokeColor: 'none',
@@ -321,10 +295,19 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'lightgray';
 	obj.width = 350;
-	obj.height = 150;
+	obj.height = 200;
 	obj.offsetX = 500;
-	obj.offsetY = 300;
-	// obj.isExpanded = true;
+	obj.offsetY = obj.data.index * 300;
+	// if (obj.data && obj.data.objectiveTypeId === 1) {
+	// 	obj.offsetY = obj.data.index * 120;
+	// } else {
+	// 	obj.offsetY = obj.data.index * 250;
+	// }
+	// obj.pivot = { x: 1, y: 1 };
+	obj.click = () => {
+		console.log('hi--------------------');
+	};
+	obj.isExpanded = false;
 	return obj;
 }
 //sets default value for Connector.
@@ -343,4 +326,8 @@ function connectorDefaults(connector, diagram) {
 	// connector.sourcePoint = { x: -400, y: -500 };
 
 	return connector;
+}
+
+function onDiagramClick(args) {
+	console.log(args);
 }

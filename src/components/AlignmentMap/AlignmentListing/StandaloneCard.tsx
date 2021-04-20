@@ -17,7 +17,8 @@ import { getMonthDate } from '../../../config/utils';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const {
-		okr,
+		// okr,
+		data,
 		isLocked,
 		currentUser,
 		handleDateChange,
@@ -27,7 +28,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		handleKREndOfMonthDateSelection,
 		currentCycleEndDate,
 	} = props;
-
+	const okr = data.data;
 	return (
 		<React.Fragment>
 			<Box className='standaloneCard'>

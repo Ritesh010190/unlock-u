@@ -42,8 +42,8 @@ import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
-import Syncfusion from '../components/AlignmentMap/Syncfusion/';
-import SyncfusionFunc from '../components/AlignmentMap/Syncfusion/FuncComp';
+import Syncfusion from '../components/AlignmentMap/Syncfusion/index';
+import SyncfusionFunc from '../components/AlignmentMap/RelaxedMap/index-1';
 
 export default function AppRoutes(props) {
 	const history = useHistory();

@@ -17,12 +17,16 @@ import DatePicker from '../../Common/DatePicker';
 export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
-	const { currentUser, data, handleDateChange,
+	const {
+		currentUser,
+		data,
+		handleDateChange,
 		openCalender,
 		handleKeyboardButtonClick,
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
-		currentCycleEndDate } = props;
+		currentCycleEndDate,
+	} = props;
 	const okr = data.data;
 	console.log('okr', okr);
 	return (
@@ -100,14 +104,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				</Box>
 
 				<Box className='krList'>
-					{okr.myGoalsDetails &&
-						okr.myGoalsDetails.map((kr: any, index: Number) => (
-							<Box className='item' key={`kr_${kr?.goalKeyId}`}>
+					{okr.okrViewKeyResults &&
+						okr.okrViewKeyResults.map((kr: any, index: Number) => (
+							<Box className='item' key={`kr_${kr?.krId}`}>
 								<img src={krFlag} />
-								<Tooltip arrow placement='top' title={kr?.keyNotes}>
-									<Typography className='details'>{kr?.keyDescription}</Typography>
+								<Tooltip arrow placement='top' title={kr?.krName}>
+									<Typography className='details'>{kr?.krName}</Typography>
 								</Tooltip>
-								<Box className='percentage'>{kr?.score}</Box>
+								<Box className='percentage'>{kr?.krScore}</Box>
 								<IconButton
 									size='small'
 									// className="krOption"
