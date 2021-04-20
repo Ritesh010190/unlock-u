@@ -50,7 +50,7 @@ export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`,
 export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);
 export const getGoalsDetailsAPI = (data) => getRequest(`${MY_GOAL_DETAIL}?${data}`, data);
 
-export const alignmentMapAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);
+export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);
 export const alignmentMapGraphAPI = (data) => getRequest(`${ALIGNMENT_GRAPH_DETAIL}?${data}`, data);
 

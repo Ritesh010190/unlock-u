@@ -29,7 +29,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		currentCycleEndDate,
 	} = props;
 	const okr = data.data;
-	console.log('okr', okr);
+	console.log('okr ==========>', okr);
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
@@ -119,8 +119,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											module='goal'
 										/>
 									</Box>
-									<Typography variant='body2'>Cycle: Q1, 2021</Typography>
-									{/*<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>*/}
+									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>
 
@@ -139,14 +138,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</IconButton>
 								<Box className='kr-item-col1'>
 									<img src={krFlag} />
-									<Tooltip arrow placement='top' title={kr?.keyNotes}>
+									<Tooltip arrow placement='top' title={kr?.krName}>
 										<Typography variant='h4' className='kr-details'>
-											{kr?.keyDescription}
+											{kr?.krName}
 										</Typography>
 									</Tooltip>
 								</Box>
 								<Box className='kr-item-col2'>
-									<Typography className='kr-percentage'>{kr?.score}</Typography>
+									<Typography className='kr-percentage'>{kr?.krScore}</Typography>
 
 									<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 								</Box>
