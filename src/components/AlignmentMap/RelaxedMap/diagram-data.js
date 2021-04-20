@@ -437,4 +437,4 @@ exports.localBindData = [
 			},
 		],
 	},
-	];
+];
