@@ -1,7 +1,7 @@
 @import '../../styles/globalVariable.scss';
 
 .alignment-tab-panel {
-	padding: 0px 3% 0;
+	padding: 0px 0 0;
 	position: -webkit-sticky;
 	position: sticky;
 	top: 9.78em;
@@ -11,7 +11,7 @@
 }
 
 .tabs-secondary {
-	padding: 1em 0 1em;
+	padding: 1em 3% 1em;
 	@include flex;
 	align-items: center;
 	position: -webkit-sticky;
@@ -142,264 +142,332 @@
 			height: calc(100% - 10em);
 		}
 	}
-	
-}
-
-.relaxedCard {
-	max-width: 31.25em;
-	border: 1px solid $backgroundColor13;
-	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 10px $backgroundColor15);
-	background-color: $backgroundColor1;
-	padding: 0.625em;
-	position: relative;
-	* {
-		box-sizing: border-box;
-	}
-
-	.cardHeader {
-		@include flex;
-		align-items: top;
-		padding: 0 0.625em;
-		.cardFlag {
-			min-width: 1.3125em;
-			margin-right: 0.625em;
-		}
-		.kebabIcon {
-			max-width: 20px;
-		}
-		.cardTitle {
-			margin-right: 15px;
-			flex: 1;
-		}
-	}
-	.okrType {
-		@include flex;
-		margin: 15px 0 25px 10px;
-		.okrCategory {
-			border-radius: 3px;
-			background-color: $backgroundColor16;
-			color: $backgroundColor17;
-			font-weight: 700;
-			font-size: 0.75em;
-			padding: 2px 10px;
-		}
-		.hoverIcons {
-			display: none;
-			.icons {
-				margin-left: 1.0625em;
+	.diagram-control-pane{
+		.control-panel{
+			padding: 0 3%;
+			.e-hscroll-content{
+				justify-content: flex-end;
 			}
-		}
-	}
-
-	.alignedRow {
-		@include flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 0.625em;
-		.usersAligned {
-			@include flex;
-			align-items: center;
-		}
-	}
-
-	.cycleProgress {
-		@include flex;
-		align-items: center;
-	}
-
-	.quaterCycle {
-		@include flex;
-		flex-direction: column;
-		margin-right: 1.125em;
-		.dateBox {
-			@include flex;
-			justify-content: space-between;
-			align-items: center;
-			font-size: 1em;
-		}
-		.cycle {
-			flex: 1;
-			font-size: 0.75em;
-			color: $color9;
-		}
-	}
-	.progressChart {
-		max-width: 3.625em;
-	}
-	.krList {
-		@include flex;
-		flex-direction: column;
-		margin-top: 1.25em;
-		.item {
-			margin-top: 5px;
-			background: #f1f3f4;
-			border: 1px solid #cde4ef;
-			border-radius: 6px;
-			padding: 5px 8px;
-			@include flex;
-			align-items: center;
-			.details {
-				flex: 1;
-				overflow: hidden;
-				white-space: pre;
-				text-overflow: ellipsis;
-				margin-left: 6px;
-				font-size: 0.875em;
-			}
-			.percentage {
-				background: #ffffff;
-				opacity: 0.5;
-				border: 1px solid rgba(98, 98, 98, 0.3);
-				box-sizing: border-box;
-				border-radius: 6px;
-				color: #ff9401;
-				font-weight: 700;
-				padding: 3px 8px;
-				margin: 0 0.3125em;
-			}
-			.krOption {
-				// max-width: 20px;
-			}
-		}
-	}
-	.connectLink {
-		position: absolute;
-		top: 0.625em;
-		right: -1.25em;
-	}
-	&:hover {
-		.okrType {
-			.hoverIcons {
-				display: block;
-			}
-		}
-	}
-}
-
-.standaloneCard {
-	background-color: $backgroundColor1;
-	border: 1px solid $backgroundColor13;
-	@include box-shadow(0px 0px 10px $backgroundColor15);
-	@include border-radius(0.375em);
-	padding: 0.625em;
-	max-width: 31.25em;
-	.wrapper-grey {
-		background-color: $backgroundColor9;
-		@include border-radius(6px);
-		border: 1px solid $backgroundColor12;
-		padding: 6px 7px;
-		.cardHeader {
-			@include flex;
-			align-items: top;
-			justify-content: space-between;
-			margin-bottom: $textSize2;
-			.cardFlag {
-				min-width: 1.3125em;
-				margin-right: 0.625em;
-			}
-			.okrTitle {
-				flex: 1;
-			}
-		}
-		.actionKeyResult {
-			@include flex;
-			align-items: top;
-			padding-left: 1.25em;
-			.keyRes {
-				background-color: #e3e5e5;
-				@include flex;
-				padding: 0px 5px 0px 10px;
-				color: $color9;
-				font-size: $textSize2;
-				font-weight: 700;
-				margin-right: 5px;
-				@include border-radius(0.375em);
-				@include align-items-center;
-				img {
-					margin-right: 0.3125em;
-					max-height: 0.6875em;
-				}
-			}
-			.actions {
-				opacity: 1;
-				visibility: visible;
-				@include transition;
-				color: $color9;
-				font-size: $textSize2;
-				font-weight: 700;
-				margin-right: 0.3125em;
-				@include align-items-center;
-				img {
-					margin-right: 0.3125em;
-					max-width: 1em;
-				}
-			}
-			.okrActionsBtn {
-				opacity: 0;
-				visibility: hidden;
-				@include transition;
-				.btn {
-					margin-right: 0.3125em;
-					&:hover {
-						@include box-shadow(0px 0px 0 #000);
-						background-color: transparent;
+			.e-toolbar-item{
+				button{
+					background: $backgroundColor1;
+					width: 20px!important;
+					height: 20px;
+					border: 1.4px solid rgba(161, 171, 185, 0.5);
+					border-radius: 32px;
+					padding:0px;
+					text-align: center;
+					margin-right: 10px;
+					.e-tbar-btn-text{
+						text-indent: -9999px;
+						display: block;
+						width: 100%;
+						margin:0;
+					}
+					&[aria-label="Zoom In"]{
+						.e-tbar-btn-text{
+                           background: url(../../images/plus-icon.svg) no-repeat center center;
+						   
+						}
+					}
+					&[aria-label="Zoom Out"]{
+						.e-tbar-btn-text{
+                           background: url(../../images/minus-icon.svg) no-repeat center center;
+						   
+						}
+					}	
+					&[aria-label="Reset"]{
+						.e-tbar-btn-text{
+                           background: url(../../images/minus-icon.svg) no-repeat center center;
+						   
+						}
 					}
 				}
 			}
 		}
-		.alignedRow {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			padding: 0 1.25em;
-			margin-top: 0.9375em;
-			.usersAligned {
-				display: flex;
-				align-items: center;
-			}
-			.cycleProgress {
-				display: flex;
-				align-items: center;
-				.progressChart {
-					max-width: 3.625em;
-				}
-			}
+	}
+}
 
-			.quaterCycle {
-				display: flex;
-				flex-direction: column;
-				margin-right: 1.125em;
-				.dateBox {
-					display: flex;
-					justify-content: space-between;
-					align-items: center;
-					font-size: 1em;
+.alignment-card {
+	max-width: 31.25em;
+	border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 0px 5px $backgroundColor15);
+	background-color: $backgroundColor1;
+	padding: 0.625em;
+	position: relative;
+	min-width: 31.25em;
+	&:hover{	
+	   @include box-shadow(0px 10px 30px $color3Light3);
+		.card-toggle{
+			.okr-field-actions{
+				opacity: 1;
+			}
+		}
+		
+	}
+	* {
+		box-sizing: border-box;
+	}
+	.objective-section{
+		padding: 0.3125em 0px 0 0.625em;
+	}
+	.cardHeader {
+		@include flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		padding: 0 0 0.875em;
+		.cardHeader-col1{
+			@include flex;
+			align-items: flex-start;
+			padding-right: 1.625em;
+			.cardFlag {
+				min-width: 1.3125em;
+				margin-right: 0.625em;
+			}
+			.cardTitle{
+				overflow: hidden;
+				text-overflow: ellipsis;
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+			}
+		}
+		.kebab-icon{
+			margin-top: -0.125em;
+			margin-right: -0.125em;
+		}	
+	}
+	.card-toggle{
+		@include flex;
+		align-items: center;
+		margin-bottom: 1.25em;
+		.okr-field-actions{
+	    opacity: 0;		
+		position: relative;
+		@include flex;
+		align-items: center;
+		@include transition;
+		margin-left: 1em;
+		button {
+			padding: 0;
+			min-width: auto;
+			@include animation(fade-in 1.1s);
+			margin-right: 1em;
+			svg {
+				width: 1em;
+				height: 1em;
+				path {
+					fill: $color1;
 				}
-				.cycle {
-					flex: 1;
-					font-size: 0.75em;
-					color: #626262;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background-color: transparent;
+			}
+			
+		}
+		
+		}
+		.orphen-action-btn {
+			@include flex;
+			align-items: center;
+			position: absolute;
+			top: -0.1875em;
+			left: 0.3125em;
+			background: $backgroundColor9;
+			opacity: 0;
+			@include transition-value(all ease-in-out 0.6s);
+			@include border-radius(1em);
+			.MuiButton-root {
+				margin-right: 0.25em;
+			}
+		}
+		.action-message-wrap{
+			position: relative;
+			.action-message {
+				@include flex;
+				align-items: center;
+				margin-left: 0.3125em;
+				.MuiTypography-body2 {
+					margin-left: 0.3125em;
 				}
 			}
 		}
 	}
-	&:hover {
-		.wrapper-grey {
-			.actionKeyResult {
-				.actions {
-					opacity: 0;
-					visibility: hidden;
-					display: none;
+	.alignedRow {
+		@include flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 1.5625em 0 0;
+		.usersAligned {
+			@include flex;
+			align-items: center;
+			padding-right: 1.25em;
+		}
+		.cycleProgress {
+			@include flex;
+			align-items: center;
+		}
+	
+		.quaterCycle {
+			@include flex;
+			flex-direction: column;
+			margin-right: 1.125em;
+					
+		}
+		
+	}
+	.progressChart {
+		max-width: 3.625em;
+		.CircularProgressbar{
+			.CircularProgressbar-text{
+				font-size: 1.25em!important;
+				font-weight:bold;
+			}
+		}
+	}
+	
+	
+	.kr-list {
+		@include flex;
+		flex-direction: column;
+		margin-top: 1em;
+		.kr-item {
+			margin-top: 5px;
+			background: $backgroundColor9;
+			border: 1px solid $backgroundColor12;
+			@include border-radius(6px);
+			padding: 3px 0px 3px 8px;
+			@include flex;
+			align-items: center;
+			justify-content: space-between;
+			position: relative;
+			.connect-icon.connect-icon-link{
+				left: -2.0625em;
+				top: 0.25em;
+			}
+			.kr-item-col1{
+			   @include flex;
+			    align-items: flex-start;
+				padding-right: 1.25em;
+				.kr-details {
+					overflow: hidden;
+					text-overflow: ellipsis;
+					display: -webkit-box;
+					-webkit-line-clamp: 1;
+					-webkit-box-orient: vertical;
+					padding-left: 0.4375em;
+					font-weight: normal;
 				}
-				.okrActionsBtn {
-					opacity: 1;
-					visibility: visible;
+			}
+			.kr-item-col2{
+				@include flex;
+			    align-items: center;
+				.kr-percentage {
+					min-width: 3.1875em;
+					background: #f8f9fa;
+					border: 1px solid #e1e1e2;
+					box-sizing: border-box;
+					@include border-radius(6px);
+					color: $backgroundColor7;
+					font-weight: 700;
+					padding: 0.125em 0.4375em;
+					margin: 0 0.3125em;
 				}
+				.kebab-icon{
+					padding: 0;
+					width: 20px;
+                    height: 20px;  
+					margin:0px;
+				}
+			}
+		}
+	}
+	.connect-icon {
+		position: absolute;
+		top: 1em;
+		right: -1.25em;
+		width:24px;
+		height:24px;
+		border-radius: 100%;
+		border: 1.4px solid $color1;
+		background: $backgroundColor1!important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0px;
+		.MuiTouchRipple-root{
+			display: none;
+		}
+		svg{
+			path{
+				fill:$color1;
+				//stroke:#39A3FA;
+			}
+		}
+		&.connect-icon-arrow{
+			right:auto;
+			left:-1.375em;
+			svg{
+				width:11px;
+				transform: rotate(180deg);
+				margin-left: -2px;
+				path{
+					stroke: $color1;
+				}
+			}
+		}
+		&.connect-icon-link{
+			right:auto;
+			left:-1.375em;
+			svg{
+				width:11px;
+				transform: rotate(180deg);
+				margin-left: -2px;
+				path{
+					stroke: $color1;
+				}
+			}
+		}
+	}
+	
+}
+
+.orphan-card{
+	.wrapper-grey{
+		background-color: $backgroundColor9;
+		@include border-radius(6px);
+		border: 1px solid $backgroundColor12;
+		padding: 0.375em 0.4375em;
+	}
+	.cardHeader {
+		.cardTitle{
+			font-weight: $fontWeightReg;
+		}
+	}
+	.card-toggle{
+		margin-bottom: 1.0625em;
+        padding-left: 0.75em;
+	}
+	.alignedRow{
+       padding: 0 1.0625em 0 0.75em;
+	}
+	&:hover{
+		.action-message-wrap {
+			.orphen-action-btn {
+				opacity: 1;
+			}
+			.action-message {
+				opacity: 0;
+				@include transition;
 			}
 		}
 	}
 }
+
 .date-settings.alignment-date-settings{
 	.calender-date{
 		.MuiTextField-root{
@@ -414,7 +482,7 @@
 	}
 	input{
 		padding: 0;
-    width: 4.5em;
+        width: 4.5em;
 	}
 	button {
 		padding: 0;
@@ -424,176 +492,91 @@
 		}
 	}
 }
-
-.compactObject {
-	background-color: $backgroundColor1;
-	border: 1px solid $backgroundColor13;
-	@include box-shadow(0px 0px 10px $backgroundColor15);
-	@include border-radius(0.375em);
-	padding-top: 1.1875em;
-	padding-bottom: 0.625em;
-	padding-left: 1.25em;
-	padding-right: 0.75em;
-	max-width: 31.25em;
-	margin-bottom: 00.625em;
-	position: relative;
-	.cardHeader {
-		@include flex;
-		align-items: top;
-		// padding: 0 0.625em;
-		.cardFlag {
-			min-width: 1.3125em;
-			margin-right: 0.625em;
+.compact-view{
+	.progressChart {
+		min-width: 3.625em;
+		max-width: 3.625em;
+		// flex: 1;
+		margin-top: 0.375em;
+	}
+	.cardHeader{
+		padding:0;
+		.cardHeader-col1 {
+			.cardFlag{
+				margin-right: 0.875em;
+			}
 		}
-		.progressChart {
-			min-width: 3.625em;
-			max-width: 3.625em;
-			// flex: 1;
-			margin-top: 0.625em;
+		.cardHeader-col2{
+          @include flex;
 		}
-		// .kebabIcon {
-		// 	max-width: 20px;
-		// }
-		.cardTitle {
-			margin-right: 0.625px;
-			font-size: 1em;
-			font-weight: 500;
-			flex: 1;
+		.kebab-icon{
+			margin-top: -0.25em;
 		}
 	}
-	.keyResults {
-		padding-left: 0.75rem;
+	.objective-section{
+      padding: 0.5em 0px 0 0.5em;
+	}
+	.card-toggle{
+		margin:-0.6875em 0 0.5em 0;
+	}
+	.card-key-result{
+		padding: 0;
 		@include flex;
-		font-size: 12px;
-		font-weight: 700;
-		margin-top: -13px;
-		color: $color9;
-		.contributors {
+		align-items: flex-start;
+		width:35%;
+		.MuiListItem-root{
+			padding: 0;
+			@include flex;
+		    align-items: center;
+			padding-right: 0.6875em;
 			position: relative;
-			@include flex;
-			margin-left: 0.625em;
-			padding-left: 0.625em;
-			svg {
-				max-height: 14px;
+			white-space: nowrap;
+			margin-right: 0.4375em;
+			.MuiTypography-body2{
+				letter-spacing: 0.3px;
 			}
-			&:before {
+			&::after{
 				content: '';
-				width: 5px;
-				height: 5px;
-				background-color: $color2;
+				width: 0.3125em;
+				height: 0.3125em;
+				background: #A1ABB9;
+				border-radius: 50%;
+				margin-left: 0.5625em;
+				margin-top: -0.15625em;
 				position: absolute;
-				left: 0;
-				top: 0.625em;
-				@include border-radius(0.375em);
-			}
-		}
-	}
-	.connectLink {
-		position: absolute;
-		top: 0.625em;
-		right: -1.25em;
-	}
-}
+				right: 0;
+				top: 50%;
 
-.compactStandaloneCard {
-	background-color: $backgroundColor1;
-	border: 1px solid $backgroundColor13;
-	@include box-shadow(0px 0px 10px $backgroundColor15);
-	@include border-radius(0.375em);
-	padding: 0.625em;
-	max-width: 31.25em;
-	margin-bottom: 00.625em;
-	position: relative;
-	.cardWrapper {
-		background: #f1f3f4;
-		border: 1px solid #cde4ef;
-		padding: 7px;
-		@include border-radius(6px);
-		.cardHeader {
-			@include flex;
-			align-items: top;
-			// padding: 0 0.625em;
-			.cardFlag {
-				min-width: 1.3125em;
-				margin-right: 0.625em;
 			}
-			.progressChart {
-				min-width: 3.625em;
-				max-width: 3.625em;
-				// flex: 1;
-				margin-top: 0.625em;
-			}
-			// .kebabIcon {
-			// 	max-width: 20px;
-			// }
-			.cardTitle {
-				margin-right: 0.625px;
-				font-size: 1em;
-				font-weight: 500;
-				flex: 1;
-			}
-		}
-
-		.actionKeyResult {
-			@include flex;
-			align-items: top;
-			padding-left: 1.25em;
-			.keyRes {
-				background-color: #e3e5e5;
-				@include flex;
-				padding: 0px 5px 0px 10px;
-				color: $color9;
-				font-size: $textSize2;
-				font-weight: 700;
-				margin-right: 5px;
-				@include border-radius(0.375em);
-				@include align-items-center;
-				img {
-					margin-right: 0.3125em;
-					max-height: 0.6875em;
-				}
-			}
-			.actions {
-				opacity: 1;
-				visibility: visible;
-				@include transition;
-				color: $color9;
-				font-size: $textSize2;
-				font-weight: 700;
-				margin-right: 0.3125em;
-				@include align-items-center;
-				img {
-					margin-right: 0.3125em;
-					max-width: 1em;
-				}
-			}
-			.okrActionsBtn {
-				opacity: 0;
-				visibility: hidden;
-				@include transition;
-				.btn {
-					margin-right: 0.3125em;
-					&:hover {
-						@include box-shadow(0px 0px 0 #000);
-						background-color: transparent;
-					}
-				}
-			}
-		}
-	}
-	&:hover {
-		.cardWrapper {
-			.actionKeyResult {
-				.actions {
-					opacity: 0;
-					visibility: hidden;
+			&:last-child{
+				&::after{
 					display: none;
 				}
-				.okrActionsBtn {
+			}
+			svg{
+				margin-right: 2px;
+			}
+		}
+	}
+	
+	&.compact-view-orphan{
+		.objective-section{			
+		background: #f1f3f4;
+		border: 1px solid #cde4ef;
+		padding: 0.4375em 0px 0.4375em 0.4375em;
+		@include border-radius(6px);
+		}
+		&:hover{
+			.action-message-wrap {
+				.orphen-action-btn {
 					opacity: 1;
-					visibility: visible;
+				}
+				.action-message {
+					opacity: 0;
+					@include transition;
 				}
 			}
 		}
 	}
 }
+

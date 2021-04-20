@@ -1,43 +1,67 @@
-import { Box, Button, IconButton, Typography } from '@material-ui/core';
+import { Box, Button, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, ProfileIcon, KrIcon } from '../../../config/svg/CommonSvg';
-import OKRFlag from '../../../images/okrFlag.svg';
-import cardLink from '../../../images/cardLink.svg';
+import { KebabIcon, IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../CircularProgress';
 import settingIcon from '../../../images/settingIcon.svg';
-import infoIcon from '../../../images/infoIcon.svg';
+import { OKRButton } from '../../Common/OKRButton';
 
 export interface CompactStandaloneCardProps {}
 
 const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 	return (
 		<React.Fragment>
-			<Box className='compactStandaloneCard'>
-				<Box className='cardWrapper'>
+			<Box className='alignment-card compact-view compact-view-orphan'>
+				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<Box className='cardFlag'>
-							<KrIcon />
+						<IconButton className='connect-icon'>
+							<IndividualSmallIcon />
+						</IconButton>
+						<IconButton className='connect-icon connect-icon-link'>
+							<LinkIcon />
+						</IconButton>
+						<Box className='cardHeader-col1'>
+							<Box className='cardFlag'>
+								<img src={krFlag} />
+							</Box>
+							<Box className='okr-after-edit'>
+								<Tooltip title={'Description'} arrow>
+									<Typography variant='h4' className='cardTitle'>
+										Increase the % of closed positions from internal recommendations from 10% to 25%
+									</Typography>
+								</Tooltip>
+							</Box>
 						</Box>
-						<Typography className='cardTitle'>
-							Implement regular usage of OKRs by end of quarter to increase alignment
-						</Typography>
-						<Box className='progressChart'>
-							<CircularProgress percentage={25} />
-						</Box>
-						<Box>
-							<IconButton size='small' aria-haspopup='true' className='kebabIcon'>
-								<KebabIcon />
-							</IconButton>
+						<Box className='cardHeader-col2'>
+							<Box className='progressChart'>
+								<CircularProgress percentage={25} />
+							</Box>
+							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
 					</Box>
-					<Box className='actionKeyResult'>
-						<Box className='actions'>
-							<img src={infoIcon} /> Action Required
-						</Box>
+					<Box className='card-toggle'>
+						{/*<List className='card-key-result'>
+						   <ListItem>
+							   <Typography variant='body2'>
+							      3 Key Results
+							   </Typography>       
+						   </ListItem>
+						   <ListItem>
+						   <IndividualSmallIcon />  <Typography variant='body2'>
+							    5
+							   </Typography>
+						   </ListItem>
+	                  </List>*/}
+						<Box className='action-message-wrap'>
+							<Box className='action-message'>
+								<InfoIcon />
+								<Typography variant='body2'>Action Required</Typography>
+							</Box>
 
-						<Box className='okrActionsBtn'>
-							<Button className='btn button-accept'>Accept</Button>
-							<Button className='btn button-decline'>Decline</Button>
+							<Box className='orphen-action-btn'>
+								<OKRButton className='button-accept' text={'Accept'} />
+								<OKRButton className='button-decline' text={'Decline'} />
+							</Box>
 						</Box>
 					</Box>
 				</Box>

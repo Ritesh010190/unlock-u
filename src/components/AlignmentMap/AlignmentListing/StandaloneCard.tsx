@@ -2,7 +2,7 @@ import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import calendarSmall from '../../../images/calendarSmall.svg';
-import { KebabIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import cardLink from '../../images/cardLink.svg';
 import { AddIconSvg, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
@@ -14,6 +14,8 @@ import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import DatePicker from '../../Common/DatePicker';
 import { getMonthDate } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
+import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const {
@@ -31,41 +33,56 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	const okr = data.data;
 	return (
 		<React.Fragment>
-			<Box className='standaloneCard'>
-				<Box className='wrapper-grey'>
+			<Box className='alignment-card orphan-card'>
+				<Box className='objective-section wrapper-grey'>
 					<Box className='cardHeader'>
-						<Box className='cardFlag'>
-							<img src={krFlag} />
+						<IconButton className='connect-icon'>
+							<IndividualSmallIcon />
+						</IconButton>
+						<IconButton className='connect-icon connect-icon-link'>
+							<LinkIcon />
+						</IconButton>
+						<Box className='cardHeader-col1'>
+							<Box className='cardFlag'>
+								<img src={krFlag} />
+							</Box>
+							<Box className='okr-after-edit'>
+								<Tooltip title={'Description'} arrow>
+									<Typography variant='h4' className='cardTitle'>
+										{okr?.keyDescription}
+										Increase the % of closed positions from internal recommendations from 10% to 25%
+									</Typography>
+								</Tooltip>
+							</Box>
 						</Box>
-						<Box className='okrTitle'>
-							<Typography>{okr?.keyDescription}</Typography>
+						<Box className='cardHeader-col2'>
+							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
-						<Box>
-							<IconButton size='small' aria-haspopup='true' className='kebabIcon'>
-								<KebabIcon />
-							</IconButton>
+					</Box>
+					<Box className='card-toggle'>
+						<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+						{/*<Box className='okr-field-actions'>
+							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+	                    </Box>*/}
+						<Box className='action-message-wrap'>
+							<Box className='action-message'>
+								<InfoIcon />
+								<Typography variant='body2'>Action Required</Typography>
+							</Box>
+
+							<Box className='orphen-action-btn'>
+								<OKRButton className='button-accept' text={'Accept'} />
+								<OKRButton className='button-decline' text={'Decline'} />
+							</Box>
 						</Box>
 					</Box>
 
-					{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
-						<Box className='actionKeyResult'>
-							<Box className='keyRes'>
-								<img src={settingIcon} /> Key Result
-							</Box>
-
-							<Box className='actions'>
-								<img src={infoIcon} /> Action Required
-							</Box>
-
-							<Box className='okrActionsBtn'>
-								<Button className='btn button-accept'>Accept</Button>
-								<Button className='btn button-decline'>Decline</Button>
-							</Box>
-						</Box>
-					)}
+					{/*okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
+						
+					)*/}
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
-							<UserAvatarGroup
+							{/*	<UserAvatarGroup
 								{...props}
 								contributorDetails={
 									okr.contributors && okr.contributors.length
@@ -88,7 +105,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
-							/>
+							/>*/}
 						</Box>
 
 						<Box className='cycleProgress'>
@@ -116,7 +133,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											module='goal'
 										/>
 									</Box>
-									<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+									{/*<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>*/}
 								</Box>
 							</Box>
 
