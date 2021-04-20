@@ -166,21 +166,21 @@ export default class RelaxedMap extends SampleBase {
 										type: 'Button',
 										tooltipText: 'ZoomIn',
 										text: 'Zoom In',
-										prefixIcon: 'e-diagram-icons e-diagram-zoomin',
+										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
-										prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
 										text: 'Reset',
-										prefixIcon: 'e-diagram-icons e-diagram-reset',
+										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
 								]}
 							/>
@@ -223,7 +223,7 @@ export default class RelaxedMap extends SampleBase {
 								// type: 'HierarchicalTree',
 								// orientation: 'LeftToRight',
 								orientation: 'TopToBottom',
-								horizontalSpacing: 350,
+								horizontalSpacing: 500,
 								verticalSpacing: 150,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
@@ -320,8 +320,8 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.shape = 'Plus';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'lightgray';
-	obj.width = 350;
-	obj.height = 150;
+	obj.width = 500;
+	obj.height = 180;
 	obj.offsetX = 500;
 	obj.offsetY = 300;
 	// obj.isExpanded = true;
