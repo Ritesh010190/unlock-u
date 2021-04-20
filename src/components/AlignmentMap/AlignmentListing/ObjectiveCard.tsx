@@ -130,8 +130,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='kr-list'>
-					{okr.myGoalsDetails &&
-						okr.myGoalsDetails.map((kr: any, index: Number) => (
+					{okr.okrViewKeyResults &&
+						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.goalKeyId}`}>
 								<IconButton className='connect-icon connect-icon-link'>
 									<LinkIcon />

@@ -18,7 +18,7 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 // import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData, localBindData2 } from './diagram-data-2';
+import { localBindData } from './diagram-data-2';
 // import FullCard from './FullCard';
 // import StandaloneCard from './StandaloneCard';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
@@ -97,7 +97,7 @@ export default class RelaxedMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 		const { alignResult } = props;
-		console.log(props);
+		console.log('localBindData', localBindData);
 	}
 	onItemClick(args) {
 		switch (args.item.text) {
@@ -119,12 +119,10 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log('data', this.props, data.data);
-		if (data.data && data.data.objectiveTypeId === 1) {
+		if (data.data && data.data.objectiveType === 2) {
 			return <StandaloneCard data={data} {...this.props} />;
 		}
 		return <ObjectiveCard data={data} {...this.props} />;
-		// return <div>{data.data.name}</div>;
 	};
 	rendereComplete() {}
 	RenameCard = (data) => {
@@ -203,80 +201,14 @@ export default class RelaxedMap extends SampleBase {
 							<DiagramComponent
 								id='diagram'
 								ref={(diagram) => (diagramInstance = diagram)}
-								width={'50%'}
-								height={'200px'}
+								width={'100%'}
+								height={'1500px'}
 								snapSettings={{ constraints: SnapConstraints.None }}
 								nodeTemplate={template}
 								// backgroundColor='#6BA5D7'
 								//configures data source settings
 								dataSourceSettings={{
-									id: 'Id',
-									parentId: 'Manager',
-									dataSource: new DataManager(localBindData),
-									// dataSource: new DataManager(alignResult.myGoalOkrResponses),
-									doBinding: (nodeModel, data, diagram) => {
-										nodeModel.nodeTemplate = template.bind(data);
-										nodeModel.template = template;
-										nodeModel.style = { boder: '1px solid #000000' };
-										nodeModel.shape = {
-											type: 'HTML',
-										};
-									},
-								}}
-								//Disables all interactions except zoom/pan
-								tool={DiagramTools.ZoomPan}
-								//Configures automatic layout
-								layout={{
-									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-									enableAnimation: true,
-									type: 'ComplexHierarchicalTree',
-									// type: 'HierarchicalTree',
-									orientation: 'LeftToRight',
-									// orientation: 'TopToBottom',
-									horizontalSpacing: 350,
-									verticalSpacing: 150,
-									arrangement: ChildArrangement.Linear,
-									// arrangement: ChildArrangement.NonLinear,
-									getLayoutInfo: (node, options) => {
-										/* tslint:disable:no-string-literal */
-										if (node.data['TextToShow'] === 'General Manager') {
-											options.assistants.push(options.children[0]);
-											options.children.splice(0, 1);
-										}
-										if (!options.hasSubTree) {
-											options.type = 'Right';
-										}
-									},
-								}}
-								//Defines the default node and connector properties
-								getNodeDefaults={(obj, diagram) => {
-									/* tslint:disable:no-string-literal */
-									return nodeDefaults(obj, diagram);
-								}}
-								getConnectorDefaults={(connector, diagram) => {
-									return connectorDefaults(connector, diagram);
-								}}
-								//   created={() => {
-								//     //fits the diagram content within the viewport
-								//     diagramInstance.fitToPage();
-								//   }}
-							>
-								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
-							</DiagramComponent>
-						</div>
-						<div className='second-comp'>
-							<DiagramComponent
-								id='diagram-1'
-								ref={(diagram) => (diagramInstance = diagram)}
-								width={'50%'}
-								height={'200px'}
-								snapSettings={{ constraints: SnapConstraints.None }}
-								nodeTemplate={template}
-								// backgroundColor='#6BA5D7'
-								//configures data source settings
-								dataSourceSettings={{
-									id: 'Id',
+									id: 'objectiveId',
 									parentId: 'Manager',
 									dataSource: new DataManager(localBindData),
 									// dataSource: new DataManager(alignResult.myGoalOkrResponses),
@@ -353,8 +285,8 @@ function nodeDefaults(obj, diagram) {
 		borderCorner: '1px solid #000000',
 	};
 	obj.expandIcon = {
-		height: 10,
-		width: 10,
+		height: 24,
+		width: 24,
 		shape: 'Minus',
 		fill: 'lightgray',
 		offset: { x: 0.5, y: 1 },
@@ -364,13 +296,13 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.offset = { x: 0.5, y: 1 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.height = 10;
-	obj.collapseIcon.width = 10;
+	obj.collapseIcon.height = 24;
+	obj.collapseIcon.width = 24;
 	obj.collapseIcon.shape = 'Plus';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'lightgray';
-	obj.width = 350;
-	obj.height = 200;
+	obj.width = 500;
+	obj.height = 180;
 	obj.offsetX = 500;
 	// obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveTypeId === 1) {

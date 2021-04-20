@@ -88,7 +88,7 @@ export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 export const MY_GOAL_DETAIL = `${OkrManagement}/Dashboard/GetGoalDetail`;
 
 /** ---------- alignment --------------- */
-export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/UserOkrView`;
+export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/AllLevelOkrViewResponse`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 export const ALIGNMENT_GRAPH_DETAIL = `${OkrManagement}/Alignment/AlignmentGoalMapGraph`;

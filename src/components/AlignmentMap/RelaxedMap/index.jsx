@@ -114,7 +114,6 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log('data =======>', data);
 		if (data.data && data.data.objectiveType === 2) {
 			return <StandaloneCard data={data} {...this.props} />;
 		}
@@ -205,7 +204,7 @@ export default class RelaxedMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'Id',
+								id: 'objectiveId',
 								parentId: 'Manager',
 								// dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(dataResult),

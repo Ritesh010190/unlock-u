@@ -64,17 +64,19 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						{/*<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 	                    </Box>*/}
-						<Box className='action-message-wrap'>
-							<Box className='action-message'>
-								<InfoIcon />
-								<Typography variant='body2'>Action Required</Typography>
-							</Box>
+						{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+							<Box className='action-message-wrap'>
+								<Box className='action-message'>
+									<InfoIcon />
+									<Typography variant='body2'>Action Required</Typography>
+								</Box>
 
-							<Box className='orphen-action-btn'>
-								<OKRButton className='button-accept' text={'Accept'} />
-								<OKRButton className='button-decline' text={'Decline'} />
+								<Box className='orphen-action-btn'>
+									<OKRButton className='button-accept' text={'Accept'} />
+									<OKRButton className='button-decline' text={'Decline'} />
+								</Box>
 							</Box>
-						</Box>
+						)}
 					</Box>
 
 					{/*okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
