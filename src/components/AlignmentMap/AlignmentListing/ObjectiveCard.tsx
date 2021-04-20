@@ -130,30 +130,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-<<<<<<< HEAD
-
-				<Box className='krList'>
-					{okr.okrViewKeyResults &&
-						okr.okrViewKeyResults.map((kr: any, index: Number) => (
-							<Box className='item' key={`kr_${kr?.krId}`}>
-								<img src={krFlag} />
-								<Tooltip arrow placement='top' title={kr?.krName}>
-									<Typography className='details'>{kr?.krName}</Typography>
-								</Tooltip>
-								<Box className='percentage'>{kr?.krScore}</Box>
-								<IconButton
-									size='small'
-									// className="krOption"
-								>
-									<KebabIcon />
-=======
 				<Box className='kr-list'>
 					{okr.myGoalsDetails &&
 						okr.myGoalsDetails.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.goalKeyId}`}>
 								<IconButton className='connect-icon connect-icon-link'>
 									<LinkIcon />
->>>>>>> 801ccc0e4a5908f445ba370feee4f4ad16a3acd2
 								</IconButton>
 								<Box className='kr-item-col1'>
 									<img src={krFlag} />
