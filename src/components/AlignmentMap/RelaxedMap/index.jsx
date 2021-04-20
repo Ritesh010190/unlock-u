@@ -228,9 +228,9 @@ export default class RelaxedMap extends SampleBase {
 								type: 'ComplexHierarchicalTree',
 								// type: 'HierarchicalTree',
 								// orientation: 'LeftToRight',
-								orientation: 'TopToBottom',
-								horizontalSpacing: 500,
-								verticalSpacing: 150,
+								orientation: 'LeftToRight',
+								horizontalSpacing: 200,
+								verticalSpacing: 30,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
 								getLayoutInfo: (node, options) => {
@@ -278,13 +278,13 @@ function nodeDefaults(obj, diagram) {
 		fill: 'none',
 		strokeColor: 'none',
 		color: 'white',
-		borderCorner: '1px solid #000000',
+		borderCorner: '1px solid #39a3fa',
 	};
 	obj.expandIcon = {
-		height: 10,
-		width: 10,
+		height: 24,
+		width: 24,
 		shape: 'Minus',
-		fill: 'lightgray',
+		fill: 'white',
 		offset: { x: 0.5, y: 1 },
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
@@ -292,11 +292,12 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.offset = { x: 0.5, y: 1 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.height = 10;
-	obj.collapseIcon.width = 10;
+	obj.collapseIcon.height = 24;
+	obj.collapseIcon.width = 24;
 	obj.collapseIcon.shape = 'Plus';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-	obj.collapseIcon.fill = 'lightgray';
+	obj.collapseIcon.fill = 'white';
+	obj.collapseIcon.strokeColor = '#39a3fa';
 	obj.width = 500;
 	obj.height = 180;
 	obj.offsetX = 500;
@@ -319,9 +320,13 @@ function connectorDefaults(connector, diagram) {
 	connector.type = 'Orthogonal'; // "Bezier";
 	// connector.type = "Bezier";
 	connector.cornerRadius = 100;
-	connector.targetDecorator.height = 7;
-	connector.targetDecorator.width = 7;
-	connector.style = { strokeColor: '#1385c6', strokeWidth: 3 };
+	connector.targetDecorator.height = 10;
+	connector.targetDecorator.width = 10;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
 	// connector.ports = {
 	// 	sourcePoint: { x: 400, y: -500 },
 	// 	targetPoint: { x: 200, y: 400 },
