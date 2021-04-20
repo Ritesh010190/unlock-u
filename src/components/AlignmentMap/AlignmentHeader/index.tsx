@@ -151,7 +151,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
 					/>
-					<RelaxedMap {...props} tabValue={tabValue} />
+					<RelaxedMap {...props} tabValue={tabValue} tabFilter={tabFilter} />
 					{/* <AlignmentListing {...props} tabValue={tabValue} tabFilter={tabFilter} /> */}
 				</AlignmentMapTabPanel>
 				{/*<AlignmentMapTabPanel value={tabValue} index={1}>

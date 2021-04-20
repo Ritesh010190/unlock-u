@@ -93,8 +93,6 @@ export default class RelaxedMap extends SampleBase {
 		super(props);
 		this.state = {};
 		template = this.diagramTemplate;
-		const { alignResult } = props;
-		console.log(props);
 	}
 	onItemClick(args) {
 		switch (args.item.text) {
@@ -116,12 +114,11 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		// console.log('data', this.props, data.data);
-		if (data.data && data.data.objectiveTypeId === 1) {
+		console.log('data =======>', data);
+		if (data.data && data.data.objectiveType === 2) {
 			return <StandaloneCard data={data} {...this.props} />;
 		}
 		return <ObjectiveCard data={data} {...this.props} />;
-		// return <div>{data.data.name}</div>;
 	};
 	rendereComplete() {}
 	RenameCard = (data) => {
@@ -148,10 +145,18 @@ export default class RelaxedMap extends SampleBase {
 	};
 
 	render() {
+		console.log('this.props', this.props);
 		const { alignResult } = this.props;
 		if (!alignResult) {
 			return <div>not loaded</div>;
 		}
+
+		const dataResult =
+			alignResult.okrViewResponses &&
+			alignResult.okrViewResponses.map((item, i) => {
+				item.index = i + 1;
+				return item;
+			});
 		return (
 			<div className='control-pane diagram-control-pane'>
 				<style>{SAMPLE_CSS}</style>
@@ -202,8 +207,8 @@ export default class RelaxedMap extends SampleBase {
 							dataSourceSettings={{
 								id: 'Id',
 								parentId: 'Manager',
-								dataSource: new DataManager(localBindData),
-								// dataSource: new DataManager(alignResult.myGoalOkrResponses),
+								// dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(dataResult),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
 									nodeModel.template = template;
@@ -214,7 +219,7 @@ export default class RelaxedMap extends SampleBase {
 								},
 							}}
 							//Disables all interactions except zoom/pan
-							tool={DiagramTools.ZoomPan}
+							//tool={DiagramTools.ZoomPan}
 							//Configures automatic layout
 							layout={{
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
@@ -269,7 +274,6 @@ export default class RelaxedMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	//obj.backgroundColor = obj.data.color;
-	console.log('oooooobbbbbhhhh', Node);
 	obj.style = {
 		fill: 'none',
 		strokeColor: 'none',
@@ -297,14 +301,14 @@ function nodeDefaults(obj, diagram) {
 	obj.height = 180;
 	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveTypeId === 1) {
+	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
-	// obj.pivot = { x: 1, y: 1 };
+	obj.pivot = { x: 1, y: 1 };
 	obj.click = () => {
-		console.log('hi--------------------');
+		// console.log('hi--------------------');
 	};
 	obj.isExpanded = false;
 	return obj;
