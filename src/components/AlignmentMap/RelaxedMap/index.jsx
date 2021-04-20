@@ -282,7 +282,7 @@ function nodeDefaults(obj, diagram) {
 		shape: 'Minus',
 		fill: 'white',
 		offset: { x: 0.5, y: 1 },
-		borderColor:'#39a3fa',
+		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
