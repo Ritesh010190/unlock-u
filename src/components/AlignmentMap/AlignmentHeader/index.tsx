@@ -12,6 +12,9 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import RelaxedMap from '../RelaxedMap';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
+import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
+import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();

@@ -211,6 +211,45 @@
 			}
 		 }
 	}
+	.card-key-result{
+		padding: 0;
+		@include flex;
+		align-items: flex-start;
+		width:35%;
+		.MuiListItem-root{
+			padding: 0;
+			@include flex;
+		    align-items: center;
+			padding-right: 0.6875em;
+			position: relative;
+			white-space: nowrap;
+			margin-right: 0.4375em;
+			.MuiTypography-body2{
+				letter-spacing: 0.3px;
+			}
+			&::after{
+				content: '';
+				width: 0.3125em;
+				height: 0.3125em;
+				background: #A1ABB9;
+				border-radius: 50%;
+				margin-left: 0.5625em;
+				margin-top: -0.15625em;
+				position: absolute;
+				right: 0;
+				top: 50%;
+
+			}
+			&:last-child{
+				&::after{
+					display: none;
+				}
+			}
+			svg{
+				margin-right: 2px;
+			}
+		}
+	}
 }
 
 .alignment-card {
@@ -349,7 +388,7 @@
 		max-width: 3.625em;
 		.CircularProgressbar{
 			.CircularProgressbar-text{
-				font-size: 1.25em!important;
+				font-size: 1.5625em!important;
 				font-weight:bold;
 			}
 		}
@@ -412,56 +451,56 @@
 			}
 		}
 	}
-	.connect-icon {
-		position: absolute;
-		top: 1em;
-		right: -1.25em;
-		width:24px;
-		height:24px;
-		border-radius: 100%;
-		border: 1.4px solid $color1;
-		background: $backgroundColor1!important;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0px;
-		.MuiTouchRipple-root{
-			display: none;
+	
+	
+}
+.MuiIconButton-root.connect-icon {
+	position: absolute;
+	top: 1em;
+	right: -1.25em;
+	width:24px;
+	height:24px;
+	border-radius: 100%;
+	border: 1.4px solid $color1;
+	background: $backgroundColor1!important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0px;
+	.MuiTouchRipple-root{
+		display: none;
+	}
+	svg{
+		path{
+			fill:$color1;
+			//stroke:#39A3FA;
 		}
+	}
+	&.connect-icon-arrow{
+		right:auto;
+		left:-1.375em;
 		svg{
+			width:11px;
+			transform: rotate(180deg);
+			margin-left: -2px;
 			path{
-				fill:$color1;
-				//stroke:#39A3FA;
-			}
-		}
-		&.connect-icon-arrow{
-			right:auto;
-			left:-1.375em;
-			svg{
-				width:11px;
-				transform: rotate(180deg);
-				margin-left: -2px;
-				path{
-					stroke: $color1;
-				}
-			}
-		}
-		&.connect-icon-link{
-			right:auto;
-			left:-1.375em;
-			svg{
-				width:11px;
-				transform: rotate(180deg);
-				margin-left: -2px;
-				path{
-					stroke: $color1;
-				}
+				stroke: $color1;
 			}
 		}
 	}
-	
+	&.connect-icon-link{
+		right:auto;
+		left:-1.375em;
+		svg{
+			width:11px;
+			transform: rotate(180deg);
+			margin-left: -2px;
+			path{
+				stroke: $color1;
+			}
+		}
+	}
 }
-
 .orphan-card{
 	.wrapper-grey{
 		background-color: $backgroundColor9;
@@ -545,45 +584,7 @@
 	.card-toggle{
 		margin:-0.6875em 0 0.5em 0;
 	}
-	.card-key-result{
-		padding: 0;
-		@include flex;
-		align-items: flex-start;
-		width:35%;
-		.MuiListItem-root{
-			padding: 0;
-			@include flex;
-		    align-items: center;
-			padding-right: 0.6875em;
-			position: relative;
-			white-space: nowrap;
-			margin-right: 0.4375em;
-			.MuiTypography-body2{
-				letter-spacing: 0.3px;
-			}
-			&::after{
-				content: '';
-				width: 0.3125em;
-				height: 0.3125em;
-				background: #A1ABB9;
-				border-radius: 50%;
-				margin-left: 0.5625em;
-				margin-top: -0.15625em;
-				position: absolute;
-				right: 0;
-				top: 50%;
-
-			}
-			&:last-child{
-				&::after{
-					display: none;
-				}
-			}
-			svg{
-				margin-right: 2px;
-			}
-		}
-	}
+	
 	
 	&.compact-view-orphan{
 		.objective-section{			
@@ -606,3 +607,129 @@
 	}
 }
 
+.people-view-card{
+	max-width: 31.25em;
+	border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 0px 5px $backgroundColor15);
+	background-color: $backgroundColor1;
+	position: relative;
+	min-width: 31.25em;
+	&:hover{	
+	   @include box-shadow(0px 10px 30px $color3Light3);
+		
+	}
+	.people-view-card-inner{
+		padding:1.125em 0.5em 0.4375em 1.125em;
+	}
+	.people-header {
+		@include flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		padding: 0 0 0.375em;
+		.people-header-col1{
+			@include flex;
+			align-items: flex-start;
+			padding-right: 1.625em;
+			
+		}
+		.people-header-col2{
+			@include flex;
+		  }
+		.kebab-icon{
+			margin-top: -0.125em;
+			margin-right: -0.125em;
+		}	
+		.contributors .contributors-avatar-group .avatar-default{
+			width: 40px;
+            height: 40px;
+            margin-right: 0.75em;
+		}
+	}
+	.card-toggle{
+		margin-bottom: 0;
+		.card-key-result{
+			padding-top:3px!important;
+			.MuiListItem-root{
+				.MuiTypography-body2{
+					font-weight: $fontWeightBold;
+				}			
+			}
+		}
+				
+	}
+	.progressChart {
+		max-width: 3.625em;
+		.CircularProgressbar{
+			.CircularProgressbar-text{
+				font-size: 1.5625em!important;
+				font-weight:bold;
+			}
+		}
+	}
+	.people-card-tag{
+		border-top: 1px solid $color5;
+		padding:0.625em 1.125em 0.625em;
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		.tags-one-txt {
+			background: $backgroundColor16;
+			padding: 0 0.91em;
+			@include border-radius(3px);
+			color: $backgroundColor17!important;
+			font-weight: $fontWeightBold !important;
+			display: inline-block;
+			margin-right: 0.3125em;
+			line-height: 1.66em;
+		}
+		.tags-two-txt {
+			background: $color13;
+			padding: 0 0.91em;
+			@include border-radius(3px);
+			color: $color14 !important;
+			font-weight: $fontWeightBold !important;
+			display: inline-block; 
+			margin-right: 0.3125em;
+			line-height: 1.66em;
+		}
+	}
+	&.people-compact-view{
+		.people-view-card-inner{
+          padding-top:20px;
+		  padding-bottom: 20px;
+		}
+		.progressChart{
+           padding-top:6px;
+		}
+		.card-toggle{
+           margin-top:-15px;
+		}
+	}
+}
+.people-root-node{
+	width:7.5em;
+	height: 7.5em;
+	border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 10px 30px $color3Light3);
+	background-color: $backgroundColor1;
+	position: relative;
+	border-radius: 100%;
+	padding:0.833em;
+	@include flex;
+	.MuiIconButton-root.connect-icon{
+		top:50%;
+		margin-top:-0.75em;
+	}
+	.contributors{
+		width:100%;
+		.contributors-avatar-group {
+			.avatar-default{
+				width:100px;
+				height:100px;
+				margin:0px;
+			}
+		}
+	} 
+}
