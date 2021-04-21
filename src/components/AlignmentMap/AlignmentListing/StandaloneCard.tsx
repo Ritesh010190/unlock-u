@@ -49,8 +49,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='okr-after-edit'>
 								<Tooltip title={'Description'} arrow>
 									<Typography variant='h4' className='cardTitle'>
-										{okr?.keyDescription}
-										Increase the % of closed positions from internal recommendations from 10% to 25%
+										{okr?.name}
 									</Typography>
 								</Tooltip>
 							</Box>
