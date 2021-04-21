@@ -1,4 +1,16 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, IconButton, List, ListItem, MenuItem, MenuList, Tooltip, Typography } from '@material-ui/core';
+import {
+	Accordion,
+	AccordionDetails,
+	AccordionSummary,
+	Box,
+	IconButton,
+	List,
+	ListItem,
+	MenuItem,
+	MenuList,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import * as React from 'react';
 import { IndividualSmallIcon, KebabIcon, LinkIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
@@ -15,7 +27,7 @@ export interface PeopleRelaxedCardProps {
 }
 
 const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
-	const { okr, currentUser, isOnHoverTrue = true, } = props;
+	const { okr, currentUser, isOnHoverTrue = true } = props;
 	const [anchorEl, setAnchorEl] = React.useState<any>(null);
 	const [open, setOpen] = React.useState<boolean>(false);
 
@@ -56,9 +68,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								avatarGroupClassName='contributor-user-avatar'
 							/>
 
-							<Box className='contributor-people-info'
-
-							>
+							<Box className='contributor-people-info'>
 								<Typography variant='h4'>Manuel Höferlin</Typography>
 								<Typography variant='body2'>Enterprise Sales Representative</Typography>
 							</Box>
@@ -70,11 +80,10 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
 					</Box>
-					<Box className='card-toggle'
-					>
+					<Box className='card-toggle'>
 						<Typography variant='body2'>Manuel, Hellen & you are connected through</Typography>
-						<Box className="alignment-okrlist-hover">
-							<List className='card-key-result' >
+						<Box className='alignment-okrlist-hover'>
+							<List className='card-key-result'>
 								<ListItem>
 									<Typography variant='body2'>{isOnHoverTrue ? 'true' : 'false'} 1 Objective</Typography>
 								</ListItem>
@@ -85,15 +94,13 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 
 							<AlignmentOkrListPopover
 								{...props}
-							//open={open}
-							//setOpen={setOpen}
-							//anchorEl={anchorEl}
-							//setAnchorEl={setAnchorEl}
+								//open={open}
+								//setOpen={setOpen}
+								//anchorEl={anchorEl}
+								//setAnchorEl={setAnchorEl}
 							/>
-
 						</Box>
 					</Box>
-
 				</Box>
 				<Box className='people-card-tag'>
 					<Box className='people-tag'>
@@ -117,7 +124,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						loginUserAvatar={okr}
 						currentUser={currentUser}
 						contributorDetailsType={true}
-					//isOnHoverTrue={false}
+						//isOnHoverTrue={false}
 					/>
 				</Box>
 			</Box>

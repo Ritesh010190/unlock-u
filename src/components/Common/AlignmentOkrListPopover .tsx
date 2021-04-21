@@ -32,7 +32,7 @@ interface ContributorDetailsProps {
 }
 
 export const AlignmentOkrListPopover: React.FC<any> = (props) => {
-	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser, } = props;
+	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -50,7 +50,6 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 		setExpanded(newExpanded ? panel : false);
 	};
 
-
 	return (
 		<Fragment>
 			{/*	<Popper className='alignment-okr-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
@@ -63,44 +62,42 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 			<Box className='alignment-okr-popover'>
 				<Box className='alignment-okr-popover-inner'>
 					<Accordion square expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
-						<AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
+						<AccordionSummary aria-controls='panel1d-content' id='panel1d-header'>
 							<MenuList className='alignment-okr-list'>
 								<MenuItem>
-									<Box className='alignment-okr-left' >
+									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
-											<Typography variant='h4'>Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie</Typography>
-
+											<Typography variant='h4'>
+												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>
 											<OKRButton
 												className={'button-blue-kr'}
 												icon={<RightArrowIcon />}
 												text={`key Results`}
-											//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+												//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											/>
 											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 										</Box>
 									</Box>
 									<Box className='alignment-okr-right'>
 										<React.Fragment>
-											<Typography variant='body2' >
-												2%
-   </Typography>
+											<Typography variant='body2'>2%</Typography>
 											<Typography variant='body2'>2 days ago</Typography>
 										</React.Fragment>
 									</Box>
 								</MenuItem>
-
 							</MenuList>
-
 						</AccordionSummary>
 						<AccordionDetails>
 							<MenuList className='alignment-okr-list'>
 								<MenuItem>
-									<Box className='alignment-okr-left' >
+									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
-											<Typography variant='h4'>Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie</Typography>
-
+											<Typography variant='h4'>
+												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>
 											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
@@ -109,18 +106,17 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 									</Box>
 									<Box className='alignment-okr-right'>
 										<React.Fragment>
-											<Typography variant='body2' >
-												2%
-   </Typography>
+											<Typography variant='body2'>2%</Typography>
 											<Typography variant='body2'>2 days ago</Typography>
 										</React.Fragment>
 									</Box>
 								</MenuItem>
 								<MenuItem>
-									<Box className='alignment-okr-left' >
+									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
-											<Typography variant='h4'>Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie</Typography>
-
+											<Typography variant='h4'>
+												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>
 											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
@@ -129,55 +125,51 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 									</Box>
 									<Box className='alignment-okr-right'>
 										<React.Fragment>
-											<Typography variant='body2' >
-												2%
-   </Typography>
+											<Typography variant='body2'>2%</Typography>
 											<Typography variant='body2'>2 days ago</Typography>
 										</React.Fragment>
 									</Box>
 								</MenuItem>
-
 							</MenuList>
 						</AccordionDetails>
 					</Accordion>
 					<Accordion square expanded={expanded === 'panel2'} onChange={handleChange('panel2')}>
-						<AccordionSummary aria-controls="panel2d-content" id="panel2d-header">
+						<AccordionSummary aria-controls='panel2d-content' id='panel2d-header'>
 							<MenuList className='alignment-okr-list'>
 								<MenuItem>
-									<Box className='alignment-okr-left' >
+									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
-											<Typography variant='h4'>Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie</Typography>
-
+											<Typography variant='h4'>
+												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+											</Typography>
 										</Box>
-										<Box className='okr-cycle-info'><OKRButton
-											className={'button-blue-kr'}
-											icon={<RightArrowIcon />}
-											text={`key Results`}
-										//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
-										/>
+										<Box className='okr-cycle-info'>
+											<OKRButton
+												className={'button-blue-kr'}
+												icon={<RightArrowIcon />}
+												text={`key Results`}
+												//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+											/>
 											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 										</Box>
 									</Box>
 									<Box className='alignment-okr-right'>
 										<React.Fragment>
-											<Typography variant='body2' >
-												2%
-   </Typography>
+											<Typography variant='body2'>2%</Typography>
 											<Typography variant='body2'>2 days ago</Typography>
 										</React.Fragment>
 									</Box>
 								</MenuItem>
-
 							</MenuList>
-
 						</AccordionSummary>
 						<AccordionDetails>
 							<MenuList className='alignment-okr-list'>
 								<MenuItem>
-									<Box className='alignment-okr-left' >
+									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
-											<Typography variant='h4'>Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie</Typography>
-
+											<Typography variant='h4'>
+												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>
 											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
@@ -186,18 +178,17 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 									</Box>
 									<Box className='alignment-okr-right'>
 										<React.Fragment>
-											<Typography variant='body2' >
-												2%
-   </Typography>
+											<Typography variant='body2'>2%</Typography>
 											<Typography variant='body2'>2 days ago</Typography>
 										</React.Fragment>
 									</Box>
 								</MenuItem>
 								<MenuItem>
-									<Box className='alignment-okr-left' >
+									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
-											<Typography variant='h4'>Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie</Typography>
-
+											<Typography variant='h4'>
+												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>
 											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
@@ -206,24 +197,16 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 									</Box>
 									<Box className='alignment-okr-right'>
 										<React.Fragment>
-											<Typography variant='body2' >
-												2%
-   </Typography>
+											<Typography variant='body2'>2%</Typography>
 											<Typography variant='body2'>2 days ago</Typography>
 										</React.Fragment>
 									</Box>
 								</MenuItem>
-
 							</MenuList>
 						</AccordionDetails>
 					</Accordion>
-
-
 				</Box>
-
 			</Box>
 		</Fragment>
-
-
 	);
 };
