@@ -104,7 +104,13 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
-	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', module: '' });
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		isCancel: false,
+	});
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
@@ -1385,7 +1391,13 @@ export const OkrListing: React.FC<any> = (props) => {
 										KRType: 'WithParent',
 									});
 								} else {
-									alert('Action already taken');
+									setModalProps({
+										open: true,
+										type: 'AcceptKR',
+										message: t('actionAlreadyTaken'),
+										module: 'user',
+										isCancel: true,
+									});
 								}
 							}
 						}
@@ -1402,7 +1414,13 @@ export const OkrListing: React.FC<any> = (props) => {
 								KRType: 'Standalone',
 							});
 						} else {
-							alert('Action already taken');
+							setModalProps({
+								open: true,
+								type: 'AcceptKR',
+								message: t('actionAlreadyTaken'),
+								module: 'user',
+								isCancel: true,
+							});
 						}
 					}
 				}
@@ -1961,6 +1979,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={modalProps.isCancel || false}
 				/>
 			)}
 

@@ -631,5 +631,6 @@
 	"createObjective": "Create Objective",
 	"createAddAnother": "Create & Add Another",
 	"viewOkr": "View OKRs",
-	"nudgeTeam": "Nudge Team"
+	"nudgeTeam": "Nudge Team",
+	"actionAlreadyTaken": "Action already taken"
 }
