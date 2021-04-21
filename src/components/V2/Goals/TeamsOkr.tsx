@@ -13,10 +13,7 @@ import {
 	FormControlLabel,
 } from '@material-ui/core';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import {
-	SearchIcon, ExpandArrowIcon, AddIconSvg,
-	DashIcon,
-} from '../../../config/svg/CommonSvg';
+import { SearchIcon, ExpandArrowIcon, AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { enableRipple } from '@syncfusion/ej2-base';
 import { Popper } from '@material-ui/core';
@@ -42,7 +39,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		setSelectedValues,
 		treeNodesData,
 		open,
-		showChips, setOpen, setShowChips,
+		showChips,
+		setOpen,
+		setShowChips,
 		callTreeNodes,
 		setTreeNodesData,
 		searchNode,
@@ -75,12 +74,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	};
 
 	const handleSave = () => {
-		handleClose()
+		handleClose();
 		setShowChips(true);
 	};
 
 	const selectAllChanged = (e: any) => {
-		console.log(e)
+		console.log(e);
 	};
 
 	const getUserInfoSection = (kr: any, isParent: boolean = false, parentIndex: number = 0) => {
@@ -117,7 +116,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 	return (
 		<Box>
-			{open ?
+			{open ? (
 				<Box className='contributor-details-popover'>
 					<ClickAwayListener onClickAway={handleClose}>
 						<Box className='contributors contibutor-score teams-data'>
@@ -137,12 +136,18 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									<Box>
 										<div className='select-all'>
 											<FormControlLabel
-												control={<Checkbox onChange={(e) => { selectAllChanged(e) }} name="checkedA" />}
-												label="Select All"
+												control={
+													<Checkbox
+														onChange={(e) => {
+															selectAllChanged(e);
+														}}
+														name='checkedA'
+													/>
+												}
+												label='Select All'
 											/>
 										</div>
 										<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
-
 											<TreeViewComponent
 												ref={myRef}
 												showCheckBox={true}
@@ -150,12 +155,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 												nodeTemplate={nodeTemplate}
 												nodeChecked={nodeChecked}
 											/>
-
 										</div>
 
 										<div className='teams-okr-btns'>
-
-											<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleClose} >
+											<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleClose}>
 												cancel
 											</Button>
 											<Button
@@ -166,28 +169,32 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											>
 												Save
 											</Button>
-
 										</div>
 									</Box>
+								) : teamsLoading ? (
+									<div className='teams-loader'>
+										<span>Loading...</span>
+									</div>
 								) : (
-									teamsLoading ?
-										<div className='teams-loader'><span>Loading...</span></div> :
-										<div className='no-teams'><span>No Teams Found</span></div>
-								)
-								}
+									<div className='no-teams'>
+										<span>No Teams Found</span>
+									</div>
+								)}
 							</Box>
-
 						</Box>
 					</ClickAwayListener>
-				</Box> : <span></span>
-			}
-			{showChips ?
+				</Box>
+			) : (
+				<span></span>
+			)}
+			{showChips ? (
 				<Box className='teams-chips'>
-					<Chip label="Deletable primary" onDelete={handleDelete} color="primary" />
+					<Chip label='Deletable primary' onDelete={handleDelete} color='primary' />
 					<span onClick={editTree}>edit</span>
 				</Box>
-				: <span></span>
-			}
+			) : (
+				<span></span>
+			)}
 		</Box>
 	);
 };

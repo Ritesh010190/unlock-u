@@ -103,13 +103,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const callTreeNodes = () => {
 		getUserTeams();
 		setShowTeamsOkr(true);
-	}
+	};
 
 	const getUserTeams = async () => {
 		const apiRes = await props.getUserTeamsData('?goalType=1');
 		setTreeNodesData([]);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-			setTeamsLoading(false)
+			setTeamsLoading(false);
 			setTeamDetails(apiRes?.data?.entityList || []);
 			prepareTeamData(apiRes?.data?.entityList || []);
 		}
@@ -220,8 +220,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												goalsAttribute.isPrivate === false
 													? goalsAttribute.isPrivate
 													: objectiveDetail.isPrivate
-														? objectiveDetail.isPrivate
-														: goalsAttribute.isPrivate
+													? objectiveDetail.isPrivate
+													: goalsAttribute.isPrivate
 											}
 											onChange={(event) => {
 												setIsSaveDisabled(false);
@@ -273,8 +273,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													''
 												) : (
 													<OKRButton
-														className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
-															}`}
+														className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+															item.goalTypeId === currentGoalId ? 'active' : ''
+														}`}
 														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
@@ -359,7 +360,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
 							helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
 							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => { }}
+							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
@@ -387,7 +388,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							error={''}
 							helperText={''}
 							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => { }}
+							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
