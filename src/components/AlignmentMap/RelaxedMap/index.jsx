@@ -198,7 +198,7 @@ export default class RelaxedMap extends SampleBase {
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
-							height={'1500px'}
+							height={window.innerHeight - 230}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'

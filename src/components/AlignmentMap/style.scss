@@ -121,12 +121,14 @@
 }
 .wrapper.user-wrapper.alignment-maps-wrapper {
 	background: $color12;
+	padding-bottom: 0px;
 	.welcome-content {
 		object {
 			margin-bottom: 0.3125em;
 		}
 	}
 	.main-wrapper{
+		padding-bottom: 0px;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.png) repeat 0 0;
@@ -143,6 +145,7 @@
 		}
 	}
 	.diagram-control-pane{
+		margin:0 -10px;
 		.control-panel{
 			padding: 0 3%;
 			#toolbar_diagram{
@@ -198,11 +201,15 @@
 				}
 			}
 		}
-		#diagram_diagramPorts_svg{
-           rect{
-            // fill: 'url(../../images/cardLink.svg)'!important;
-		   }
+		#diagramcontent{
+           @include custom-scrollbar;
 		}
+		#diagram_diagramPorts_svg{
+			rect{
+			   rx: 50px !important;
+			   ry: 50px !important;
+			}
+		 }
 	}
 }
 
@@ -394,6 +401,7 @@
 					font-weight: 700;
 					padding: 0.125em 0.4375em;
 					margin: 0 0.3125em;
+					text-align: center;
 				}
 				.kebab-icon{
 					padding: 0;

@@ -232,8 +232,8 @@ export default class RelaxedMap extends SampleBase {
 									// type: 'HierarchicalTree',
 									orientation: 'LeftToRight',
 									// orientation: 'TopToBottom',
-									horizontalSpacing: 350,
-									verticalSpacing: 150,
+									horizontalSpacing: 200,
+									verticalSpacing: 30,
 									arrangement: ChildArrangement.Linear,
 									// arrangement: ChildArrangement.NonLinear,
 									getLayoutInfo: (node, options) => {
@@ -304,7 +304,7 @@ function nodeDefaults(obj, diagram) {
 	obj.width = 500;
 	obj.height = 180;
 	obj.offsetX = 500;
-	// obj.offsetY = obj.data.index * 300;
+	obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveTypeId === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
