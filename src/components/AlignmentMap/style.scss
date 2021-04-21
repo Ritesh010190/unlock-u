@@ -733,3 +733,158 @@
 		}
 	} 
 }
+
+.alignment-okr-popover{
+	background: $backgroundColor1;
+	box-shadow: 0px 0px 30px $color3Light4;
+	border-radius: 0.375em;
+	min-width: 500px;
+	max-width: 500px;
+	z-index: 99999;
+	display: none;
+	.MuiAccordion-root{
+		background:none;
+		box-shadow: none;
+		&:before{
+			background:#E3E6EA;
+		}
+		.MuiAccordionSummary-root{
+			padding: 0px;			
+			.alignment-okr-list{
+				li{
+					border-radius: 0.375em 0.375em 0 0;
+					
+				}
+			}
+			
+		}
+		&:first-child{
+			border-radius: 0.375em 0.375em 0 0;
+		    .MuiAccordionSummary-root{
+			  padding:0px;
+				.alignment-okr-list{
+					li{
+						border-radius: 0.375em 0.375em 0 0;					
+						.button-blue-kr {
+							svg {							
+								@include transition-rotate;
+							}
+						}
+					}
+				}
+		    }	
+		}
+		&:last-child{
+			border-radius: 0.375em 0.375em 0 0;
+			.MuiAccordionSummary-root{
+				padding:0px;
+				.alignment-okr-list{
+					li{
+						border-radius: 0px 0px 0.375em 0.375em;
+						
+					}
+				}
+			}
+		}
+		&.Mui-expanded{
+			margin:0px;
+			
+			.MuiAccordionSummary-root{
+				.alignment-okr-list{
+					li{
+						//background:#e5f0ff!important;
+						border-radius: 0px;
+						.MuiTouchRipple-root{
+							display: none;
+						}
+						&:hover{
+							background:none;
+						}
+						.button-blue-kr {
+							svg {
+								-webkit-transform: rotate(90deg);
+								-moz-transform: rotate(90deg);
+								-o-transform: rotate(90deg);
+								-ms-transform: rotate(90deg);
+								transform: rotate(90deg);
+							}
+						}
+					}
+				}
+			}
+		}
+		.MuiAccordionSummary-content{
+			width:100%;
+			margin: 0!important;
+		}
+		.MuiAccordionDetails-root{
+			padding:0 1.125em 1em;
+			.alignment-okr-list{
+				li{
+					@include border-radius(0.375em);
+					background: $backgroundColor9!important;
+					margin-bottom: 0.3125em;
+					padding:1.0625em 0.75em;
+					&:last-child{
+						margin-bottom: 0px;
+					}
+				}
+			}
+		}
+	}
+	.alignment-okr-popover-inner{
+		max-height: 350px;
+	    overflow-y: auto;
+		@include custom-scrollbar;
+		//min-height: 360px;
+	}
+	ul.alignment-okr-list{
+		padding: 0px 0;
+		position: relative;
+		width: 100%;
+		border-radius: 0.375em;		
+		li{
+			@include flex;
+			justify-content: space-between;
+			padding: 1em 1.1875em;
+			cursor: pointer;
+			.alignment-okr-left{
+				width:78%;
+				.okr-title{
+					margin-bottom: 0.3125em;
+					.MuiTypography-h4{		
+				        overflow: hidden;
+				        text-overflow: ellipsis;			
+					}
+				}
+				.okr-cycle-info{
+					@include flex;
+					.MuiTypography-body2{
+                       line-height: 20px;
+					   margin-left: 4px;
+					   font-weight: $fontWeightBold;
+					}
+				}
+			}
+			.alignment-okr-right{
+				text-align: right;
+				.MuiTypography-body2{
+					font-size: $textSize3;
+				}
+			}
+		}
+	}
+}
+
+.alignment-okrlist-hover{
+	position: relative;
+	&:hover{
+		.alignment-okr-popover{
+			display: block;
+			position: absolute;
+			top:18px;
+			left:0;
+		}
+	}
+	
+}
