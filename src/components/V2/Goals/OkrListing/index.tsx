@@ -1376,26 +1376,34 @@ export const OkrListing: React.FC<any> = (props) => {
 							let getKRDetail =
 								Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
 							if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-								setOpenDrawer({
-									open: true,
-									okr: getOKRDetail.data.entity,
-									kr: getKRDetail.data.entity,
-									type: acceptDecline,
-									KRType: 'WithParent',
-								});
+								if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+									setOpenDrawer({
+										open: true,
+										okr: getOKRDetail.data.entity,
+										kr: getKRDetail.data.entity,
+										type: acceptDecline,
+										KRType: 'WithParent',
+									});
+								} else {
+									alert('Action already taken');
+								}
 							}
 						}
 					});
 				} else {
 					const krDetail = await props.getKrDetail(krId);
 					if (krDetail.status === 200) {
-						setOpenDrawer({
-							open: true,
-							okr: krDetail.data.entity,
-							kr: {},
-							type: acceptDecline,
-							KRType: 'Standalone',
-						});
+						if (krDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+							setOpenDrawer({
+								open: true,
+								okr: krDetail.data.entity,
+								kr: {},
+								type: acceptDecline,
+								KRType: 'Standalone',
+							});
+						} else {
+							alert('Action already taken');
+						}
 					}
 				}
 			}
