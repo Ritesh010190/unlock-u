@@ -8,10 +8,20 @@ import {
 	Typography,
 	ListItemAvatar,
 	InputBase,
+	Button,
+	Chip,
 	FormControlLabel,
 } from '@material-ui/core';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import { SearchIcon, ExpandArrowIcon } from '../../../config/svg/CommonSvg';
+import {
+	SearchIcon, ExpandArrowIcon, AddIconSvg,
+	DashIcon,
+} from '../../../config/svg/CommonSvg';
+import { CancelIcon } from '../../../config/svg/Action';
+import { enableRipple } from '@syncfusion/ej2-base';
+import { Popper } from '@material-ui/core';
+import { ClickAwayListener } from '@material-ui/core';
+enableRipple(true);
 
 export interface NodesProps {
 	id: string;
@@ -31,11 +41,15 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		selectedValues,
 		setSelectedValues,
 		treeNodesData,
+		open,
+		showChips, setOpen, setShowChips,
+		callTreeNodes,
 		setTreeNodesData,
 		searchNode,
+		teamsLoading,
 	} = props;
-	let fields = { dataSource: treeNodesData, id: 'id', text: 'name', child: 'children' };
-
+	let fields = { dataSource: treeNodesData, id: 'id', text: 'fullname', child: 'children' };
+	let myRef: any = React.createRef();
 	const nodeTemplate = (data: any) => {
 		return getUserInfoSection(data);
 	};
@@ -44,8 +58,29 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		console.log(data);
 	};
 
+	const handleClose = () => {
+		setOpen(false);
+	};
+
 	const onSearchData = (searchString: any) => {
 		searchNode(searchString);
+	};
+
+	const handleDelete = () => {
+		console.info('You clicked the delete icon.');
+	};
+
+	const editTree = () => {
+		callTreeNodes();
+	};
+
+	const handleSave = () => {
+		handleClose()
+		setShowChips(true);
+	};
+
+	const selectAllChanged = (e: any) => {
+		console.log(e)
 	};
 
 	const getUserInfoSection = (kr: any, isParent: boolean = false, parentIndex: number = 0) => {
@@ -81,35 +116,78 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='contributors contibutor-score teams-data'>
-			<Box className='contributor-details-popover'>
-				<div className='search-btn'>
-					<div className='search-icon'>
-						<SearchIcon />
-					</div>
-					<InputBase
-						placeholder={'Search Team'}
-						className='search-area'
-						autoFocus={true}
-						inputProps={{ 'aria-label': 'Search Team' }}
-						onChange={(e) => onSearchData(e)}
-					/>
-				</div>
-				<div className='k-widget k-treeview contributor-details-list teams-list'>
-					{treeNodesData != null && treeNodesData.length > 0 ? (
-						<TreeViewComponent
-							showCheckBox={true}
-							fields={fields}
-							allowEditing
-							allowDragAndDrop
-							nodeTemplate={nodeTemplate}
-							nodeChecked={nodeChecked}
-						/>
-					) : (
-						<span></span>
-					)}
-				</div>
-			</Box>
+		<Box>
+			{open ?
+				<Box className='contributor-details-popover'>
+					<ClickAwayListener onClickAway={handleClose}>
+						<Box className='contributors contibutor-score teams-data'>
+							<Box className='contributor-details-popover'>
+								<div className='search-btn'>
+									<div className='search-icon'>
+										<SearchIcon />
+									</div>
+									<InputBase
+										placeholder={'Search Team'}
+										className='search-area'
+										autoFocus={true}
+										onChange={(e) => onSearchData(e)}
+									/>
+								</div>
+								{treeNodesData != null && treeNodesData.length > 0 ? (
+									<Box>
+										<div className='select-all'>
+											<FormControlLabel
+												control={<Checkbox onChange={(e) => { selectAllChanged(e) }} name="checkedA" />}
+												label="Select All"
+											/>
+										</div>
+										<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
+
+											<TreeViewComponent
+												ref={myRef}
+												showCheckBox={true}
+												fields={fields}
+												nodeTemplate={nodeTemplate}
+												nodeChecked={nodeChecked}
+											/>
+
+										</div>
+
+										<div className='teams-okr-btns'>
+
+											<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleClose} >
+												cancel
+											</Button>
+											<Button
+												//disabled={checkForUpdate()}
+												className='button-blue-filled'
+												color='primary'
+												onClick={handleSave}
+											>
+												Save
+											</Button>
+
+										</div>
+									</Box>
+								) : (
+									teamsLoading ?
+										<div className='teams-loader'><span>Loading...</span></div> :
+										<div className='no-teams'><span>No Teams Found</span></div>
+								)
+								}
+							</Box>
+
+						</Box>
+					</ClickAwayListener>
+				</Box> : <span></span>
+			}
+			{showChips ?
+				<Box className='teams-chips'>
+					<Chip label="Deletable primary" onDelete={handleDelete} color="primary" />
+					<span onClick={editTree}>edit</span>
+				</Box>
+				: <span></span>
+			}
 		</Box>
 	);
 };
