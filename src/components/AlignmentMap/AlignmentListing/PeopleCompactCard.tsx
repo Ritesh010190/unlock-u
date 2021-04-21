@@ -1,6 +1,6 @@
 import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { IndividualSmallIcon, KebabIcon} from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
@@ -10,34 +10,31 @@ import { Enums } from '../../../config/enums';
 export interface PeopleCompactCardProps {}
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
-	const {
-		okr,
-		currentUser,
-	} = props;
+	const { okr, currentUser } = props;
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-compact-view'>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
-					    <IconButton className='connect-icon'>
+						<IconButton className='connect-icon'>
 							<IndividualSmallIcon />
 						</IconButton>
 						<IconButton className='connect-icon connect-icon-arrow'>
 							<RightArrowIcon />
-	                    </IconButton>
+						</IconButton>
 
 						<Box className='people-header-col1'>
-					   	        <UserAvatarGroup
-									//contributorDetails={[{ ...expandContributor }]}
-									avatarClassName=''
-									isButtonVisible={false}
-									isButtonDisable={true}
-									avatarGroupClassName='contributor-user-avatar'
-								/>
-								<Box className='contributor-people-info'>
-									<Typography variant='h4'>Manuel Höferlin</Typography>
-									<Typography variant='body2'>Enterprise Sales Representative</Typography>
-								</Box>
+							<UserAvatarGroup
+								//contributorDetails={[{ ...expandContributor }]}
+								avatarClassName=''
+								isButtonVisible={false}
+								isButtonDisable={true}
+								avatarGroupClassName='contributor-user-avatar'
+							/>
+							<Box className='contributor-people-info'>
+								<Typography variant='h4'>Manuel Höferlin</Typography>
+								<Typography variant='body2'>Enterprise Sales Representative</Typography>
+							</Box>
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
@@ -57,7 +54,6 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 						</List>
 					</Box>
 				</Box>
-				
 			</Box>
 		</React.Fragment>
 	);

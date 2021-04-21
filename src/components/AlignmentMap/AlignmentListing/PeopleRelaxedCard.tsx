@@ -12,34 +12,31 @@ import { Enums } from '../../../config/enums';
 export interface PeopleRelaxedCardProps {}
 
 const PeopleRelaxedCard: React.FC<any> = (props: any) => {
-	const {
-		okr,
-		currentUser,
-	} = props;
+	const { okr, currentUser } = props;
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-relax-view'>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
-				 	    <IconButton className='connect-icon'>
+						<IconButton className='connect-icon'>
 							<IndividualSmallIcon />
-						</IconButton> 
+						</IconButton>
 						<IconButton className='connect-icon connect-icon-arrow'>
 							<RightArrowIcon />
-	                    </IconButton>
+						</IconButton>
 
 						<Box className='people-header-col1'>
-					   	        <UserAvatarGroup
-									//contributorDetails={[{ ...expandContributor }]}
-									avatarClassName=''
-									isButtonVisible={false}
-									isButtonDisable={true}
-									avatarGroupClassName='contributor-user-avatar'
-								/>
-								<Box className='contributor-people-info'>
-									<Typography variant='h4'>Manuel Höferlin</Typography>
-									<Typography variant='body2'>Enterprise Sales Representative</Typography>
-								</Box>
+							<UserAvatarGroup
+								//contributorDetails={[{ ...expandContributor }]}
+								avatarClassName=''
+								isButtonVisible={false}
+								isButtonDisable={true}
+								avatarGroupClassName='contributor-user-avatar'
+							/>
+							<Box className='contributor-people-info'>
+								<Typography variant='h4'>Manuel Höferlin</Typography>
+								<Typography variant='body2'>Enterprise Sales Representative</Typography>
+							</Box>
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
@@ -62,26 +59,28 @@ const PeopleRelaxedCard: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='people-card-tag'>
 					<Box className='people-tag'>
-                    <Typography variant='body2' className='tags-one-txt'>Recruitment</Typography>
+						<Typography variant='body2' className='tags-one-txt'>
+							Recruitment
+						</Typography>
 					</Box>
 					<UserAvatarGroup
-								{...props}
-								//contributorDetails={
-								//	okr.okrViewContributors && okr.okrViewContributors.length
-									//	? okr.okrViewContributors.filter(
-									//			(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-									//	  )
-									//	: []
-								//}
-								addButtonClassName='add-btn'
-								avatarClassName=''
-								isButtonVisible={false}
-								max={3}
-								loginUserAvatar={okr}
-								currentUser={currentUser}
-								contributorDetailsType={true}
-								isOnHoverVisible={false}
-							/>
+						{...props}
+						//contributorDetails={
+						//	okr.okrViewContributors && okr.okrViewContributors.length
+						//	? okr.okrViewContributors.filter(
+						//			(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+						//	  )
+						//	: []
+						//}
+						addButtonClassName='add-btn'
+						avatarClassName=''
+						isButtonVisible={false}
+						max={3}
+						loginUserAvatar={okr}
+						currentUser={currentUser}
+						contributorDetailsType={true}
+						isOnHoverVisible={false}
+					/>
 				</Box>
 			</Box>
 		</React.Fragment>
