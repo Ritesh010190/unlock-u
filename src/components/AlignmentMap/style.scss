@@ -228,6 +228,7 @@
 			margin-right: 0.4375em;
 			.MuiTypography-body2{
 				letter-spacing: 0.3px;
+				line-height: 14px;
 			}
 			&::after{
 				content: '';
@@ -599,6 +600,7 @@
 		border: 1px solid #cde4ef;
 		padding: 0.4375em 0px 0.4375em 0.4375em;
 		@include border-radius(6px);
+		min-height: 90px;
 		}
 		&:hover{
 			.action-message-wrap {

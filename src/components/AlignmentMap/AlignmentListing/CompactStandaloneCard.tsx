@@ -5,10 +5,24 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../CircularProgress';
 import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
+import { Enums } from '../../../config/enums';
 
 export interface CompactStandaloneCardProps {}
 
-const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
+const CompactStandaloneCard: React.FC<any> = (props: any) => {
+	const {
+		// okr,
+		data,
+		isLocked,
+		currentUser,
+		handleDateChange,
+		openCalender,
+		handleKeyboardButtonClick,
+		durationCycleDetail,
+		handleKREndOfMonthDateSelection,
+		currentCycleEndDate,
+	} = props;
+	const okr = data.data;
 	return (
 		<React.Fragment>
 			<Box className='alignment-card compact-view compact-view-orphan'>
@@ -25,16 +39,16 @@ const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 								<img src={krFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={'Description'} arrow>
+								<Tooltip title={okr?.name} arrow>
 									<Typography variant='h4' className='cardTitle'>
-										Increase the % of closed positions from internal recommendations from 10% to 25%
+									    {okr?.name}
 									</Typography>
 								</Tooltip>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={25} />
+							    <CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
@@ -52,6 +66,7 @@ const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 							   </Typography>
 						   </ListItem>
 	                  </List>*/}
+					  {okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 						<Box className='action-message-wrap'>
 							<Box className='action-message'>
 								<InfoIcon />
@@ -63,6 +78,7 @@ const CompactStandaloneCard: React.SFC<CompactStandaloneCardProps> = () => {
 								<OKRButton className='button-decline' text={'Decline'} />
 							</Box>
 						</Box>
+					)}
 					</Box>
 				</Box>
 			</Box>

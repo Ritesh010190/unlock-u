@@ -6,10 +6,32 @@ import CircularProgress from '../CircularProgress';
 import cardLink from '../../../images/cardLink.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
+import { getOkrProgressDetails } from '../../../config/utils';
+import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
 export interface CompactObjectveCardProps {}
 
-const CompactObjectveCard: React.SFC<CompactObjectveCardProps> = () => {
+const CompactObjectveCard: React.FC<any> = (props: any) => {
+	const {
+		t,
+		currentUser,
+		data,
+		handleDeleteOkr,
+		setOpenDrawer,
+	} = props;
+	const okr = data.data;	
+	const getProgessPercentage = (kr: any) => {
+		const { color } = getOkrProgressDetails({
+			value: kr.krScore,
+			dueDate: kr.krDueDate,
+		});
+
+		return (
+			<Typography className='kr-percentage' style={{ color: color }}>
+				{kr?.krScore}%
+			</Typography>
+		);
+	};
 	return (
 		<React.Fragment>
 			<Box className='alignment-card compact-view'>
@@ -27,27 +49,34 @@ const CompactObjectveCard: React.SFC<CompactObjectveCardProps> = () => {
 								<img src={OKRFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={'Description'} arrow>
+								<Tooltip title={okr?.name} arrow>
 									<Typography variant='h4' className='cardTitle'>
-										Implement regular usage of OKRs by end of quarter to increase alignment
+								 	     {okr?.name}
 									</Typography>
 								</Tooltip>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={25} />
+							    <CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
-							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+							<OkrPopperMenu
+								okr={okr}
+								type={1}
+								t={t}
+								currentUser={currentUser}
+								handleDeleteOkr={handleDeleteOkr}
+								{...props}
+							/>
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
 						<List className='card-key-result'>
 							<ListItem>
-								<Typography variant='body2'>3 Key Results</Typography>
+								<Typography variant='body2'>{okr.okrViewKeyResults.length} Key Results</Typography>
 							</ListItem>
 							<ListItem>
-								<IndividualSmallIcon /> <Typography variant='body2'>5</Typography>
+								<IndividualSmallIcon /> <Typography variant='body2'>{okr.okrViewContributors.length}</Typography>
 							</ListItem>
 						</List>
 					</Box>
