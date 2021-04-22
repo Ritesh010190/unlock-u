@@ -259,8 +259,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						handleTabChange={handleTabChange}
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
-					/>			
-					{<AlignmentListing {...props} tabValue={tabValue} tabFilter={tabFilter} handleDeleteOkr={handleDeleteOkr} /> }
+					/>
+					{<AlignmentListing {...props} tabValue={tabValue} tabFilter={tabFilter} handleDeleteOkr={handleDeleteOkr} />}
 				</AlignmentMapTabPanel>
 				{/*<AlignmentMapTabPanel value={tabValue} index={1}>
 					<Box className='welcome-content'>
