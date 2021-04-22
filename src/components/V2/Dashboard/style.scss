@@ -5,7 +5,6 @@
 .progress-cards {
 	@include flex;
 	padding: 1.875em 0;
-	.okr-card-data,
 	.progress-main-card {
 		@include flex;
 		flex-direction: column;
@@ -141,6 +140,9 @@
 			}
 		}
 	}
-	.okr-card-data {
+	&.team-progress-cards {
+		.progress-card {
+			min-height: 172px;
+		}
 	}
 }

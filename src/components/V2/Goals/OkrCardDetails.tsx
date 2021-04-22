@@ -68,8 +68,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='progress-cards'>
-				<Card className='okr-card-data'>
+			<Box className='progress-cards team-progress-cards'>
+				<Card className='okr-card-data progress-main-card'>
 					<CardHeader
 						avatar={
 							<Avatar
