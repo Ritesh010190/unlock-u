@@ -123,6 +123,7 @@
 	background: $color12;
 	padding-bottom: 0px;
 	.welcome-content {
+		margin-top: 2em;
 		object {
 			margin-bottom: 0.3125em;
 		}
@@ -271,8 +272,9 @@
 		}
 		
 	}
-	* {
-		box-sizing: border-box;
+	.button-gray-kr{
+		box-shadow: none!important;
+		background:$color9Light2!important;
 	}
 	.objective-section{
 		padding: 0.3125em 0px 0 0.625em;
@@ -520,6 +522,7 @@
 	.card-toggle{
 		margin-bottom: 1.0625em;
         padding-left: 0.75em;
+		
 	}
 	.alignedRow{
        padding: 0 1.0625em 0 0.75em;

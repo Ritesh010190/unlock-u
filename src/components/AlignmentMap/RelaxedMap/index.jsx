@@ -12,6 +12,7 @@ import {
 	ConnectionPointOrigin,
 	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
+import { Box, Button, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 // import { IconButton, DirectionalHint } from "office-ui-fabric-react";
@@ -25,72 +26,17 @@ import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import AlignmentImage from '../../../images/alignment-bg.svg';
+import { useTranslation } from 'react-i18next';
 
-const SAMPLE_CSS = `.image-pattern-style {
-        background-color: white;
-        background-size: contain;
-        background-repeat: no-repeat;
-        height: 75px;
-        width: calc((100% - 18px) / 3);
-        cursor: pointer;
-        border: 1px solid #D5D5D5;
-        background-position: center;
-        float: left;
-    }
 
-    .image-pattern-style:hover {
-        border-color: gray;
-        border-width: 2px;
-    }
-
-    .row {
-        margin-left: 0px;
-        margin-right: 0px;
-    }
-
-    .row-header {
-        font-size: 13px;
-        font-weight: 500;
-    }
-
-    .row-header1 {
-        font-size: 12px;
-        padding-left: 2px;
-        font-weight: 400;
-    }
-
-    .property-panel-header {
-      padding-top: 15px;
-      padding-bottom: 15px;
-    }
-
-    .e-selected-orientation-style {
-        border-color: #006CE6;
-        border-width: 2px;
-    }
-
-    .e-selected-pattern-style {
-        border-color: #006CE6;
-        border-width: 2px;
-    }
-
-    .e-checkbox-wrapper .e-label {
-        font-size: 12px;
-    }
-
-    .diagram-control-pane .col-xs-6 {
-        padding-left: 0px;
-        padding-right: 0px;
-    }	
-	.flex {
-	}`;
 let diagramInstance;
 // let hSpacing;
 // let vSpacing;
 // let orien;
 // let typ;
 let template;
-
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -99,7 +45,7 @@ export default class RelaxedMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 	}
-
+	
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -125,7 +71,7 @@ export default class RelaxedMap extends SampleBase {
 		}
 		return <ObjectiveCard data={data} {...this.props} />;
 	};
-	rendereComplete() {}
+	rendereComplete() { }
 	RenameCard = (data) => {
 		alert(data.data.TextToShow);
 	};
@@ -157,10 +103,19 @@ export default class RelaxedMap extends SampleBase {
 
 	render() {
 		const { alignResult } = this.props;
+		//const { t } = useTranslation();
 		let alignmentData = [];
 		console.log('alignResult====>', alignResult);
 		if (alignResult.length <= 0) {
-			return <div>not loaded</div>;
+			return (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
+						<Typography>Start aligning to Organizational Objectives</Typography>
+					</Box>
+				</Box>
+			);
 		} else {
 			alignmentData =
 				alignResult &&
@@ -177,7 +132,6 @@ export default class RelaxedMap extends SampleBase {
 
 		return (
 			<div className='control-pane diagram-control-pane'>
-				<style>{SAMPLE_CSS}</style>
 				<MenuComponent items={this.menuItems} />
 				<div className='control-panel'>
 					<div className='control-section'>
@@ -271,20 +225,15 @@ export default class RelaxedMap extends SampleBase {
 								getConnectorDefaults={(connector, diagram) => {
 									return connectorDefaults(connector, diagram);
 								}}
-								//   created={() => {
-								//     //fits the diagram content within the viewport
-								//     diagramInstance.fitToPage();
-								//   }}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 							</DiagramComponent>
 						</div>
 					</div>
-				</div>
-
-				<div className='col-lg-4 property-section' style={{ float: 'right', height: '80%' }}></div>
-				<div>
-					<button onClick={() => this.increase()}>Click</button>
 				</div>
 			</div>
 		);
