@@ -190,28 +190,28 @@ export default class RelaxedMap extends SampleBase {
 										type: 'Button',
 										tooltipText: 'ZoomIn',
 										text: 'Zoom In',
-										prefixIcon: 'e-diagram-icons e-diagram-zoomin',
+										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
-										prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
 										text: 'Reset',
-										prefixIcon: 'e-diagram-icons e-diagram-reset',
+										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
 								]}
 							/>
 						</div>
 					</div>
 				</div>
-				<div className='col-lg-8 control-section'>
+				<div className='control-section'>
 					<div className='content-wrapper flex'>
 						<div className='first-comp'>
 							<DiagramComponent
