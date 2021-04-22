@@ -208,6 +208,7 @@
 			rect{
 			   rx: 50px !important;
 			   ry: 50px !important;
+			   opacity: 0;
 			}
 		 }
 	}
@@ -475,6 +476,9 @@
 			fill:$color1;
 			//stroke:#39A3FA;
 		}
+	}
+	&.connect-icon-first{
+		top:77px;
 	}
 	&.connect-icon-arrow{
 		right:auto;

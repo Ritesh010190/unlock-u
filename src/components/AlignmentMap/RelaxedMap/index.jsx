@@ -303,19 +303,20 @@ function nodeDefaults(obj, diagram) {
 	obj.expandIcon = {
 		height: 24,
 		width: 24,
-		shape: 'Minus',
+		shape: '',
 		fill: 'white',
-		offset: { x: 0.5, y: 1 },
+		fillOpacity: 0.1,
+		offset: { x: 0.5, y: 1.01 },
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.5, y: 1 };
+	obj.collapseIcon.offset = { x: 0.5, y: 1.01 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;
 	obj.collapseIcon.width = 24;
-	obj.collapseIcon.shape = 'Plus';
+	obj.collapseIcon.shape = '';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
@@ -343,7 +344,7 @@ function connectorDefaults(connector, diagram) {
 	connector.cornerRadius = 100;
 	connector.targetDecorator.height = 10;
 	connector.targetDecorator.width = 10;
-	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };	
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
 	connector.targetDecorator.style = {
 		fill: '#5B708B',
 		strokeColor: '#5B708B',

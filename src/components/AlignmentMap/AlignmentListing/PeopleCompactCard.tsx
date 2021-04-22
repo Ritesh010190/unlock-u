@@ -16,7 +16,7 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 			<Box className='people-view-card people-compact-view'>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
-						<IconButton className='connect-icon'>
+						<IconButton className='connect-icon connect-icon-first'>
 							<IndividualSmallIcon />
 						</IconButton>
 						<IconButton className='connect-icon connect-icon-arrow'>

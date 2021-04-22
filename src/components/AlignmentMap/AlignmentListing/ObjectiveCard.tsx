@@ -34,7 +34,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon'>
+						<IconButton className='connect-icon connect-icon-first'>
 							<IndividualSmallIcon />
 						</IconButton>
 						<IconButton className='connect-icon connect-icon-arrow'>
