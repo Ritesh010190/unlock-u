@@ -41,14 +41,14 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='okr-after-edit'>
 								<Tooltip title={okr?.name} arrow>
 									<Typography variant='h4' className='cardTitle'>
-									    {okr?.name}
+										{okr?.name}
 									</Typography>
 								</Tooltip>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<Box className='progressChart'>
-							    <CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
@@ -66,19 +66,19 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 							   </Typography>
 						   </ListItem>
 	                  </List>*/}
-					  {okr?.krStatusId === Enums.KR_STATUS_PENDING && (
-						<Box className='action-message-wrap'>
-							<Box className='action-message'>
-								<InfoIcon />
-								<Typography variant='body2'>Action Required</Typography>
-							</Box>
+						{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+							<Box className='action-message-wrap'>
+								<Box className='action-message'>
+									<InfoIcon />
+									<Typography variant='body2'>Action Required</Typography>
+								</Box>
 
-							<Box className='orphen-action-btn'>
-								<OKRButton className='button-accept' text={'Accept'} />
-								<OKRButton className='button-decline' text={'Decline'} />
+								<Box className='orphen-action-btn'>
+									<OKRButton className='button-accept' text={'Accept'} />
+									<OKRButton className='button-decline' text={'Decline'} />
+								</Box>
 							</Box>
-						</Box>
-					)}
+						)}
 					</Box>
 				</Box>
 			</Box>

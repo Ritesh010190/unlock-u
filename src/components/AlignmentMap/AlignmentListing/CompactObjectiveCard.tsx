@@ -12,14 +12,8 @@ import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 export interface CompactObjectveCardProps {}
 
 const CompactObjectveCard: React.FC<any> = (props: any) => {
-	const {
-		t,
-		currentUser,
-		data,
-		handleDeleteOkr,
-		setOpenDrawer,
-	} = props;
-	const okr = data.data;	
+	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer } = props;
+	const okr = data.data;
 	const getProgessPercentage = (kr: any) => {
 		const { color } = getOkrProgressDetails({
 			value: kr.krScore,
@@ -51,14 +45,14 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 							<Box className='okr-after-edit'>
 								<Tooltip title={okr?.name} arrow>
 									<Typography variant='h4' className='cardTitle'>
-								 	     {okr?.name}
+										{okr?.name}
 									</Typography>
 								</Tooltip>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<Box className='progressChart'>
-							    <CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 							<OkrPopperMenu
 								okr={okr}
