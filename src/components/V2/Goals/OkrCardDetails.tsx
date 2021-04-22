@@ -11,6 +11,7 @@ import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { OkrListingHead } from './OkrListing/OkrListHead';
+import { TeamsOkrList } from './TeamsOkrList';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -160,7 +161,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					isExpandAll={false}
 				/>
 				{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
-					<>We have team's OKR</>
+					<TeamsOkrList {...props} teamOKRData={teamsOKRDetails?.myGoalOkrResponses} />
 				) : (
 					<Box className='welcome-content' id='welcome-id'>
 						{showAddGoal ? (
