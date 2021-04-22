@@ -33,6 +33,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';
+import { OkrCard } from '../OkrCard';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -104,7 +105,13 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
-	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', module: '' });
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		isCancel: false,
+	});
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
@@ -1376,26 +1383,46 @@ export const OkrListing: React.FC<any> = (props) => {
 							let getKRDetail =
 								Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
 							if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-								setOpenDrawer({
-									open: true,
-									okr: getOKRDetail.data.entity,
-									kr: getKRDetail.data.entity,
-									type: acceptDecline,
-									KRType: 'WithParent',
-								});
+								if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+									setOpenDrawer({
+										open: true,
+										okr: getOKRDetail.data.entity,
+										kr: getKRDetail.data.entity,
+										type: acceptDecline,
+										KRType: 'WithParent',
+									});
+								} else {
+									setModalProps({
+										open: true,
+										type: 'AcceptKR',
+										message: t('actionAlreadyTaken'),
+										module: 'user',
+										isCancel: true,
+									});
+								}
 							}
 						}
 					});
 				} else {
 					const krDetail = await props.getKrDetail(krId);
 					if (krDetail.status === 200) {
-						setOpenDrawer({
-							open: true,
-							okr: krDetail.data.entity,
-							kr: {},
-							type: acceptDecline,
-							KRType: 'Standalone',
-						});
+						if (krDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+							setOpenDrawer({
+								open: true,
+								okr: krDetail.data.entity,
+								kr: {},
+								type: acceptDecline,
+								KRType: 'Standalone',
+							});
+						} else {
+							setModalProps({
+								open: true,
+								type: 'AcceptKR',
+								message: t('actionAlreadyTaken'),
+								module: 'user',
+								isCancel: true,
+							});
+						}
 					}
 				}
 			}
@@ -1906,7 +1933,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={1}>
-					Test 2
+					<OkrCard {...props} userDetail={userDetail} showApiMsgs={showApiMsgs} />
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
@@ -1954,6 +1981,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={modalProps.isCancel || false}
 				/>
 			)}
 

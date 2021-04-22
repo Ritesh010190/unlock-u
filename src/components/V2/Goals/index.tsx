@@ -422,6 +422,12 @@ export const Goals: React.FC<any> = (props) => {
 		if (data.goalStatusId === Enums.ZERO) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = goalStatusId || item.goalStatusId;
+					return item;
+				});
+			}
 		}
 		setGoalStatusId(type, data);
 	};
@@ -429,10 +435,22 @@ export const Goals: React.FC<any> = (props) => {
 	const setGoalStatusId = (type: number, data: any) => {
 		if (type === Enums.TWO && data.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			data.goalStatusId = type;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = type || item.goalStatusId;
+					return item;
+				});
+			}
 		}
 
 		if (type === Enums.THREE || type === Enums.FOUR) {
 			data.goalStatusId = Enums.GOAL_STATUS_DRAFT;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = Enums.GOAL_STATUS_DRAFT || item.goalStatusId;
+					return item;
+				});
+			}
 		}
 	};
 
@@ -454,6 +472,7 @@ export const Goals: React.FC<any> = (props) => {
 				item.metricId = noUnit?.metricId;
 			}
 			setGoalStatusId(type, item);
+			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
