@@ -92,7 +92,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		type: '',
 		message: '',
 		module: '',
-		details: { teamId: 0 },
+		details: { teamId: 0, teamName: '' },
+		actionType: '',
 	});
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -146,27 +147,28 @@ export const OkrCard: React.FC<any> = (props) => {
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
-			setTeamsOKR(teamDetails);
 			setTeamsOKRDetails(null);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					const { data } = response;
 					if (data && data?.status === Enums.STATUS_SUCCESS && response?.data?.entity) {
+						setTeamsOKR(teamDetails);
 						const { entity } = data;
 						setTeamsOKRDetails(entity);
 					} else {
-						const { messageList } = response?.data;
+						const { messageList, entity } = response?.data;
 						if (messageList) {
 							const keys = Object.keys(messageList);
 							const messages = keys.map((item) => messageList[item]);
 							showApiMsgs(messages, 'error');
 						}
-						setTeamsOKRDetails([]);
+						setTeamsOKR(teamDetails);
+						setTeamsOKRDetails(entity);
 					}
 				})
 				.catch((_error: any) => {
 					showApiMsgs('There is no Okr for the particular Team.', 'error');
-					setTeamsOKRDetails([]);
+					setTeamsOKRDetails(null);
 				});
 		}
 	};
@@ -174,11 +176,11 @@ export const OkrCard: React.FC<any> = (props) => {
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
 		if (progress) {
-			if (progress === '#ffc200') {
+			if (progress?.toLowerCase() === 'ffc200') {
 				colorClass = 'yellow';
-			} else if (progress === '#ff2200') {
+			} else if (progress?.toLowerCase() === 'ff2200') {
 				colorClass = 'red';
-			} else if (progress === '#60A917') {
+			} else if (progress?.toLowerCase() === '60A917') {
 				colorClass = 'green';
 			}
 		}
@@ -207,7 +209,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 		}
 	};
-	const handleMenuAction = (menuName: string, selectedTeamDetails: any) => {
+	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
 		if (menuName === 'viewOKR') {
 			// viewTeams OKR
 			getMyTeamOKR(selectedTeamDetails);
@@ -218,6 +220,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				message: 'Are you sure want to nudge this team?',
 				module: 'nudgeTeam',
 				details: selectedTeamDetails,
+				actionType: type,
 			});
 		}
 	};
@@ -225,8 +228,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 1) {
-			const { teamId } = modalProps?.details;
+			const { teamId, teamName } = modalProps?.details;
 			const apiRequest = {
+				teamName: teamName || '',
 				teamId: teamId || 0,
 				cycle: currentCycleId || 0,
 				year: year || 0,
@@ -240,7 +244,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							const messages = keys.map((item) => messageList[item]);
 							showApiMsgs(messages, 'success');
 						}
-						getTeamDetails();
+						modalProps?.actionType === 'teamsOKR' ? getMyTeamOKR(modalProps?.details) : getTeamDetails();
 					} else {
 						const { messageList } = response?.data;
 						if (messageList) {
@@ -254,7 +258,14 @@ export const OkrCard: React.FC<any> = (props) => {
 					showApiMsgs(t('internalServerError'), 'error');
 				});
 		}
-		setModalProps({ open: false, type: '', message: '', module: '', details: { teamId: 0 } });
+		setModalProps({
+			open: false,
+			type: '',
+			message: '',
+			module: '',
+			details: { teamId: 0, teamName: '' },
+			actionType: '',
+		});
 	};
 	const getAttentionTeamsCount = () => {
 		const filterData =
@@ -281,6 +292,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						{teamDetails && teamDetails?.length >= 2 ? (
 							[0, 1].map((team: any) => (
 								<OKRButton
+									key={teamDetails[team]?.teamId}
 									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
 									text={teamDetails[team].teamName}
 									handleClick={(event: any) =>
@@ -310,7 +322,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											<ClickAwayListener onClickAway={handleClose}>
 												<MenuList id='menu-list-grow'>
 													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
-														<MenuItem>
+														<MenuItem key={team?.teamId}>
 															<ListItemAvatar>
 																<Avatar
 																	style={{
@@ -355,12 +367,22 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			{teamsOKR ? (
-				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses?.length > 0 ? (
-					<Box>{`${teamsOKR?.teamName}'s OKR details is in-progress`}</Box>
-				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
+				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses ? (
 					<Box>
-						<OkrCardDetails></OkrCardDetails>
+						{`${teamsOKR?.teamName}'s OKR details is in-progress`}
+						<OkrCardDetails
+							{...props}
+							teamsOKRDetails={teamsOKRDetails}
+							teamsOKR={teamsOKR}
+							getCardColor={getCardColor}
+							getRandomBackgroundColor={getRandomBackgroundColor}
+							getRandomColor={getRandomColor}
+							redirectToPeoplePage={redirectToPeoplePage}
+							handleMenuAction={handleMenuAction}
+						/>
 					</Box>
+				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
+					<Box>No Teams Available</Box>
 				) : (
 					<Box>Loading...</Box>
 				)
@@ -393,6 +415,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											currentUser={currentUser}
 											{...props}
 											handleMenuAction={handleMenuAction}
+											type={'teams'}
 										/>
 									}
 									title={team.teamName}
