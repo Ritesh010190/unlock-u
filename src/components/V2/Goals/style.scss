@@ -1627,3 +1627,28 @@
     font-size: 14px;
     opacity: .87;
 }
+
+
+.e-accordion .e-acrdn-item .e-acrdn-header {
+    padding: 0;
+}
+.e-accordion .e-tgl-collapse-icon::before{
+    content: '';
+}
+.e-acrdn-header-content{
+    color: black;
+}
+.e-accordion, 
+.e-accordion .e-active, 
+.e-accordion .e-acrdn-item.e-selected.e-select.e-expand-state > .e-acrdn-header:focus,
+.e-accordion .e-acrdn-item.e-expand-state.e-select:not(.e-selected) > .e-acrdn-header:focus,
+.e-treeview .e-list-item.e-active > .e-fullrow,
+.e-accordion .e-acrdn-item.e-expand-state.e-select,
+.e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header, .e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header
+ {
+    background: unset;
+    background-color: unset;
+    border-color: unset;
+    border:none;
+}
+

@@ -97,6 +97,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
 			setShowTeamsOkr(true);
 			getUserTeams();
+		} else {
+			setShowChips(false);
+			setSelectedTeams([]);
 		}
 	};
 
@@ -107,7 +110,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const getUserTeams = async () => {
 		const apiRes = await props.getUserTeamsData('?goalType=1');
-		setTreeNodesData([]);
+		setTreeNodesData(null);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamsLoading(false);
 			setTeamDetails(apiRes?.data?.entityList || []);
@@ -150,19 +153,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		}
-		setTreeNodesData(completeOrgData);
-		setCompleteOrgData(completeOrgData);
 		let selVal: string[] = [];
-		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
-			selVal.push(objectiveDetail.teamOkrRequests[aa].teamId);
+		for (let aa = 0; aa < goalsAttribute?.teamOkrRequests?.length; aa++) {
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
+				if (completeOrgData[bb].id == goalsAttribute.teamOkrRequests[aa].id) {
+					completeOrgData[bb].isChecked = true;
+				}
 				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
-						completeOrgData[bb].children[cc].checked = true;
+					if (completeOrgData[bb].children[cc].id == goalsAttribute.teamOkrRequests[aa].teamId) {
+						completeOrgData[bb].children[cc].isChecked = true;
 					}
 				}
 			}
 		}
+		setTreeNodesData(completeOrgData);
+		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
 	};
 

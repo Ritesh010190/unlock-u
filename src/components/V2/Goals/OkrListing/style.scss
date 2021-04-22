@@ -2121,9 +2121,39 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 
 .select-all{
-	padding-left:3.4em;
+	padding-left: 1.8em;
+    margin-top: 0.5em;
 }
 
 .teams-chips{
 	margin-top:1em;
+}
+.plus-more-icon{
+    background: #E3E5E5;
+    border-radius: 3px;
+    padding: 0px;
+}
+.edit-tree{
+	margin-left:1em;
+	cursor:pointer;
+}
+
+.teams-chips .MuiChip-deletable{
+	margin-right:1em;	
+		background-color: #F8D0F4;
+}
+.teams-list .e-text-content{
+	padding:0px!important;
+
+}
+
+.teams-list .e-treeview .e-list-item.e-active > .e-text-content{
+	display:flex;
+	.e-checkbox-wrapper{
+		margin-top:1.8em;
+	}
+}
+.teams-list .e-accordion .e-acrdn-item .e-acrdn-panel{
+	background-color:#E5F0FF;
+
 }

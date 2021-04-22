@@ -1,5 +1,10 @@
 import React from 'react';
-import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
+import {
+	TreeViewComponent,
+	AccordionComponent,
+	AccordionItemDirective,
+	AccordionItemsDirective
+} from '@syncfusion/ej2-react-navigations';
 import {
 	Avatar,
 	Box,
@@ -11,9 +16,11 @@ import {
 	Button,
 	Chip,
 	FormControlLabel,
+	TextField
 } from '@material-ui/core';
+import DatePicker from '../../../components/Common/DatePicker';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import { SearchIcon, ExpandArrowIcon, AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
+import { SearchIcon, ExpandArrowIcon, AddIconSvg, DashIcon, EditTreeIcon } from '../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { enableRipple } from '@syncfusion/ej2-base';
 import { Popper } from '@material-ui/core';
@@ -29,6 +36,8 @@ export interface NodesProps {
 	teamCount?: number;
 	secondaryText?: string;
 	imagePath?: string;
+	hasForm?: boolean;
+	isChecked?: boolean;
 }
 
 export const TeamsOkr: React.FC<any> = (props) => {
@@ -48,13 +57,26 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		teamsLoading,
 	} = props;
 	let fields = { dataSource: treeNodesData, id: 'id', text: 'fullname', child: 'children' };
-	let myRef: any = React.createRef();
-	const nodeTemplate = (data: any) => {
-		return getUserInfoSection(data);
+	let treeObj: TreeViewComponent;
+	const nodeTemplate = (data: NodesProps) => {
+		if (data.hasForm) {
+			return (
+				<AccordionComponent>
+					<AccordionItemsDirective>
+						<AccordionItemDirective
+							header={(e: any) => { return <UserInfo userInfo={data} /> }}
+							content={(e: any) => { return <PageFormSection data={data} /> }}
+						/>
+					</AccordionItemsDirective>
+				</AccordionComponent>
+			);
+		} else {
+			return <UserInfo userInfo={data} />;
+		}
 	};
 
 	const nodeChecked = (data: any) => {
-		console.log(data);
+		//console.log(data);
 	};
 
 	const handleClose = () => {
@@ -65,8 +87,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		searchNode(searchString);
 	};
 
-	const handleDelete = () => {
+	const handleDelete = (nodeId:string) => {
 		console.info('You clicked the delete icon.');
+		//treeObj.uncheckAll([nodeId]);
+		//handleSave();
 	};
 
 	const editTree = () => {
@@ -75,11 +99,35 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 	const handleSave = () => {
 		handleClose();
-		setShowChips(true);
+		const selectedT: string[] = treeObj.getAllCheckedNodes();
+		setSelectedValues(selectedT);
+		let nodes: any[] = getSelectedNodes(selectedT);
+		setSelectedTeams(nodes);
+		if (nodes.length > 0) {
+			setShowChips(true);
+		} else {
+			setShowChips(false);
+		}
 	};
 
-	const selectAllChanged = (e: any) => {
-		console.log(e);
+	const getSelectedNodes = (selectedT: string[]) => {
+		let nodes: any[] = [];
+		selectedT.forEach((nodeId: string) => {
+			let treeData = treeObj.getTreeData(nodeId);
+			if (treeData.length > 0) {
+				nodes.push(treeData[0]);
+			}
+		});
+		return nodes;
+	}
+
+	const selectAllChanged = (e: any, checked: boolean) => {
+		if (checked === true) {
+			treeObj.checkAll();
+		} else {
+			treeObj.uncheckAll();
+		}
+
 	};
 
 	const getUserInfoSection = (kr: any, isParent: boolean = false, parentIndex: number = 0) => {
@@ -138,8 +186,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											<FormControlLabel
 												control={
 													<Checkbox
-														onChange={(e) => {
-															selectAllChanged(e);
+														onChange={(e, checked) => {
+															selectAllChanged(e, checked);
 														}}
 														name='checkedA'
 													/>
@@ -149,11 +197,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										</div>
 										<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
 											<TreeViewComponent
-												ref={myRef}
+												ref={(treeview) => {
+													treeObj = treeview as TreeViewComponent;
+												}}
 												showCheckBox={true}
 												fields={fields}
-												nodeTemplate={nodeTemplate}
-												nodeChecked={nodeChecked}
+												nodeTemplate={nodeTemplate.bind(this)}
 											/>
 										</div>
 
@@ -188,9 +237,22 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				<span></span>
 			)}
 			{showChips ? (
-				<Box className='teams-chips'>
-					<Chip label='Deletable primary' onDelete={handleDelete} color='primary' />
-					<span onClick={editTree}>edit</span>
+				<Box>
+					<Box className='teams-chips'>
+						{
+							selectedTeams[0] ?
+								<Chip label={selectedTeams[0].fullname} onDelete={() =>{handleDelete(selectedTeams[0].id)}} />
+								: ''
+						}
+						{
+							selectedTeams[1] ?
+								<Chip label={selectedTeams[1].fullname} onDelete={() =>{handleDelete(selectedTeams[1].id)}} />
+								: ''
+						}
+						{selectedTeams.length > 2 ? <span className="plus-more-icon"> + {selectedTeams.length - 2} </span> : ''}
+						<span className="edit-tree" onClick={editTree}><EditTreeIcon /></span>
+					</Box>
+
 				</Box>
 			) : (
 				<span></span>
@@ -198,3 +260,93 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		</Box>
 	);
 };
+
+export const PageFormSection: React.FC<any> = (props) => {
+	return <div className="pageForm disp-none">
+		<Box className='date-settings'>
+			<DatePicker
+				id={'kr-start-date'}
+
+
+				name={''}
+				showLabel={false}
+
+				// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+				// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
+
+				format='MMM d, yyyy'
+				open={true}
+				disableToolbar={false}
+
+				module='key-attribute'
+			/>
+			<DatePicker
+				id={'kr-due-date'}
+
+				name={''}
+				showLabel={true}
+
+				format='MMM d, yyyy'
+				open={true}
+				disableToolbar={false}
+
+			/>
+		</Box>
+		<Box display='flex'>
+			<TextField
+
+				className='current-value'
+				label={'Current'}
+				placeholder={'selectedCurrency'}
+				fullWidth
+
+
+			/>
+			<Box className='matrics-field-seprator' component='span'>
+				{'/'}
+			</Box>
+			<TextField
+
+				className='target-value'
+				label={'Target'}
+				placeholder={'selectedCurrency'}
+				fullWidth
+
+			/>
+		</Box>
+	</div>;
+}
+
+export const UserInfo: React.FC<any> = (props) => {
+	let kr = props.userInfo;
+	//console.log(props)
+	return (
+		<Box className=' teams-listing'>
+			<ListItemAvatar>
+				{kr && kr.imagePath ? (
+					<Avatar className='avatar-default' alt={`${kr.fullname}`} src={kr.imagePath} />
+				) : (
+					<Avatar className='avatar-default'>
+						{getUserName({
+							firstName: '',
+							lastName: '',
+							fullName: kr.fullname,
+						})}
+					</Avatar>
+				)}
+			</ListItemAvatar>
+			<Box className='contributor-info'>
+				<ListItemText className='contributor-name' primary={kr.fullname} secondary={kr.secondaryText} />
+				<Typography variant='body2'>
+					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+					{kr.membersCount != undefined && kr.teamCount != undefined ? (
+						<span className='secondary-text-span'> | </span>
+					) : (
+						''
+					)}
+					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+				</Typography>
+			</Box>
+		</Box>
+	);
+}
