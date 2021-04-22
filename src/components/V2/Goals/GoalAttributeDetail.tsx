@@ -30,7 +30,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
-
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -49,7 +48,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
-
+	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [currentGoalId, setCurrentGoalId] = useState<number>(2);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
@@ -57,6 +56,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [treeNodesData, setTreeNodesData] = React.useState<NodesProps[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const loggedInUserDetail = getUserDetails();
+	const [showChips, setShowChips] = useState<boolean>(false);
+	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
 			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
@@ -94,13 +95,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		setCurrentGoalId(item.goalTypeId);
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
+			setShowTeamsOkr(true);
 			getUserTeams();
+		} else {
+			setShowChips(false);
+			setSelectedTeams([]);
 		}
+	};
+
+	const callTreeNodes = () => {
+		getUserTeams();
+		setShowTeamsOkr(true);
 	};
 
 	const getUserTeams = async () => {
 		const apiRes = await props.getUserTeamsData('?goalType=1');
+		setTreeNodesData(null);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setTeamsLoading(false);
 			setTeamDetails(apiRes?.data?.entityList || []);
 			prepareTeamData(apiRes?.data?.entityList || []);
 		}
@@ -141,19 +153,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		}
-		setTreeNodesData(completeOrgData);
-		setCompleteOrgData(completeOrgData);
 		let selVal: string[] = [];
-		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
-			selVal.push(objectiveDetail.teamOkrRequests[aa].teamId);
+		for (let aa = 0; aa < goalsAttribute?.teamOkrRequests?.length; aa++) {
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
+				if (completeOrgData[bb].id == goalsAttribute.teamOkrRequests[aa].id) {
+					completeOrgData[bb].isChecked = true;
+				}
 				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
-						completeOrgData[bb].children[cc].checked = true;
+					if (completeOrgData[bb].children[cc].id == goalsAttribute.teamOkrRequests[aa].teamId) {
+						completeOrgData[bb].children[cc].isChecked = true;
 					}
 				}
 			}
 		}
+		setTreeNodesData(completeOrgData);
+		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
 	};
 
@@ -280,18 +294,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						)}
-						{currentGoalId === 1 && !goalsAttribute.isPrivate && (
-							<TeamsOkr
-								{...props}
-								setSelectedTeams={setSelectedTeams}
-								selectedTeams={selectedTeams}
-								selectedValues={selectedValues}
-								setSelectedValues={setSelectedValues}
-								treeNodesData={treeNodesData}
-								searchNode={searchNode}
-								setTreeNodesData={setTreeNodesData}
-							></TeamsOkr>
-						)}
+						<TeamsOkr
+							{...props}
+							setSelectedTeams={setSelectedTeams}
+							selectedTeams={selectedTeams}
+							selectedValues={selectedValues}
+							setSelectedValues={setSelectedValues}
+							treeNodesData={treeNodesData}
+							searchNode={searchNode}
+							setTreeNodesData={setTreeNodesData}
+							open={showTeamsOkr}
+							setOpen={setShowTeamsOkr}
+							callTreeNodes={callTreeNodes}
+							showChips={showChips}
+							setShowChips={setShowChips}
+							teamsLoading={teamsLoading}
+						></TeamsOkr>
 					</Box>
 
 					<Box>
