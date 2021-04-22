@@ -13,7 +13,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						<RelaxedMap {...props} tabValue={tabValue} tabFilter={tabFilter} handleDeleteOkr={handleDeleteOkr} />
 					</Box>
 				) : tabFilter === 'compact' ? (
-					<Box className='compact-tab'><CompactViewOKRMap {...props} tabValue={tabValue} tabFilter={tabFilter} handleDeleteOkr={handleDeleteOkr} /></Box>
+					<Box className='compact-tab'>
+						<CompactViewOKRMap {...props} tabValue={tabValue} tabFilter={tabFilter} handleDeleteOkr={handleDeleteOkr} />
+					</Box>
 				) : tabFilter === 'ultracompact' ? (
 					<Box className='ultraCompact-tab'>Ultra Compact</Box>
 				) : (
