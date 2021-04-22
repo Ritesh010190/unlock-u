@@ -28,7 +28,21 @@ export const Dashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='progress-card'></Box>
+			<Box className='progress-card'>
+				<Box className='progress-card-top'>
+					<Typography variant='h3'>05%</Typography>
+					<Typography variant='h3'>On Track</Typography>
+				</Box>
+				<Box className='progress-card-bottom'>
+					<Box className='okrs-count'>
+						<Typography variant='body2'>OKRs</Typography>
+						<Typography variant='h5'>02</Typography>
+					</Box>
+					<Box className='progress-bar'>
+						<Slider aria-label='' valueLabelDisplay='off' marks={false} disabled />
+					</Box>
+				</Box>
+			</Box>
 			<Box className='progress-card'></Box>
 			<Box className='progress-card'></Box>
 			<Box className='progress-card'></Box>

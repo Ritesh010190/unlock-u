@@ -3,6 +3,8 @@
 	min-height: 5em;
 }
 .progress-cards {
+	@include flex;
+	justify-content: space-between;
 	padding: 1.875em 0;
 	.progress-main-card {
 		@include flex;
@@ -93,6 +95,23 @@
 			align-items: center;
 			svg {
 				width: 12px;
+			}
+		}
+	}
+	.progress-card {
+		@include flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 0.875em 1.25em;
+		max-width: 172px;
+		min-height: 152px;
+		width: 100%;
+		height: 100%;
+		background: $backgroundColor1;
+		@include border-radius(5px);
+		.progress-card-bottom {
+			.okrs-count {
+				@include flex;
 			}
 		}
 	}
