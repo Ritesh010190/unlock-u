@@ -157,10 +157,24 @@ export default class RelaxedMap extends SampleBase {
 
 	render() {
 		const { alignResult } = this.props;
-		console.log('alignResult =======>', alignResult);
-		if (!alignResult) {
+		let alignmentData = [];
+		console.log('alignResult====>', alignResult);
+		if (alignResult.length <= 0) {
 			return <div>not loaded</div>;
+		} else {
+			alignmentData =
+				alignResult &&
+				alignResult.okrViewResponses.length > 0 &&
+				alignResult.okrViewResponses.map((item, i) => {
+					//item.index = i + 1;
+					if (item.parent.length === 0) {
+						item.parent = '';
+					}
+					return item;
+				});
 		}
+		console.log('alignmentData=======>', alignmentData);
+
 		return (
 			<div className='control-pane diagram-control-pane'>
 				<style>{SAMPLE_CSS}</style>
@@ -213,7 +227,7 @@ export default class RelaxedMap extends SampleBase {
 									id: 'objectiveUniqueId',
 									parentId: 'parent',
 									//dataSource: new DataManager(localBindData),
-									dataSource: new DataManager(alignResult.okrViewResponses),
+									dataSource: new DataManager(alignmentData),
 									doBinding: (nodeModel, data, diagram) => {
 										nodeModel.nodeTemplate = template.bind(data);
 										nodeModel.template = template;
@@ -235,7 +249,7 @@ export default class RelaxedMap extends SampleBase {
 									orientation: 'LeftToRight',
 									// orientation: 'TopToBottom',
 									horizontalSpacing: 200,
-									verticalSpacing: 30,
+									verticalSpacing: 130,
 									arrangement: ChildArrangement.Linear,
 									// arrangement: ChildArrangement.NonLinear,
 									getLayoutInfo: (node, options) => {
@@ -306,7 +320,7 @@ function nodeDefaults(obj, diagram) {
 	obj.width = 500;
 	obj.height = 180;
 	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
+	// obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveTypeId === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {

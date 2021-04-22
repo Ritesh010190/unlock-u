@@ -97,9 +97,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				<Box className='contributor-info'>
 					<ListItemText className='contributor-name' primary={kr.fullname} secondary={kr.secondaryText} />
 					<Typography variant='body2'>
-						{<span className='secondary-text-span'>{kr.teamCount} Teams</span>}
-						{<span className='secondary-text-span'> | </span>}
-						{<span className='secondary-text-span'>{kr.membersCount} Members</span>}
+						{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+						{kr.membersCount != undefined && kr.teamCount != undefined ? (
+							<span className='secondary-text-span'> | </span>
+						) : (
+							''
+						)}
+						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
 					</Typography>
 				</Box>
 				<Box className='checkall'>
