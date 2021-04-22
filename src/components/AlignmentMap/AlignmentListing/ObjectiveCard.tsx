@@ -66,7 +66,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<img src={OKRFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={'Description'} arrow>
+								<Tooltip title={okr?.name} arrow>
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
@@ -74,7 +74,17 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+							{/* {okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
+							<OkrPopperMenu
+								okr={okr}
+								type={1}
+								t={t}
+								currentUser={currentUser}
+								handleDeleteOkr={handleDeleteOkr}
+								{...props}
+							/>
+							{/* )} */}
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
