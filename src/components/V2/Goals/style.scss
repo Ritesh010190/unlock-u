@@ -1584,3 +1584,28 @@
 		}
 	}
 }
+
+.okr-card-inner{
+
+	width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-column-gap: 1.875rem;
+    display: grid;
+	.okr-card-progress{
+		min-width: 150px;
+		position: relative;
+	}
+	.obj-progress .MuiLinearProgress-root{
+		height:7px;
+	}
+	.bottom-div{
+		position: absolute;
+		width:80%;
+		bottom:8px;
+		.progress-main p:first-child{
+			flex:1;
+			width:auto;
+
+		}
+	}
+}
