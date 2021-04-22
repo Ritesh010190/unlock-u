@@ -3,7 +3,7 @@ import {
 	TreeViewComponent,
 	AccordionComponent,
 	AccordionItemDirective,
-	AccordionItemsDirective
+	AccordionItemsDirective,
 } from '@syncfusion/ej2-react-navigations';
 import {
 	Avatar,
@@ -16,7 +16,7 @@ import {
 	Button,
 	Chip,
 	FormControlLabel,
-	TextField
+	TextField,
 } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserDetails, getUserName } from '../../../config/utils';
@@ -64,8 +64,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				<AccordionComponent>
 					<AccordionItemsDirective>
 						<AccordionItemDirective
-							header={(e: any) => { return <UserInfo userInfo={data} /> }}
-							content={(e: any) => { return <PageFormSection data={data} /> }}
+							header={(e: any) => {
+								return <UserInfo userInfo={data} />;
+							}}
+							content={(e: any) => {
+								return <PageFormSection data={data} />;
+							}}
 						/>
 					</AccordionItemsDirective>
 				</AccordionComponent>
@@ -87,7 +91,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		searchNode(searchString);
 	};
 
-	const handleDelete = (nodeId:string) => {
+	const handleDelete = (nodeId: string) => {
 		console.info('You clicked the delete icon.');
 		//treeObj.uncheckAll([nodeId]);
 		//handleSave();
@@ -119,7 +123,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			}
 		});
 		return nodes;
-	}
+	};
 
 	const selectAllChanged = (e: any, checked: boolean) => {
 		if (checked === true) {
@@ -127,7 +131,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		} else {
 			treeObj.uncheckAll();
 		}
-
 	};
 
 	const getUserInfoSection = (kr: any, isParent: boolean = false, parentIndex: number = 0) => {
@@ -239,20 +242,31 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			{showChips ? (
 				<Box>
 					<Box className='teams-chips'>
-						{
-							selectedTeams[0] ?
-								<Chip label={selectedTeams[0].fullname} onDelete={() =>{handleDelete(selectedTeams[0].id)}} />
-								: ''
-						}
-						{
-							selectedTeams[1] ?
-								<Chip label={selectedTeams[1].fullname} onDelete={() =>{handleDelete(selectedTeams[1].id)}} />
-								: ''
-						}
-						{selectedTeams.length > 2 ? <span className="plus-more-icon"> + {selectedTeams.length - 2} </span> : ''}
-						<span className="edit-tree" onClick={editTree}><EditTreeIcon /></span>
+						{selectedTeams[0] ? (
+							<Chip
+								label={selectedTeams[0].fullname}
+								onDelete={() => {
+									handleDelete(selectedTeams[0].id);
+								}}
+							/>
+						) : (
+							''
+						)}
+						{selectedTeams[1] ? (
+							<Chip
+								label={selectedTeams[1].fullname}
+								onDelete={() => {
+									handleDelete(selectedTeams[1].id);
+								}}
+							/>
+						) : (
+							''
+						)}
+						{selectedTeams.length > 2 ? <span className='plus-more-icon'> + {selectedTeams.length - 2} </span> : ''}
+						<span className='edit-tree' onClick={editTree}>
+							<EditTreeIcon />
+						</span>
 					</Box>
-
 				</Box>
 			) : (
 				<span></span>
@@ -262,60 +276,40 @@ export const TeamsOkr: React.FC<any> = (props) => {
 };
 
 export const PageFormSection: React.FC<any> = (props) => {
-	return <div className="pageForm disp-none">
-		<Box className='date-settings'>
-			<DatePicker
-				id={'kr-start-date'}
+	return (
+		<div className='pageForm disp-none'>
+			<Box className='date-settings'>
+				<DatePicker
+					id={'kr-start-date'}
+					name={''}
+					showLabel={false}
+					// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+					// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
 
-
-				name={''}
-				showLabel={false}
-
-				// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-				// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
-
-				format='MMM d, yyyy'
-				open={true}
-				disableToolbar={false}
-
-				module='key-attribute'
-			/>
-			<DatePicker
-				id={'kr-due-date'}
-
-				name={''}
-				showLabel={true}
-
-				format='MMM d, yyyy'
-				open={true}
-				disableToolbar={false}
-
-			/>
-		</Box>
-		<Box display='flex'>
-			<TextField
-
-				className='current-value'
-				label={'Current'}
-				placeholder={'selectedCurrency'}
-				fullWidth
-
-
-			/>
-			<Box className='matrics-field-seprator' component='span'>
-				{'/'}
+					format='MMM d, yyyy'
+					open={true}
+					disableToolbar={false}
+					module='key-attribute'
+				/>
+				<DatePicker
+					id={'kr-due-date'}
+					name={''}
+					showLabel={true}
+					format='MMM d, yyyy'
+					open={true}
+					disableToolbar={false}
+				/>
 			</Box>
-			<TextField
-
-				className='target-value'
-				label={'Target'}
-				placeholder={'selectedCurrency'}
-				fullWidth
-
-			/>
-		</Box>
-	</div>;
-}
+			<Box display='flex'>
+				<TextField className='current-value' label={'Current'} placeholder={'selectedCurrency'} fullWidth />
+				<Box className='matrics-field-seprator' component='span'>
+					{'/'}
+				</Box>
+				<TextField className='target-value' label={'Target'} placeholder={'selectedCurrency'} fullWidth />
+			</Box>
+		</div>
+	);
+};
 
 export const UserInfo: React.FC<any> = (props) => {
 	let kr = props.userInfo;
@@ -349,4 +343,4 @@ export const UserInfo: React.FC<any> = (props) => {
 			</Box>
 		</Box>
 	);
-}
+};
