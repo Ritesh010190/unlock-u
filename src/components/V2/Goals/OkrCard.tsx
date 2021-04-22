@@ -151,10 +151,9 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					const { data } = response;
-					if (data && data?.status === Enums.STATUS_SUCCESS && response?.data?.entity) {
-						setTeamsOKR(teamDetails);
-						const { entity } = data;
-						setTeamsOKRDetails(entity);
+					setTeamsOKR(teamDetails);
+					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
+						setTeamsOKRDetails(data?.entity);
 					} else {
 						const { messageList, entity } = response?.data;
 						if (messageList) {
@@ -162,13 +161,11 @@ export const OkrCard: React.FC<any> = (props) => {
 							const messages = keys.map((item) => messageList[item]);
 							showApiMsgs(messages, 'error');
 						}
-						setTeamsOKR(teamDetails);
 						setTeamsOKRDetails(entity);
 					}
 				})
 				.catch((_error: any) => {
 					showApiMsgs('There is no Okr for the particular Team.', 'error');
-					setTeamsOKRDetails(null);
 				});
 		}
 	};
@@ -322,7 +319,10 @@ export const OkrCard: React.FC<any> = (props) => {
 											<ClickAwayListener onClickAway={handleClose}>
 												<MenuList id='menu-list-grow'>
 													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
-														<MenuItem key={team?.teamId}>
+														<MenuItem
+															key={team?.teamId}
+															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
+														>
 															<ListItemAvatar>
 																<Avatar
 																	style={{
@@ -368,19 +368,16 @@ export const OkrCard: React.FC<any> = (props) => {
 			</Box>
 			{teamsOKR ? (
 				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses ? (
-					<Box>
-						{`${teamsOKR?.teamName}'s OKR details is in-progress`}
-						<OkrCardDetails
-							{...props}
-							teamsOKRDetails={teamsOKRDetails}
-							teamsOKR={teamsOKR}
-							getCardColor={getCardColor}
-							getRandomBackgroundColor={getRandomBackgroundColor}
-							getRandomColor={getRandomColor}
-							redirectToPeoplePage={redirectToPeoplePage}
-							handleMenuAction={handleMenuAction}
-						/>
-					</Box>
+					<OkrCardDetails
+						{...props}
+						teamsOKRDetails={teamsOKRDetails}
+						teamsOKR={teamsOKR}
+						getCardColor={getCardColor}
+						getRandomBackgroundColor={getRandomBackgroundColor}
+						getRandomColor={getRandomColor}
+						redirectToPeoplePage={redirectToPeoplePage}
+						handleMenuAction={handleMenuAction}
+					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>
 				) : (
