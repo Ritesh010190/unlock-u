@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, LinearProgress, Link } from '@material-ui/core';
+import { Box, LinearProgress, Link, Slider } from '@material-ui/core';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
 import CardContent from '@material-ui/core/CardContent';
@@ -11,6 +11,7 @@ import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { OkrListingHead } from './OkrListing/OkrListHead';
+import '../Dashboard/style.scss';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -30,44 +31,44 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		const { cardName, cardData, cardClassName } = cardDetails;
 
 		return (
-			<Card className='okr-card-data okr-card-progress'>
-				<CardContent>
-					<Box className='obj-progress'>
-						<Typography variant='h3' component='h2'>
-							{cardData[0] && cardData[0].score ? `${cardData[0].score}%` : ''}
-							{cardData[0] && cardData[0].score ? <br></br> : ''}
-							{cardName}
+			<Box className='progress-card'>
+				<Box className='progress-card-top'>
+					{cardData[0] && cardData[0].score ? (
+						<Typography className='bold-text' variant='h3'>
+							{`${cardData[0].score}%`}
 						</Typography>
-						{cardData[0] && cardData[0].score ? (
-							<Typography>{cardData[0] && cardData[0].score ? `${cardData[0].score}%` : ''}</Typography>
-						) : (
-							<Typography>Quickly start to achieve your objective</Typography>
-						)}
-						<div className='bottom-div'>
-							<div className={`progress-main disp-flex `}>
-								<Typography variant='body2' className={`text-okr disp-flex ${cardClassName}`}>
-									{'OKRs'}
-								</Typography>
-								<Typography variant='body2' className='text-percentage disp-flex'>
-									{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
-								</Typography>
-							</div>
-							<LinearProgress
-								className={`linear-slider ${cardClassName}`}
-								variant='determinate'
-								value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
-							/>
-							<Typography variant='body2'>{}</Typography>
-						</div>
+					) : (
+						<></>
+					)}
+					<Typography variant='h3'>{cardName}</Typography>
+					{cardName === 'Not Started' && (
+						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
+					)}
+				</Box>
+				<Box className='progress-card-bottom'>
+					<Box className='okrs-count'>
+						<Typography variant='body2'>OKRs</Typography>
+						<Typography variant='h5'>
+							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+						</Typography>
 					</Box>
-				</CardContent>
-			</Card>
+					<Box className='progress-bar'>
+						<Slider
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							aria-label=''
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
+					</Box>
+				</Box>
+			</Box>
 		);
 	};
 
 	return (
 		<Fragment>
-			<Box className='okr-card-main'>
+			<Box className='progress-cards'>
 				<Card className='okr-card-data'>
 					<CardHeader
 						avatar={
@@ -139,13 +140,10 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						</Box>
 					</CardContent>
 				</Card>
-
-				<Box className='okr-card-inner'>
-					<ProgressCard cardName={'On Track'} cardData={teamsOKRDetails?.onTrack} cardClassName={'green'} />
-					<ProgressCard cardName={'Lagging'} cardData={teamsOKRDetails?.lagging} cardClassName={'yellow'} />
-					<ProgressCard cardName={'At Risk'} cardData={teamsOKRDetails?.atRisk} cardClassName={'red'} />
-					<ProgressCard cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
-				</Box>
+				<ProgressCard cardName={'On Track'} cardData={teamsOKRDetails?.onTrack} cardClassName={'green'} />
+				<ProgressCard cardName={'Lagging'} cardData={teamsOKRDetails?.lagging} cardClassName={'yellow'} />
+				<ProgressCard cardName={'At Risk'} cardData={teamsOKRDetails?.atRisk} cardClassName={'red'} />
+				<ProgressCard cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
 			</Box>
 
 			<Box marginTop={4}>

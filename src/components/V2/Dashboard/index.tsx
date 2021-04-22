@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import './style.scss';
