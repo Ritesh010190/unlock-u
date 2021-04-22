@@ -341,9 +341,13 @@ function connectorDefaults(connector, diagram) {
 	connector.type = 'Orthogonal'; // "Bezier";
 	// connector.type = "Bezier";
 	connector.cornerRadius = 100;
-	connector.targetDecorator.height = 7;
-	connector.targetDecorator.width = 7;
-	connector.style = { strokeColor: '#1385c6', strokeWidth: 3 };
+	connector.targetDecorator.height = 10;
+	connector.targetDecorator.width = 10;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };	
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
 	// connector.ports = {
 	// 	sourcePoint: { x: 400, y: -500 },
 	// 	targetPoint: { x: 200, y: 400 },
