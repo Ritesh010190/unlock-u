@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-	Node,
 	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
@@ -19,11 +18,13 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 // import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData } from './diagram-data';
+import { localBindData } from './diagram-data-2';
 // import FullCard from './FullCard';
 // import StandaloneCard from './StandaloneCard';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 const SAMPLE_CSS = `.image-pattern-style {
         background-color: white;
@@ -80,7 +81,9 @@ const SAMPLE_CSS = `.image-pattern-style {
     .diagram-control-pane .col-xs-6 {
         padding-left: 0px;
         padding-right: 0px;
-    }`;
+    }	
+	.flex {
+	}`;
 let diagramInstance;
 // let hSpacing;
 // let vSpacing;
@@ -91,9 +94,12 @@ let template;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		this.state = {};
+		this.state = {
+			dHeight: '200px',
+		};
 		template = this.diagramTemplate;
 	}
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -143,26 +149,25 @@ export default class RelaxedMap extends SampleBase {
 		return actions;
 	};
 
+	increase() {
+		console.log('hiiii');
+		let height = '500px';
+		this.setState({ dHeight: height });
+	}
+
 	render() {
-		console.log('this.props', this.props);
 		const { alignResult } = this.props;
+		console.log('alignResult =======>', alignResult);
 		if (!alignResult) {
 			return <div>not loaded</div>;
 		}
-
-		const dataResult =
-			alignResult.okrViewResponses &&
-			alignResult.okrViewResponses.map((item, i) => {
-				item.index = i + 1;
-				return item;
-			});
 		return (
 			<div className='control-pane diagram-control-pane'>
 				<style>{SAMPLE_CSS}</style>
 				<MenuComponent items={this.menuItems} />
 				<div className='control-panel'>
 					<div className='control-section'>
-						<div className='content-wrapper' style={{ width: '100%' }}>
+						<div className='content-wrapper' style={{ width: '50%' }}>
 							<ToolbarComponent
 								id='toolbar_diagram'
 								clicked={this.onItemClick}
@@ -171,100 +176,102 @@ export default class RelaxedMap extends SampleBase {
 										type: 'Button',
 										tooltipText: 'ZoomIn',
 										text: 'Zoom In',
-										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
+										prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
-										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+										prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
 										text: 'Reset',
-										//prefixIcon: 'e-diagram-icons e-diagram-reset',
+										prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
 								]}
 							/>
 						</div>
 					</div>
 				</div>
-				<div className='col-lg-8 control-section flex'>
-					<div className='content-wrapper' style={{ width: '100%' }}>
-						<DiagramComponent
-							id='diagram'
-							ref={(diagram) => (diagramInstance = diagram)}
-							width={'100%'}
-							height={window.innerHeight - 230}
-							snapSettings={{ constraints: SnapConstraints.None }}
-							nodeTemplate={template}
-							// backgroundColor='#6BA5D7'
-							//configures data source settings
-							dataSourceSettings={{
-								id: 'objectiveId',
-								parentId: 'Manager',
-								// dataSource: new DataManager(localBindData),
-								dataSource: new DataManager(dataResult),
-								doBinding: (nodeModel, data, diagram) => {
-									nodeModel.nodeTemplate = template.bind(data);
-									nodeModel.template = template;
-									nodeModel.style = { boder: '1px solid #000000' };
-									nodeModel.shape = {
-										type: 'HTML',
-									};
-								},
-							}}
-							//Disables all interactions except zoom/pan
-							//tool={DiagramTools.ZoomPan}
-							//Configures automatic layout
-							layout={{
-								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
-								type: 'ComplexHierarchicalTree',
-								// type: 'HierarchicalTree',
-								// orientation: 'LeftToRight',
-								orientation: 'LeftToRight',
-								horizontalSpacing: 200,
-								verticalSpacing: 30,
-								arrangement: ChildArrangement.Linear,
-								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
+				<div className='col-lg-8 control-section'>
+					<div className='content-wrapper flex'>
+						<div className='first-comp'>
+							<DiagramComponent
+								id='diagram'
+								ref={(diagram) => (diagramInstance = diagram)}
+								width={'100%'}
+								height={'1500px'}
+								snapSettings={{ constraints: SnapConstraints.None }}
+								nodeTemplate={template}
+								// backgroundColor='#6BA5D7'
+								//configures data source settings
+								dataSourceSettings={{
+									id: 'objectiveUniqueId',
+									parentId: 'parent',
+									//dataSource: new DataManager(localBindData),
+									dataSource: new DataManager(alignResult.okrViewResponses),
+									doBinding: (nodeModel, data, diagram) => {
+										nodeModel.nodeTemplate = template.bind(data);
+										nodeModel.template = template;
+										nodeModel.style = { boder: '1px solid #000000' };
+										nodeModel.shape = {
+											type: 'HTML',
+										};
+									},
+								}}
+								//Disables all interactions except zoom/pan
+								tool={DiagramTools.ZoomPan}
+								//Configures automatic layout
+								layout={{
+									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
+									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+									enableAnimation: true,
+									type: 'ComplexHierarchicalTree',
+									// type: 'HierarchicalTree',
+									orientation: 'LeftToRight',
+									// orientation: 'TopToBottom',
+									horizontalSpacing: 200,
+									verticalSpacing: 30,
+									arrangement: ChildArrangement.Linear,
+									// arrangement: ChildArrangement.NonLinear,
+									getLayoutInfo: (node, options) => {
+										/* tslint:disable:no-string-literal */
+										if (node.data['TextToShow'] === 'General Manager') {
+											options.assistants.push(options.children[0]);
+											options.children.splice(0, 1);
+										}
+										if (!options.hasSubTree) {
+											options.type = 'Right';
+										}
+									},
+								}}
+								//Defines the default node and connector properties
+								getNodeDefaults={(obj, diagram) => {
 									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
-							}}
-							//Defines the default node and connector properties
-							getNodeDefaults={(obj, diagram) => {
-								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram);
-							}}
-							getConnectorDefaults={(connector, diagram) => {
-								return connectorDefaults(connector, diagram);
-							}}
-							click={(args) => {
-								onDiagramClick(args);
-							}}
-							//   created={() => {
-							//     //fits the diagram content within the viewport
-							//     diagramInstance.fitToPage();
-							//   }}
-						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
-						</DiagramComponent>
+									return nodeDefaults(obj, diagram);
+								}}
+								getConnectorDefaults={(connector, diagram) => {
+									return connectorDefaults(connector, diagram);
+								}}
+								//   created={() => {
+								//     //fits the diagram content within the viewport
+								//     diagramInstance.fitToPage();
+								//   }}
+							>
+								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							</DiagramComponent>
+						</div>
 					</div>
 				</div>
 
 				<div className='col-lg-4 property-section' style={{ float: 'right', height: '80%' }}></div>
+				<div>
+					<button onClick={() => this.increase()}>Click</button>
+				</div>
 			</div>
 		);
 	}
@@ -277,15 +284,14 @@ function nodeDefaults(obj, diagram) {
 		fill: 'none',
 		strokeColor: 'none',
 		color: 'white',
-		borderCorner: '30',
+		borderCorner: '1px solid #000000',
 	};
 	obj.expandIcon = {
 		height: 24,
 		width: 24,
 		shape: 'Minus',
-		fill: 'white',
+		fill: 'lightgray',
 		offset: { x: 0.5, y: 1 },
-		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -296,21 +302,16 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.width = 24;
 	obj.collapseIcon.shape = 'Plus';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-	obj.collapseIcon.fill = 'white';
-	obj.collapseIcon.borderColor = '#39a3fa';
+	obj.collapseIcon.fill = 'lightgray';
 	obj.width = 500;
 	obj.height = 180;
 	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveType === 1) {
+	// if (obj.data && obj.data.objectiveTypeId === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
-	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
 	obj.isExpanded = false;
 	return obj;
 }
@@ -320,13 +321,9 @@ function connectorDefaults(connector, diagram) {
 	connector.type = 'Orthogonal'; // "Bezier";
 	// connector.type = "Bezier";
 	connector.cornerRadius = 100;
-	connector.targetDecorator.height = 10;
-	connector.targetDecorator.width = 10;
-	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
-	connector.targetDecorator.style = {
-		fill: '#5B708B',
-		strokeColor: '#5B708B',
-	};
+	connector.targetDecorator.height = 7;
+	connector.targetDecorator.width = 7;
+	connector.style = { strokeColor: '#1385c6', strokeWidth: 3 };
 	// connector.ports = {
 	// 	sourcePoint: { x: 400, y: -500 },
 	// 	targetPoint: { x: 200, y: 400 },
@@ -334,8 +331,4 @@ function connectorDefaults(connector, diagram) {
 	// connector.sourcePoint = { x: -400, y: -500 };
 
 	return connector;
-}
-
-function onDiagramClick(args) {
-	console.log(args);
 }

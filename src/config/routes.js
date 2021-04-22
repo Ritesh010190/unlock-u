@@ -43,7 +43,7 @@ import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Syncfusion from '../components/AlignmentMap/Syncfusion/index';
-import SyncfusionFunc from '../components/AlignmentMap/RelaxedMap/index-1';
+import SyncfusionFunc from '../components/AlignmentMap/RelaxedMap';
 
 export default function AppRoutes(props) {
 	const history = useHistory();

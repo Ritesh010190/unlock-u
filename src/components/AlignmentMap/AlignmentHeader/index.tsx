@@ -9,7 +9,7 @@ import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import RelaxedMap from '../RelaxedMap';
+import RelaxedMap from '../RelaxedMap/index';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';

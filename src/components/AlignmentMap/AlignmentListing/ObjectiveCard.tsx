@@ -29,7 +29,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		currentCycleEndDate,
 	} = props;
 	const okr = data.data;
-	console.log('okr ==========>', okr);
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
