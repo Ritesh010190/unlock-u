@@ -20,7 +20,8 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover ';
+import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
+//import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
 
 export interface PeopleRelaxedCardProps {
 	isOnHoverTrue?: Boolean;

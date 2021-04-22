@@ -218,7 +218,7 @@ export default class RelaxedMap extends SampleBase {
 								id='diagram'
 								ref={(diagram) => (diagramInstance = diagram)}
 								width={'100%'}
-								height={'1500px'}
+								height={window.innerHeight - 230}
 								snapSettings={{ constraints: SnapConstraints.None }}
 								nodeTemplate={template}
 								// backgroundColor='#6BA5D7'
@@ -298,14 +298,15 @@ function nodeDefaults(obj, diagram) {
 		fill: 'none',
 		strokeColor: 'none',
 		color: 'white',
-		borderCorner: '1px solid #000000',
+		borderCorner: '30',
 	};
 	obj.expandIcon = {
 		height: 24,
 		width: 24,
 		shape: 'Minus',
-		fill: 'lightgray',
+		fill: 'white',
 		offset: { x: 0.5, y: 1 },
+		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -316,16 +317,21 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.width = 24;
 	obj.collapseIcon.shape = 'Plus';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-	obj.collapseIcon.fill = 'lightgray';
+	obj.collapseIcon.fill = 'white';
+	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
 	obj.height = 180;
 	obj.offsetX = 500;
-	// obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveTypeId === 1) {
+	obj.offsetY = obj.data.index * 300;
+	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
+	obj.pivot = { x: 1, y: 1 };
+	obj.click = () => {
+		// console.log('hi--------------------');
+	};
 	obj.isExpanded = false;
 	return obj;
 }
