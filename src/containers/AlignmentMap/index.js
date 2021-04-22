@@ -3,7 +3,7 @@ import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
 import { getAlignmentList, resetAlignment } from '../../action/alignment';
-import { updateStatus, getOkrStatusList } from '../../action/myGoal';
+import { updateStatus, getOkrStatusList, deleteObjective, deleteContributor } from '../../action/myGoal';
 import {
 	requestOneToOnePersonalFeedback,
 	askDetailsPersonalFeedback,
@@ -38,6 +38,8 @@ const mapDispatchToProps = (dispatch) =>
 			cancelRequestPersonalFeedback,
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
+			deleteObjective,
+			deleteContributor,
 		},
 		dispatch
 	);

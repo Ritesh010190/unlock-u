@@ -48,7 +48,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<AlignmentHeader {...props} />
+			<AlignmentHeader {...props} getAlignmentData={getAlignmentData} t={t} />
 		</Fragment>
 	);
 };

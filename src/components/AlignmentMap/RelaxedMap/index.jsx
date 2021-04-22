@@ -65,9 +65,9 @@ export default class RelaxedMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		if (data.data && data.data.objectiveType === 2) {
-			return <StandaloneCard data={data} {...this.props} />;
+			return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
 		}
-		return <ObjectiveCard data={data} {...this.props} />;
+		return <ObjectiveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -129,7 +129,6 @@ export default class RelaxedMap extends SampleBase {
 					return item;
 				});
 		}
-		console.log('alignmentData=======>', alignmentData);
 
 		return (
 			<div className='control-pane diagram-control-pane'>

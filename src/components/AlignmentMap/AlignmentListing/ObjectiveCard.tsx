@@ -14,11 +14,13 @@ import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { LeftArrowIcon } from '../../../config/svg/GlobalSvg';
+import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
 export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
 	const {
+		t,
 		currentUser,
 		data,
 		handleDateChange,
@@ -27,9 +29,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
 		currentCycleEndDate,
+		handleDeleteOkr,
+		setOpenDrawer,
 	} = props;
 	const okr = data.data;
 
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
+		setOpenDrawer({ open, okr, kr, type, KRType });
+	};
 	const getProgessPercentage = (kr: any) => {
 		const { color } = getOkrProgressDetails({
 			value: kr.krScore,
@@ -165,7 +172,29 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<Box className='kr-item-col2'>
 									{getProgessPercentage(kr)}
 
-									<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+									{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+										<OkrPopperMenu
+											okr={okr}
+											kr={kr}
+											type={4}
+											t={t}
+											handleDeleteOkr={handleDeleteOkr}
+											KRType={'WithParent'}
+											handleAcceptDeclineClick={handleAcceptDeclineClick}
+											{...props}
+											currentUser={currentUser}
+										/>
+									) : (
+										<OkrPopperMenu
+											okr={okr}
+											kr={kr}
+											type={2}
+											t={t}
+											handleDeleteOkr={handleDeleteOkr}
+											{...props}
+											currentUser={currentUser}
+										/>
+									)}
 								</Box>
 							</Box>
 						))}
