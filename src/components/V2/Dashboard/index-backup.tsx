@@ -121,51 +121,42 @@ export const Dashboard: React.FC<any> = (props) => {
 	};*/
 
 	return (
-		<Fragment>
-			<Box className='progress-cards'>
-				<Box className='progress-main-card'></Box>
-				<Box className='progress-card'></Box>
-				<Box className='progress-card'></Box>
-				<Box className='progress-card'></Box>
-				<Box className='progress-card'></Box>
-			</Box>
-			<div className='my-progress'>
-				{listOkrResult && (
-					<Fragment>
-						{chartData && (
-							<Typography variant='h3' className='home-title'>
-								{t('myProgressLabel')}
-							</Typography>
-						)}
-						<div className='okr-progress-area'>
-							<div className='donut-chart-dashboard'>
-								<PieChart
-									lineWidth={22}
-									data={chartData}
-									style={{ position: 'relative', overflow: 'visible' }}
-									paddingAngle={1}
-									animate
-									segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : undefined)}
-									segmentsShift={(index) => (index === selected ? 3 : 0)}
-								>
-									{chartData && (
-										<g>
-											<circle cx='50' cy='50' r='33%' fill='white' />
-											<text x='40' y='50' style={{ fontSize: '12px', fontWeight: 700 }}>
-												{listOkrResult.avgScore ? listOkrResult.avgScore : 0}%
-											</text>
-											<text x='33' y='60' style={{ fontSize: '6px' }}>
-												{'OKRs Attained'}
-											</text>
-										</g>
-									)}
-								</PieChart>
-							</div>
-							<div className='okr-progress-filter'>{renderProgressPoint()}</div>
+		<div className='my-progress'>
+			{listOkrResult && (
+				<Fragment>
+					{chartData && (
+						<Typography variant='h3' className='home-title'>
+							{t('myProgressLabel')}
+						</Typography>
+					)}
+					<div className='okr-progress-area'>
+						<div className='donut-chart-dashboard'>
+							<PieChart
+								lineWidth={22}
+								data={chartData}
+								style={{ position: 'relative', overflow: 'visible' }}
+								paddingAngle={1}
+								animate
+								segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : undefined)}
+								segmentsShift={(index) => (index === selected ? 3 : 0)}
+							>
+								{chartData && (
+									<g>
+										<circle cx='50' cy='50' r='33%' fill='white' />
+										<text x='40' y='50' style={{ fontSize: '12px', fontWeight: 700 }}>
+											{listOkrResult.avgScore ? listOkrResult.avgScore : 0}%
+										</text>
+										<text x='33' y='60' style={{ fontSize: '6px' }}>
+											{'OKRs Attained'}
+										</text>
+									</g>
+								)}
+							</PieChart>
 						</div>
-					</Fragment>
-				)}
-			</div>
-		</Fragment>
+						<div className='okr-progress-filter'>{renderProgressPoint()}</div>
+					</div>
+				</Fragment>
+			)}
+		</div>
 	);
 };

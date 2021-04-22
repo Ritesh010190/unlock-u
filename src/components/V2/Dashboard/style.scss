@@ -4,7 +4,6 @@
 }
 .progress-cards {
 	@include flex;
-	justify-content: space-between;
 	padding: 1.875em 0;
 	.progress-main-card {
 		@include flex;
@@ -15,6 +14,7 @@
 		width: 100%;
 		height: 100%;
 		padding: 0.875em 1.25em;
+		margin-right: 1.25em;
 		background: $backgroundColor1;
 		box-shadow: 0px 0px 5px rgba(41, 41, 41, 0.1);
 		border-radius: 6px;
@@ -22,43 +22,51 @@
 			@include flex;
 			justify-content: space-between;
 		}
-		.progress-bar-main {
-			button {
-				padding: 0;
-				border: none;
-				background: transparent;
-				width: 100%;
-				text-align: left;
-			}
-			.MuiSlider-root {
-				padding: 0;
+	}
+	.progress-bar {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 15px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
 				height: 15px;
-				display: block;
-				margin: 0.25em 0;
-				.MuiSlider-rail {
-					height: 15px;
-					opacity: 1;
-					background: $color5;
-					@include border-radius(15px);
-				}
-				.MuiSlider-track {
-					height: 15px;
-					@include border-radius(15px);
-				}
-				.Mui-disabled {
-					display: none;
-				}
-				.MuiSlider-thumb {
-					width: 14px;
-					height: 14px;
-					margin-top: -7px;
-					margin-left: -5px;
-					top: 50%;
-					background: $backgroundColor1;
-					border: 1px solid $color2;
-					opacity: 0.5;
-				}
+				opacity: 1;
+				background: $color5;
+				@include border-radius(15px);
 			}
+			.MuiSlider-track {
+				height: 15px;
+				@include border-radius(15px);
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				width: 14px;
+				height: 14px;
+				margin-top: -7px;
+				margin-left: -5px;
+				top: 50%;
+				background: $backgroundColor1;
+				border: 1px solid $color2;
+				opacity: 0.5;
+			}
+		}
+	}
+	.progress-card-top {
+		.bold-text {
+			font-weight: $fontWeightBold;
+		}
+		.MuiTypography-h5 {
+			color: $color9;
 		}
 	}
 	.progress-card-bottom {
@@ -103,15 +111,32 @@
 		flex-direction: column;
 		justify-content: space-between;
 		padding: 0.875em 1.25em;
+		margin-right: 1.25em;
 		max-width: 172px;
 		min-height: 152px;
 		width: 100%;
 		height: 100%;
 		background: $backgroundColor1;
 		@include border-radius(5px);
+		box-shadow: 0px 0px 5px rgba(41, 41, 41, 0.1);
+		&:last-child {
+			margin-right: 0;
+		}
 		.progress-card-bottom {
+			flex-direction: column;
+			align-items: unset;
 			.okrs-count {
 				@include flex;
+				justify-content: space-between;
+			}
+			.progress-bar {
+				.MuiSlider-root {
+					height: 6px;
+					.MuiSlider-rail,
+					.MuiSlider-track {
+						height: 6px;
+					}
+				}
 			}
 		}
 	}
