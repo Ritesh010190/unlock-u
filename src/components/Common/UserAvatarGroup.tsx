@@ -11,6 +11,7 @@ interface ContributorDetailsProps {
 	firstName?: String;
 	lastName?: String;
 	imagePath?: string;
+	image?: string;
 	fullName?: String;
 	isSource?: boolean;
 }
@@ -69,7 +70,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						className='contributor-owner'
 						key={`user-icon-${loginUserAvatar.employeeId}`}
 						alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-						src={loginUserAvatar.imagePath || ''}
+						src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
 					>
 						{getUserName({
 							firstName: loginUserAvatar.firstName || '',
@@ -89,7 +90,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
 										key={`user-icon-${item.employeeId}`}
 										alt={`${item.firstName} ${item.lastName}`}
-										src={item.imagePath || ''}
+										src={item.imagePath || item.image || ''}
 									>
 										{getUserName({
 											firstName: item.firstName || '',

@@ -83,12 +83,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 					)*/}
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
-							{/*	<UserAvatarGroup
+							<UserAvatarGroup
 								{...props}
 								contributorDetails={
-									okr.contributors && okr.contributors.length
-										? okr.contributors.filter(
-												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.filter(
+												(item: any) =>
+													(item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource) || item.userType !== 'Owner'
 										  )
 										: []
 								}
@@ -98,15 +99,15 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								handleAddUserClick={() => {}}
 								max={3}
 								loginUserAvatar={
-									okr.contributors && okr.contributors.length
-										? okr.contributors.find((item: any) => item.isSource)
-											? okr.contributors.find((item: any) => item.isSource)
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((item: any) => item.isSource || item.userType === 'Owner')
+											? okr.okrViewContributors.find((item: any) => item.isSource || item.userType === 'Owner')
 											: okr
 										: okr
 								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
-							/>*/}
+							/>
 						</Box>
 
 						<Box className='cycleProgress'>
@@ -116,7 +117,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
 											value={getMonthDate(okr?.dueDate)}
-											handleDateChange={(date: any) => handleDateChange(date, okr)}
+											handleDateChange={() => {}} //(date: any) => handleDateChange(date, okr)
 											name={''}
 											showLabel={false}
 											minDate={new Date()}
@@ -125,7 +126,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											helperText={''}
 											format='MMM d'
 											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											handleKeyboardButtonClick={() => {}} //handleKeyboardButtonClick
 											disableToolbar={false}
 											durationCycleDetail={durationCycleDetail}
 											handleEndOfMonthDateSelection={(detail: any) =>
@@ -139,7 +140,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} />
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 						</Box>
 					</Box>

@@ -8,7 +8,7 @@ import cardLink from '../../../images/cardLink.svg';
 import CircularProgress from '../CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getMonthDate } from '../../../config/utils';
+import { getMonthDate, getOkrProgressDetails } from '../../../config/utils';
 import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -29,6 +29,19 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		currentCycleEndDate,
 	} = props;
 	const okr = data.data;
+
+	const getProgessPercentage = (kr: any) => {
+		const { color } = getOkrProgressDetails({
+			value: kr.krScore,
+			dueDate: kr.krDueDate,
+		});
+
+		return (
+			<Typography className='kr-percentage' style={{ color: color }}>
+				{kr?.krScore}%
+			</Typography>
+		);
+	};
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
@@ -67,9 +80,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<InfoIcon />
 								<Typography variant='body2'>Action Required</Typography>
 							</Box>
-
-							
-	                </Box>*/}
+	                	</Box>*/}
 					</Box>
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
@@ -78,7 +89,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-												(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+												(items: any) =>
+													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+													items.userType !== 'Owner'
 										  )
 										: []
 								}
@@ -86,10 +99,16 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								avatarClassName=''
 								isButtonVisible={false}
 								max={3}
-								loginUserAvatar={okr}
+								loginUserAvatar={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											: okr
+										: okr
+								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
-								isOnHoverVisible={false}
+								isOnHoverVisible={true}
 							/>
 						</Box>
 
@@ -100,7 +119,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
 											value={getMonthDate(okr?.dueDate)}
-											handleDateChange={(date: any) => handleDateChange(date, okr)}
+											handleDateChange={() => {}} //(date: any) => handleDateChange(date, okr)
 											name={''}
 											showLabel={false}
 											minDate={new Date()}
@@ -109,7 +128,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											helperText={''}
 											format='MMM d'
 											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											handleKeyboardButtonClick={() => {}} //handleKeyboardButtonClick
 											disableToolbar={false}
 											durationCycleDetail={durationCycleDetail}
 											handleEndOfMonthDateSelection={(detail: any) =>
@@ -123,7 +142,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} />
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 						</Box>
 					</Box>
@@ -144,7 +163,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Tooltip>
 								</Box>
 								<Box className='kr-item-col2'>
-									<Typography className='kr-percentage'>{kr?.krScore}</Typography>
+									{getProgessPercentage(kr)}
 
 									<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 								</Box>

@@ -30,7 +30,6 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
 
-
 let diagramInstance;
 // let hSpacing;
 // let vSpacing;
@@ -45,7 +44,6 @@ export default class RelaxedMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 	}
-	
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -71,7 +69,10 @@ export default class RelaxedMap extends SampleBase {
 		}
 		return <ObjectiveCard data={data} {...this.props} />;
 	};
-	rendereComplete() { }
+	rendereComplete() {
+		// diagramInstance.reset();
+		// diagramInstance.fitToPage();
+	}
 	RenameCard = (data) => {
 		alert(data.data.TextToShow);
 	};
@@ -105,14 +106,14 @@ export default class RelaxedMap extends SampleBase {
 		const { alignResult } = this.props;
 		//const { t } = useTranslation();
 		let alignmentData = [];
-		console.log('alignResult====>', alignResult);
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+						<Typography>Loading...</Typography>
+						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
 						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography>
+						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
@@ -172,7 +173,7 @@ export default class RelaxedMap extends SampleBase {
 								id='diagram'
 								ref={(diagram) => (diagramInstance = diagram)}
 								width={'100%'}
-								height={window.innerHeight - 230}
+								height={'1500px'}
 								snapSettings={{ constraints: SnapConstraints.None }}
 								nodeTemplate={template}
 								// backgroundColor='#6BA5D7'
@@ -225,10 +226,10 @@ export default class RelaxedMap extends SampleBase {
 								getConnectorDefaults={(connector, diagram) => {
 									return connectorDefaults(connector, diagram);
 								}}
-							//   created={() => {
-							//     //fits the diagram content within the viewport
-							//     diagramInstance.fitToPage();
-							//   }}
+								//   created={() => {
+								//     //fits the diagram content within the viewport
+								//     diagramInstance.fitToPage();
+								//   }}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 							</DiagramComponent>
@@ -282,7 +283,7 @@ function nodeDefaults(obj, diagram) {
 	obj.click = () => {
 		// console.log('hi--------------------');
 	};
-	obj.isExpanded = false;
+	obj.isExpanded = true;
 	return obj;
 }
 //sets default value for Connector.
