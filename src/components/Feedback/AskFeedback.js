@@ -40,7 +40,6 @@ export default function AskFeedback(props) {
 		feedbackRequestId,
 	} = props;
 
-	console.log('Feedback ======>', props);
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId, okrViewKeyResults } = objective || {
 		feedbackOnTypeId: 0,
 		objectiveName: '',
@@ -159,12 +158,14 @@ export default function AskFeedback(props) {
 				}
 			} else if (requestOneOnOne) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
-					const typeId =
-						type === 'okr'
-							? objective.assignmentTypeId === 1
-								? objective.goalKeyId
-								: objective.goalObjectiveId
-							: getSelectedKR();
+					let typeId = 0;
+					if (type === 'okr' && objective.assignmentTypeId) {
+						typeId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+					} else if (type === 'okr' && objective.objectiveType) {
+						typeId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+					} else {
+						typeId = getSelectedKR();
+					}
 					props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, formData.employeeIds, formData.message, 2);
 				}
 			} else if (getLocalStorageItem('currentUser') || props.currentUser || keyDetails) {
