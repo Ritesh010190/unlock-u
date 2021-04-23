@@ -45,7 +45,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 							<OkrPopperMenu
-							    poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}
 								type={3}
 								t={t}
@@ -54,7 +54,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
 								{...props}
 								currentUser={currentUser}
-								poperPlacement ={'bottom-start'}
+								poperPlacement={'bottom-start'}
 							/>
 						</Box>
 					</Box>

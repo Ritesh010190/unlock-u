@@ -22,7 +22,19 @@ import {
 } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked, currentUser,poperClassName,poperPlacement } = props;
+	const {
+		t,
+		okr,
+		kr,
+		type,
+		handleDeleteOkr,
+		handleAcceptDeclineClick,
+		KRType,
+		isLocked,
+		currentUser,
+		poperClassName,
+		poperPlacement,
+	} = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
