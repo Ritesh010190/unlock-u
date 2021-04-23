@@ -1,14 +1,9 @@
 import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
-import calendarSmall from '../../../images/calendarSmall.svg';
 import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import cardLink from '../../images/cardLink.svg';
-import { AddIconSvg, ProfileIcon } from '../../../config/svg/CommonSvg';
-import { AvatarGroup } from '@material-ui/lab';
 import krFlag from '../../../images/krFlag.svg';
-import settingIcon from '../../../images/settingIcon.svg';
-import infoIcon from '../../../images/infoIcon.svg';
 import CircularProgress from '../CircularProgress';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -16,10 +11,12 @@ import DatePicker from '../../Common/DatePicker';
 import { getMonthDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const {
-		// okr,
+		t,
+		handleDeleteOkr,
 		data,
 		isLocked,
 		currentUser,
@@ -29,8 +26,14 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
 		currentCycleEndDate,
+		setOpenDrawer,
 	} = props;
 	const okr = data.data;
+
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
+		setOpenDrawer({ open, okr, kr, type, KRType });
+	};
+
 	return (
 		<React.Fragment>
 			<Box className='alignment-card orphan-card'>
@@ -55,7 +58,16 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+							<OkrPopperMenu
+								okr={okr}
+								type={3}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								KRType={'Standalone'}
+								handleAcceptDeclineClick={handleAcceptDeclineClick}
+								{...props}
+								currentUser={currentUser}
+							/>
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
@@ -135,7 +147,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											module='goal'
 										/>
 									</Box>
-									{/*<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>*/}
+									<Typography variant='body2'>{okr?.cycle}</Typography>
 								</Box>
 							</Box>
 
