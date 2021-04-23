@@ -147,7 +147,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											module='goal'
 										/>
 									</Box>
-									<Typography variant='body2'>{okr?.cycle}</Typography>
+									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>
 
