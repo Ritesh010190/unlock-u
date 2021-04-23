@@ -3,6 +3,8 @@ import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
 import { getAlignmentList, resetAlignment } from '../../action/alignment';
+import { searchEmployee } from '../../action/search';
+import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
 import { updateStatus, getOkrStatusList, deleteObjective, deleteContributor } from '../../action/myGoal';
 import {
 	requestOneToOnePersonalFeedback,
@@ -15,6 +17,13 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
+import {
+	giveFeedback,
+	askFeedback,
+	resetFeedback,
+	requestOneToOneFeedback,
+	commentFeedback,
+} from '../../action/feedback';
 const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
@@ -40,6 +49,16 @@ const mapDispatchToProps = (dispatch) =>
 			viewPersonalFeedback,
 			deleteObjective,
 			deleteContributor,
+			giveFeedback,
+			askFeedback,
+			resetFeedback,
+			requestOneToOneFeedback,
+			commentFeedback,
+			searchEmployee,
+			updatePage,
+			getPreviousCycleDetails,
+			updateRoute,
+			updatePrevRoute,
 		},
 		dispatch
 	);
