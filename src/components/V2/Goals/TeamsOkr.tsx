@@ -243,7 +243,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 												color='primary'
 												onClick={handleSave}
 											>
-												Save {disableButton}
+												Save
 											</Button>
 										</div>
 									</Box>
