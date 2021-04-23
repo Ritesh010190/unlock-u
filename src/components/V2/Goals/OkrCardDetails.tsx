@@ -150,7 +150,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								</Box>
 								<Box className='user-count-txt'>
 									<ProfileIcon />
-									<Typography variant='body2'>0</Typography>
+									<Typography variant='body2'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
 								</Box>
 							</Box>
 						</Box>
