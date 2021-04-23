@@ -31,7 +31,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon'>
+						<IconButton className='connect-icon connect-icon-first'>
 							<IndividualSmallIcon />
 						</IconButton>
 						<IconButton className='connect-icon connect-icon-arrow'>
