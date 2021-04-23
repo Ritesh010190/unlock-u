@@ -205,7 +205,7 @@ export default class CompactViewOKRMap extends SampleBase {
 									orientation: 'LeftToRight',
 									// orientation: 'TopToBottom',
 									horizontalSpacing: 200,
-									verticalSpacing: 130,
+									verticalSpacing: 30,
 									arrangement: ChildArrangement.Linear,
 									// arrangement: ChildArrangement.NonLinear,
 									getLayoutInfo: (node, options) => {
@@ -272,7 +272,7 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
-	obj.height = 180;
+	obj.height = 110;
 	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveType === 1) {
