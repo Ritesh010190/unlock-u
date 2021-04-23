@@ -22,7 +22,7 @@ import {
 } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked, currentUser } = props;
+	const { t, okr, kr, type, handleDeleteOkr, handleAcceptDeclineClick, KRType, isLocked, currentUser,poperClassName,poperPlacement } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -50,10 +50,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			<Popper
-				className='popper-menu-list okr-list-popper-menu'
+				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}
 				open={openMenu}
 				anchorEl={anchorEl}
-				placement='bottom-end'
+				placement={poperPlacement || 'bottom-end'}
 				transition
 			>
 				{({ TransitionProps }) => (

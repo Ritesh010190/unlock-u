@@ -235,11 +235,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							{/* {okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
 							<OkrPopperMenu
+							    poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}
 								type={1}
 								t={t}
 								currentUser={currentUser}
 								handleDeleteOkr={handleDeleteOkr}
+								poperPlacement ={'bottom-start'}
 								{...props}
 							/>
 							{/* )} */}
@@ -342,6 +344,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 									{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 										<OkrPopperMenu
+										    poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
 											kr={kr}
 											type={4}
@@ -351,9 +354,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											handleAcceptDeclineClick={handleAcceptDeclineClick}
 											{...props}
 											currentUser={currentUser}
+											poperPlacement ={'bottom-start'}
 										/>
 									) : (
 										<OkrPopperMenu
+										    poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
 											kr={kr}
 											type={2}
@@ -361,6 +366,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											handleDeleteOkr={handleDeleteOkr}
 											{...props}
 											currentUser={currentUser}
+											poperPlacement ={'bottom-start'}
 										/>
 									)}
 								</Box>

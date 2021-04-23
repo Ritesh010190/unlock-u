@@ -40,12 +40,14 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 							<OkrPopperMenu
+							    poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}
 								type={1}
 								t={t}
 								currentUser={currentUser}
 								handleDeleteOkr={handleDeleteOkr}
 								{...props}
+								poperPlacement ={'bottom-start'}
 							/>
 						</Box>
 					</Box>
