@@ -8,16 +8,10 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
-export interface CompactStandaloneCardProps { }
+export interface CompactStandaloneCardProps {}
 
 const CompactStandaloneCard: React.FC<any> = (props: any) => {
-	const {
-		t,
-		handleDeleteOkr,
-		data,
-		currentUser,
-		setOpenDrawer,
-	} = props;
+	const { t, handleDeleteOkr, data, currentUser, setOpenDrawer } = props;
 	const okr = data.data;
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -63,7 +57,6 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-
 						{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 							<Box className='action-message-wrap'>
 								<Box className='action-message'>
@@ -80,9 +73,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						{okr?.krStatusId === Enums.KR_STATUS_ACCEPTED && (
 							<List className='card-key-result'>
 								<ListItem>
-									<IndividualSmallIcon />  <Typography variant='body2'>
-									{okr.okrViewContributors.length}
-							   </Typography>
+									<IndividualSmallIcon /> <Typography variant='body2'>{okr.okrViewContributors.length}</Typography>
 								</ListItem>
 							</List>
 						)}
