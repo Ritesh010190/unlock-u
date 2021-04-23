@@ -205,7 +205,7 @@ export default class CompactViewOKRMap extends SampleBase {
 									orientation: 'LeftToRight',
 									// orientation: 'TopToBottom',
 									horizontalSpacing: 200,
-									verticalSpacing: 130,
+									verticalSpacing: 30,
 									arrangement: ChildArrangement.Linear,
 									// arrangement: ChildArrangement.NonLinear,
 									getLayoutInfo: (node, options) => {

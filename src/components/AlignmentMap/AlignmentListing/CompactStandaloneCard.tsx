@@ -6,23 +6,23 @@ import CircularProgress from '../CircularProgress';
 import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
+import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
-export interface CompactStandaloneCardProps {}
+export interface CompactStandaloneCardProps { }
 
 const CompactStandaloneCard: React.FC<any> = (props: any) => {
 	const {
-		// okr,
+		t,
+		handleDeleteOkr,
 		data,
-		isLocked,
 		currentUser,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
-		currentCycleEndDate,
+		setOpenDrawer,
 	} = props;
 	const okr = data.data;
+
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
+		setOpenDrawer({ open, okr, kr, type, KRType });
+	};
 	return (
 		<React.Fragment>
 			<Box className='alignment-card compact-view compact-view-orphan'>
@@ -50,22 +50,20 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='progressChart'>
 								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
-							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+							<OkrPopperMenu
+								okr={okr}
+								type={3}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								KRType={'Standalone'}
+								handleAcceptDeclineClick={handleAcceptDeclineClick}
+								{...props}
+								currentUser={currentUser}
+							/>
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						{/*<List className='card-key-result'>
-						   <ListItem>
-							   <Typography variant='body2'>
-							      3 Key Results
-							   </Typography>       
-						   </ListItem>
-						   <ListItem>
-						   <IndividualSmallIcon />  <Typography variant='body2'>
-							    5
-							   </Typography>
-						   </ListItem>
-	                  </List>*/}
+
 						{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 							<Box className='action-message-wrap'>
 								<Box className='action-message'>
@@ -78,6 +76,15 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									<OKRButton className='button-decline' text={'Decline'} />
 								</Box>
 							</Box>
+						)}
+						{okr?.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+							<List className='card-key-result'>
+								<ListItem>
+									<IndividualSmallIcon />  <Typography variant='body2'>
+									{okr.okrViewContributors.length}
+							   </Typography>
+								</ListItem>
+							</List>
 						)}
 					</Box>
 				</Box>
