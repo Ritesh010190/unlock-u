@@ -26,6 +26,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
+		props.getOkrMasterData();
 		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			getAlignmentData();

@@ -5,7 +5,13 @@ import { withRouter } from 'react-router-dom';
 import { getAlignmentList, resetAlignment } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
-import { updateStatus, getOkrStatusList, deleteObjective, deleteContributor } from '../../action/myGoal';
+import {
+	updateStatus,
+	getOkrStatusList,
+	deleteObjective,
+	deleteContributor,
+	getOkrMasterData,
+} from '../../action/myGoal';
 import {
 	requestOneToOnePersonalFeedback,
 	askDetailsPersonalFeedback,
@@ -28,6 +34,9 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
+		// new reducer state for okr master data
+		okrMasterData: state.okrReducer.okrMasterData,
+		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
 	};
 };
 
@@ -59,6 +68,7 @@ const mapDispatchToProps = (dispatch) =>
 			getPreviousCycleDetails,
 			updateRoute,
 			updatePrevRoute,
+			getOkrMasterData,
 		},
 		dispatch
 	);
