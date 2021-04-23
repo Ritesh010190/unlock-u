@@ -590,6 +590,14 @@
 	}
 	.card-toggle{
 		margin:-0.6875em 0 0em 0;
+		.action-message-wrap{
+			.action-message{
+				margin-left: 0;
+			}
+		}
+		.orphen-action-btn{
+            left:0;
+		}
 	}
 	.MuiIconButton-root.connect-icon{
         &.connect-icon-first{
