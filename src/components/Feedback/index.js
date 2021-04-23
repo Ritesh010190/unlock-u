@@ -342,6 +342,8 @@ export default function Feedback(props) {
 		} else {
 			requestedTo = [feedbackDetail.employeeId];
 		}
+
+		console.log('feedbackDetail', type, feedbackDetail);
 		if (type === 1) {
 			const data = {
 				requestId: feedbackDetail.id,

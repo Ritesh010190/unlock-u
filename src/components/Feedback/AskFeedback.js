@@ -142,10 +142,12 @@ export default function AskFeedback(props) {
 			if (isAskFeedback) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					let feedbackOnId = 0;
-					if (type === 'okr' && objective.assignmentTypeId) {
-						feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
-					} else if (type === 'okr' && objective.objectiveType) {
-						feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+					if (type === 'okr') {
+						if (objective.assignmentTypeId) {
+							feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+						} else if (objective.objectiveType) {
+							feedbackOnId = objective.objectiveType === 2 && objective.krId ? objective.krId : objective.objectiveId;
+						}
 					} else {
 						feedbackOnId = getSelectedKR();
 					}
@@ -162,10 +164,12 @@ export default function AskFeedback(props) {
 			} else if (requestOneOnOne) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					let typeId = 0;
-					if (type === 'okr' && objective.assignmentTypeId) {
-						typeId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
-					} else if (type === 'okr' && objective.objectiveType) {
-						typeId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+					if (type === 'okr') {
+						if (objective.assignmentTypeId) {
+							typeId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+						} else if (objective.objectiveType) {
+							typeId = objective.objectiveType === 2 && objective.krId ? objective.krId : objective.objectiveId;
+						}
 					} else {
 						typeId = getSelectedKR();
 					}
@@ -288,7 +292,13 @@ export default function AskFeedback(props) {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
-								{objective.assignmentTypeId !== 1 ? objectiveName : objective.keyDescription}
+								{/* This is for Dashboard Listing */}
+								{objective.assignmentTypeId && objective.assignmentTypeId !== 1
+									? objectiveName
+									: objective.keyDescription}
+
+								{/* This is for Alignment map */}
+								{objective.objectiveType && objective.objectiveType !== 1 ? objective.name : objective.krName}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>
