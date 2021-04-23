@@ -212,6 +212,15 @@
 			   opacity: 0;
 			}
 		 }
+		 .progressChart {
+			max-width: 3.625em;
+			.CircularProgressbar{
+				.CircularProgressbar-text{
+					font-size: 1.15em!important;
+					font-weight:bold;
+				}
+			}
+		}
 	}
 	.card-key-result{
 		padding: 0;
@@ -388,17 +397,6 @@
 		}
 		
 	}
-	.progressChart {
-		max-width: 3.625em;
-		.CircularProgressbar{
-			.CircularProgressbar-text{
-				font-size: 1.5625em!important;
-				font-weight:bold;
-			}
-		}
-	}
-	
-	
 	.kr-list {
 		@include flex;
 		flex-direction: column;
@@ -670,15 +668,6 @@
 			}
 		}
 				
-	}
-	.progressChart {
-		max-width: 3.625em;
-		.CircularProgressbar{
-			.CircularProgressbar-text{
-				font-size: 1.5625em!important;
-				font-weight:bold;
-			}
-		}
 	}
 	.people-card-tag{
 		border-top: 1px solid $color5;
