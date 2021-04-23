@@ -92,13 +92,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	};
 
 	const handleDelete = (nodeId: string) => {
-	let filterTeams: any[] = []
-		selectedTeams.forEach((data:any) => {
+		let filterTeams: any[] = [];
+		selectedTeams.forEach((data: any) => {
 			if (data.id != nodeId) {
 				filterTeams.push(data);
 			}
 		});
-		setSelectedTeams(filterTeams)
+		setSelectedTeams(filterTeams);
 	};
 
 	const editTree = () => {
@@ -198,9 +198,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 														}}
 														name='checkedA'
 														style={{
-															transform: "scale(1.2)",
+															transform: 'scale(1.2)',
 														}}
-														size = 'small'
+														size='small'
 													/>
 												}
 												label='Select All'
