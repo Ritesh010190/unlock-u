@@ -207,7 +207,7 @@ export default class Syncfusion extends SampleBase {
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
-							height={'800px'}
+							height={'1500px'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'
@@ -325,6 +325,7 @@ function nodeDefaults(obj, diagram) {
 	obj.width = 350;
 	obj.height = 250;
 	//obj.isExpanded = false;
+	obj.offsetY = obj.data.index * 300;
 	return obj;
 }
 //sets default value for Connector.

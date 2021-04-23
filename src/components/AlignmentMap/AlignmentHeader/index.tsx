@@ -56,6 +56,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 
 	useEffect(() => {
 		return () => {

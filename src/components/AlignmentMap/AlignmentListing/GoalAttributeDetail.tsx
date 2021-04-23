@@ -1,0 +1,407 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import {
+	Box,
+	FormLabel,
+	Switch,
+	Typography,
+	TextField,
+	Grid,
+	Button,
+	Collapse,
+	ButtonGroup,
+	ListItemAvatar,
+	ListItemText,
+	Avatar,
+} from '@material-ui/core';
+import moment from 'moment';
+import DatePicker from '../../Common/DatePicker';
+import {
+	AddIconSvg,
+	DashIcon,
+	IndividualIcon,
+	TeamIcon,
+	ObjectiveIcon,
+	LinkingIcon,
+} from '../../../config/svg/CommonSvg';
+import { Enums } from '../../../config/enums';
+import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../services/StorageService';
+// import { OKRTextEditor } from '../../Common/OKRTextEditor';
+import { OKRCKEditor } from '../../Common/OKRCKEditor';
+import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
+
+export const GoalAttributeDetail: React.FC<any> = (props) => {
+	const {
+		t,
+		okrMasterData,
+		durationCycleDetail,
+		currentCycleEndDate,
+		objectiveDetail,
+		goalAttrDateError,
+		setIsSaveDisabled,
+		setGoalsAttribute,
+		goalsAttribute,
+		goalDetail,
+		updateGoalDueDate,
+		updateGoalStartDate,
+	} = props;
+	console.log('goalsAttributegoalsAttribute', props);
+	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
+	const isPrivate = getLocalStorageItem('isPrivate');
+	const [objDesc, setObjDesc] = useState<boolean>(false);
+
+	const [currentGoalId, setCurrentGoalId] = useState<number>(2);
+	const [teamDetails, setTeamDetails] = useState<any>(null);
+	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
+	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
+	const [treeNodesData, setTreeNodesData] = React.useState<NodesProps[] | null>(null);
+	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
+	const loggedInUserDetail = getUserDetails();
+	useEffect(() => {
+		objectiveDetail.name && setGoalsAttribute({ ...goalsAttribute, name: objectiveDetail.name });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
+
+	useEffect(() => {
+		selectedTeams &&
+			selectedTeams.length > 0 &&
+			setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: selectedTeams });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedTeams]);
+
+	useEffect(() => {
+		if (objectiveDetail.teamOkrRequests?.length > 0) {
+			goalsAttribute.objectiveTypeId = 1;
+		}
+		if (goalsAttribute && goalsAttribute.objectiveTypeId) {
+			setCurrentGoalId(goalsAttribute.objectiveTypeId);
+			if (goalsAttribute.objectiveTypeId === 1) {
+				getUserTeams();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalsAttribute]);
+
+	const getMinDate = (date: any) => {
+		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
+		return datesDifferenceInDays ? date : new Date();
+	};
+	const handleDescChange = () => {
+		setObjDesc((prev) => !prev);
+	};
+
+	const onHandleAssignmentTypeClick = (event: any, item: any) => {
+		setCurrentGoalId(item.goalTypeId);
+		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
+			getUserTeams();
+		}
+	};
+
+	const getUserTeams = async () => {
+		const apiRes = await props.getUserTeamsData('?goalType=1');
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setTeamDetails(apiRes?.data?.entityList || []);
+			prepareTeamData(apiRes?.data?.entityList || []);
+		}
+	};
+
+	const prepareTeamData = (data: any) => {
+		let completeOrgData: any = [];
+		for (let ii = 0; ii < data?.length; ii++) {
+			let orgData = data[ii];
+			let teamObj = {
+				id: orgData.organisationId,
+				fullname: orgData.organisationName,
+				teamCount: orgData.teamCount,
+				membersCount: orgData.membersCount,
+				children: [
+					{
+						id: '',
+						fullname: '',
+					},
+				],
+				secondaryText: 'Department',
+				imagePath: orgData.imagePath,
+			};
+			let orgEmpData = orgData.subTeamDetails;
+			let childrenData = [];
+			for (let jj = 0; jj < orgEmpData?.length; jj++) {
+				let childObj = {
+					id: orgEmpData[jj].organisationId,
+					fullname: orgEmpData[jj].organisationName,
+					teamCount: orgEmpData[jj].teamCount,
+					membersCount: orgEmpData[jj].membersCount,
+					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
+					secondaryText: 'Team',
+					imagePath: orgEmpData[jj].imagePath,
+				};
+				childrenData.push(childObj);
+			}
+			teamObj.children = childrenData;
+			completeOrgData.push(teamObj);
+		}
+		setTreeNodesData(completeOrgData);
+		setCompleteOrgData(completeOrgData);
+		let selVal: string[] = [];
+		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
+			selVal.push(objectiveDetail.teamOkrRequests[aa].teamId);
+			for (let bb = 0; bb < completeOrgData.length; bb++) {
+				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
+					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
+						completeOrgData[bb].children[cc].checked = true;
+					}
+				}
+			}
+		}
+		setSelectedValues(selVal);
+	};
+
+	const searchNode = (searchString: any) => {
+		let filteredData: any = [];
+		if (searchString.target.value.length > 3) {
+			for (let kk = 0; kk < teamDetails.length; kk++) {
+				if (completeOrgData[kk].fullname.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
+					filteredData.push(completeOrgData[kk]);
+				}
+			}
+			setTreeNodesData(filteredData);
+		} else {
+			setTreeNodesData(completeOrgData);
+		}
+	};
+
+	return (
+		<Box className='okr-drawer-content'>
+			<Box className='okr-drawer-content-inner'>
+				<form className='okr-attributes-form' noValidate autoComplete='off'>
+					<Box className='obj-label-name'>
+						<TextField
+							label={t('objectiveLabel')}
+							placeholder={t('Typename')}
+							InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
+							fullWidth
+							multiline
+							rows={2}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							error={(goalAttrDateError.type === 'name' && goalAttrDateError?.error) || ''}
+							helperText={(goalAttrDateError.type === 'name' && goalAttrDateError?.helperText) || ''}
+							value={goalsAttribute.name}
+							onChange={(event: any) => {
+								console.log('999', event.target.value, goalsAttribute);
+								setIsSaveDisabled(false);
+								setGoalsAttribute({ ...goalsAttribute, name: event.target.value });
+							}}
+						/>
+					</Box>
+					<Box className='desc-action'>
+						<Button className={`button-blue-text ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
+							{objDesc ? <DashIcon /> : <AddIconSvg />}
+							{t('objectiveDescLabel')}
+						</Button>
+						{isPrivate === 'true' && (
+							<Typography component='div'>
+								<Grid component='label' container alignItems='center' spacing={1}>
+									<Grid item>{t('publicLabel')}</Grid>
+									<Grid item>
+										<Switch
+											name='checkedB'
+											checked={
+												goalsAttribute.isPrivate === false
+													? goalsAttribute.isPrivate
+													: objectiveDetail.isPrivate
+													? objectiveDetail.isPrivate
+													: goalsAttribute.isPrivate
+											}
+											onChange={(event) => {
+												setIsSaveDisabled(false);
+												setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+											}}
+											disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+										/>
+									</Grid>
+									<Grid item>{t('privateLabel')}</Grid>
+								</Grid>
+							</Typography>
+						)}
+					</Box>
+					<Collapse in={objDesc}>
+						<Box className='obj-desc'>
+							<OKRCKEditor
+								className={'text-editor'}
+								toolbarClassName={'text-editor-toolbar'}
+								editorClassName={'text-editor-textarea'}
+								label={t('objectiveDescLabel')}
+								placeholder={t('objectiveDescPlaceholder')}
+								description={
+									goalsAttribute.objectiveDescription
+										? goalsAttribute.objectiveDescription
+										: objectiveDetail.objectiveDescription
+								}
+								handleEditorChange={(value: any) => {
+									setIsSaveDisabled(false);
+									setGoalsAttribute({
+										...goalsAttribute,
+										objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
+									});
+								}}
+							/>
+						</Box>
+					</Collapse>
+					<Box className='assignment-type-div'>
+						{!objectiveDetail.isPrivate && (
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+								<Box className='kr-field-row assigned-btn'>
+									<FormLabel component='legend'>
+										{t('ObjectiveFor')}
+										<ObjectiveIcon />
+									</FormLabel>
+									{goalTypes && goalTypes.length ? (
+										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+											{goalTypes.map((item: any) =>
+												item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
+													''
+												) : (
+													<OKRButton
+														className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+															item.goalTypeId === currentGoalId ? 'active' : ''
+														}`}
+														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+														text={item.name}
+														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+														key={'name_' + item.name}
+													/>
+												)
+											)}
+										</ButtonGroup>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
+						)}
+						{currentGoalId === 1 && !goalsAttribute.isPrivate && (
+							<TeamsOkr
+								{...props}
+								setSelectedTeams={setSelectedTeams}
+								selectedTeams={selectedTeams}
+								selectedValues={selectedValues}
+								setSelectedValues={setSelectedValues}
+								treeNodesData={treeNodesData}
+								searchNode={searchNode}
+								setTreeNodesData={setTreeNodesData}
+							></TeamsOkr>
+						)}
+					</Box>
+
+					<Box>
+						<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+							<Box className='kr-field-row assigned-btn'>
+								<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+								<Box className=' teams-listing'>
+									<ListItemAvatar>
+										{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												src={loggedInUserDetail.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: loggedInUserDetail.firstName,
+													lastName: loggedInUserDetail.lastName,
+													fullName: loggedInUserDetail.fullname,
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<Box className='contributor-info'>
+										<ListItemText
+											className='contributor-name'
+											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+											secondary={<Typography variant='body2'>Myself</Typography>}
+										/>
+										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='date-settings'>
+						<DatePicker
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
+							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
+							handleDateChange={(date: any) => {
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalStartDate(date, true);
+								} else {
+									updateGoalStartDate(date, false);
+								}
+							}}
+							name={''}
+							showLabel={false}
+							minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
+							maxDate={new Date(currentCycleEndDate)}
+							error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
+							helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
+							format='MMM d, yyyy'
+							handleKeyboardButtonClick={() => {}}
+							disableToolbar={false}
+							handleEndOfMonthDateSelection={(detail: any) => {
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalStartDate(detail, true);
+								} else {
+									updateGoalStartDate(detail, false);
+								}
+							}}
+						/>
+						<DatePicker
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
+							value={goalsAttribute.dueDate ? goalsAttribute.dueDate : objectiveDetail.dueDate}
+							handleDateChange={(date: any) => {
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalDueDate(date, true);
+								} else {
+									updateGoalDueDate(date, false);
+								}
+							}}
+							name={''}
+							showLabel={true}
+							minDate={objectiveDetail.startDate}
+							maxDate={currentCycleEndDate}
+							error={''}
+							helperText={''}
+							format='MMM d, yyyy'
+							handleKeyboardButtonClick={() => {}}
+							disableToolbar={false}
+							handleEndOfMonthDateSelection={(detail: any) => {
+								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									updateGoalDueDate(detail.endOfMonthDate, true);
+								} else {
+									updateGoalDueDate(detail.endOfMonthDate, false);
+								}
+							}}
+						/>
+					</Box>
+
+					<Box hidden>
+						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+							<Box className='kr-field-row assigned-btn'>
+								<Box className='link-objective-label'>
+									<LinkingIcon />
+									{t('linkObjeativeTitle')}
+								</Box>
+								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>
+							</Box>
+						</Box>
+					</Box>
+				</form>
+			</Box>
+		</Box>
+	);
+};
