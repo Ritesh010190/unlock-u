@@ -92,9 +92,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	};
 
 	const handleDelete = (nodeId: string) => {
-		console.info('You clicked the delete icon.');
-		//treeObj.uncheckAll([nodeId]);
-		//handleSave();
+	let filterTeams: any[] = []
+		selectedTeams.forEach((data:any) => {
+			if (data.id != nodeId) {
+				filterTeams.push(data);
+			}
+		});
+		setSelectedTeams(filterTeams)
 	};
 
 	const editTree = () => {
@@ -193,6 +197,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 															selectAllChanged(e, checked);
 														}}
 														name='checkedA'
+														style={{
+															transform: "scale(1.2)",
+														}}
+														size = 'small'
 													/>
 												}
 												label='Select All'

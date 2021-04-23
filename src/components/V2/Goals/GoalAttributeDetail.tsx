@@ -125,7 +125,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			let teamObj = {
 				id: orgData.organisationId,
 				fullname: orgData.organisationName,
-				teamCount: orgData.teamCount,
+				//teamCount: orgData.teamCount,
 				membersCount: orgData.membersCount,
 				children: [
 					{
@@ -269,7 +269,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Box className='kr-field-row assigned-btn'>
 									<FormLabel component='legend'>
 										{t('ObjectiveFor')}
-										<ObjectiveIcon />
 									</FormLabel>
 									{goalTypes && goalTypes.length ? (
 										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>

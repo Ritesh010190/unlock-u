@@ -2126,7 +2126,10 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 
 .teams-chips{
-	margin-top:1em;
+	margin: top 0.6em;
+	.MuiChip-root{
+		height:20px;
+	}
 }
 .plus-more-icon{
     background: #E3E5E5;
