@@ -125,7 +125,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			let teamObj = {
 				id: orgData.organisationId,
 				fullname: orgData.organisationName,
-				teamCount: orgData.teamCount,
+				//teamCount: orgData.teamCount,
 				membersCount: orgData.membersCount,
 				children: [
 					{
@@ -154,13 +154,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			completeOrgData.push(teamObj);
 		}
 		let selVal: string[] = [];
-		for (let aa = 0; aa < goalsAttribute?.teamOkrRequests?.length; aa++) {
+		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
-				if (completeOrgData[bb].id == goalsAttribute.teamOkrRequests[aa].id) {
+				if (completeOrgData[bb].id == objectiveDetail.teamOkrRequests[aa].id) {
 					completeOrgData[bb].isChecked = true;
 				}
 				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == goalsAttribute.teamOkrRequests[aa].teamId) {
+					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
 						completeOrgData[bb].children[cc].isChecked = true;
 					}
 				}
@@ -267,10 +267,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						{!objectiveDetail.isPrivate && (
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
 								<Box className='kr-field-row assigned-btn'>
-									<FormLabel component='legend'>
-										{t('ObjectiveFor')}
-										<ObjectiveIcon />
-									</FormLabel>
+									<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
 									{goalTypes && goalTypes.length ? (
 										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 											{goalTypes.map((item: any) =>
