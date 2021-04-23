@@ -294,6 +294,7 @@
 		align-items: flex-start;
 		justify-content: space-between;
 		padding: 0 0 0.875em;
+		min-height: 57px;
 		.cardHeader-col1{
 			@include flex;
 			align-items: flex-start;
@@ -511,7 +512,7 @@
 		background-color: $backgroundColor9;
 		@include border-radius(6px);
 		border: 1px solid $backgroundColor12;
-		padding: 0.375em 0.4375em;
+		padding: 0.375em 0 0.625em 0.4375em;
 	}
 	.cardHeader {
 		.cardTitle{
@@ -524,7 +525,7 @@
 		
 	}
 	.alignedRow{
-       padding: 0 1.0625em 0 0.75em;
+       padding: 0 1.5em 0 0.75em;
 	}
 	&:hover{
 		.action-message-wrap {
