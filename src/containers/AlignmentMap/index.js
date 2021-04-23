@@ -28,6 +28,10 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
+
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 	};
 };
 
