@@ -325,7 +325,7 @@ function nodeDefaults(obj, diagram) {
 	obj.width = 350;
 	obj.height = 250;
 	//obj.isExpanded = false;
-	obj.offsetY = obj.data.index * 300
+	obj.offsetY = obj.data.index * 300;
 	return obj;
 }
 //sets default value for Connector.

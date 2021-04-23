@@ -37,6 +37,9 @@ const mapStateToProps = (state) => {
 		// new reducer state for okr master data
 		okrMasterData: state.okrReducer.okrMasterData,
 		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 	};
 };
 

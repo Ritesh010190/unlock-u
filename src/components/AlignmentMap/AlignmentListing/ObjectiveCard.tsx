@@ -13,7 +13,6 @@ import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { LeftArrowIcon } from '../../../config/svg/GlobalSvg';
 import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 import { GoalAttributes } from './GoalAttributes';
 import {

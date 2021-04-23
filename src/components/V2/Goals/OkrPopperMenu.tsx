@@ -26,9 +26,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-
 	const keyData = type === 2 || type === 4 ? kr : okr;
-	const goalId = type === 1 ? okr?.goalObjectiveId : keyData?.goalKeyId;
+	const goalId = type === 1 ? okr?.goalObjectiveId || okr?.objectiveId : keyData?.goalKeyId || keyData?.krId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
 
 	const userDetail: any = getUserDetails();
