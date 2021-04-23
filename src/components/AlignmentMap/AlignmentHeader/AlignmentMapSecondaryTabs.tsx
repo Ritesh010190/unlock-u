@@ -36,7 +36,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 				<ListItem className='active-color'></ListItem>
 			</List>
 			<ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
-				<OKRButton key='okrView' className='active' text='OkR View' />
+				<OKRButton key='okrView' className='active' text='OKR View' />
 				<OKRButton key='peopleView' className='' text='People View' />
 			</ButtonGroup>
 		</Box>
