@@ -154,13 +154,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			completeOrgData.push(teamObj);
 		}
 		let selVal: string[] = [];
-		for (let aa = 0; aa < goalsAttribute?.teamOkrRequests?.length; aa++) {
+		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
-				if (completeOrgData[bb].id == goalsAttribute.teamOkrRequests[aa].id) {
+				if (completeOrgData[bb].id == objectiveDetail.teamOkrRequests[aa].id) {
 					completeOrgData[bb].isChecked = true;
 				}
 				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == goalsAttribute.teamOkrRequests[aa].teamId) {
+					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
 						completeOrgData[bb].children[cc].isChecked = true;
 					}
 				}
