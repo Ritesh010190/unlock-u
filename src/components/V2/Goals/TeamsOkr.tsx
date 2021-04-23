@@ -93,8 +93,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		}
 		if (selectedTeamsIds?.length > 0) {
 			disableButton = false;
-		}
-		else {
+		} else {
 			disableButton = true;
 		}
 	};
