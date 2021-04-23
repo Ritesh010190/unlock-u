@@ -25,7 +25,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		showAddGoal,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
-	console.log(teamOKRData);
 	const contributorObject = {
 		employeeId: 0,
 		designation: '',

@@ -13,6 +13,7 @@ import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { OkrListingHead } from './OkrListing/OkrListHead';
 import { TeamsOkrList } from './TeamsOkrList';
 import '../Dashboard/style.scss';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -55,7 +56,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					</Box>
 					<Box className='progress-bar'>
 						<Slider
-							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							className={cardClassName || ''}
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 20}
 							aria-label=''
 							valueLabelDisplay='off'
 							marks={false}
@@ -116,12 +118,12 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					<CardContent>
 						<Box className='obj-progress'>
 							<div className={`progress-main disp-flex `}>
-								{teamsOKR?.keyCount && teamsOKR?.keyCount > 0 ? (
+								{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
 									<Typography
 										variant='body2'
 										className={`progress-text disp-flex ${getCardColor(teamsOKR?.progressCode)}`}
 									>
-										{`${teamsOKR?.teamScore || 0}% Progress in last 7 Days`}
+										{`${teamsOKRDetails?.teamAvgScore || 0}% Progress in last 7 Days`}
 									</Typography>
 								) : (
 									<Typography variant='body2' className='progress-text disp-flex'>
@@ -129,15 +131,28 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 									</Typography>
 								)}
 								<Typography variant='body2' className='text-percentage disp-flex'>
-									{`${teamsOKR?.keyCount && teamsOKR?.keyCount > 0 ? teamsOKR?.teamScore || 0 : 0}%`}
+									{`${
+										teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+									}%`}
 								</Typography>
 							</div>
 							<LinearProgress
 								className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
 								variant='determinate'
-								value={teamsOKR?.keyCount && teamsOKR?.keyCount > 0 ? teamsOKR?.teamScore || 0 : 0}
+								value={
+									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+								}
 							/>
-							<Typography variant='body2'>{}</Typography>
+							<Box className='progress-card-bottom'>
+								<Box className='okr-counts-text'>
+									<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objectives`}</Typography>
+									<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Results`}</Typography>
+								</Box>
+								<Box className='user-count-txt'>
+									<ProfileIcon />
+									<Typography variant='body2'>0</Typography>
+								</Box>
+							</Box>
 						</Box>
 					</CardContent>
 				</Card>

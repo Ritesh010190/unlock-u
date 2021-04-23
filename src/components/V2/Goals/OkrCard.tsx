@@ -177,7 +177,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				colorClass = 'yellow';
 			} else if (progress?.toLowerCase() === 'ff2200') {
 				colorClass = 'red';
-			} else if (progress?.toLowerCase() === '60A917') {
+			} else if (progress?.toLowerCase() === '60a917') {
 				colorClass = 'green';
 			}
 		}
