@@ -58,6 +58,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	} = props;
 	let fields = { dataSource: treeNodesData, id: 'id', text: 'fullname', child: 'children' };
 	let treeObj: TreeViewComponent;
+	let selectedTeamsIds: any[] = [];
+	let disableButton: any = false;
+
 	const nodeTemplate = (data: NodesProps) => {
 		if (data.hasForm) {
 			return (
@@ -80,7 +83,20 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	};
 
 	const nodeChecked = (data: any) => {
-		//console.log(data);
+		if (data.data[0].isChecked == 'true') {
+			selectedTeamsIds.push(data.data[0].id);
+		} else {
+			const index = selectedTeamsIds.indexOf(data.data[0].id, 0);
+			if (index > -1) {
+				selectedTeamsIds.splice(index, 1);
+			}
+		}
+		if (selectedTeamsIds?.length > 0) {
+			disableButton = false;
+		}
+		else {
+			disableButton = true;
+		}
 	};
 
 	const handleClose = () => {
@@ -214,6 +230,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 												showCheckBox={true}
 												fields={fields}
 												nodeTemplate={nodeTemplate.bind(this)}
+												nodeChecked={nodeChecked}
 											/>
 										</div>
 
@@ -222,12 +239,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 												cancel
 											</Button>
 											<Button
-												//disabled={checkForUpdate()}
+												disabled={disableButton}
 												className='button-blue-filled'
 												color='primary'
 												onClick={handleSave}
 											>
-												Save
+												Save {disableButton}
 											</Button>
 										</div>
 									</Box>
