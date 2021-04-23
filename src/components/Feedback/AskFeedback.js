@@ -141,17 +141,20 @@ export default function AskFeedback(props) {
 		if (userDetail) {
 			if (isAskFeedback) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
+					let feedbackOnId = 0;
+					if (type === 'okr' && objective.assignmentTypeId) {
+						feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+					} else if (type === 'okr' && objective.objectiveType) {
+						feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+					} else {
+						feedbackOnId = getSelectedKR();
+					}
 					const feedbackAsk = {
 						raisedTypeId: 1,
 						raisedForId: formData.employeeIds,
 						feedbackById: userDetail.employeeId,
 						feedbackOnTypeId,
-						feedbackOnId:
-							type === 'okr'
-								? objective.assignmentTypeId === 1
-									? objective.goalKeyId
-									: objective.goalObjectiveId
-								: getSelectedKR(),
+						feedbackOnId,
 						requestRemark: formData.message,
 					};
 					props.askFeedback(feedbackAsk);
@@ -171,12 +174,14 @@ export default function AskFeedback(props) {
 			} else if (getLocalStorageItem('currentUser') || props.currentUser || keyDetails) {
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser')) || props.currentUser;
 				let feedTypeId = feedbackOnTypeId;
-				let feedbackOnId =
-					type === 'okr' || objective.feedbackOnTypeId === 1
-						? objective.assignmentTypeId === 1
-							? objective.goalKeyId
-							: objective.goalObjectiveId
-						: getSelectedKR();
+				let feedbackOnId = 0;
+				if ((type === 'okr' || objective.feedbackOnTypeId === 1) && objective.assignmentTypeId) {
+					feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+				} else if ((type === 'okr' || objective.feedbackOnTypeId === 1) && objective.objectiveType) {
+					feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+				} else {
+					feedbackOnId = getSelectedKR();
+				}
 				let raisedForId = currentUser ? currentUser.employeeId : 0;
 
 				if (keyDetails) {
