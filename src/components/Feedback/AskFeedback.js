@@ -39,14 +39,23 @@ export default function AskFeedback(props) {
 		feedbackOneOnOneStatus,
 		feedbackRequestId,
 	} = props;
-	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId } = objective || {
+
+	console.log('Feedback ======>', props);
+	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId, okrViewKeyResults } = objective || {
 		feedbackOnTypeId: 0,
 		objectiveName: '',
 		myGoalsDetails: [],
+		okrViewKeyResults: [],
 	};
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const keysDetail = keyDetails ? keyDetails : myGoalsDetails ? myGoalsDetails : [];
+	const keysDetail = keyDetails
+		? keyDetails
+		: myGoalsDetails
+		? myGoalsDetails
+		: okrViewKeyResults
+		? okrViewKeyResults
+		: [];
 
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
@@ -216,8 +225,8 @@ export default function AskFeedback(props) {
 	};
 
 	const getSelectedKR = () => {
-		const selectedKR = keysDetail.find((item) => item.goalKeyId === typeOnId);
-		return selectedKR?.goalKeyId;
+		const selectedKR = keysDetail.find((item) => item.goalKeyId === typeOnId || item.krId === typeOnId);
+		return selectedKR?.goalKeyId || selectedKR?.krId;
 	};
 
 	const handleEvent = (event) => {
@@ -292,7 +301,7 @@ export default function AskFeedback(props) {
 											{keysDetail &&
 												keysDetail.map((item) => (
 													<ListItem key={createUUID()}>
-														<ListItemText primary={item.keyDescription} />
+														<ListItemText primary={item.keyDescription || item.krName} />
 													</ListItem>
 												))}
 										</List>
@@ -305,7 +314,10 @@ export default function AskFeedback(props) {
 										<ListItem>
 											<ListItemText
 												className='active-key'
-												primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
+												primary={
+													keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription ||
+													keysDetail.find((item) => item.krId === typeOnId)?.krName
+												}
 											/>
 										</ListItem>
 									</List>
