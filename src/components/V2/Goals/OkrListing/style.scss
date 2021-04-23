@@ -2009,8 +2009,8 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 .teams-list ul li.Mui-selected {
 	background: unset;
 }
-.teams-list .e-fullrow{
-	padding:2.2em;
+.teams-list .e-fullrow {
+	padding: 2.2em;
 }
 .owner-detail {
 	padding-bottom: 1.875em;
@@ -2023,20 +2023,25 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 .link-objective-label {
 	color: #39a3fa;
 }
-.okr-card-main{
-	width:100%;
+.okr-card-main {
+	width: 100%;
 	grid-template-columns: repeat(3, 1fr);
-    grid-column-gap: 1.875rem;
+	grid-column-gap: 1.875rem;
 	display: grid;
-	.okr-card-data{
+	.okr-card-data {
 		grid-row-gap: 1.25rem;
-		margin-top:1.5em;
+		margin-top: 1.5em;
 		border-radius: 6px;
-		min-height:157px;
+		min-height: 157px;
+		.MuiCardContent-root {
+			&:last-child {
+				padding-bottom: 19px;
+			}
+		}
 	}
 }
 
-.obj-progress{
+.obj-progress {
 	.MuiLinearProgress-root {
 		height: 15px;
 		border-radius: 15px;
@@ -2046,114 +2051,115 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 	}
 	.MuiLinearProgress-colorPrimary {
 		background-color: #dcdbdc;
-		&.green{
+		&.green {
 			.MuiLinearProgress-barColorPrimary {
-				background-color: #60A917;
+				background-color: #60a917;
 			}
 		}
-		&.red{
+		&.red {
 			.MuiLinearProgress-barColorPrimary {
 				background-color: #ff2200;
 			}
 		}
-		&.yellow{
+		&.yellow {
 			.MuiLinearProgress-barColorPrimary {
 				background-color: #ffc200;
 			}
 		}
-		&.grey{
+		&.grey {
 			.MuiLinearProgress-barColorPrimary {
 				background-color: #bdbdbd;
 			}
 		}
 	}
 	.progress-text {
-		&.green{
-			color: #60A917;
+		&.green {
+			color: #60a917;
 		}
-		&.grey{
+		&.grey {
 			color: #bdbdbd;
 		}
-		&.yellow{
+		&.yellow {
 			color: #ffc200;
 		}
-		&.red{
+		&.red {
 			color: #ff2200;
 		}
 	}
 	.disp-flex {
 		display: flex;
 	}
-	.progress-text{
-		width:85%
+	.progress-text {
+		width: 85%;
 	}
-	.text-percentage{
+	.text-percentage {
 		width: 15%;
 		font-weight: bold;
 		font-size: 20px;
 		line-height: 22px;
 	}
 }
-.teams-okr-btns{
-	display:flex;
+.teams-okr-btns {
+	display: flex;
 	justify-content: flex-end;
-	padding:1em;
+	padding: 1em;
 	background-color: #efefef;
 }
-.no-teams, .teams-loader{
+.no-teams,
+.teams-loader {
 	min-height: 110px;
-    text-align: center;
-    width: 100%;
-    height: 100%;
-    display: table;
-    text-align: center;
-	span{
+	text-align: center;
+	width: 100%;
+	height: 100%;
+	display: table;
+	text-align: center;
+	span {
 		display: table-cell;
-     vertical-align: middle;
+		vertical-align: middle;
 	}
 }
 
-.teams-list .e-checkbox-wrapper .e-frame.e-check, .e-css.e-checkbox-wrapper .e-frame.e-check, 
-.teams-list .e-checkbox-wrapper:hover .e-frame.e-check, .e-css.e-checkbox-wrapper:hover .e-frame.e-check {
-    background-color: #39a3fa!important;
-    border-color: transparent;
-    color: #fff;
+.teams-list .e-checkbox-wrapper .e-frame.e-check,
+.e-css.e-checkbox-wrapper .e-frame.e-check,
+.teams-list .e-checkbox-wrapper:hover .e-frame.e-check,
+.e-css.e-checkbox-wrapper:hover .e-frame.e-check {
+	background-color: #39a3fa !important;
+	border-color: transparent;
+	color: #fff;
 }
 
-.select-all{
+.select-all {
 	padding-left: 1.8em;
-    margin-top: 0.5em;
+	margin-top: 0.5em;
 }
 
-.teams-chips{
-	margin-top:1em;
+.teams-chips {
+	margin-top: 1em;
 }
-.plus-more-icon{
-    background: #E3E5E5;
-    border-radius: 3px;
-    padding: 0px;
+.plus-more-icon {
+	background: #e3e5e5;
+	border-radius: 3px;
+	padding: 0px;
 }
-.edit-tree{
-	margin-left:1em;
-	cursor:pointer;
-}
-
-.teams-chips .MuiChip-deletable{
-	margin-right:1em;	
-		background-color: #F8D0F4;
-}
-.teams-list .e-text-content{
-	padding:0px!important;
-
+.edit-tree {
+	margin-left: 1em;
+	cursor: pointer;
 }
 
-.teams-list .e-treeview .e-list-item.e-active > .e-text-content{
-	display:flex;
-	.e-checkbox-wrapper{
-		margin-top:1.8em;
+.teams-chips .MuiChip-deletable {
+	margin-right: 1em;
+	background-color: #f8d0f4;
+}
+.teams-list .e-text-content {
+	padding: 0px !important;
+}
+
+.teams-list .e-treeview .e-list-item.e-active > .e-text-content {
+	display: flex;
+	.e-checkbox-wrapper {
+		margin-top: 1.8em;
 	}
 }
-.teams-list .e-accordion .e-acrdn-item .e-acrdn-panel{
-	background-color:#E5F0FF;
-
+.teams-list .e-accordion .e-acrdn-item .e-acrdn-panel {
+	background-color: #e5f0ff;
 }
