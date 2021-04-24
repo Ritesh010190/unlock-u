@@ -8,6 +8,7 @@
 }
 .tabpanel-inner{
 	padding:1.25em 0 0 0;
+	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;;
 }
 
 .tabs-secondary {
@@ -132,7 +133,7 @@
 		padding-bottom: 0px;
 		&::before{
 			content: '';	
-			background: url(../../images/alignment-map-bg-3.png) repeat 0 0;
+			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
 			/*background:
 			radial-gradient(90deg, #CEE3FF (40px - 2px), transparent 1%) center,
 			radial-gradient(#CEE3FF (40px - 2px), transparent 1%) center,
@@ -143,10 +144,12 @@
 			top: 10em;
 			width: 100%;
 			height: calc(100% - 10em);
+			display: none;
 		}
 	}
 	.diagram-control-pane{
 		margin:0 0px;
+
 		.control-panel{
 			padding: 0 3%;
 			#toolbar_diagram{
