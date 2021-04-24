@@ -67,8 +67,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [objectiveDetail]);
 
 	useEffect(() => {
-		if(goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId !=0) {
-			setSelectedTeams([{id:goalDetail.okr.teamId, fullname:goalDetail.okr.teamName}]);
+		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
+			setSelectedTeams([{ id: goalDetail.okr.teamId, fullname: goalDetail.okr.teamName }]);
 			setShowChips(true);
 		}
 	}, [goalDetail]);
@@ -255,7 +255,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												}
 												setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 											}}
-											disabled={(goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal')}
+											disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 										/>
 									</Grid>
 									<Grid item>{t('privateLabel')}</Grid>
@@ -304,7 +304,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-														disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+														disabled={
+															goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'
+														}
 													/>
 												)
 											)}

@@ -68,7 +68,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		searchNode,
 		teamsLoading,
 		setIsSaveDisabled,
-		editEnabled
+		editEnabled,
 	} = props;
 	let fields = { dataSource: treeNodesData, id: 'id', text: 'fullname', child: 'children' };
 	let treeObj: TreeViewComponent;
@@ -302,7 +302,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					<Box className='teams-chips'>
 						{selectedTeams.map((element: any, index: number) => {
 							if (index < 4) {
-								if(!editEnabled) {
+								if (!editEnabled) {
 									return (
 										<Chip
 											label={element.fullname}
@@ -314,12 +314,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										/>
 									);
 								} else {
-									return (
-										<Chip
-											label={element.fullname}
-											className={`selected-t1 assigned-${index} `}
-										/>
-									);
+									return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
 								}
 							}
 						})}
@@ -333,7 +328,14 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							''
 						)}
 						{
-							<Menu id='simple-menu' className='assigned-list' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose1}>
+							<Menu
+								id='simple-menu'
+								className='assigned-list'
+								anchorEl={anchorEl}
+								keepMounted
+								open={Boolean(anchorEl)}
+								onClose={handleClose1}
+							>
 								{selectedTeams.map((element: any, index: number) => {
 									if (index >= 4) {
 										return (
@@ -348,30 +350,32 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													</Avatar>
 													<span className='text-name'>{element.fullname}</span>
 												</span>
-												{
-													editEnabled ? 
-													<span></span> :
+												{editEnabled ? (
+													<span></span>
+												) : (
 													<span
 														className='delete-icon'
 														onClick={() => {
 															handleDelete(element.id);
-														}}>
+														}}
+													>
 														{' '}
 														<CrossIconSvg />
 													</span>
-												}
+												)}
 											</div>
 										);
 									}
 								})}
 							</Menu>
 						}
-						{
-							editEnabled ? <span></span> :
+						{editEnabled ? (
+							<span></span>
+						) : (
 							<span className='edit-tree' onClick={editTree}>
 								<EditTreeIcon />
 							</span>
-						}
+						)}
 					</Box>
 				</Box>
 			) : (
