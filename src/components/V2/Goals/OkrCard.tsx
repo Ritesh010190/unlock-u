@@ -418,7 +418,15 @@ export const OkrCard: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 									</Box>
-									<Box className=''></Box>
+									<Box className='teams-card-actions'>
+										<TeamsPopperMenu
+											team={team}
+											t={t}
+											currentUser={currentUser}
+											{...props}
+											handleMenuAction={handleMenuAction}
+										/>
+									</Box>
 								</Box>
 								<Box className='teams-card-bottom'>
 									<Box className='team-progress-text'>
