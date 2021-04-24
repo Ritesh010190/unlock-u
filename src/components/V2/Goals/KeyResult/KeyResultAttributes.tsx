@@ -441,74 +441,72 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		);
 	};
 	const onHandleAddUserClick = (event: any) => {
-		//setCustomStyle(false);
-		//setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
-		//setAddContributorOpen(true);
 		setShowTeamsOkr(true);
-		let completeOrgData = [
-			{
-				id: 24,
-				fullname: 'Infopro Learning Inc.',
-				teamCount: 0,
-				membersCount: 0,
-				secondaryText: 'Department',
-				imagePath:
-					'http://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/f69241fd-a84e-4516-ad86-75b1012cdb63.PNG?Expires=1913191066&Signature=kCwiM7ea76fTjz3SWkii3-U1c-OWEGn5EIb5uxSYf833XVdCaz-pstr2tf5bWFmrjwvvuapz3-mf~yqbXox50VBsR1F-RLD1-4~K2DCY-xJH6PHuaNPhm5YFO-1DnDg-Wd6rAdaqu2ZF6Yqca5veZPgbnLSCa80NArs2cuvZHQ7zCFHJnskDzvEBwnjG5oa-NQAaMlkapnYnA0kRZ-DzISWWHom1eDl0Azt7Aqfs3ayonkut9K6pK9KA3ffWmLdK6sGh7tax7kwJ8OWKsQs-UAbSJkjbtFGr2NcqW462884ILMB1MJJ~dwdwJxacJTtiMMNWHz9IhukjaBuxSrvRaw__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
-				icon: '',
-				children: [
-					{
-						id: 246,
-						fullname: 'Pine&Perkss',
-						teamCount: 0,
-						membersCount: 0,
-						secondaryText: 'Department',
-						hasForm: true,
-						imagePath:
-							'http://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/57fd8460-98b8-4083-a64b-4ec8e021830d.jpeg?Expires=1917588046&Signature=bK4Gm0Gu8YhnM2SVqWUKEpfN99q6~xICF-i0Oe3F59ajyQ3M2Tmo5Vi6vmBB-pDFUH~LhH34XEnsQOKjkLUOfePjNGBoD0tKkClHSFL1dtD93Jb-8rZ5uXT-7LjHy9bKckJz05JsSXIWd2JmnS6kEqH6eOaEAQQtPRL4ulTLwhFnYYGCfrXDFhm2RsHgs1rDfQdXwTQob-NC8lj~wJvS6FAEnVDKb3mDUK-TkzKDRjWOfR6q5gVuSk4UY9eujNX8RuoLqSb7-xnQ44z4bQsNN4aQqapzQNjIbPHs5igv0KF9c7r0mZ2FroqHdBgbVfILotAfp5rtOwmTAKr3yN9CRQ__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
-					},
-					{
-						id: 250,
-						fullname: 'child level3',
-						teamCount: 0,
-						membersCount: 0,
-						secondaryText: 'Department',
-						hasForm: true,
-						imagePath: '',
-					},
-				],
-			},
-			{
-				id: 356,
-				fullname: 'Demo 1',
-				teamCount: 0,
-				membersCount: 0,
-				secondaryText: 'Department',
-				imagePath:
-					'https://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/3570dec8-8fc1-4200-b99e-663c3f45cf34.png?Expires=1923021493&Signature=iq0vYWwCGcIvONJsCcC4hhD54LR3OYXEF48NweLqQMwqEY5SQfBPLAELKYfNPDB0dyEcM7csPS15F54PTF~gKOxrkUHIwXsqOf6ivLTeoM4uDyzCZVTI8jALuq7m2ovHKUXlznFAlTzffBYG786l84NegxDSAKXRHQ~KObRDwj1uoRSRS467prjH4b7wWuN0zepxDcQKEvgTTqwjZlkcNXClJy~d3eRA8Y3v6J84lg1vN1CSyd20yQOYPCuqoN-eHYfwSSqR3nzroszATTL7-HgzYj3McI6B4J8xaRwkXacw77JClYU2MvHjBiO3x3gj3IVHf9kIg62Hmhakf6BUyA__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
-				hasForm: true,
-				icon: '',
-			},
-			{
-				id: 371,
-				fullname: 'testnew',
-				teamCount: 0,
-				membersCount: 0,
-				secondaryText: 'Department',
-				imagePath:
-					'https://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/7e8d94bf-3a28-4f02-bac6-5ef1da5f5aff.png?Expires=1923757602&Signature=hwxvdEsth~h7~XtigV9T2frAio0F6j~xLCO5cSfVWeX2C-sSyL9Tp7TaWE8uSQcQ~p-kZTS977~DBq1EKRkqOBQTNGFe-7KxFdvgb0YX2hvgp11hSHa1Xz29FEtLIm-8iavxIFzdjSrpyFIiGktma-rUrc5JSJgXqb72dHBuRX2lem4bGTD0g1NhC~qyQF3ycsXTsvtw0ooeUPhTxRBWgvpEw74e~W5QiKFDk7hYSO5LvjxgqpwikGUOFUAZeb~PF5sC4HWtCpRjNRuIpm2Yfe9l1HNkEs7sMcuqgTh8hzllxaGHHeIabIf6oRpy6f~bgmLor7u7bKm6IETp~9qCkQ__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
-				icon: '',
-			},
-			{
-				id: 397,
-				fullname: 'React Team',
-				teamCount: 0,
-				membersCount: 0,
-				secondaryText: 'Department',
-				imagePath: '',
-				icon: '',
-			},
-		];
-		setTreeNodesData(completeOrgData);
+		callTreeNodes();
+		// let completeOrgData = [
+		// 	{
+		// 		id: 24,
+		// 		fullname: 'Infopro Learning Inc.',
+		// 		teamCount: 0,
+		// 		membersCount: 0,
+		// 		secondaryText: 'Department',
+		// 		imagePath:
+		// 			'http://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/f69241fd-a84e-4516-ad86-75b1012cdb63.PNG?Expires=1913191066&Signature=kCwiM7ea76fTjz3SWkii3-U1c-OWEGn5EIb5uxSYf833XVdCaz-pstr2tf5bWFmrjwvvuapz3-mf~yqbXox50VBsR1F-RLD1-4~K2DCY-xJH6PHuaNPhm5YFO-1DnDg-Wd6rAdaqu2ZF6Yqca5veZPgbnLSCa80NArs2cuvZHQ7zCFHJnskDzvEBwnjG5oa-NQAaMlkapnYnA0kRZ-DzISWWHom1eDl0Azt7Aqfs3ayonkut9K6pK9KA3ffWmLdK6sGh7tax7kwJ8OWKsQs-UAbSJkjbtFGr2NcqW462884ILMB1MJJ~dwdwJxacJTtiMMNWHz9IhukjaBuxSrvRaw__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
+		// 		icon: '',
+		// 		children: [
+		// 			{
+		// 				id: 246,
+		// 				fullname: 'Pine&Perkss',
+		// 				teamCount: 0,
+		// 				membersCount: 0,
+		// 				secondaryText: 'Department',
+		// 				hasForm: true,
+		// 				imagePath:
+		// 					'http://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/57fd8460-98b8-4083-a64b-4ec8e021830d.jpeg?Expires=1917588046&Signature=bK4Gm0Gu8YhnM2SVqWUKEpfN99q6~xICF-i0Oe3F59ajyQ3M2Tmo5Vi6vmBB-pDFUH~LhH34XEnsQOKjkLUOfePjNGBoD0tKkClHSFL1dtD93Jb-8rZ5uXT-7LjHy9bKckJz05JsSXIWd2JmnS6kEqH6eOaEAQQtPRL4ulTLwhFnYYGCfrXDFhm2RsHgs1rDfQdXwTQob-NC8lj~wJvS6FAEnVDKb3mDUK-TkzKDRjWOfR6q5gVuSk4UY9eujNX8RuoLqSb7-xnQ44z4bQsNN4aQqapzQNjIbPHs5igv0KF9c7r0mZ2FroqHdBgbVfILotAfp5rtOwmTAKr3yN9CRQ__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
+		// 			},
+		// 			{
+		// 				id: 250,
+		// 				fullname: 'child level3',
+		// 				teamCount: 0,
+		// 				membersCount: 0,
+		// 				secondaryText: 'Department',
+		// 				hasForm: true,
+		// 				imagePath: '',
+		// 			},
+		// 		],
+		// 	},
+		// 	{
+		// 		id: 356,
+		// 		fullname: 'Demo 1',
+		// 		teamCount: 0,
+		// 		membersCount: 0,
+		// 		secondaryText: 'Department',
+		// 		imagePath:
+		// 			'https://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/3570dec8-8fc1-4200-b99e-663c3f45cf34.png?Expires=1923021493&Signature=iq0vYWwCGcIvONJsCcC4hhD54LR3OYXEF48NweLqQMwqEY5SQfBPLAELKYfNPDB0dyEcM7csPS15F54PTF~gKOxrkUHIwXsqOf6ivLTeoM4uDyzCZVTI8jALuq7m2ovHKUXlznFAlTzffBYG786l84NegxDSAKXRHQ~KObRDwj1uoRSRS467prjH4b7wWuN0zepxDcQKEvgTTqwjZlkcNXClJy~d3eRA8Y3v6J84lg1vN1CSyd20yQOYPCuqoN-eHYfwSSqR3nzroszATTL7-HgzYj3McI6B4J8xaRwkXacw77JClYU2MvHjBiO3x3gj3IVHf9kIg62Hmhakf6BUyA__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
+		// 		hasForm: true,
+		// 		icon: '',
+		// 	},
+		// 	{
+		// 		id: 371,
+		// 		fullname: 'testnew',
+		// 		teamCount: 0,
+		// 		membersCount: 0,
+		// 		secondaryText: 'Department',
+		// 		imagePath:
+		// 			'https://d1c4w4cknd36sb.cloudfront.net/OrganisationLogo/7e8d94bf-3a28-4f02-bac6-5ef1da5f5aff.png?Expires=1923757602&Signature=hwxvdEsth~h7~XtigV9T2frAio0F6j~xLCO5cSfVWeX2C-sSyL9Tp7TaWE8uSQcQ~p-kZTS977~DBq1EKRkqOBQTNGFe-7KxFdvgb0YX2hvgp11hSHa1Xz29FEtLIm-8iavxIFzdjSrpyFIiGktma-rUrc5JSJgXqb72dHBuRX2lem4bGTD0g1NhC~qyQF3ycsXTsvtw0ooeUPhTxRBWgvpEw74e~W5QiKFDk7hYSO5LvjxgqpwikGUOFUAZeb~PF5sC4HWtCpRjNRuIpm2Yfe9l1HNkEs7sMcuqgTh8hzllxaGHHeIabIf6oRpy6f~bgmLor7u7bKm6IETp~9qCkQ__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
+		// 		icon: '',
+		// 	},
+		// 	{
+		// 		id: 397,
+		// 		fullname: 'React Team',
+		// 		teamCount: 0,
+		// 		membersCount: 0,
+		// 		secondaryText: 'Department',
+		// 		imagePath: '',
+		// 		icon: '',
+		// 	},
+		// ];
+		// setTreeNodesData(completeOrgData);
 	};
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
@@ -732,10 +730,87 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKrDesc((prev) => !prev);
 	};
 
-	const searchNode = (searchString: string) => {};
-
 	const callTreeNodes = () => {
-		//setShowTeamsOkr(true);
+		getUserTeams();
+	};
+
+	const getUserTeams = async () => {
+		const apiRes = await props.getUserTeamsData('?goalType=2');
+		setTreeNodesData(null);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setTeamsLoading(false);
+			setTeamDetails(apiRes?.data?.entityList || []);
+			prepareTeamData(apiRes?.data?.entityList || []);
+		}
+	};
+
+	const prepareTeamData = (data: any) => {
+		let completeOrgData: any = [];
+		for (let ii = 0; ii < data?.length; ii++) {
+			let orgData = data[ii];
+			let teamObj = {
+				id: orgData.organisationId,
+				fullname: orgData.organisationName,
+				//teamCount: orgData.teamCount,
+				membersCount: orgData.membersCount,
+				hasForm: true,
+				children: [
+					{
+						id: '',
+						fullname: '',
+					},
+				],
+				secondaryText: 'Department',
+				imagePath: orgData.imagePath,
+			};
+			let orgEmpData = orgData.teamEmployees;
+			let childrenData = [];
+			for (let jj = 0; jj < orgEmpData?.length; jj++) {
+				let childObj = {
+					id: orgEmpData[jj].employeeId,
+					fullname: orgEmpData[jj].firstName + ' ' + orgEmpData[jj].lastName,
+					teamCount: orgEmpData[jj].teamCount,
+					membersCount: orgEmpData[jj].membersCount,
+					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
+					secondaryText: orgEmpData[jj].designation,
+					imagePath: orgEmpData[jj].imagePath,
+					hasForm: true
+				};
+				childrenData.push(childObj);
+			}
+			teamObj.children = childrenData;
+			completeOrgData.push(teamObj);
+		}
+		let selVal: string[] = [];
+		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
+			for (let bb = 0; bb < completeOrgData.length; bb++) {
+				if (completeOrgData[bb].id == objectiveDetail.teamOkrRequests[aa].id) {
+					completeOrgData[bb].isChecked = true;
+				}
+				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
+					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
+						completeOrgData[bb].children[cc].isChecked = true;
+					}
+				}
+			}
+		}
+		setTreeNodesData(completeOrgData);
+		setCompleteOrgData(completeOrgData);
+		setSelectedValues(selVal);
+	};
+
+	const searchNode = (searchString: any) => {
+		let filteredData: any = [];
+		if (searchString.target.value.length > 3) {
+			for (let kk = 0; kk < teamDetails.length; kk++) {
+				if (completeOrgData[kk].fullname.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
+					filteredData.push(completeOrgData[kk]);
+				}
+			}
+			setTreeNodesData(filteredData);
+		} else {
+			setTreeNodesData(completeOrgData);
+		}
 	};
 
 	return (

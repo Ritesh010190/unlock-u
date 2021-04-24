@@ -242,7 +242,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 										<div className='teams-okr-btns'>
 											<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleClose}>
-												cancel
+												Cancel
 											</Button>
 											<Button
 												disabled={disableButton}
