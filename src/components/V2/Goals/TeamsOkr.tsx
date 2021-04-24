@@ -126,12 +126,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		setSelectedValues(selectedT);
 		let nodes: any[] = getSelectedNodes(selectedT);
 
-		for (let ii = 0; ii < nodes?.length; ii++){
+		for (let ii = 0; ii < nodes?.length; ii++) {
 			nodes[ii].teamId = nodes[ii].id;
 			nodes[ii].goalObjectiveId = 0;
 			nodes[ii].teamEmployees = [];
 		}
-		
+
 		setSelectedTeams(nodes);
 		if (nodes.length > 0) {
 			setShowChips(true);
