@@ -18,16 +18,24 @@ import {
 	FormControlLabel,
 	TextField,
 	Menu,
-	MenuItem
+	MenuItem,
 } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import { SearchIcon, ExpandArrowIcon, AddIconSvg, DashIcon, EditTreeIcon, CrossIconSvg, CheckBoxIcon } from '../../../config/svg/CommonSvg';
+import {
+	SearchIcon,
+	ExpandArrowIcon,
+	AddIconSvg,
+	DashIcon,
+	EditTreeIcon,
+	CrossIconSvg,
+	CheckBoxIcon,
+} from '../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { enableRipple } from '@syncfusion/ej2-base';
 import { Popper } from '@material-ui/core';
 import { ClickAwayListener } from '@material-ui/core';
-import CloseIcon  from '@material-ui/icons/Close';
+import CloseIcon from '@material-ui/icons/Close';
 enableRipple(true);
 
 export interface NodesProps {
@@ -282,10 +290,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			{showChips ? (
 				<Box>
 					<Box className='teams-chips'>
-						{
-							selectedTeams.map((element: any, index: number) => {
-								if (index < 4) {
-									return <Chip
+						{selectedTeams.map((element: any, index: number) => {
+							if (index < 4) {
+								return (
+									<Chip
 										label={element.fullname}
 										className={`selected-t1 assigned-${index} `}
 										onDelete={() => {
@@ -293,31 +301,25 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										}}
 										deleteIcon={<CloseIcon />}
 									/>
-								}
-							})
-						}
+								);
+							}
+						})}
+						{selectedTeams.length > 4 ? (
+							<Box>
+								<span className='plus-more-icon' onClick={handleClick}>
+									+{selectedTeams.length - 4}{' '}
+								</span>
+							</Box>
+						) : (
+							''
+						)}
 						{
-							selectedTeams.length > 4 ?
-								<Box>
-									<span className='plus-more-icon' onClick={handleClick}>+{selectedTeams.length - 4} </span>
-								</Box> :
-								''
-						}
-						{
-							<Menu
-								id="simple-menu"
-								anchorEl={anchorEl}
-								keepMounted
-								open={Boolean(anchorEl)}
-								onClose={handleClose1}
-							>
-								{
-									selectedTeams.map((element: any, index: number) => {
-										if (index >= 4) {
-											return <div
-												className={`selected-t1-menu assigned-${index} `}
-											>
-												<span className="userText">
+							<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose1}>
+								{selectedTeams.map((element: any, index: number) => {
+									if (index >= 4) {
+										return (
+											<div className={`selected-t1-menu assigned-${index} `}>
+												<span className='userText'>
 													<Avatar className='avatar-default small-avatar'>
 														{getUserName({
 															firstName: '',
@@ -325,15 +327,21 @@ export const TeamsOkr: React.FC<any> = (props) => {
 															fullName: element.fullname,
 														})}
 													</Avatar>
-													<span className="text-name">{element.fullname}</span>
-													</span>
-												<span className="delete-icon" onClick={() => {
-													handleDelete(element.id);
-												}}> <CrossIconSvg /></span>
+													<span className='text-name'>{element.fullname}</span>
+												</span>
+												<span
+													className='delete-icon'
+													onClick={() => {
+														handleDelete(element.id);
+													}}
+												>
+													{' '}
+													<CrossIconSvg />
+												</span>
 											</div>
-										}
-									})
-								}
+										);
+									}
+								})}
 							</Menu>
 						}
 						<span className='edit-tree' onClick={editTree}>

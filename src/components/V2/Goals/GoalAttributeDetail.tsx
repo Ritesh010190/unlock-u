@@ -61,7 +61,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	useEffect(() => {
-		console.log("objctive");
+		console.log('objctive');
 		objectiveDetail.objectiveName &&
 			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -81,14 +81,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			if (goalsAttribute.goalTypeId === 1) {
-				if(!apiCalled) {
-					if(!dataUpdated && objectiveDetail.teamOkrRequests.length > 0 ) {
-						let selected: any = []
+				if (!apiCalled) {
+					if (!dataUpdated && objectiveDetail.teamOkrRequests.length > 0) {
+						let selected: any = [];
 						objectiveDetail.teamOkrRequests.forEach((element: any) => {
-							selected.push(prepareTeamNodeData(element,'Department'))
+							selected.push(prepareTeamNodeData(element, 'Department'));
 						});
 						setSelectedTeams(selected);
-						if(selected.length > 0){
+						if (selected.length > 0) {
 							setShowChips(true);
 						}
 					}
@@ -135,15 +135,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
-	const prepareTeamSaveData =(data: any) => {
+	const prepareTeamSaveData = (data: any) => {
 		return {
 			teamId: data.id,
 			goalObjectiveId: 0,
 			organisationName: data.fullname,
 			teamEmployees: [],
 		};
-	}
-	const prepareTeamNodeData = (orgData:any, secondaryText?:string) => {
+	};
+	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
 		return {
 			id: orgData.organisationId,
 			fullname: orgData.organisationName,
@@ -157,24 +157,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			secondaryText: secondaryText,
 			imagePath: orgData.imagePath,
 		};
-	}
+	};
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
 		for (let ii = 0; ii < data?.length; ii++) {
 			let orgData = data[ii];
-			let teamObj = prepareTeamNodeData(orgData,'Department')
+			let teamObj = prepareTeamNodeData(orgData, 'Department');
 			let orgEmpData = orgData.subTeamDetails;
 			let childrenData = [];
 			for (let jj = 0; jj < orgEmpData?.length; jj++) {
-				let childObj = prepareTeamNodeData(orgEmpData[jj],'Team')
+				let childObj = prepareTeamNodeData(orgEmpData[jj], 'Team');
 				childrenData.push(childObj);
 			}
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		}
 		let selVal: string[] = [];
-		selectedTeams.forEach((selectedT:any) => {
-			completeOrgData.forEach((orgData:any) => {
+		selectedTeams.forEach((selectedT: any) => {
+			completeOrgData.forEach((orgData: any) => {
 				if (orgData.id == selectedT.id) {
 					orgData.isChecked = true;
 				}
@@ -244,8 +244,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											}
 											onChange={(event) => {
 												setIsSaveDisabled(false);
-												if(event.target.checked){
-													onHandleAssignmentTypeClick(event, {goalTypeId:2});
+												if (event.target.checked) {
+													onHandleAssignmentTypeClick(event, { goalTypeId: 2 });
 												}
 												setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 											}}
