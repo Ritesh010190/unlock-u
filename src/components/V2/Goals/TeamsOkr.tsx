@@ -17,14 +17,25 @@ import {
 	Chip,
 	FormControlLabel,
 	TextField,
+	Menu,
+	MenuItem,
 } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import { SearchIcon, ExpandArrowIcon, AddIconSvg, DashIcon, EditTreeIcon } from '../../../config/svg/CommonSvg';
+import {
+	SearchIcon,
+	ExpandArrowIcon,
+	AddIconSvg,
+	DashIcon,
+	EditTreeIcon,
+	CrossIconSvg,
+	CheckBoxIcon,
+} from '../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { enableRipple } from '@syncfusion/ej2-base';
 import { Popper } from '@material-ui/core';
 import { ClickAwayListener } from '@material-ui/core';
+import CloseIcon from '@material-ui/icons/Close';
 enableRipple(true);
 
 export interface NodesProps {
@@ -53,13 +64,26 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		setShowChips,
 		callTreeNodes,
 		setTreeNodesData,
+		setDataUpdated,
 		searchNode,
 		teamsLoading,
+		setIsSaveDisabled,
+		editEnabled,
 	} = props;
 	let fields = { dataSource: treeNodesData, id: 'id', text: 'fullname', child: 'children' };
 	let treeObj: TreeViewComponent;
 	let selectedTeamsIds: any[] = [];
 	let disableButton: any = false;
+
+	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+
+	const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+		setAnchorEl(event.currentTarget);
+	};
+
+	const handleClose1 = () => {
+		setAnchorEl(null);
+	};
 
 	const nodeTemplate = (data: NodesProps) => {
 		if (data.hasForm) {
@@ -121,6 +145,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	};
 
 	const handleSave = () => {
+		setDataUpdated(true);
 		handleClose();
 		const selectedT: string[] = treeObj.getAllCheckedNodes();
 		setSelectedValues(selectedT);
@@ -138,6 +163,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		} else {
 			setShowChips(false);
 		}
+		setIsSaveDisabled(false);
 	};
 
 	const getSelectedNodes = (selectedT: string[]) => {
@@ -219,6 +245,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 															selectAllChanged(e, checked);
 														}}
 														name='checkedA'
+														icon={<CheckBoxIcon />}
 														style={{
 															transform: 'scale(1.2)',
 														}}
@@ -242,7 +269,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 										<div className='teams-okr-btns'>
 											<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleClose}>
-												cancel
+												Cancel
 											</Button>
 											<Button
 												disabled={disableButton}
@@ -273,30 +300,82 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			{showChips ? (
 				<Box>
 					<Box className='teams-chips'>
-						{selectedTeams[0] ? (
-							<Chip
-								label={selectedTeams[0].fullname}
-								onDelete={() => {
-									handleDelete(selectedTeams[0].id);
-								}}
-							/>
+						{selectedTeams.map((element: any, index: number) => {
+							if (index < 4) {
+								if (!editEnabled) {
+									return (
+										<Chip
+											label={element.fullname}
+											className={`selected-t1 assigned-${index} `}
+											onDelete={() => {
+												handleDelete(element.id);
+											}}
+											deleteIcon={<CloseIcon />}
+										/>
+									);
+								} else {
+									return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
+								}
+							}
+						})}
+						{selectedTeams.length > 4 ? (
+							<Box>
+								<span className='plus-more-icon' onClick={handleClick}>
+									+{selectedTeams.length - 4}{' '}
+								</span>
+							</Box>
 						) : (
 							''
 						)}
-						{selectedTeams[1] ? (
-							<Chip
-								label={selectedTeams[1].fullname}
-								onDelete={() => {
-									handleDelete(selectedTeams[1].id);
-								}}
-							/>
+						{
+							<Menu
+								id='simple-menu'
+								className='assigned-list'
+								anchorEl={anchorEl}
+								keepMounted
+								open={Boolean(anchorEl)}
+								onClose={handleClose1}
+							>
+								{selectedTeams.map((element: any, index: number) => {
+									if (index >= 4) {
+										return (
+											<div className={`selected-t1-menu assigned-${index} `}>
+												<span className='userText'>
+													<Avatar className='avatar-default small-avatar'>
+														{getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: element.fullname,
+														})}
+													</Avatar>
+													<span className='text-name'>{element.fullname}</span>
+												</span>
+												{editEnabled ? (
+													<span></span>
+												) : (
+													<span
+														className='delete-icon'
+														onClick={() => {
+															handleDelete(element.id);
+														}}
+													>
+														{' '}
+														<CrossIconSvg />
+													</span>
+												)}
+											</div>
+										);
+									}
+								})}
+							</Menu>
+						}
+						{editEnabled ? (
+							<span></span>
 						) : (
-							''
+							<span className='edit-tree' onClick={editTree}>
+								<EditTreeIcon />
+							</span>
 						)}
-						{selectedTeams.length > 2 ? <span className='plus-more-icon'> + {selectedTeams.length - 2} </span> : ''}
-						<span className='edit-tree' onClick={editTree}>
-							<EditTreeIcon />
-						</span>
 					</Box>
 				</Box>
 			) : (
