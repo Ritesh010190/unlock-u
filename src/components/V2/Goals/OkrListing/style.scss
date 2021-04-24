@@ -2121,30 +2121,84 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 
 .select-all{
-	padding-left: 1.8em;
+	padding-left: 2em;
     margin-top: 0.5em;
+	span.MuiTypography-root{
+	color:#39A3FA;
 }
-
+}
 .teams-chips{
-	margin: top 0.6em;
-	.MuiChip-root{
-		height:20px;
+.MuiChip-deleteIcon, .delete-icon {
+    color: #626262;
+    width: 18px;
+    cursor: pointer;
+    height: 18px;
+}
+}
+.small-avatar.MuiAvatar-root {
+	height: 20px;
+    width: 20px;
+	font-size: 12px;
+}
+.selected-t1-menu{
+	width: 100%;
+    display: flex;
+	padding: 0.3rem;
+}
+span.userText {
+	display:flex;
+	flex:1;
+	padding-right: 1em;
+}
+span.text-name {
+    padding-left: .3rem;
+    font-size: 14px;
+}
+.teams-chips{
+	margin-top : 0.6em;
+	display:flex;
+	.assigned-0{
+		background-color: #FFD25F;
+		color:#785E1C;
+
+	}
+	.assigned-1{
+		background-color: #D5FFB5;
+		color:#3F6F19;
+	}
+	.assigned-2{
+		background-color: #D0F1F8;
+		color:#195865;
+	}
+	.assigned-3{
+		background-color: #F8D0F4;
+		color:#763668;
+	}
+	.MuiChip-deletable{
+		height: 20px;
+		border-radius: 3px;
+		margin-right:0.6em;
+		padding-right:0.3em;
+		max-width:130px;
+
+		span.MuiChip-label{
+		}
 	}
 }
 .plus-more-icon{
     background: #E3E5E5;
     border-radius: 3px;
-    padding: 0px;
+    padding: 2px 4px 2px 4px;
+    font-size: 12px;
+    vertical-align: bottom;
+	cursor:pointer;
+	color:#626262;
 }
 .edit-tree{
 	margin-left:1em;
 	cursor:pointer;
 }
 
-.teams-chips .MuiChip-deletable{
-	margin-right:1em;	
-		background-color: #F8D0F4;
-}
 .teams-list .e-text-content{
 	padding:0px!important;
 
