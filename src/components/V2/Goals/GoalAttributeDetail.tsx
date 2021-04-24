@@ -61,11 +61,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	useEffect(() => {
-		console.log('objctive');
 		objectiveDetail.objectiveName &&
 			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
+
+	useEffect(() => {
+		if(goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId !=0) {
+			setSelectedTeams([{id:goalDetail.okr.teamId, fullname:goalDetail.okr.teamName}]);
+			setShowChips(true);
+		}
+	}, [goalDetail]);
 
 	useEffect(() => {
 		selectedTeams &&
@@ -85,7 +91,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					if (!dataUpdated && objectiveDetail.teamOkrRequests.length > 0) {
 						let selected: any = [];
 						objectiveDetail.teamOkrRequests.forEach((element: any) => {
-							selected.push(prepareTeamNodeData(element, 'Department'));
+							selected.push(element);
 						});
 						setSelectedTeams(selected);
 						if (selected.length > 0) {
@@ -249,7 +255,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												}
 												setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 											}}
-											disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+											disabled={(goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal')}
 										/>
 									</Grid>
 									<Grid item>{t('privateLabel')}</Grid>
@@ -298,6 +304,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+														disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 													/>
 												)
 											)}
@@ -324,6 +331,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							setShowChips={setShowChips}
 							teamsLoading={teamsLoading}
 							setDataUpdated={setDataUpdated}
+							setIsSaveDisabled={setIsSaveDisabled}
+							editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 						></TeamsOkr>
 					</Box>
 

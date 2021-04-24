@@ -2136,14 +2136,27 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 }
 .small-avatar.MuiAvatar-root {
-	height: 20px;
-    width: 20px;
+	height: 25px;
+    width: 25px;
 	font-size: 12px;
 }
 .selected-t1-menu{
 	width: 100%;
+    display: -webkit-flex;
     display: flex;
-	padding: 0.3rem;
+    padding: 0.5em;
+    min-width: 200px;
+    border-bottom: 1px solid #EFEFEF;
+	.delete-icon{
+		cursor:pointer;
+	}
+}
+.selected-t1-menu:last-child{
+	border:0px;
+	
+}
+.assigned-list .MuiList-padding{
+	padding:0px;
 }
 span.userText {
 	display:flex;
@@ -2157,6 +2170,14 @@ span.text-name {
 .teams-chips{
 	margin-top : 0.6em;
 	display:flex;
+	.MuiChip-root{
+		height: 20px;
+		border-radius: 3px;
+		margin-right:0.6em;
+		padding-right:0.3em;
+		max-width:130px;
+
+	}
 	.assigned-0{
 		background-color: #FFD25F;
 		color:#785E1C;
@@ -2180,9 +2201,6 @@ span.text-name {
 		margin-right:0.6em;
 		padding-right:0.3em;
 		max-width:130px;
-
-		span.MuiChip-label{
-		}
 	}
 }
 .plus-more-icon{

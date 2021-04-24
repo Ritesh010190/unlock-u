@@ -67,6 +67,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		setDataUpdated,
 		searchNode,
 		teamsLoading,
+		setIsSaveDisabled,
+		editEnabled
 	} = props;
 	let fields = { dataSource: treeNodesData, id: 'id', text: 'fullname', child: 'children' };
 	let treeObj: TreeViewComponent;
@@ -161,6 +163,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		} else {
 			setShowChips(false);
 		}
+		setIsSaveDisabled(false);
 	};
 
 	const getSelectedNodes = (selectedT: string[]) => {
@@ -299,16 +302,25 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					<Box className='teams-chips'>
 						{selectedTeams.map((element: any, index: number) => {
 							if (index < 4) {
-								return (
-									<Chip
-										label={element.fullname}
-										className={`selected-t1 assigned-${index} `}
-										onDelete={() => {
-											handleDelete(element.id);
-										}}
-										deleteIcon={<CloseIcon />}
-									/>
-								);
+								if(!editEnabled) {
+									return (
+										<Chip
+											label={element.fullname}
+											className={`selected-t1 assigned-${index} `}
+											onDelete={() => {
+												handleDelete(element.id);
+											}}
+											deleteIcon={<CloseIcon />}
+										/>
+									);
+								} else {
+									return (
+										<Chip
+											label={element.fullname}
+											className={`selected-t1 assigned-${index} `}
+										/>
+									);
+								}
 							}
 						})}
 						{selectedTeams.length > 4 ? (
@@ -321,7 +333,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							''
 						)}
 						{
-							<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose1}>
+							<Menu id='simple-menu' className='assigned-list' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose1}>
 								{selectedTeams.map((element: any, index: number) => {
 									if (index >= 4) {
 										return (
@@ -336,24 +348,30 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													</Avatar>
 													<span className='text-name'>{element.fullname}</span>
 												</span>
-												<span
-													className='delete-icon'
-													onClick={() => {
-														handleDelete(element.id);
-													}}
-												>
-													{' '}
-													<CrossIconSvg />
-												</span>
+												{
+													editEnabled ? 
+													<span></span> :
+													<span
+														className='delete-icon'
+														onClick={() => {
+															handleDelete(element.id);
+														}}>
+														{' '}
+														<CrossIconSvg />
+													</span>
+												}
 											</div>
 										);
 									}
 								})}
 							</Menu>
 						}
-						<span className='edit-tree' onClick={editTree}>
-							<EditTreeIcon />
-						</span>
+						{
+							editEnabled ? <span></span> :
+							<span className='edit-tree' onClick={editTree}>
+								<EditTreeIcon />
+							</span>
+						}
 					</Box>
 				</Box>
 			) : (
