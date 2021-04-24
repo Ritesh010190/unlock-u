@@ -388,77 +388,74 @@ export const OkrCard: React.FC<any> = (props) => {
 						teamDetails.map((team: any) => (
 							<Box className='teams-card'>
 								<Box className='teams-card-top'>
-									<Avatar
-										style={{
-											backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-											color: team?.teamLogo ? 'transparent' : getRandomColor(),
-										}}
-										src={team?.teamLogo}
-									>
-										{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-									</Avatar>
-									<Box className='team-info-text'>
-										<Typography variant='h4'>{team.teamName}</Typography>
-										<Typography variant='body2'>
-											{`Leader - `}
-											<Link
-												href='#'
-												onClick={(event: any) => {
-													event.preventDefault();
-													event.stopPropagation();
-													redirectToPeoplePage(event, team);
-												}}
-											>
-												{getFullName({
-													firstName: team?.leaderDetails?.firstName,
-													lastName: team?.leaderDetails?.lastName,
-												})}
-											</Link>
-										</Typography>
+									<Box className='teams-info-details'>
+										<Avatar
+											style={{
+												backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+												color: team?.teamLogo ? 'transparent' : getRandomColor(),
+											}}
+											src={team?.teamLogo}
+										>
+											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+										</Avatar>
+										<Box className='team-info-text'>
+											<Typography variant='h4'>{team.teamName}</Typography>
+											<Typography variant='body2'>
+												{`Leader - `}
+												<Link
+													href='#'
+													onClick={(event: any) => {
+														event.preventDefault();
+														event.stopPropagation();
+														redirectToPeoplePage(event, team);
+													}}
+												>
+													{getFullName({
+														firstName: team?.leaderDetails?.firstName,
+														lastName: team?.leaderDetails?.lastName,
+													})}
+												</Link>
+											</Typography>
+										</Box>
 									</Box>
+									<Box className=''></Box>
 								</Box>
 								<Box className='teams-card-bottom'>
 									<Box className='team-progress-text'>
-										{team?.keyCount && team?.keyCount > 0 ? (
-											<Typography
-												variant='body2'
-												className={`progress-text disp-flex ${getCardColor(team?.progressCode)}`}
-											>
+										{team?.keyCount && team?.keyCount > 0 && team?.teamScore === 0 ? (
+											<Typography variant='body2' className='progress-not-started'>
+												0% Progress in last 7 Days
+											</Typography>
+										) : team?.keyCount && team?.keyCount > 0 && team?.teamScore > 0 ? (
+											<Typography variant='body2' className='progress-started'>
 												{`${team?.teamScore || 0}% Progress in last 7 Days`}
 											</Typography>
 										) : (
-											<Typography variant='body2' className='progress-text disp-flex'>
+											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+										)}
+										{/* {team?.keyCount && team?.keyCount > 0 ? (
+											<Typography variant='body2' className={`progress-text ${getCardColor(team?.progressCode)}`}>
+												{`${team?.teamScore || 0}% Progress in last 7 Days`}
+											</Typography>
+										) : (
+											<Typography variant='body2' className='progress-text'>
 												{`OKRs not yet created`}
 											</Typography>
-										)}
-										<Typography variant='body2'>
+										)} */}
+										<Typography variant='h2'>
 											{`${team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}%`}
 										</Typography>
 									</Box>
 									<Box className='team-progress-bar'>
 										<Slider
+											className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
 											value={team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}
 											aria-label=''
 											valueLabelDisplay='off'
 											marks={false}
 											disabled
 										/>
-										{/* <LinearProgress
-											className={`linear-slider ${getCardColor(team?.progressCode)}`}
-											variant='determinate'
-											value={team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}
-										/> */}
 									</Box>
-									{/* <Box className='team-okr-counts'>
-										<Box className='okr-counts-text'>
-											<Typography variant='body2'>4 Objectives</Typography>
-											<Typography variant='body2'>15 Key Results</Typography>
-										</Box>
-										<Box className='user-count-text'>
-											<ProfileIcon />
-											<Typography variant='body2'>12</Typography>
-										</Box>
-									</Box> */}
 								</Box>
 							</Box>
 						))
