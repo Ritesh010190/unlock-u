@@ -309,7 +309,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								className='popper-menu-list team-list-menu'
 								open={openTeamMenu}
 								anchorEl={anchorEl}
-								placement='bottom-end'
+								placement='bottom-start'
 								transition
 							>
 								{({ TransitionProps }) => (
