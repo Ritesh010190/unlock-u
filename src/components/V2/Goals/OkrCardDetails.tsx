@@ -41,7 +41,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						<></>
 					)}
 					<Typography variant='h3'>{cardName}</Typography>
-					{cardName === 'Not Started' && (
+					{cardData[0] && cardData[0].score === 0 && (
 						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
 					)}
 				</Box>
@@ -55,7 +55,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
-							value={cardData[0] && cardData[0].score ? cardData[0].score : 20}
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
 							aria-label=''
 							valueLabelDisplay='off'
 							marks={false}

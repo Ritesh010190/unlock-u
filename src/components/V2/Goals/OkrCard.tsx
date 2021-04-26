@@ -204,8 +204,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		const { employeeId } = userDetail;
-		const { leaderEmployeeId } = team;
-		if (employeeId !== leaderEmployeeId) {
+		if (employeeId !== team?.leaderDetails?.employeeId) {
 			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
 			props.resetOkr();
 			props.history.push(USER_VIEW);
@@ -413,7 +412,11 @@ export const OkrCard: React.FC<any> = (props) => {
 				<Box className='okr-card-main'>
 					{teamDetails && teamDetails?.length > 0 ? (
 						teamDetails.map((team: any) => (
-							<Box className='teams-card'>
+							<Box
+								className='teams-card'
+								style={{ cursor: 'pointer' }}
+								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
+							>
 								<Box className='teams-card-top'>
 									<Box className='teams-info-details'>
 										<Avatar
@@ -452,6 +455,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											currentUser={currentUser}
 											{...props}
 											handleMenuAction={handleMenuAction}
+											type={'teams'}
 										/>
 									</Box>
 								</Box>
@@ -483,7 +487,7 @@ export const OkrCard: React.FC<any> = (props) => {
 									</Box>
 									<Box className='team-progress-bar'>
 										<Slider
-											className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
+											className={`linear-slider ${getCardColor(team?.progressCode)}`}
 											value={team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}
 											aria-label=''
 											valueLabelDisplay='off'

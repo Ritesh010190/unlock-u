@@ -51,7 +51,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
-							value={cardData[0] && cardData[0].score ? cardData[0].score : 20}
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
 							aria-label=''
 							valueLabelDisplay='off'
 							marks={false}
