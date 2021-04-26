@@ -117,8 +117,21 @@ export const OkrCard: React.FC<any> = (props) => {
 		getTeamDetails();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	// useEffect(() => {
+	// 	console.log(props.okrType);
+	// 	if (props.okrType === 'team') {
+	// 		const teamDetails = localStorage.getItem('teamId');
+	// 		console.log(teamDetails);
+	// 		if (teamDetails) {
+	// 			getMyTeamOKR(JSON.parse(teamDetails));
+	// 		}
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [props.okrType]);
 
 	const getTeamDetails = () => {
+		props.showLoader(true);
+		localStorage.removeItem('teamId');
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 			.then((response: any) => {
 				if (
@@ -138,15 +151,18 @@ export const OkrCard: React.FC<any> = (props) => {
 					}
 					setTeamDetails([]);
 				}
+				props.showLoader(false);
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team Okr for the particular EmployeeId.', 'error');
 				setTeamDetails([]);
+				props.showLoader(false);
 			});
 	};
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
+			props.showLoader(true);
 			setTeamsOKRDetails(null);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
@@ -163,9 +179,11 @@ export const OkrCard: React.FC<any> = (props) => {
 						}
 						setTeamsOKRDetails(entity);
 					}
+					props.showLoader(false);
 				})
 				.catch((_error: any) => {
 					showApiMsgs('There is no Okr for the particular Team.', 'error');
+					props.showLoader(false);
 				});
 		}
 	};
@@ -201,15 +219,18 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (teamName === 'All') {
 			// View All Teams
 			setTeamsOKR(null);
+			localStorage.removeItem('teamId');
 		} else {
 			// viewTeams OKR
 			getMyTeamOKR(selectedTeamDetails);
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		}
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
 		if (menuName === 'viewOKR') {
 			// viewTeams OKR
 			getMyTeamOKR(selectedTeamDetails);
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		} else if (menuName === 'nudgeTeam') {
 			setModalProps({
 				open: true,
@@ -241,7 +262,12 @@ export const OkrCard: React.FC<any> = (props) => {
 							const messages = keys.map((item) => messageList[item]);
 							showApiMsgs(messages, 'success');
 						}
-						modalProps?.actionType === 'teamsOKR' ? getMyTeamOKR(modalProps?.details) : getTeamDetails();
+						if (modalProps?.actionType === 'teamsOKR') {
+							getMyTeamOKR(modalProps?.details);
+							localStorage.setItem('teamId', JSON.stringify(modalProps?.details));
+						} else {
+							getTeamDetails();
+						}
 					} else {
 						const { messageList } = response?.data;
 						if (messageList) {
@@ -382,7 +408,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>
 				) : (
-					<Box>Loading...</Box>
+					<Box></Box>
 				)
 			) : (
 				<Box className='okr-card-main'>
@@ -468,7 +494,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					) : teamDetails && teamDetails.length === 0 ? (
 						<Box>No Teams Available</Box>
 					) : (
-						<Box>Loading...</Box>
+						<Box></Box>
 					)}
 				</Box>
 			)}

@@ -651,8 +651,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{/* <Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-				<Box className='my-goals-area' id='myObjective'> */}
 			<DragDropContext onDragEnd={onDragEnd}>
 				<Droppable droppableId='list'>
 					{(provided: any) => (
@@ -744,8 +742,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					)}
 				</Droppable>
 			</DragDropContext>
-			{/* </Box>
-			</Box> */}
 		</Fragment>
 	);
 };
