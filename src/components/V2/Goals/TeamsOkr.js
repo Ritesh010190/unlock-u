@@ -451,7 +451,11 @@ export const UserInfo = (props) => {
 				)}
 			</ListItemAvatar>
 			<Box className='contributor-info'>
-				<ListItemText className={`contributor-name colorTextSecondary-${index} `} primary={kr.fullname} secondary={kr.secondaryText} />
+				<ListItemText
+					className={`contributor-name colorTextSecondary-${index} `}
+					primary={kr.fullname}
+					secondary={kr.secondaryText}
+				/>
 				<Typography variant='body2'>
 					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 					{kr.membersCount != undefined && kr.teamCount != undefined ? (
