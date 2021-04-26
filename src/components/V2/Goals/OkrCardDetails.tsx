@@ -1,8 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, LinearProgress, Link, Slider } from '@material-ui/core';
-import Card from '@material-ui/core/Card';
-import CardHeader from '@material-ui/core/CardHeader';
-import CardContent from '@material-ui/core/CardContent';
+import { Box, Link, Slider } from '@material-ui/core';
 import Avatar from '@material-ui/core/Avatar';
 import Typography from '@material-ui/core/Typography';
 import { getFullName, getUserName } from '../../../config/utils';
@@ -73,9 +70,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='progress-cards team-progress-cards'>
-				<Card className='okr-card-data progress-main-card'>
-					<CardHeader
-						avatar={
+				<Box className='teams-card'>
+					<Box className='teams-card-top'>
+						<Box className='teams-info-details'>
 							<Avatar
 								style={{
 									backgroundColor: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
@@ -85,78 +82,75 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							>
 								{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
 							</Avatar>
-						}
-						action={
+							<Box className='team-info-text'>
+								<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
+								<Typography variant='body2'>
+									{`Leader - `}
+									<Link
+										href='#'
+										onClick={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											redirectToPeoplePage(event, teamsOKRDetails);
+										}}
+									>
+										{getFullName({
+											firstName: teamsOKRDetails?.leaderDetails?.firstName,
+											lastName: teamsOKRDetails?.leaderDetails?.lastName,
+										})}
+									</Link>
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='teams-card-actions'>
 							<TeamsPopperMenu
-								team={teamsOKR}
+								team={teamsOKRDetails}
 								t={t}
 								currentUser={currentUser}
 								{...props}
 								handleMenuAction={handleMenuAction}
-								type={'teamsOKR'}
 							/>
-						}
-						title={teamsOKRDetails?.teamName || ''}
-						subheader={
-							<Typography variant='body2'>
-								{`Leader - `}
-								<Link
-									href='#'
-									onClick={(event: any) => {
-										event.preventDefault();
-										event.stopPropagation();
-										redirectToPeoplePage(event, teamsOKR);
-									}}
-								>
-									{getFullName({
-										firstName: teamsOKR?.leaderDetails?.firstName,
-										lastName: teamsOKR?.leaderDetails?.lastName,
-									})}
-								</Link>
-							</Typography>
-						}
-					/>
-					<CardContent>
-						<Box className='obj-progress'>
-							<div className={`progress-main disp-flex `}>
-								{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
-									<Typography
-										variant='body2'
-										className={`progress-text disp-flex ${getCardColor(teamsOKR?.progressCode)}`}
-									>
-										{`${teamsOKRDetails?.teamAvgScore || 0}% Progress in last 7 Days`}
-									</Typography>
-								) : (
-									<Typography variant='body2' className='progress-text disp-flex'>
-										{`OKRs not yet created`}
-									</Typography>
-								)}
-								<Typography variant='body2' className='text-percentage disp-flex'>
-									{`${
-										teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
-									}%`}
+						</Box>
+					</Box>
+					<Box className='teams-card-bottom'>
+						<Box className='team-progress-text'>
+							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamScore === 0 ? (
+								<Typography variant='body2' className='progress-not-started'>
+									0% Progress in last 7 Days
 								</Typography>
-							</div>
-							<LinearProgress
+							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamScore > 0 ? (
+								<Typography variant='body2' className='progress-started'>
+									{`${teamsOKRDetails?.teamScore || 0}% Progress in last 7 Days`}
+								</Typography>
+							) : (
+								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+							)}
+							<Typography variant='h2'>
+								{`${teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamScore || 0 : 0}%`}
+							</Typography>
+						</Box>
+						<Box className='team-progress-bar'>
+							<Slider
 								className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
-								variant='determinate'
-								value={
-									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
-								}
+								value={teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamScore || 0 : 0}
+								aria-label=''
+								valueLabelDisplay='off'
+								marks={false}
+								disabled
 							/>
-							<Box className='progress-card-bottom'>
-								<Box className='okr-counts-text'>
-									<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objectives`}</Typography>
-									<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Results`}</Typography>
-								</Box>
-								<Box className='user-count-txt'>
-									<ProfileIcon />
-									<Typography variant='body2'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
-								</Box>
+						</Box>
+						<Box className='team-okr-counts'>
+							<Box className='okr-counts-text'>
+								<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objectives`}</Typography>
+								<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Results`}</Typography>
+							</Box>
+							<Box className='user-count-txt'>
+								<ProfileIcon />
+								<Typography variant='body2'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
 							</Box>
 						</Box>
-					</CardContent>
-				</Card>
+					</Box>
+				</Box>
 				<ProgressCard cardName={'On Track'} cardData={teamsOKRDetails?.onTrack} cardClassName={'green'} />
 				<ProgressCard cardName={'Lagging'} cardData={teamsOKRDetails?.lagging} cardClassName={'yellow'} />
 				<ProgressCard cardName={'At Risk'} cardData={teamsOKRDetails?.atRisk} cardClassName={'red'} />

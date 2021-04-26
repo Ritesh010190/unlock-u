@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { NodesProps, TeamsOkr } from '../../../V2/Goals/TeamsOkr';
+import TeamsOkr from '../../../V2/Goals/TeamsOkr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -858,7 +858,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
 										editorClassName={'text-editor-textarea'}
-										label={t('objectiveDescLabel')}
 										placeholder={t('objectiveDescPlaceholder')}
 										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
 										handleEditorChange={(value: any) => {

@@ -1,0 +1,475 @@
+import React, { Fragment, Component } from 'react';
+import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
+import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
+import '../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
+import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
+import {
+	TreeViewComponent,
+	AccordionComponent,
+	AccordionItemDirective,
+	AccordionItemsDirective,
+} from '@syncfusion/ej2-react-navigations';
+import {
+	Avatar,
+	Box,
+	ListItemText,
+	Typography,
+	ListItemAvatar,
+	InputBase,
+	Button,
+	Chip,
+	TextField,
+	Menu,
+} from '@material-ui/core';
+import DatePicker from '../../../components/Common/DatePicker';
+import { getUserName } from '../../../config/utils';
+import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
+import { enableRipple } from '@syncfusion/ej2-base';
+import { ClickAwayListener } from '@material-ui/core';
+import CloseIcon from '@material-ui/icons/Close';
+import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
+import AlertDialog from '../../Common/Dialog';
+
+enableRipple(true);
+
+export default class TeamsOkr extends Component {
+	constructor(props) {
+		super(props);
+		this.state = {
+			greet: '',
+			selectedTeamIds: [],
+			fields: { dataSource: this.props.treeNodesData, id: 'id', text: 'fullname', child: 'children' },
+			disableButton: false,
+			anchorEl: null,
+			selTeams: [],
+			s1: this.props.selectedTeams,
+			modalOpen: false,
+			deleteNodeId: 0,
+		};
+		let treeObj;
+		let checkAll;
+	}
+	componentDidMount() {}
+	componentDidUpdate(prevP, prevS) {
+		if (prevP.selectedTeams != this.state.s1) {
+			if (prevP.selectedTeams.length > 0) {
+				let selIds = [];
+				prevP.selectedTeams.forEach((element) => {
+					selIds.push(element.id.toString());
+				});
+				this.setState({ s1: prevP.selectedTeams, selectedTeamIds: selIds });
+			}
+		}
+	}
+	handleClose = () => {
+		this.props.setOpen(false);
+	};
+	onSearchData = (searchString) => {
+		this.props.searchNode(searchString);
+	};
+	selectAllChanged = (e, checked) => {
+		if (checked === true) {
+			this.state.selectedTeamIds = this.getIds(this.treeObj.getTreeData());
+			this.treeObj.checkAll();
+		} else {
+			this.state.selectedTeamIds = [];
+			this.treeObj.uncheckAll();
+		}
+	};
+	getIds = (nodesData) => {
+		let nodes = [];
+		nodesData.forEach((node) => {
+			nodes.push(node.id.toString());
+			if (node.children && node.children.length > 0) {
+				this.getIds(node.children);
+			}
+		});
+		return nodes;
+	};
+	nodeClicked = (args) => {
+		let checkedNode = [args.node];
+		let nodeDetails = this.treeObj.getNode(args.node);
+		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? true : false);
+		} else {
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? false : true);
+			if (nodeDetails.isChecked == 'true') {
+				this.treeObj.uncheckAll(checkedNode);
+			} else {
+				this.treeObj.checkAll(checkedNode);
+			}
+		}
+	};
+	nodeChecked = (data, isChecked) => {
+		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
+		if (isChecked === true) {
+			this.state.selectedTeamIds.push(data.id);
+		} else {
+			const index = this.state.selectedTeamIds.indexOf(data.id, 0);
+			if (index > -1) {
+				this.state.selectedTeamIds.splice(index, 1);
+			}
+		}
+		if (this.state.selectedTeamIds?.length > 0) {
+			if (this.state.selectedTeamIds.length === this.props.totalCount) {
+				this.checkAll.checked = true;
+				this.checkAll.indeterminate = false;
+			} else {
+				this.checkAll.checked = false;
+				this.checkAll.indeterminate = true;
+			}
+		} else {
+			this.checkAll.indeterminate = false;
+			this.checkAll.checked = false;
+		}
+	};
+
+	nodeTemplate = (data) => {
+		if (data.hasForm) {
+			return (
+				<AccordionComponent>
+					<AccordionItemsDirective>
+						<AccordionItemDirective
+							header={(e) => {
+								return <UserInfo userInfo={data} />;
+							}}
+							content={(e) => {
+								return <PageFormSection data={data} />;
+							}}
+						/>
+					</AccordionItemsDirective>
+				</AccordionComponent>
+			);
+		} else {
+			return <UserInfo userInfo={data} />;
+		}
+	};
+
+	handleSave = () => {
+		this.props.setDataUpdated(true);
+		this.handleClose();
+		const selectedT = this.treeObj.getAllCheckedNodes();
+		this.props.setSelectedValues(selectedT);
+		let nodes = this.getSelectedNodes(selectedT);
+		for (let ii = 0; ii < nodes?.length; ii++) {
+			nodes[ii].teamId = nodes[ii].id;
+			nodes[ii].goalObjectiveId = 0;
+			nodes[ii].teamEmployees = [];
+		}
+		this.props.setSelectedTeams(nodes);
+		if (nodes.length > 0) {
+			this.props.setShowChips(true);
+		} else {
+			this.props.setShowChips(false);
+		}
+		this.props.setIsSaveDisabled(false);
+	};
+	getSelectedNodes = (selectedT) => {
+		let nodes = [];
+		selectedT.forEach((nodeId) => {
+			let treeData = this.treeObj.getTreeData(nodeId);
+			if (treeData.length > 0) {
+				nodes.push(treeData[0]);
+			}
+		});
+		return nodes;
+	};
+	handleCloseModal = (e, action) => {
+		if (action === 1) {
+			let filterTeams = [];
+			this.props.selectedTeams.forEach((data) => {
+				if (data.id != this.state.deleteNodeId) {
+					filterTeams.push(data);
+				}
+			});
+			this.props.setSelectedTeams(filterTeams);
+		}
+		this.setState({ modalOpen: false, deleteNodeId: 0 });
+	};
+	handleDelete = (nodeId) => {
+		this.setState({ modalOpen: true, deleteNodeId: nodeId, anchorEl: null });
+	};
+	handleClick = (event) => {
+		this.setState({ anchorEl: event.currentTarget });
+		this.state.anchorEl = event.currentTarget;
+	};
+	handleClose1 = () => {
+		this.setState({ anchorEl: null });
+		this.state.anchorEl = null;
+	};
+
+	render() {
+		return (
+			<Fragment>
+				{this.props.open ? (
+					<Box className='contributor-details-popover'>
+						<ClickAwayListener onClickAway={this.handleClose}>
+							<Box className='contributors contibutor-score teams-data'>
+								<Box className='contributor-details-popover'>
+									<div className='search-btn'>
+										<div className='search-icon'>
+											<SearchIcon />
+										</div>
+										<InputBase
+											placeholder={'Search Team'}
+											className='search-area'
+											autoFocus={true}
+											onChange={(e) => this.onSearchData(e)}
+										/>
+									</div>
+									{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
+										<Box>
+											<div className='select-all'>
+												<CheckBoxComponent
+													ref={(treeview) => {
+														this.checkAll = treeview;
+													}}
+													label={
+														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length === this.props.totalCount
+															? 'Reset All'
+															: 'Select All'
+													}
+													onChange={(e) => {
+														this.selectAllChanged(e, e.target.checked);
+													}}
+													indeterminate={
+														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length !== this.props.totalCount
+													}
+													checked={
+														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length === this.props.totalCount
+													}
+												/>
+											</div>
+											<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
+												<TreeViewComponent
+													ref={(treeview) => {
+														this.treeObj = treeview;
+													}}
+													showCheckBox={true}
+													fields={{
+														dataSource: this.props.treeNodesData,
+														id: 'id',
+														text: 'fullname',
+														child: 'children',
+													}}
+													nodeTemplate={this.nodeTemplate.bind(this)}
+													nodeClicked={this.nodeClicked.bind(this)}
+												/>
+											</div>
+
+											<div className='teams-okr-btns'>
+												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleClose}>
+													Cancel
+												</Button>
+												<Button
+													disabled={this.state.disableButton}
+													className='button-blue-filled'
+													color='primary'
+													onClick={this.handleSave}
+												>
+													Save
+												</Button>
+											</div>
+										</Box>
+									) : this.props.teamsLoading ? (
+										<div className='teams-loader'>
+											<span>Loading...</span>
+										</div>
+									) : (
+										<div className='no-teams'>
+											<span>No Teams Found</span>
+										</div>
+									)}
+								</Box>
+							</Box>
+						</ClickAwayListener>
+					</Box>
+				) : (
+					<span></span>
+				)}
+
+				{this.props.showChips && this.props.selectedTeams.length > 0 ? (
+					<Box>
+						<Box className='teams-chips'>
+							{this.props.selectedTeams.map((element, index) => {
+								if (index < 4) {
+									if (!this.props.editEnabled) {
+										return (
+											<Chip
+												label={element.fullname}
+												className={`selected-t1 assigned-${index} `}
+												onDelete={() => {
+													this.handleDelete(element.id);
+												}}
+												deleteIcon={<CloseIcon />}
+												title={element.fullname}
+											/>
+										);
+									} else {
+										return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
+									}
+								}
+							})}
+							{this.props.selectedTeams.length > 4 ? (
+								<Box>
+									<span className='plus-more-icon' onClick={this.handleClick}>
+										+{this.props.selectedTeams.length - 4}{' '}
+									</span>
+								</Box>
+							) : (
+								''
+							)}
+							{
+								<Menu
+									id='simple-menu'
+									className='assigned-list'
+									anchorEl={this.state.anchorEl}
+									keepMounted
+									open={Boolean(this.state.anchorEl)}
+									onClose={this.handleClose1}
+								>
+									{this.props.selectedTeams.map((element, index) => {
+										if (index >= 4) {
+											return (
+												<div className={`selected-t1-menu assigned-${index} `}>
+													<span className='userText'>
+														{element && element.imagePath ? (
+															<Avatar
+																className='avatar-default small-avatar'
+																alt={`${element.fullname}`}
+																src={element.imagePath}
+															/>
+														) : (
+															<Avatar className='avatar-default small-avatar'>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: element.fullname,
+																})}
+															</Avatar>
+														)}
+														<span className='text-name'>{element.fullname}</span>
+													</span>
+													{this.props.editEnabled ? (
+														<span></span>
+													) : (
+														<span
+															className='delete-icon'
+															onClick={() => {
+																this.handleDelete(element.id);
+															}}
+														>
+															{' '}
+															<CrossIconSvg />
+														</span>
+													)}
+												</div>
+											);
+										}
+									})}
+								</Menu>
+							}
+							{this.props.editEnabled ? (
+								<span></span>
+							) : this.props.selectedTeams.length > 0 ? (
+								<span className='edit-tree' onClick={this.props.callTreeNodes}>
+									<EditTreeIcon />
+								</span>
+							) : (
+								<span></span>
+							)}
+						</Box>
+					</Box>
+				) : (
+					<span></span>
+				)}
+
+				{this.state.modalOpen && (
+					<AlertDialog
+						module='organization'
+						message={this.props.t('deleteTeamMemberAlertMessage')}
+						handleCloseModal={this.handleCloseModal}
+						modalOpen={this.state.modalOpen}
+					/>
+				)}
+			</Fragment>
+		);
+	}
+}
+
+export const PageFormSection = (props) => {
+	return (
+		<div className='pageForm disp-none'>
+			<Box className='date-settings'>
+				<DatePicker
+					id={'kr-start-date'}
+					name={''}
+					showLabel={false}
+					// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+					// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
+
+					format='MMM d, yyyy'
+					open={true}
+					disableToolbar={false}
+					module='key-attribute'
+				/>
+				<DatePicker
+					id={'kr-due-date'}
+					name={''}
+					showLabel={true}
+					format='MMM d, yyyy'
+					open={true}
+					disableToolbar={false}
+				/>
+			</Box>
+			<Box display='flex'>
+				<TextField className='current-value' label={'Current'} placeholder={'selectedCurrency'} fullWidth />
+				<Box className='matrics-field-seprator' component='span'>
+					{'/'}
+				</Box>
+				<TextField className='target-value' label={'Target'} placeholder={'selectedCurrency'} fullWidth />
+			</Box>
+		</div>
+	);
+};
+
+export const UserInfo = (props) => {
+	let kr = props.userInfo;
+	let index = parseInt(kr.id) % 3;
+	return (
+		<Box className=' teams-listing'>
+			<ListItemAvatar>
+				{kr && kr.imagePath ? (
+					<Avatar className='avatar-default' alt={`${kr.fullname}`} src={kr.imagePath} />
+				) : (
+					<Avatar className='avatar-default'>
+						{getUserName({
+							firstName: '',
+							lastName: '',
+							fullName: kr.fullname,
+						})}
+					</Avatar>
+				)}
+			</ListItemAvatar>
+			<Box className='contributor-info'>
+				<ListItemText
+					className={`contributor-name colorTextSecondary-${index} `}
+					primary={kr.fullname}
+					secondary={kr.secondaryText}
+				/>
+				<Typography variant='body2'>
+					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+					{kr.membersCount != undefined && kr.teamCount != undefined ? (
+						<span className='secondary-text-span'> | </span>
+					) : (
+						''
+					)}
+					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+				</Typography>
+			</Box>
+		</Box>
+	);
+};
