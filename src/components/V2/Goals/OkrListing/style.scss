@@ -1823,7 +1823,7 @@
 	line-height: 1.4285714286;
 	display: block;
 	cursor: default;
-	max-height: 240px;
+	max-height: 220px;
 	min-width: 500px;
 	overflow: auto;
 	white-space: nowrap;
@@ -1907,6 +1907,18 @@
 			}
 		}
 	}
+}
+.tree-view-popover{
+	width:560px;
+	.search-icon{
+       height:48px!important; 
+	}
+	.search-area{
+		height:48px;
+	}
+}
+.teams-list .e-treeview .e-list-item{
+	padding:0px;
 }
 .k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item {
 	padding: 1em 0 1em 1.3em;
@@ -2146,7 +2158,8 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 
 .select-all{
 	padding-left: 1.9em;
-    margin-top: 0.5em;
+    padding-top: 1em;
+    padding-bottom: 0.5em;
 	.e-check{
 		background-color: #39a3fa !important;
 	}
@@ -2198,7 +2211,7 @@ span.text-name {
     font-size: 14px;
 }
 .teams-chips{
-	margin-top : 0.6em;
+	margin-top : 1em;
 	display:flex;
 	.MuiChip-root{
 		height: 20px;
