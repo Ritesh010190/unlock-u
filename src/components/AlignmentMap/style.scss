@@ -237,8 +237,9 @@
 			max-width: 3.625em;
 			.CircularProgressbar{
 				.CircularProgressbar-text{
-					font-size: 1.15em!important;
+					font-size: 20px!important;
 					font-weight:bold;
+					font-family:$fontFamily ;
 				}
 			}
 		}
