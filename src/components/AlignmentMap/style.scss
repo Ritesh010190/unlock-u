@@ -8,11 +8,12 @@
 }
 .tabpanel-inner{
 	padding:1.25em 0 0 0;
-	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;;
+	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
+	min-height: calc(100vh - 224px);
 }
 
 .tabs-secondary {
-	padding: 1em 3% 1em;
+	padding: 1em 4% 1em;
 	@include flex;
 	align-items: center;
 	position: -webkit-sticky;
@@ -129,8 +130,13 @@
 			margin-bottom: 0.3125em;
 		}
 	}
+	.content-header{
+		padding-left: 4%;
+		padding-right: 4%;
+	}
 	.main-wrapper{
 		padding-bottom: 0px;
+		max-width: 100%;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
