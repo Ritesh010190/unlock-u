@@ -2349,6 +2349,26 @@ span.text-name {
 					border: 1px solid $color2;
 					opacity: 0.5;
 				}
+				&.grey {
+					.MuiSlider-track {
+						background-color: #e3e6ea;
+					}
+				}
+				&.green {
+					.MuiSlider-track {
+						background-color: #60a917;
+					}
+				}
+				&.yellow {
+					.MuiSlider-track {
+						background-color: #ff9401;
+					}
+				}
+				&.red {
+					.MuiSlider-track {
+						background-color: #ff0000;
+					}
+				}
 			}
 		}
 		.team-okr-counts {
