@@ -1,8 +1,21 @@
 import React, { Fragment, Component } from 'react';
-import { TreeViewComponent, AccordionComponent, AccordionItemDirective, AccordionItemsDirective } from '@syncfusion/ej2-react-navigations';
 import {
-	Avatar, Box, ListItemText, Typography, ListItemAvatar, InputBase,
-	Button, Chip, TextField, Menu
+	TreeViewComponent,
+	AccordionComponent,
+	AccordionItemDirective,
+	AccordionItemsDirective,
+} from '@syncfusion/ej2-react-navigations';
+import {
+	Avatar,
+	Box,
+	ListItemText,
+	Typography,
+	ListItemAvatar,
+	InputBase,
+	Button,
+	Chip,
+	TextField,
+	Menu,
 } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName } from '../../../config/utils';
@@ -15,36 +28,33 @@ import AlertDialog from '../../Common/Dialog';
 
 enableRipple(true);
 
-
 export default class TeamsOkr extends Component {
 	constructor(props) {
-		super(props)
+		super(props);
 		this.state = {
-			greet: "",
+			greet: '',
 			selectedTeamIds: [],
 			fields: { dataSource: this.props.treeNodesData, id: 'id', text: 'fullname', child: 'children' },
 			disableButton: false,
-			anchorEl:null,
-			selTeams:[],
-			s1:this.props.selectedTeams,
-			modalOpen:false,
-			deleteNodeId:0
-		}
+			anchorEl: null,
+			selTeams: [],
+			s1: this.props.selectedTeams,
+			modalOpen: false,
+			deleteNodeId: 0,
+		};
 		let treeObj;
 		let checkAll;
 	}
-	componentDidMount() {
-	}
-	componentDidUpdate(prevP,prevS) {
-		if(prevP.selectedTeams != this.state.s1) {
-			if(prevP.selectedTeams.length > 0) {
-				let selIds = []
+	componentDidMount() {}
+	componentDidUpdate(prevP, prevS) {
+		if (prevP.selectedTeams != this.state.s1) {
+			if (prevP.selectedTeams.length > 0) {
+				let selIds = [];
 				prevP.selectedTeams.forEach((element) => {
 					selIds.push(element.id.toString());
 				});
-				this.setState({s1:prevP.selectedTeams,selectedTeamIds:selIds });
+				this.setState({ s1: prevP.selectedTeams, selectedTeamIds: selIds });
 			}
-
 		}
 	}
 	handleClose = () => {
@@ -85,7 +95,7 @@ export default class TeamsOkr extends Component {
 				this.treeObj.checkAll(checkedNode);
 			}
 		}
-	}
+	};
 	nodeChecked = (data, isChecked) => {
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
 		if (isChecked === true) {
@@ -160,28 +170,28 @@ export default class TeamsOkr extends Component {
 		});
 		return nodes;
 	};
-	handleCloseModal = (e,action) => {
-		if(action === 1) {
+	handleCloseModal = (e, action) => {
+		if (action === 1) {
 			let filterTeams = [];
 			this.props.selectedTeams.forEach((data) => {
 				if (data.id != this.state.deleteNodeId) {
 					filterTeams.push(data);
 				}
 			});
-			this.props.setSelectedTeams(filterTeams)
+			this.props.setSelectedTeams(filterTeams);
 		}
-		this.setState({modalOpen:false,deleteNodeId:0});
-	}
+		this.setState({ modalOpen: false, deleteNodeId: 0 });
+	};
 	handleDelete = (nodeId) => {
-		this.setState({modalOpen:true,deleteNodeId:nodeId,anchorEl:null});
+		this.setState({ modalOpen: true, deleteNodeId: nodeId, anchorEl: null });
 	};
 	handleClick = (event) => {
-		this.setState({anchorEl:event.currentTarget})
-		this.state.anchorEl  = event.currentTarget;
+		this.setState({ anchorEl: event.currentTarget });
+		this.state.anchorEl = event.currentTarget;
 	};
 	handleClose1 = () => {
-		this.setState({anchorEl:null})
-		this.state.anchorEl  = null;
+		this.setState({ anchorEl: null });
+		this.state.anchorEl = null;
 	};
 
 	render() {
@@ -210,13 +220,23 @@ export default class TeamsOkr extends Component {
 													ref={(treeview) => {
 														this.checkAll = treeview;
 													}}
-
-													label={this.state.selectedTeamIds.length != 0 && this.state.selectedTeamIds.length === this.props.totalCount ? "Reset All" : "Select All"}
+													label={
+														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length === this.props.totalCount
+															? 'Reset All'
+															: 'Select All'
+													}
 													onChange={(e) => {
 														this.selectAllChanged(e, e.target.checked);
 													}}
-													indeterminate={this.state.selectedTeamIds.length != 0 && this.state.selectedTeamIds.length !== this.props.totalCount}
-													checked={this.state.selectedTeamIds.length != 0 && this.state.selectedTeamIds.length === this.props.totalCount}
+													indeterminate={
+														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length !== this.props.totalCount
+													}
+													checked={
+														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length === this.props.totalCount
+													}
 												/>
 											</div>
 											<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
@@ -225,17 +245,21 @@ export default class TeamsOkr extends Component {
 														this.treeObj = treeview;
 													}}
 													showCheckBox={true}
-													fields={{ dataSource: this.props.treeNodesData, id: 'id', text: 'fullname', child: 'children' }}
+													fields={{
+														dataSource: this.props.treeNodesData,
+														id: 'id',
+														text: 'fullname',
+														child: 'children',
+													}}
 													nodeTemplate={this.nodeTemplate.bind(this)}
 													nodeClicked={this.nodeClicked.bind(this)}
-												
 												/>
 											</div>
 
 											<div className='teams-okr-btns'>
 												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleClose}>
 													Cancel
-											</Button>
+												</Button>
 												<Button
 													disabled={this.state.disableButton}
 													className='button-blue-filled'
@@ -243,7 +267,7 @@ export default class TeamsOkr extends Component {
 													onClick={this.handleSave}
 												>
 													Save
-											</Button>
+												</Button>
 											</div>
 										</Box>
 									) : this.props.teamsLoading ? (
@@ -263,7 +287,7 @@ export default class TeamsOkr extends Component {
 					<span></span>
 				)}
 
-				{this.props.showChips && this.props.selectedTeams.length>0 ? (
+				{this.props.showChips && this.props.selectedTeams.length > 0 ? (
 					<Box>
 						<Box className='teams-chips'>
 							{this.props.selectedTeams.map((element, index) => {
@@ -309,7 +333,11 @@ export default class TeamsOkr extends Component {
 												<div className={`selected-t1-menu assigned-${index} `}>
 													<span className='userText'>
 														{element && element.imagePath ? (
-															<Avatar className='avatar-default small-avatar' alt={`${element.fullname}`} src={element.imagePath} />
+															<Avatar
+																className='avatar-default small-avatar'
+																alt={`${element.fullname}`}
+																src={element.imagePath}
+															/>
 														) : (
 															<Avatar className='avatar-default small-avatar'>
 																{getUserName({
@@ -342,11 +370,12 @@ export default class TeamsOkr extends Component {
 							}
 							{this.props.editEnabled ? (
 								<span></span>
-							) : (
-								this.props.selectedTeams.length > 0 ?
+							) : this.props.selectedTeams.length > 0 ? (
 								<span className='edit-tree' onClick={this.props.callTreeNodes}>
 									<EditTreeIcon />
-								</span> : <span></span>
+								</span>
+							) : (
+								<span></span>
 							)}
 						</Box>
 					</Box>
@@ -354,17 +383,16 @@ export default class TeamsOkr extends Component {
 					<span></span>
 				)}
 
-				
-			{this.state.modalOpen && (
-				<AlertDialog
-					module='organization'
-					message={this.props.t('unSavedItemAlert')}
-					handleCloseModal={this.handleCloseModal}
-					modalOpen={this.state.modalOpen}
-				/>
-			)}
+				{this.state.modalOpen && (
+					<AlertDialog
+						module='organization'
+						message={this.props.t('deleteTeamMemberAlertMessage')}
+						handleCloseModal={this.handleCloseModal}
+						modalOpen={this.state.modalOpen}
+					/>
+				)}
 			</Fragment>
-		)
+		);
 	}
 }
 
@@ -406,6 +434,7 @@ export const PageFormSection = (props) => {
 
 export const UserInfo = (props) => {
 	let kr = props.userInfo;
+	let index = parseInt(kr.id) % 3;
 	return (
 		<Box className=' teams-listing'>
 			<ListItemAvatar>
@@ -422,7 +451,7 @@ export const UserInfo = (props) => {
 				)}
 			</ListItemAvatar>
 			<Box className='contributor-info'>
-				<ListItemText className='contributor-name' primary={kr.fullname} secondary={kr.secondaryText} />
+				<ListItemText className={`contributor-name colorTextSecondary-${index} `} primary={kr.fullname} secondary={kr.secondaryText} />
 				<Typography variant='body2'>
 					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 					{kr.membersCount != undefined && kr.teamCount != undefined ? (

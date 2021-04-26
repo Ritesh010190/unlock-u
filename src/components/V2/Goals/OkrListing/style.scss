@@ -1876,6 +1876,24 @@
 			.MuiTypography-root{
 				font-size:14px;
 			}
+			&.colorTextSecondary-0 {
+				p.MuiTypography-colorTextSecondary {
+					background-color: #ABE7E6!important;
+					color:#2A7D7C!important;
+				}
+			}
+			&.colorTextSecondary-1 {
+				p.MuiTypography-colorTextSecondary {
+					background-color: #DCC7FF!important;
+					color:#502695!important;
+				}
+			}
+			&.colorTextSecondary-3 {
+				p.MuiTypography-colorTextSecondary {
+					background-color: #FFBCBC!important;
+					color:#B80202!important;
+				}
+			}
 			.MuiTypography-body2 {
 				padding: 0 0.625em;
 				background: #e3e5e5;

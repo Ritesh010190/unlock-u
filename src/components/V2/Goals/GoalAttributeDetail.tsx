@@ -29,7 +29,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import  TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
+import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
