@@ -2040,6 +2040,78 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 		}
 	}
 }
+.teams-card {
+	padding: 1.25em 1.25em 1em 1.25em;
+	margin-bottom: 1.325em;
+	border-radius: 6px;
+	min-height: 157px;
+	background: $backgroundColor1;
+	@include flex;
+	flex-direction: column;
+	justify-content: space-between;
+	@include box-shadow(0px 0px 5px $color3Light4);
+	.teams-card-top {
+		@include flex;
+		.MuiAvatar-colorDefault {
+			font-weight: $fontWeightMed;
+		}
+		.team-info-text {
+			margin-left: 0.75em;
+			a {
+				color: $color1;
+				text-decoration: underline;
+			}
+		}
+	}
+	.teams-card-bottom {
+		.team-progress-text {
+			@include flex;
+			justify-content: space-between;
+		}
+		.team-progress-bar {
+			button {
+				padding: 0;
+				border: none;
+				background: transparent;
+				width: 100%;
+				text-align: left;
+			}
+			.MuiSlider-root {
+				padding: 0;
+				height: 15px;
+				display: block;
+				margin: 0.25em 0;
+				.MuiSlider-rail {
+					height: 15px;
+					opacity: 1;
+					background: $color5;
+					@include border-radius(15px);
+				}
+				.MuiSlider-track {
+					height: 15px;
+					@include border-radius(15px);
+				}
+				.Mui-disabled {
+					display: none;
+				}
+				.MuiSlider-thumb {
+					width: 14px;
+					height: 14px;
+					margin-top: -7px;
+					margin-left: -5px;
+					top: 50%;
+					background: $backgroundColor1;
+					border: 1px solid $color2;
+					opacity: 0.5;
+				}
+			}
+		}
+		.team-okr-counts {
+			@include flex;
+			justify-content: space-between;
+		}
+	}
+}
 
 .obj-progress {
 	.MuiLinearProgress-root {

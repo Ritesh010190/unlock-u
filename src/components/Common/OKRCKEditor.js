@@ -42,6 +42,7 @@ export const OKRCKEditor = (props) => {
 				data={value}
 				placeholder={placeholder}
 				config={{
+					placeholder,
 					toolbar: [],
 					link: {
 						defaultProtocol: 'https://',

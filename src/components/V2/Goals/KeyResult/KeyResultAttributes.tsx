@@ -783,7 +783,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
 										editorClassName={'text-editor-textarea'}
-										label={t('objectiveDescLabel')}
 										placeholder={t('objectiveDescPlaceholder')}
 										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
 										handleEditorChange={(value: any) => {
