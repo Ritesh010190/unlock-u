@@ -65,9 +65,24 @@ export default class RelaxedMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		if (data.data && data.data.objectiveType === 2) {
-			return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			return (
+				<StandaloneCard
+					data={data}
+					{...this.props}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+				/>
+			);
 		}
-		return <ObjectiveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+		return (
+			<ObjectiveCard
+				data={data}
+				{...this.props}
+				userDetail={this.props.userDetail}
+				handleDeleteOkr={this.props.handleDeleteOkr}
+			/>
+		);
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
