@@ -18,8 +18,9 @@ import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import AlertDialog from '../../Common/Dialog';
 import { getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { KrAcceptAttributes } from '../../V2/Goals/OkrListing/KrAcceptAttributes';
-import { KrDeclineAttributes } from '../../V2/Goals/OkrListing/KrDeclineAttributes';
+import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
+import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
+import { clone } from 'lodash';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -34,6 +35,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		getAlignmentData,
 		deleteObjective,
 		deleteContributor,
+		acceptKr,
+		fetchOkr,
 	} = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
@@ -68,6 +71,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
 
+	useEffect(() => {
+		if (props.listOkrSuccess === 'success') {
+			if (props.listOkrResult) {
+				const allListData =
+					(props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
+				const allObjectiveData = clone(allListData).filter(
+					(data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE
+				);
+				setMyGoalList(allObjectiveData);
+			}
+		} else if (props.listOkrSuccess === 'error') {
+			enqueueSnackbar(t('internalServerError'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+		return () => clearTimeout();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.listOkrSuccess, props.listOkrResult]);
+
 	/**
 	 *
 	 * @param event
@@ -91,49 +114,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 
-	/**
-	 *
-	 */
-	const sendUnlockRequest = () => {
-		setModalProps({
-			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
-			unlockRequest: true,
-		});
-	};
-
-	const handleCloseModal = async (e: any, type: any) => {
-		if (type === 1) {
-			const data = {
-				year: currentYear,
-				cycle: currentCycleId,
-				employeeId: userDetail.employeeId,
-			};
-			try {
-				setModalProps({ open: false });
-				const response = await props.unlockRequest(data);
-				if (response.data.status === 200) {
-					setIsUnLockRequested(true);
-					enqueueSnackbar(response.data.messageList.unlockStatus, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
-				} else {
-					enqueueSnackbar(t('unlockRequest'), {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
-			} catch (err) {
-				enqueueSnackbar(t('unlockRequest'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		}
-
-		setModalProps({ open: false, message: '' });
-	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
 	};
@@ -228,6 +208,169 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
+	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
+	const [loader, setLoader] = useState<boolean>(false);
+	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
+	const [myGoalList, setMyGoalList] = useState<any>([]);
+	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			if (isAcceptKRFormUpdated) {
+				setModalProps({
+					open: true,
+					type: 'AcceptKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setIsAcceptKRFormUpdated(false);
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const apiRequest = {
+				goalKeyId: orphanKRData?.goalKeyId || 0,
+				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
+				keyDescription: orphanKRData?.keyDescription || '',
+				objectiveName: orphanKRData?.objectiveName || '',
+				score: orphanKRData?.score || 0,
+				startDate: orphanKRData?.startDate || new Date(),
+				dueDate: orphanKRData?.dueDate || new Date(),
+				krStatusId: Enums.KR_STATUS_ACCEPTED,
+				importedType: orphanKRData?.importedType || 0,
+				importedId: orphanKRData?.importedId || 0,
+				progress: orphanKRData?.progress || 0,
+				source: orphanKRData?.source || 0,
+				startValue: orphanKRData?.startValue || 0,
+				targetValue: orphanKRData?.targetValue || 0,
+				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
+				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
+				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
+				currencyId: orphanKRData?.currencyId || 0,
+				currencyCode: orphanKRData?.currencyCode || '',
+				goalStatusId: Enums.TWO,
+			};
+			setLoader(true);
+			setIsAcceptKRFormUpdated(false);
+			const response = await acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		}
+	};
+
+	const resetDecline = () => {
+		setFeedback({ type: 0, open: false });
+		setOpenDrawer({ open: false });
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
+	/** handle drawer close */
+	const handleDeclineDrawerClose = async (
+		event: any,
+		type: String,
+		orphanKRData: any,
+		declineMessage: any,
+		okr: any,
+		kr: any,
+		goalId: any,
+		goalType: any,
+		sourceContributor: any
+	) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'requestOneOnOne') {
+			setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId, sourceContributor, declineMessage });
+		} else if (type === 'close') {
+			if (declineMessage) {
+				setModalProps({
+					open: true,
+					type: 'DeclineKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const declineMessageValue = clone(declineMessage);
+			const apiRequest = {
+				goalKeyId: orphanKRData?.goalKeyId || 0,
+				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
+				keyDescription: orphanKRData?.keyDescription || '',
+				objectiveName: orphanKRData?.objectiveName || '',
+				score: orphanKRData?.score || 0,
+				startDate: orphanKRData?.startDate || new Date(),
+				dueDate: orphanKRData?.dueDate || new Date(),
+				krStatusId: Enums.KR_STATUS_DECLINED,
+				importedType: orphanKRData?.importedType || 0,
+				importedId: orphanKRData?.importedId || 0,
+				progress: orphanKRData?.progress || 0,
+				source: orphanKRData?.source || 0,
+				startValue: orphanKRData?.startValue || 0,
+				targetValue: orphanKRData?.targetValue || 0,
+				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
+				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
+				krAssigneeMessage: declineMessageValue || '',
+				currencyId: orphanKRData?.currencyId || 0,
+				currencyCode: orphanKRData?.currencyCode || '',
+				goalStatusId: Enums.TWO,
+			};
+			setLoader(true);
+			const response = await acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+				showApiMsgs(response?.data?.messageList?.Result, 'success');
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				showErrorMsgWithObject(response);
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				showApiMsgs(t('goalAddedFail'), 'error');
+			}
+		}
+	};
+
+	/** Start method for Add to Objective */
+	const handleCloseModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'DeclineKR') {
+				setOpenDrawer({ open: false });
+			} else if (modalProps.type === 'AcceptKR') {
+				setOpenDrawer({ open: false });
+				setIsAcceptKRFormUpdated(false);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -261,7 +404,15 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
 					/>
-					{<AlignmentListing {...props} tabValue={tabValue} tabFilter={tabFilter} handleDeleteOkr={handleDeleteOkr} />}
+					{
+						<AlignmentListing
+							{...props}
+							tabValue={tabValue}
+							tabFilter={tabFilter}
+							handleDeleteOkr={handleDeleteOkr}
+							setOpenDrawer={setOpenDrawer}
+						/>
+					}
 				</AlignmentMapTabPanel>
 				{/*<AlignmentMapTabPanel value={tabValue} index={1}>
 					<Box className='welcome-content'>
@@ -289,7 +440,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{/* {openDrawer.open && openDrawer.type === 'accept' && (
+			{openDrawer.open && openDrawer.type === 'accept' && (
 				<KrAcceptAttributes
 					{...props}
 					loader={loader}
@@ -313,7 +464,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					kr={openDrawer?.kr || {}}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
 				/>
-			)} */}
+			)}
 		</Fragment>
 	);
 };

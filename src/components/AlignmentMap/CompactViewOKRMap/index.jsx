@@ -67,9 +67,23 @@ export default class CompactViewOKRMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		if (data.data && data.data.objectiveType === 2) {
-			return <CompactStandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			return (
+				<CompactStandaloneCard
+					{...this.props}
+					data={data}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+				/>
+			);
 		}
-		return <CompactObjectveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+		return (
+			<CompactObjectveCard
+				data={data}
+				{...this.props}
+				userDetail={this.props.userDetail}
+				handleDeleteOkr={this.props.handleDeleteOkr}
+			/>
+		);
 	};
 	rendereComplete() {
 		// diagramInstance.reset();

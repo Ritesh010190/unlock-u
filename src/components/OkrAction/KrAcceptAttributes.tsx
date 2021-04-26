@@ -1,9 +1,9 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import clone from 'clone';
-import { OKRDrawer } from '../../../Common/OKRDrawer';
+import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
-import './style.scss';
-import { Enums } from '../../../../config/enums';
+import './../V2/Goals/OkrListing/style.scss';
+import { Enums } from '../../config/enums';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
