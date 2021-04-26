@@ -311,11 +311,37 @@ function connectorDefaults(connector, diagram) {
 		fill: '#5B708B',
 		strokeColor: '#5B708B',
 	};
-	// connector.ports = {
-	// 	sourcePoint: { x: 400, y: -500 },
-	// 	targetPoint: { x: 200, y: 400 },
-	// };
-	// connector.sourcePoint = { x: -400, y: -500 };
+	let sourceNode = diagram.getObject(connector.sourceID);
+	let targetNode = diagram.getObject(connector.targetID);
+	if (sourceNode.data.objectiveUniqueId === '1596') {
+		console.log(sourceNode, targetNode, connector);
+		// connector.sourcePortID = 'port1'; //sourceNode.ports[0].id;
+		// connector.targetPortID = 'port2'; //targetNode.ports[1].id;
+
+		connector.sourceDecorator = {
+			style: {
+				strokeColor: '#6f409f',
+				fill: '#6f409f',
+				strokeWidth: 20,
+			},
+			shape: 'Arrow',
+		};
+		connector.targetDecorator = {
+			style: {
+				strokeColor: '#6f409f',
+				fill: '#6f409f',
+				strokeWidth: 2,
+			},
+			shape: 'Flat',
+		};
+
+		// connector.sourcePortID = sourceNode.ports[1].id;
+		// connector.targetPortID = targetNode.ports[0].id;
+
+		connector.targetDecorator.height = 20;
+		connector.targetDecorator.width = 20;
+		connector.style = { strokeWidth: 8, strokeColor: '#8E44AD' };
+	}
 
 	return connector;
 }
