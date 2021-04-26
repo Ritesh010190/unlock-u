@@ -33,7 +33,6 @@ export const OKRCKEditor = (props) => {
 		setValue(description);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-
 	return (
 		<Box className={classes.root}>
 			<FormLabel>{label}</FormLabel>

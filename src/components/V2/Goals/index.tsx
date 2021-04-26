@@ -211,7 +211,9 @@ export const Goals: React.FC<any> = (props) => {
 			props.getEmployeeViewGoals(data);
 		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardDetail(data, isLoader);
+			if (props.okrType === 'goal') {
+				props.getDashboardDetail(data, isLoader);
+			}
 		}
 	};
 

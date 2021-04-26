@@ -1430,6 +1430,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
+		if (newValue === 0) {
+			props.updateGoalType('goal');
+		} else if (newValue === 1) {
+			props.updateGoalType('team');
+		}
 	};
 	return (
 		<Fragment>
@@ -1713,11 +1718,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			<Box className='okr-tab-panel'>
 				<OkrTabPanel value={tabValue} index={0}>
-					<Dashboard />
 					{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 						<Fragment>
+							<Dashboard />
 							{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 							<DragDropContext onDragEnd={onDragEnd}>
 								<Droppable droppableId='list'>
