@@ -581,7 +581,7 @@ export const ObjectiveIcon = () => (
 	</svg>
 );
 export const LinkingIcon = () => (
-	<svg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'>
+	<svg width='17' height='17' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<svg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'>
 			<path
 				d='M5.93351 6.95807L9.0369 6.95807C9.27609 6.95796 9.47005 7.15192 9.46995 7.39112C9.47005 7.6303 9.27609 7.82426 9.0369 7.82417L5.93351 7.82417C5.81386 7.82417 5.70566 7.77578 5.62726 7.69737C5.54885 7.61897 5.50046 7.51077 5.50046 7.39112C5.50038 7.15193 5.69434 6.95797 5.93351 6.95807Z'
