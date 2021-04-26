@@ -27,6 +27,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		currentUser,
 		handleMenuAction,
 		showAddGoal,
+		getMyTeamOKR,
 	} = props;
 
 	const ProgressCard = (cardDetails: any) => {
@@ -174,7 +175,12 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					isExpandAll={false}
 				/>
 				{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
-					<TeamsOkrList {...props} teamOKRData={teamsOKRDetails?.myGoalOkrResponses} />
+					<TeamsOkrList
+						{...props}
+						teamsOKR={teamsOKR}
+						teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
+						getMyTeamOKR={getMyTeamOKR}
+					/>
 				) : (
 					<Box className='welcome-content' id='welcome-id'>
 						{showAddGoal ? (

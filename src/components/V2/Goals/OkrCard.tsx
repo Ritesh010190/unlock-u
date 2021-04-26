@@ -377,6 +377,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						getRandomColor={getRandomColor}
 						redirectToPeoplePage={redirectToPeoplePage}
 						handleMenuAction={handleMenuAction}
+						getMyTeamOKR={getMyTeamOKR}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>

@@ -23,6 +23,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		saveAndEditObjectiveAndKr,
 		showArchiveList,
 		showAddGoal,
+		getMyTeamOKR,
+		teamsOKR,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
