@@ -29,7 +29,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
+import  TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -53,13 +53,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
-	const [treeNodesData, setTreeNodesData] = React.useState<NodesProps[] | null>(null);
+	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const loggedInUserDetail = getUserDetails();
 	const [showChips, setShowChips] = useState<boolean>(false);
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
+	const [totalCount, setTotalCount] = useState<number>(0);
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
 			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
@@ -141,25 +142,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
-	const prepareTeamSaveData = (data: any) => {
-		return {
-			teamId: data.id,
-			goalObjectiveId: 0,
-			organisationName: data.fullname,
-			teamEmployees: [],
-		};
-	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
 		return {
 			id: orgData.organisationId,
 			fullname: orgData.organisationName,
 			membersCount: orgData.membersCount,
-			children: [
-				{
-					id: '',
-					fullname: '',
-				},
-			],
+			children: [],
 			secondaryText: secondaryText,
 			imagePath: orgData.imagePath,
 		};
@@ -168,16 +156,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		let completeOrgData: any = [];
 		for (let ii = 0; ii < data?.length; ii++) {
 			let orgData = data[ii];
-			let teamObj = prepareTeamNodeData(orgData, 'Department');
-			let orgEmpData = orgData.subTeamDetails;
-			let childrenData = [];
-			for (let jj = 0; jj < orgEmpData?.length; jj++) {
-				let childObj = prepareTeamNodeData(orgEmpData[jj], 'Team');
-				childrenData.push(childObj);
-			}
-			teamObj.children = childrenData;
+			let teamObj = prepareTeamNodeData(orgData, orgData.parentName);
 			completeOrgData.push(teamObj);
 		}
+		setTotalCount(completeOrgData.length);
 		let selVal: string[] = [];
 		selectedTeams.forEach((selectedT: any) => {
 			completeOrgData.forEach((orgData: any) => {
@@ -230,7 +212,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='desc-action'>
-						<Button className={`button-blue-text ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
+						<Button className={`button-blue-text ${objDesc ? '' : ''}`} onClick={handleDescChange}>
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
@@ -269,7 +251,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								className={'text-editor'}
 								toolbarClassName={'text-editor-toolbar'}
 								editorClassName={'text-editor-textarea'}
-								label={t('objectiveDescLabel')}
+								label={t('objectiveAddDescLabel')}
 								placeholder={t('objectiveDescPlaceholder')}
 								description={
 									goalsAttribute.objectiveDescription
@@ -335,6 +317,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							setDataUpdated={setDataUpdated}
 							setIsSaveDisabled={setIsSaveDisabled}
 							editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+							totalCount={totalCount}
+							t={t}
 						></TeamsOkr>
 					</Box>
 
@@ -431,7 +415,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					<Box hidden>
+					<Box>
 						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
 							<Box className='kr-field-row assigned-btn'>
 								<Box className='link-objective-label'>

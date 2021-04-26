@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { NodesProps, TeamsOkr } from '../../../V2/Goals/TeamsOkr';
+import TeamsOkr from '../../../V2/Goals/TeamsOkr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -753,7 +753,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				fullname: orgData.organisationName,
 				//teamCount: orgData.teamCount,
 				membersCount: orgData.membersCount,
-				hasForm: true,
+				//hasForm: true,
 				children: [
 					{
 						id: '',
@@ -774,7 +774,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
 					secondaryText: orgEmpData[jj].designation,
 					imagePath: orgEmpData[jj].imagePath,
-					hasForm: true,
+					//hasForm: true,
 				};
 				childrenData.push(childObj);
 			}

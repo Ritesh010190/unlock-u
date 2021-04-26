@@ -1873,6 +1873,9 @@
 	padding: 0.5em 0 0.5em 0em;
 	.contributor-info {
 		.contributor-name {
+			.MuiTypography-root{
+				font-size:14px;
+			}
 			.MuiTypography-body2 {
 				padding: 0 0.625em;
 				background: #e3e5e5;
@@ -2121,11 +2124,16 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 
 .select-all{
-	padding-left: 2em;
+	padding-left: 1.9em;
     margin-top: 0.5em;
-	span.MuiTypography-root{
+	.e-check{
+		background-color: #39a3fa !important;
+	}
+	span.e-label{	
 	color:#39A3FA;
-}
+	font-size:14px;
+	}
+	
 }
 .teams-chips{
 .MuiChip-deleteIcon, .delete-icon {
@@ -2133,6 +2141,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
     width: 18px;
     cursor: pointer;
     height: 18px;
+	margin:-2px;
 }
 }
 .small-avatar.MuiAvatar-root {
@@ -2201,6 +2210,11 @@ span.text-name {
 		margin-right:0.6em;
 		padding-right:0.3em;
 		max-width:130px;
+		.MuiChip-label{
+			font-weight: 700;
+			padding-left:7px;
+			padding-right:3px;
+		}
 	}
 }
 .plus-more-icon{
@@ -2225,10 +2239,21 @@ span.text-name {
 .teams-list .e-treeview .e-list-item.e-active > .e-text-content{
 	display:flex;
 	.e-checkbox-wrapper{
-		margin-top:1.8em;
+		margin-top:1.5em;
 	}
 }
 .teams-list .e-accordion .e-acrdn-item .e-acrdn-panel{
 	background-color:#E5F0FF;
 
+}
+.MuiChip-root.selected-t1.no-width-class {
+    max-width:unset;
+}
+.linking-objective{
+	padding-bottom: 1em;
+    padding-top: 0.5em;
+	svg{
+		margin-right: 0.2em;
+    vertical-align: middle;
+	}
 }

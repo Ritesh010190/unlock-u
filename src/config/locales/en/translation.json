@@ -292,6 +292,7 @@
 	"objectiveRequired": "Please enter Objective Name",
 	"objectiveMaxLengthMsg": "Objective Name should be less than 250 characters",
 	"objectiveDescLabel": "Description",
+	"objectiveAddDescLabel": "Add Description",
 	"objectiveDescPlaceholder": "Add description and external links here...",
 	"objectiveCycleLabel": "Objective Cycle",
 	"atLeast1KrMsg": "You need to add at least 1 key result",
