@@ -1,164 +1,102 @@
-import React, { Fragment, useEffect } from 'react';
-import { Typography } from '@material-ui/core';
-import { PieChart } from 'react-minimal-pie-chart';
+import React from 'react';
+import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
-import { useTranslation } from 'react-i18next';
 import './style.scss';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const {
-		listOkrResult,
-		listOkrStatusResult,
-		filterMyGoalsHandler,
-		updateCheckedOption,
-		onSliceClick,
-		filterCleared,
-		isParentClicked,
-	} = props;
-	const { okrStatusDetails } = listOkrStatusResult;
+	const { listOkrResult } = props;
+	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
-	const [selected, setSelected] = React.useState(-1);
-	const [chartData, setChartData] = React.useState([]);
-	const [isClicked, setIsClicked] = React.useState(0);
 
-	useEffect(() => {
-		if (filterCleared && !isParentClicked) {
-			setIsClicked(0);
-			setSelected(-1);
+	const getCardColor = (progress: any) => {
+		let colorClass = 'grey';
+		if (progress) {
+			if (progress?.toLowerCase() === 'ffc200') {
+				colorClass = 'yellow';
+			} else if (progress?.toLowerCase() === 'ff2200') {
+				colorClass = 'red';
+			} else if (progress?.toLowerCase() === '60a917') {
+				colorClass = 'green';
+			}
 		}
-	}, [filterCleared, isParentClicked]);
-	useEffect(() => {
-		if (props.clearDashboardFilter) {
-			clearFilter();
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props.clearDashboardFilter]);
-
-	useEffect(() => {
-		if (listOkrResult) {
-			const details =
-				Boolean(okrStatusDetails) &&
-				okrStatusDetails.length &&
-				okrStatusDetails.map((item: any) => {
-					const data = listOkrResult[item.code];
-					const details = Boolean(data) && data.length && data[0];
-					const okrCount = listOkrResult.okrCount;
-					const dataValue = Math.round((details?.objectiveCount || 0 / okrCount) * 100);
-					return {
-						value: dataValue ? dataValue : 0,
-						color: `#${item.color}`,
-					};
-				});
-			setChartData(details);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [listOkrResult, listOkrStatusResult]);
-
-	const clearFilter = () => {
-		setIsClicked(0);
-		setSelected(-1);
-		onSliceClick && onSliceClick(0);
-		if (!props.clearDashboardFilter) {
-			filterMyGoalsHandler({});
-		}
+		return colorClass;
 	};
-	const progressListItemClick = (item: any) => {
-		//==== reset my goal filter ====//
-		updateCheckedOption(false);
-		//==============================//
-		setIsClicked(item.id);
-		setSelected(item.id - 1);
-		//filterMyGoalsHandler(item);
-		onSliceClick && onSliceClick(item);
-		//props.setClearDashboardFilter(false);
-	};
+	const ProgressCard = (cardDetails: any) => {
+		const { cardName, cardData, cardClassName } = cardDetails;
 
-	const renderProgressPoint = () => {
 		return (
-			Boolean(okrStatusDetails) &&
-			okrStatusDetails.length &&
-			okrStatusDetails.map((item: any) => {
-				const data = listOkrResult[item.code];
-				const details = Boolean(data) && data.length && data[0];
-				const okrCount = listOkrResult.okrCount;
-				const dataValue = Math.round((details?.objectiveCount || 0 / okrCount) * 100);
-				return (
-					<div
-						className={isClicked === item.id ? 'progress-card clicked' : 'progress-card'}
-						onClick={() => progressListItemClick(item)}
-					>
-						<div className='progress-card-content'>
-							<div className='progress-title'>
-								<Typography variant='h4' className=''>
-									{item.statusName}
-								</Typography>
-								<Typography variant='body2'>{item.description}</Typography>
-							</div>
-							<div className={`pie-wrapper ${item.code}`}>
-								<div className='csspie' data-value={dataValue}></div>
-							</div>
-						</div>
-						<div className='okr-details'>
-							<Typography variant='body2'>
-								{t('objectivesLabel')}
-								<span className='point'>{details?.objectiveCount || 0}</span>
-							</Typography>
-							{/* <Typography variant='body2' className=''>
-								Key Result(s)<span className='point'>{details.keyResultCount}</span>
-							</Typography> */}
-						</div>
-					</div>
-				);
-			})
+			<Box className='progress-card'>
+				<Box className='progress-card-top'>
+					{cardData[0] && cardData[0].score ? (
+						<Typography className='bold-text' variant='h3'>
+							{`${cardData[0].score}%`}
+						</Typography>
+					) : (
+						<></>
+					)}
+					<Typography variant='h3'>{cardName}</Typography>
+					{cardData[0] && cardData[0].score === 0 && (
+						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
+					)}
+				</Box>
+				<Box className='progress-card-bottom'>
+					<Box className='okrs-count'>
+						<Typography variant='body2'>OKRs</Typography>
+						<Typography variant='h5'>
+							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+						</Typography>
+					</Box>
+					<Box className='progress-bar'>
+						<Slider
+							className={cardClassName || ''}
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							aria-label=''
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
+					</Box>
+				</Box>
+			</Box>
 		);
 	};
 
-	/*const updateCurrentRoute = (e: any, route: any) => {
-		e.preventDefault();
-		resetOkr();
-		removeLocalStorageItem('currentUser');
-		updateRoute(route);
-	};*/
-
 	return (
-		<Fragment>
-			<div className='my-progress'>
-				{listOkrResult && (
-					<Fragment>
-						{chartData && (
-							<Typography variant='h3' className='home-title'>
-								{t('myProgressLabel')}
-							</Typography>
-						)}
-						<div className='okr-progress-area'>
-							<div className='donut-chart-dashboard'>
-								<PieChart
-									lineWidth={22}
-									data={chartData}
-									style={{ position: 'relative', overflow: 'visible' }}
-									paddingAngle={1}
-									animate
-									segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : undefined)}
-									segmentsShift={(index) => (index === selected ? 3 : 0)}
-								>
-									{chartData && (
-										<g>
-											<circle cx='50' cy='50' r='33%' fill='white' />
-											<text x='40' y='50' style={{ fontSize: '12px', fontWeight: 700 }}>
-												{listOkrResult.avgScore ? listOkrResult.avgScore : 0}%
-											</text>
-											<text x='33' y='60' style={{ fontSize: '6px' }}>
-												{'OKRs Attained'}
-											</text>
-										</g>
-									)}
-								</PieChart>
-							</div>
-							<div className='okr-progress-filter'>{renderProgressPoint()}</div>
-						</div>
-					</Fragment>
-				)}
-			</div>
-		</Fragment>
+		<Box className='progress-cards'>
+			<Box className='progress-main-card'>
+				<Box className='progress-card-top'>
+					<Box className='progress-card-title'>
+						<Typography variant='h2'>{t('myProgressLabel')}</Typography>
+						<Typography variant='h2'>{avgScore}%</Typography>
+					</Box>
+					<Box className='progress-bar'>
+						<Slider
+							className={getCardColor(progressCode)}
+							aria-label=''
+							value={avgScore || 0}
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
+					</Box>
+				</Box>
+				<Box className='progress-card-bottom'>
+					<Box className='okr-counts-text'>
+						<Typography variant='body2'>{`${okrCount || 0} Objectives`}</Typography>
+						<Typography variant='body2'>{`${keyCount || 0} Key Results`}</Typography>
+					</Box>
+					<Box className='user-count-txt'>
+						<ProfileIcon />
+						<Typography variant='body2'>12</Typography>
+					</Box>
+				</Box>
+			</Box>
+			<ProgressCard cardName={'On Track'} cardData={onTrack} cardClassName={'green'} />
+			<ProgressCard cardName={'Lagging'} cardData={lagging} cardClassName={'yellow'} />
+			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardClassName={'red'} />
+			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardClassName={'grey'} />
+		</Box>
 	);
 };
