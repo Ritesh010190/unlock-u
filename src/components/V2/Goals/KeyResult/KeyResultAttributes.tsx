@@ -753,7 +753,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				fullname: orgData.organisationName,
 				//teamCount: orgData.teamCount,
 				membersCount: orgData.membersCount,
-				//hasForm: true,
+				hasForm: true,
 				children: [
 					{
 						id: '',
@@ -774,7 +774,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
 					secondaryText: orgEmpData[jj].designation,
 					imagePath: orgEmpData[jj].imagePath,
-					//hasForm: true,
+					hasForm: true,
 				};
 				childrenData.push(childObj);
 			}
