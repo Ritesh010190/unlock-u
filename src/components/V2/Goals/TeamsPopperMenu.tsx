@@ -14,7 +14,7 @@ import { OKRButton } from '../../Common/OKRButton';
 // import { getUserDetails } from '../../../config/utils';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
-	const { t, isLocked, currentUser, handleMenuAction, team } = props;
+	const { t, isLocked, currentUser, handleMenuAction, team, type } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
@@ -49,22 +49,23 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									{!currentUser && [
-										<MenuItem
-											onClick={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												handleMenuAction('viewOKR', team);
-											}}
-										>
-											<ListItemIcon>
-												<ViewOkrIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('viewOkr')} />
-										</MenuItem>,
-									]}
+									{!currentUser &&
+										type === 'teams' && [
+											<MenuItem
+												onClick={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleMenuAction('viewOKR', team, type);
+												}}
+											>
+												<ListItemIcon>
+													<ViewOkrIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('viewOkr')} />
+											</MenuItem>,
+										]}
 									{!isLocked &&
 										!currentUser && [
 											<MenuItem
@@ -73,7 +74,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 													event.stopPropagation();
 													setAnchorEl(null);
 													setOpenMenu(false);
-													handleMenuAction('nudgeTeam', team);
+													handleMenuAction('nudgeTeam', team, type);
 												}}
 											>
 												<ListItemIcon>
