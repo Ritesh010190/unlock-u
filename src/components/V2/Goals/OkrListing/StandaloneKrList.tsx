@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
 import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -142,6 +142,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											showAddToObjective={showAddToObjective}
 										/>
 									)}
+								<Box className='teams-chips'>
+									<Chip label={okr.teamName} title={okr.teamName} />
+								</Box>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>

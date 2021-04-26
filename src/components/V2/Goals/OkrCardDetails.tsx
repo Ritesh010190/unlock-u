@@ -1,8 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, LinearProgress, Link, Slider } from '@material-ui/core';
-import Card from '@material-ui/core/Card';
-import CardHeader from '@material-ui/core/CardHeader';
-import CardContent from '@material-ui/core/CardContent';
+import { Box, Link, Slider } from '@material-ui/core';
 import Avatar from '@material-ui/core/Avatar';
 import Typography from '@material-ui/core/Typography';
 import { getFullName, getUserName } from '../../../config/utils';

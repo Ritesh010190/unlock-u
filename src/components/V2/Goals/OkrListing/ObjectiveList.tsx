@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -429,6 +429,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														)
 													)}
+													<Box className='teams-chips'>
+														<Chip label={kr.teamName} title={kr.teamName} />
+													</Box>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
