@@ -342,6 +342,7 @@
 						align-items: center;
 						justify-content: space-between;
 						.button-blue-text {
+							text-decoration: none;
 							margin-right: 0;
 							@include transition;
 							svg {
@@ -575,7 +576,7 @@
 	.MuiPaper-elevation1 {
 		ul {
 			li {
-				padding: 0.5em 1em !important;
+				padding: 0.532em 1em !important;
 				min-width: 120px !important;
 			}
 		}

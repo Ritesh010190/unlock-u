@@ -29,7 +29,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
+import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -53,16 +53,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
-	const [treeNodesData, setTreeNodesData] = React.useState<NodesProps[] | null>(null);
+	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const loggedInUserDetail = getUserDetails();
 	const [showChips, setShowChips] = useState<boolean>(false);
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
+	const [apiCalled, setApiCalled] = useState<boolean>(false);
+	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
+	const [totalCount, setTotalCount] = useState<number>(0);
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
 			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
+
+	useEffect(() => {
+		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
+			setSelectedTeams([{ id: goalDetail.okr.teamId, fullname: goalDetail.okr.teamName }]);
+			setShowChips(true);
+		}
+	}, [goalDetail]);
 
 	useEffect(() => {
 		selectedTeams &&
@@ -78,7 +88,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			if (goalsAttribute.goalTypeId === 1) {
-				getUserTeams();
+				if (!apiCalled) {
+					if (!dataUpdated && objectiveDetail.teamOkrRequests.length > 0) {
+						let selected: any = [];
+						objectiveDetail.teamOkrRequests.forEach((element: any) => {
+							selected.push(element);
+						});
+						setSelectedTeams(selected);
+						if (selected.length > 0) {
+							setShowChips(true);
+						}
+					}
+					getUserTeams();
+				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -94,6 +116,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		setCurrentGoalId(item.goalTypeId);
+		goalsAttribute.goalTypeId = item.goalTypeId;
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
 			setShowTeamsOkr(true);
 			getUserTeams();
@@ -109,63 +132,42 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const getUserTeams = async () => {
+		setApiCalled(true);
 		const apiRes = await props.getUserTeamsData('?goalType=1');
 		setTreeNodesData(null);
+		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamsLoading(false);
 			setTeamDetails(apiRes?.data?.entityList || []);
 			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
-
+	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
+		return {
+			id: orgData.organisationId,
+			fullname: orgData.organisationName,
+			membersCount: orgData.membersCount,
+			children: [],
+			secondaryText: secondaryText,
+			imagePath: orgData.imagePath,
+		};
+	};
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
 		for (let ii = 0; ii < data?.length; ii++) {
 			let orgData = data[ii];
-			let teamObj = {
-				id: orgData.organisationId,
-				fullname: orgData.organisationName,
-				teamCount: orgData.teamCount,
-				membersCount: orgData.membersCount,
-				children: [
-					{
-						id: '',
-						fullname: '',
-					},
-				],
-				secondaryText: 'Department',
-				imagePath: orgData.imagePath,
-			};
-			let orgEmpData = orgData.subTeamDetails;
-			let childrenData = [];
-			for (let jj = 0; jj < orgEmpData?.length; jj++) {
-				let childObj = {
-					id: orgEmpData[jj].organisationId,
-					fullname: orgEmpData[jj].organisationName,
-					teamCount: orgEmpData[jj].teamCount,
-					membersCount: orgEmpData[jj].membersCount,
-					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
-					secondaryText: 'Team',
-					imagePath: orgEmpData[jj].imagePath,
-				};
-				childrenData.push(childObj);
-			}
-			teamObj.children = childrenData;
+			let teamObj = prepareTeamNodeData(orgData, orgData.parentName);
 			completeOrgData.push(teamObj);
 		}
+		setTotalCount(completeOrgData.length);
 		let selVal: string[] = [];
-		for (let aa = 0; aa < goalsAttribute?.teamOkrRequests?.length; aa++) {
-			for (let bb = 0; bb < completeOrgData.length; bb++) {
-				if (completeOrgData[bb].id == goalsAttribute.teamOkrRequests[aa].id) {
-					completeOrgData[bb].isChecked = true;
+		selectedTeams.forEach((selectedT: any) => {
+			completeOrgData.forEach((orgData: any) => {
+				if (orgData.id == selectedT.id) {
+					orgData.isChecked = true;
 				}
-				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == goalsAttribute.teamOkrRequests[aa].teamId) {
-						completeOrgData[bb].children[cc].isChecked = true;
-					}
-				}
-			}
-		}
+			});
+		});
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -210,7 +212,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='desc-action'>
-						<Button className={`button-blue-text ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
+						<Button className={`button-blue-text ${objDesc ? '' : ''}`} onClick={handleDescChange}>
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
@@ -230,6 +232,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											}
 											onChange={(event) => {
 												setIsSaveDisabled(false);
+												if (event.target.checked) {
+													onHandleAssignmentTypeClick(event, { goalTypeId: 2 });
+												}
 												setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 											}}
 											disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
@@ -246,6 +251,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								className={'text-editor'}
 								toolbarClassName={'text-editor-toolbar'}
 								editorClassName={'text-editor-textarea'}
+								label={t('objectiveAddDescLabel')}
 								placeholder={t('objectiveDescPlaceholder')}
 								description={
 									goalsAttribute.objectiveDescription
@@ -266,10 +272,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						{!objectiveDetail.isPrivate && (
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
 								<Box className='kr-field-row assigned-btn'>
-									<FormLabel component='legend'>
-										{t('ObjectiveFor')}
-										<ObjectiveIcon />
-									</FormLabel>
+									<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
 									{goalTypes && goalTypes.length ? (
 										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 											{goalTypes.map((item: any) =>
@@ -283,6 +286,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+														disabled={
+															goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'
+														}
 													/>
 												)
 											)}
@@ -308,6 +314,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							showChips={showChips}
 							setShowChips={setShowChips}
 							teamsLoading={teamsLoading}
+							setDataUpdated={setDataUpdated}
+							setIsSaveDisabled={setIsSaveDisabled}
+							editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+							totalCount={totalCount}
+							t={t}
 						></TeamsOkr>
 					</Box>
 
@@ -404,7 +415,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					<Box hidden>
+					<Box>
 						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
 							<Box className='kr-field-row assigned-btn'>
 								<Box className='link-objective-label'>

@@ -140,7 +140,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				}
 			})
 			.catch((_error: any) => {
-				showApiMsgs('There is no Team Okr for the particular EmployeeId.', 'error');
+				showApiMsgs('There is no Team OKR for the particular user.', 'error');
 				setTeamDetails([]);
 			});
 	};
