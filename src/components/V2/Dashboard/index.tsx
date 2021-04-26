@@ -6,23 +6,86 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 
 export const Dashboard: React.FC<any> = (props) => {
+	const { listOkrResult } = props;
+	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
+
+	const getCardColor = (progress: any) => {
+		let colorClass = 'grey';
+		if (progress) {
+			if (progress?.toLowerCase() === 'ffc200') {
+				colorClass = 'yellow';
+			} else if (progress?.toLowerCase() === 'ff2200') {
+				colorClass = 'red';
+			} else if (progress?.toLowerCase() === '60a917') {
+				colorClass = 'green';
+			}
+		}
+		return colorClass;
+	};
+	const ProgressCard = (cardDetails: any) => {
+		const { cardName, cardData, cardClassName } = cardDetails;
+
+		return (
+			<Box className='progress-card'>
+				<Box className='progress-card-top'>
+					{cardData[0] && cardData[0].score ? (
+						<Typography className='bold-text' variant='h3'>
+							{`${cardData[0].score}%`}
+						</Typography>
+					) : (
+						<></>
+					)}
+					<Typography variant='h3'>{cardName}</Typography>
+					{cardData[0] && cardData[0].score === 0 && (
+						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
+					)}
+				</Box>
+				<Box className='progress-card-bottom'>
+					<Box className='okrs-count'>
+						<Typography variant='body2'>OKRs</Typography>
+						<Typography variant='h5'>
+							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+						</Typography>
+					</Box>
+					<Box className='progress-bar'>
+						<Slider
+							className={cardClassName || ''}
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 20}
+							aria-label=''
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
+					</Box>
+				</Box>
+			</Box>
+		);
+	};
+
 	return (
 		<Box className='progress-cards'>
 			<Box className='progress-main-card'>
 				<Box className='progress-card-top'>
 					<Box className='progress-card-title'>
 						<Typography variant='h2'>{t('myProgressLabel')}</Typography>
-						<Typography variant='h2'>72%</Typography>
+						<Typography variant='h2'>{avgScore}%</Typography>
 					</Box>
 					<Box className='progress-bar'>
-						<Slider aria-label='' valueLabelDisplay='off' marks={false} disabled />
+						<Slider
+							className={getCardColor(progressCode)}
+							aria-label=''
+							value={avgScore || 0}
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
 					</Box>
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='okr-counts-text'>
-						<Typography variant='body2'>4 Objectives</Typography>
-						<Typography variant='body2'>15 Key Results</Typography>
+						<Typography variant='body2'>{`${okrCount || 0} Objectives`}</Typography>
+						<Typography variant='body2'>{`${keyCount || 0} Key Results`}</Typography>
 					</Box>
 					<Box className='user-count-txt'>
 						<ProfileIcon />
@@ -30,74 +93,10 @@ export const Dashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='progress-card'>
-				<Box className='progress-card-top'>
-					<Typography className='bold-text' variant='h3'>
-						05%
-					</Typography>
-					<Typography variant='h3'>On Track</Typography>
-				</Box>
-				<Box className='progress-card-bottom'>
-					<Box className='okrs-count'>
-						<Typography variant='body2'>OKRs</Typography>
-						<Typography variant='h5'>02</Typography>
-					</Box>
-					<Box className='progress-bar'>
-						<Slider aria-label='' valueLabelDisplay='off' marks={false} disabled />
-					</Box>
-				</Box>
-			</Box>
-			<Box className='progress-card'>
-				<Box className='progress-card-top'>
-					<Typography className='bold-text' variant='h3'>
-						55%
-					</Typography>
-					<Typography variant='h3'>Lagging</Typography>
-				</Box>
-				<Box className='progress-card-bottom'>
-					<Box className='okrs-count'>
-						<Typography variant='body2'>OKRs</Typography>
-						<Typography variant='h5'>03</Typography>
-					</Box>
-					<Box className='progress-bar'>
-						<Slider aria-label='' valueLabelDisplay='off' marks={false} disabled />
-					</Box>
-				</Box>
-			</Box>
-			<Box className='progress-card'>
-				<Box className='progress-card-top'>
-					<Typography className='bold-text' variant='h3'>
-						12%
-					</Typography>
-					<Typography variant='h3'>At Risk</Typography>
-				</Box>
-				<Box className='progress-card-bottom'>
-					<Box className='okrs-count'>
-						<Typography variant='body2'>OKRs</Typography>
-						<Typography variant='h5'>01</Typography>
-					</Box>
-					<Box className='progress-bar'>
-						<Slider aria-label='' valueLabelDisplay='off' marks={false} disabled />
-					</Box>
-				</Box>
-			</Box>
-			<Box className='progress-card'>
-				<Box className='progress-card-top'>
-					<Typography className='bold-text' variant='h3'>
-						Not Started
-					</Typography>
-					<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
-				</Box>
-				<Box className='progress-card-bottom'>
-					<Box className='okrs-count'>
-						<Typography variant='body2'>OKRs</Typography>
-						<Typography variant='h5'>03</Typography>
-					</Box>
-					<Box className='progress-bar'>
-						<Slider aria-label='' valueLabelDisplay='off' marks={false} disabled />
-					</Box>
-				</Box>
-			</Box>
+			<ProgressCard cardName={'On Track'} cardData={onTrack} cardClassName={'green'} />
+			<ProgressCard cardName={'Lagging'} cardData={lagging} cardClassName={'yellow'} />
+			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardClassName={'red'} />
+			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardClassName={'grey'} />
 		</Box>
 	);
 };

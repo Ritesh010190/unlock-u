@@ -60,6 +60,26 @@
 				opacity: 0.5;
 			}
 		}
+		.green {
+			.MuiSlider-track {
+				background-color: #60a917;
+			}
+		}
+		.red {
+			.MuiSlider-track {
+				background-color: #ff2200;
+			}
+		}
+		.yellow {
+			.MuiSlider-track {
+				background-color: #ffc200;
+			}
+		}
+		.grey {
+			.MuiSlider-track {
+				background-color: #bdbdbd;
+			}
+		}
 	}
 	.progress-card-top {
 		.bold-text {

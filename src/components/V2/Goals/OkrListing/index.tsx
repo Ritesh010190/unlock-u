@@ -1722,7 +1722,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 						<Fragment>
-							<Dashboard />
+							<Dashboard {...props} />
 							{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 							<DragDropContext onDragEnd={onDragEnd}>
 								<Droppable droppableId='list'>
