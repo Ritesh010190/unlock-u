@@ -343,6 +343,7 @@
 						justify-content: space-between;
 						padding-bottom: 1em;
 						.button-blue-text {
+							text-decoration: none;
 							margin-right: 0;
 							@include transition;
 							svg {

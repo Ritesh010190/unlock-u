@@ -292,6 +292,7 @@
 	"objectiveRequired": "Please enter Objective Name",
 	"objectiveMaxLengthMsg": "Objective Name should be less than 250 characters",
 	"objectiveDescLabel": "Description",
+	"objectiveAddDescLabel": "Add Description",
 	"objectiveDescPlaceholder": "Add description and external links here...",
 	"objectiveCycleLabel": "Objective Cycle",
 	"atLeast1KrMsg": "You need to add at least 1 key result",
@@ -632,5 +633,6 @@
 	"createAddAnother": "Create & Add Another",
 	"viewOkr": "View OKRs",
 	"nudgeTeam": "Nudge Team",
-	"actionAlreadyTaken": "Action already taken"
+	"actionAlreadyTaken": "Action already taken",
+	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?"
 }
