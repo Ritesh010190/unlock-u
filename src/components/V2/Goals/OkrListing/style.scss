@@ -1893,6 +1893,13 @@
 					font-weight: 700 !important;
 				}
 			}
+			&.colorTextSecondary-2 {
+				p.MuiTypography-colorTextSecondary {
+					background-color: #ABE7E6 !important;
+					color: #2A7D7C !important;
+					font-weight: 700 !important;
+				}
+			}
 			&.colorTextSecondary-3 {
 				p.MuiTypography-colorTextSecondary {
 					background-color: #ffbcbc !important;
@@ -1910,6 +1917,47 @@
 			}
 		}
 	}
+}
+.teams-listing{
+	.avatarColor-1{
+		background-color: #DCC7FF;
+		color:#3D1086;
+
+	}
+	.avatarColor-2{
+		background-color: #FFD25F;
+		color:#8A6403;
+	}
+	.avatarColor-3{
+		background-color: #D5FFB5;
+		color:#3F6F19;
+	}
+	.avatarColor-4{
+		background-color: #ABE7E6;
+		color:#2A7D7C;
+	}
+	.avatarColor-5{
+		background-color: #000;
+		color:#000;
+	}
+	.avatarColor-6{
+		
+		background-color: #D5FFB5;
+		color:#3F6F19;
+	}
+	.avatarColor-7{
+		background-color: #FFD25F;
+		color:#8A6403;
+	}
+	.avatarColor-8{
+		background-color: #D5FFB5;
+		color:#3F6F19;
+	}
+	.avatarColor-9{
+		background-color: #ABE7E6;
+		color:#2A7D7C;
+	}
+	
 }
 .tree-view-popover{
 	width:560px;
@@ -2127,7 +2175,19 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 	padding: 1em;
 	background-color: #efefef;
 }
-.no-teams,
+.no-teams{
+	padding-top: 2em;
+    padding-bottom: 2em;
+	img{
+		max-width:50%;
+	}
+
+}
+.select-all .e-checkbox-wrapper:hover .e-label,
+.select-all .e-css.e-checkbox-wrapper:hover .e-label{
+	color:#39a3fa;
+
+}
 .teams-loader {
 	min-height: 110px;
 	text-align: center;
@@ -2176,12 +2236,13 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 	height: 25px;
 	width: 25px;
 	font-size: 12px;
+	margin-right:5px;
 }
 .selected-t1-menu {
 	width: 100%;
 	display: -webkit-flex;
 	display: flex;
-	padding: 0.5em;
+	padding: 0.7em;
 	min-width: 200px;
 	border-bottom: 1px solid #efefef;
 	.delete-icon {
@@ -2193,7 +2254,16 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 }
 .assigned-list .MuiList-padding {
 	padding: 0px;
+	width:240px;
 }
+.assigned-list{
+	.MuiPaper-rounded{
+	box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.1);
+	opacity: 0.1;
+    border-radius: 6px;
+	}
+}
+
 span.userText {
 	display: flex;
 	flex: 1;
@@ -2213,19 +2283,19 @@ span.text-name {
 		padding-right: 0.3em;
 		max-width: 130px;
 	}
-	.assigned-0 {
+	.assigned-0,.assigned-0:focus {
 		background-color: #ffd25f;
 		color: #785e1c;
 	}
-	.assigned-1 {
+	.assigned-1,.assigned-1:focus {
 		background-color: #d5ffb5;
 		color: #3f6f19;
 	}
-	.assigned-2 {
+	.assigned-2,.assigned-2:focus {
 		background-color: #d0f1f8;
 		color: #195865;
 	}
-	.assigned-3 {
+	.assigned-3,.assigned-3:focus {
 		background-color: #f8d0f4;
 		color: #763668;
 	}
@@ -2250,6 +2320,7 @@ span.text-name {
 	vertical-align: bottom;
 	cursor: pointer;
 	color: #626262;
+	font-weight:700;
 }
 .edit-tree {
 	margin-left: 1em;
