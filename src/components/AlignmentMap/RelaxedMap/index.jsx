@@ -146,14 +146,12 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
