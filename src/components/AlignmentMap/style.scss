@@ -294,7 +294,7 @@
 	background-color: $backgroundColor1;
 	padding: 0.625em;
 	position: relative;
-	min-width: 31.25em;
+	min-width: 500px;
 	&:hover{	
 	   @include box-shadow(0px 10px 30px $color3Light3);
 		.card-toggle{
