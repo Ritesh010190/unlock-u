@@ -1,4 +1,5 @@
-import React, { Fragment, Component } from 'react'; import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
+import React, { Fragment, Component } from 'react';
+import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
@@ -49,7 +50,7 @@ export default class TeamsOkr extends Component {
 		let treeObj;
 		let checkAll;
 	}
-	componentDidMount() { }
+	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
 		if (this.props.selectedTeams != this.state.s1) {
 			if (this.props.selectedTeams.length > 0) {
@@ -203,7 +204,7 @@ export default class TeamsOkr extends Component {
 	};
 	handleCancel = () => {
 		this.setState({ s1: [], selectedTeamIds: [] });
-		this.handleClose()
+		this.handleClose();
 	};
 
 	render() {
@@ -234,7 +235,7 @@ export default class TeamsOkr extends Component {
 													}}
 													label={
 														this.state.selectedTeamIds.length != 0 &&
-															this.state.selectedTeamIds.length === this.props.totalCount
+														this.state.selectedTeamIds.length === this.props.totalCount
 															? 'Reset All'
 															: 'Select All'
 													}
