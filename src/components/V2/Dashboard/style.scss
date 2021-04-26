@@ -141,6 +141,12 @@
 		}
 	}
 	&.team-progress-cards {
+		.teams-card {
+			min-width: 400px;
+			height: 172px;
+			margin-right: 1.25em;
+			padding: 1.25em 1.25em 0.75em;
+		}
 		.progress-card {
 			min-height: 172px;
 		}

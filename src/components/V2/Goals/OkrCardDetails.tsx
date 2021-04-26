@@ -75,50 +75,60 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			<Box className='progress-cards team-progress-cards'>
 				<Box className='teams-card'>
 					<Box className='teams-card-top'>
-						<Avatar
-							style={{
-								backgroundColor: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-								color: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomColor(),
-							}}
-							src={teamsOKRDetails?.teamLogo}
-						>
-							{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
-						</Avatar>
-						<Box className='team-info-text'>
-							<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
-							<Typography variant='body2'>
-								{`Leader - `}
-								<Link
-									href='#'
-									onClick={(event: any) => {
-										event.preventDefault();
-										event.stopPropagation();
-										redirectToPeoplePage(event, teamsOKRDetails);
-									}}
-								>
-									{getFullName({
-										firstName: teamsOKRDetails?.leaderDetails?.firstName,
-										lastName: teamsOKRDetails?.leaderDetails?.lastName,
-									})}
-								</Link>
-							</Typography>
+						<Box className='teams-info-details'>
+							<Avatar
+								style={{
+									backgroundColor: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+									color: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomColor(),
+								}}
+								src={teamsOKRDetails?.teamLogo}
+							>
+								{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
+							</Avatar>
+							<Box className='team-info-text'>
+								<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
+								<Typography variant='body2'>
+									{`Leader - `}
+									<Link
+										href='#'
+										onClick={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											redirectToPeoplePage(event, teamsOKRDetails);
+										}}
+									>
+										{getFullName({
+											firstName: teamsOKRDetails?.leaderDetails?.firstName,
+											lastName: teamsOKRDetails?.leaderDetails?.lastName,
+										})}
+									</Link>
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='teams-card-actions'>
+							<TeamsPopperMenu
+								team={teamsOKRDetails}
+								t={t}
+								currentUser={currentUser}
+								{...props}
+								handleMenuAction={handleMenuAction}
+							/>
 						</Box>
 					</Box>
 					<Box className='teams-card-bottom'>
 						<Box className='team-progress-text'>
-							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
-								<Typography
-									variant='body2'
-									className={`progress-text disp-flex ${getCardColor(teamsOKRDetails?.progressCode)}`}
-								>
+							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamScore === 0 ? (
+								<Typography variant='body2' className='progress-not-started'>
+									0% Progress in last 7 Days
+								</Typography>
+							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamScore > 0 ? (
+								<Typography variant='body2' className='progress-started'>
 									{`${teamsOKRDetails?.teamScore || 0}% Progress in last 7 Days`}
 								</Typography>
 							) : (
-								<Typography variant='body2' className='progress-text disp-flex'>
-									{`OKRs not yet created`}
-								</Typography>
+								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 							)}
-							<Typography variant='body2'>
+							<Typography variant='h2'>
 								{`${teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamScore || 0 : 0}%`}
 							</Typography>
 						</Box>
