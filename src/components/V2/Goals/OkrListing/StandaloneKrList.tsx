@@ -3,7 +3,7 @@ import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
 import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { getMonthDate, getUserDetails } from '../../../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -79,7 +79,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 								{okr.teamName && okr.teamName.length > 0 ? (
 									<Box className='teams-chips'>
-										<Chip label={okr.teamName} title={okr.teamName} />
+										<Chip
+											style={{
+												backgroundColor: getRandomBackgroundColor(),
+												color: getRandomColor(),
+											}}
+											label={okr.teamName}
+											title={okr.teamName}
+										/>
 									</Box>
 								) : (
 									<></>

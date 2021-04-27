@@ -15,19 +15,7 @@ import {
 	Avatar,
 	Typography,
 } from '@material-ui/core';
-import {
-	amber,
-	blue,
-	blueGrey,
-	brown,
-	cyan,
-	deepOrange,
-	deepPurple,
-	green,
-	grey,
-	indigo,
-} from '@material-ui/core/colors';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
@@ -37,40 +25,6 @@ import { USER_VIEW } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
-import { ProfileIcon } from '../../../config/svg/CommonSvg';
-
-const getRandomBackgroundColor = () => {
-	const randomIndex = Math.floor(Math.random() * 10);
-	const colorArr: any = [
-		amber[300],
-		blue[300],
-		blueGrey[300],
-		brown[300],
-		cyan[300],
-		deepOrange[300],
-		deepPurple[300],
-		green[300],
-		grey[300],
-		indigo[300],
-	];
-	return colorArr[randomIndex];
-};
-const getRandomColor = () => {
-	const randomIndex = Math.floor(Math.random() * 10);
-	const colorArr: any = [
-		amber[900],
-		blue[900],
-		blueGrey[900],
-		brown[900],
-		cyan[900],
-		deepOrange[900],
-		deepPurple[900],
-		green[900],
-		grey[900],
-		indigo[900],
-	];
-	return colorArr[randomIndex];
-};
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
