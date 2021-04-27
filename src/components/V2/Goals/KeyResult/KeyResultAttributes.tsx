@@ -750,7 +750,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let tCount = 0;
 		for (let ii = 0; ii < data?.length; ii++) {
 			let orgData = data[ii];
-			tCount++
+			tCount++;
 			let teamObj = {
 				id: orgData.organisationId,
 				fullname: orgData.organisationName,
@@ -780,7 +780,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					canHaveForm: true,
 				};
 				childrenData.push(childObj);
-				tCount++
+				tCount++;
 			}
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
