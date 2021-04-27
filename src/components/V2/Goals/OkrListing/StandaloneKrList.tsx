@@ -1,9 +1,9 @@
 import React, { Fragment } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
 import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { getMonthDate } from '../../../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -35,6 +35,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 	} = props;
+	const userDetail: any = getUserDetails();
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
@@ -76,7 +77,20 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-
+								{okr.teamName && okr.teamName.length > 0 ? (
+									<Box className='teams-chips'>
+										<Chip
+											style={{
+												backgroundColor: getRandomBackgroundColor(),
+												color: getRandomColor(),
+											}}
+											label={okr.teamName}
+											title={okr.teamName}
+										/>
+									</Box>
+								) : (
+									<></>
+								)}
 								{currentUser && (
 									<Fragment>
 										<OKRButton
@@ -132,7 +146,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
 									!isLocked &&
 									!currentUser &&
-									okr?.goalStatusId !== Enums.THREE && (
+									okr?.goalStatusId !== Enums.THREE &&
+									okr.teamId === Enums.ZERO &&
+									okr?.employeeId === userDetail?.employeeId && (
 										<OkrFieldActions
 											handleListAction={handleListAction}
 											showGoalAndKrAttribute={showGoalAndKrAttribute}

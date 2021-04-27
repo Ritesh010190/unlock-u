@@ -32,6 +32,7 @@ import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
+import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 
 export const OkrListing: React.FC<any> = (props) => {
@@ -1429,6 +1430,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
+		if (newValue === 0) {
+			props.updateGoalType('goal');
+		} else if (newValue === 1) {
+			props.updateGoalType('team');
+		}
 	};
 	return (
 		<Fragment>
@@ -1716,6 +1722,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 						<Fragment>
+							<Dashboard {...props} />
 							{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 							<DragDropContext onDragEnd={onDragEnd}>
 								<Droppable droppableId='list'>

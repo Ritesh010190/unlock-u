@@ -1,10 +1,16 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { createUUID, getMonthDate } from '../../../../config/utils';
+import {
+	createUUID,
+	getMonthDate,
+	getUserDetails,
+	getRandomBackgroundColor,
+	getRandomColor,
+} from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
@@ -56,6 +62,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
+	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -249,7 +256,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										!currentUser &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											(okr.myGoalsDetails &&
-												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) && (
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId)) && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -364,6 +373,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='okr-keys card-toggle'>
 													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													{kr.teamName && kr.teamName.length > 0 ? (
+														<Box className='teams-chips'>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(),
+																	color: getRandomColor(),
+																}}
+																label={kr.teamName}
+																title={kr.teamName}
+															/>
+														</Box>
+													) : (
+														<></>
+													)}
 													{currentUser && (
 														<Fragment>
 															<OKRButton
@@ -418,7 +441,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														!isLocked &&
 														!showArchiveList &&
-														!currentUser && (
+														!currentUser &&
+														kr.teamId !== Enums.ZERO &&
+														kr?.owner === userDetail?.employeeId && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
