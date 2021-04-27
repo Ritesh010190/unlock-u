@@ -95,10 +95,10 @@ export default class TeamsOkr extends Component {
 		let checkedNode = [args.node];
 		let nodeDetails = this.treeObj.getNode(args.node);
 		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
-			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' ||  nodeDetails.isChecked === true ? true : false);
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 		} else {
-			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' ||  nodeDetails.isChecked === true ? false : true);
-			if (nodeDetails.isChecked === 'true' ||  nodeDetails.isChecked === true) {
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? false : true);
+			if (nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true) {
 				this.treeObj.uncheckAll(checkedNode);
 			} else {
 				this.treeObj.checkAll(checkedNode);
@@ -156,7 +156,7 @@ export default class TeamsOkr extends Component {
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
-		nodes.forEach(nodeData=> {
+		nodes.forEach((nodeData) => {
 			nodeData.teamId = nodeData.id;
 			nodeData.goalObjectiveId = 0;
 			nodeData.teamEmployees = [];
