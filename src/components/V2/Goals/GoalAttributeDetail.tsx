@@ -249,7 +249,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								className={'text-editor'}
 								toolbarClassName={'text-editor-toolbar'}
 								editorClassName={'text-editor-textarea'}
-								label={t('objectiveAddDescLabel')}
 								placeholder={t('objectiveDescPlaceholder')}
 								description={
 									goalsAttribute.objectiveDescription

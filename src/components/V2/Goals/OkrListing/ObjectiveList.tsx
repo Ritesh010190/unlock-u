@@ -4,7 +4,13 @@ import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { createUUID, getMonthDate, getUserDetails } from '../../../../config/utils';
+import {
+	createUUID,
+	getMonthDate,
+	getUserDetails,
+	getRandomBackgroundColor,
+	getRandomColor,
+} from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
@@ -367,6 +373,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='okr-keys card-toggle'>
 													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													{kr.teamName && kr.teamName.length > 0 ? (
+														<Box className='teams-chips'>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(),
+																	color: getRandomColor(),
+																}}
+																label={kr.teamName}
+																title={kr.teamName}
+															/>
+														</Box>
+													) : (
+														<></>
+													)}
 													{currentUser && (
 														<Fragment>
 															<OKRButton
@@ -434,9 +454,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														)
 													)}
-													<Box className='teams-chips'>
-														<Chip label={kr.teamName} title={kr.teamName} />
-													</Box>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
