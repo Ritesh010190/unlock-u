@@ -1,0 +1,229 @@
+import React, { Fragment } from 'react';
+import { Box, Link, Slider } from '@material-ui/core';
+import Avatar from '@material-ui/core/Avatar';
+import Typography from '@material-ui/core/Typography';
+import { getUserName } from '../../../config/utils';
+import { TeamsPopperMenu } from './TeamsPopperMenu';
+import { NoListFound } from './NoListFound';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
+import { OkrListingHead } from './OkrListing/OkrListHead';
+import { TeamsOkrList } from './TeamsOkrList';
+import '../Dashboard/style.scss';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../../../config/app-url';
+
+export const OkrCardDetails: React.FC<any> = (props) => {
+	const {
+		teamsOKRDetails,
+		teamsOKR,
+		getCardColor,
+		getRandomBackgroundColor,
+		getRandomColor,
+		userDetail,
+		t,
+		currentUser,
+		handleMenuAction,
+		showAddGoal,
+		getMyTeamOKR,
+	} = props;
+
+	const ProgressCard = (cardDetails: any) => {
+		const { cardName, cardData, cardClassName } = cardDetails;
+
+		return (
+			<Box className='progress-card'>
+				<Box className='progress-card-top'>
+					{cardData[0] && cardData[0].score ? (
+						<Typography className='bold-text' variant='h3'>
+							{`${cardData[0].score}%`}
+						</Typography>
+					) : (
+						<></>
+					)}
+					<Typography variant='h3'>{cardName}</Typography>
+					{cardData[0] && cardData[0].score === 0 && (
+						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
+					)}
+				</Box>
+				<Box className='progress-card-bottom'>
+					<Box className='okrs-count'>
+						<Typography variant='body2'>OKRs</Typography>
+						<Typography variant='h5'>
+							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+						</Typography>
+					</Box>
+					<Box className='progress-bar'>
+						<Slider
+							className={cardClassName || ''}
+							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							aria-label=''
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
+					</Box>
+				</Box>
+			</Box>
+		);
+	};
+	const redirectToPeoplePage = (event: any, _team: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		const { employeeId } = userDetail;
+		if (employeeId !== teamsOKR?.leaderDetails?.employeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(teamsOKR?.leaderDetails || userDetail));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
+
+	return (
+		<Fragment>
+			<Box className='progress-cards team-progress-cards'>
+				<Box className='teams-card'>
+					<Box className='teams-card-top'>
+						<Box className='teams-info-details'>
+							<Avatar
+								style={{
+									backgroundColor: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+									color: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomColor(),
+								}}
+								src={teamsOKRDetails?.teamLogo}
+							>
+								{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
+							</Avatar>
+							<Box className='team-info-text'>
+								<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
+								<Typography variant='body2'>
+									{`Leader - `}
+									<Link
+										href='#'
+										onClick={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											redirectToPeoplePage(event, teamsOKRDetails);
+										}}
+									>
+										{teamsOKRDetails?.leaderName}
+									</Link>
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='teams-card-actions'>
+							<TeamsPopperMenu
+								team={teamsOKRDetails}
+								t={t}
+								currentUser={currentUser}
+								{...props}
+								handleMenuAction={handleMenuAction}
+							/>
+						</Box>
+					</Box>
+					<Box className='teams-card-bottom'>
+						<Box className='team-progress-text'>
+							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore === 0 ? (
+								<Typography variant='body2' className='progress-not-started'>
+									0% Progress in last 7 Days
+								</Typography>
+							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore > 0 ? (
+								<Typography variant='body2' className='progress-started'>
+									{`${teamsOKRDetails?.teamAvgScore || 0}% Progress in last 7 Days`}
+								</Typography>
+							) : (
+								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+							)}
+							<Typography variant='h2'>
+								{`${
+									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+								}%`}
+							</Typography>
+						</Box>
+						<Box className='team-progress-bar'>
+							<Slider
+								className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
+								value={
+									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+								}
+								aria-label=''
+								valueLabelDisplay='off'
+								marks={false}
+								disabled
+							/>
+						</Box>
+						<Box className='team-okr-counts'>
+							<Box className='okr-counts-text'>
+								<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objectives`}</Typography>
+								<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Results`}</Typography>
+							</Box>
+							<Box className='user-count-txt'>
+								<ProfileIcon />
+								<Typography variant='body2'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+				<ProgressCard cardName={'On Track'} cardData={teamsOKRDetails?.onTrack} cardClassName={'green'} />
+				<ProgressCard cardName={'Lagging'} cardData={teamsOKRDetails?.lagging} cardClassName={'yellow'} />
+				<ProgressCard cardName={'At Risk'} cardData={teamsOKRDetails?.atRisk} cardClassName={'red'} />
+				<ProgressCard cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
+			</Box>
+
+			<Box marginTop={4}>
+				<OkrListingHead
+					sortGoalList={props.sortGoalList}
+					sortingColumn={props.sortingColumn}
+					sortOrder={props.sortOrder}
+					showArchiveList={false}
+					expandCollapseAll={(type: any) => {
+						console.log(type);
+					}}
+					isExpandAll={false}
+				/>
+				{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
+					<TeamsOkrList
+						{...props}
+						teamsOKR={teamsOKR}
+						teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
+						getMyTeamOKR={getMyTeamOKR}
+					/>
+				) : (
+					<Box className='welcome-content' id='welcome-id'>
+						{showAddGoal ? (
+							<Fragment>
+								<OkrListingHead showAddGoal={showAddGoal} />
+								<NoListFound t={t} showSkeleton={true} />
+							</Fragment>
+						) : currentUser ? (
+							<Box textAlign='center'>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
+								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+							</Box>
+						) : (
+							<Box textAlign='center'>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
+								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+								<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							</Box>
+						)}
+					</Box>
+				)}
+			</Box>
+		</Fragment>
+	);
+};
