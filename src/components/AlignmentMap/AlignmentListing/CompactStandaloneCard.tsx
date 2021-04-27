@@ -67,8 +67,18 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								</Box>
 
 								<Box className='orphen-action-btn'>
-									<OKRButton className='button-accept' text={'Accept'} />
-									<OKRButton className='button-decline' text={'Decline'} />
+									<OKRButton
+										className='button-accept'
+										text={'Accept'}
+										handleClick={() => setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })}
+									/>
+									<OKRButton
+										className='button-decline'
+										text={'Decline'}
+										handleClick={() =>
+											setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
+										}
+									/>
 								</Box>
 							</Box>
 						)}
