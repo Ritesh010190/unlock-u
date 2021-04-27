@@ -2,6 +2,7 @@ import { Box } from '@material-ui/core';
 import React, { Fragment } from 'react';
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
+import PeopleMap from '../PeopleMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const { tabFilter, tabValue, handleDeleteOkr } = props;
@@ -18,9 +19,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					</Box>
 				) : tabFilter === 'ultracompact' ? (
 					<Box className='ultraCompact-tab'>Ultra Compact</Box>
-				) : (
-					<></>
-				)}
+				) : tabFilter === 'peopleView' ? (
+					<Box className='ultraCompact-tab'>
+						<PeopleMap {...props}/>
+					</Box>
+				) : <></>}
 			</Box>
 		</Fragment>
 	);
