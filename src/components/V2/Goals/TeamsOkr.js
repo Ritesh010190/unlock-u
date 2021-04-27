@@ -68,6 +68,7 @@ export default class TeamsOkr extends Component {
 	}
 	handleClose = () => {
 		this.props.setOpen(false);
+		this.setState({ s1: [], selectedTeamIds: [] });
 	};
 	onSearchData = (searchString) => {
 		this.props.searchNode(searchString);
