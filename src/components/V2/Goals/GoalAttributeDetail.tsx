@@ -324,33 +324,61 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 							<Box className='kr-field-row assigned-btn'>
 								<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-								<Box className=' teams-listing'>
-									<ListItemAvatar>
-										{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+								{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
+									<Box className=' teams-listing'>
+										<ListItemAvatar>
+											<Avatar
+												className='avatar-default'
+												alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+												src={goalsAttribute.ownerImagePath}
+											>
+												{getUserName({
+													firstName: goalsAttribute.ownerFirstName,
+													lastName: goalsAttribute.ownerLastName,
+													fullName: '',
+												})}
+											</Avatar>
+										</ListItemAvatar>
+										<Box className='contributor-info'>
+											<ListItemText
+												className='contributor-name'
+												primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+												secondary={
+													loggedInUserDetail.employeeId === goalsAttribute.owner ? (
+														<Typography variant='body2'>Myself</Typography>
+													) : (
+														<></>
+													)
+												}
+											/>
+											<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
+										</Box>
+									</Box>
+								) : (
+									<Box className=' teams-listing'>
+										<ListItemAvatar>
 											<Avatar
 												className='avatar-default'
 												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
 												src={loggedInUserDetail.imagePath}
-											/>
-										) : (
-											<Avatar className='avatar-default'>
+											>
 												{getUserName({
 													firstName: loggedInUserDetail.firstName,
 													lastName: loggedInUserDetail.lastName,
-													fullName: loggedInUserDetail.fullname,
+													fullName: '',
 												})}
 											</Avatar>
-										)}
-									</ListItemAvatar>
-									<Box className='contributor-info'>
-										<ListItemText
-											className='contributor-name'
-											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-											secondary={<Typography variant='body2'>Myself</Typography>}
-										/>
-										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+										</ListItemAvatar>
+										<Box className='contributor-info'>
+											<ListItemText
+												className='contributor-name'
+												primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												secondary={<Typography variant='body2'>Myself</Typography>}
+											/>
+											<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+										</Box>
 									</Box>
-								</Box>
+								)}
 							</Box>
 						</Box>
 					</Box>
