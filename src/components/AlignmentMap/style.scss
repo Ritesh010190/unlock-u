@@ -459,7 +459,8 @@
 			position: relative;
 			.connect-icon.connect-icon-link{
 				left: -2.0625em;
-				top: 0.25em;
+				top: 50%;
+				margin-top: -12px;
 			}
 			.kr-item-col1{
 			   @include flex;
