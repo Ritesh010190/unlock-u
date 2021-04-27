@@ -367,6 +367,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='okr-keys card-toggle'>
 													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													{kr.teamName && kr.teamName.length > 0 ? (
+														<Box className='teams-chips'>
+															<Chip label={kr.teamName} title={kr.teamName} />
+														</Box>
+													) : (
+														<></>
+													)}
 													{currentUser && (
 														<Fragment>
 															<OKRButton
@@ -434,9 +441,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														)
 													)}
-													<Box className='teams-chips'>
-														<Chip label={kr.teamName} title={kr.teamName} />
-													</Box>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
