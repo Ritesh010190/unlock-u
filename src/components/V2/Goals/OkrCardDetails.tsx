@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Box, Link, Slider } from '@material-ui/core';
 import Avatar from '@material-ui/core/Avatar';
 import Typography from '@material-ui/core/Typography';
-import { getUserName } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -19,8 +19,6 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		teamsOKRDetails,
 		teamsOKR,
 		getCardColor,
-		getRandomBackgroundColor,
-		getRandomColor,
 		userDetail,
 		t,
 		currentUser,
