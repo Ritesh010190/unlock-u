@@ -3,6 +3,7 @@ import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
+import noFound from '../../../images/no-found.svg';
 import {
 	TreeViewComponent,
 	AccordionComponent,
@@ -51,13 +52,17 @@ export default class TeamsOkr extends Component {
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if (prevP.selectedTeams != this.state.s1) {
-			if (prevP.selectedTeams.length > 0) {
+		if (this.props.selectedTeams != this.state.s1) {
+			if (this.props.selectedTeams.length > 0) {
 				let selIds = [];
-				prevP.selectedTeams.forEach((element) => {
+				this.props.selectedTeams.forEach((element) => {
 					selIds.push(element.id.toString());
 				});
-				this.setState({ s1: prevP.selectedTeams, selectedTeamIds: selIds });
+				this.setState({ s1: this.props.selectedTeams, selectedTeamIds: selIds });
+			} else {
+				if (this.state.s1.length != 0) {
+					this.setState({ s1: [], selectedTeamIds: [] });
+				}
 			}
 		}
 	}
@@ -69,10 +74,10 @@ export default class TeamsOkr extends Component {
 	};
 	selectAllChanged = (e, checked) => {
 		if (checked === true) {
-			this.state.selectedTeamIds = this.getIds(this.treeObj.getTreeData());
+			this.setState({ selectedTeamIds: this.getIds(this.treeObj.getTreeData()) });
 			this.treeObj.checkAll();
 		} else {
-			this.state.selectedTeamIds = [];
+			this.setState({ selectedTeamIds: [] });
 			this.treeObj.uncheckAll();
 		}
 	};
@@ -197,6 +202,10 @@ export default class TeamsOkr extends Component {
 		this.setState({ anchorEl: null });
 		this.state.anchorEl = null;
 	};
+	handleCancel = () => {
+		this.setState({ s1: [], selectedTeamIds: [] });
+		this.handleClose();
+	};
 
 	render() {
 		return (
@@ -205,7 +214,7 @@ export default class TeamsOkr extends Component {
 					<Box className='contributor-details-popover'>
 						<ClickAwayListener onClickAway={this.handleClose}>
 							<Box className='contributors contibutor-score teams-data'>
-								<Box className='contributor-details-popover'>
+								<Box className='tree-view-popover contributor-details-popover'>
 									<div className='search-btn'>
 										<div className='search-icon'>
 											<SearchIcon />
@@ -261,7 +270,7 @@ export default class TeamsOkr extends Component {
 											</div>
 
 											<div className='teams-okr-btns'>
-												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleClose}>
+												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
 													Cancel
 												</Button>
 												<Button
@@ -280,7 +289,15 @@ export default class TeamsOkr extends Component {
 										</div>
 									) : (
 										<div className='no-teams'>
-											<span>No Teams Found</span>
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h1' component='h2'>
+														{this.props.t('CommonOOPS')}
+													</Typography>
+													<Typography>{this.props.t('noTeamFound')}</Typography>
+													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
+												</Box>
+											</Box>
 										</div>
 									)}
 								</Box>
@@ -327,6 +344,16 @@ export default class TeamsOkr extends Component {
 									id='simple-menu'
 									className='assigned-list'
 									anchorEl={this.state.anchorEl}
+									elevation={0}
+									getContentAnchorEl={null}
+									anchorOrigin={{
+										vertical: 'bottom',
+										horizontal: 'left',
+									}}
+									transformOrigin={{
+										vertical: 'top',
+										horizontal: 'left',
+									}}
 									keepMounted
 									open={Boolean(this.state.anchorEl)}
 									onClose={this.handleClose1}
@@ -438,14 +465,15 @@ export const PageFormSection = (props) => {
 
 export const UserInfo = (props) => {
 	let kr = props.userInfo;
-	let index = parseInt(kr.id) % 3;
+	let index = parseInt(kr.id) % 4;
+	let avatarIndex = parseInt(kr.id) % 9;
 	return (
 		<Box className=' teams-listing'>
 			<ListItemAvatar>
 				{kr && kr.imagePath ? (
 					<Avatar className='avatar-default' alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
-					<Avatar className='avatar-default'>
+					<Avatar className={`avatar-default avatarColor-${avatarIndex} `}>
 						{getUserName({
 							firstName: '',
 							lastName: '',

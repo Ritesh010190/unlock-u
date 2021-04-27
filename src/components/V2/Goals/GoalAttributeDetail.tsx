@@ -75,9 +75,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [goalDetail]);
 
 	useEffect(() => {
-		selectedTeams &&
-			selectedTeams.length > 0 &&
-			setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: selectedTeams });
+		selectedTeams && setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: selectedTeams });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
 
