@@ -4,6 +4,7 @@ import {
 	getChildByObjective,
 	getAllParentByObjective,
 	alignmentMapGraphAPI,
+	peopleMapAPI
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -79,5 +80,41 @@ export const resetAlignment = () => {
 export const updateAlignmentStatus = () => {
 	return {
 		type: actionTypes.UPDATE_ALIGNMENT,
+	};
+};
+
+
+//Fetch people map data
+
+const fetchPeopleMapPending = () => ({
+	type: actionTypes.FETCH_PEOPLE_PENDING,
+});
+const fetchPeopleMapCompleted = (payload) => ({
+	type: actionTypes.FETCH_PEOPLE_SUCCESS,
+	payload,
+});
+const fetchPeopleMapFailed = (error) => ({
+	type: actionTypes.FETCH_PEOPLE_FAILED,
+	error,
+});
+
+export const getPeopleMapList = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchPeopleMapPending());
+		return peopleMapAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchPeopleMapCompleted(response.data));
+				} else {
+					dispatch(fetchAlignmentFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchPeopleMapFailed(error));
+				dispatch(showLoader(false));
+			});
 	};
 };

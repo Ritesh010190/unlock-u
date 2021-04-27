@@ -10,7 +10,8 @@ import { Enums } from '../../../config/enums';
 export interface PeopleCompactCardProps {}
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
-	const { okr, currentUser } = props;
+	const { okr, currentUser, data } = props;
+	console.log(props)
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-compact-view'>
@@ -32,13 +33,13 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 								avatarGroupClassName='contributor-user-avatar'
 							/>
 							<Box className='contributor-people-info'>
-								<Typography variant='h4'>Manuel Höferlin</Typography>
-								<Typography variant='body2'>Enterprise Sales Representative</Typography>
+								<Typography variant='h4'>{`${data?.data.firstName} ${data?.data.lastName}`}</Typography>
+								<Typography variant='body2'>{data?.data.designation}</Typography>
 							</Box>
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={25} />
+								<CircularProgress percentage={data?.data.score} />
 							</Box>
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
@@ -46,10 +47,10 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 					<Box className='card-toggle'>
 						<List className='card-key-result'>
 							<ListItem>
-								<Typography variant='body2'>1 Objective</Typography>
+								<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
 							</ListItem>
 							<ListItem>
-								<Typography variant='body2'>2 Key Result</Typography>
+								<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
 							</ListItem>
 						</List>
 					</Box>

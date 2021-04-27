@@ -67,6 +67,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				anchorEl={anchorEl}
 				placement={poperPlacement || 'bottom-end'}
 				transition
+				container={anchorEl}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
@@ -101,51 +102,51 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</MenuItem>,
 										]}
 									{!isLocked &&
-									!currentUser &&
-									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
+										!currentUser &&
+										(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
 										? [
-												<MenuItem
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
-													}}
-													key={'accept-okr'}
-												>
-													<ListItemIcon>
-														<AcceptIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
-												</MenuItem>,
-												<MenuItem
-													key={'decline-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
-													}}
-												>
-													<ListItemIcon>
-														<DeclineIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('decline')} />
-												</MenuItem>,
-												<MenuItem
-													key={'req-one-on-one-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-													}}
-												>
-													<ListItemIcon>
-														<RequestOneOnOneIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('requestOnetoOne')} />
-												</MenuItem>,
-										  ]
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
+												}}
+												key={'accept-okr'}
+											>
+												<ListItemIcon>
+													<AcceptIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('accept')} />
+											</MenuItem>,
+											<MenuItem
+												key={'decline-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
+												}}
+											>
+												<ListItemIcon>
+													<DeclineIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('decline')} />
+											</MenuItem>,
+											<MenuItem
+												key={'req-one-on-one-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+												}}
+											>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestOnetoOne')} />
+											</MenuItem>,
+										]
 										: !currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
-										? [
+											? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
 													<MenuItem
@@ -208,9 +209,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
-										  ]
-										: !isLocked &&
-										  !currentUser && (
+											]
+											: !isLocked &&
+											!currentUser && (
 												<MenuItem
 													key={'delete-all'}
 													onClick={(e: any) => {
@@ -224,7 +225,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('delete')} />
 												</MenuItem>
-										  )}
+											)}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>

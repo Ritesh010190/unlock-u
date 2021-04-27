@@ -32,6 +32,7 @@ import { useTranslation } from 'react-i18next';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
 import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
+import { getPeopleMapList } from '../../../action/alignment';
 
 let diagramInstance;
 // let hSpacing;
@@ -47,6 +48,11 @@ export default class PeopleMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 	}
+
+	componentDidMount() {
+		this.props.getPeopleData();
+	}
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -67,7 +73,8 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		if (data.data && data.data.objectiveType === 2) {
+		console.log(data)
+		if (data && data.data.actionLevel !== 0) {
 			// return <PeopleRootNode data={data} {...this.props} />;
 			// return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
 			// return <PeopleRelaxedCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
@@ -104,18 +111,17 @@ export default class PeopleMap extends SampleBase {
 	};
 
 	increase() {
-		console.log('hiiii');
 		let height = '500px';
 		this.setState({ dHeight: height });
 	}
 
 	render() {
-		console.log(this.props);
-		const { alignResult } = this.props;
+		const { peopleResult } = this.props;
+		// console.log(this.props);
 		//const { t } = useTranslation();
 		// let alignmentData = [];
-		let alignmentData = [];
-		if (localBindData <= 0) {
+		let peopleData = [];
+		if (peopleResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -127,18 +133,18 @@ export default class PeopleMap extends SampleBase {
 				</Box>
 			);
 		}
-		// else {
-		//     alignmentData =
-		//         alignResult &&
-		//         alignResult.okrViewResponses.length > 0 &&
-		//         alignResult.okrViewResponses.map((item, i) => {
-		//             //item.index = i + 1;
-		//             if (item.parent.length === 0) {
-		//                 item.parent = '';
-		//             }
-		//             return item;
-		//         });
-		// }
+		else {
+		    peopleData =
+		        peopleResult &&
+		        peopleResult.length > 0 &&
+		        peopleResult.map((item, i) => {
+		            //item.index = i + 1;
+		            if (item.parent.length === 0) {
+		                item.parent = '';
+		            }
+		            return item;
+		        });
+		}
 
 		return (
 			<div className='control-pane diagram-control-pane'>
@@ -189,10 +195,10 @@ export default class PeopleMap extends SampleBase {
 								// backgroundColor='#6BA5D7'
 								//configures data source settings
 								dataSourceSettings={{
-									id: 'objectiveUniqueId',
+									id: 'employeeUniqueId',
 									parentId: 'parent',
-									dataSource: new DataManager(localBindData),
-									// dataSource: new DataManager(alignmentData),
+									// dataSource: new DataManager(localBindData),
+									dataSource: new DataManager(peopleData),
 									doBinding: (nodeModel, data, diagram) => {
 										nodeModel.nodeTemplate = template.bind(data);
 										nodeModel.template = template;
@@ -236,10 +242,10 @@ export default class PeopleMap extends SampleBase {
 								getConnectorDefaults={(connector, diagram) => {
 									return connectorDefaults(connector, diagram);
 								}}
-								//   created={() => {
-								//     //fits the diagram content within the viewport
-								//     diagramInstance.fitToPage();
-								//   }}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 							</DiagramComponent>
