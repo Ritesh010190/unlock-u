@@ -211,7 +211,9 @@ export const Goals: React.FC<any> = (props) => {
 			props.getEmployeeViewGoals(data);
 		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardDetail(data, isLoader);
+			if (props.okrType === 'goal') {
+				props.getDashboardDetail(data, isLoader);
+			}
 		}
 	};
 
@@ -614,7 +616,7 @@ export const Goals: React.FC<any> = (props) => {
 				setShowAlignGoal={setShowAlignGoal}
 			/>
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-				{props.listOkrResult &&
+				{/* {props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 &&
 					!currentUser && (
@@ -624,7 +626,7 @@ export const Goals: React.FC<any> = (props) => {
 							listOkrStatusResult={props.listOkrStatusResult}
 							updateCheckedOption={updateCheckedOption}
 						/>
-					)}
+					)} */}
 
 				<Box className='my-goals-area' id='myObjective'>
 					<OkrListing

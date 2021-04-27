@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import './style.scss';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
-import { KrDeclineAttributesDetail } from './KrDeclineAttributesDetail.tsx----';
+import { KrDeclineAttributesDetail } from './KrDeclineAttributesDetail';
 import clone from 'clone';
 
 export const KrDeclineAttributes: React.FC<any> = (props) => {

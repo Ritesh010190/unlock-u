@@ -109,3 +109,10 @@ export const getUserById = (data) => {
 export const showHideSnackbar = (data) => {
 	return { type: actionTypes.SHOW_HIDE_SNACKBAR, payload: data };
 };
+
+export const updateGoalType = (data) => {
+	return {
+		type: actionTypes.UPDATE_GOAT_TYPE,
+		payload: data,
+	};
+};

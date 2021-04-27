@@ -10,31 +10,16 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
-	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
-// import { IconButton, DirectionalHint } from "office-ui-fabric-react";
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-// import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData } from './diagram-data-2';
-// import FullCard from './FullCard';
-// import StandaloneCard from './StandaloneCard';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlignmentImage from '../../../images/alignment-bg.svg';
-import { useTranslation } from 'react-i18next';
 
 let diagramInstance;
-// let hSpacing;
-// let vSpacing;
-// let orien;
-// let typ;
 let template;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
@@ -72,6 +57,7 @@ export default class RelaxedMap extends SampleBase {
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
+					setModalProps={this.props.setModalProps}
 				/>
 			);
 		}
@@ -81,6 +67,7 @@ export default class RelaxedMap extends SampleBase {
 				{...this.props}
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
+				setModalProps={this.props.setModalProps}
 			/>
 		);
 	};

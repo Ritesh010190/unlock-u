@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { NodesProps, TeamsOkr } from '../../../V2/Goals/TeamsOkr';
+import TeamsOkr from '../../../V2/Goals/TeamsOkr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -858,7 +858,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
 										editorClassName={'text-editor-textarea'}
-										label={t('objectiveDescLabel')}
 										placeholder={t('objectiveDescPlaceholder')}
 										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
 										handleEditorChange={(value: any) => {
@@ -891,33 +890,55 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 								<Box className='kr-field-row assigned-btn'>
 									<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-									<Box className=' teams-listing'>
-										<ListItemAvatar>
-											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+									{goalDetail.actionType === 'editKR' ? (
+										<Box className=' teams-listing'>
+											<ListItemAvatar>
+												<Avatar
+													className='avatar-default'
+													alt={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
+													src={keyAttribute.ownerImagePath}
+												>
+													{getUserName({
+														firstName: keyAttribute.ownerFirstName,
+														lastName: keyAttribute.ownerLastName,
+														fullName: '',
+													})}
+												</Avatar>
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText
+													className='contributor-name'
+													primary={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
+													secondary={<Typography variant='body2'>Myself</Typography>}
+												/>
+												<Typography variant='body2'>{keyAttribute.ownerDesignation}</Typography>
+											</Box>
+										</Box>
+									) : (
+										<Box className=' teams-listing'>
+											<ListItemAvatar>
 												<Avatar
 													className='avatar-default'
 													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
 													src={loggedInUserDetail.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
+												>
 													{getUserName({
 														firstName: loggedInUserDetail.firstName,
 														lastName: loggedInUserDetail.lastName,
 														fullName: loggedInUserDetail.fullname,
 													})}
 												</Avatar>
-											)}
-										</ListItemAvatar>
-										<Box className='contributor-info'>
-											<ListItemText
-												className='contributor-name'
-												primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-												secondary={<Typography variant='body2'>Myself</Typography>}
-											/>
-											<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText
+													className='contributor-name'
+													primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													secondary={<Typography variant='body2'>Myself</Typography>}
+												/>
+												<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											</Box>
 										</Box>
-									</Box>
+									)}
 								</Box>
 							</Box>
 							<Box className='date-settings'>
