@@ -4,7 +4,7 @@ import {
 	getChildByObjective,
 	getAllParentByObjective,
 	alignmentMapGraphAPI,
-	peopleMapAPI
+	peopleMapAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -82,7 +82,6 @@ export const updateAlignmentStatus = () => {
 		type: actionTypes.UPDATE_ALIGNMENT,
 	};
 };
-
 
 //Fetch people map data
 

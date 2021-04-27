@@ -11,7 +11,7 @@ export interface PeopleCompactCardProps {}
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
 	const { okr, currentUser, data } = props;
-	console.log(props)
+	console.log(props);
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-compact-view'>

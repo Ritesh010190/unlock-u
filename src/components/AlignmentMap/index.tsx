@@ -54,16 +54,21 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		getAlignmentList(data);
 	};
-	
+
 	const getPeopleData = () => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		getPeopleMapList(data);
-	}
-
+	};
 
 	return (
 		<Fragment>
-			<AlignmentHeader {...props} getPeopleData={getPeopleData} getAlignmentData={getAlignmentData} t={t} fetchOkr={fetchOkr} />
+			<AlignmentHeader
+				{...props}
+				getPeopleData={getPeopleData}
+				getAlignmentData={getAlignmentData}
+				t={t}
+				fetchOkr={fetchOkr}
+			/>
 		</Fragment>
 	);
 };

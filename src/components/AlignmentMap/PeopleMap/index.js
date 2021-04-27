@@ -73,7 +73,7 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log(data)
+		console.log(data);
 		if (data && data.data.actionLevel !== 0) {
 			// return <PeopleRootNode data={data} {...this.props} />;
 			// return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
@@ -132,18 +132,17 @@ export default class PeopleMap extends SampleBase {
 					</Box>
 				</Box>
 			);
-		}
-		else {
-		    peopleData =
-		        peopleResult &&
-		        peopleResult.length > 0 &&
-		        peopleResult.map((item, i) => {
-		            //item.index = i + 1;
-		            if (item.parent.length === 0) {
-		                item.parent = '';
-		            }
-		            return item;
-		        });
+		} else {
+			peopleData =
+				peopleResult &&
+				peopleResult.length > 0 &&
+				peopleResult.map((item, i) => {
+					//item.index = i + 1;
+					if (item.parent.length === 0) {
+						item.parent = '';
+					}
+					return item;
+				});
 		}
 
 		return (
@@ -242,10 +241,10 @@ export default class PeopleMap extends SampleBase {
 								getConnectorDefaults={(connector, diagram) => {
 									return connectorDefaults(connector, diagram);
 								}}
-							//   created={() => {
-							//     //fits the diagram content within the viewport
-							//     diagramInstance.fitToPage();
-							//   }}
+								//   created={() => {
+								//     //fits the diagram content within the viewport
+								//     diagramInstance.fitToPage();
+								//   }}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 							</DiagramComponent>
