@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Box, Link, Slider } from '@material-ui/core';
 import Avatar from '@material-ui/core/Avatar';
 import Typography from '@material-ui/core/Typography';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getUserName } from '../../../config/utils';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -11,6 +11,8 @@ import { OkrListingHead } from './OkrListing/OkrListHead';
 import { TeamsOkrList } from './TeamsOkrList';
 import '../Dashboard/style.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../../../config/app-url';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -19,7 +21,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		getCardColor,
 		getRandomBackgroundColor,
 		getRandomColor,
-		redirectToPeoplePage,
+		userDetail,
 		t,
 		currentUser,
 		handleMenuAction,
@@ -66,6 +68,17 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			</Box>
 		);
 	};
+	const redirectToPeoplePage = (event: any, _team: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		const { employeeId } = userDetail;
+		if (employeeId !== teamsOKR?.leaderDetails?.employeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(teamsOKR?.leaderDetails || userDetail));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 
 	return (
 		<Fragment>
@@ -94,10 +107,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 											redirectToPeoplePage(event, teamsOKRDetails);
 										}}
 									>
-										{getFullName({
-											firstName: teamsOKRDetails?.leaderDetails?.firstName,
-											lastName: teamsOKRDetails?.leaderDetails?.lastName,
-										})}
+										{teamsOKRDetails?.leaderName}
 									</Link>
 								</Typography>
 							</Box>
@@ -114,25 +124,29 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					</Box>
 					<Box className='teams-card-bottom'>
 						<Box className='team-progress-text'>
-							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamScore === 0 ? (
+							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore === 0 ? (
 								<Typography variant='body2' className='progress-not-started'>
 									0% Progress in last 7 Days
 								</Typography>
-							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamScore > 0 ? (
+							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore > 0 ? (
 								<Typography variant='body2' className='progress-started'>
-									{`${teamsOKRDetails?.teamScore || 0}% Progress in last 7 Days`}
+									{`${teamsOKRDetails?.teamAvgScore || 0}% Progress in last 7 Days`}
 								</Typography>
 							) : (
 								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 							)}
 							<Typography variant='h2'>
-								{`${teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamScore || 0 : 0}%`}
+								{`${
+									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+								}%`}
 							</Typography>
 						</Box>
 						<Box className='team-progress-bar'>
 							<Slider
 								className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
-								value={teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamScore || 0 : 0}
+								value={
+									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+								}
 								aria-label=''
 								valueLabelDisplay='off'
 								marks={false}

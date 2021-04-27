@@ -399,7 +399,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						getCardColor={getCardColor}
 						getRandomBackgroundColor={getRandomBackgroundColor}
 						getRandomColor={getRandomColor}
-						redirectToPeoplePage={redirectToPeoplePage}
+						userDetail={userDetail}
 						handleMenuAction={handleMenuAction}
 						getMyTeamOKR={getMyTeamOKR}
 					/>
