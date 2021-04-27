@@ -29,7 +29,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { NodesProps, TeamsOkr } from '../../../components/V2/Goals/TeamsOkr';
+import TeamsOkr from '../../V2/Goals/TeamsOkr';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -55,7 +55,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
-	const [treeNodesData, setTreeNodesData] = React.useState<NodesProps[] | null>(null);
+	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const loggedInUserDetail = getUserDetails();
 	useEffect(() => {
