@@ -28,6 +28,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
@@ -359,6 +360,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						handleTabChange={handleTabChange}
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
+						setTabButtonFilter={setTabButtonFilter}
+						tabButtonFilter={tabButtonFilter}
 					/>
 					{
 						<AlignmentListing

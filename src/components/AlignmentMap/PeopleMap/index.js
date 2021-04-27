@@ -157,14 +157,12 @@ export default class PeopleMap extends SampleBase {
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
@@ -213,7 +211,7 @@ export default class PeopleMap extends SampleBase {
 									// type: 'HierarchicalTree',
 									orientation: 'RightToLeft',
 									// orientation: 'TopToBottom',
-									horizontalSpacing: 400,
+									horizontalSpacing: 200,
 									verticalSpacing: 150,
 									arrangement: ChildArrangement.Linear,
 									// arrangement: ChildArrangement.NonLinear,
@@ -280,8 +278,8 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 300;
-	obj.height = 150;
+	obj.width = 500;
+	obj.height = 180;
 	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveType === 1) {
