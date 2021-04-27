@@ -42,10 +42,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		goalDetailObject,
 		keyDetailObject,
 		setGoalDetail,
+		setModalProps,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
-	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
@@ -86,91 +86,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		setOpenObjectAttribute(false);
-		/* setShowKr(false);
-		setGaolAttrDateError(defaultGaolDateError);
-		console.log('type', type);
-		if (type === 'save') {
-			setSnackbarProps({});
-			const datesDifferenceInDays = moment(
-				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())
-			).isAfter(
-				new Date(goalsAttribute.dueDate ? goalsAttribute.dueDate : objectiveDetail.dueDate || new Date()),
-				'days'
-			);
-			if (Boolean(datesDifferenceInDays)) {
-				setGaolAttrDateError({
-					error: t('startDateDueDateError'),
-					helperText: t('startDateDueDateError'),
-					type: 'dueDate',
-				});
-			} else {
-				if (goalDetailObject && goalDetailObject.showAttributeDrawer && goalDetailObject.actionType === 'editGoal') {
-					if (validGoalAttributeForm(goalsAttribute)) {
-						setLoader(true);
-						const data = { ...goalsAttribute };
-						const response = await props.updateGoalAttributes(data);
-						if (response && response.data && response.data.status === 200) {
-							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-							setLoader(false);
-							setIsSaveDisabled(true);
-							setGaolAttrDateError(defaultGaolDateError);
-							setOpenDrawer(false);
-							setGoalsAttribute({});
-							// setGoalDetail({});
-							// fetchOkr();
-						}
-					}
-				} else {
-					if (validGoalAttributeForm(goalsAttribute)) {
-						if (goalsAttribute.teamOkrRequests?.length > 0) {
-							objectiveDetail.goalTypeId = 1;
-						}
-						setObjectiveDetail({
-							...objectiveDetail,
-							objectiveName: goalsAttribute.objectiveName
-								? goalsAttribute.objectiveName
-								: objectiveDetail.objectiveName,
-							isPrivate:
-								goalsAttribute.isPrivate === false
-									? goalsAttribute.isPrivate
-									: objectiveDetail.isPrivate
-									? objectiveDetail.isPrivate
-									: goalsAttribute.isPrivate,
-							objectiveDescription: goalsAttribute.objectiveDescription
-								? goalsAttribute.objectiveDescription
-								: objectiveDetail.objectiveDescription,
-							startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
-							endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
-							myGoalsDetails: goalsAttribute.myGoalsDetails
-								? goalsAttribute.myGoalsDetails
-								: objectiveDetail.myGoalsDetails,
-							teamOkrRequests: goalsAttribute.teamOkrRequests
-								? goalsAttribute.teamOkrRequests
-								: objectiveDetail.teamOkrRequests,
-						});
-						setIsSaveDisabled(true);
-						setGaolAttrDateError(defaultGaolDateError);
-						setOpenDrawer(false);
-						setGoalsAttribute({});
-					}
-				}
-			}
-		} else if (type === 'close') {
-			setShowKr(false);
-			setGoalDetail({});
-			if (!isGoalAttributeUpdated()) {
-				setModalProps({
-					open: true,
-					type: 'GoalAttr',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-					details: { id: '' },
-				});
-			} else {
-				setGoalsAttribute({});
-				setOpenDrawer(false);
-			}
-		} */
 	};
 
 	useEffect(() => {
@@ -193,8 +108,37 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
-		setOpenDrawer({ open, okr, kr, type, KRType });
+		if (okr.objectiveId > 0) {
+			Promise.allSettled([props.getOkrDetail(okr.objectiveId), props.getKrDetail(kr.krId)]).then((response: any) => {
+				if (response) {
+					let getOKRDetail =
+						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+					let getKRDetail =
+						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+							setOpenDrawer({
+								open: true,
+								okr: getOKRDetail.data.entity,
+								kr: getKRDetail.data.entity,
+								type: type,
+								KRType: 'WithParent',
+							});
+						} else {
+							setModalProps({
+								open: true,
+								type: 'AcceptKR',
+								message: t('actionAlreadyTaken'),
+								module: 'user',
+								isCancel: true,
+							});
+						}
+					}
+				}
+			});
+		}
 	};
+
 	const getProgessPercentage = (kr: any) => {
 		const { color } = getOkrProgressDetails({
 			value: kr.krScore,

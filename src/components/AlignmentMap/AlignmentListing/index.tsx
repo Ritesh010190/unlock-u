@@ -20,6 +20,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							handleDeleteOkr={handleDeleteOkr}
 							setOpenDrawer={props.setOpenDrawer}
+							setModalProps={props.setModalProps}
 						/>
 					</Box>
 				) : tabFilter === 'compact' ? (
