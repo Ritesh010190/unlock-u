@@ -1,5 +1,5 @@
-import React, { useRef, useState, Fragment, useEffect } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import React, { useState, Fragment, useEffect } from 'react';
+import { Box, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import './style.scss';
@@ -7,14 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
-import AlignmentImage from '../../../images/alignment-bg.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import RelaxedMap from '../RelaxedMap/index';
-import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
-import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
-import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
-import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import AlertDialog from '../../Common/Dialog';
 import { getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
@@ -24,31 +16,19 @@ import { clone } from 'lodash';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		showAddGoalForm,
-		listOkrResult,
-		year,
-		currentCycleId,
-		scrollTo,
-		isLocked,
-		setShowAlignGoal,
-		getAlignmentData,
-		deleteObjective,
-		deleteContributor,
-		acceptKr,
-		fetchOkr,
-	} = props;
+	const { getAlignmentData, deleteContributor, acceptKr, fetchOkr } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<String>('relaxed');
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
-	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
+	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
@@ -59,7 +39,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
+	const [loader, setLoader] = useState<boolean>(false);
+	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
+	const [myGoalList, setMyGoalList] = useState<any>([]);
 
 	useEffect(() => {
 		return () => {
@@ -90,21 +73,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
-
-	/**
-	 *
-	 * @param event
-	 */
-	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-	};
 
 	/**
 	 *
@@ -208,12 +176,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
-	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
-	const [loader, setLoader] = useState<boolean>(false);
-	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
-	const [myGoalList, setMyGoalList] = useState<any>([]);
-	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
-	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -264,7 +226,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					variant: 'success',
 					autoHideDuration: 5000,
 				});
-				fetchOkr();
+				getAlignmentData();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				const errorMessages = Object.values(response?.data?.messageList);
 				if (errorMessages && errorMessages.length > 0) {
@@ -284,11 +246,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 	};
 
-	const resetDecline = () => {
-		setFeedback({ type: 0, open: false });
-		setOpenDrawer({ open: false });
-		setModalProps({ open: false, type: '', message: '', module: '' });
-	};
 	/** handle drawer close */
 	const handleDeclineDrawerClose = async (
 		event: any,
@@ -348,7 +305,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				setOpenDrawer({ open: false });
 				setModalProps({ open: false, type: '', message: '', module: '' });
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
-				fetchOkr();
+				getAlignmentData();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				showErrorMsgWithObject(response);
 			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
@@ -403,6 +360,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						handleTabChange={handleTabChange}
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
+						setTabButtonFilter={setTabButtonFilter}
+						tabButtonFilter={tabButtonFilter}
 					/>
 					{
 						<AlignmentListing
@@ -411,24 +370,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							handleDeleteOkr={handleDeleteOkr}
 							setOpenDrawer={setOpenDrawer}
+							setModalProps={setModalProps}
 						/>
 					}
 				</AlignmentMapTabPanel>
-				{/*<AlignmentMapTabPanel value={tabValue} index={1}>
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
-							<AnimatedIcon
-								className=''
-								width='519'
-								type='image/svg+xml'
-								alt='WelcomeImage'
-								imagePath={AlignmentImage}
-							/>
-							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-							<Typography>{t('myGoalNoDataMsg2')}</Typography>
-						</Box>
-					</Box>
-						</AlignmentMapTabPanel>*/}
 			</Box>
 
 			{objectiveModalProps.open && (
@@ -463,6 +408,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>

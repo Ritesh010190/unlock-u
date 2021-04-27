@@ -1,8 +1,4 @@
 @import '../../../styles/globalVariable.scss';
-//@import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
-//@import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
-//@import '../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
-//@import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 
 .my-goals-area {
 	.my-goals-title {
@@ -341,8 +337,9 @@
 						@include flex;
 						align-items: center;
 						justify-content: space-between;
-						padding-bottom: 1em;
+						margin-bottom: 1em;
 						.button-blue-text {
+							text-decoration: none;
 							margin-right: 0;
 							@include transition;
 							svg {
@@ -1590,6 +1587,28 @@
 	}
 }
 
+.okr-card-inner {
+	width: 100%;
+	grid-template-columns: repeat(4, 1fr);
+	grid-column-gap: 1.875rem;
+	display: grid;
+	.okr-card-progress {
+		min-width: 150px;
+		position: relative;
+	}
+	.obj-progress .MuiLinearProgress-root {
+		height: 7px;
+	}
+	.bottom-div {
+		position: absolute;
+		width: 80%;
+		bottom: 8px;
+		.progress-main p:first-child {
+			flex: 1;
+			width: auto;
+		}
+	}
+}
 #loader {
 	color: #008cff;
 	height: 40px;

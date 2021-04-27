@@ -27,11 +27,31 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		handleKREndOfMonthDateSelection,
 		currentCycleEndDate,
 		setOpenDrawer,
+		setModalProps,
 	} = props;
 	const okr = data.data;
 
-	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
-		setOpenDrawer({ open, okr, kr, type, KRType });
+	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
+		const krDetail = await props.getKrDetail(okr.objectiveId);
+		if (krDetail.status === 200) {
+			if (krDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+				setOpenDrawer({
+					open: true,
+					okr: krDetail.data.entity,
+					kr: {},
+					type: type,
+					KRType: 'Standalone',
+				});
+			} else {
+				setModalProps({
+					open: true,
+					type: 'AcceptKR',
+					message: t('actionAlreadyTaken'),
+					module: 'user',
+					isCancel: true,
+				});
+			}
+		}
 	};
 
 	return (
@@ -88,14 +108,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									<OKRButton
 										className='button-accept'
 										text={'Accept'}
-										handleClick={() => setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })}
+										handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 									/>
 									<OKRButton
 										className='button-decline'
 										text={'Decline'}
-										handleClick={() =>
-											setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
-										}
+										handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 									/>
 								</Box>
 							</Box>

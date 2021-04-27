@@ -11,11 +11,44 @@ import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 export interface CompactStandaloneCardProps {}
 
 const CompactStandaloneCard: React.FC<any> = (props: any) => {
-	const { t, handleDeleteOkr, data, currentUser, setOpenDrawer } = props;
+	const {
+		t,
+		handleDeleteOkr,
+		data,
+		isLocked,
+		currentUser,
+		handleDateChange,
+		openCalender,
+		handleKeyboardButtonClick,
+		durationCycleDetail,
+		handleKREndOfMonthDateSelection,
+		currentCycleEndDate,
+		setOpenDrawer,
+		setModalProps,
+	} = props;
 	const okr = data.data;
 
-	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
-		setOpenDrawer({ open, okr, kr, type, KRType });
+	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
+		const krDetail = await props.getKrDetail(okr.objectiveId);
+		if (krDetail.status === 200) {
+			if (krDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+				setOpenDrawer({
+					open: true,
+					okr: krDetail.data.entity,
+					kr: {},
+					type: type,
+					KRType: 'Standalone',
+				});
+			} else {
+				setModalProps({
+					open: true,
+					type: 'AcceptKR',
+					message: t('actionAlreadyTaken'),
+					module: 'user',
+					isCancel: true,
+				});
+			}
+		}
 	};
 	return (
 		<React.Fragment>
@@ -67,8 +100,16 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								</Box>
 
 								<Box className='orphen-action-btn'>
-									<OKRButton className='button-accept' text={'Accept'} />
-									<OKRButton className='button-decline' text={'Decline'} />
+									<OKRButton
+										className='button-accept'
+										text={'Accept'}
+										handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
+									/>
+									<OKRButton
+										className='button-decline'
+										text={'Decline'}
+										handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
+									/>
 								</Box>
 							</Box>
 						)}

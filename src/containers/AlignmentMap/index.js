@@ -13,6 +13,8 @@ import {
 	getOkrMasterData,
 	acceptKr,
 	getDashboardDetail,
+	getKrDetail,
+	getOkrDetail,
 } from '../../action/myGoal';
 import {
 	requestOneToOnePersonalFeedback,
@@ -85,6 +87,8 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrMasterData,
 			acceptKr,
 			getDashboardDetail,
+			getKrDetail,
+			getOkrDetail,
 		},
 		dispatch
 	);

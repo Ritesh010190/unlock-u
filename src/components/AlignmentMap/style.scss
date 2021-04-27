@@ -96,7 +96,7 @@
 		@include transition;
 		min-width: 5.125em;
 		font-size: $textSize3;
-
+		
 		&:hover {
 			background: $backgroundColor1;
 
@@ -166,7 +166,10 @@
 	.compact-tab{
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
-				transform: translate(17px , -26px);
+				transform: translate(-20px , -26px);
+			}		
+			[id*="_path_groupElement"] {
+				transform: translate(-0px , -26px);
 			}
 		}			
 	}
@@ -261,12 +264,7 @@
 				}
 			}
 		}
-		[id*="_tarDec_groupElement"] {
-				transform: translate(-20.1px , -26px);
-		}
-		[id*="_path_groupElement"] {
-			transform: translate(-0px , -26px);
-		}
+		
 	   
 	}
 	.card-key-result{
@@ -461,7 +459,8 @@
 			position: relative;
 			.connect-icon.connect-icon-link{
 				left: -2.0625em;
-				top: 0.25em;
+				top: 50%;
+				margin-top: -12px;
 			}
 			.kr-item-col1{
 			   @include flex;
@@ -780,6 +779,7 @@
 	}
 	.contributors{
 		width:100%;
+		justify-content: center;
 		.contributors-avatar-group {
 			.avatar-default{
 				width:100px;
