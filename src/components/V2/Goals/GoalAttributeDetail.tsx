@@ -214,7 +214,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
-						{isPrivate === 'true' && (
+						{(
 							<Typography component='div'>
 								<Grid component='label' container alignItems='center' spacing={1}>
 									<Grid item>{t('publicLabel')}</Grid>
