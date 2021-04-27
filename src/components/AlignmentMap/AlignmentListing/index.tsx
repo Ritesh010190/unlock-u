@@ -21,9 +21,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Box className='ultraCompact-tab'>Ultra Compact</Box>
 				) : tabFilter === 'peopleView' ? (
 					<Box className='ultraCompact-tab'>
-						<PeopleMap {...props}/>
+						<PeopleMap {...props} />
 					</Box>
-				) : <></>}
+				) : (
+					<></>
+				)}
 			</Box>
 		</Fragment>
 	);

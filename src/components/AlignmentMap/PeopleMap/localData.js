@@ -462,5 +462,4 @@ exports.localBindData = [
 		okrViewAllContributorsResponse: null,
 		okrViewAllSourceResponse: null,
 	},
-	
 ];
