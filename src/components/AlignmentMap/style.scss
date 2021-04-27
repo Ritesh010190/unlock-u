@@ -163,6 +163,13 @@
 				}
 		}
 	}
+	.compact-tab{
+		.diagram-control-pane{
+			[id*="_tarDec_groupElement"] {
+				transform: translate(17px , -26px);
+			}
+		}			
+	}
 	.diagram-control-pane{
 		margin:0 0px;
 

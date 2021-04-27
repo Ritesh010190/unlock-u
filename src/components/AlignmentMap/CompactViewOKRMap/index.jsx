@@ -214,7 +214,7 @@ export default class CompactViewOKRMap extends SampleBase {
 									enableAnimation: true,
 									type: 'ComplexHierarchicalTree',
 									// type: 'HierarchicalTree',
-									orientation: 'LeftToRight',
+									orientation: 'RightToLeft',
 									// orientation: 'TopToBottom',
 									horizontalSpacing: 200,
 									verticalSpacing: 30,
