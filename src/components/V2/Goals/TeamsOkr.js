@@ -142,7 +142,7 @@ export default class TeamsOkr extends Component {
 			return (
 				<div>
 					<div className='header'>
-						<UserInfo userInfo={data} />
+						<UserInfo userInfo={data} chartProps={this.props} />
 					</div>
 					{data.hasForm && (
 						<div className='child'>
@@ -167,7 +167,7 @@ export default class TeamsOkr extends Component {
 				</AccordionComponent>
 			);
 		} else {
-			return <UserInfo userInfo={data} />;
+			return <UserInfo userInfo={data}  chartProps={this.props} />;
 		}
 	};
 
@@ -493,7 +493,7 @@ export const UserInfo = (props) => {
 			<div className='MuiListItemAvatar-root'>
 				{kr && kr.imagePath ? (
 					<div className='MuiAvatar-root MuiAvatar-circle avatar-default'>
-						<img alt={`${kr.fullname}`} src={kr.imagePath} />
+						<img alt={`${kr.fullname}`} src={kr.imagePath} className='MuiAvatar-img'/>
 					</div>
 				) : (
 					<div
@@ -512,19 +512,29 @@ export const UserInfo = (props) => {
 					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
 						{kr.fullname}
 					</span>
-					<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
-						{kr.secondaryText}
-					</p>
-				</div>
-				<p className='MuiTypography-root MuiTypography-body2'>
-					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
-					{kr.membersCount != undefined && kr.teamCount != undefined ? (
-						<span className='secondary-text-span'> | </span>
-					) : (
+					{ 
+						(props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent)) ?
+							<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
+								{kr.secondaryText}
+							</p> : 
 						''
-					)}
-					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
-				</p>
+					}
+				</div>
+				{(props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent)) ?
+					<p className='MuiTypography-root MuiTypography-body2'>
+						{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+						{kr.membersCount != undefined && kr.teamCount != undefined ? (
+							<span className='secondary-text-span'> | </span>
+						) : (
+							''
+						)}
+						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+					</p>
+					:
+					<p className='MuiTypography-root MuiTypography-body2'>
+						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					</p>
+				}
 			</div>
 		</div>
 	);
