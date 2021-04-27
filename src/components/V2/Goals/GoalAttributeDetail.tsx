@@ -214,7 +214,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
-						{isPrivate === 'true' && (
+						{
 							<Typography component='div'>
 								<Grid component='label' container alignItems='center' spacing={1}>
 									<Grid item>{t('publicLabel')}</Grid>
@@ -241,7 +241,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									<Grid item>{t('privateLabel')}</Grid>
 								</Grid>
 							</Typography>
-						)}
+						}
 					</Box>
 					<Collapse in={objDesc}>
 						<Box className='obj-desc'>
@@ -439,18 +439,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}
 							}}
 						/>
-					</Box>
-
-					<Box>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
-							<Box className='kr-field-row assigned-btn'>
-								<Box className='link-objective-label'>
-									<LinkingIcon />
-									{t('linkObjeativeTitle')}
-								</Box>
-								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>
-							</Box>
-						</Box>
 					</Box>
 				</form>
 			</Box>

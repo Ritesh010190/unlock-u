@@ -1,7 +1,6 @@
 import React, { Fragment, Component } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
-import '../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noFound from '../../../images/no-found.svg';
 import {
@@ -52,7 +51,7 @@ export default class TeamsOkr extends Component {
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if (this.props.selectedTeams != this.state.s1) {
+		if (this.props.selectedTeams !== this.state.s1) {
 			if (this.props.selectedTeams.length > 0) {
 				let selIds = [];
 				this.props.selectedTeams.forEach((element) => {
@@ -60,7 +59,7 @@ export default class TeamsOkr extends Component {
 				});
 				this.setState({ s1: this.props.selectedTeams, selectedTeamIds: selIds });
 			} else {
-				if (this.state.s1.length != 0) {
+				if (this.state.s1.length !== 0) {
 					this.setState({ s1: [], selectedTeamIds: [] });
 				}
 			}
@@ -68,6 +67,7 @@ export default class TeamsOkr extends Component {
 	}
 	handleClose = () => {
 		this.props.setOpen(false);
+		this.setState({ s1: [], selectedTeamIds: [] });
 	};
 	onSearchData = (searchString) => {
 		this.props.searchNode(searchString);
@@ -94,7 +94,7 @@ export default class TeamsOkr extends Component {
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
 		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
-			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? true : false);
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 		} else {
 			let nodeData = this.treeObj.getTreeData(nodeDetails.id);
 			if (nodeData[0].canHaveForm && nodeDetails.isChecked == 'false') {
@@ -177,11 +177,11 @@ export default class TeamsOkr extends Component {
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
-		for (let ii = 0; ii < nodes?.length; ii++) {
-			nodes[ii].teamId = nodes[ii].id;
-			nodes[ii].goalObjectiveId = 0;
-			nodes[ii].teamEmployees = [];
-		}
+		nodes.forEach((nodeData) => {
+			nodeData.teamId = nodeData.id;
+			nodeData.goalObjectiveId = 0;
+			nodeData.teamEmployees = [];
+		});
 		this.props.setSelectedTeams(nodes);
 		if (nodes.length > 0) {
 			this.props.setShowChips(true);
