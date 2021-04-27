@@ -77,7 +77,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-
+								{okr.teamName && okr.teamName.length > 0 ? (
+									<Box className='teams-chips'>
+										<Chip label={okr.teamName} title={okr.teamName} />
+									</Box>
+								) : (
+									<></>
+								)}
 								{currentUser && (
 									<Fragment>
 										<OKRButton
@@ -145,9 +151,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											showAddToObjective={showAddToObjective}
 										/>
 									)}
-								<Box className='teams-chips'>
-									<Chip label={okr.teamName} title={okr.teamName} />
-								</Box>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
