@@ -60,7 +60,7 @@ export default class TeamsOkr extends Component {
 				});
 				this.setState({ s1: this.props.selectedTeams, selectedTeamIds: selIds });
 			} else {
-				if (this.state.s1.length != 0) {
+				if(this.state.s1.length !=0){
 					this.setState({ s1: [], selectedTeamIds: [] });
 				}
 			}
@@ -92,16 +92,24 @@ export default class TeamsOkr extends Component {
 		return nodes;
 	};
 	nodeClicked = (args) => {
-		let checkedNode = [args.node];
 		let nodeDetails = this.treeObj.getNode(args.node);
 		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? true : false);
 		} else {
+			let nodeData = this.treeObj.getTreeData(nodeDetails.id);
+			if(nodeData[0].canHaveForm && nodeDetails.isChecked == 'false')  {
+				nodeDetails.hasForm = true;
+				nodeData[0].hasForm = true;
+			} else {
+				nodeDetails.hasForm = false;
+				nodeData[0].hasForm = false;
+			}
+			this.treeObj.refreshNode(nodeDetails.id,  nodeData);
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? false : true);
 			if (nodeDetails.isChecked == 'true') {
-				this.treeObj.uncheckAll(checkedNode);
+				this.treeObj.uncheckAll([nodeDetails.id]);
 			} else {
-				this.treeObj.checkAll(checkedNode);
+				this.treeObj.checkAll([nodeDetails.id]);
 			}
 		}
 	};
@@ -130,7 +138,11 @@ export default class TeamsOkr extends Component {
 	};
 
 	nodeTemplate = (data) => {
-		if (data.hasForm) {
+		if (data.canHaveForm) {
+			return  <div>
+						<div className='header'><UserInfo userInfo={data} /></div>
+						{ data.hasForm && <div className='child'> <PageFormSection data={data} /></div>}
+					</div>
 			return (
 				<AccordionComponent>
 					<AccordionItemsDirective>
@@ -468,27 +480,28 @@ export const UserInfo = (props) => {
 	let index = parseInt(kr.id) % 4;
 	let avatarIndex = parseInt(kr.id) % 9;
 	return (
-		<Box className=' teams-listing'>
-			<ListItemAvatar>
+		<div className='teams-listing'>
+			<div className="MuiListItemAvatar-root">
 				{kr && kr.imagePath ? (
-					<Avatar className='avatar-default' alt={`${kr.fullname}`} src={kr.imagePath} />
+					<div className="MuiAvatar-root MuiAvatar-circle avatar-default">
+						<img alt={`${kr.fullname}`} src={kr.imagePath} />
+					</div>
 				) : (
-					<Avatar className={`avatar-default avatarColor-${avatarIndex} `}>
+					<div className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault avatarColor-${avatarIndex} `}>
 						{getUserName({
 							firstName: '',
 							lastName: '',
 							fullName: kr.fullname,
 						})}
-					</Avatar>
+					</div>
 				)}
-			</ListItemAvatar>
-			<Box className='contributor-info'>
-				<ListItemText
-					className={`contributor-name colorTextSecondary-${index} `}
-					primary={kr.fullname}
-					secondary={kr.secondaryText}
-				/>
-				<Typography variant='body2'>
+			</div>
+			<div className='contributor-info'>
+				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline colorTextSecondary-${index} `}>
+					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>{kr.fullname}</span>
+					<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>{kr.secondaryText}</p>
+				</div>
+				<p className='MuiTypography-root MuiTypography-body2'>
 					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 					{kr.membersCount != undefined && kr.teamCount != undefined ? (
 						<span className='secondary-text-span'> | </span>
@@ -496,8 +509,8 @@ export const UserInfo = (props) => {
 						''
 					)}
 					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
-				</Typography>
-			</Box>
-		</Box>
+				</p>
+			</div>
+		</div>
 	);
 };

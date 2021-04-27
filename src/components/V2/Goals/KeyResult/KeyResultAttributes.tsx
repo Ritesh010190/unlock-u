@@ -123,6 +123,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [showChips, setShowChips] = useState<boolean>(false);
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
+	const [totalCount, setTotalCount] = useState<number>(0);
 
 	const [modalProps, setModalProps] = useState({
 		open: false,
@@ -746,14 +747,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
+		let tCount = 0;
 		for (let ii = 0; ii < data?.length; ii++) {
 			let orgData = data[ii];
+			tCount++
 			let teamObj = {
 				id: orgData.organisationId,
 				fullname: orgData.organisationName,
 				//teamCount: orgData.teamCount,
 				membersCount: orgData.membersCount,
-				hasForm: true,
+				canHaveForm: true,
 				children: [
 					{
 						id: '',
@@ -774,9 +777,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
 					secondaryText: orgEmpData[jj].designation,
 					imagePath: orgEmpData[jj].imagePath,
-					hasForm: true,
+					canHaveForm: true,
 				};
 				childrenData.push(childObj);
+				tCount++
 			}
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
@@ -797,6 +801,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
+		setTotalCount(tCount);
 	};
 
 	const searchNode = (searchString: any) => {
