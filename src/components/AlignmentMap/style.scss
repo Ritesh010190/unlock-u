@@ -8,11 +8,12 @@
 }
 .tabpanel-inner{
 	padding:1.25em 0 0 0;
-	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;;
+	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
+	min-height: calc(100vh - 224px);
 }
 
 .tabs-secondary {
-	padding: 1em 3% 1em;
+	padding: 1em 4% 1em;
 	@include flex;
 	align-items: center;
 	position: -webkit-sticky;
@@ -129,8 +130,13 @@
 			margin-bottom: 0.3125em;
 		}
 	}
+	.content-header{
+		padding-left: 4%;
+		padding-right: 4%;
+	}
 	.main-wrapper{
 		padding-bottom: 0px;
+		max-width: 100%;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
@@ -147,6 +153,23 @@
 			display: none;
 		}
 	}
+	.relaxed-tab{
+		.diagram-control-pane{
+				[id*="_tarDec_groupElement"] {
+					transform: translate(-20px , -60px);
+				}
+				[id*="_path_groupElement"] {
+					transform: translate(-0px , -60px);
+				}
+		}
+	}
+	.compact-tab{
+		.diagram-control-pane{
+			[id*="_tarDec_groupElement"] {
+				transform: translate(17px , -26px);
+			}
+		}			
+	}
 	.diagram-control-pane{
 		margin:0 0px;
 
@@ -156,16 +179,27 @@
 				overflow: hidden!important;
 				right:4.5%;
 	            position: fixed;
-	            top: 10.58em;
+	            top: 10.85em;
 				z-index: 99;
+				background:none;
 			}
 			.e-toolbar-items,.e-hscroll-content{
 				justify-content: flex-end;
 				flex-direction:column;
 				align-items: flex-end;
+				display: flex!important;
+				background:none;
+				padding:0px;
+				.e-scroll-nav{
+					display: none;
+				}
 			}
 			.e-toolbar-item{
 				width:28px;
+				margin: 0!important;
+                 padding: 0px!important;
+                min-width: 28px;
+                 min-height: 28px;
 				button{
 					background: $backgroundColor1;
 					width: 28px!important;
@@ -174,7 +208,8 @@
 					border-radius: 32px;
 					padding:0px;
 					text-align: center;
-					margin-bottom: 5px;
+					margin:0 0 5px 0!important;
+					box-shadow: none!important;
 					.e-tbar-btn-text{
 						text-indent: -9999px;
 						display: block;
@@ -209,6 +244,7 @@
            @include custom-scrollbar;
 		}
 		#diagram_diagramPorts_svg{
+			
 			rect{
 			   rx: 50px !important;
 			   ry: 50px !important;
@@ -219,11 +255,19 @@
 			max-width: 3.625em;
 			.CircularProgressbar{
 				.CircularProgressbar-text{
-					font-size: 1.15em!important;
+					font-size: 20px!important;
 					font-weight:bold;
+					font-family:$fontFamily ;
 				}
 			}
 		}
+		[id*="_tarDec_groupElement"] {
+				transform: translate(-20.1px , -26px);
+		}
+		[id*="_path_groupElement"] {
+			transform: translate(-0px , -26px);
+		}
+	   
 	}
 	.card-key-result{
 		padding: 0;
@@ -483,7 +527,7 @@
 		}
 	}
 	&.connect-icon-first{
-		top:77px;
+		//top:77px;
 	}
 	&.connect-icon-arrow{
 		right:auto;
@@ -541,6 +585,7 @@
 			}
 		}
 	}
+	
 }
 
 .date-settings.alignment-date-settings{
@@ -603,11 +648,7 @@
             left:0;
 		}
 	}
-	.MuiIconButton-root.connect-icon{
-        &.connect-icon-first{
-			top:42px;
-		}
-	}
+	
 	&.compact-view-orphan{
 		.objective-section{			
 		background: #f1f3f4;
@@ -627,6 +668,7 @@
 				}
 			}
 		}
+		
 	}
 }
 

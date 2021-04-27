@@ -65,9 +65,24 @@ export default class RelaxedMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		if (data.data && data.data.objectiveType === 2) {
-			return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			return (
+				<StandaloneCard
+					data={data}
+					{...this.props}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+				/>
+			);
 		}
-		return <ObjectiveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+		return (
+			<ObjectiveCard
+				data={data}
+				{...this.props}
+				userDetail={this.props.userDetail}
+				handleDeleteOkr={this.props.handleDeleteOkr}
+			/>
+		);
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -146,14 +161,12 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
@@ -255,12 +268,12 @@ function nodeDefaults(obj, diagram) {
 		shape: '',
 		fill: 'white',
 		fillOpacity: 0.1,
-		offset: { x: 0.5, y: 1.01 },
+		offset: { x: 0.16, y: 1.01 },
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.5, y: 1.01 };
+	obj.collapseIcon.offset = { x: 0.16, y: 1.01 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;
@@ -298,11 +311,37 @@ function connectorDefaults(connector, diagram) {
 		fill: '#5B708B',
 		strokeColor: '#5B708B',
 	};
-	// connector.ports = {
-	// 	sourcePoint: { x: 400, y: -500 },
-	// 	targetPoint: { x: 200, y: 400 },
-	// };
-	// connector.sourcePoint = { x: -400, y: -500 };
+	let sourceNode = diagram.getObject(connector.sourceID);
+	let targetNode = diagram.getObject(connector.targetID);
+	if (sourceNode.data.objectiveUniqueId === '1596') {
+		console.log(sourceNode, targetNode, connector);
+		// connector.sourcePortID = 'port1'; //sourceNode.ports[0].id;
+		// connector.targetPortID = 'port2'; //targetNode.ports[1].id;
+
+		connector.sourceDecorator = {
+			style: {
+				strokeColor: '#6f409f',
+				fill: '#6f409f',
+				strokeWidth: 20,
+			},
+			shape: 'Arrow',
+		};
+		connector.targetDecorator = {
+			style: {
+				strokeColor: '#6f409f',
+				fill: '#6f409f',
+				strokeWidth: 2,
+			},
+			shape: 'Flat',
+		};
+
+		// connector.sourcePortID = sourceNode.ports[1].id;
+		// connector.targetPortID = targetNode.ports[0].id;
+
+		connector.targetDecorator.height = 20;
+		connector.targetDecorator.width = 20;
+		connector.style = { strokeWidth: 8, strokeColor: '#8E44AD' };
+	}
 
 	return connector;
 }

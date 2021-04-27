@@ -77,6 +77,7 @@
 		"@syncfusion/ej2-react-spreadsheet": "19.1.55",
 		"@syncfusion/ej2-react-treegrid": "19.1.55",
 		"@syncfusion/ej2-react-treemap": "19.1.54",
+		"@syncfusion/ej2-inputs": "^19.1.54",
 		"@types/enzyme": "^3.10.8",
 		"@types/node": "^14.14.20",
 		"@types/react": "^17.0.0",

@@ -30,6 +30,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			getAlignmentData();
+			fetchOkr();
 		} else {
 			enqueueSnackbar(t('orgCycleInvalid'), {
 				variant: 'error',
@@ -42,6 +43,13 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		};
 	}, [history.location]);
 
+	const fetchOkr = () => {
+		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardDetail(data);
+		}
+	};
+
 	const getAlignmentData = () => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		getAlignmentList(data);
@@ -49,7 +57,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<AlignmentHeader {...props} getAlignmentData={getAlignmentData} t={t} />
+			<AlignmentHeader {...props} getAlignmentData={getAlignmentData} t={t} fetchOkr={fetchOkr} />
 		</Fragment>
 	);
 };

@@ -67,9 +67,23 @@ export default class CompactViewOKRMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		if (data.data && data.data.objectiveType === 2) {
-			return <CompactStandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			return (
+				<CompactStandaloneCard
+					{...this.props}
+					data={data}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+				/>
+			);
 		}
-		return <CompactObjectveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+		return (
+			<CompactObjectveCard
+				data={data}
+				{...this.props}
+				userDetail={this.props.userDetail}
+				handleDeleteOkr={this.props.handleDeleteOkr}
+			/>
+		);
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -148,14 +162,12 @@ export default class CompactViewOKRMap extends SampleBase {
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
 										tooltipText: 'Reset',
@@ -202,7 +214,7 @@ export default class CompactViewOKRMap extends SampleBase {
 									enableAnimation: true,
 									type: 'ComplexHierarchicalTree',
 									// type: 'HierarchicalTree',
-									orientation: 'LeftToRight',
+									orientation: 'RightToLeft',
 									// orientation: 'TopToBottom',
 									horizontalSpacing: 200,
 									verticalSpacing: 30,
@@ -257,12 +269,12 @@ function nodeDefaults(obj, diagram) {
 		shape: '',
 		fill: 'white',
 		fillOpacity: 0.1,
-		offset: { x: 0.5, y: 1.01 },
+		offset: { x: 0.27, y: 1.01 },
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.5, y: 1.01 };
+	obj.collapseIcon.offset = { x: 0.27, y: 1.01 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;

@@ -11,6 +11,8 @@ import {
 	deleteObjective,
 	deleteContributor,
 	getOkrMasterData,
+	acceptKr,
+	getDashboardDetail,
 } from '../../action/myGoal';
 import {
 	requestOneToOnePersonalFeedback,
@@ -34,6 +36,12 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
+
+		listOkrPending: state.okrReducer.listOkrPending,
+		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrSuccess: state.okrReducer.listOkrSuccess,
+		listOkrError: state.okrReducer.listOkrError,
+
 		// new reducer state for okr master data
 		okrMasterData: state.okrReducer.okrMasterData,
 		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
@@ -72,6 +80,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			updatePrevRoute,
 			getOkrMasterData,
+			acceptKr,
+			getDashboardDetail,
 		},
 		dispatch
 	);
