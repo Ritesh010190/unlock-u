@@ -440,8 +440,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 						/>
 					</Box>
-
-					</form>
+				</form>
 			</Box>
 		</Box>
 	);
