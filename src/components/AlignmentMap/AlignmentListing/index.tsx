@@ -34,10 +34,14 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					</Box>
 				) : tabFilter === 'ultracompact' ? (
 					<Box className='ultraCompact-tab'>Ultra Compact</Box>
-				) : tabFilter === 'peopleView' ? (
-					<Box className='ultraCompact-tab'>
+				) : tabFilter === 'peoplerelaxed' ? (
+					<Box className='people-relexed-tab'>
 						<PeopleMap {...props} />
 					</Box>
+				) : tabFilter === 'peoplecompact' ? (
+					<Box className='people-compact-tab'>people compact view</Box>
+				) : tabFilter === 'peopleultracompact' ? (
+					<Box className='people-ultracompact-tab'>people ultra compact view</Box>
 				) : (
 					<></>
 				)}

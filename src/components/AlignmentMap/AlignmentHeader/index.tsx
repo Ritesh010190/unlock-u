@@ -41,6 +41,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<String>('relaxed');
+	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -403,6 +404,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						handleTabChange={handleTabChange}
 						setTabFilter={setTabFilter}
 						tabFilter={tabFilter}
+						setTabButtonFilter={setTabButtonFilter}
+						tabButtonFilter={tabButtonFilter}
 					/>
 					{
 						<AlignmentListing
