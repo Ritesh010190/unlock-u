@@ -167,7 +167,7 @@ export default class TeamsOkr extends Component {
 				</AccordionComponent>
 			);
 		} else {
-			return <UserInfo userInfo={data}  chartProps={this.props} />;
+			return <UserInfo userInfo={data} chartProps={this.props} />;
 		}
 	};
 
@@ -493,7 +493,7 @@ export const UserInfo = (props) => {
 			<div className='MuiListItemAvatar-root'>
 				{kr && kr.imagePath ? (
 					<div className='MuiAvatar-root MuiAvatar-circle avatar-default'>
-						<img alt={`${kr.fullname}`} src={kr.imagePath} className='MuiAvatar-img'/>
+						<img alt={`${kr.fullname}`} src={kr.imagePath} className='MuiAvatar-img' />
 					</div>
 				) : (
 					<div
@@ -512,15 +512,15 @@ export const UserInfo = (props) => {
 					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
 						{kr.fullname}
 					</span>
-					{ 
-						(props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent)) ?
-							<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
-								{kr.secondaryText}
-							</p> : 
+					{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+						<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
+							{kr.secondaryText}
+						</p>
+					) : (
 						''
-					}
+					)}
 				</div>
-				{(props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent)) ?
+				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
 					<p className='MuiTypography-root MuiTypography-body2'>
 						{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount != undefined && kr.teamCount != undefined ? (
@@ -530,11 +530,11 @@ export const UserInfo = (props) => {
 						)}
 						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
 					</p>
-					:
+				) : (
 					<p className='MuiTypography-root MuiTypography-body2'>
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</p>
-				}
+				)}
 			</div>
 		</div>
 	);

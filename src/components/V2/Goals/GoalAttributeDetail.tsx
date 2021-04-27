@@ -121,7 +121,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		} else {
 			setShowChips(false);
 			setSelectedTeams([]);
-			objectiveDetail.teamOkrRequests= [];
+			objectiveDetail.teamOkrRequests = [];
 		}
 	};
 
@@ -149,7 +149,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			children: [],
 			secondaryText: secondaryText,
 			imagePath: orgData.imagePath,
-			isParent: true
+			isParent: true,
 		};
 	};
 	const prepareTeamData = (data: any) => {

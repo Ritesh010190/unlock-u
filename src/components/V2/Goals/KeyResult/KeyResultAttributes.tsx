@@ -442,11 +442,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		);
 	};
 	const onHandleAddUserClick = (event: any) => {
-		if(objectiveDetail.goalTypeId === 2){
+		if (objectiveDetail.goalTypeId === 2) {
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
-		}else {
+		} else {
 			setShowTeamsOkr(true);
 			callTreeNodes();
 		}
@@ -721,7 +721,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					secondaryText: orgEmpData[jj].designation,
 					imagePath: orgEmpData[jj].imagePath,
 					canHaveForm: true,
-					isParent: false
+					isParent: false,
 				};
 				childrenData.push(childObj);
 				tCount++;
@@ -761,12 +761,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setTreeNodesData(completeOrgData);
 		}
 	};
-	const setDataUpdated = () => {
-		
-	}
-	const setIsSaveDisabled = () => {
-		
-	}
+	const setDataUpdated = () => {};
+	const setIsSaveDisabled = () => {};
 
 	return (
 		<Fragment>
