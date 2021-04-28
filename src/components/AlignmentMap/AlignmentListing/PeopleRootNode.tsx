@@ -4,7 +4,7 @@ import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
-export interface PeopleRootNodeProps { }
+export interface PeopleRootNodeProps {}
 
 const PeopleRootNode: React.FC<any> = (props: any) => {
 	const { data, currentUser, userDetail } = props;

@@ -7,7 +7,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 
-export interface PeopleCompactCardProps { }
+export interface PeopleCompactCardProps {}
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
 	const { currentUser, data } = props;

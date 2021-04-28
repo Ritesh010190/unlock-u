@@ -104,10 +104,10 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 							<AlignmentOkrListPopover
 								{...props}
 								data={data?.data}
-							//open={open}
-							//setOpen={setOpen}
-							//anchorEl={anchorEl}
-							//setAnchorEl={setAnchorEl}
+								//open={open}
+								//setOpen={setOpen}
+								//anchorEl={anchorEl}
+								//setAnchorEl={setAnchorEl}
 							/>
 						</Box>
 					</Box>
@@ -123,8 +123,8 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						contributorDetails={
 							okr.peopleViewContributors && okr.peopleViewContributors.length
 								? okr.peopleViewContributors.filter(
-									(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-								)
+										(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+								  )
 								: []
 						}
 						addButtonClassName='add-btn'
@@ -134,7 +134,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						loginUserAvatar={okr}
 						currentUser={currentUser}
 						contributorDetailsType={true}
-					//isOnHoverTrue={false}
+						//isOnHoverTrue={false}
 					/>
 				</Box>
 			</Box>

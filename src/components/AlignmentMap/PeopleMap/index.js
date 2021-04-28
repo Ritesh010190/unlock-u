@@ -77,7 +77,14 @@ export default class PeopleMap extends SampleBase {
 		if (data && data.data.actionLevel !== 0) {
 			// return <PeopleRootNode data={data} {...this.props} />;
 			// return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
-			return <PeopleRelaxedCard data={data} {...this.props} userDetail={this.props.userDetail} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			return (
+				<PeopleRelaxedCard
+					data={data}
+					{...this.props}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+				/>
+			);
 			// return <PeopleCompactCard data={data} {...this.props} userDetail={this.props.userDetail} />;
 		}
 		return <PeopleRootNode data={data} {...this.props} />;

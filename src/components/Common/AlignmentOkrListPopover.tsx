@@ -92,7 +92,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 						</AccordionSummary>
 						<AccordionDetails>
 							<MenuList className='alignment-okr-list'>
-							{/* {data.peopleViewObjectives && 
+								{/* {data.peopleViewObjectives && 
 									data.peopleViewObjectives.length > 0 &&
 									data.peopleViewObjectives.map((item, index) => (
 										
