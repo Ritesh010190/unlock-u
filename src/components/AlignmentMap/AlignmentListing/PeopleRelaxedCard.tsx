@@ -70,7 +70,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 							<Box className='progressChart'>
 								<CircularProgress percentage={data?.data.score} />
 							</Box>
-							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+							{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} /> */}
 						</Box>
 					</Box>
 					<Box className='card-toggle'>

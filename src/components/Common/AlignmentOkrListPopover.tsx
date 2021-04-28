@@ -51,7 +51,10 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 													<Typography variant='h4'>{item.name}</Typography>
 												</Box>
 												<Box className='okr-cycle-info'>
-													<OKRButton className={'button-blue-kr'} icon={<RightArrowIcon />} text={`key Results`} />
+													{item?.peopleViewKeyResults && item?.peopleViewKeyResults.length > 0 && (
+														<></>
+														// <OKRButton className={'button-blue-kr'} icon={<RightArrowIcon />} text={`key Results`} />
+													)}
 													<Typography variant='body2'>
 														{getMonthDate(item?.dueDate)}, Cycle: {item.cycle}
 													</Typography>
@@ -60,7 +63,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 											<Box className='alignment-okr-right'>
 												<Fragment>
 													<Typography variant='body2'>{item.score}%</Typography>
-													<Typography variant='body2'>Last Updated Time</Typography>
+													<Typography variant='body2'>{item?.objectiveLastUpdatedTime}</Typography>
 												</Fragment>
 											</Box>
 										</MenuItem>
