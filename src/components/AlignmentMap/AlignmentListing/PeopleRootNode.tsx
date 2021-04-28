@@ -4,10 +4,11 @@ import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
-export interface PeopleRootNodeProps {}
+export interface PeopleRootNodeProps { }
 
 const PeopleRootNode: React.FC<any> = (props: any) => {
-	const { okr, currentUser, userDetail } = props;
+	const { data, currentUser, userDetail } = props;
+	const okr = data.data;
 	// console.log("Peopleroot========", props)
 	return (
 		<React.Fragment>
@@ -18,20 +19,21 @@ const PeopleRootNode: React.FC<any> = (props: any) => {
 				<IconButton className='connect-icon connect-icon-arrow'>
 					<RightArrowIcon />
 				</IconButton>
-				{/* <UserAvatarGroup
+				<UserAvatarGroup
 					//contributorDetails={[{ ...expandContributor }]}
 					avatarClassName=''
 					isButtonVisible={false}
 					isButtonDisable={true}
 					contributorDetails={userDetail}
 					avatarGroupClassName='contributor-user-avatar'
-				/> */}
-				<Avatar
-					key={`user-icon`}
-					// alt={`${item.firstName} ${item.lastName}`}
-					src={props.data?.data.image || ''}
-				></Avatar>
-				{/* <img src={props.data?.data.image} /> */}
+					loginUserAvatar={
+						okr.okrViewContributors && okr.okrViewContributors.length
+							? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+								? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+								: okr
+							: okr
+					}
+				/>
 			</Box>
 		</React.Fragment>
 	);

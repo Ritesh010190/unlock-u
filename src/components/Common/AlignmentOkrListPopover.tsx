@@ -32,7 +32,7 @@ interface ContributorDetailsProps {
 }
 
 export const AlignmentOkrListPopover: React.FC<any> = (props) => {
-	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser } = props;
+	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser, data } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -68,7 +68,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
 											<Typography variant='h4'>
-												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+												TOP Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
 											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>
@@ -92,11 +92,17 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 						</AccordionSummary>
 						<AccordionDetails>
 							<MenuList className='alignment-okr-list'>
+							{/* {data.peopleViewObjectives && 
+									data.peopleViewObjectives.length > 0 &&
+									data.peopleViewObjectives.map((item, index) => (
+										
+									))
+								} */}
 								<MenuItem>
 									<Box className='alignment-okr-left'>
 										<Box className='okr-title'>
 											<Typography variant='h4'>
-												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+												BOttom Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
 											</Typography>
 										</Box>
 										<Box className='okr-cycle-info'>

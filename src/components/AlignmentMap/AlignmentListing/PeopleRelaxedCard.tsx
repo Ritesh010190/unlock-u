@@ -28,7 +28,8 @@ export interface PeopleRelaxedCardProps {
 }
 
 const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
-	const { okr, currentUser, isOnHoverTrue = true } = props;
+	const { currentUser, data, isOnHoverTrue = true } = props;
+	const okr = data.data;
 	const [anchorEl, setAnchorEl] = React.useState<any>(null);
 	const [open, setOpen] = React.useState<boolean>(false);
 
@@ -67,38 +68,46 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								isButtonVisible={false}
 								isButtonDisable={true}
 								avatarGroupClassName='contributor-user-avatar'
+								loginUserAvatar={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											: okr
+										: okr
+								}
 							/>
 
 							<Box className='contributor-people-info'>
-								<Typography variant='h4'>Manuel Höferlin</Typography>
-								<Typography variant='body2'>Enterprise Sales Representative</Typography>
+								<Typography variant='h4'>{`${data?.data.firstName} ${data?.data.lastName}`}</Typography>
+								<Typography variant='body2'>{data?.data.designation}</Typography>
 							</Box>
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={25} />
+								<CircularProgress percentage={data?.data.score} />
 							</Box>
 							<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<Typography variant='body2'>Manuel, Hellen & you are connected through</Typography>
+						<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
 						<Box className='alignment-okrlist-hover'>
 							<List className='card-key-result'>
 								<ListItem>
-									<Typography variant='body2'>{isOnHoverTrue ? 'true' : 'false'} 1 Objective</Typography>
+									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
 								</ListItem>
 								<ListItem>
-									<Typography variant='body2'>2 Key Result</Typography>
+									<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
 								</ListItem>
 							</List>
 
 							<AlignmentOkrListPopover
 								{...props}
-								//open={open}
-								//setOpen={setOpen}
-								//anchorEl={anchorEl}
-								//setAnchorEl={setAnchorEl}
+								data={data?.data}
+							//open={open}
+							//setOpen={setOpen}
+							//anchorEl={anchorEl}
+							//setAnchorEl={setAnchorEl}
 							/>
 						</Box>
 					</Box>
@@ -106,18 +115,18 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 				<Box className='people-card-tag'>
 					<Box className='people-tag'>
 						<Typography variant='body2' className='tags-one-txt'>
-							Recruitment
+							{data?.data.teamName}
 						</Typography>
 					</Box>
 					<UserAvatarGroup
 						{...props}
-						//contributorDetails={
-						//	okr.okrViewContributors && okr.okrViewContributors.length
-						//	? okr.okrViewContributors.filter(
-						//			(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-						//	  )
-						//	: []
-						//}
+						contributorDetails={
+							okr.peopleViewContributors && okr.peopleViewContributors.length
+								? okr.peopleViewContributors.filter(
+									(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+								)
+								: []
+						}
 						addButtonClassName='add-btn'
 						avatarClassName=''
 						isButtonVisible={false}
@@ -125,7 +134,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						loginUserAvatar={okr}
 						currentUser={currentUser}
 						contributorDetailsType={true}
-						//isOnHoverTrue={false}
+					//isOnHoverTrue={false}
 					/>
 				</Box>
 			</Box>

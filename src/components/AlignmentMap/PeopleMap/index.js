@@ -77,8 +77,8 @@ export default class PeopleMap extends SampleBase {
 		if (data && data.data.actionLevel !== 0) {
 			// return <PeopleRootNode data={data} {...this.props} />;
 			// return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
-			// return <PeopleRelaxedCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
-			return <PeopleCompactCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			return <PeopleRelaxedCard data={data} {...this.props} userDetail={this.props.userDetail} handleDeleteOkr={this.props.handleDeleteOkr} />;
+			// return <PeopleCompactCard data={data} {...this.props} userDetail={this.props.userDetail} />;
 		}
 		return <PeopleRootNode data={data} {...this.props} />;
 		// return <ObjectiveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
@@ -217,7 +217,7 @@ export default class PeopleMap extends SampleBase {
 									orientation: 'RightToLeft',
 									// orientation: 'TopToBottom',
 									horizontalSpacing: 200,
-									verticalSpacing: 150,
+									verticalSpacing: 130,
 									arrangement: ChildArrangement.Linear,
 									// arrangement: ChildArrangement.NonLinear,
 									getLayoutInfo: (node, options) => {
@@ -285,17 +285,17 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
 	obj.height = 180;
-	obj.offsetX = 500;
+	obj.offsetX = 100;
 	obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
-	if (obj.data && obj.data.objectiveType === 1) {
-		obj.width = 130;
-		obj.height = 100;
-		obj.offsetX = 800;
+	if (obj.data && obj.data.actionLevel !== 1) {
+		obj.width = 118;
+		obj.height = 118;
+		// obj.offsetX = 100;
 	}
 	obj.pivot = { x: 1, y: 1 };
 	obj.click = () => {

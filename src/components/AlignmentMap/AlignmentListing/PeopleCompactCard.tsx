@@ -7,11 +7,11 @@ import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 
-export interface PeopleCompactCardProps {}
+export interface PeopleCompactCardProps { }
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
-	const { okr, currentUser, data } = props;
-	console.log(props);
+	const { currentUser, data } = props;
+	const okr = data.data;
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-compact-view'>
@@ -31,6 +31,13 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 								isButtonVisible={false}
 								isButtonDisable={true}
 								avatarGroupClassName='contributor-user-avatar'
+								loginUserAvatar={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											: okr
+										: okr
+								}
 							/>
 							<Box className='contributor-people-info'>
 								<Typography variant='h4'>{`${data?.data.firstName} ${data?.data.lastName}`}</Typography>
