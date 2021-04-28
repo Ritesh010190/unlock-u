@@ -49,7 +49,7 @@ export default class TeamsKr extends Component {
 		};
 		let treeObj;
 	}
-	componentDidMount() { }
+	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
 		if (this.props.selectedTeams !== this.state.s1) {
 			if (this.props.selectedTeams.length > 0) {
@@ -75,7 +75,7 @@ export default class TeamsKr extends Component {
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
-		console.log(args.event.target.classList, nodeData)
+		console.log(args.event.target.classList, nodeData);
 		if (!args.event.target.classList.contains('e-ripple')) {
 			if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-check')) {
 				if (nodeData[0].canHaveForm && nodeDetails.isChecked == 'true') {
@@ -107,7 +107,7 @@ export default class TeamsKr extends Component {
 			this.state.treeKrData[NodeId][field] = value;
 		}
 		console.log(this.state.treeKrData);
-	}
+	};
 
 	nodeTemplate = (data) => {
 		if (data.canHaveForm) {
@@ -211,7 +211,10 @@ export default class TeamsKr extends Component {
 									</div>
 									{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
 										<Box>
-											<div className='k-widget k-treeview kr-tree contributor-details-list teams-list' id='custom-scroll'>
+											<div
+												className='k-widget k-treeview kr-tree contributor-details-list teams-list'
+												id='custom-scroll'
+											>
 												<TreeViewComponent
 													ref={(treeview) => {
 														this.treeObj = treeview;
@@ -387,21 +390,21 @@ export default class TeamsKr extends Component {
 }
 
 export const PageFormSection = (props) => {
-
 	const valueChanged = (value, field, type) => {
 		props.valueChanged(props.data.id.toString(), field, type, value);
-	}
+	};
 	console.log(props);
 	return (
 		<div className='team-expanded-form disp-none'>
-			{ props.data.isParent == true ?
+			{props.data.isParent == true ? (
 				<UserAvatarGroup
 					contributorDetails={props.data.children}
 					avatarClassName='contributor-people-img'
 					avatarGroupClassName='contributor-user-avatar'
 				/>
-				: ''
-			}
+			) : (
+				''
+			)}
 			<Box className='assign-target-title'>
 				<Typography>Assign a Target</Typography>
 			</Box>
@@ -416,7 +419,7 @@ export const PageFormSection = (props) => {
 					disableToolbar={false}
 					module='key-attribute'
 					handleDateChange={(date) => {
-						valueChanged(date, 'krStartDate', 'date')
+						valueChanged(date, 'krStartDate', 'date');
 					}}
 				/>
 				<DatePicker
@@ -428,32 +431,36 @@ export const PageFormSection = (props) => {
 					disableToolbar={false}
 					value={props.treeKrData['krDueDate'] ? props.treeKrData['krDueDate'] : ''}
 					handleDateChange={(date) => {
-						valueChanged(date, 'krDueDate', 'date')
+						valueChanged(date, 'krDueDate', 'date');
 					}}
 				/>
 			</Box>
 			<Box className='kr-metrics-fileds'>
 				<Box display='flex'>
-				<TextField
-					className='current-value'
-					label={'Current'}
-					placeholder={'Current'}
-					defaultValue={props.treeKrData['currentValue'] ? props.treeKrData['currentValue'] : ''}
-					fullWidth
-					onChange={(e) => { valueChanged(e.target.value, 'currentValue', 'text') }}
-				/>
-				<Box className='matrics-field-seprator' component='span'>
-					{'/'}
+					<TextField
+						className='current-value'
+						label={'Current'}
+						placeholder={'Current'}
+						defaultValue={props.treeKrData['currentValue'] ? props.treeKrData['currentValue'] : ''}
+						fullWidth
+						onChange={(e) => {
+							valueChanged(e.target.value, 'currentValue', 'text');
+						}}
+					/>
+					<Box className='matrics-field-seprator' component='span'>
+						{'/'}
+					</Box>
+					<TextField
+						className='target-value'
+						label={'Target'}
+						placeholder={'Target'}
+						defaultValue={props.treeKrData['targetValue'] ? props.treeKrData['targetValue'] : ''}
+						fullWidth
+						onChange={(e) => {
+							valueChanged(e.target.value, 'targetValue', 'text');
+						}}
+					/>
 				</Box>
-				<TextField
-					className='target-value'
-					label={'Target'}
-					placeholder={'Target'}
-					defaultValue={props.treeKrData['targetValue'] ? props.treeKrData['targetValue'] : ''}
-					fullWidth
-					onChange={(e) => { valueChanged(e.target.value, 'targetValue', 'text') }}
-				/>
-			</Box>
 			</Box>
 		</div>
 	);
