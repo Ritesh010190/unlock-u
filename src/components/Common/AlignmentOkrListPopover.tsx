@@ -76,7 +76,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 												className={'button-blue-kr'}
 												icon={<RightArrowIcon />}
 												text={`key Results`}
-											//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+												//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											/>
 											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 										</Box>
@@ -98,9 +98,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 										<MenuItem key={index}>
 											<Box className='alignment-okr-left'>
 												<Box className='okr-title'>
-													<Typography variant='h4'>
-														{item.name}
-													</Typography>
+													<Typography variant='h4'>{item.name}</Typography>
 												</Box>
 												<Box className='okr-cycle-info'>
 													<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
@@ -114,9 +112,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 												</React.Fragment>
 											</Box>
 										</MenuItem>
-									))
-								}
-
+									))}
 							</MenuList>
 						</AccordionDetails>
 					</Accordion>
@@ -135,7 +131,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 												className={'button-blue-kr'}
 												icon={<RightArrowIcon />}
 												text={`key Results`}
-											//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+												//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											/>
 											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 										</Box>
@@ -157,9 +153,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 										<MenuItem>
 											<Box className='alignment-okr-left'>
 												<Box className='okr-title'>
-													<Typography variant='h4'>
-														{item.name}
-											</Typography>
+													<Typography variant='h4'>{item.name}</Typography>
 												</Box>
 												<Box className='okr-cycle-info'>
 													<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
