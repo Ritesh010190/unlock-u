@@ -19,7 +19,7 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 // import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData } from './localData';
+import { localBindData } from './peopleviewData';
 // import FullCard from './FullCard';
 // import StandaloneCard from './StandaloneCard';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
@@ -47,6 +47,7 @@ export default class PeopleMap extends SampleBase {
 			dHeight: '200px',
 		};
 		template = this.diagramTemplate;
+		console.log('99999999999', localBindData);
 	}
 
 	componentDidMount() {
@@ -123,19 +124,16 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	render() {
-		const { peopleResult } = this.props;
+		// const { peopleResult } = this.props;
 		// console.log(this.props);
 		//const { t } = useTranslation();
 		// let alignmentData = [];
-		let peopleData = [];
+		/* let peopleData = [];
 		if (peopleResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
@@ -150,12 +148,12 @@ export default class PeopleMap extends SampleBase {
 					}
 					return item;
 				});
-		}
+		} */
 
 		return (
 			<div className='control-pane diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
-				{/* <h2>TEST</h2> */}
+				<h2>TEST</h2>
 				<div className='control-panel'>
 					<div className='control-section'>
 						<div className='content-wrapper' style={{ width: '50%' }}>
@@ -190,7 +188,7 @@ export default class PeopleMap extends SampleBase {
 					<div className='content-wrapper flex'>
 						<div className='first-comp'>
 							<DiagramComponent
-								id='diagram'
+								id='diagram1'
 								ref={(diagram) => (diagramInstance = diagram)}
 								width={'100%'}
 								height={'1500px'}
@@ -201,8 +199,8 @@ export default class PeopleMap extends SampleBase {
 								dataSourceSettings={{
 									id: 'employeeUniqueId',
 									parentId: 'parent',
-									// dataSource: new DataManager(localBindData),
-									dataSource: new DataManager(peopleData),
+									dataSource: new DataManager(localBindData),
+									// dataSource: new DataManager(peopleData),
 									doBinding: (nodeModel, data, diagram) => {
 										nodeModel.nodeTemplate = template.bind(data);
 										nodeModel.template = template;
@@ -218,11 +216,10 @@ export default class PeopleMap extends SampleBase {
 								layout={{
 									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
 									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-									enableAnimation: true,
+									// enableAnimation: true,
 									type: 'ComplexHierarchicalTree',
-									// type: 'HierarchicalTree',
-									orientation: 'RightToLeft',
-									// orientation: 'TopToBottom',
+									// orientation: 'RightToLeft',
+									orientation: 'LeftToRight',
 									horizontalSpacing: 200,
 									verticalSpacing: 130,
 									arrangement: ChildArrangement.Linear,
@@ -291,23 +288,14 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
-	obj.height = 480;
+	obj.height = 180;
 	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveType === 1) {
-	// 	obj.offsetY = obj.data.index * 120;
-	// } else {
-	// 	obj.offsetY = obj.data.index * 250;
-	// }
-	if (obj.data && obj.data.actionLevel !== 1) {
+	// obj.offsetY = obj.data.index * 300;
+	if (obj.data && obj.data.actionLevel === 0) {
 		obj.width = 120;
 		obj.height = 120;
-		obj.offsetX = 120;
+		// obj.offsetX = 120;
 	}
-	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
 	obj.isExpanded = true;
 	return obj;
 }
