@@ -67,7 +67,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				anchorEl={anchorEl}
 				placement={poperPlacement || 'bottom-end'}
 				transition
-				container={anchorEl}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
