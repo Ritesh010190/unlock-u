@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import TeamsOkr from '../../../V2/Goals/TeamsOkr';
+import TeamsKr from '../../../V2/Goals/TeamsKr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -695,14 +695,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			tCount++;
 			let teamObj = {
 				id: orgData.organisationId,
-				fullname: orgData.organisationName,
-				//teamCount: orgData.teamCount,
+				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
 				canHaveForm: true,
 				children: [
 					{
 						id: '',
-						fullname: '',
+						fullName: '',
 					},
 				],
 				isParent: true,
@@ -713,11 +712,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			let childrenData = [];
 			for (let jj = 0; jj < orgEmpData?.length; jj++) {
 				let childObj = {
-					id: orgEmpData[jj].employeeId,
-					fullname: orgEmpData[jj].firstName + ' ' + orgEmpData[jj].lastName,
+					id: orgData.organisationId + '_' + orgEmpData[jj].employeeId,
+					employeeId: orgEmpData[jj].employeeId,
+					fullName: orgEmpData[jj].firstName + ' ' + orgEmpData[jj].lastName,
 					teamCount: orgEmpData[jj].teamCount,
 					membersCount: orgEmpData[jj].membersCount,
-					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
 					secondaryText: orgEmpData[jj].designation,
 					imagePath: orgEmpData[jj].imagePath,
 					canHaveForm: true,
@@ -730,7 +729,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			completeOrgData.push(teamObj);
 		}
 		let selVal: string[] = [];
-		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
+		/* for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
 				if (completeOrgData[bb].id == objectiveDetail.teamOkrRequests[aa].id) {
 					completeOrgData[bb].isChecked = true;
@@ -741,7 +740,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					}
 				}
 			}
-		}
+		} */
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -752,7 +751,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let filteredData: any = [];
 		if (searchString.target.value.length > 3) {
 			for (let kk = 0; kk < teamDetails.length; kk++) {
-				if (completeOrgData[kk].fullname.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
+				if (completeOrgData[kk].fullName.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
 					filteredData.push(completeOrgData[kk]);
 				}
 			}
@@ -1143,7 +1142,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										isButtonDisable={hideDefaultButton || isButtonDisable}
 									/>
 
-									<TeamsOkr
+									<TeamsKr
 										{...props}
 										setSelectedTeams={setSelectedTeams}
 										selectedTeams={selectedTeams}
@@ -1164,7 +1163,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										totalCount={totalCount}
 										t={t}
 										chartType={'kr'}
-									></TeamsOkr>
+									></TeamsKr>
 
 									{addContributorOpen ? (
 										<SearchUserPopover

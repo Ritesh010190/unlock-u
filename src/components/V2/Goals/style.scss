@@ -1669,3 +1669,33 @@
 	border-color: unset;
 	border: none;
 }
+.team-expanded-form {
+	.date-settings {
+		.MuiTextField-root {
+			padding-right: 2.5em;
+		}
+	}
+}
+.e-treeview .e-list-item.e-active > .e-text-content .e-list-text {
+	width: 100%;
+	
+}
+.team-expanded-form {
+	padding: 1em 4.25em 1.5em;
+	background: #e5f0ff;
+	.contributors {
+		margin-bottom: 1.25em;
+	}
+	.assign-target-title {
+		padding-bottom: 1em;
+		.MuiTypography-body1 {
+			color: $color1;
+		}
+	}
+	.kr-metrics-fileds {
+		max-width: 80%;
+		.matrics-field-seprator {
+			margin: 0 1em;
+		}
+	}
+}
