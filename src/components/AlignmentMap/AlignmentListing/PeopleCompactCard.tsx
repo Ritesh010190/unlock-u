@@ -6,6 +6,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
+import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
 
 export interface PeopleCompactCardProps {}
 
@@ -51,14 +52,18 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<List className='card-key-result'>
-							<ListItem>
-								<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
-							</ListItem>
-							<ListItem>
-								<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
-							</ListItem>
-						</List>
+						<Box className='alignment-okrlist-hover'>
+							<List className='card-key-result'>
+								<ListItem>
+									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
+								</ListItem>
+								<ListItem>
+									<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
+								</ListItem>
+							</List>
+
+							<AlignmentOkrListPopover {...props} data={data?.data} />
+						</Box>
 					</Box>
 				</Box>
 			</Box>
