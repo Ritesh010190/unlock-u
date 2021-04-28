@@ -34,7 +34,6 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 	const handleChange = (panel: any) => (event: any, newExpanded: any) => {
 		setExpanded(newExpanded ? panel : false);
 	};
-
 	return (
 		<Fragment>
 			<Box className='alignment-okr-popover'>
@@ -53,7 +52,11 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 												<Box className='okr-cycle-info'>
 													{item?.peopleViewKeyResults && item?.peopleViewKeyResults.length > 0 && (
 														//<></>
-														<OKRButton className={'button-blue-kr'} icon={<RightArrowIcon />} text={`key Results`} />
+														<OKRButton
+															className={'button-blue-kr'}
+															icon={<RightArrowIcon />}
+															text={`${item?.peopleViewKeyResults.length} key Results`}
+														/>
 													)}
 													<Typography variant='body2'>
 														{getMonthDate(item?.dueDate)}, Cycle: {item.cycle}
@@ -71,13 +74,13 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 								</AccordionSummary>
 								<AccordionDetails>
 									<MenuList className='alignment-okr-list'>
-										{item.peopleViewObjectives &&
-											item.peopleViewObjectives.length > 0 &&
-											item.peopleViewObjectives.map((kr: any, idx: any) => (
+										{item.peopleViewKeyResults &&
+											item.peopleViewKeyResults.length > 0 &&
+											item.peopleViewKeyResults.map((kr: any, idx: any) => (
 												<MenuItem key={index}>
 													<Box className='alignment-okr-left'>
 														<Box className='okr-title'>
-															<Typography variant='h4'>{kr.name}</Typography>
+															<Typography variant='h4'>{kr.krName}</Typography>
 														</Box>
 														<Box className='okr-cycle-info'>
 															<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
@@ -88,8 +91,8 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 													</Box>
 													<Box className='alignment-okr-right'>
 														<Fragment>
-															<Typography variant='body2'>{item.score}%</Typography>
-															<Typography variant='body2'>Last Updated Time</Typography>
+															<Typography variant='body2'>{kr.krScore}%</Typography>
+															<Typography variant='body2'>{kr?.krLastUpdatedTime}</Typography>
 														</Fragment>
 													</Box>
 												</MenuItem>
