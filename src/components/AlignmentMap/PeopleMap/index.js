@@ -1,6 +1,7 @@
 import React from 'react';
 import {
 	LayoutAnimation,
+	DiagramTools,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
