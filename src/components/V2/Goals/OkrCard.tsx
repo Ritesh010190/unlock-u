@@ -3,7 +3,6 @@ import {
 	Box,
 	ClickAwayListener,
 	Grow,
-	LinearProgress,
 	Link,
 	ListItemAvatar,
 	ListItemText,
@@ -116,7 +115,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
 			props.showLoader(true);
-			setTeamsOKRDetails(null);
+			// setTeamsOKRDetails(null);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					const { data } = response;
@@ -315,6 +314,12 @@ export const OkrCard: React.FC<any> = (props) => {
 															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
 														</MenuItem>
 													))}
+													<MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
+														<ListItemAvatar>
+															<Avatar></Avatar>
+														</ListItemAvatar>
+														<ListItemText primary={<Typography variant='h5'>View all Teams</Typography>} />
+													</MenuItem>
 												</MenuList>
 											</ClickAwayListener>
 										</Paper>
