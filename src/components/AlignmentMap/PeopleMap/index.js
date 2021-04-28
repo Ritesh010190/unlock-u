@@ -1,44 +1,25 @@
-import * as React from 'react';
+import React from 'react';
 import {
 	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
 	Inject,
-	DiagramTools,
 	ComplexHierarchicalTree,
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
 	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from '../RelaxedMap/sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
-// import { IconButton, DirectionalHint } from "office-ui-fabric-react";
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-// import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
 import { localBindData } from './peopleviewData';
-// import FullCard from './FullCard';
-// import StandaloneCard from './StandaloneCard';
-import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlignmentImage from '../../../images/alignment-bg.svg';
-import { useTranslation } from 'react-i18next';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
-import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
-import { getPeopleMapList } from '../../../action/alignment';
-
 let diagramInstance;
-// let hSpacing;
-// let vSpacing;
-// let orien;
-// let typ;
 let template;
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
@@ -76,8 +57,6 @@ export default class PeopleMap extends SampleBase {
 	diagramTemplate = (data) => {
 		console.log(data);
 		if (data && data.data.actionLevel !== 0) {
-			// return <PeopleRootNode data={data} {...this.props} />;
-			// return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
 			return (
 				<PeopleRelaxedCard
 					data={data}
@@ -86,10 +65,8 @@ export default class PeopleMap extends SampleBase {
 					handleDeleteOkr={this.props.handleDeleteOkr}
 				/>
 			);
-			// return <PeopleCompactCard data={data} {...this.props} userDetail={this.props.userDetail} />;
 		}
 		return <PeopleRootNode data={data} {...this.props} />;
-		// return <ObjectiveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -150,7 +127,6 @@ export default class PeopleMap extends SampleBase {
 		return (
 			<div className='control-pane diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
-				<h2>TEST</h2>
 				<div className='control-panel'>
 					<div className='control-section'>
 						<div className='content-wrapper' style={{ width: '50%' }}>

@@ -1,27 +1,12 @@
-import {
-	Accordion,
-	AccordionDetails,
-	AccordionSummary,
-	Box,
-	IconButton,
-	List,
-	ListItem,
-	MenuItem,
-	MenuList,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { IndividualSmallIcon, KebabIcon, LinkIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
-import OKRFlag from '../../../images/okrFlag.svg';
+import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../CircularProgress';
-import cardLink from '../../../images/cardLink.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
-//import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
 
 export interface PeopleRelaxedCardProps {
 	isOnHoverTrue?: Boolean;
@@ -63,7 +48,6 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 
 						<Box className='people-header-col1'>
 							<UserAvatarGroup
-								//contributorDetails={[{ ...expandContributor }]}
 								avatarClassName=''
 								isButtonVisible={false}
 								isButtonDisable={true}
@@ -101,14 +85,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								</ListItem>
 							</List>
 
-							<AlignmentOkrListPopover
-								{...props}
-								data={data?.data}
-								//open={open}
-								//setOpen={setOpen}
-								//anchorEl={anchorEl}
-								//setAnchorEl={setAnchorEl}
-							/>
+							<AlignmentOkrListPopover {...props} data={data?.data} />
 						</Box>
 					</Box>
 				</Box>
