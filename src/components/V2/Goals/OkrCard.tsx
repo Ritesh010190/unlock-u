@@ -1,0 +1,472 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import {
+	Box,
+	ClickAwayListener,
+	Grow,
+	LinearProgress,
+	Link,
+	ListItemAvatar,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	Slider,
+	Avatar,
+	Typography,
+} from '@material-ui/core';
+import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
+import { OKRButton } from '../../Common/OKRButton';
+import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { CancelIcon } from '../../../config/svg/Action';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../../../config/app-url';
+import { TeamsPopperMenu } from './TeamsPopperMenu';
+import AlertDialog from '../../Common/Dialog';
+import { OkrCardDetails } from './OkrCardDetails';
+
+export const OkrCard: React.FC<any> = (props) => {
+	const {
+		getMyTeamDetails,
+		userDetail,
+		currentCycleId,
+		year,
+		showApiMsgs,
+		t,
+		currentUser,
+		updateNudgeTeams,
+		getMyTeamOKRDetails,
+	} = props;
+	const [teamDetails, setTeamDetails] = useState<any>(null);
+	const [teamsOKR, setTeamsOKR] = useState<any>(null);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		details: { teamId: 0, teamName: '' },
+		actionType: '',
+	});
+	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
+
+	const handleToggle = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		setOpenTeamMenu(anchorEl ? false : true);
+	};
+
+	const handleClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setAnchorEl(null);
+		setOpenTeamMenu(false);
+	};
+
+	useEffect(() => {
+		getTeamDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	// useEffect(() => {
+	// 	console.log(props.okrType);
+	// 	if (props.okrType === 'team') {
+	// 		const teamDetails = localStorage.getItem('teamId');
+	// 		console.log(teamDetails);
+	// 		if (teamDetails) {
+	// 			getMyTeamOKR(JSON.parse(teamDetails));
+	// 		}
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [props.okrType]);
+
+	const getTeamDetails = () => {
+		props.showLoader(true);
+		localStorage.removeItem('teamId');
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
+			.then((response: any) => {
+				if (
+					response?.data &&
+					response?.data?.status === Enums.STATUS_SUCCESS &&
+					response?.data?.entityList &&
+					response?.data?.entityList.length > 0
+				) {
+					const { entityList } = response?.data;
+					setTeamDetails(entityList);
+				} else {
+					const { messageList } = response?.data;
+					if (messageList) {
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						showApiMsgs(messages, 'error');
+					}
+					setTeamDetails([]);
+				}
+				props.showLoader(false);
+			})
+			.catch((_error: any) => {
+				showApiMsgs('There is no Team OKR for the particular user.', 'error');
+				setTeamDetails([]);
+				props.showLoader(false);
+			});
+	};
+	const getMyTeamOKR = (teamDetails: any) => {
+		const { teamId } = teamDetails;
+		if (teamId) {
+			props.showLoader(true);
+			setTeamsOKRDetails(null);
+			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
+				.then((response: any) => {
+					const { data } = response;
+					setTeamsOKR(teamDetails);
+					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
+						setTeamsOKRDetails(data?.entity);
+					} else {
+						const { messageList, entity } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'error');
+						}
+						setTeamsOKRDetails(entity);
+					}
+					props.showLoader(false);
+				})
+				.catch((_error: any) => {
+					showApiMsgs('There is no Okr for the particular Team.', 'error');
+					props.showLoader(false);
+				});
+		}
+	};
+
+	const getCardColor = (progress: any) => {
+		let colorClass = 'grey';
+		if (progress) {
+			if (progress?.toLowerCase() === 'ffc200') {
+				colorClass = 'yellow';
+			} else if (progress?.toLowerCase() === 'ff2200') {
+				colorClass = 'red';
+			} else if (progress?.toLowerCase() === '60a917') {
+				colorClass = 'green';
+			}
+		}
+		return colorClass;
+	};
+	const redirectToPeoplePage = (event: any, team: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		const { employeeId } = userDetail;
+		if (employeeId !== team?.leaderDetails?.employeeId) {
+			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
+	const viewSelectedTeamsOkr = (event: any, selectedTeamDetails: any, teamName: string) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (teamName === 'All') {
+			// View All Teams
+			setTeamsOKR(null);
+			localStorage.removeItem('teamId');
+		} else {
+			// viewTeams OKR
+			getMyTeamOKR(selectedTeamDetails);
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
+		}
+	};
+	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
+		if (menuName === 'viewOKR') {
+			// viewTeams OKR
+			getMyTeamOKR(selectedTeamDetails);
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
+		} else if (menuName === 'nudgeTeam') {
+			setModalProps({
+				open: true,
+				type: 'nudgeTeam',
+				message: 'Are you sure want to nudge this team?',
+				module: 'nudgeTeam',
+				details: selectedTeamDetails,
+				actionType: type,
+			});
+		}
+	};
+	const handleCloseModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			const { teamId, teamName } = modalProps?.details;
+			const apiRequest = {
+				teamName: teamName || '',
+				teamId: teamId || 0,
+				cycle: currentCycleId || 0,
+				year: year || 0,
+			};
+			updateNudgeTeams(apiRequest)
+				.then((response: any) => {
+					if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'success');
+						}
+						if (modalProps?.actionType === 'teamsOKR') {
+							getMyTeamOKR(modalProps?.details);
+							localStorage.setItem('teamId', JSON.stringify(modalProps?.details));
+						} else {
+							getTeamDetails();
+						}
+					} else {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'error');
+						}
+					}
+				})
+				.catch((_error: any) => {
+					showApiMsgs(t('internalServerError'), 'error');
+				});
+		}
+		setModalProps({
+			open: false,
+			type: '',
+			message: '',
+			module: '',
+			details: { teamId: 0, teamName: '' },
+			actionType: '',
+		});
+	};
+	const getAttentionTeamsCount = () => {
+		const filterData =
+			teamDetails && teamDetails?.length > 0
+				? teamDetails.filter(
+						(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
+				  )
+				: 0;
+		return (filterData && filterData.length) || 0;
+	};
+
+	return (
+		<Fragment>
+			<Box className='okr-tabpanel-actions'>
+				<Box className='teams-filter'>
+					<Box className='teams-filter-btns'>
+						{teamDetails && teamDetails?.length > 0 && (
+							<OKRButton
+								className={`all-teams-btn ${teamsOKR ? '' : 'active'}`}
+								text='All'
+								handleClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}
+							/>
+						)}
+						{teamDetails && teamDetails?.length >= 2 ? (
+							[0, 1].map((team: any) => (
+								<OKRButton
+									key={teamDetails[team]?.teamId}
+									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+									text={teamDetails[team].teamName}
+									handleClick={(event: any) =>
+										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+									}
+								/>
+							))
+						) : (
+							<></>
+						)}
+					</Box>
+					{teamDetails && teamDetails?.length > 2 && (
+						<Fragment>
+							<Box className='teams-filter-dropdown'>
+								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+							</Box>
+							<Popper
+								className='popper-menu-list team-list-menu'
+								open={openTeamMenu}
+								anchorEl={anchorEl}
+								placement='bottom-start'
+								transition
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<Paper>
+											<ClickAwayListener onClickAway={handleClose}>
+												<MenuList id='menu-list-grow'>
+													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
+														<MenuItem
+															key={team?.teamId}
+															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
+														>
+															<ListItemAvatar>
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(),
+																		color: getRandomColor(),
+																	}}
+																	src={team?.teamLogo}
+																>
+																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																</Avatar>
+															</ListItemAvatar>
+															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+														</MenuItem>
+													))}
+												</MenuList>
+											</ClickAwayListener>
+										</Paper>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
+					)}
+				</Box>
+				<Box className='nudge-message-box'>
+					{teamsOKR ? (
+						<Box className='nudge-bar'>
+							<Typography variant='body2'>
+								{`No progress in last 7 days. Take the next few mins to update progress.`}
+							</Typography>
+						</Box>
+					) : (
+						teamDetails &&
+						teamDetails?.length > 0 && (
+							<Box className='nudge-bar'>
+								<Typography variant='body2'>
+									{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
+								</Typography>
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+							</Box>
+						)
+					)}
+				</Box>
+			</Box>
+			{teamsOKR ? (
+				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses ? (
+					<OkrCardDetails
+						{...props}
+						teamsOKRDetails={teamsOKRDetails}
+						teamsOKR={teamsOKR}
+						getCardColor={getCardColor}
+						getRandomBackgroundColor={getRandomBackgroundColor}
+						getRandomColor={getRandomColor}
+						userDetail={userDetail}
+						handleMenuAction={handleMenuAction}
+						getMyTeamOKR={getMyTeamOKR}
+					/>
+				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
+					<Box>No Teams Available</Box>
+				) : (
+					<Box></Box>
+				)
+			) : (
+				<Box className='okr-card-main'>
+					{teamDetails && teamDetails?.length > 0 ? (
+						teamDetails.map((team: any) => (
+							<Box
+								className='teams-card'
+								style={{ cursor: 'pointer' }}
+								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
+							>
+								<Box className='teams-card-top'>
+									<Box className='teams-info-details'>
+										<Avatar
+											style={{
+												backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+												color: team?.teamLogo ? 'transparent' : getRandomColor(),
+											}}
+											src={team?.teamLogo}
+										>
+											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+										</Avatar>
+										<Box className='team-info-text'>
+											<Typography variant='h4'>{team.teamName}</Typography>
+											<Typography variant='body2'>
+												{`Leader - `}
+												<Link
+													href='#'
+													onClick={(event: any) => {
+														event.preventDefault();
+														event.stopPropagation();
+														redirectToPeoplePage(event, team);
+													}}
+												>
+													{getFullName({
+														firstName: team?.leaderDetails?.firstName,
+														lastName: team?.leaderDetails?.lastName,
+													})}
+												</Link>
+											</Typography>
+										</Box>
+									</Box>
+									<Box className='teams-card-actions'>
+										<TeamsPopperMenu
+											team={team}
+											t={t}
+											currentUser={currentUser}
+											{...props}
+											handleMenuAction={handleMenuAction}
+											type={'teams'}
+										/>
+									</Box>
+								</Box>
+								<Box className='teams-card-bottom'>
+									<Box className='team-progress-text'>
+										{team?.keyCount && team?.keyCount > 0 && team?.teamScore === 0 ? (
+											<Typography variant='body2' className='progress-not-started'>
+												0% Progress in last 7 Days
+											</Typography>
+										) : team?.keyCount && team?.keyCount > 0 && team?.teamScore > 0 ? (
+											<Typography variant='body2' className='progress-started'>
+												{`${team?.teamScore || 0}% Progress in last 7 Days`}
+											</Typography>
+										) : (
+											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+										)}
+										{/* {team?.keyCount && team?.keyCount > 0 ? (
+											<Typography variant='body2' className={`progress-text ${getCardColor(team?.progressCode)}`}>
+												{`${team?.teamScore || 0}% Progress in last 7 Days`}
+											</Typography>
+										) : (
+											<Typography variant='body2' className='progress-text'>
+												{`OKRs not yet created`}
+											</Typography>
+										)} */}
+										<Typography variant='h2'>
+											{`${team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}%`}
+										</Typography>
+									</Box>
+									<Box className='team-progress-bar'>
+										<Slider
+											className={`linear-slider ${getCardColor(team?.progressCode)}`}
+											value={team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}
+											aria-label=''
+											valueLabelDisplay='off'
+											marks={false}
+											disabled
+										/>
+									</Box>
+								</Box>
+							</Box>
+						))
+					) : teamDetails && teamDetails.length === 0 ? (
+						<Box>No Teams Available</Box>
+					) : (
+						<Box></Box>
+					)}
+				</Box>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</Fragment>
+	);
+};

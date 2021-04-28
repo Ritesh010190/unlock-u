@@ -19,11 +19,13 @@ interface ContributorDetailsProps {
 	firstName?: String;
 	lastName?: String;
 	imagePath?: string;
+	image?: string;
 	fullName?: String;
 	designation?: String;
 	contributorsContribution?: String | Number;
 	updatedOn?: any;
 	isSource?: boolean;
+	userType?: String;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -83,11 +85,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
 										}
 									>
-										{loginUserAvatar.imagePath ? (
+										{loginUserAvatar.imagePath || loginUserAvatar.image ? (
 											<Avatar
 												className='avatar-default'
 												alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-												src={loginUserAvatar.imagePath}
+												src={loginUserAvatar.imagePath || loginUserAvatar.image}
 											/>
 										) : (
 											<Avatar className='avatar-default'>
@@ -131,11 +133,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												<ListItemAvatar
 													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
 												>
-													{item.imagePath ? (
+													{item.imagePath || item.image ? (
 														<Avatar
 															className='avatar-default'
 															alt={`${item.firstName} ${item.lastName}`}
-															src={item.imagePath}
+															src={item.imagePath || item.image}
 														/>
 													) : (
 														<Avatar className='avatar-default'>

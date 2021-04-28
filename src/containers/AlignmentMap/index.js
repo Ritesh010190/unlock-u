@@ -1,12 +1,96 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { AlignmentMap } from '../../components/AlignmentMap';
+import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-
+import { getAlignmentList, resetAlignment, getPeopleMapList } from '../../action/alignment';
+import { searchEmployee } from '../../action/search';
+import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
+import {
+	updateStatus,
+	getOkrStatusList,
+	deleteObjective,
+	deleteContributor,
+	getOkrMasterData,
+	acceptKr,
+	getDashboardDetail,
+	getKrDetail,
+	getOkrDetail,
+} from '../../action/myGoal';
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+} from '../../action/personalFeedback';
+import {
+	giveFeedback,
+	askFeedback,
+	resetFeedback,
+	requestOneToOneFeedback,
+	commentFeedback,
+} from '../../action/feedback';
 const mapStateToProps = (state) => {
-	return {};
+	return {
+		alignStatus: state.alignReducer.alignStatus,
+		alignResult: state.alignReducer.alignResult,
+		peopleResult: state.peopleReducer.peopleViewResult,
+		peopleStatus: state.peopleReducer.peopleViewStatus,
+
+		listOkrPending: state.okrReducer.listOkrPending,
+		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrSuccess: state.okrReducer.listOkrSuccess,
+		listOkrError: state.okrReducer.listOkrError,
+
+		// new reducer state for okr master data
+		okrMasterData: state.okrReducer.okrMasterData,
+		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+	};
 };
 
-const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			getAlignmentList,
+			getPeopleMapList,
+			resetAlignment,
+			updateStatus,
+			getOkrStatusList,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
+			deleteObjective,
+			deleteContributor,
+			giveFeedback,
+			askFeedback,
+			resetFeedback,
+			requestOneToOneFeedback,
+			commentFeedback,
+			searchEmployee,
+			updatePage,
+			getPreviousCycleDetails,
+			updateRoute,
+			updatePrevRoute,
+			getOkrMasterData,
+			acceptKr,
+			getDashboardDetail,
+			getKrDetail,
+			getOkrDetail,
+		},
+		dispatch
+	);
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(AlignmentMap));

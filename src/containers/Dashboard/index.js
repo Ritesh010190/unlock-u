@@ -36,6 +36,9 @@ import {
 	getKrDetail,
 	getOkrDetail,
 	getUserTeamsData,
+	getMyTeamDetails,
+	updateNudgeTeams,
+	getMyTeamOKRDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -45,7 +48,14 @@ import MyGoal from '../../components/MyGoal';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee } from '../../action/search';
-import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
+import {
+	updatePage,
+	getPreviousCycleDetails,
+	updateRoute,
+	updatePrevRoute,
+	showLoader,
+	updateGoalType,
+} from '../../action/common';
 import {
 	giveFeedback,
 	askFeedback,
@@ -102,6 +112,7 @@ const mapStateToProps = (state) => {
 		// new reducer state for okr master data
 		okrMasterData: state.okrReducer.okrMasterData,
 		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
+		okrType: state.commonReducer.okrType,
 	};
 };
 
@@ -161,6 +172,11 @@ const mapDispatchToProps = (dispatch) =>
 			getKrDetail,
 			getOkrDetail,
 			getUserTeamsData,
+			getMyTeamDetails,
+			updateNudgeTeams,
+			getMyTeamOKRDetails,
+			showLoader,
+			updateGoalType,
 		},
 		dispatch
 	);

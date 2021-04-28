@@ -1,4 +1,5 @@
 @import '../../../styles/globalVariable.scss';
+
 .my-goals-area {
 	.my-goals-title {
 		padding-bottom: 1.5em;
@@ -336,8 +337,9 @@
 						@include flex;
 						align-items: center;
 						justify-content: space-between;
-						padding-bottom: 1em;
+						margin-bottom: 1em;
 						.button-blue-text {
+							text-decoration: none;
 							margin-right: 0;
 							@include transition;
 							svg {
@@ -571,7 +573,7 @@
 	.MuiPaper-elevation1 {
 		ul {
 			li {
-				padding: 0.5em 1em !important;
+				padding: 0.532em 1em !important;
 				min-width: 120px !important;
 			}
 		}
@@ -1485,4 +1487,185 @@
 	.MuiBackdrop-root {
 		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 42.02%);
 	}
+}
+/*Tab Panel Actions CSS*/
+.okr-tabpanel-actions {
+	padding: 1.25em 0;
+	@include flex;
+	justify-content: space-between;
+	.teams-filter {
+		@include flex;
+		align-items: center;
+		.teams-filter-btns {
+			button {
+				margin-right: 0.5em;
+				padding: 0.33em 0.875em;
+				font-size: $textSize3;
+				font-weight: $fontWeightMed;
+				@include border-radius(6px);
+				@include transition;
+				&:hover {
+					box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+				}
+				&.all-teams-btn {
+					background: $backgroundColor1;
+					border: 1.4px solid $color2Light1;
+					&.active {
+						box-shadow: 5px 8px 24px rgba(98, 98, 98, 0.3);
+					}
+				}
+				&.team-btn {
+					color: #798819;
+					background: #e8e9a1;
+					border: 1.4px solid #e8e9a1;
+					&:last-child {
+						color: #df6321;
+						background: #fde1cd;
+						border: 1.4px solid #fde1cd;
+					}
+				}
+			}
+		}
+		.teams-filter-dropdown {
+			button {
+				width: 30px;
+				height: 30px;
+				@include border-radius(30px);
+			}
+		}
+	}
+	.nudge-message-box {
+		.nudge-bar {
+			padding: 0.325em;
+			@include flex;
+			align-items: center;
+			background: #fff1f0;
+			border: 1px solid #fda4a0;
+			color: $backgroundColor6;
+			@include border-radius(3px);
+			.MuiTypography-body2 {
+				color: $backgroundColor6;
+			}
+			.cancel-btn {
+				padding: 0;
+				margin-left: 0.25em;
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				svg {
+					width: 0.625em;
+					height: 0.625em;
+					path {
+						fill: $backgroundColor6;
+					}
+				}
+			}
+		}
+	}
+}
+.team-list-menu {
+	.MuiPaper-elevation1 {
+		ul {
+			li {
+				padding: 10px !important;
+			}
+		}
+	}
+	.MuiListItemAvatar-root {
+		min-width: auto;
+		.MuiAvatar-root {
+			margin-right: 5px;
+			width: 24px;
+			height: 24px;
+			@include flex;
+			align-items: center;
+			justify-content: center;
+			font-size: $textSize4;
+			line-height: $lineHeightSmall2;
+			font-weight: $fontWeightBold;
+		}
+	}
+}
+
+.okr-card-inner {
+	width: 100%;
+	grid-template-columns: repeat(4, 1fr);
+	grid-column-gap: 1.875rem;
+	display: grid;
+	.okr-card-progress {
+		min-width: 150px;
+		position: relative;
+	}
+	.obj-progress .MuiLinearProgress-root {
+		height: 7px;
+	}
+	.bottom-div {
+		position: absolute;
+		width: 80%;
+		bottom: 8px;
+		.progress-main p:first-child {
+			flex: 1;
+			width: auto;
+		}
+	}
+}
+#loader {
+	color: #008cff;
+	height: 40px;
+	left: 45%;
+	position: absolute;
+	top: 45%;
+	width: 30%;
+}
+
+#treeparent {
+	display: block;
+	max-width: 350px;
+	max-height: 350px;
+	margin: auto;
+	overflow: auto;
+	border: 1px solid #dddddd;
+	border-radius: 3px;
+}
+
+.custom .e-list-item .e-fullrow {
+	height: 72px;
+}
+.custom .e-list-item .e-list-text {
+	line-height: normal;
+}
+.eimage {
+	float: left;
+	padding: 11px 16px 11px 0;
+}
+.ename {
+	font-size: 16px;
+	padding: 14px 0 0;
+}
+.ejob {
+	font-size: 14px;
+	opacity: 0.87;
+}
+
+.e-accordion .e-acrdn-item .e-acrdn-header {
+	padding: 0;
+}
+.e-accordion .e-tgl-collapse-icon::before {
+	content: '';
+}
+.e-acrdn-header-content {
+	color: black;
+}
+.e-accordion,
+.e-accordion .e-active,
+.e-accordion .e-acrdn-item.e-selected.e-select.e-expand-state > .e-acrdn-header:focus,
+.e-accordion .e-acrdn-item.e-expand-state.e-select:not(.e-selected) > .e-acrdn-header:focus,
+.e-treeview .e-list-item.e-active > .e-fullrow,
+.e-accordion .e-acrdn-item.e-expand-state.e-select,
+.e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header,
+.e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header {
+	background: unset;
+	background-color: unset;
+	border-color: unset;
+	border: none;
 }

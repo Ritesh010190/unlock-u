@@ -10,6 +10,7 @@ const INITIAL_STATE = {
 	listMasterDataError: {},
 	listMasterDataResult: {},
 	showNotifier: false,
+	okrType: 'goal',
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -44,6 +45,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SHOW_HIDE_SNACKBAR:
 			return { ...state, showNotifier: action.payload };
+		case actionTypes.UPDATE_GOAT_TYPE:
+			return { ...state, okrType: action.payload };
 		default:
 			return { ...state };
 	}

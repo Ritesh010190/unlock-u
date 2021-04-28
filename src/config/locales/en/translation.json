@@ -34,7 +34,7 @@
 	"switchAdmin": "Switch to admin",
 	"logout": "Logout",
 
-	"myGoals": "My Objectives",
+	"myGoals": "My OKRs",
 	"goals": "OKRs",
 	"goalsMap": "OKR Map",
 	"peopleMap": "People Map",
@@ -279,6 +279,7 @@
 
 	"globalSearchNoRecord": "No record found!",
 	"noRecord": "No record found!",
+	"noTeamFound": "No teams found!",
 	"keyResults": "Keys Result(s)",
 	"noOkr": "Nothing to see! Now why don't you spend this time to progress your KRs?",
 	"allDone": "All done here!",
@@ -292,6 +293,7 @@
 	"objectiveRequired": "Please enter Objective Name",
 	"objectiveMaxLengthMsg": "Objective Name should be less than 250 characters",
 	"objectiveDescLabel": "Description",
+	"objectiveAddDescLabel": "Add Description",
 	"objectiveDescPlaceholder": "Add description and external links here...",
 	"objectiveCycleLabel": "Objective Cycle",
 	"atLeast1KrMsg": "You need to add at least 1 key result",
@@ -614,7 +616,7 @@
 	"deleteKeyResultConfirmation": "Are you sure you want to delete this Key Result",
 	"notYetAccepted": "Not yet accepted",
 	"startCurrentSameError": "Current and Target value is same",
-	"noMetricSelected" : "No Metric Selected",
+	"noMetricSelected": "No Metric Selected",
 	"goalDueDateUpdate": "As the edited objective due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
@@ -627,6 +629,12 @@
 	"booleanProgressUpdated": "Awesome! You progress bar would complete only when all your contributors achieve their OKRs too. They may appreciate you following up with them.",
 	"declinedUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in decline state. You can always update it directly from the contributor list and resend the updated OKR.",
 	"pendingUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in pending state. You can always update it directly from the contributor list and resend the updated OKR.",
+	"unSavedItemAlertMessage": "All the particulars of the current OKR will be automatically saved as draft in your home page. Would you want to discard this OKR?",
 	"createObjective" :"Create Objective",
-	"createAddAnother":"Create & Add Another"
+	"createAddAnother":"Create & Add Another",
+	"alignmentMap":"Alignment Map",
+	"viewOkr": "View OKRs",
+	"nudgeTeam": "Nudge Team",
+	"actionAlreadyTaken": "Action already taken",
+	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?"
 }

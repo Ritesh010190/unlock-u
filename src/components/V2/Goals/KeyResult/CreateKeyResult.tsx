@@ -49,6 +49,8 @@ interface CreateKeyResultProps {
 	goalFormError?: any;
 	fetchOkr: () => void;
 	setShowKr?: any;
+	autoSaveData?: any;
+	isAutoSaving?: any;
 	okrMasterData?: any;
 }
 
@@ -60,7 +62,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		t,
 		updateFormDetail,
 		deleteAddedKR,
-		addNewKR,
 		objectiveEndDate,
 		objectiveStartDate,
 		objectiveDetail,
@@ -68,6 +69,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setGoalDetail,
 		goalFormError,
 		setShowKr,
+		isAutoSaving,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -135,9 +137,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
 		updateFormDetail(keyData, 'keyDescription', value, false, {});
-		if (value.length >= defaultTypeChar) {
-			addNewKR(keyData);
-		}
+		// if (value.length >= defaultTypeChar) {
+		// 	addNewKR(keyData);
+		// }
 	};
 
 	const handleDrawerOpen = (event: any) => {
@@ -302,9 +304,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								placeholder={t('TypeKeyResultName')}
 								InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 								disabled={
-									!objectiveDetail?.objectiveName &&
-									objectiveDetail?.objectiveName?.length === 0 &&
-									!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')
+									(!objectiveDetail?.objectiveName &&
+										objectiveDetail?.objectiveName?.length === 0 &&
+										!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
+									(isAutoSaving && !keyData.isTyped) ||
+									objectiveDetail?.objectiveName?.trim() === ''
 								}
 							/>
 						</Box>
@@ -398,6 +402,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								icon={<SettingsIcon />}
 							/>
 							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
+							{keyData?.isTyped && isAutoSaving ? (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							) : (
+								keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+							)}
 						</Box>
 					) : (
 						<></>
