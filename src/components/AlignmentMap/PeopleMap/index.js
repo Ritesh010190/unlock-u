@@ -124,11 +124,8 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	render() {
-		// const { peopleResult } = this.props;
-		// console.log(this.props);
-		//const { t } = useTranslation();
-		// let alignmentData = [];
-		/* let peopleData = [];
+		const { peopleResult } = this.props;
+		let peopleData = [];
 		if (peopleResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -148,7 +145,7 @@ export default class PeopleMap extends SampleBase {
 					}
 					return item;
 				});
-		} */
+		}
 
 		return (
 			<div className='control-pane diagram-control-pane'>
@@ -199,8 +196,8 @@ export default class PeopleMap extends SampleBase {
 								dataSourceSettings={{
 									id: 'employeeUniqueId',
 									parentId: 'parent',
-									dataSource: new DataManager(localBindData),
-									// dataSource: new DataManager(peopleData),
+									// dataSource: new DataManager(localBindData),
+									dataSource: new DataManager(peopleData),
 									doBinding: (nodeModel, data, diagram) => {
 										nodeModel.nodeTemplate = template.bind(data);
 										nodeModel.template = template;
@@ -218,8 +215,8 @@ export default class PeopleMap extends SampleBase {
 									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
 									// enableAnimation: true,
 									type: 'ComplexHierarchicalTree',
-									// orientation: 'RightToLeft',
-									orientation: 'LeftToRight',
+									orientation: 'RightToLeft',
+									// orientation: 'LeftToRight',
 									horizontalSpacing: 200,
 									verticalSpacing: 130,
 									arrangement: ChildArrangement.Linear,

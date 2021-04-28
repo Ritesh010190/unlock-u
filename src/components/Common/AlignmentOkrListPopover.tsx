@@ -160,12 +160,6 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 													<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 												</Box>
 											</Box>
-											<Box className='alignment-okr-right'>
-												<React.Fragment>
-													<Typography variant='body2'>2%</Typography>
-													<Typography variant='body2'>2 days ago</Typography>
-												</React.Fragment>
-											</Box>
 										</MenuItem>
 									))}
 							</MenuList>
