@@ -76,7 +76,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 												className={'button-blue-kr'}
 												icon={<RightArrowIcon />}
 												text={`key Results`}
-												//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+											//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											/>
 											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 										</Box>
@@ -92,50 +92,31 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 						</AccordionSummary>
 						<AccordionDetails>
 							<MenuList className='alignment-okr-list'>
-								{/* {data.peopleViewObjectives && 
+								{data.peopleViewObjectives &&
 									data.peopleViewObjectives.length > 0 &&
-									data.peopleViewObjectives.map((item, index) => (
-										
+									data.peopleViewObjectives.map((item: any, index: any) => (
+										<MenuItem key={index}>
+											<Box className='alignment-okr-left'>
+												<Box className='okr-title'>
+													<Typography variant='h4'>
+														{item.name}
+													</Typography>
+												</Box>
+												<Box className='okr-cycle-info'>
+													<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+													<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
+												</Box>
+											</Box>
+											<Box className='alignment-okr-right'>
+												<React.Fragment>
+													<Typography variant='body2'>2%</Typography>
+													<Typography variant='body2'>2 days ago</Typography>
+												</React.Fragment>
+											</Box>
+										</MenuItem>
 									))
-								} */}
-								<MenuItem>
-									<Box className='alignment-okr-left'>
-										<Box className='okr-title'>
-											<Typography variant='h4'>
-												BOttom Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
-											</Typography>
-										</Box>
-										<Box className='okr-cycle-info'>
-											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
-										</Box>
-									</Box>
-									<Box className='alignment-okr-right'>
-										<React.Fragment>
-											<Typography variant='body2'>2%</Typography>
-											<Typography variant='body2'>2 days ago</Typography>
-										</React.Fragment>
-									</Box>
-								</MenuItem>
-								<MenuItem>
-									<Box className='alignment-okr-left'>
-										<Box className='okr-title'>
-											<Typography variant='h4'>
-												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
-											</Typography>
-										</Box>
-										<Box className='okr-cycle-info'>
-											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
-										</Box>
-									</Box>
-									<Box className='alignment-okr-right'>
-										<React.Fragment>
-											<Typography variant='body2'>2%</Typography>
-											<Typography variant='body2'>2 days ago</Typography>
-										</React.Fragment>
-									</Box>
-								</MenuItem>
+								}
+
 							</MenuList>
 						</AccordionDetails>
 					</Accordion>
@@ -154,7 +135,7 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 												className={'button-blue-kr'}
 												icon={<RightArrowIcon />}
 												text={`key Results`}
-												//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+											//handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											/>
 											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
 										</Box>
@@ -170,44 +151,29 @@ export const AlignmentOkrListPopover: React.FC<any> = (props) => {
 						</AccordionSummary>
 						<AccordionDetails>
 							<MenuList className='alignment-okr-list'>
-								<MenuItem>
-									<Box className='alignment-okr-left'>
-										<Box className='okr-title'>
-											<Typography variant='h4'>
-												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
+								{data.peopleViewObjectives &&
+									data.peopleViewObjectives.length > 0 &&
+									data.peopleViewObjectives.map((item: any, index: any) => (
+										<MenuItem>
+											<Box className='alignment-okr-left'>
+												<Box className='okr-title'>
+													<Typography variant='h4'>
+														{item.name}
 											</Typography>
-										</Box>
-										<Box className='okr-cycle-info'>
-											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
-										</Box>
-									</Box>
-									<Box className='alignment-okr-right'>
-										<React.Fragment>
-											<Typography variant='body2'>2%</Typography>
-											<Typography variant='body2'>2 days ago</Typography>
-										</React.Fragment>
-									</Box>
-								</MenuItem>
-								<MenuItem>
-									<Box className='alignment-okr-left'>
-										<Box className='okr-title'>
-											<Typography variant='h4'>
-												Achieve 9/10 rating on candidate experie Achieve 9/10 rating on candidate experie
-											</Typography>
-										</Box>
-										<Box className='okr-cycle-info'>
-											<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
-											<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
-										</Box>
-									</Box>
-									<Box className='alignment-okr-right'>
-										<React.Fragment>
-											<Typography variant='body2'>2%</Typography>
-											<Typography variant='body2'>2 days ago</Typography>
-										</React.Fragment>
-									</Box>
-								</MenuItem>
+												</Box>
+												<Box className='okr-cycle-info'>
+													<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+													<Typography variant='body2'>Mar 25, Cycle: Q1, 2021</Typography>
+												</Box>
+											</Box>
+											<Box className='alignment-okr-right'>
+												<React.Fragment>
+													<Typography variant='body2'>2%</Typography>
+													<Typography variant='body2'>2 days ago</Typography>
+												</React.Fragment>
+											</Box>
+										</MenuItem>
+									))}
 							</MenuList>
 						</AccordionDetails>
 					</Accordion>
