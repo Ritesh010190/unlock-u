@@ -246,12 +246,11 @@
 		#diagramcontent{
            @include custom-scrollbar;
 		}
-		#diagram_diagramPorts_svg{
-			
+		#diagram_diagramPorts_svg{			
 			rect{
 			   rx: 50px !important;
 			   ry: 50px !important;
-			   opacity: 0;
+			  opacity: 0;
 			}
 		 }
 		 .progressChart {
@@ -787,6 +786,10 @@
 				width:100px;
 				height:100px;
 				margin:0px;
+			}
+			.MuiAvatar-root{
+				margin:0px;
+				font-size: 1.5625em;
 			}
 		}
 	}

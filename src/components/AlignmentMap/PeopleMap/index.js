@@ -213,7 +213,7 @@ export default class PeopleMap extends SampleBase {
 									},
 								}}
 								//Disables all interactions except zoom/pan
-								tool={DiagramTools.ZoomPan}
+								//tool={DiagramTools.ZoomPan}
 								//Configures automatic layout
 								layout={{
 									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
@@ -291,8 +291,8 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
-	obj.height = 180;
-	obj.offsetX = 100;
+	obj.height = 480;
+	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
@@ -300,9 +300,9 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	if (obj.data && obj.data.actionLevel !== 1) {
-		obj.width = 118;
-		obj.height = 118;
-		// obj.offsetX = 100;
+		obj.width = 120;
+		obj.height = 120;
+		obj.offsetX = 120;
 	}
 	obj.pivot = { x: 1, y: 1 };
 	obj.click = () => {
