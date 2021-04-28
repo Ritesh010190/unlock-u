@@ -26,7 +26,6 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 
 						<Box className='people-header-col1'>
 							<UserAvatarGroup
-								//contributorDetails={[{ ...expandContributor }]}
 								avatarClassName=''
 								isButtonVisible={false}
 								isButtonDisable={true}

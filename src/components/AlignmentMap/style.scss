@@ -173,15 +173,12 @@
 			}
 		}			
 	}
-	.people-relexed-tab{
+	.people-relexed-tab,.people-compact-tab{
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
-				transform: translate(20px , 0px);
-			}	
-				
-			
-		}
-		
+				transform: translate(18px , 0px);
+			}			
+		}	
 	}
 	.diagram-control-pane{
 		margin:0 0px;
@@ -778,6 +775,9 @@
 		}
 		.card-toggle{
            margin-top:-15px;
+		}
+		.MuiIconButton-root.connect-icon{
+			top:47px;
 		}
 	}
 }

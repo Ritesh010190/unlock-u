@@ -4,6 +4,7 @@ import { getUserDetails } from '../../../config/utils';
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
+import CompactViewPeopleMap from '../CompactViewPeopleMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const { tabFilter, tabValue, handleDeleteOkr } = props;
@@ -40,7 +41,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						<PeopleMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 					</Box>
 				) : tabFilter === 'peoplecompact' ? (
-					<Box className='people-compact-tab'>people compact view</Box>
+					<Box className='people-compact-tab'>
+						<CompactViewPeopleMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+					</Box>
 				) : tabFilter === 'peopleultracompact' ? (
 					<Box className='people-ultracompact-tab'>people ultra compact view</Box>
 				) : (
