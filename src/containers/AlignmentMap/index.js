@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-import { getAlignmentList, resetAlignment } from '../../action/alignment';
+import { getAlignmentList, resetAlignment, getPeopleMapList } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
 import {
@@ -38,6 +38,8 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
+		peopleResult: state.peopleReducer.peopleViewResult,
+		peopleStatus: state.peopleReducer.peopleViewStatus,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
@@ -57,6 +59,7 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			getAlignmentList,
+			getPeopleMapList,
 			resetAlignment,
 			updateStatus,
 			getOkrStatusList,
