@@ -52,8 +52,8 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 												</Box>
 												<Box className='okr-cycle-info'>
 													{item?.peopleViewKeyResults && item?.peopleViewKeyResults.length > 0 && (
-														<></>
-														// <OKRButton className={'button-blue-kr'} icon={<RightArrowIcon />} text={`key Results`} />
+														//<></>
+														<OKRButton className={'button-blue-kr'} icon={<RightArrowIcon />} text={`key Results`} />
 													)}
 													<Typography variant='body2'>
 														{getMonthDate(item?.dueDate)}, Cycle: {item.cycle}
