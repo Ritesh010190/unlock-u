@@ -1719,10 +1719,13 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box className='okr-tab-panel'>
 				<OkrTabPanel value={tabValue} index={0}>
 					{props.listOkrResult &&
+						props.listOkrResult.myGoalOkrResponses &&
+						props.listOkrResult.myGoalOkrResponses.length > 0 &&
+						!currentUser && <Dashboard {...props} />}
+					{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 						<Fragment>
-							<Dashboard {...props} />
 							{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 							<DragDropContext onDragEnd={onDragEnd}>
 								<Droppable droppableId='list'>
