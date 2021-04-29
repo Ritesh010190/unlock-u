@@ -415,13 +415,13 @@ export const PageFormSection = (props) => {
 	const [endDate, setEndDate] = useState('');
 	const valueChanged = (value, field, type) => {
 		props.valueChanged(props.data.id.toString(), field, type, value);
-		if(field === 'krStartDate'){
+		if (field === 'krStartDate') {
 			setStartDate(formatDate(value));
 		}
-		if(field === 'krDueDate'){
+		if (field === 'krDueDate') {
 			setEndDate(formatDate(value));
 		}
-	}
+	};
 	return (
 		<div className='team-expanded-form disp-none'>
 			{props.data.isParent == true ? (
