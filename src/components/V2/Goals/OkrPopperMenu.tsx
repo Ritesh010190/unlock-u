@@ -34,6 +34,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		currentUser,
 		poperClassName,
 		poperPlacement,
+		peopleMap = false,
 	} = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
@@ -73,7 +74,21 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
+									{peopleMap && (
+										<MenuItem
+											onClick={() => {
+												setAnchorEl(null);
+												setOpenMenu(false);
+											}}
+										>
+											<ListItemIcon>
+												<RequestOneOnOneIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('viewOkr')} />
+										</MenuItem>
+									)}
 									{currentUser &&
+										!peopleMap &&
 										userDetail.employeeId !== currentUser.employeeId && [
 											<MenuItem
 												onClick={() => {
@@ -102,6 +117,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										]}
 									{!isLocked &&
 									!currentUser &&
+									!peopleMap &&
 									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
 										? [
 												<MenuItem
@@ -144,7 +160,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>,
 										  ]
-										: !currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+										: !currentUser && !peopleMap && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
@@ -210,6 +226,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												),
 										  ]
 										: !isLocked &&
+										  !peopleMap &&
 										  !currentUser && (
 												<MenuItem
 													key={'delete-all'}

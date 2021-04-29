@@ -52,8 +52,8 @@ export default class RelaxedMap extends SampleBase {
 		if (data.data && data.data.objectiveType === 2) {
 			return (
 				<StandaloneCard
-					data={data}
 					{...this.props}
+					data={data}
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
@@ -63,8 +63,8 @@ export default class RelaxedMap extends SampleBase {
 		}
 		return (
 			<ObjectiveCard
-				data={data}
 				{...this.props}
+				data={data}
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
 				setModalProps={this.props.setModalProps}

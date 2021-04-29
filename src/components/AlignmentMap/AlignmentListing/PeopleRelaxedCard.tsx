@@ -7,13 +7,14 @@ import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
+import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
 export interface PeopleRelaxedCardProps {
 	isOnHoverTrue?: Boolean;
 }
 
 const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
-	const { currentUser, data, isOnHoverTrue = true } = props;
+	const { currentUser, data, handleDeleteOkr, t } = props;
 	const okr = data.data;
 	const [anchorEl, setAnchorEl] = React.useState<any>(null);
 	const [open, setOpen] = React.useState<boolean>(false);
@@ -21,8 +22,6 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
-
-		console.log('hi');
 	};
 	const handleClose = () => {
 		setOpen(false);
@@ -68,9 +67,23 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={data?.data.score} />
+								<CircularProgress
+									percentage={data?.data.score}
+									score={data?.data.score}
+									dueDate={data?.data?.CycleEndDate}
+								/>
 							</Box>
-							<OKRButton className='kebab-icon hide-kebab-icon' icon={<KebabIcon />} />
+							<OkrPopperMenu
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								okr={okr}
+								type={1}
+								t={t}
+								currentUser={currentUser}
+								handleDeleteOkr={() => {}}
+								poperPlacement={'bottom-start'}
+								peopleMap={true}
+								{...props}
+							/>
 						</Box>
 					</Box>
 					<Box className='card-toggle'>

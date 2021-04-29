@@ -60,14 +60,16 @@ export default class PeopleMap extends SampleBase {
 		if (data && data.data.actionLevel !== 0) {
 			return (
 				<PeopleRelaxedCard
-					data={data}
 					{...this.props}
+					data={data}
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+					setModalProps={this.props.setModalProps}
 				/>
 			);
 		}
-		return <PeopleRootNode data={data} {...this.props} />;
+		return <PeopleRootNode {...this.props} data={data} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
