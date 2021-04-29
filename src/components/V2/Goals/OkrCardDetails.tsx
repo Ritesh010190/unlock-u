@@ -141,7 +141,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						</Box>
 						<Box className='team-progress-bar'>
 							<Slider
-								className={`linear-slider ${getCardColor(teamsOKR?.progressCode)}`}
+								className={`linear-slider ${getCardColor(teamsOKRDetails?.progressCode)}`}
 								value={
 									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
 								}
