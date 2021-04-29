@@ -55,7 +55,12 @@ export default class CompactViewPeopleMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log(data);
+		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
+		if (cardobject.length > 0) {
+			cardobject.forEach(function (value, index) {
+				value.style.zIndex = cardobject.length - index;
+			});
+		}
 		if (data && data.data.actionLevel !== 0) {
 			return (
 				<PeopleCompactCard

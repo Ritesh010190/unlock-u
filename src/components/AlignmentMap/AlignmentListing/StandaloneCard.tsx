@@ -89,6 +89,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								{...props}
 								currentUser={currentUser}
 								poperPlacement={'bottom-start'}
+								poperContainer={false}
 							/>
 						</Box>
 					</Box>
@@ -149,6 +150,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
+								poperContainer={false}
 							/>
 						</Box>
 

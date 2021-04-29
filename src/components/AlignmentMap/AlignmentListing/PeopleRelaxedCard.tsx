@@ -82,6 +82,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								handleDeleteOkr={() => {}}
 								poperPlacement={'bottom-start'}
 								peopleMap={true}
+								poperContainer={false}
 								{...props}
 							/>
 						</Box>
@@ -119,6 +120,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						showLoginUserAvatar={false}
 						currentUser={currentUser}
 						contributorDetailsType={true}
+						poperContainer={false}
 						//isOnHoverTrue={false}
 					/>
 				</Box>

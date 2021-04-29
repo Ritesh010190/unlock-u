@@ -186,6 +186,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								currentUser={currentUser}
 								handleDeleteOkr={handleDeleteOkr}
 								poperPlacement={'bottom-start'}
+								poperContainer={false}
 								{...props}
 							/>
 							{/* )} */}
@@ -230,6 +231,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								currentUser={currentUser}
 								contributorDetailsType={true}
 								isOnHoverVisible={true}
+								poperContainer={false}
 							/>
 						</Box>
 
@@ -299,6 +301,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											{...props}
 											currentUser={currentUser}
 											poperPlacement={'bottom-start'}
+											poperContainer={false}
 										/>
 									) : (
 										<OkrPopperMenu
@@ -311,6 +314,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											{...props}
 											currentUser={currentUser}
 											poperPlacement={'bottom-start'}
+											poperContainer={false}
 										/>
 									)}
 								</Box>

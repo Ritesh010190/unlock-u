@@ -29,6 +29,7 @@ interface UserAvatarGroupProps {
 	currentUser?: any;
 	contributorDetailsType?: boolean;
 	isOnHoverVisible?: Boolean;
+	poperContainer?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -44,6 +45,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		contributorDetailsType,
 		isOnHoverVisible = true,
 		showLoginUserAvatar = true,
+		poperContainer,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -120,6 +122,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						setAnchorEl={setAnchorEl}
 						contributorDetails={contributorDetails}
 						loginUserAvatar={loginUserAvatar}
+						poperContainer={poperContainer}
 					/>
 				)}
 			</Box>

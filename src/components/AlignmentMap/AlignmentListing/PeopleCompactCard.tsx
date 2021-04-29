@@ -58,6 +58,7 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 								handleDeleteOkr={() => {}}
 								poperPlacement={'bottom-start'}
 								peopleMap={true}
+								poperContainer={false}
 								{...props}
 							/>
 						</Box>

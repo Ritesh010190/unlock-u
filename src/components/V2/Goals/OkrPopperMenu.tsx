@@ -37,6 +37,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		poperClassName,
 		poperPlacement,
 		peopleMap = false,
+		poperContainer,
 	} = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
@@ -81,6 +82,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				anchorEl={anchorEl}
 				placement={poperPlacement || 'bottom-end'}
 				transition
+				container={poperContainer === true ? anchorEl : document.body}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>

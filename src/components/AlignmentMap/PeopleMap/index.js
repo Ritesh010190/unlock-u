@@ -30,11 +30,14 @@ export default class PeopleMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 		console.log('99999999999', localBindData);
+		
 	}
 
 	componentDidMount() {
-		this.props.getPeopleData();
+		this.props.getPeopleData();		
+		
 	}
+	
 
 	onItemClick(args) {
 		switch (args.item.text) {
@@ -57,6 +60,12 @@ export default class PeopleMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		console.log(data);
+		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
+		if (cardobject.length > 0) {
+			cardobject.forEach(function (value, index) {
+				value.style.zIndex = cardobject.length - index;
+			});
+		}
 		if (data && data.data.actionLevel !== 0) {
 			return (
 				<PeopleRelaxedCard

@@ -29,7 +29,16 @@ interface ContributorDetailsProps {
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
-	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser } = props;
+	const {
+		contributorDetails,
+		open,
+		anchorEl,
+		setOpen,
+		setAnchorEl,
+		loginUserAvatar,
+		currentUser,
+		poperContainer,
+	} = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -73,7 +82,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Popper className='contributor-details-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
+		<Popper
+			className='contributor-details-popover'
+			open={open}
+			anchorEl={anchorEl}
+			transition
+			placement='bottom-start'
+			container={poperContainer === true ? anchorEl : document.body}
+		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='' onKeyDown={handleListKeyDown}>
 					<MenuList className='contributor-details-list'>
