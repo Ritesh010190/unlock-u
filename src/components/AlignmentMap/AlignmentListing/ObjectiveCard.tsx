@@ -194,7 +194,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					<Box className='card-toggle'>
 						<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
 						<Box className='okr-field-actions' onClick={() => setOpenObjectAttribute(true)}>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+							{/* <OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} /> */}
 						</Box>
 						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
