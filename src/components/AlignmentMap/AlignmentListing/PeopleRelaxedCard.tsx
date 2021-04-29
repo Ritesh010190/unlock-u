@@ -97,18 +97,13 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 					</Box>
 					<UserAvatarGroup
 						{...props}
-						contributorDetails={
-							okr.peopleViewContributors && okr.peopleViewContributors.length
-								? okr.peopleViewContributors.filter(
-										(items: any) => items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-								  )
-								: []
-						}
+						contributorDetails={okr.peopleViewContributors}
 						addButtonClassName='add-btn'
 						avatarClassName=''
 						isButtonVisible={false}
 						max={3}
-						loginUserAvatar={okr}
+						loginUserAvatar={false}
+						showLoginUserAvatar={false}
 						currentUser={currentUser}
 						contributorDetailsType={true}
 						//isOnHoverTrue={false}
