@@ -228,8 +228,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												goalsAttribute.isPrivate === false
 													? goalsAttribute.isPrivate
 													: objectiveDetail.isPrivate
-														? objectiveDetail.isPrivate
-														: goalsAttribute.isPrivate
+													? objectiveDetail.isPrivate
+													: goalsAttribute.isPrivate
 											}
 											onChange={(event) => {
 												setIsSaveDisabled(false);
@@ -280,8 +280,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													''
 												) : (
 													<OKRButton
-														className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
-															}`}
+														className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+															item.goalTypeId === currentGoalId ? 'active' : ''
+														}`}
 														handleClick={(event: any) => {
 															onHandleAssignmentTypeClick(event, item);
 														}}
@@ -405,7 +406,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
 							helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
 							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => { }}
+							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
@@ -433,7 +434,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							error={''}
 							helperText={''}
 							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => { }}
+							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
