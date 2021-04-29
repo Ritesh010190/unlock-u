@@ -38,6 +38,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		keyDetailObject,
 		goalDetailObject,
 		showApiMsgs,
+		isTabChanged,
+		setIsTabChanged,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
@@ -82,6 +84,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			// setShowKr(false);
 		};
 	}, [goalDetail]);
+	useEffect(() => {
+		isTabChanged && isTabChanged === true && handleCloseCreateGoal({});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isTabChanged]);
 
 	/**======= component logical functions =============*/
 	/**
@@ -400,6 +406,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
 		}
+		setIsTabChanged(false);
 	};
 
 	/** handle close drawer by confirmation popup */
