@@ -24,6 +24,7 @@ import { USER_VIEW } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
+import { TeamIcon } from '../../../config/svg/MyGoalSvg';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -315,8 +316,8 @@ export const OkrCard: React.FC<any> = (props) => {
 														</MenuItem>
 													))}
 													<MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
-														<ListItemAvatar>
-															<Avatar></Avatar>
+														<ListItemAvatar className='view-teams-icon'>
+															<TeamIcon />
 														</ListItemAvatar>
 														<ListItemText primary={<Typography variant='h5'>View all Teams</Typography>} />
 													</MenuItem>
