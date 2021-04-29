@@ -4,16 +4,7 @@ import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/materi
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noFound from '../../../images/no-found.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
-import {
-	Avatar,
-	Box,
-	Typography,
-	InputBase,
-	Button,
-	Chip,
-	TextField,
-	Menu,
-} from '@material-ui/core';
+import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName } from '../../../config/utils';
 import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
@@ -508,7 +499,11 @@ export const UserInfo = (props) => {
 						) : (
 							''
 						)}
-						{kr.membersCount !== undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+						{kr.membersCount !== undefined ? (
+							<span className='secondary-text-span'>{kr.membersCount} Members</span>
+						) : (
+							''
+						)}
 					</p>
 				) : (
 					<p className='MuiTypography-root MuiTypography-body2'>

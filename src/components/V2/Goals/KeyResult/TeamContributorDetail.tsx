@@ -1,10 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import {
-	Box,
-	FormLabel,
-	TextField,
-	ButtonGroup,
-} from '@material-ui/core';
+import { Box, FormLabel, TextField, ButtonGroup } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import '../style.scss';
@@ -22,7 +17,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 		type,
 		setKRContributorDetailDashboard,
 		krContributorDetailDashboard,
-		handleBack
+		handleBack,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
@@ -36,7 +31,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 
 		let myObj = {
 			keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
-			objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || ''
+			objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
 		};
 		if (keyData) {
 			myObj = {
@@ -178,13 +173,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 								{krAssignmentTypes.map((item: any) => (
 									<OKRButton
 										key={`assignmentType-${item.assignmentTypeId}`}
-										className={
-											item.activeButton
-												? item.activeButton
-												: 2 === item.assignmentTypeId
-												? 'active'
-												: ''
-										}
+										className={item.activeButton ? item.activeButton : 2 === item.assignmentTypeId ? 'active' : ''}
 										disabled={true}
 										text={item.description}
 										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
@@ -196,29 +185,29 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='kr-field-row kr-no-edit-field'>
-							<TextField
-								className='kr-text-field'
-								value={krContributorDetail?.objectiveName || ''}
-								onChange={(event: any) => {
-									const { value } = event.target;
-									setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
-									type === 1 &&
-										setKRContributorDetailDashboard({
-											...krContributorDetailDashboard,
-											objectiveName: value,
-										});
-									setKRAttrDateError(defaultKRDateError);
-								}}
-								multiline
-								error={ krAttrDateError.type === 'objectiveName' && krAttrDateError?.error }
-								helperText={  krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText  }
-								rows={2}
-								label='Objective'
-								InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
-								fullWidth
-							/>
-						</Box>
-					
+						<TextField
+							className='kr-text-field'
+							value={krContributorDetail?.objectiveName || ''}
+							onChange={(event: any) => {
+								const { value } = event.target;
+								setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
+								type === 1 &&
+									setKRContributorDetailDashboard({
+										...krContributorDetailDashboard,
+										objectiveName: value,
+									});
+								setKRAttrDateError(defaultKRDateError);
+							}}
+							multiline
+							error={krAttrDateError.type === 'objectiveName' && krAttrDateError?.error}
+							helperText={krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText}
+							rows={2}
+							label='Objective'
+							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
+							fullWidth
+						/>
+					</Box>
+
 					<Box className='kr-field-row kr-no-edit-field'>
 						<TextField
 							className='kr-text-field'
@@ -234,7 +223,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 									});
 							}}
 							multiline
-							error={ krAttrDateError.type === 'keyResult' && krAttrDateError?.error }
+							error={krAttrDateError.type === 'keyResult' && krAttrDateError?.error}
 							helperText={krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText}
 							rows={2}
 							label='Key Result'
@@ -268,20 +257,18 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Fragment>
-					<Box className=''>
-						{getBecomeAContributor()}
-					</Box>
-					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						<span onClick={handleBack}>back</span>
-						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-						<OKRButton
-							disabled={false}
-							className='button-blue-filled'
-							text={t('assignBtn')}
-							handleClick={onHandleSaveClick}
-						/>
-					</Box>
-				</Fragment>
+				<Box className=''>{getBecomeAContributor()}</Box>
+				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+					<span onClick={handleBack}>back</span>
+					<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+					<OKRButton
+						disabled={false}
+						className='button-blue-filled'
+						text={t('assignBtn')}
+						handleClick={onHandleSaveClick}
+					/>
+				</Box>
+			</Fragment>
 		</Fragment>
 	);
 };

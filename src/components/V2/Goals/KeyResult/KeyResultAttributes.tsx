@@ -443,9 +443,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const onHandleAddUserClick = (event: any) => {
 		let goalTypeID = 2;
-		if(goalDetail && goalDetail?.okr?.goalTypeId) {
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
 			goalTypeID = goalDetail.okr.goalTypeId;
-		} else{
+		} else {
 			goalTypeID = objectiveDetail.goalTypeId;
 		}
 		if (goalTypeID === 2) {
@@ -573,8 +573,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setIsContributorUpdated(true);
 		}
 	};
-	
-	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any,  selectedTeams : any) => {
+
+	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
 		console.log(contributorDetail);
 		console.log(selectedTeams);
 		return;
@@ -738,7 +738,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					imagePath: childData.imagePath,
 					canHaveForm: true,
 					isParent: false,
-					parentID: orgData.organisationId
+					parentID: orgData.organisationId,
 				};
 				childrenData.push(childObj);
 				tCount++;
