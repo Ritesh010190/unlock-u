@@ -331,7 +331,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='nudge-message-box'>
-					{teamsOKR ? (
+					{teamsOKR && teamsOKR.teamScore < 1 ? (
 						<Box className='nudge-bar'>
 							<Typography variant='body2'>
 								{`No progress in last 7 days. Take the next few mins to update progress.`}
