@@ -442,7 +442,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		);
 	};
 	const onHandleAddUserClick = (event: any) => {
-		if (objectiveDetail.goalTypeId === 2) {
+		let goalTypeID = 2;
+		if(goalDetail && goalDetail?.okr?.goalTypeId) {
+			goalTypeID = goalDetail.okr.goalTypeId;
+		} else{
+			goalTypeID = objectiveDetail.goalTypeId;
+		}
+		if (goalTypeID === 2) {
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -567,6 +573,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setIsContributorUpdated(true);
 		}
 	};
+	
+	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any,  selectedTeams : any) => {
+		console.log(contributorDetail);
+		console.log(selectedTeams);
+		return;
+		//setContributorDetails(updateContributors);
+		//updateKeyAttrDetail('contributors', updateContributors);
+		setHideDefaultButton(false);
+		setIsButtonDisable(false);
+		setSelectedContributorDetails(contributorObject);
+		setIsContributorUpdated(true);
+	};
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
@@ -690,11 +708,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
 		let tCount = 0;
-		for (let ii = 0; ii < data?.length; ii++) {
-			let orgData = data[ii];
+		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
-				id: orgData.organisationId.toString(),
+				id: orgData.organisationId,
 				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
 				canHaveForm: true,
@@ -709,38 +726,28 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				imagePath: orgData.imagePath,
 			};
 			let orgEmpData = orgData.teamEmployees;
-			let childrenData = [];
-			for (let jj = 0; jj < orgEmpData?.length; jj++) {
+			let childrenData: any[] = [];
+			orgEmpData.forEach((childData: any) => {
 				let childObj = {
-					id: orgData.organisationId + '_' + orgEmpData[jj].employeeId,
-					employeeId: orgEmpData[jj].employeeId,
-					fullName: orgEmpData[jj].firstName + ' ' + orgEmpData[jj].lastName,
-					teamCount: orgEmpData[jj].teamCount,
-					membersCount: orgEmpData[jj].membersCount,
-					secondaryText: orgEmpData[jj].designation,
-					imagePath: orgEmpData[jj].imagePath,
+					id: orgData.organisationId + '_' + childData.employeeId,
+					employeeId: childData.employeeId,
+					fullName: childData.firstName + ' ' + childData.lastName,
+					teamCount: childData.teamCount,
+					membersCount: childData.membersCount,
+					secondaryText: childData.designation,
+					imagePath: childData.imagePath,
 					canHaveForm: true,
 					isParent: false,
+					parentID: orgData.organisationId
 				};
 				childrenData.push(childObj);
 				tCount++;
-			}
+			});
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
-		}
+		});
+
 		let selVal: string[] = [];
-		/* for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
-			for (let bb = 0; bb < completeOrgData.length; bb++) {
-				if (completeOrgData[bb].id == objectiveDetail.teamOkrRequests[aa].id) {
-					completeOrgData[bb].isChecked = true;
-				}
-				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
-						completeOrgData[bb].children[cc].isChecked = true;
-					}
-				}
-			}
-		} */
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -1162,7 +1169,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 										totalCount={totalCount}
 										t={t}
+										selectedContributorDetails={selectedContributorDetails}
+										keyAttribute={keyAttribute}
 										chartType={'kr'}
+										okrMasterData={okrMasterData}
+										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
 									></TeamsKr>
 
 									{addContributorOpen ? (
