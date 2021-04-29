@@ -9,7 +9,7 @@ import {
 	Paper,
 	Popper,
 } from '@material-ui/core';
-import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon, ViewPeopleOkrIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import Feedback from '../../Feedback';
@@ -82,7 +82,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemIcon>
-												<RequestOneOnOneIcon />
+												<ViewPeopleOkrIcon />
 											</ListItemIcon>
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>
