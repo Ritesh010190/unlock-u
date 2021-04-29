@@ -19,21 +19,13 @@ const PeopleRootNode: React.FC<any> = (props: any) => {
 				<IconButton className='connect-icon connect-icon-arrow'>
 					<RightArrowIcon />
 				</IconButton>
-				<UserAvatarGroup
-					//contributorDetails={[{ ...expandContributor }]}
-					avatarClassName=''
-					isButtonVisible={false}
-					isButtonDisable={true}
-					contributorDetails={userDetail}
-					avatarGroupClassName='contributor-user-avatar'
-					loginUserAvatar={
-						okr.okrViewContributors && okr.okrViewContributors.length
-							? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-								? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-								: okr
-							: okr
-					}
-				/>
+				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+					<Avatar src={userDetail.imagePath} />
+				) : userDetail && userDetail.firstName ? (
+					<Avatar>{'RP'}</Avatar>
+				) : (
+					<Avatar></Avatar>
+				)}
 			</Box>
 		</React.Fragment>
 	);
