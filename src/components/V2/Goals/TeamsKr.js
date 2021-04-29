@@ -29,22 +29,18 @@ export default class TeamsOkr extends Component {
 			treeKrData: {},
 			selectedTeamIds: [],
 			nextClicked: false,
-			crTeams: [],
+			prevClicked:false,
+			crTeams:[]
 		};
 		let treeObj;
 	}
-	componentDidMount() {}
+	componentDidMount() { }
 	componentDidUpdate(prevP, prevS) {
-		if (this.state.callAgain === true) {
-			this.setState({ callAgain: false, treeKrData: {} });
+		if(this.state.callAgain === true) {
+			this.setState({callAgain: false,treeKrData:{}});
 			this.props.setTreeNodesData([]);
 		} else {
-			if (
-				prevS.nextClicked === true &&
-				this.props.treeNodesData &&
-				this.props.treeNodesData.length > 0 &&
-				this.treeObj
-			) {
+			if((prevS.nextClicked === true || prevS.prevClicked === true) && this.props.treeNodesData && this.props.treeNodesData.length > 0 &&  this.treeObj) {
 				let treeData = Object.assign([], this.props.treeNodesData);
 				let expandedNodes = [];
 				treeData.forEach((parentData) => {
@@ -56,10 +52,11 @@ export default class TeamsOkr extends Component {
 						if (prevS.selectedTeamIds.indexOf(childData.id.toString()) !== -1) {
 							childData.isChecked = true;
 							childData.hasForm = true;
-							expandedNodes.push(parentData.id.toString());
+							expandedNodes.push(parentData.id.toString())
 						}
 					});
 				});
+				this.setState({nextClicked:false,prevClicked:false})
 				this.props.setTreeNodesData(treeData);
 				this.treeObj.selectedNodes = prevS.selectedTeamIds;
 				this.treeObj.expandAll(expandedNodes);
@@ -79,7 +76,7 @@ export default class TeamsOkr extends Component {
 		}
 	};
 	handleClose = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true });
+		this.setState({ s1: [],selectedTeamIds:[],callAgain:true  });
 		this.props.setOpen(false);
 	};
 	onSearchData = (searchString) => {
@@ -90,16 +87,13 @@ export default class TeamsOkr extends Component {
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
 		if (!args.event.target.classList.contains('e-ripple')) {
 			if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-check')) {
-				this.nodeChecked(
-					nodeDetails,
-					nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false
-				);
+				this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 				if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 					nodeDetails.hasForm = true;
 					nodeData[0].hasForm = true;
 					let closetElement = args.event.target.closest('.e-list-item');
-					if (closetElement) {
-						closetElement.classList.add('d');
+					if(closetElement) {
+						closetElement.classList.add("d");
 					}
 				} else {
 					nodeDetails.hasForm = false;
@@ -123,7 +117,7 @@ export default class TeamsOkr extends Component {
 			treeKrData[NodeId][field] = value;
 		}
 		this.state.treeKrData = treeKrData;
-	};
+	}
 
 	nodeTemplate = (data) => {
 		if (data.canHaveForm) {
@@ -158,31 +152,31 @@ export default class TeamsOkr extends Component {
 	};
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
-		let parentArr = [];
+		let parentArr =  [];
 		selectedT.forEach((nodeId) => {
 			let treeData = this.treeObj.getTreeData(nodeId);
 			if (treeData.length > 0) {
-				if (treeData[0].isParent) {
-					let mergedTreeData;
-					if (this.state.treeKrData[treeData[0].id]) {
+				if(treeData[0].isParent) {
+					let mergedTreeData
+					if(this.state.treeKrData[treeData[0].id]) {
 						mergedTreeData = {
 							...treeData[0],
-							...this.state.treeKrData[treeData[0].id],
+							...this.state.treeKrData[treeData[0].id]
 						};
 					} else {
-						mergedTreeData = treeData[0];
+						mergedTreeData = treeData[0]
 					}
 					parentArr.push(treeData[0].id);
 					nodes.push(mergedTreeData);
-				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
+				} else if(parentArr.indexOf(treeData[0].parentID) === -1){
 					let mergedTreeData;
-					if (this.state.treeKrData[treeData[0].id]) {
+					if(this.state.treeKrData[treeData[0].id]) {
 						mergedTreeData = {
 							...treeData[0],
-							...this.state.treeKrData[treeData[0].id],
+							...this.state.treeKrData[treeData[0].id]
 						};
 					} else {
-						mergedTreeData = treeData[0];
+						mergedTreeData = treeData[0]
 					}
 					nodes.push(mergedTreeData);
 				}
@@ -191,7 +185,7 @@ export default class TeamsOkr extends Component {
 		return nodes;
 	};
 	handleCancel = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true });
+		this.setState({ s1: [], selectedTeamIds:[],callAgain:true });
 		this.handleClose();
 	};
 	handleNext = () => {
@@ -203,16 +197,16 @@ export default class TeamsOkr extends Component {
 			nodeData.goalObjectiveId = 0;
 			nodeData.teamEmployees = [];
 		});*/
-		this.setState({ nextClicked: true, crTeams: nodes });
-	};
+		this.setState({ nextClicked: true, crTeams: nodes })
+	}
 	handleBack = () => {
-		this.setState({ nextClicked: false });
-	};
+		this.setState({ nextClicked: false, prevClicked:true })
+	}
 
 	render() {
 		return (
 			<Fragment>
-				{this.state.nextClicked === false ? (
+				{ this.state.nextClicked === false ?
 					<Box>
 						{this.props.open ? (
 							<Box className='contributor-details-popover'>
@@ -238,23 +232,14 @@ export default class TeamsOkr extends Component {
 																this.treeObj = treeview;
 															}}
 															showCheckBox={true}
-															fields={{
-																dataSource: this.props.treeNodesData,
-																id: 'id',
-																text: 'fullName',
-																child: 'children',
-															}}
+															fields= {{ dataSource: this.props.treeNodesData, id: 'id', text: 'fullName', child: 'children' }}
 															nodeTemplate={this.nodeTemplate.bind(this)}
 															nodeClicked={this.nodeClicked.bind(this)}
 														/>
 													</div>
 
 													<div className='teams-okr-btns'>
-														<Button
-															className='cancelBtnClass button-blue-text'
-															color='primary'
-															onClick={this.handleCancel}
-														>
+														<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
 															Cancel
 														</Button>
 														<Button
@@ -291,8 +276,7 @@ export default class TeamsOkr extends Component {
 						) : (
 							<span></span>
 						)}
-					</Box>
-				) : (
+					</Box> :
 					<Box>
 						<Box className='contributor-details-popover'>
 							<ClickAwayListener onClickAway={this.handleClose}>
@@ -312,7 +296,7 @@ export default class TeamsOkr extends Component {
 							</ClickAwayListener>
 						</Box>
 					</Box>
-				)}
+				}
 			</Fragment>
 		);
 	}
@@ -322,33 +306,32 @@ export const PageFormSection = (props) => {
 	const [startDate, setStartDate] = useState('');
 	const [endDate, setEndDate] = useState('');
 	const valueChanged = (value, field, type) => {
-		if (field === 'krStartDate') {
+		if(field === 'krStartDate'){
 			setStartDate(formatDate(value));
 			props.valueChanged(props.data.id.toString(), field, type, value);
-		} else if (field === 'krDueDate') {
+		} else  if(field === 'krDueDate'){
 			setEndDate(formatDate(value));
 			props.valueChanged(props.data.id.toString(), field, type, value);
 		} else {
 			debouncedSave(value, field, type);
 		}
-	};
+	}
 	const debouncedSave = useCallback(
 		debounce(async (value, field, type) => {
 			props.valueChanged(props.data.id.toString(), field, type, value);
-		}, 1200),
+		}, 400),
 		[]
 	);
 	return (
 		<div className='team-expanded-form'>
-			{props.data.isParent === true ? (
+			{ props.data.isParent === true ?
 				<UserAvatarGroup
 					contributorDetails={props.data.children}
 					avatarClassName='contributor-people-img'
 					avatarGroupClassName='contributor-user-avatar'
 				/>
-			) : (
-				''
-			)}
+				: ''
+			}
 			<Box className='assign-target-title'>
 				<Typography>Assign a Target</Typography>
 			</Box>
@@ -363,7 +346,7 @@ export const PageFormSection = (props) => {
 					disableToolbar={false}
 					module='key-attribute'
 					handleDateChange={(date) => {
-						valueChanged(date, 'krStartDate', 'date');
+						valueChanged(date, 'krStartDate', 'date')
 					}}
 				/>
 				<DatePicker
@@ -375,7 +358,7 @@ export const PageFormSection = (props) => {
 					disableToolbar={false}
 					value={props.treeKrData['krDueDate'] ? props.treeKrData['krDueDate'] : endDate ? endDate : ''}
 					handleDateChange={(date) => {
-						valueChanged(date, 'krDueDate', 'date');
+						valueChanged(date, 'krDueDate', 'date')
 					}}
 				/>
 			</Box>
@@ -387,9 +370,7 @@ export const PageFormSection = (props) => {
 						placeholder={'Current'}
 						defaultValue={props.treeKrData['currentValue'] ? props.treeKrData['currentValue'] : ''}
 						fullWidth
-						onChange={(e) => {
-							valueChanged(e.target.value, 'currentValue', 'text');
-						}}
+						onChange={(e) => { valueChanged(e.target.value, 'currentValue', 'text') }}
 					/>
 					<Box className='matrics-field-seprator' component='span'>
 						{'/'}
@@ -400,9 +381,7 @@ export const PageFormSection = (props) => {
 						placeholder={'Target'}
 						defaultValue={props.treeKrData['targetValue'] ? props.treeKrData['targetValue'] : ''}
 						fullWidth
-						onChange={(e) => {
-							valueChanged(e.target.value, 'targetValue', 'text');
-						}}
+						onChange={(e) => { valueChanged(e.target.value, 'targetValue', 'text') }}
 					/>
 				</Box>
 			</Box>
@@ -454,11 +433,7 @@ export const UserInfo = (props) => {
 						) : (
 							''
 						)}
-						{kr.membersCount !== undefined ? (
-							<span className='secondary-text-span'>{kr.membersCount} Members</span>
-						) : (
-							''
-						)}
+						{kr.membersCount !== undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
 					</p>
 				) : (
 					<p className='MuiTypography-root MuiTypography-body2'>
