@@ -566,30 +566,22 @@
 		}
 	}
 }
-.popper-menu-list {
-	min-width: 13.375em;
-	.MuiPaper-elevation1 {
-		ul {
-			li {
-				padding: 0.5em 1em !important;
-				min-width: 120px !important;
-			}
-		}
-	}
-	ul li svg {
-		width: 1.125em;
-		height: 1.125em;
-		margin-right: 0.5em;
-	}
+.popper-menu-list {	
 	&.okr-list-popper-menu {
+		min-width: 12.5625em;
 		.MuiListItemIcon-root {
 			min-width: 1.875em;
 		}
 		ul {
-			li {
+			li {				
+				padding: 0.5em 1em !important;
+				min-width: 120px !important;
 				svg {
 					margin-right: 1.25em;
 					margin-left: 0.1875em;
+				}
+				&:first-child:last-child{
+					@include border-radius(6px);
 				}
 			}
 		}

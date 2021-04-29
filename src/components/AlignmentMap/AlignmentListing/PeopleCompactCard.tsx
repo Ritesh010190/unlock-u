@@ -7,11 +7,12 @@ import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
+import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
 
 export interface PeopleCompactCardProps {}
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
-	const { currentUser, data } = props;
+	const { currentUser, data, t } = props;
 	const okr = data.data;
 	return (
 		<React.Fragment>
@@ -48,7 +49,17 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 							<Box className='progressChart'>
 								<CircularProgress percentage={data?.data.score} />
 							</Box>
-							<OKRButton className='kebab-icon hide-kebab-icon' icon={<KebabIcon />} />
+							<OkrPopperMenu
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								okr={okr}
+								type={1}
+								t={t}
+								currentUser={currentUser}
+								handleDeleteOkr={() => {}}
+								poperPlacement={'bottom-start'}
+								peopleMap={true}
+								{...props}
+							/>
 						</Box>
 					</Box>
 					<Box className='card-toggle'>

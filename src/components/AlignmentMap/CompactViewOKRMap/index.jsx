@@ -147,11 +147,11 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 
 		return (
-			<div className='control-pane diagram-control-pane'>
+			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
-				<div className='control-panel'>
-					<div className='control-section'>
-						<div className='content-wrapper' style={{ width: '50%' }}>
+				<Box className='control-panel'>
+					<Box className='control-section'>
+						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
 								clicked={this.onItemClick}
@@ -176,12 +176,11 @@ export default class CompactViewOKRMap extends SampleBase {
 									},
 								]}
 							/>
-						</div>
-					</div>
-				</div>
-				<div className='control-section'>
-					<div className='content-wrapper flex'>
-						<div className='first-comp'>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='control-section'>
+					<Box className='content-wrapper'>						
 							<DiagramComponent
 								id='diagram'
 								ref={(diagram) => (diagramInstance = diagram)}
@@ -246,10 +245,10 @@ export default class CompactViewOKRMap extends SampleBase {
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 							</DiagramComponent>
-						</div>
-					</div>
-				</div>
-			</div>
+						
+					</Box>
+				</Box>
+			</Box>
 		);
 	}
 }
