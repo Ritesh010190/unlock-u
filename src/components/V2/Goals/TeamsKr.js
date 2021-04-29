@@ -1,4 +1,4 @@
-import React, { Fragment, Component } from 'react';
+import React, { Fragment, Component, useState } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
@@ -411,10 +411,17 @@ export default class TeamsOkr extends Component {
 }
 
 export const PageFormSection = (props) => {
+	const [startDate, setStartDate] = useState('');
+	const [endDate, setEndDate] = useState('');
 	const valueChanged = (value, field, type) => {
 		props.valueChanged(props.data.id.toString(), field, type, value);
-	};
-	console.log(props.treeKrData);
+		if(field === 'krStartDate'){
+			setStartDate(formatDate(value));
+		}
+		if(field === 'krDueDate'){
+			setEndDate(formatDate(value));
+		}
+	}
 	return (
 		<div className='team-expanded-form disp-none'>
 			{props.data.isParent == true ? (
@@ -434,7 +441,7 @@ export const PageFormSection = (props) => {
 					id={'kr-start-date'}
 					name={''}
 					showLabel={false}
-					value={props.treeKrData['krStartDate'] ? props.treeKrData['krStartDate'] : ''}
+					value={props.treeKrData['krStartDate'] ? props.treeKrData['krStartDate'] : startDate ? startDate : ''}
 					format='MMM d, yyyy'
 					open={true}
 					disableToolbar={false}
@@ -450,7 +457,7 @@ export const PageFormSection = (props) => {
 					format='MMM d, yyyy'
 					open={true}
 					disableToolbar={false}
-					value={props.treeKrData['krDueDate'] ? props.treeKrData['krDueDate'] : ''}
+					value={props.treeKrData['krDueDate'] ? props.treeKrData['krDueDate'] : endDate ? endDate : ''}
 					handleDateChange={(date) => {
 						valueChanged(date, 'krDueDate', 'date');
 					}}
