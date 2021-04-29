@@ -169,59 +169,45 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				<ProgressCard cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
 			</Box>
 
-			<Box marginTop={4}>
-				<OkrListingHead
-					sortGoalList={props.sortGoalList}
-					sortingColumn={props.sortingColumn}
-					sortOrder={props.sortOrder}
-					showArchiveList={false}
-					expandCollapseAll={(type: any) => {
-						console.log(type);
-					}}
-					isExpandAll={false}
+			<OkrListingHead
+				sortGoalList={props.sortGoalList}
+				sortingColumn={props.sortingColumn}
+				sortOrder={props.sortOrder}
+				showArchiveList={false}
+				expandCollapseAll={(type: any) => {
+					console.log(type);
+				}}
+				isExpandAll={false}
+			/>
+			{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
+				<TeamsOkrList
+					{...props}
+					teamsOKR={teamsOKR}
+					teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
+					getMyTeamOKR={getMyTeamOKR}
 				/>
-				{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
-					<TeamsOkrList
-						{...props}
-						teamsOKR={teamsOKR}
-						teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
-						getMyTeamOKR={getMyTeamOKR}
-					/>
-				) : (
-					<Box className='welcome-content' id='welcome-id'>
-						{showAddGoal ? (
-							<Fragment>
-								<OkrListingHead showAddGoal={showAddGoal} />
-								<NoListFound t={t} showSkeleton={true} />
-							</Fragment>
-						) : currentUser ? (
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
-								/>
-								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
-							</Box>
-						) : (
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
-								/>
-								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-								<Typography>{t('myGoalNoDataMsg2')}</Typography>
-							</Box>
-						)}
-					</Box>
-				)}
-			</Box>
+			) : (
+				<Box className='welcome-content' id='welcome-id'>
+					{showAddGoal ? (
+						<Fragment>
+							<OkrListingHead showAddGoal={showAddGoal} />
+							<NoListFound t={t} showSkeleton={true} />
+						</Fragment>
+					) : currentUser ? (
+						<Box textAlign='center'>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+						</Box>
+					) : (
+						<Box textAlign='center'>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						</Box>
+					)}
+				</Box>
+			)}
 		</Fragment>
 	);
 };
