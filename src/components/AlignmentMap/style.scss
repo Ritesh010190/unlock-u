@@ -844,6 +844,18 @@
 	display: none;
 	&.only-kr-popover{
 		padding:0.3125em;
+		ul.alignment-okr-list.only-kr-list{
+            padding:0px;
+			li{
+				&:first-child{
+					margin-top: 0;
+				}
+			}
+			
+			&:last-child,&:first-child:last-child{
+				margin-bottom: 0px;
+			}
+		}
 	}
 	
 	.MuiAccordion-root{
@@ -964,6 +976,9 @@
 				}
 			}
 		}
+		& + ul.alignment-okr-list.only-kr-list{
+			margin-top: 5px;
+		}
 	}
 	
 	.alignment-okr-popover-inner{
@@ -1008,17 +1023,15 @@
 			}
 		}
 		&.only-kr-list{
+			padding:0px 1.125em 0;
 			margin-bottom: 0.3125em;
 			li{
 				@include border-radius(0.375em);
 				background: $backgroundColor9!important;
 				margin-bottom: 0;
-				padding:1.0625em 0.75em;
-				
-			}
-			&:last-child,&:first-child:last-child{
-				margin-bottom: 0px;
-			}
+				padding:1.0625em 0.75em;	
+						
+			}			
 		}
 	}
 }
