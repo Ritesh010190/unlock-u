@@ -2004,6 +2004,14 @@
 			}
 		}
 	}
+	.e-treeview{
+		.e-list-item div.e-icons::before {
+			content: '\e324';
+		}
+		& > .e-ul{
+			overflow: inherit;
+		}
+	}
 }
 .teams-listing .MuiListItemText-root {
 	display: flex;
@@ -2346,6 +2354,7 @@ span.text-name {
 .teams-list .e-accordion .e-acrdn-item .e-acrdn-panel {
 	background-color: #e5f0ff;
 }
+
 .MuiChip-root.selected-t1.no-width-class {
 	max-width: unset;
 }
