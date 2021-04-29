@@ -215,9 +215,9 @@ export default class CompactViewPeopleMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-						//   created={() => {
+							//   created={() => {
 							//     //fits the diagram content within the viewport
-						//     diagramInstance.fitToPage();
+							//     diagramInstance.fitToPage();
 							//   }}
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />

@@ -167,7 +167,6 @@ export default class RelaxedMap extends SampleBase {
 				</Box>
 				<Box className='control-section'>
 					<Box className='content-wrapper'>
-
 						<DiagramComponent
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
@@ -225,14 +224,13 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-						//   created={() => {
-						//     //fits the diagram content within the viewport
-						//     diagramInstance.fitToPage();
-						//   }}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
-
 					</Box>
 				</Box>
 			</Box>

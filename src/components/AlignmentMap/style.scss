@@ -710,8 +710,14 @@
 		.people-header-col1{
 			@include flex;
 			align-items: flex-start;
-			padding-right: 1.625em;
-			
+			padding-right: 1.625em;			
+			 .contributors{
+				.contributors-avatar-group{
+					> .MuiAvatar-colorDefault{
+						margin-right: 0.75em;
+					}
+				} 
+			 }
 		}
 		.people-header-col2{
 			@include flex;
@@ -779,6 +785,11 @@
 		}
 		.MuiIconButton-root.connect-icon{
 			top:47px;
+		}
+		.people-header{
+			.kebab-icon{
+				margin-top:-0.4375em;
+			}
 		}
 	}
 }
