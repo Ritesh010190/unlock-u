@@ -159,71 +159,69 @@ export default class CompactViewPeopleMap extends SampleBase {
 				</Box>
 				<Box className='control-section'>
 					<Box className='content-wrapper'>
-						<Box className='first-comp'>
-							<DiagramComponent
-								id='diagram'
-								ref={(diagram) => (diagramInstance = diagram)}
-								width={'100%'}
-								height={'1500px'}
-								snapSettings={{ constraints: SnapConstraints.None }}
-								nodeTemplate={template}
-								// backgroundColor='#6BA5D7'
-								//configures data source settings
-								dataSourceSettings={{
-									id: 'employeeUniqueId',
-									parentId: 'parent',
-									// dataSource: new DataManager(localBindData),
-									dataSource: new DataManager(peopleData),
-									doBinding: (nodeModel, data, diagram) => {
-										nodeModel.nodeTemplate = template.bind(data);
-										nodeModel.template = template;
-										nodeModel.style = { boder: '1px solid #000000' };
-										nodeModel.shape = {
-											type: 'HTML',
-										};
-									},
-								}}
-								//Disables all interactions except zoom/pan
-								tool={DiagramTools.ZoomPan}
-								//Configures automatic layout
-								layout={{
-									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-									// enableAnimation: true,
-									type: 'ComplexHierarchicalTree',
-									//orientation: 'RightToLeft',
-									orientation: 'LeftToRight',
-									horizontalSpacing: 200,
-									verticalSpacing: 130,
-									arrangement: ChildArrangement.Linear,
-									// arrangement: ChildArrangement.NonLinear,
-									getLayoutInfo: (node, options) => {
-										/* tslint:disable:no-string-literal */
-										if (node.data['TextToShow'] === 'General Manager') {
-											options.assistants.push(options.children[0]);
-											options.children.splice(0, 1);
-										}
-										if (!options.hasSubTree) {
-											options.type = 'Right';
-										}
-									},
-								}}
-								//Defines the default node and connector properties
-								getNodeDefaults={(obj, diagram) => {
+						<DiagramComponent
+							id='diagram'
+							ref={(diagram) => (diagramInstance = diagram)}
+							width={'100%'}
+							height={'1500px'}
+							snapSettings={{ constraints: SnapConstraints.None }}
+							nodeTemplate={template}
+							// backgroundColor='#6BA5D7'
+							//configures data source settings
+							dataSourceSettings={{
+								id: 'employeeUniqueId',
+								parentId: 'parent',
+								// dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(peopleData),
+								doBinding: (nodeModel, data, diagram) => {
+									nodeModel.nodeTemplate = template.bind(data);
+									nodeModel.template = template;
+									nodeModel.style = { boder: '1px solid #000000' };
+									nodeModel.shape = {
+										type: 'HTML',
+									};
+								},
+							}}
+							//Disables all interactions except zoom/pan
+							tool={DiagramTools.ZoomPan}
+							//Configures automatic layout
+							layout={{
+								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
+								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+								// enableAnimation: true,
+								type: 'ComplexHierarchicalTree',
+								//orientation: 'RightToLeft',
+								orientation: 'LeftToRight',
+								horizontalSpacing: 200,
+								verticalSpacing: 130,
+								arrangement: ChildArrangement.Linear,
+								// arrangement: ChildArrangement.NonLinear,
+								getLayoutInfo: (node, options) => {
 									/* tslint:disable:no-string-literal */
-									return nodeDefaults(obj, diagram);
-								}}
-								getConnectorDefaults={(connector, diagram) => {
-									return connectorDefaults(connector, diagram);
-								}}
-								//   created={() => {
-								//     //fits the diagram content within the viewport
-								//     diagramInstance.fitToPage();
-								//   }}
-							>
-								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
-							</DiagramComponent>
-						</Box>
+									if (node.data['TextToShow'] === 'General Manager') {
+										options.assistants.push(options.children[0]);
+										options.children.splice(0, 1);
+									}
+									if (!options.hasSubTree) {
+										options.type = 'Right';
+									}
+								},
+							}}
+							//Defines the default node and connector properties
+							getNodeDefaults={(obj, diagram) => {
+								/* tslint:disable:no-string-literal */
+								return nodeDefaults(obj, diagram);
+							}}
+							getConnectorDefaults={(connector, diagram) => {
+								return connectorDefaults(connector, diagram);
+							}}
+						//   created={() => {
+							//     //fits the diagram content within the viewport
+						//     diagramInstance.fitToPage();
+							//   }}
+						>
+							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+						</DiagramComponent>
 					</Box>
 				</Box>
 			</Box>
