@@ -828,6 +828,22 @@
 	max-width: 500px;
 	z-index: 99999;
 	display: none;
+	&.only-kr-popover{
+		padding:1.125em;
+	}
+	ul.alignment-okr-list.only-kr-list{
+		margin-bottom: 0.3125em;
+		li{
+			@include border-radius(0.375em);
+			background: $backgroundColor9!important;
+			margin-bottom: 0;
+			padding:1.0625em 0.75em;
+			
+		}
+		&:last-child,&:first-child:last-child{
+			margin-bottom: 0px;
+		}
+	}
 	.MuiAccordion-root{
 		background:none;
 		box-shadow: none;
@@ -947,6 +963,7 @@
 			}
 		}
 	}
+	
 	.alignment-okr-popover-inner{
 		max-height: 350px;
 	    overflow-y: auto;
