@@ -39,8 +39,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		objectiveDetail,
 		goalAttrDateError,
 		setIsSaveDisabled,
-		setGoalsAttribute,
 		goalsAttribute,
+		setGoalsAttribute,
 		goalDetail,
 		updateGoalDueDate,
 		updateGoalStartDate,
@@ -61,11 +61,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const [totalCount, setTotalCount] = useState<number>(0);
-	useEffect(() => {
-		objectiveDetail.objectiveName &&
-			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [objectiveDetail]);
 
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
@@ -103,6 +98,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
+
+	useEffect(() => {
+		objectiveDetail.objectiveName &&
+			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
 
 	const getMinDate = (date: any) => {
 		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
@@ -282,7 +283,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														className={`teams-btn assign-${item?.name?.toLowerCase()} ${
 															item.goalTypeId === currentGoalId ? 'active' : ''
 														}`}
-														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+														handleClick={(event: any) => {
+															onHandleAssignmentTypeClick(event, item);
+														}}
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 														disabled={
