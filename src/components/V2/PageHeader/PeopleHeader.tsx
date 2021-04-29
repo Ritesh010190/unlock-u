@@ -23,9 +23,11 @@ export const PeopleHeader: React.FC<any> = (props) => {
 		}
 	};
 	const getStatusName = (code: any, statusName: any) => {
+		console.log(listOkrResult);
+		console.log(code);
 		return (
 			<Fragment>
-				<Typography variant='body2'>{listOkrResult[code]}</Typography>
+				<Typography variant='body2'>{listOkrResult.code}</Typography>
 				<Typography>{statusName}</Typography>
 			</Fragment>
 		);

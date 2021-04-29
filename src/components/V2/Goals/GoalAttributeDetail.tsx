@@ -39,8 +39,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		objectiveDetail,
 		goalAttrDateError,
 		setIsSaveDisabled,
-		setGoalsAttribute,
 		goalsAttribute,
+		setGoalsAttribute,
 		goalDetail,
 		updateGoalDueDate,
 		updateGoalStartDate,
@@ -61,11 +61,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const [totalCount, setTotalCount] = useState<number>(0);
-	useEffect(() => {
-		objectiveDetail.objectiveName &&
-			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [objectiveDetail]);
 
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
@@ -104,6 +99,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
 
+	useEffect(() => {
+		objectiveDetail.objectiveName &&
+			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
+
 	const getMinDate = (date: any) => {
 		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? date : new Date();
@@ -121,6 +122,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		} else {
 			setShowChips(false);
 			setSelectedTeams([]);
+			objectiveDetail.teamOkrRequests = [];
 		}
 	};
 
@@ -148,6 +150,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			children: [],
 			secondaryText: secondaryText,
 			imagePath: orgData.imagePath,
+			isParent: true,
 		};
 	};
 	const prepareTeamData = (data: any) => {
@@ -214,7 +217,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
-						{isPrivate === 'true' && (
+						{
 							<Typography component='div'>
 								<Grid component='label' container alignItems='center' spacing={1}>
 									<Grid item>{t('publicLabel')}</Grid>
@@ -241,7 +244,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									<Grid item>{t('privateLabel')}</Grid>
 								</Grid>
 							</Typography>
-						)}
+						}
 					</Box>
 					<Collapse in={objDesc}>
 						<Box className='obj-desc'>
@@ -280,7 +283,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														className={`teams-btn assign-${item?.name?.toLowerCase()} ${
 															item.goalTypeId === currentGoalId ? 'active' : ''
 														}`}
-														handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+														handleClick={(event: any) => {
+															onHandleAssignmentTypeClick(event, item);
+														}}
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 														disabled={
@@ -316,6 +321,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 							totalCount={totalCount}
 							t={t}
+							chartType={'okr'}
 						></TeamsOkr>
 					</Box>
 
@@ -438,18 +444,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}
 							}}
 						/>
-					</Box>
-
-					<Box>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
-							<Box className='kr-field-row assigned-btn'>
-								<Box className='link-objective-label'>
-									<LinkingIcon />
-									{t('linkObjeativeTitle')}
-								</Box>
-								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>
-							</Box>
-						</Box>
 					</Box>
 				</form>
 			</Box>

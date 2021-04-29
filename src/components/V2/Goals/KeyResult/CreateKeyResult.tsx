@@ -136,6 +136,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
+		updateFormDetail(keyData, 'owner', loginUserAvatar?.employeeId || Enums.ZERO, false, {});
 		updateFormDetail(keyData, 'keyDescription', value, false, {});
 		// if (value.length >= defaultTypeChar) {
 		// 	addNewKR(keyData);
