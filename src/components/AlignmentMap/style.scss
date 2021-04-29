@@ -865,7 +865,7 @@
 			}
 			
 		}
-		&:first-child,&:first-child:last-child{
+		&:first-child{
 			border-radius: 0.375em 0.375em 0 0;
 		    .MuiAccordionSummary-root{
 			  padding:0px;
@@ -876,6 +876,18 @@
 					}
 				}
 		    }	
+			&:first-child:last-child{
+				border-radius: 0.375em;
+				.MuiAccordionSummary-root{
+					padding:0px;
+					  .alignment-okr-list{
+						  li{
+							  border-radius: 0.375em;					
+							  
+						  }
+					  }
+				  }
+			}
 		}
 		&:last-child{
 			border-radius: 0.375em 0.375em 0 0;
@@ -997,6 +1009,6 @@
 	}
 }
 .hide-kebab-icon{
-	opacity: 0;
-	pointer-events: none;
+	//opacity: 0;
+	//pointer-events: none;
 }
