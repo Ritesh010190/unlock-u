@@ -176,7 +176,7 @@
 	.people-relexed-tab,.people-compact-tab{
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
-				transform: translate(18px , 0px);
+				transform: translate(-20px , 0px);
 			}			
 		}	
 	}
@@ -817,6 +817,8 @@
 		width:100px;
 	    height:100px;
 		margin:0px;
+		font-size: 1.625em;
+		font-weight: $fontWeightBold;
 	} 
 }
 
@@ -829,7 +831,7 @@
 	z-index: 99999;
 	display: none;
 	&.only-kr-popover{
-		padding:1.125em;
+		padding:0.3125em;
 	}
 	ul.alignment-okr-list.only-kr-list{
 		margin-bottom: 0.3125em;
