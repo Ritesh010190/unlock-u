@@ -135,6 +135,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [becomeAContributor, setBecomeAContributor] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
+	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
@@ -1430,6 +1431,8 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
+		// showAddGoalForm(false);
+		setIsTabChanged(true);
 		if (newValue === 0) {
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
@@ -1687,6 +1690,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							keyDetailObject={keyDetailObject}
 							goalDetailObject={goalDetailObject}
 							showApiMsgs={showApiMsgs}
+							isTabChanged={isTabChanged}
+							setIsTabChanged={setIsTabChanged}
 						/>
 					)}
 				</Fragment>
