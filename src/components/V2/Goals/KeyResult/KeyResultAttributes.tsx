@@ -694,7 +694,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			let orgData = data[ii];
 			tCount++;
 			let teamObj = {
-				id: orgData.organisationId,
+				id: orgData.organisationId.toString(),
 				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
 				canHaveForm: true,

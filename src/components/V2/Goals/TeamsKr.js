@@ -4,17 +4,12 @@ import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/materi
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noFound from '../../../images/no-found.svg';
 import {
-	TreeViewComponent,
-	AccordionComponent,
-	AccordionItemDirective,
-	AccordionItemsDirective,
+	TreeViewComponent
 } from '@syncfusion/ej2-react-navigations';
 import {
 	Avatar,
 	Box,
-	ListItemText,
 	Typography,
-	ListItemAvatar,
 	InputBase,
 	Button,
 	Chip,
@@ -24,16 +19,14 @@ import {
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName, formatDate } from '../../../config/utils';
 import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
-import { enableRipple } from '@syncfusion/ej2-base';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
-import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
 import AlertDialog from '../../Common/Dialog';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
 //enableRipple(true);
 
-export default class TeamsKr extends Component {
+export default class TeamsOkr extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
@@ -46,28 +39,49 @@ export default class TeamsKr extends Component {
 			modalOpen: false,
 			deleteNodeId: 0,
 			treeKrData: {},
+			selectedTeamIds: [],
+			nextClicked: false,
 		};
 		let treeObj;
 	}
-	componentDidMount() {}
+	componentDidMount() { }
 	componentDidUpdate(prevP, prevS) {
-		if (this.props.selectedTeams !== this.state.s1) {
-			if (this.props.selectedTeams.length > 0) {
-				let selIds = [];
-				this.props.selectedTeams.forEach((element) => {
-					selIds.push(element.id.toString());
-				});
-				this.setState({ s1: this.props.selectedTeams });
-			} else {
-				if (this.state.s1.length !== 0) {
-					this.setState({ s1: [] });
+		if(prevP.treeNodesData && !this.state.fields.dataSource) {
+			this.setState({fields: { dataSource: prevP.treeNodesData, id: 'id', text: 'fullName', child: 'children' }});
+		}
+		if(prevS.nextClicked === true && this.props.treeNodesData && this.props.treeNodesData.length > 0 &&  this.treeObj) {
+			let treeData = Object.assign([], this.props.treeNodesData);
+			treeData.forEach((parentData) => {
+				if (prevS.selectedTeamIds.indexOf(parentData.id.toString()) !== -1) {
+					parentData.isChecked = true;
+					parentData.hasForm = true;
 				}
-			}
+				parentData.children.forEach((childData) => {
+					if (prevS.selectedTeamIds.indexOf(childData.id.toString()) !== -1) {
+						childData.isChecked = true;
+						childData.hasForm = true;
+					}
+				});
+			});
+			this.treeObj.selectedNodes = prevS.selectedTeamIds;
+			this.treeObj.checkAll(prevS.selectedTeamIds);
+			this.setState({fields: { dataSource: treeData, id: 'id', text: 'fullName', child: 'children' },selectedTeamIds:prevS.selectedTeamIds});
 		}
 	}
+	nodeChecked = (data, isChecked) => {
+		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
+		if (isChecked === true) {
+			this.state.selectedTeamIds.push(data.id);
+		} else {
+			const index = this.state.selectedTeamIds.indexOf(data.id, 0);
+			if (index > -1) {
+				this.state.selectedTeamIds.splice(index, 1);
+			}
+		}
+	};
 	handleClose = () => {
+		this.setState({ s1: [],selectedTeamIds:[] });
 		this.props.setOpen(false);
-		this.setState({ s1: [] });
 	};
 	onSearchData = (searchString) => {
 		this.props.searchNode(searchString);
@@ -77,6 +91,7 @@ export default class TeamsKr extends Component {
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
 		if (!args.event.target.classList.contains('e-ripple')) {
 			if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-check')) {
+				this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 				if (nodeData[0].canHaveForm && nodeDetails.isChecked == 'true') {
 					nodeDetails.hasForm = true;
 					nodeData[0].hasForm = true;
@@ -105,8 +120,7 @@ export default class TeamsKr extends Component {
 			this.state.treeKrData[NodeId] = {};
 			this.state.treeKrData[NodeId][field] = value;
 		}
-		console.log(this.state.treeKrData);
-	};
+	}
 
 	nodeTemplate = (data) => {
 		if (data.canHaveForm) {
@@ -115,7 +129,7 @@ export default class TeamsKr extends Component {
 					<div className='header'>
 						<UserInfo userInfo={data} chartProps={this.props} />
 					</div>
-					{data.hasForm && (
+					{(data.hasForm || this.state.selectedTeamIds.indexOf(data.id) !== -1) && (
 						<div className='child'>
 							{' '}
 							<PageFormSection
@@ -185,196 +199,204 @@ export default class TeamsKr extends Component {
 		this.state.anchorEl = null;
 	};
 	handleCancel = () => {
-		this.setState({ s1: [] });
+		this.setState({ s1: [], selectedTeamIds:[] });
 		this.handleClose();
 	};
+	handleNext = () => {
+		this.setState({ nextClicked: true })
+	}
+	handlePrev = () => {
+		this.setState({ nextClicked: false })
+	}
 
 	render() {
 		return (
 			<Fragment>
-				{this.props.open ? (
-					<Box className='contributor-details-popover'>
-						<ClickAwayListener onClickAway={this.handleClose}>
-							<Box className='contributors contibutor-score teams-data'>
-								<Box className='tree-view-popover contributor-details-popover'>
-									<div className='search-btn'>
-										<div className='search-icon'>
-											<SearchIcon />
-										</div>
-										<InputBase
-											placeholder={'Search Team'}
-											className='search-area'
-											autoFocus={true}
-											onChange={(e) => this.onSearchData(e)}
-										/>
-									</div>
-									{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
-										<Box>
-											<div
-												className='k-widget k-treeview kr-tree contributor-details-list teams-list'
-												id='custom-scroll'
-											>
-												<TreeViewComponent
-													ref={(treeview) => {
-														this.treeObj = treeview;
-													}}
-													showCheckBox={true}
-													fields={{
-														dataSource: this.props.treeNodesData,
-														id: 'id',
-														text: 'fullName',
-														child: 'children',
-													}}
-													nodeTemplate={this.nodeTemplate.bind(this)}
-													nodeClicked={this.nodeClicked.bind(this)}
+				{ this.state.nextClicked === false ?
+					<Box>
+						{this.props.open ? (
+							<Box className='contributor-details-popover'>
+								<ClickAwayListener onClickAway={this.handleClose}>
+									<Box className='contributors contibutor-score teams-data'>
+										<Box className='tree-view-popover contributor-details-popover'>
+											<div className='search-btn'>
+												<div className='search-icon'>
+													<SearchIcon />
+												</div>
+												<InputBase
+													placeholder={'Search Team'}
+													className='search-area'
+													autoFocus={true}
+													onChange={(e) => this.onSearchData(e)}
 												/>
 											</div>
+											{this.state.fields.dataSource != null && this.state.fields.dataSource.length > 0 ? (
+												<Box>
+													<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
+														<TreeViewComponent
+															ref={(treeview) => {
+																this.treeObj = treeview;
+															}}
+															showCheckBox={true}
+															fields={this.state.fields}
+															nodeTemplate={this.nodeTemplate.bind(this)}
+															nodeClicked={this.nodeClicked.bind(this)}
+														/>
+													</div>
 
-											<div className='teams-okr-btns'>
-												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
-													Cancel
-												</Button>
-												<Button
-													disabled={this.state.disableButton}
-													className='button-blue-filled'
-													color='primary'
-													onClick={this.handleSave}
-												>
-													Save
-												</Button>
-											</div>
-										</Box>
-									) : this.props.teamsLoading ? (
-										<div className='teams-loader'>
-											<span>Loading...</span>
-										</div>
-									) : (
-										<div className='no-teams'>
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h1' component='h2'>
-														{this.props.t('CommonOOPS')}
-													</Typography>
-													<Typography>{this.props.t('noTeamFound')}</Typography>
-													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
+													<div className='teams-okr-btns'>
+														<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
+															Cancel
+														</Button>
+														<Button
+															disabled={this.state.disableButton}
+															className='button-blue-filled'
+															color='primary'
+															onClick={this.handleNext}
+														>
+															Next
+														</Button>
+													</div>
 												</Box>
-											</Box>
-										</div>
+											) : this.props.teamsLoading ? (
+												<div className='teams-loader'>
+													<span>Loading...</span>
+												</div>
+											) : (
+												<div className='no-teams'>
+													<Box display='flex' justifyContent='center'>
+														<Box className='no-record-message' textAlign='center'>
+															<Typography variant='h1' component='h2'>
+																{this.props.t('CommonOOPS')}
+															</Typography>
+															<Typography>{this.props.t('noTeamFound')}</Typography>
+															<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
+														</Box>
+													</Box>
+												</div>
+											)}
+										</Box>
+									</Box>
+								</ClickAwayListener>
+							</Box>
+						) : (
+							<span></span>
+						)}
+
+						{this.props.showChips && this.props.selectedTeams.length > 0 ? (
+							<Box>
+								<Box className='teams-chips'>
+									{this.props.selectedTeams.map((element, index) => {
+										if (index < 4) {
+											if (!this.props.editEnabled) {
+												return (
+													<Chip
+														label={element.fullName}
+														className={`selected-t1 assigned-${index} `}
+														onDelete={() => {
+															this.handleDelete(element.id);
+														}}
+														deleteIcon={<CloseIcon />}
+														title={element.fullName}
+													/>
+												);
+											} else {
+												return <Chip label={element.fullName} className={`selected-t1 assigned-${index} `} />;
+											}
+										}
+									})}
+									{this.props.selectedTeams.length > 4 ? (
+										<Box>
+											<span className='plus-more-icon' onClick={this.handleClick}>
+												+{this.props.selectedTeams.length - 4}{' '}
+											</span>
+										</Box>
+									) : (
+										''
+									)}
+									{
+										<Menu
+											id='simple-menu'
+											className='assigned-list'
+											anchorEl={this.state.anchorEl}
+											elevation={0}
+											getContentAnchorEl={null}
+											anchorOrigin={{
+												vertical: 'bottom',
+												horizontal: 'left',
+											}}
+											transformOrigin={{
+												vertical: 'top',
+												horizontal: 'left',
+											}}
+											keepMounted
+											open={Boolean(this.state.anchorEl)}
+											onClose={this.handleClose1}
+										>
+											{this.props.selectedTeams.map((element, index) => {
+												if (index >= 4) {
+													return (
+														<div className={`selected-t1-menu assigned-${index} `}>
+															<span className='userText'>
+																{element && element.imagePath ? (
+																	<Avatar
+																		className='avatar-default small-avatar'
+																		alt={`${element.fullName}`}
+																		src={element.imagePath}
+																	/>
+																) : (
+																	<Avatar className='avatar-default small-avatar'>
+																		{getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: element.fullName,
+																		})}
+																	</Avatar>
+																)}
+																<span className='text-name'>{element.fullName}</span>
+															</span>
+															{this.props.editEnabled ? (
+																<span></span>
+															) : (
+																<span
+																	className='delete-icon'
+																	onClick={() => {
+																		this.handleDelete(element.id);
+																	}}
+																>
+																	{' '}
+																	<CrossIconSvg />
+																</span>
+															)}
+														</div>
+													);
+												}
+											})}
+										</Menu>
+									}
+									{this.props.editEnabled ? (
+										<span></span>
+									) : this.props.selectedTeams.length > 0 ? (
+										<span className='edit-tree' onClick={this.props.callTreeNodes}>
+											<EditTreeIcon />
+										</span>
+									) : (
+										<span></span>
 									)}
 								</Box>
 							</Box>
-						</ClickAwayListener>
-					</Box>
-				) : (
-					<span></span>
-				)}
-
-				{this.props.showChips && this.props.selectedTeams.length > 0 ? (
+						) : (
+							<span></span>
+						)}
+					</Box> :
 					<Box>
-						<Box className='teams-chips'>
-							{this.props.selectedTeams.map((element, index) => {
-								if (index < 4) {
-									if (!this.props.editEnabled) {
-										return (
-											<Chip
-												label={element.fullName}
-												className={`selected-t1 assigned-${index} `}
-												onDelete={() => {
-													this.handleDelete(element.id);
-												}}
-												deleteIcon={<CloseIcon />}
-												title={element.fullName}
-											/>
-										);
-									} else {
-										return <Chip label={element.fullName} className={`selected-t1 assigned-${index} `} />;
-									}
-								}
-							})}
-							{this.props.selectedTeams.length > 4 ? (
-								<Box>
-									<span className='plus-more-icon' onClick={this.handleClick}>
-										+{this.props.selectedTeams.length - 4}{' '}
-									</span>
-								</Box>
-							) : (
-								''
-							)}
-							{
-								<Menu
-									id='simple-menu'
-									className='assigned-list'
-									anchorEl={this.state.anchorEl}
-									elevation={0}
-									getContentAnchorEl={null}
-									anchorOrigin={{
-										vertical: 'bottom',
-										horizontal: 'left',
-									}}
-									transformOrigin={{
-										vertical: 'top',
-										horizontal: 'left',
-									}}
-									keepMounted
-									open={Boolean(this.state.anchorEl)}
-									onClose={this.handleClose1}
-								>
-									{this.props.selectedTeams.map((element, index) => {
-										if (index >= 4) {
-											return (
-												<div className={`selected-t1-menu assigned-${index} `}>
-													<span className='userText'>
-														{element && element.imagePath ? (
-															<Avatar
-																className='avatar-default small-avatar'
-																alt={`${element.fullName}`}
-																src={element.imagePath}
-															/>
-														) : (
-															<Avatar className='avatar-default small-avatar'>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: element.fullName,
-																})}
-															</Avatar>
-														)}
-														<span className='text-name'>{element.fullName}</span>
-													</span>
-													{this.props.editEnabled ? (
-														<span></span>
-													) : (
-														<span
-															className='delete-icon'
-															onClick={() => {
-																this.handleDelete(element.id);
-															}}
-														>
-															{' '}
-															<CrossIconSvg />
-														</span>
-													)}
-												</div>
-											);
-										}
-									})}
-								</Menu>
-							}
-							{this.props.editEnabled ? (
-								<span></span>
-							) : this.props.selectedTeams.length > 0 ? (
-								<span className='edit-tree' onClick={this.props.callTreeNodes}>
-									<EditTreeIcon />
-								</span>
-							) : (
-								<span></span>
-							)}
+						<Box className='contributor-details-popover'>
+							<ClickAwayListener onClickAway={this.handleClose}>
+								<span onClick={this.handlePrev}>Prev</span>
+							</ClickAwayListener>
 						</Box>
 					</Box>
-				) : (
-					<span></span>
-				)}
-
+				}
 				{this.state.modalOpen && (
 					<AlertDialog
 						module='organization'
@@ -389,21 +411,21 @@ export default class TeamsKr extends Component {
 }
 
 export const PageFormSection = (props) => {
+
 	const valueChanged = (value, field, type) => {
 		props.valueChanged(props.data.id.toString(), field, type, value);
-	};
-	console.log(props);
+	}
+	console.log(props.treeKrData)
 	return (
 		<div className='team-expanded-form disp-none'>
-			{props.data.isParent == true ? (
+			{ props.data.isParent == true ?
 				<UserAvatarGroup
 					contributorDetails={props.data.children}
 					avatarClassName='contributor-people-img'
 					avatarGroupClassName='contributor-user-avatar'
 				/>
-			) : (
-				''
-			)}
+				: ''
+			}
 			<Box className='assign-target-title'>
 				<Typography>Assign a Target</Typography>
 			</Box>
@@ -418,7 +440,7 @@ export const PageFormSection = (props) => {
 					disableToolbar={false}
 					module='key-attribute'
 					handleDateChange={(date) => {
-						valueChanged(date, 'krStartDate', 'date');
+						valueChanged(date, 'krStartDate', 'date')
 					}}
 				/>
 				<DatePicker
@@ -430,7 +452,7 @@ export const PageFormSection = (props) => {
 					disableToolbar={false}
 					value={props.treeKrData['krDueDate'] ? props.treeKrData['krDueDate'] : ''}
 					handleDateChange={(date) => {
-						valueChanged(date, 'krDueDate', 'date');
+						valueChanged(date, 'krDueDate', 'date')
 					}}
 				/>
 			</Box>
@@ -442,9 +464,7 @@ export const PageFormSection = (props) => {
 						placeholder={'Current'}
 						defaultValue={props.treeKrData['currentValue'] ? props.treeKrData['currentValue'] : ''}
 						fullWidth
-						onChange={(e) => {
-							valueChanged(e.target.value, 'currentValue', 'text');
-						}}
+						onChange={(e) => { valueChanged(e.target.value, 'currentValue', 'text') }}
 					/>
 					<Box className='matrics-field-seprator' component='span'>
 						{'/'}
@@ -455,9 +475,7 @@ export const PageFormSection = (props) => {
 						placeholder={'Target'}
 						defaultValue={props.treeKrData['targetValue'] ? props.treeKrData['targetValue'] : ''}
 						fullWidth
-						onChange={(e) => {
-							valueChanged(e.target.value, 'targetValue', 'text');
-						}}
+						onChange={(e) => { valueChanged(e.target.value, 'targetValue', 'text') }}
 					/>
 				</Box>
 			</Box>
