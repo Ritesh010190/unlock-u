@@ -232,7 +232,7 @@ export default class TeamsOkr extends Component {
 		return (
 			<Fragment>
 				{this.props.open ? (
-					<Box className='contributor-details-popover'>
+					<Box className='contributor-details-popover teamPopover'>
 						<ClickAwayListener onClickAway={this.handleClose}>
 							<Box className='contributors contibutor-score teams-data'>
 								<Box className='tree-view-popover contributor-details-popover'>
