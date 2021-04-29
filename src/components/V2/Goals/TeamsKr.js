@@ -31,7 +31,7 @@ import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
 import AlertDialog from '../../Common/Dialog';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
-enableRipple(true);
+//enableRipple(true);
 
 export default class TeamsKr extends Component {
 	constructor(props) {
@@ -75,7 +75,6 @@ export default class TeamsKr extends Component {
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
-		console.log(args.event.target.classList, nodeData);
 		if (!args.event.target.classList.contains('e-ripple')) {
 			if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-check')) {
 				if (nodeData[0].canHaveForm && nodeDetails.isChecked == 'true') {
@@ -88,9 +87,9 @@ export default class TeamsKr extends Component {
 				this.treeObj.refreshNode(nodeDetails.id, nodeData);
 			} else {
 				if (nodeDetails.isChecked == 'true') {
-					this.treeObj.uncheckAll([nodeDetails.id]);
+					//this.treeObj.uncheckAll([nodeDetails.id]);
 				} else {
-					this.treeObj.checkAll([nodeDetails.id]);
+					//this.treeObj.checkAll([nodeDetails.id]);
 				}
 			}
 		}
