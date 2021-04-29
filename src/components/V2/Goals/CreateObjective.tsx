@@ -660,6 +660,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			myGoalsDetails: updatedDetail,
 		});
 	};
+
 	/** render component elements */
 	return (
 		<Fragment>
