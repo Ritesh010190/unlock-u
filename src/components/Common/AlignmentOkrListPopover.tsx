@@ -1,6 +1,6 @@
 import React, { FC, Fragment, useState } from 'react';
 import { Accordion, AccordionDetails, AccordionSummary, Box, MenuItem, MenuList, Typography } from '@material-ui/core';
-import { getMonthDate, getUserDetails } from '../../config/utils';
+import { getMonthDate, getTime, getUserDetails } from '../../config/utils';
 import { LinkIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { OKRButton } from './OKRButton';
@@ -66,7 +66,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 											<Box className='alignment-okr-right'>
 												<Fragment>
 													<Typography variant='body2'>{item.score}%</Typography>
-													<Typography variant='body2'>{item?.objectiveLastUpdatedTime}</Typography>
+													<Typography variant='body2'>{getTime(item?.objectiveLastUpdatedTime)}</Typography>
 												</Fragment>
 											</Box>
 										</MenuItem>
@@ -92,7 +92,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 													<Box className='alignment-okr-right'>
 														<Fragment>
 															<Typography variant='body2'>{kr.krScore}%</Typography>
-															<Typography variant='body2'>{kr?.krLastUpdatedTime}</Typography>
+															<Typography variant='body2'>{getTime(kr?.krLastUpdatedTime)}</Typography>
 														</Fragment>
 													</Box>
 												</MenuItem>
