@@ -20,6 +20,8 @@ import {
 	RequestOneOnOneIcon,
 	ViewFeedback,
 } from '../../../config/svg/PersonalFeedbackSvg';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../../../config/app-url';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -59,6 +61,17 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setOpenMenu(false);
 	};
 
+	const redirectViewOkr = async (employeeId: Number) => {
+		const data = 'empId=' + employeeId;
+		const resp = await props.getUserById(data);
+		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+			if (resp.data.entity) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+			}
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 	return (
 		<Fragment>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -79,6 +92,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											onClick={() => {
 												setAnchorEl(null);
 												setOpenMenu(false);
+												redirectViewOkr(okr.employeeId);
 											}}
 										>
 											<ListItemIcon>
