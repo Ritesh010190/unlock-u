@@ -161,7 +161,7 @@ export default class CompactViewPeopleMap extends SampleBase {
 					<div className='content-wrapper flex'>
 						<div className='first-comp'>
 							<DiagramComponent
-								id='diagram1'
+								id='diagram'
 								ref={(diagram) => (diagramInstance = diagram)}
 								width={'100%'}
 								height={'1500px'}
