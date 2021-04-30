@@ -247,11 +247,11 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					return item;
 				});
 				getMyTeamOKR(teamsOKR);
-				fetchOkr(true);
 			}
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
+			fetchOkr(true);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				enqueueSnackbar(t('booleanProgressUpdated'), {
