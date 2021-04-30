@@ -10,6 +10,7 @@ import { getFullName, getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
+import AlertDialog from '../../Common/Dialog';
 
 export const TeamsOkrList: React.FC<any> = (props) => {
 	const {
@@ -25,6 +26,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		showAddGoal,
 		getMyTeamOKR,
 		teamsOKR,
+		deleteContributor,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -232,6 +234,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					}
 					return item;
 				});
+				getMyTeamOKR(teamsOKR);
 			}
 
 			setMyGoalList(updatedList);
@@ -648,6 +651,52 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			setMyGoalList(items);
 		} catch (e) {}
 	};
+	const showErrorMsgWithObject = (response: any) => {
+		try {
+			const errorMessages = Object.values(response?.data?.messageList);
+			if (errorMessages && errorMessages.length > 0) {
+				errorMessages.forEach((item: any) =>
+					enqueueSnackbar(item, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					})
+				);
+			}
+		} catch (e) {}
+	};
+	/** Delete objective and kr api call */
+	const handleCloseObjectiveModal = async (event: any, type: Number) => {
+		const userDetail: any = getUserDetails();
+		const dataProps = objectiveModalProps;
+		const { id } = dataProps;
+		const { employeeId } = userDetail;
+		let message = '';
+		if (type === 1) {
+			message = 'Objective';
+
+			if (dataProps.type === 1) {
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const response = await props.deleteObjective(data);
+				if (response.data.status === 200) {
+					getMyTeamOKR(teamsOKR);
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+				} else {
+					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
+				}
+			} else {
+				message = 'Key Result';
+				const data = `goalKeyId=${id}&employeeId=${employeeId}`;
+				const response = await deleteContributor(data);
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
+					getMyTeamOKR(teamsOKR);
+				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+					showErrorMsgWithObject(response);
+				}
+			}
+		}
+		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
+	};
 
 	return (
 		<Fragment>
@@ -742,6 +791,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					)}
 				</Droppable>
 			</DragDropContext>
+			{objectiveModalProps.open && (
+				<AlertDialog
+					module={objectiveModalProps.module ? objectiveModalProps.module : 'goals'}
+					message={objectiveModalProps.message}
+					handleCloseModal={handleCloseObjectiveModal}
+					modalOpen={objectiveModalProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };
