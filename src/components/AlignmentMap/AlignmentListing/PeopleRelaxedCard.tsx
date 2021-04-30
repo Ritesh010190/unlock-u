@@ -70,7 +70,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								<CircularProgress
 									percentage={data?.data.score}
 									score={data?.data.score}
-									dueDate={data?.data?.CycleEndDate}
+									dueDate={data?.data?.cycleEndDate}
 								/>
 							</Box>
 							<OkrPopperMenu
