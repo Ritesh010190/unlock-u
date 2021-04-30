@@ -4,7 +4,7 @@ import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
-import { OkrProgressBar } from './OkrProgressBar';
+import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../OkrPopperMenu';

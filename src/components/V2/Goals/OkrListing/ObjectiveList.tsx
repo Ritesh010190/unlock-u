@@ -11,7 +11,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 } from '../../../../config/utils';
-import { OkrProgressBar } from './OkrProgressBar';
+import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
 import { OkrPopperMenu } from '../OkrPopperMenu';

@@ -14,10 +14,10 @@ import {
 	Typography,
 	withStyles,
 } from '@material-ui/core';
-import './style.scss';
-import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../../../config/utils';
-import { Enums } from '../../../../config/enums';
-import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import './../V2/Goals/OkrListing/style.scss';
+import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../config/utils';
+import { Enums } from '../../config/enums';
+import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
