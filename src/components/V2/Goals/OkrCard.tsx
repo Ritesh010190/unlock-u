@@ -382,10 +382,10 @@ export const OkrCard: React.FC<any> = (props) => {
 								<Box className='teams-card-top'>
 									<Box className='teams-info-details'>
 										<Avatar
-											style={{
-												backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-												color: team?.teamLogo ? 'transparent' : getRandomColor(),
-											}}
+											// style={{
+											// 	backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+											// 	color: team?.teamLogo ? 'transparent' : getRandomColor(),
+											// }}
 											src={team?.teamLogo}
 										>
 											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
