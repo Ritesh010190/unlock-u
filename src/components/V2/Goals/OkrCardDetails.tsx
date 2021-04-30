@@ -25,6 +25,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		handleMenuAction,
 		showAddGoal,
 		getMyTeamOKR,
+		fetchOkr,
 	} = props;
 
 	const ProgressCard = (cardDetails: any) => {
@@ -185,6 +186,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					teamsOKR={teamsOKR}
 					teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
 					getMyTeamOKR={getMyTeamOKR}
+					fetchOkr={fetchOkr}
 				/>
 			) : (
 				<Box className='welcome-content' id='welcome-id'>

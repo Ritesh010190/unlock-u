@@ -37,6 +37,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		currentUser,
 		updateNudgeTeams,
 		getMyTeamOKRDetails,
+		fetchOkr,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -362,6 +363,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						userDetail={userDetail}
 						handleMenuAction={handleMenuAction}
 						getMyTeamOKR={getMyTeamOKR}
+						fetchOkr={fetchOkr}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>

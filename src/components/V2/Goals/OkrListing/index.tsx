@@ -704,6 +704,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
+			fetchOkr(true);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				enqueueSnackbar(t('booleanProgressUpdated'), {
@@ -1943,7 +1944,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={1}>
-					<OkrCard {...props} userDetail={userDetail} showApiMsgs={showApiMsgs} />
+					<OkrCard {...props} userDetail={userDetail} showApiMsgs={showApiMsgs} fetchOkr={fetchOkr} />
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
