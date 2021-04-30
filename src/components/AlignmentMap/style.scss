@@ -842,6 +842,7 @@
 	max-width: 500px;
 	z-index: 99999;
 	display: none;
+	
 	&.only-kr-popover{
 		padding:0.3125em;
 		ul.alignment-okr-list.only-kr-list{
@@ -879,8 +880,9 @@
 			padding: 0px;			
 			.alignment-okr-list{
 				li{
-					border-radius: 0.375em 0.375em 0 0;
+					
 					.button-blue-kr {
+						pointer-events: none;
 						&:hover{
 							box-shadow: none;
 						}
@@ -987,6 +989,9 @@
 		@include custom-scrollbar;
 		//min-height: 360px;
 	}
+	.alignment-okr-popover-shadow{
+			
+	}
 	ul.alignment-okr-list{
 		padding: 0px 0;
 		position: relative;
@@ -1019,6 +1024,12 @@
 				text-align: right;
 				.MuiTypography-body2{
 					font-size: $textSize3;
+				}
+			}
+			.button-gray-kr{
+				pointer-events: none;
+				&:hover{
+					box-shadow: none!important;
 				}
 			}
 		}
