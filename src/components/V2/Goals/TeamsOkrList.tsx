@@ -2,6 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
+import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { DurationCycleDetailProps } from './dataTypes';
 import { ObjectiveList } from './OkrListing/ObjectiveList';
@@ -11,6 +12,11 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
+import { SearchUserPopover } from './SearchUserPopover';
+import { AddContributorDetail } from './KeyResult/AddContributorDetail';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRButton } from '../../Common/OKRButton';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 
 export const TeamsOkrList: React.FC<any> = (props) => {
 	const {
@@ -27,6 +33,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		getMyTeamOKR,
 		teamsOKR,
 		deleteContributor,
+		fetchOkr,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -67,6 +74,11 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
+	const [loader, setLoader] = useState<boolean>(false);
+	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -239,6 +251,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
+			fetchOkr(true);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				enqueueSnackbar(t('booleanProgressUpdated'), {
@@ -248,6 +261,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			}
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
+		}
+	};
+	const handleAddContributor = (event: any, type: String) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			setKRAttrDateError(defaultKRDateError);
+			setOpenAddContributorDrawer(false);
 		}
 	};
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
@@ -698,6 +719,239 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
+	const getCurrencyIcon = (currencyName: String) => {
+		switch (currencyName) {
+			case 'Dollar':
+				return <DollarIcon />;
+			case 'Euro':
+				return <EuroIcon />;
+			case 'Rupee':
+				return <RupeeIcon />;
+			case 'Yen':
+				return <YenIcon />;
+			case 'Pound':
+				return <PoundIcon />;
+			default:
+				break;
+		}
+	};
+
+	const onSaveContributorDetailClick = async (event: any, contributorDetail: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setLoader(true);
+		setSnackbarProps({});
+		if (contributorDetail) {
+			let krDetails =
+				objectiveKRDetails && objectiveKRDetails.krDetails
+					? objectiveKRDetails.krDetails
+					: objectiveKRDetails.okrDetails;
+			krDetails = { ...krDetails, contributors: [contributorDetail] };
+			const response = await props.updateKrAttributes(krDetails);
+			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
+				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+				setLoader(false);
+				setOpenAddContributorDrawer(false);
+				setKRAttrDateError(defaultKRDateError);
+				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
+				props.fetchOkr();
+			}
+		}
+	};
+
+	const validateAddContributorForm = (formData: any) => {
+		if (formData.assignmentTypeId === Enums.TWO) {
+			if (!formData.objectiveName) {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			} else if (formData.objectiveName.trim() === '') {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			}
+		}
+		if (!formData.keyResult) {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		} else if (formData.keyResult.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		}
+		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
+		return true;
+	};
+
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+
+	const onSaveBecomeContributorClick = async (event: any, contributorDetail: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setLoader(true);
+		setSnackbarProps({});
+		if (contributorDetail) {
+			const krDetails = {
+				goalKeyId: contributorDetail.goalKeyId,
+				goalObjectiveId: contributorDetail.goalObjectiveId || Enums.ZERO,
+				employeeId: contributorDetail.employeeId,
+				startDate: contributorDetail.startDate,
+				goalStatusId: contributorDetail.goalStatusId,
+				goalTypeId: Enums.TWO,
+				score: contributorDetail.score,
+				keyDescription: contributorDetail.keyResult,
+				dueDate: contributorDetail.dueDate,
+				krStatusId: contributorDetail.krStatusId,
+				currentValue: 0,
+				targetValue: contributorDetail.targetValue,
+				assignmentTypeId: contributorDetail.assignmentTypeId,
+				krAssignerMessage: contributorDetail.krAssignerMessage,
+				startValue: contributorDetail.startValue,
+				metricId: contributorDetail.metricId,
+				currencyId: contributorDetail.currencyId,
+				ObjectiveCycleId: currentCycleId,
+			};
+
+			const response = await props.becomeContributor(krDetails);
+			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
+				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
+				setLoader(false);
+				setOpenAddContributorDrawer(false);
+				setBecomeAContributor(false);
+				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
+				props.fetchOkr();
+			}
+		}
+	};
+
+	const onSelectedUser = async (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
+			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
+				objectiveKRDetails && objectiveKRDetails.krDetails
+					? objectiveKRDetails.krDetails
+					: objectiveKRDetails.okrDetails;
+			const { contributors } =
+				objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : { contributors: [] };
+			const selectedUser = selected[0];
+			const isExist =
+				contributors && contributors.length
+					? contributors.find((item: any) => item.employeeId === selectedUser.employeeId)
+					: false;
+			if (isExist) {
+				setSelectedContributorDetails(contributorObject);
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+				if (isExist.krStatusId === Enums.ONE) {
+					//Pending
+					enqueueSnackbar(`${t('pendingUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else if (isExist.krStatusId === Enums.THREE) {
+					//Declined
+					enqueueSnackbar(`${t('declinedUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				const { okrDetails, krDetails } = objectiveKRDetails;
+				let sourceType = Enums.TWO;
+				const details = krDetails ? krDetails : okrDetails;
+				const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
+				const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
+				const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
+				const resp = await props.checkAlignStatus(apiData);
+				const { entity } = resp.data;
+				if (entity && entity?.isAligned === false) {
+					setSelectedContributorDetails({
+						...selectedContributorDetails,
+						...selectedUser,
+						goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+						krStatusId: Enums.ONE,
+						krStatusName: 'Pending',
+						assignmentTypeId: assignmentTypeId || Enums.TWO,
+						keyResult: keyDescription || '',
+						score: score || Enums.ZERO,
+						startDate: startDate || '',
+						dueDate: dueDate || '',
+						startValue: startValue || Enums.ZERO,
+						targetValue: targetValue || Enums.ZERO,
+						message: '',
+						metricName: '',
+						currencyName: '',
+						objectiveName: objectiveName || '',
+						isAddedNew: true,
+					});
+					setAddContributorAnchorEl(null);
+					setAddContributorOpen(false);
+					setOpenAddContributorDrawer(true);
+					setKRAttrDateError(defaultKRDateError);
+				} else if (entity?.isAligned && entity?.alignStatus) {
+					if (entity?.alignStatus === Enums.ONE) {
+						//Pending
+						enqueueSnackbar(`${t('pendingUserMessage')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					} else if (entity?.alignStatus === Enums.THREE) {
+						//Declined
+						enqueueSnackbar(`${t('declinedUserMessage')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					} else {
+						enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+							variant: 'info',
+							autoHideDuration: 3000,
+						});
+					}
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
+			}
+		} else {
+			setSelectedContributorDetails(contributorObject);
+		}
+	};
+
 	return (
 		<Fragment>
 			<DragDropContext onDragEnd={onDragEnd}>
@@ -798,6 +1052,96 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					handleCloseModal={handleCloseObjectiveModal}
 					modalOpen={objectiveModalProps.open}
 				/>
+			)}
+			{addContributorOpen ? (
+				<SearchUserPopover
+					{...props}
+					addContributorAnchorEl={addContributorAnchorEl}
+					addContributorOpen={addContributorOpen}
+					setAddContributorOpen={setAddContributorOpen}
+					setAddContributorAnchorEl={setAddContributorAnchorEl}
+					isCustomStyle={customStyle}
+					onSelectedUser={onSelectedUser}
+					handleSearchUserInputChange={handleSearchUserInputChange}
+				/>
+			) : (
+				<></>
+			)}
+			{openAddContributorDrawer ? (
+				<OKRDrawer
+					drawerClassName={'okr-right-panel add-contributor-panel'}
+					open={openAddContributorDrawer}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={becomeAContributor ? t('becomeAContributor') : t('addAContributor')}
+					moreButton={<></>}
+					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
+					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
+					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+					hideDefaultButton={true}
+					loader={loader}
+				>
+					<Fragment>
+						<AddContributorDetail
+							{...props}
+							type={becomeAContributor ? 3 : 1}
+							goalList={myGoalList}
+							krContributorDetailDashboard={krContributorDetailDashboard}
+							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+							defaultKRDashboardDateError={krAttrDateError}
+							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+							onSaveContributorDetailClick={onSaveContributorDetailClick}
+							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+							selectedContributorDetails={selectedContributorDetails}
+							getCurrencyIcon={getCurrencyIcon}
+							objectiveDetail={objectiveKRDetails.okrDetails}
+							keyAttribute={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
+							keyData={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
+						/>
+
+						{!becomeAContributor && (
+							<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+								<OKRButton
+									className='button-blue-text'
+									text={t('cancelBtn')}
+									handleClick={(event: any) => handleAddContributor(event, 'close')}
+								/>
+								<OKRButton
+									disabled={false}
+									className='button-blue-filled'
+									text={t('send')}
+									handleClick={(event: any) => {
+										const datesDifferenceInDays = moment(
+											new Date(krContributorDetailDashboard.startDate || new Date())
+										).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+										if (Boolean(datesDifferenceInDays)) {
+											setKRAttrDateError({
+												error: t('startDateDueDateError'),
+												helperText: t('startDateDueDateError'),
+												type: 'Date',
+											});
+										} else {
+											if (validateAddContributorForm(krContributorDetailDashboard)) {
+												setKRAttrDateError(defaultKRDateError);
+												onSaveContributorDetailClick &&
+													onSaveContributorDetailClick(event, krContributorDetailDashboard);
+											}
+										}
+									}}
+								/>
+							</Box>
+						)}
+					</Fragment>
+				</OKRDrawer>
+			) : (
+				<></>
 			)}
 		</Fragment>
 	);
