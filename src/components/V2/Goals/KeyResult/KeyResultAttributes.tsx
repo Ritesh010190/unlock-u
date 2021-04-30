@@ -577,12 +577,39 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
 		console.log(contributorDetail);
 		console.log(selectedTeams);
-		return;
-		//setContributorDetails(updateContributors);
-		//updateKeyAttrDetail('contributors', updateContributors);
-		setHideDefaultButton(false);
+		let updateContributors: any = [];
+		selectedTeams.forEach((selectedTeam:any) => {
+			let idVal =  selectedTeam.id;
+			if(!selectedTeam.isParent) {
+				idVal = selectedTeam.id.split('_')[1]
+			}
+			let contData = {
+				employeeId: idVal,
+				assignmentTypeId: 0,
+				objectiveName: contributorDetail.objectiveName,
+				fullName: selectedTeam.fullName,
+				keyResult: contributorDetail.keyResult,
+				score: 0,
+				startDate: selectedTeam.startDate,
+				dueDate: selectedTeam.dueDate,
+				currentValue: selectedTeam.currentValue,
+				targetValue: selectedTeam.targetValue,
+				krAssignerMessage: contributorDetail.krAssignerMessage,
+				krStatusId: 0,
+				goalStatusId: 0,
+				cycleId: 0,
+				year: 0,
+				startValue: 0,
+				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
+				isTeamSelected: selectedTeam.isParent ? true : false,
+			};
+			updateContributors.push(contData);
+		});
+		console.log(updateContributors);
+		setContributorDetails(updateContributors);
+		setShowTeamsOkr(false);
+		updateKeyAttrDetail('contributors', updateContributors);
 		setIsButtonDisable(false);
-		setSelectedContributorDetails(contributorObject);
 		setIsContributorUpdated(true);
 	};
 	const onHandleCancelClick = (_event: any) => {
@@ -706,8 +733,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const prepareTeamData = (data: any) => {
+		console.log(keyAttribute);
 		let completeOrgData: any = [];
 		let tCount = 0;
+		let selValParent: string[] = [];
+		let selValChild: string[] = [];
+		let selVal: string[] = [];
+		if(keyAttribute.contributors && keyAttribute.contributors.length>0){
+			keyAttribute.contributors.forEach((contributor:any) => {
+				if(contributor.isTeamSelected === true) {
+					selVal.push(contributor.teamId)
+					selValParent.push(contributor.teamId);
+				} else {
+					selVal.push(contributor.teamId+ '_'+contributor.employeeId)
+					selValChild.push(contributor.teamId+ '_'+contributor.employeeId)
+				}
+			})
+		}
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -724,12 +766,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isParent: true,
 				secondaryText: orgData.parentName,
 				imagePath: orgData.imagePath,
+				isChecked: selValParent.indexOf(orgData.organisationId) !== -1,
+				hasForm: selValParent.indexOf(orgData.organisationId) !== -1,
+				expanded:false
 			};
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData.forEach((childData: any) => {
+				let isExists = selValChild.indexOf(orgData.organisationId + '_' + childData.employeeId) !== -1;
 				let childObj = {
 					id: orgData.organisationId + '_' + childData.employeeId,
+					isChecked: isExists,
 					employeeId: childData.employeeId,
 					fullName: childData.firstName + ' ' + childData.lastName,
 					teamCount: childData.teamCount,
@@ -739,15 +786,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					canHaveForm: true,
 					isParent: false,
 					parentID: orgData.organisationId,
+					hasForm: isExists,
+					teamId: orgData.organisationId
 				};
+				if(isExists === true) {
+					teamObj.expanded = true;
+				}
 				childrenData.push(childObj);
 				tCount++;
 			});
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
-
-		let selVal: string[] = [];
+		
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);

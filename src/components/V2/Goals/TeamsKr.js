@@ -81,7 +81,7 @@ export default class TeamsOkr extends Component {
 		}
 	};
 	handleClose = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true });
+		this.setState({ s1: [], selectedTeamIds: [], callAgain: true,nextClicked:false,prevClicked:false });
 		this.props.setOpen(false);
 	};
 	onSearchData = (searchString) => {
@@ -99,13 +99,11 @@ export default class TeamsOkr extends Component {
 				if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 					nodeDetails.hasForm = true;
 					nodeData[0].hasForm = true;
-					let closetElement = args.event.target.closest('.e-list-item');
-					if (closetElement) {
-						closetElement.classList.add('d');
-					}
+					nodeDetails.hasChildren= false;
 				} else {
 					nodeDetails.hasForm = false;
 					nodeData[0].hasForm = false;
+					nodeDetails.hasChildren= false;
 					delete this.state.treeKrData[nodeDetails.id];
 				}
 				this.treeObj.refreshNode(nodeDetails.id, nodeData);
@@ -157,6 +155,7 @@ export default class TeamsOkr extends Component {
 		this.props.setSelectedTeams(this.state.crTeams);
 		this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
 		this.props.setIsSaveDisabled(false);
+		this.setState({nextClicked:false,prevClicked:false})
 	};
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
@@ -193,7 +192,7 @@ export default class TeamsOkr extends Component {
 		return nodes;
 	};
 	handleCancel = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true });
+		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked:false,prevClicked:false });
 		this.handleClose();
 	};
 	handleNext = () => {
@@ -214,107 +213,110 @@ export default class TeamsOkr extends Component {
 	render() {
 		return (
 			<Fragment>
-				{this.state.nextClicked === false ? (
-					<Box>
-						{this.props.open ? (
+				{this.props.open ?
+					this.state.nextClicked === false ? (
+						<Box>
+							{this.props.open ? (
+								<Box className='contributor-details-popover'>
+									<ClickAwayListener onClickAway={this.handleClose}>
+										<Box className='contributors contibutor-score teams-data'>
+											<Box className='tree-view-popover contributor-details-popover'>
+												<div className='search-btn'>
+													<div className='search-icon'>
+														<SearchIcon />
+													</div>
+													<InputBase
+														placeholder={'Search Team'}
+														className='search-area'
+														autoFocus={true}
+														onChange={(e) => this.onSearchData(e)}
+													/>
+												</div>
+												{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
+													<Box>
+														<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
+															<TreeViewComponent
+																ref={(treeview) => {
+																	this.treeObj = treeview;
+																}}
+																showCheckBox={true}
+																fields={{
+																	dataSource: this.props.treeNodesData,
+																	id: 'id',
+																	text: 'fullName',
+																	child: 'children',
+																}}
+																nodeTemplate={this.nodeTemplate.bind(this)}
+																nodeClicked={this.nodeClicked.bind(this)}
+															/>
+														</div>
+
+														<div className='teams-okr-btns'>
+															<Button
+																className='cancelBtnClass button-blue-text'
+																color='primary'
+																onClick={this.handleCancel}
+															>
+																Cancel
+															</Button>
+															<Button
+																disabled={this.state.disableButton}
+																className='button-blue-filled'
+																color='primary'
+																onClick={this.handleNext}
+															>
+																Next
+															</Button>
+														</div>
+													</Box>
+												) : this.props.teamsLoading ? (
+													<div className='teams-loader'>
+														<span>Loading...</span>
+													</div>
+												) : (
+													<div className='no-teams'>
+														<Box display='flex' justifyContent='center'>
+															<Box className='no-record-message' textAlign='center'>
+																<Typography variant='h1' component='h2'>
+																	{this.props.t('CommonOOPS')}
+																</Typography>
+																<Typography>{this.props.t('noTeamFound')}</Typography>
+																<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
+															</Box>
+														</Box>
+													</div>
+												)}
+											</Box>
+										</Box>
+									</ClickAwayListener>
+								</Box>
+							) : (
+								<span></span>
+							)}
+						</Box>
+					) : (
+						<Box>
 							<Box className='contributor-details-popover'>
 								<ClickAwayListener onClickAway={this.handleClose}>
 									<Box className='contributors contibutor-score teams-data'>
 										<Box className='tree-view-popover contributor-details-popover'>
-											<div className='search-btn'>
-												<div className='search-icon'>
-													<SearchIcon />
-												</div>
-												<InputBase
-													placeholder={'Search Team'}
-													className='search-area'
-													autoFocus={true}
-													onChange={(e) => this.onSearchData(e)}
-												/>
-											</div>
-											{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
-												<Box>
-													<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
-														<TreeViewComponent
-															ref={(treeview) => {
-																this.treeObj = treeview;
-															}}
-															showCheckBox={true}
-															fields={{
-																dataSource: this.props.treeNodesData,
-																id: 'id',
-																text: 'fullName',
-																child: 'children',
-															}}
-															nodeTemplate={this.nodeTemplate.bind(this)}
-															nodeClicked={this.nodeClicked.bind(this)}
-														/>
-													</div>
-
-													<div className='teams-okr-btns'>
-														<Button
-															className='cancelBtnClass button-blue-text'
-															color='primary'
-															onClick={this.handleCancel}
-														>
-															Cancel
-														</Button>
-														<Button
-															disabled={this.state.disableButton}
-															className='button-blue-filled'
-															color='primary'
-															onClick={this.handleNext}
-														>
-															Next
-														</Button>
-													</div>
-												</Box>
-											) : this.props.teamsLoading ? (
-												<div className='teams-loader'>
-													<span>Loading...</span>
-												</div>
-											) : (
-												<div className='no-teams'>
-													<Box display='flex' justifyContent='center'>
-														<Box className='no-record-message' textAlign='center'>
-															<Typography variant='h1' component='h2'>
-																{this.props.t('CommonOOPS')}
-															</Typography>
-															<Typography>{this.props.t('noTeamFound')}</Typography>
-															<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
-														</Box>
-													</Box>
-												</div>
-											)}
+											<TeamContributorDetail
+												t={this.props.t}
+												selectedContributorDetails={this.props.selectedContributorDetails}
+												keyAttribute={this.props.keyAttribute}
+												okrMasterData={this.props.okrMasterData}
+												onHandleCancelClick={this.handleCancel}
+												handleBack={this.handleBack}
+												onSaveContributorDetailClick={this.onSaveContributorDetailClick}
+											></TeamContributorDetail>
 										</Box>
 									</Box>
 								</ClickAwayListener>
 							</Box>
-						) : (
-							<span></span>
-						)}
-					</Box>
-				) : (
-					<Box>
-						<Box className='contributor-details-popover'>
-							<ClickAwayListener onClickAway={this.handleClose}>
-								<Box className='contributors contibutor-score teams-data'>
-									<Box className='tree-view-popover contributor-details-popover'>
-										<TeamContributorDetail
-											t={this.props.t}
-											selectedContributorDetails={this.props.selectedContributorDetails}
-											keyAttribute={this.props.keyAttribute}
-											okrMasterData={this.props.okrMasterData}
-											onHandleCancelClick={this.handleCancel}
-											handleBack={this.handleBack}
-											onSaveContributorDetailClick={this.onSaveContributorDetailClick}
-										></TeamContributorDetail>
-									</Box>
-								</Box>
-							</ClickAwayListener>
 						</Box>
-					</Box>
-				)}
+					)
+					: ''
+				}
 			</Fragment>
 		);
 	}
@@ -324,10 +326,10 @@ export const PageFormSection = (props) => {
 	const [startDate, setStartDate] = useState('');
 	const [endDate, setEndDate] = useState('');
 	const valueChanged = (value, field, type) => {
-		if (field === 'krStartDate') {
+		if (field === 'startDate') {
 			setStartDate(formatDate(value));
 			props.valueChanged(props.data.id.toString(), field, type, value);
-		} else if (field === 'krDueDate') {
+		} else if (field === 'dueDate') {
 			setEndDate(formatDate(value));
 			props.valueChanged(props.data.id.toString(), field, type, value);
 		} else {
@@ -359,13 +361,13 @@ export const PageFormSection = (props) => {
 					id={'kr-start-date'}
 					name={''}
 					showLabel={false}
-					value={props.treeKrData['krStartDate'] ? props.treeKrData['krStartDate'] : startDate ? startDate : ''}
+					value={props.treeKrData['startDate'] ? props.treeKrData['startDate'] : startDate ? startDate : ''}
 					format='MMM d, yyyy'
 					open={true}
 					disableToolbar={false}
 					module='key-attribute'
 					handleDateChange={(date) => {
-						valueChanged(date, 'krStartDate', 'date');
+						valueChanged(date, 'startDate', 'date');
 					}}
 				/>
 				<DatePicker
@@ -375,9 +377,9 @@ export const PageFormSection = (props) => {
 					format='MMM d, yyyy'
 					open={true}
 					disableToolbar={false}
-					value={props.treeKrData['krDueDate'] ? props.treeKrData['krDueDate'] : endDate ? endDate : ''}
+					value={props.treeKrData['dueDate'] ? props.treeKrData['dueDate'] : endDate ? endDate : ''}
 					handleDateChange={(date) => {
-						valueChanged(date, 'krDueDate', 'date');
+						valueChanged(date, 'dueDate', 'date');
 					}}
 				/>
 			</Box>
