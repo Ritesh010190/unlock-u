@@ -33,6 +33,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		getMyTeamOKR,
 		teamsOKR,
 		deleteContributor,
+		fetchOkr,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -245,7 +246,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					}
 					return item;
 				});
-				// getMyTeamOKR(teamsOKR);
+				getMyTeamOKR(teamsOKR);
+				fetchOkr(true);
 			}
 
 			setMyGoalList(updatedList);
