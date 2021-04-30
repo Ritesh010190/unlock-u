@@ -600,7 +600,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				startValue: 0,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				isTeamSelected: selectedTeam.isParent ? true : false,
-				selectedMetric: selectedMetricDetail
+				selectedMetric: selectedMetricDetail,
 			};
 			updateContributors.push(contData);
 		});
@@ -722,7 +722,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const getUserTeams = async () => {
-		if(completeOrgData.length === 0) {
+		if (completeOrgData.length === 0) {
 			const apiRes = await props.getUserTeamsData('?goalType=2');
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -775,12 +775,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				hasForm: selValParent.indexOf(orgData.organisationId) !== -1,
 				expanded: false,
 			};
-			if(nodesData[orgData.organisationId]) {
+			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
-					dueDate : nodesData[orgData.organisationId]['dueDate'],
-					currentValue : nodesData[orgData.organisationId]['currentValue'],
-					startDate : nodesData[orgData.organisationId]['startDate'],
-					targetValue : nodesData[orgData.organisationId]['targetValue'],
+					dueDate: nodesData[orgData.organisationId]['dueDate'],
+					currentValue: nodesData[orgData.organisationId]['currentValue'],
+					startDate: nodesData[orgData.organisationId]['startDate'],
+					targetValue: nodesData[orgData.organisationId]['targetValue'],
 				});
 			}
 			let orgEmpData = orgData.teamEmployees;
@@ -806,12 +806,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				if (isExists === true) {
 					teamObj.expanded = true;
 				}
-				if(nodesData[childKey]) {
+				if (nodesData[childKey]) {
 					childObj = Object.assign(childObj, {
-						dueDate : nodesData[childKey]['dueDate'],
-						currentValue : nodesData[childKey]['currentValue'],
-						startDate : nodesData[childKey]['startDate'],
-						targetValue : nodesData[childKey]['targetValue'],
+						dueDate: nodesData[childKey]['dueDate'],
+						currentValue: nodesData[childKey]['currentValue'],
+						startDate: nodesData[childKey]['startDate'],
+						targetValue: nodesData[childKey]['targetValue'],
 					});
 				}
 				childrenData.push(childObj);

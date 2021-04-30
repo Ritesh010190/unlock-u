@@ -132,10 +132,7 @@ export default class TeamsOkr extends Component {
 					{(data.hasForm || this.state.selectedTeamIds.indexOf(data.id) !== -1) && (
 						<div className='child'>
 							{' '}
-							<PageFormSection
-								data={data}
-								valueChanged={this.valueChanged}
-							/>
+							<PageFormSection data={data} valueChanged={this.valueChanged} />
 						</div>
 					)}
 				</div>
@@ -160,7 +157,7 @@ export default class TeamsOkr extends Component {
 			let treeData = this.treeObj.getTreeData(nodeId);
 			if (treeData.length > 0) {
 				if (treeData[0].isParent) {
-					parentArr.push(treeData[0].id)
+					parentArr.push(treeData[0].id);
 					nodes.push(treeData[0]);
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
 					nodes.push(treeData[0]);
