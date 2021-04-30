@@ -343,7 +343,7 @@ export default class TeamsOkr extends Component {
 									}}
 									transformOrigin={{
 										vertical: 'top',
-										horizontal: 'left',
+										horizontal: 'right',
 									}}
 									keepMounted
 									open={Boolean(this.state.anchorEl)}
@@ -493,14 +493,14 @@ export const UserInfo = (props) => {
 				</div>
 				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
 					<p className='MuiTypography-root MuiTypography-body2'>
-						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
 						) : (
 							''
 						)}
-						{kr.membersCount !== undefined ? (
-							<span className='secondary-text-span'>{kr.membersCount} Members</span>
+						{kr.membersCount != undefined ? (
+							<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
 						) : (
 							''
 						)}

@@ -84,8 +84,8 @@ export const Dashboard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='okr-counts-text'>
-						<Typography variant='body2'>{`${okrCount || 0} Objectives`}</Typography>
-						<Typography variant='body2'>{`${keyCount || 0} Key Results`}</Typography>
+						<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
+						<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
 					</Box>
 					<Box className='user-count-txt'>
 						<ProfileIcon />
