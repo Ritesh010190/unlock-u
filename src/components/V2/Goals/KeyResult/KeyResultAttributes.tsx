@@ -754,9 +754,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					selVal.push(contributor.teamId + '_' + contributor.employeeId);
 					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
 					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
-					if(parentCounter[contributor.teamId]) {
+					if (parentCounter[contributor.teamId]) {
 						parentCounter[contributor.teamId]++;
-					} else{
+					} else {
 						nodesData[contributor.teamId] = contributor;
 						parentCounter[contributor.teamId] = 1;
 					}
@@ -779,14 +779,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isParent: true,
 				secondaryText: orgData.parentName,
 				imagePath: orgData.imagePath,
-				isChecked: 
-					selValParent.indexOf(orgData.organisationId) !== -1 || 
-					(parentCounter[orgData.organisationId] && parentCounter[orgData.organisationId] === orgData.teamEmployees.length)	
-				,
-				hasForm: 
-					selValParent.indexOf(orgData.organisationId) !== -1 || 
-					(parentCounter[orgData.organisationId] && parentCounter[orgData.organisationId] === orgData.teamEmployees.length)	
-				,
+				isChecked:
+					selValParent.indexOf(orgData.organisationId) !== -1 ||
+					(parentCounter[orgData.organisationId] &&
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
+				hasForm:
+					selValParent.indexOf(orgData.organisationId) !== -1 ||
+					(parentCounter[orgData.organisationId] &&
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
 				expanded: false,
 			};
 			if (nodesData[orgData.organisationId]) {
@@ -802,9 +802,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			orgEmpData.forEach((childData: any) => {
 				let childKey = orgData.organisationId + '_' + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
-				if(
-					selValParent.indexOf(orgData.organisationId) !== -1 || 
-					(parentCounter[orgData.organisationId] && parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
+				if (
+					selValParent.indexOf(orgData.organisationId) !== -1 ||
+					(parentCounter[orgData.organisationId] &&
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
 				) {
 					isExists = false;
 				}
@@ -1313,7 +1314,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											getCurrencyIcon={getCurrencyIcon}
 											onDeleteContributor={onDeleteContributor}
 											t={props.t}
-											goalTypeId={goalDetail && goalDetail?.okr?.goalTypeId ? goalDetail.okr.goalTypeId : objectiveDetail.goalTypeId}
+											goalTypeId={
+												goalDetail && goalDetail?.okr?.goalTypeId
+													? goalDetail.okr.goalTypeId
+													: objectiveDetail.goalTypeId
+											}
 										/>
 									)}
 								</Box>

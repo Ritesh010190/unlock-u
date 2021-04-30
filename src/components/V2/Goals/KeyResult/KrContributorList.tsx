@@ -18,7 +18,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		getCurrencyIcon,
 		okrMasterData,
 		onDeleteContributor,
-		goalTypeId
+		goalTypeId,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -54,8 +54,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 
 	const getMetricCurrencyIcon = (item: any) => {
 		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
-		console.log(selectedMetric)
-		console.log(selectedCurrencyDetail)
+		console.log(selectedMetric);
+		console.log(selectedCurrencyDetail);
 		let component: React.ReactNode = <></>;
 		if (selectedMetric.name === 'Currency') {
 			component = (
@@ -180,14 +180,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col3'>
 								<Typography variant='body2'>{t('commonDueDate')}</Typography>
 							</ListItem>
-							{
-								goalTypeId !== 1 &&
-									<ListItem className='user-col4'>
-										<Typography variant='body2' className=''>
-											{t('acceptance')}
-										</Typography>
-									</ListItem>
-							}
+							{goalTypeId !== 1 && (
+								<ListItem className='user-col4'>
+									<Typography variant='body2' className=''>
+										{t('acceptance')}
+									</Typography>
+								</ListItem>
+							)}
 							<ListItem className='user-col5'>
 								<Box className='btn-wrap'>Action</Box>
 							</ListItem>
@@ -226,14 +225,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 											<ListItem className='user-col3'>
 												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
 											</ListItem>
-											{
-												goalTypeId !== 1 &&
-													<ListItem className='user-col4'>
-														<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
-															{getContributorStatus(item, 1)}
-														</Typography>
-													</ListItem>
-											}
+											{goalTypeId !== 1 && (
+												<ListItem className='user-col4'>
+													<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
+														{getContributorStatus(item, 1)}
+													</Typography>
+												</ListItem>
+											)}
 											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
 													<OKRButton
@@ -282,7 +280,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 								/>
 								<Box className='contributor-people-info'>
 									<Typography variant='h4'>
-										{expandContributor.fullName ? expandContributor.fullName : `${expandContributor?.firstName} ${expandContributor?.lastName}`}
+										{expandContributor.fullName
+											? expandContributor.fullName
+											: `${expandContributor?.firstName} ${expandContributor?.lastName}`}
 									</Typography>
 									<Typography variant='body2'>{expandContributor?.designation}</Typography>
 								</Box>

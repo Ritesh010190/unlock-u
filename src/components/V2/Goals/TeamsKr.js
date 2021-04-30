@@ -33,14 +33,14 @@ export default class TeamsOkr extends Component {
 			nextClicked: false,
 			prevClicked: false,
 			crTeams: [],
-			metricId: '5'
+			metricId: '5',
 		};
 		let treeObj;
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if(this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
-			this.setState({metricId:this.props.keyAttribute.metricId});
+		if (this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
+			this.setState({ metricId: this.props.keyAttribute.metricId });
 		}
 		if (this.state.callAgain === true) {
 			this.setState({ callAgain: false });
@@ -128,7 +128,7 @@ export default class TeamsOkr extends Component {
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
 	};
-	resetForm = (NodeId) =>{
+	resetForm = (NodeId) => {
 		let treeData = this.treeObj.getTreeData(NodeId);
 		treeData[0]['dueDate'] = '';
 		treeData[0]['startDate'] = '';
@@ -136,7 +136,7 @@ export default class TeamsOkr extends Component {
 		treeData[0]['targetValue'] = '';
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
-	}
+	};
 	nodeTemplate = (data) => {
 		if (data.canHaveForm) {
 			return (
@@ -147,11 +147,11 @@ export default class TeamsOkr extends Component {
 					{(data.hasForm || this.state.selectedTeamIds.indexOf(data.id) !== -1) && (
 						<div className='child'>
 							{' '}
-							<PageFormSection 
-								keyAttribute={this.props.keyAttribute} 
-								selectedMetricDetail={this.props.selectedMetricDetail} 
-								data={data} 
-								valueChanged={this.valueChanged} 
+							<PageFormSection
+								keyAttribute={this.props.keyAttribute}
+								selectedMetricDetail={this.props.selectedMetricDetail}
+								data={data}
+								valueChanged={this.valueChanged}
 								resetForm={this.resetForm}
 								getCurrencyIcon={this.props.getCurrencyIcon}
 							/>
@@ -339,9 +339,9 @@ export const PageFormSection = (props) => {
 		[]
 	);
 	const resetForm = () => {
-		props.resetForm(props.data.id.toString())
-	}
-	
+		props.resetForm(props.data.id.toString());
+	};
+
 	return (
 		<div className='team-expanded-form'>
 			{props.data.isParent === true ? (
@@ -355,7 +355,9 @@ export const PageFormSection = (props) => {
 			)}
 			<div className='assign-target-title disp-flex'>
 				<span className='assign-title disp-flex'>Assign a Target</span>
-				<span className='disp-flex' onClick={resetForm}>Reset</span>
+				<span className='disp-flex' onClick={resetForm}>
+					Reset
+				</span>
 			</div>
 			<Box className='date-settings'>
 				<DatePicker
@@ -384,65 +386,73 @@ export const PageFormSection = (props) => {
 					}}
 				/>
 			</Box>
-			{
-				props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4?
-					<Box className='kr-metrics-fileds'>
-						<Box display='flex'>
-							<TextField
-								className='current-value'
-								label={'Current'}
-								placeholder={'Current'}
-								defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
-								fullWidth
-								onChange={(e) => {
-									valueChanged(e.target.value, 'currentValue', 'text');
-								}}
-								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-												<PercentageIcon />
-											) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-												<NumbersIcon />
-											) : (
-												props.getCurrencyIcon(props.selectedMetricDetail.selectedCurrencyDetail?.name ? props.selectedMetricDetail.selectedCurrencyDetail.name : 'Dollar')
-											)}
-										</InputAdornment>
-									),
-								}}
-							/>
-							<Box className='matrics-field-seprator' component='span'>
-								{'/'}
-							</Box>
-							<TextField
-								className='target-value'
-								label={'Target'}
-								placeholder={'Target'}
-								defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
-								fullWidth
-								onChange={(e) => {
-									valueChanged(e.target.value, 'targetValue', 'text');
-								}}
-								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-												<PercentageIcon />
-											) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-												<NumbersIcon />
-											) : (
-												props.getCurrencyIcon(props.selectedMetricDetail.selectedCurrencyDetail?.name ? props.selectedMetricDetail.selectedCurrencyDetail.name : 'Dollar')
-											)}
-										</InputAdornment>
-									),
-								}}
-							/>
+			{props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+				<Box className='kr-metrics-fileds'>
+					<Box display='flex'>
+						<TextField
+							className='current-value'
+							label={'Current'}
+							placeholder={'Current'}
+							defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
+							fullWidth
+							onChange={(e) => {
+								valueChanged(e.target.value, 'currentValue', 'text');
+							}}
+							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+											<PercentageIcon />
+										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+											<NumbersIcon />
+										) : (
+											props.getCurrencyIcon(
+												props.selectedMetricDetail.selectedCurrencyDetail?.name
+													? props.selectedMetricDetail.selectedCurrencyDetail.name
+													: 'Dollar'
+											)
+										)}
+									</InputAdornment>
+								),
+							}}
+						/>
+						<Box className='matrics-field-seprator' component='span'>
+							{'/'}
 						</Box>
-					</Box> : 
-					''
-			}
+						<TextField
+							className='target-value'
+							label={'Target'}
+							placeholder={'Target'}
+							defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
+							fullWidth
+							onChange={(e) => {
+								valueChanged(e.target.value, 'targetValue', 'text');
+							}}
+							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+											<PercentageIcon />
+										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+											<NumbersIcon />
+										) : (
+											props.getCurrencyIcon(
+												props.selectedMetricDetail.selectedCurrencyDetail?.name
+													? props.selectedMetricDetail.selectedCurrencyDetail.name
+													: 'Dollar'
+											)
+										)}
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+				</Box>
+			) : (
+				''
+			)}
 		</div>
 	);
 };
