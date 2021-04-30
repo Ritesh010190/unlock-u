@@ -1668,7 +1668,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
-			{showAddGoal && props.listOkrSuccess !== 'pending' && (
+			{props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
