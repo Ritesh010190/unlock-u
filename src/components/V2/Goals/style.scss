@@ -703,9 +703,9 @@
 }
 .kr-assign-contributor-attr {
 	background: $color10;
-	box-shadow: 0px 10px 30px $color3Light3;
+	// box-shadow: 0px 10px 30px $color3Light3;
+	// margin-top: 1.25em;
 	@include border-radius(0.5em);
-	margin-top: 1.25em;
 	@include animation(fade-in 1.1s);
 
 	form {
@@ -719,7 +719,9 @@
 			.MuiTypography-body1 {
 				border-bottom: 1.4px solid $color2Light1;
 				padding: 0 0 0.75em;
+				font-weight: 500;
 				color: $color3;
+				font-size: 16px;
 			}
 		}
 		.kr-text-field {
@@ -798,6 +800,9 @@
 		.contributor-people-img {
 			margin-right: 0;
 		}
+	}
+	.drawer-footer-actions{
+		background: $color10;
 	}
 }
 

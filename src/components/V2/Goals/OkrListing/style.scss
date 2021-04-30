@@ -2030,6 +2030,10 @@
 			vertical-align: top;
 			margin-top: 15px;
 		}
+		.e-list-item div.e-icons{
+			vertical-align: top;
+			margin-top: 15px;
+		}
 	}
 }
 .teams-listing .MuiListItemText-root {
@@ -2205,6 +2209,17 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 	justify-content: flex-end;
 	padding: 1em;
 	background-color: #efefef;
+	&.contributorPopup{
+		justify-content: space-between;
+		.backBtn{
+			font-weight: 500;
+			font-size: 12px;
+			color: $color1;
+			svg{
+				color: $color9;
+			}
+		}
+	}
 }
 .no-teams {
 	padding-top: 2em;

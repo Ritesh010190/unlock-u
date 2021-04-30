@@ -1,8 +1,9 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box, FormLabel, TextField, ButtonGroup } from '@material-ui/core';
+import { Box, FormLabel, TextField, ButtonGroup, Button } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import '../style.scss';
+import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -65,12 +66,12 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-							item.activeButton = '';
-							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-								item.activeButton = Enums.ACTIVE;
-							}
-							return item;
-					  })
+						item.activeButton = '';
+						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+							item.activeButton = Enums.ACTIVE;
+						}
+						return item;
+					})
 					: [];
 			console.log(updatedData);
 			setKRAssignmentTypes([...updatedData]);
@@ -151,12 +152,12 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((assignmentType: any) => {
-							assignmentType.activeButton = '';
-							if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
-								assignmentType.activeButton = Enums.ACTIVE;
-							}
-							return assignmentType;
-					  })
+						assignmentType.activeButton = '';
+						if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
+							assignmentType.activeButton = Enums.ACTIVE;
+						}
+						return assignmentType;
+					})
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -165,7 +166,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	const getBecomeAContributor = () => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
-				<form className='' noValidate autoComplete='off'>
+				<form className='testing' noValidate autoComplete='off'>
 					<Box className='kr-field-row kr-assign-type'>
 						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 						{krAssignmentTypes && krAssignmentTypes.length ? (
@@ -258,15 +259,21 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 		<Fragment>
 			<Fragment>
 				<Box className=''>{getBecomeAContributor()}</Box>
-				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-					<span onClick={handleBack}>back</span>
-					<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-					<OKRButton
-						disabled={false}
-						className='button-blue-filled'
-						text={t('assignBtn')}
-						handleClick={onHandleSaveClick}
-					/>
+				<Box className='teams-okr-btns contributorPopup'>
+					{/* <span className="backBtn" onClick={handleBack}>back</span> */}
+					<Button className="backBtn" onClick={handleBack}>
+						{<KeyboardBackspaceIcon />}
+							Back
+						</Button>
+					<Box display='flex' justifyContent='flex-end'>
+						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+						<OKRButton
+							disabled={false}
+							className='button-blue-filled'
+							text={t('assignBtn')}
+							handleClick={onHandleSaveClick}
+						/>
+					</Box>
 				</Box>
 			</Fragment>
 		</Fragment>
