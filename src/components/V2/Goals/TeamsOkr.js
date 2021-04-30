@@ -373,7 +373,7 @@ export default class TeamsOkr extends Component {
 									}}
 									transformOrigin={{
 										vertical: 'top',
-										horizontal: 'left',
+										horizontal: 'right',
 									}}
 									keepMounted
 									open={Boolean(this.state.anchorEl)}
@@ -528,7 +528,11 @@ export const UserInfo = (props) => {
 						) : (
 							''
 						)}
-						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+						{kr.membersCount != undefined ? (
+							<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
+						) : (
+							''
+						)}
 					</p>
 				) : (
 					<p className='MuiTypography-root MuiTypography-body2'>

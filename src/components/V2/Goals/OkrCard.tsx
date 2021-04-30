@@ -37,6 +37,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		currentUser,
 		updateNudgeTeams,
 		getMyTeamOKRDetails,
+		fetchOkr,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -96,12 +97,12 @@ export const OkrCard: React.FC<any> = (props) => {
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
 				} else {
-					const { messageList } = response?.data;
+					/* const { messageList } = response?.data;
 					if (messageList) {
 						const keys = Object.keys(messageList);
 						const messages = keys.map((item) => messageList[item]);
 						showApiMsgs(messages, 'error');
-					}
+					} */
 					setTeamDetails([]);
 				}
 				props.showLoader(false);
@@ -362,6 +363,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						userDetail={userDetail}
 						handleMenuAction={handleMenuAction}
 						getMyTeamOKR={getMyTeamOKR}
+						fetchOkr={fetchOkr}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>
@@ -380,10 +382,10 @@ export const OkrCard: React.FC<any> = (props) => {
 								<Box className='teams-card-top'>
 									<Box className='teams-info-details'>
 										<Avatar
-											style={{
-												backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-												color: team?.teamLogo ? 'transparent' : getRandomColor(),
-											}}
+											// style={{
+											// 	backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+											// 	color: team?.teamLogo ? 'transparent' : getRandomColor(),
+											// }}
 											src={team?.teamLogo}
 										>
 											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
