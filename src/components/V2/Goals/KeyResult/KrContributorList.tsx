@@ -207,7 +207,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 														avatarGroupClassName='contributor-user-avatar'
 													/>
 													<Box className='contributor-user-info'>
-														<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+														<Typography variant='h4'>
+															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
+														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
 													</Box>
 												</Box>
