@@ -154,8 +154,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						</Box>
 						<Box className='team-okr-counts'>
 							<Box className='okr-counts-text'>
-								<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objectives`}</Typography>
-								<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Results`}</Typography>
+								<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
+								<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
 							</Box>
 							<Box className='user-count-txt'>
 								<ProfileIcon />
