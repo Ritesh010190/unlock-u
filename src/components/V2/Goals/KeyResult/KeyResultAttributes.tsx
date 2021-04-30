@@ -575,8 +575,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
-		console.log(contributorDetail);
-		console.log(selectedTeams);
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
 			let idVal = selectedTeam.id;
@@ -602,6 +600,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				startValue: 0,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				isTeamSelected: selectedTeam.isParent ? true : false,
+				selectedMetric: selectedMetricDetail
 			};
 			updateContributors.push(contData);
 		});
@@ -723,30 +722,36 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const getUserTeams = async () => {
-		const apiRes = await props.getUserTeamsData('?goalType=2');
-		setTreeNodesData(null);
-		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+		if(completeOrgData.length === 0) {
+			const apiRes = await props.getUserTeamsData('?goalType=2');
+			setTreeNodesData(null);
+			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+				setTeamsLoading(false);
+				setTeamDetails(apiRes?.data?.entityList || []);
+				prepareTeamData(apiRes?.data?.entityList || []);
+			}
+		} else {
 			setTeamsLoading(false);
-			setTeamDetails(apiRes?.data?.entityList || []);
-			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
 
 	const prepareTeamData = (data: any) => {
-		console.log(keyAttribute);
 		let completeOrgData: any = [];
 		let tCount = 0;
 		let selValParent: string[] = [];
 		let selValChild: string[] = [];
 		let selVal: string[] = [];
+		let nodesData: any = {};
 		if (keyAttribute.contributors && keyAttribute.contributors.length > 0) {
 			keyAttribute.contributors.forEach((contributor: any) => {
 				if (contributor.isTeamSelected === true) {
 					selVal.push(contributor.teamId);
 					selValParent.push(contributor.teamId);
+					nodesData[contributor.teamId] = contributor;
 				} else {
 					selVal.push(contributor.teamId + '_' + contributor.employeeId);
 					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
+					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
 				}
 			});
 		}
@@ -770,10 +775,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				hasForm: selValParent.indexOf(orgData.organisationId) !== -1,
 				expanded: false,
 			};
+			if(nodesData[orgData.organisationId]) {
+				teamObj = Object.assign(teamObj, {
+					dueDate : nodesData[orgData.organisationId]['dueDate'],
+					currentValue : nodesData[orgData.organisationId]['currentValue'],
+					startDate : nodesData[orgData.organisationId]['startDate'],
+					targetValue : nodesData[orgData.organisationId]['targetValue'],
+				});
+			}
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData.forEach((childData: any) => {
-				let isExists = selValChild.indexOf(orgData.organisationId + '_' + childData.employeeId) !== -1;
+				let childKey = orgData.organisationId + '_' + childData.employeeId;
+				let isExists = selValChild.indexOf(childKey) !== -1;
 				let childObj = {
 					id: orgData.organisationId + '_' + childData.employeeId,
 					isChecked: isExists,
@@ -791,6 +805,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				};
 				if (isExists === true) {
 					teamObj.expanded = true;
+				}
+				if(nodesData[childKey]) {
+					childObj = Object.assign(childObj, {
+						dueDate : nodesData[childKey]['dueDate'],
+						currentValue : nodesData[childKey]['currentValue'],
+						startDate : nodesData[childKey]['startDate'],
+						targetValue : nodesData[childKey]['targetValue'],
+					});
 				}
 				childrenData.push(childObj);
 				tCount++;

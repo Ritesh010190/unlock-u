@@ -26,7 +26,6 @@ export default class TeamsOkr extends Component {
 			selTeams: [],
 			s1: this.props.selectedTeams,
 			modalOpen: false,
-			treeKrData: {},
 			selectedTeamIds: [],
 			nextClicked: false,
 			prevClicked: false,
@@ -37,8 +36,7 @@ export default class TeamsOkr extends Component {
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
 		if (this.state.callAgain === true) {
-			this.setState({ callAgain: false, treeKrData: {} });
-			this.props.setTreeNodesData([]);
+			this.setState({ callAgain: false });
 		} else {
 			if (
 				(prevS.nextClicked === true || prevS.prevClicked === true) &&
@@ -104,7 +102,10 @@ export default class TeamsOkr extends Component {
 					nodeDetails.hasForm = false;
 					nodeData[0].hasForm = false;
 					nodeDetails.hasChildren = false;
-					delete this.state.treeKrData[nodeDetails.id];
+					nodeData[0]['dueDate'] = '';
+					nodeData[0]['startDate'] = '';
+					nodeData[0]['currentValue'] = '';
+					nodeData[0]['targetValue'] = '';
 				}
 				this.treeObj.refreshNode(nodeDetails.id, nodeData);
 			}
@@ -115,14 +116,10 @@ export default class TeamsOkr extends Component {
 		if (fieldType === 'date') {
 			value = formatDate(value);
 		}
-		let treeKrData = Object.assign({}, this.state.treeKrData);
-		if (treeKrData[NodeId]) {
-			treeKrData[NodeId][field] = value;
-		} else {
-			treeKrData[NodeId] = {};
-			treeKrData[NodeId][field] = value;
-		}
-		this.state.treeKrData = treeKrData;
+		let treeData = this.treeObj.getTreeData(NodeId);
+		treeData[0][field] = value;
+		this.treeObj.refreshNode(NodeId, treeData);
+		this.props.setTreeNodesData(this.treeObj.getTreeData());
 	};
 
 	nodeTemplate = (data) => {
@@ -137,7 +134,6 @@ export default class TeamsOkr extends Component {
 							{' '}
 							<PageFormSection
 								data={data}
-								treeKrData={this.state.treeKrData[data.id.toString()] ? this.state.treeKrData[data.id.toString()] : []}
 								valueChanged={this.valueChanged}
 							/>
 						</div>
@@ -164,48 +160,28 @@ export default class TeamsOkr extends Component {
 			let treeData = this.treeObj.getTreeData(nodeId);
 			if (treeData.length > 0) {
 				if (treeData[0].isParent) {
-					let mergedTreeData;
-					if (this.state.treeKrData[treeData[0].id]) {
-						mergedTreeData = {
-							...treeData[0],
-							...this.state.treeKrData[treeData[0].id],
-						};
-					} else {
-						mergedTreeData = treeData[0];
-					}
-					parentArr.push(treeData[0].id);
-					nodes.push(mergedTreeData);
+					parentArr.push(treeData[0].id)
+					nodes.push(treeData[0]);
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
-					let mergedTreeData;
-					if (this.state.treeKrData[treeData[0].id]) {
-						mergedTreeData = {
-							...treeData[0],
-							...this.state.treeKrData[treeData[0].id],
-						};
-					} else {
-						mergedTreeData = treeData[0];
-					}
-					nodes.push(mergedTreeData);
+					nodes.push(treeData[0]);
 				}
 			}
 		});
 		return nodes;
 	};
+
 	handleCancel = () => {
 		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.handleClose();
 	};
+
 	handleNext = () => {
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
-		/*nodes.forEach((nodeData) => {
-			nodeData.teamId = nodeData.id;
-			nodeData.goalObjectiveId = 0;
-			nodeData.teamEmployees = [];
-		});*/
 		this.setState({ nextClicked: true, crTeams: nodes });
 	};
+
 	handleBack = () => {
 		this.setState({ nextClicked: false, prevClicked: true });
 	};
@@ -362,7 +338,7 @@ export const PageFormSection = (props) => {
 					id={'kr-start-date'}
 					name={''}
 					showLabel={false}
-					value={props.treeKrData['startDate'] ? props.treeKrData['startDate'] : startDate ? startDate : ''}
+					value={props.data['startDate'] ? props.data['startDate'] : startDate ? startDate : ''}
 					format='MMM d, yyyy'
 					open={true}
 					disableToolbar={false}
@@ -378,7 +354,7 @@ export const PageFormSection = (props) => {
 					format='MMM d, yyyy'
 					open={true}
 					disableToolbar={false}
-					value={props.treeKrData['dueDate'] ? props.treeKrData['dueDate'] : endDate ? endDate : ''}
+					value={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
 					handleDateChange={(date) => {
 						valueChanged(date, 'dueDate', 'date');
 					}}
@@ -390,7 +366,7 @@ export const PageFormSection = (props) => {
 						className='current-value'
 						label={'Current'}
 						placeholder={'Current'}
-						defaultValue={props.treeKrData['currentValue'] ? props.treeKrData['currentValue'] : ''}
+						defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
 						fullWidth
 						onChange={(e) => {
 							valueChanged(e.target.value, 'currentValue', 'text');
@@ -403,7 +379,7 @@ export const PageFormSection = (props) => {
 						className='target-value'
 						label={'Target'}
 						placeholder={'Target'}
-						defaultValue={props.treeKrData['targetValue'] ? props.treeKrData['targetValue'] : ''}
+						defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
 						fullWidth
 						onChange={(e) => {
 							valueChanged(e.target.value, 'targetValue', 'text');
