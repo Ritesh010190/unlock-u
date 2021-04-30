@@ -4,7 +4,7 @@
 }
 .progress-cards {
 	@include flex;
-	padding: 1.875em 0;
+	padding: 1.375em 0 1.875em;
 	.progress-main-card {
 		@include flex;
 		flex-direction: column;
@@ -165,7 +165,7 @@
 			min-width: 400px;
 			height: 172px;
 			margin-right: 1.25em;
-			margin-bottom: 0;
+			margin-top: 0;
 			padding: 1.25em 1.25em 0.75em;
 		}
 		.progress-card {

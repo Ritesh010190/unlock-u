@@ -7,7 +7,8 @@ import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 export interface PeopleRootNodeProps {}
 
 const PeopleRootNode: React.FC<any> = (props: any) => {
-	const { okr, currentUser, userDetail } = props;
+	const { data, currentUser, userDetail } = props;
+	const okr = data.data;
 	// console.log("Peopleroot========", props)
 	return (
 		<React.Fragment>
@@ -18,20 +19,13 @@ const PeopleRootNode: React.FC<any> = (props: any) => {
 				<IconButton className='connect-icon connect-icon-arrow'>
 					<RightArrowIcon />
 				</IconButton>
-				{/* <UserAvatarGroup
-					//contributorDetails={[{ ...expandContributor }]}
-					avatarClassName=''
-					isButtonVisible={false}
-					isButtonDisable={true}
-					contributorDetails={userDetail}
-					avatarGroupClassName='contributor-user-avatar'
-				/> */}
-				<Avatar
-					key={`user-icon`}
-					// alt={`${item.firstName} ${item.lastName}`}
-					src={props.data?.data.image || ''}
-				></Avatar>
-				{/* <img src={props.data?.data.image} /> */}
+				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+					<Avatar src={userDetail.imagePath} />
+				) : userDetail && userDetail.firstName ? (
+					<Avatar>{'RP'}</Avatar>
+				) : (
+					<Avatar></Avatar>
+				)}
 			</Box>
 		</React.Fragment>
 	);

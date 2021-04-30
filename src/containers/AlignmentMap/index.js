@@ -4,7 +4,7 @@ import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
 import { getAlignmentList, resetAlignment, getPeopleMapList } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
-import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
+import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
 	updateStatus,
 	getOkrStatusList,
@@ -89,6 +89,7 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardDetail,
 			getKrDetail,
 			getOkrDetail,
+			getUserById,
 		},
 		dispatch
 	);

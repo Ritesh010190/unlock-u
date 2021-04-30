@@ -49,11 +49,17 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
+		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
+		if (cardobject.length > 0) {
+			cardobject.forEach(function (value, index) {
+				value.style.zIndex = cardobject.length - index;
+			});
+		}
 		if (data.data && data.data.objectiveType === 2) {
 			return (
 				<StandaloneCard
-					data={data}
 					{...this.props}
+					data={data}
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
@@ -63,8 +69,8 @@ export default class RelaxedMap extends SampleBase {
 		}
 		return (
 			<ObjectiveCard
-				data={data}
 				{...this.props}
+				data={data}
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
 				setModalProps={this.props.setModalProps}
@@ -133,11 +139,11 @@ export default class RelaxedMap extends SampleBase {
 		}
 
 		return (
-			<div className='control-pane diagram-control-pane'>
+			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
-				<div className='control-panel'>
-					<div className='control-section'>
-						<div className='content-wrapper' style={{ width: '50%' }}>
+				<Box className='control-panel'>
+					<Box className='control-section'>
+						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
 								clicked={this.onItemClick}
@@ -162,80 +168,78 @@ export default class RelaxedMap extends SampleBase {
 									},
 								]}
 							/>
-						</div>
-					</div>
-				</div>
-				<div className='control-section'>
-					<div className='content-wrapper flex'>
-						<div className='first-comp'>
-							<DiagramComponent
-								id='diagram'
-								ref={(diagram) => (diagramInstance = diagram)}
-								width={'100%'}
-								height={'1500px'}
-								snapSettings={{ constraints: SnapConstraints.None }}
-								nodeTemplate={template}
-								// backgroundColor='#6BA5D7'
-								//configures data source settings
-								dataSourceSettings={{
-									id: 'objectiveUniqueId',
-									parentId: 'parent',
-									//dataSource: new DataManager(localBindData),
-									dataSource: new DataManager(alignmentData),
-									doBinding: (nodeModel, data, diagram) => {
-										nodeModel.nodeTemplate = template.bind(data);
-										nodeModel.template = template;
-										nodeModel.style = { boder: '1px solid #000000' };
-										nodeModel.shape = {
-											type: 'HTML',
-										};
-									},
-								}}
-								//Disables all interactions except zoom/pan
-								tool={DiagramTools.ZoomPan}
-								//Configures automatic layout
-								layout={{
-									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-									enableAnimation: true,
-									type: 'ComplexHierarchicalTree',
-									// type: 'HierarchicalTree',
-									orientation: 'LeftToRight',
-									// orientation: 'TopToBottom',
-									horizontalSpacing: 200,
-									verticalSpacing: 130,
-									arrangement: ChildArrangement.Linear,
-									// arrangement: ChildArrangement.NonLinear,
-									getLayoutInfo: (node, options) => {
-										/* tslint:disable:no-string-literal */
-										if (node.data['TextToShow'] === 'General Manager') {
-											options.assistants.push(options.children[0]);
-											options.children.splice(0, 1);
-										}
-										if (!options.hasSubTree) {
-											options.type = 'Right';
-										}
-									},
-								}}
-								//Defines the default node and connector properties
-								getNodeDefaults={(obj, diagram) => {
+						</Box>
+					</Box>
+				</Box>
+				<Box className='control-section'>
+					<Box className='content-wrapper'>
+						<DiagramComponent
+							id='diagram'
+							ref={(diagram) => (diagramInstance = diagram)}
+							width={'100%'}
+							height={'1500px'}
+							snapSettings={{ constraints: SnapConstraints.None }}
+							nodeTemplate={template}
+							// backgroundColor='#6BA5D7'
+							//configures data source settings
+							dataSourceSettings={{
+								id: 'objectiveUniqueId',
+								parentId: 'parent',
+								//dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(alignmentData),
+								doBinding: (nodeModel, data, diagram) => {
+									nodeModel.nodeTemplate = template.bind(data);
+									nodeModel.template = template;
+									nodeModel.style = { boder: '1px solid #000000' };
+									nodeModel.shape = {
+										type: 'HTML',
+									};
+								},
+							}}
+							//Disables all interactions except zoom/pan
+							tool={DiagramTools.ZoomPan}
+							//Configures automatic layout
+							layout={{
+								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
+								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+								enableAnimation: true,
+								type: 'ComplexHierarchicalTree',
+								// type: 'HierarchicalTree',
+								orientation: 'LeftToRight',
+								// orientation: 'TopToBottom',
+								horizontalSpacing: 200,
+								verticalSpacing: 130,
+								arrangement: ChildArrangement.Linear,
+								// arrangement: ChildArrangement.NonLinear,
+								getLayoutInfo: (node, options) => {
 									/* tslint:disable:no-string-literal */
-									return nodeDefaults(obj, diagram);
-								}}
-								getConnectorDefaults={(connector, diagram) => {
-									return connectorDefaults(connector, diagram);
-								}}
-								//   created={() => {
-								//     //fits the diagram content within the viewport
-								//     diagramInstance.fitToPage();
-								//   }}
-							>
-								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
-							</DiagramComponent>
-						</div>
-					</div>
-				</div>
-			</div>
+									if (node.data['TextToShow'] === 'General Manager') {
+										options.assistants.push(options.children[0]);
+										options.children.splice(0, 1);
+									}
+									if (!options.hasSubTree) {
+										options.type = 'Right';
+									}
+								},
+							}}
+							//Defines the default node and connector properties
+							getNodeDefaults={(obj, diagram) => {
+								/* tslint:disable:no-string-literal */
+								return nodeDefaults(obj, diagram);
+							}}
+							getConnectorDefaults={(connector, diagram) => {
+								return connectorDefaults(connector, diagram);
+							}}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
+						>
+							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+						</DiagramComponent>
+					</Box>
+				</Box>
+			</Box>
 		);
 	}
 }

@@ -10,7 +10,6 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
-	OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';

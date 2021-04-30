@@ -88,6 +88,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								{...props}
 								currentUser={currentUser}
 								poperPlacement={'bottom-start'}
+								poperContainer={false}
 							/>
 						</Box>
 					</Box>

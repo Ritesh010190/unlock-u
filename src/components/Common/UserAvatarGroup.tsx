@@ -25,9 +25,11 @@ interface UserAvatarGroupProps {
 	isButtonDisable?: boolean;
 	max?: number;
 	loginUserAvatar?: any;
+	showLoginUserAvatar?: any;
 	currentUser?: any;
 	contributorDetailsType?: boolean;
 	isOnHoverVisible?: Boolean;
+	poperContainer?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -42,6 +44,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		currentUser,
 		contributorDetailsType,
 		isOnHoverVisible = true,
+		showLoginUserAvatar = true,
+		poperContainer,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -65,7 +69,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={isOnHoverVisible && handleOpen}
 				onMouseLeave={isOnHoverVisible && handleClose}
 			>
-				{loginUserAvatar && (
+				{Boolean(loginUserAvatar) && loginUserAvatar && (
 					<Avatar
 						className='contributor-owner'
 						key={`user-icon-${loginUserAvatar.employeeId}`}
@@ -102,7 +106,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						)}
 					</AvatarGroup>
 				) : (
-					!loginUserAvatar && (
+					!loginUserAvatar &&
+					showLoginUserAvatar && (
 						<Avatar className='avatar-default'>
 							<ProfileIcon />
 						</Avatar>
@@ -117,6 +122,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						setAnchorEl={setAnchorEl}
 						contributorDetails={contributorDetails}
 						loginUserAvatar={loginUserAvatar}
+						poperContainer={poperContainer}
 					/>
 				)}
 			</Box>

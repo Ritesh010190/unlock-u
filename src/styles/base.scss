@@ -2060,7 +2060,9 @@ body {
 	border-radius: 0.375em;
 	min-width: 440px;
 	z-index: 99999;
-
+	&.teamPopover{
+		min-width: 636px;
+	}
 	ul.contributor-details-list {
 		padding: 0px 0;
 		position: relative;

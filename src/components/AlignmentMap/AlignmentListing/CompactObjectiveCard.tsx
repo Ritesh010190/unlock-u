@@ -48,6 +48,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								handleDeleteOkr={handleDeleteOkr}
 								{...props}
 								poperPlacement={'bottom-start'}
+								poperContainer={false}
 							/>
 						</Box>
 					</Box>

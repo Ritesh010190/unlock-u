@@ -1,7 +1,6 @@
 import React, { Fragment, Component } from 'react';
 //import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
-import '../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noFound from '../../../images/no-found.svg';
 import {
@@ -52,7 +51,7 @@ export default class TeamsOkr extends Component {
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if (this.props.selectedTeams != this.state.s1) {
+		if (this.props.selectedTeams !== this.state.s1) {
 			if (this.props.selectedTeams.length > 0) {
 				let selIds = [];
 				this.props.selectedTeams.forEach((element) => {
@@ -60,7 +59,7 @@ export default class TeamsOkr extends Component {
 				});
 				this.setState({ s1: this.props.selectedTeams, selectedTeamIds: selIds });
 			} else {
-				if (this.state.s1.length != 0) {
+				if (this.state.s1.length !== 0) {
 					this.setState({ s1: [], selectedTeamIds: [] });
 				}
 			}
@@ -68,6 +67,7 @@ export default class TeamsOkr extends Component {
 	}
 	handleClose = () => {
 		this.props.setOpen(false);
+		this.setState({ s1: [], selectedTeamIds: [] });
 	};
 	onSearchData = (searchString) => {
 		this.props.searchNode(searchString);
@@ -92,16 +92,24 @@ export default class TeamsOkr extends Component {
 		return nodes;
 	};
 	nodeClicked = (args) => {
-		let checkedNode = [args.node];
 		let nodeDetails = this.treeObj.getNode(args.node);
 		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
-			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? true : false);
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 		} else {
+			let nodeData = this.treeObj.getTreeData(nodeDetails.id);
+			if (nodeData[0].canHaveForm && nodeDetails.isChecked == 'false') {
+				nodeDetails.hasForm = true;
+				nodeData[0].hasForm = true;
+			} else {
+				nodeDetails.hasForm = false;
+				nodeData[0].hasForm = false;
+			}
+			this.treeObj.refreshNode(nodeDetails.id, nodeData);
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? false : true);
 			if (nodeDetails.isChecked == 'true') {
-				this.treeObj.uncheckAll(checkedNode);
+				this.treeObj.uncheckAll([nodeDetails.id]);
 			} else {
-				this.treeObj.checkAll(checkedNode);
+				this.treeObj.checkAll([nodeDetails.id]);
 			}
 		}
 	};
@@ -130,7 +138,20 @@ export default class TeamsOkr extends Component {
 	};
 
 	nodeTemplate = (data) => {
-		if (data.hasForm) {
+		if (data.canHaveForm) {
+			return (
+				<div>
+					<div className='header'>
+						<UserInfo userInfo={data} chartProps={this.props} />
+					</div>
+					{data.hasForm && (
+						<div className='child'>
+							{' '}
+							<PageFormSection data={data} />
+						</div>
+					)}
+				</div>
+			);
 			return (
 				<AccordionComponent>
 					<AccordionItemsDirective>
@@ -146,7 +167,7 @@ export default class TeamsOkr extends Component {
 				</AccordionComponent>
 			);
 		} else {
-			return <UserInfo userInfo={data} />;
+			return <UserInfo userInfo={data} chartProps={this.props} />;
 		}
 	};
 
@@ -156,11 +177,11 @@ export default class TeamsOkr extends Component {
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
-		for (let ii = 0; ii < nodes?.length; ii++) {
-			nodes[ii].teamId = nodes[ii].id;
-			nodes[ii].goalObjectiveId = 0;
-			nodes[ii].teamEmployees = [];
-		}
+		nodes.forEach((nodeData) => {
+			nodeData.teamId = nodeData.id;
+			nodeData.goalObjectiveId = 0;
+			nodeData.teamEmployees = [];
+		});
 		this.props.setSelectedTeams(nodes);
 		if (nodes.length > 0) {
 			this.props.setShowChips(true);
@@ -211,7 +232,7 @@ export default class TeamsOkr extends Component {
 		return (
 			<Fragment>
 				{this.props.open ? (
-					<Box className='contributor-details-popover'>
+					<Box className='contributor-details-popover teamPopover'>
 						<ClickAwayListener onClickAway={this.handleClose}>
 							<Box className='contributors contibutor-score teams-data'>
 								<Box className='tree-view-popover contributor-details-popover'>
@@ -468,36 +489,53 @@ export const UserInfo = (props) => {
 	let index = parseInt(kr.id) % 4;
 	let avatarIndex = parseInt(kr.id) % 9;
 	return (
-		<Box className=' teams-listing'>
-			<ListItemAvatar>
+		<div className='teams-listing'>
+			<div className='MuiListItemAvatar-root'>
 				{kr && kr.imagePath ? (
-					<Avatar className='avatar-default' alt={`${kr.fullname}`} src={kr.imagePath} />
+					<div className='MuiAvatar-root MuiAvatar-circle avatar-default'>
+						<img alt={`${kr.fullname}`} src={kr.imagePath} className='MuiAvatar-img' />
+					</div>
 				) : (
-					<Avatar className={`avatar-default avatarColor-${avatarIndex} `}>
+					<div
+						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault avatarColor-${avatarIndex} `}
+					>
 						{getUserName({
 							firstName: '',
 							lastName: '',
 							fullName: kr.fullname,
 						})}
-					</Avatar>
+					</div>
 				)}
-			</ListItemAvatar>
-			<Box className='contributor-info'>
-				<ListItemText
-					className={`contributor-name colorTextSecondary-${index} `}
-					primary={kr.fullname}
-					secondary={kr.secondaryText}
-				/>
-				<Typography variant='body2'>
-					{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
-					{kr.membersCount != undefined && kr.teamCount != undefined ? (
-						<span className='secondary-text-span'> | </span>
+			</div>
+			<div className='contributor-info'>
+				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline colorTextSecondary-${index} `}>
+					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
+						{kr.fullname}
+					</span>
+					{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+						<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
+							{kr.secondaryText}
+						</p>
 					) : (
 						''
 					)}
-					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
-				</Typography>
-			</Box>
-		</Box>
+				</div>
+				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+					<p className='MuiTypography-root MuiTypography-body2'>
+						{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+						{kr.membersCount != undefined && kr.teamCount != undefined ? (
+							<span className='secondary-text-span'> | </span>
+						) : (
+							''
+						)}
+						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+					</p>
+				) : (
+					<p className='MuiTypography-root MuiTypography-body2'>
+						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					</p>
+				)}
+			</div>
+		</div>
 	);
 };

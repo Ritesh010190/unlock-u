@@ -1,44 +1,26 @@
-import * as React from 'react';
+import React from 'react';
 import {
 	LayoutAnimation,
+	DiagramTools,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
 	Inject,
-	DiagramTools,
 	ComplexHierarchicalTree,
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
 	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from '../RelaxedMap/sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
-// import { IconButton, DirectionalHint } from "office-ui-fabric-react";
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-// import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData } from './localData';
-// import FullCard from './FullCard';
-// import StandaloneCard from './StandaloneCard';
-import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlignmentImage from '../../../images/alignment-bg.svg';
-import { useTranslation } from 'react-i18next';
+import { localBindData } from './peopleviewData';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
-import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
-import { getPeopleMapList } from '../../../action/alignment';
-
 let diagramInstance;
-// let hSpacing;
-// let vSpacing;
-// let orien;
-// let typ;
 let template;
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
@@ -47,11 +29,15 @@ export default class PeopleMap extends SampleBase {
 			dHeight: '200px',
 		};
 		template = this.diagramTemplate;
+		console.log('99999999999', localBindData);
+		
 	}
 
 	componentDidMount() {
-		this.props.getPeopleData();
+		this.props.getPeopleData();		
+		
 	}
+	
 
 	onItemClick(args) {
 		switch (args.item.text) {
@@ -74,14 +60,25 @@ export default class PeopleMap extends SampleBase {
 
 	diagramTemplate = (data) => {
 		console.log(data);
-		if (data && data.data.actionLevel !== 0) {
-			// return <PeopleRootNode data={data} {...this.props} />;
-			// return <StandaloneCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
-			// return <PeopleRelaxedCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
-			return <PeopleCompactCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
+		if (cardobject.length > 0) {
+			cardobject.forEach(function (value, index) {
+				value.style.zIndex = cardobject.length - index;
+			});
 		}
-		return <PeopleRootNode data={data} {...this.props} />;
-		// return <ObjectiveCard data={data} {...this.props} handleDeleteOkr={this.props.handleDeleteOkr} />;
+		if (data && data.data.actionLevel !== 0) {
+			return (
+				<PeopleRelaxedCard
+					{...this.props}
+					data={data}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+					setModalProps={this.props.setModalProps}
+				/>
+			);
+		}
+		return <PeopleRootNode {...this.props} data={data} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -117,18 +114,12 @@ export default class PeopleMap extends SampleBase {
 
 	render() {
 		const { peopleResult } = this.props;
-		// console.log(this.props);
-		//const { t } = useTranslation();
-		// let alignmentData = [];
 		let peopleData = [];
 		if (peopleResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
@@ -146,12 +137,11 @@ export default class PeopleMap extends SampleBase {
 		}
 
 		return (
-			<div className='control-pane diagram-control-pane'>
+			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
-				{/* <h2>TEST</h2> */}
-				<div className='control-panel'>
-					<div className='control-section'>
-						<div className='content-wrapper' style={{ width: '50%' }}>
+				<Box className='control-panel'>
+					<Box className='control-section'>
+						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
 								clicked={this.onItemClick}
@@ -176,80 +166,77 @@ export default class PeopleMap extends SampleBase {
 									},
 								]}
 							/>
-						</div>
-					</div>
-				</div>
-				<div className='control-section'>
-					<div className='content-wrapper flex'>
-						<div className='first-comp'>
-							<DiagramComponent
-								id='diagram'
-								ref={(diagram) => (diagramInstance = diagram)}
-								width={'100%'}
-								height={'1500px'}
-								snapSettings={{ constraints: SnapConstraints.None }}
-								nodeTemplate={template}
-								// backgroundColor='#6BA5D7'
-								//configures data source settings
-								dataSourceSettings={{
-									id: 'employeeUniqueId',
-									parentId: 'parent',
-									// dataSource: new DataManager(localBindData),
-									dataSource: new DataManager(peopleData),
-									doBinding: (nodeModel, data, diagram) => {
-										nodeModel.nodeTemplate = template.bind(data);
-										nodeModel.template = template;
-										nodeModel.style = { boder: '1px solid #000000' };
-										nodeModel.shape = {
-											type: 'HTML',
-										};
-									},
-								}}
-								//Disables all interactions except zoom/pan
-								tool={DiagramTools.ZoomPan}
-								//Configures automatic layout
-								layout={{
-									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-									enableAnimation: true,
-									type: 'ComplexHierarchicalTree',
-									// type: 'HierarchicalTree',
-									orientation: 'RightToLeft',
-									// orientation: 'TopToBottom',
-									horizontalSpacing: 200,
-									verticalSpacing: 150,
-									arrangement: ChildArrangement.Linear,
-									// arrangement: ChildArrangement.NonLinear,
-									getLayoutInfo: (node, options) => {
-										/* tslint:disable:no-string-literal */
-										if (node.data['TextToShow'] === 'General Manager') {
-											options.assistants.push(options.children[0]);
-											options.children.splice(0, 1);
-										}
-										if (!options.hasSubTree) {
-											options.type = 'Right';
-										}
-									},
-								}}
-								//Defines the default node and connector properties
-								getNodeDefaults={(obj, diagram) => {
+						</Box>
+					</Box>
+				</Box>
+				<Box className='control-section'>
+					<Box className='content-wrapper'>
+						<DiagramComponent
+							id='diagram'
+							ref={(diagram) => (diagramInstance = diagram)}
+							width={'100%'}
+							height={'1500px'}
+							snapSettings={{ constraints: SnapConstraints.None }}
+							nodeTemplate={template}
+							// backgroundColor='#6BA5D7'
+							//configures data source settings
+							dataSourceSettings={{
+								id: 'employeeUniqueId',
+								parentId: 'parent',
+								// dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(peopleData),
+								doBinding: (nodeModel, data, diagram) => {
+									nodeModel.nodeTemplate = template.bind(data);
+									nodeModel.template = template;
+									nodeModel.style = { boder: '1px solid #000000' };
+									nodeModel.shape = {
+										type: 'HTML',
+									};
+								},
+							}}
+							//Disables all interactions except zoom/pan
+							tool={DiagramTools.ZoomPan}
+							//Configures automatic layout
+							layout={{
+								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
+								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+								// enableAnimation: true,
+								type: 'ComplexHierarchicalTree',
+								// orientation: 'RightToLeft',
+								orientation: 'LeftToRight',
+								horizontalSpacing: 200,
+								verticalSpacing: 130,
+								arrangement: ChildArrangement.Linear,
+								// arrangement: ChildArrangement.NonLinear,
+								getLayoutInfo: (node, options) => {
 									/* tslint:disable:no-string-literal */
-									return nodeDefaults(obj, diagram);
-								}}
-								getConnectorDefaults={(connector, diagram) => {
-									return connectorDefaults(connector, diagram);
-								}}
-								//   created={() => {
-								//     //fits the diagram content within the viewport
-								//     diagramInstance.fitToPage();
-								//   }}
-							>
-								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
-							</DiagramComponent>
-						</div>
-					</div>
-				</div>
-			</div>
+									if (node.data['TextToShow'] === 'General Manager') {
+										options.assistants.push(options.children[0]);
+										options.children.splice(0, 1);
+									}
+									if (!options.hasSubTree) {
+										options.type = 'Right';
+									}
+								},
+							}}
+							//Defines the default node and connector properties
+							getNodeDefaults={(obj, diagram) => {
+								/* tslint:disable:no-string-literal */
+								return nodeDefaults(obj, diagram);
+							}}
+							getConnectorDefaults={(connector, diagram) => {
+								return connectorDefaults(connector, diagram);
+							}}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
+						>
+							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+						</DiagramComponent>
+					</Box>
+				</Box>
+			</Box>
 		);
 	}
 }
@@ -286,21 +273,12 @@ function nodeDefaults(obj, diagram) {
 	obj.width = 500;
 	obj.height = 180;
 	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveType === 1) {
-	// 	obj.offsetY = obj.data.index * 120;
-	// } else {
-	// 	obj.offsetY = obj.data.index * 250;
-	// }
-	if (obj.data && obj.data.objectiveType === 1) {
-		obj.width = 130;
-		obj.height = 100;
-		obj.offsetX = 800;
+	// obj.offsetY = obj.data.index * 300;
+	if (obj.data && obj.data.actionLevel === 0) {
+		obj.width = 120;
+		obj.height = 120;
+		// obj.offsetX = 120;
 	}
-	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
 	obj.isExpanded = true;
 	return obj;
 }
