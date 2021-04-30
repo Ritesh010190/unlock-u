@@ -66,12 +66,12 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-						item.activeButton = '';
-						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-							item.activeButton = Enums.ACTIVE;
-						}
-						return item;
-					})
+							item.activeButton = '';
+							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
 					: [];
 			console.log(updatedData);
 			setKRAssignmentTypes([...updatedData]);
@@ -152,12 +152,12 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((assignmentType: any) => {
-						assignmentType.activeButton = '';
-						if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
-							assignmentType.activeButton = Enums.ACTIVE;
-						}
-						return assignmentType;
-					})
+							assignmentType.activeButton = '';
+							if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
+								assignmentType.activeButton = Enums.ACTIVE;
+							}
+							return assignmentType;
+					  })
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -261,10 +261,10 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				<Box className=''>{getBecomeAContributor()}</Box>
 				<Box className='teams-okr-btns contributorPopup'>
 					{/* <span className="backBtn" onClick={handleBack}>back</span> */}
-					<Button className="backBtn" onClick={handleBack}>
+					<Button className='backBtn' onClick={handleBack}>
 						{<KeyboardBackspaceIcon />}
-							Back
-						</Button>
+						Back
+					</Button>
 					<Box display='flex' justifyContent='flex-end'>
 						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 						<OKRButton
