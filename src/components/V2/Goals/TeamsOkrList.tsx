@@ -245,7 +245,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					}
 					return item;
 				});
-				// getMyTeamOKR(teamsOKR);
+				getMyTeamOKR(teamsOKR);
 			}
 
 			setMyGoalList(updatedList);
