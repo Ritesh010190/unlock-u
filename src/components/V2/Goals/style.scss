@@ -1698,6 +1698,7 @@
 .team-expanded-form {
 	padding: 1em 4.25em 1.5em;
 	background: #e5f0ff;
+	position: relative;
 	.contributors {
 		margin-bottom: 1.25em;
 	}
@@ -1712,5 +1713,15 @@
 		.matrics-field-seprator {
 			margin: 0 1em;
 		}
+	}
+	&::after{
+		content: '';
+		position: absolute;
+		background: #e5f0ff;
+		width: 100%;
+		height: 100%;
+		top: 0;
+		left: -92px;
+		z-index: -1;
 	}
 }

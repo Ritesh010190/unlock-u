@@ -2004,12 +2004,31 @@
 			}
 		}
 	}
-	.e-treeview{
+	.e-treeview {
 		.e-list-item div.e-icons::before {
 			content: '\e324';
 		}
-		& > .e-ul{
+		& > .e-ul {
 			overflow: inherit;
+		}
+		.e-checkbox-wrapper + .e-list-text {
+			padding-right: 0;
+		}
+		.e-text-content {
+			.e-checkbox-wrapper {
+				margin-top: 18px;
+				vertical-align: top;
+			}
+			.e-list-text{
+				width: 100%;
+			}
+			&.e-ripple{
+				overflow: visible;
+			}
+		}
+		.e-list-item div.e-icons.interaction{
+			vertical-align: top;
+			margin-top: 15px;
 		}
 	}
 }
