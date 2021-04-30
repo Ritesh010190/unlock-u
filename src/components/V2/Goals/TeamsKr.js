@@ -81,7 +81,7 @@ export default class TeamsOkr extends Component {
 		}
 	};
 	handleClose = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true,nextClicked:false,prevClicked:false });
+		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.props.setOpen(false);
 	};
 	onSearchData = (searchString) => {
@@ -99,11 +99,11 @@ export default class TeamsOkr extends Component {
 				if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 					nodeDetails.hasForm = true;
 					nodeData[0].hasForm = true;
-					nodeDetails.hasChildren= false;
+					nodeDetails.hasChildren = false;
 				} else {
 					nodeDetails.hasForm = false;
 					nodeData[0].hasForm = false;
-					nodeDetails.hasChildren= false;
+					nodeDetails.hasChildren = false;
 					delete this.state.treeKrData[nodeDetails.id];
 				}
 				this.treeObj.refreshNode(nodeDetails.id, nodeData);
@@ -155,7 +155,7 @@ export default class TeamsOkr extends Component {
 		this.props.setSelectedTeams(this.state.crTeams);
 		this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
 		this.props.setIsSaveDisabled(false);
-		this.setState({nextClicked:false,prevClicked:false})
+		this.setState({ nextClicked: false, prevClicked: false });
 	};
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
@@ -192,7 +192,7 @@ export default class TeamsOkr extends Component {
 		return nodes;
 	};
 	handleCancel = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked:false,prevClicked:false });
+		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.handleClose();
 	};
 	handleNext = () => {
@@ -213,7 +213,7 @@ export default class TeamsOkr extends Component {
 	render() {
 		return (
 			<Fragment>
-				{this.props.open ?
+				{this.props.open ? (
 					this.state.nextClicked === false ? (
 						<Box>
 							{this.props.open ? (
@@ -315,8 +315,9 @@ export default class TeamsOkr extends Component {
 							</Box>
 						</Box>
 					)
-					: ''
-				}
+				) : (
+					''
+				)}
 			</Fragment>
 		);
 	}

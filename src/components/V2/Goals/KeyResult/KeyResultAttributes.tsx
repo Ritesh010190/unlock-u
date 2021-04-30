@@ -578,10 +578,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		console.log(contributorDetail);
 		console.log(selectedTeams);
 		let updateContributors: any = [];
-		selectedTeams.forEach((selectedTeam:any) => {
-			let idVal =  selectedTeam.id;
-			if(!selectedTeam.isParent) {
-				idVal = selectedTeam.id.split('_')[1]
+		selectedTeams.forEach((selectedTeam: any) => {
+			let idVal = selectedTeam.id;
+			if (!selectedTeam.isParent) {
+				idVal = selectedTeam.id.split('_')[1];
 			}
 			let contData = {
 				employeeId: idVal,
@@ -739,16 +739,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let selValParent: string[] = [];
 		let selValChild: string[] = [];
 		let selVal: string[] = [];
-		if(keyAttribute.contributors && keyAttribute.contributors.length>0){
-			keyAttribute.contributors.forEach((contributor:any) => {
-				if(contributor.isTeamSelected === true) {
-					selVal.push(contributor.teamId)
+		if (keyAttribute.contributors && keyAttribute.contributors.length > 0) {
+			keyAttribute.contributors.forEach((contributor: any) => {
+				if (contributor.isTeamSelected === true) {
+					selVal.push(contributor.teamId);
 					selValParent.push(contributor.teamId);
 				} else {
-					selVal.push(contributor.teamId+ '_'+contributor.employeeId)
-					selValChild.push(contributor.teamId+ '_'+contributor.employeeId)
+					selVal.push(contributor.teamId + '_' + contributor.employeeId);
+					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
 				}
-			})
+			});
 		}
 		data.forEach((orgData: any) => {
 			tCount++;
@@ -768,7 +768,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				imagePath: orgData.imagePath,
 				isChecked: selValParent.indexOf(orgData.organisationId) !== -1,
 				hasForm: selValParent.indexOf(orgData.organisationId) !== -1,
-				expanded:false
+				expanded: false,
 			};
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
@@ -787,9 +787,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isParent: false,
 					parentID: orgData.organisationId,
 					hasForm: isExists,
-					teamId: orgData.organisationId
+					teamId: orgData.organisationId,
 				};
-				if(isExists === true) {
+				if (isExists === true) {
 					teamObj.expanded = true;
 				}
 				childrenData.push(childObj);
@@ -798,7 +798,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
-		
+
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
