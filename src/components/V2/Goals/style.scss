@@ -1709,8 +1709,11 @@
 	}
 	.assign-target-title {
 		padding-bottom: 1em;
-		.MuiTypography-body1 {
-			color: $color1;
+		color: $color1;
+		display: flex;
+		.assign-title {
+			display: flex;
+    		flex: 1;
 		}
 	}
 	.kr-metrics-fileds {
@@ -1729,4 +1732,9 @@
 		left: -92px;
 		z-index: -1;
 	}
+}
+
+.current-value .kr-metrics-fileds svg, .target-value  .kr-metrics-fileds svg{
+    width: 14px;
+    height: 14px;
 }

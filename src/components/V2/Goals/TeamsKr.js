@@ -5,13 +5,16 @@ import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import { debounce } from 'lodash';
 import noFound from '../../../images/no-found.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
-import { Box, Typography, InputBase, Button, TextField } from '@material-ui/core';
+import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName, formatDate } from '../../../config/utils';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
+
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
+import { Enums } from '../../../config/enums';
 
 //enableRipple(true);
 
@@ -30,11 +33,15 @@ export default class TeamsOkr extends Component {
 			nextClicked: false,
 			prevClicked: false,
 			crTeams: [],
+			metricId: '5'
 		};
 		let treeObj;
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
+		if(this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
+			this.setState({metricId:this.props.keyAttribute.metricId});
+		}
 		if (this.state.callAgain === true) {
 			this.setState({ callAgain: false });
 		} else {
@@ -121,7 +128,15 @@ export default class TeamsOkr extends Component {
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
 	};
-
+	resetForm = (NodeId) =>{
+		let treeData = this.treeObj.getTreeData(NodeId);
+		treeData[0]['dueDate'] = '';
+		treeData[0]['startDate'] = '';
+		treeData[0]['currentValue'] = '';
+		treeData[0]['targetValue'] = '';
+		this.treeObj.refreshNode(NodeId, treeData);
+		this.props.setTreeNodesData(this.treeObj.getTreeData());
+	}
 	nodeTemplate = (data) => {
 		if (data.canHaveForm) {
 			return (
@@ -132,7 +147,14 @@ export default class TeamsOkr extends Component {
 					{(data.hasForm || this.state.selectedTeamIds.indexOf(data.id) !== -1) && (
 						<div className='child'>
 							{' '}
-							<PageFormSection data={data} valueChanged={this.valueChanged} />
+							<PageFormSection 
+								keyAttribute={this.props.keyAttribute} 
+								selectedMetricDetail={this.props.selectedMetricDetail} 
+								data={data} 
+								valueChanged={this.valueChanged} 
+								resetForm={this.resetForm}
+								getCurrencyIcon={this.props.getCurrencyIcon}
+							/>
 						</div>
 					)}
 				</div>
@@ -313,9 +335,13 @@ export const PageFormSection = (props) => {
 	const debouncedSave = useCallback(
 		debounce(async (value, field, type) => {
 			props.valueChanged(props.data.id.toString(), field, type, value);
-		}, 400),
+		}, 600),
 		[]
 	);
+	const resetForm = () => {
+		props.resetForm(props.data.id.toString())
+	}
+	
 	return (
 		<div className='team-expanded-form'>
 			{props.data.isParent === true ? (
@@ -327,9 +353,10 @@ export const PageFormSection = (props) => {
 			) : (
 				''
 			)}
-			<Box className='assign-target-title'>
-				<Typography>Assign a Target</Typography>
-			</Box>
+			<div className='assign-target-title disp-flex'>
+				<span className='assign-title disp-flex'>Assign a Target</span>
+				<span className='disp-flex' onClick={resetForm}>Reset</span>
+			</div>
 			<Box className='date-settings'>
 				<DatePicker
 					id={'kr-start-date'}
@@ -357,33 +384,65 @@ export const PageFormSection = (props) => {
 					}}
 				/>
 			</Box>
-			<Box className='kr-metrics-fileds'>
-				<Box display='flex'>
-					<TextField
-						className='current-value'
-						label={'Current'}
-						placeholder={'Current'}
-						defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
-						fullWidth
-						onChange={(e) => {
-							valueChanged(e.target.value, 'currentValue', 'text');
-						}}
-					/>
-					<Box className='matrics-field-seprator' component='span'>
-						{'/'}
-					</Box>
-					<TextField
-						className='target-value'
-						label={'Target'}
-						placeholder={'Target'}
-						defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
-						fullWidth
-						onChange={(e) => {
-							valueChanged(e.target.value, 'targetValue', 'text');
-						}}
-					/>
-				</Box>
-			</Box>
+			{
+				props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4?
+					<Box className='kr-metrics-fileds'>
+						<Box display='flex'>
+							<TextField
+								className='current-value'
+								label={'Current'}
+								placeholder={'Current'}
+								defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
+								fullWidth
+								onChange={(e) => {
+									valueChanged(e.target.value, 'currentValue', 'text');
+								}}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												props.getCurrencyIcon(props.selectedMetricDetail.selectedCurrencyDetail?.name ? props.selectedMetricDetail.selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='matrics-field-seprator' component='span'>
+								{'/'}
+							</Box>
+							<TextField
+								className='target-value'
+								label={'Target'}
+								placeholder={'Target'}
+								defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
+								fullWidth
+								onChange={(e) => {
+									valueChanged(e.target.value, 'targetValue', 'text');
+								}}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												props.getCurrencyIcon(props.selectedMetricDetail.selectedCurrencyDetail?.name ? props.selectedMetricDetail.selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+						</Box>
+					</Box> : 
+					''
+			}
 		</div>
 	);
 };

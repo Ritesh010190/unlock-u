@@ -73,7 +73,6 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							return item;
 					  })
 					: [];
-			console.log(updatedData);
 			setKRAssignmentTypes([...updatedData]);
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
