@@ -96,12 +96,12 @@ export const OkrCard: React.FC<any> = (props) => {
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
 				} else {
-					const { messageList } = response?.data;
+					/* const { messageList } = response?.data;
 					if (messageList) {
 						const keys = Object.keys(messageList);
 						const messages = keys.map((item) => messageList[item]);
 						showApiMsgs(messages, 'error');
-					}
+					} */
 					setTeamDetails([]);
 				}
 				props.showLoader(false);
