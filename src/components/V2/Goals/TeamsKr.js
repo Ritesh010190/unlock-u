@@ -15,6 +15,7 @@ import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
+import moment from 'moment';
 
 //enableRipple(true);
 
@@ -118,13 +119,94 @@ export default class TeamsOkr extends Component {
 			}
 		}
 	};
-
+	
+	checkNumber = (value) => {
+		const regexp = /^[0-9\b]+$/;
+		const regexpWithDecimal = /^(\d*\.)?\d+$/;
+		if (this.props.keyAttribute.metricId && this.props.keyAttribute.metricId === 2) {
+			// this is for decimal
+			if (value === '' || regexpWithDecimal.test(value)) {
+				return parseFloat(!Boolean(value) ? 0 : value);
+			}
+		} else {
+			// this is for number only
+			if (value === '' || regexp.test(value)) {
+				return parseInt(!Boolean(value) ? 0 : value);
+			}
+		}
+	};
+	getDateDifference = (date, otherDate, keyName) => {
+		const datesDifferenceInDays = moment(new Date(otherDate || new Date())).isAfter(
+			new Date(formatDate(date) || new Date()),
+			'days'
+		);
+		const daysDiff = moment(new Date(formatDate(date) || new Date())).diff(
+			moment(new Date(otherDate || new Date())),
+			'days'
+		);
+		return keyName === 'dueDate' ? 
+					daysDiff > 0 ? date : ''
+					: datesDifferenceInDays ? date : '';
+	};
+	getValidField(field, fieldType, value, nodeData) {
+		let treeData = Object.assign([],nodeData);
+		if (fieldType === 'date') {
+			let otherKey  = 'dueDate';
+			let errorMsg = 'Start date should be greater than due date';
+			if(field === 'dueDate'){
+				otherKey = 'startDate';
+				errorMsg = 'Due date should not be lesser than start date';
+			}
+			if(treeData[0][otherKey]){
+				treeData[0][field] = this.getDateDifference(value,treeData[0][otherKey],field);
+			} else{
+				treeData[0][field] = value;
+			}
+			if(treeData[0][field] === ''){
+				if(treeData[0]['invalid']){
+					treeData[0]['invalid'][field] = errorMsg;
+				}else{
+					treeData[0]['invalid'] = {}
+					treeData[0]['invalid'][field] = errorMsg;
+				}
+			} else if (treeData[0]['invalid']){
+				delete treeData[0]['invalid'][field];
+			}
+		} else {
+			treeData[0][field] = this.checkNumber(value);
+			if(!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')){
+				if(treeData[0]['invalid']){
+					treeData[0]['invalid'][field] = 'This field is required';
+				}else{
+					treeData[0]['invalid'] = {}
+					treeData[0]['invalid'][field] = 'This field is required';
+				}
+			} else {
+				if(treeData[0]['invalid']){
+					delete treeData[0]['invalid'][field];
+				}
+			}
+			if(treeData[0]['targetValue'] && treeData[0]['currentValue'] && treeData[0]['targetValue'] == treeData[0]['currentValue']) {
+				if(treeData[0]['invalid']){
+					treeData[0]['invalid']['targetValue'] = 'Current and Target value is same';
+				}else{
+					treeData[0]['invalid'] = {'targetValue':'Current and Target value is same'}
+				}
+			}
+		}
+		return treeData;
+	}
 	valueChanged = (NodeId, field, fieldType, value) => {
+		let treeData = this.treeObj.getTreeData(NodeId);
 		if (fieldType === 'date') {
 			value = formatDate(value);
 		}
-		let treeData = this.treeObj.getTreeData(NodeId);
-		treeData[0][field] = value;
+		treeData = this.getValidField(field, fieldType, value, treeData);
+		if(treeData[0]['invalid'] && Object.keys(treeData[0]['invalid']).length>0) {
+			//this.state.disableButton = true;
+		} else{
+			//this.state.disableButton = false;
+		}
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
 	};
@@ -134,6 +216,7 @@ export default class TeamsOkr extends Component {
 		treeData[0]['startDate'] = '';
 		treeData[0]['currentValue'] = '';
 		treeData[0]['targetValue'] = '';
+		delete treeData[0]['invalid'];
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
 	};
@@ -254,6 +337,7 @@ export default class TeamsOkr extends Component {
 															>
 																Cancel
 															</Button>
+													
 															<Button
 																disabled={this.state.disableButton}
 																className='button-blue-filled'
@@ -372,6 +456,12 @@ export const PageFormSection = (props) => {
 					handleDateChange={(date) => {
 						valueChanged(date, 'startDate', 'date');
 					}}
+					error={props.data['invalid'] && props.data['invalid']['startDate']  ? true : false}
+					helperText={
+						props.data['invalid'] && props.data['invalid']['startDate']
+							? props.data['invalid']['startDate']
+							: ''
+					}
 				/>
 				<DatePicker
 					id={'kr-due-date'}
@@ -384,15 +474,21 @@ export const PageFormSection = (props) => {
 					handleDateChange={(date) => {
 						valueChanged(date, 'dueDate', 'date');
 					}}
+					error={props.data['invalid'] && props.data['invalid']['dueDate']  ? true : false}
+					helperText={
+						props.data['invalid'] && props.data['invalid']['dueDate']
+							? props.data['invalid']['dueDate']
+							: ''
+					}
 				/>
 			</Box>
-			{props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+			{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField
 							className='current-value'
 							label={'Current'}
-							placeholder={'Current'}
+							placeholder={props.keyAttribute.metricId === 2 ? '0.00' : '0'}
 							defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
 							fullWidth
 							onChange={(e) => {
@@ -416,6 +512,12 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
+							error={props.data['invalid'] && props.data['invalid']['currentValue']  ? true : false}
+							helperText={
+								props.data['invalid'] && props.data['invalid']['currentValue']
+									? props.data['invalid']['currentValue']
+									: ''
+							}
 						/>
 						<Box className='matrics-field-seprator' component='span'>
 							{'/'}
@@ -423,7 +525,7 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='target-value'
 							label={'Target'}
-							placeholder={'Target'}
+							placeholder={props.keyAttribute.metricId === 2 ? '0.00' : '0'}
 							defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
 							fullWidth
 							onChange={(e) => {
@@ -447,6 +549,12 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
+							error={props.data['invalid'] && props.data['invalid']['targetValue']  ? true : false}
+							helperText={
+								props.data['invalid'] && props.data['invalid']['targetValue']
+									? props.data['invalid']['targetValue']
+									: ''
+							}
 						/>
 					</Box>
 				</Box>

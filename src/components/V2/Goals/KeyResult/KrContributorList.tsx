@@ -23,7 +23,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
-	console.log(goalTypeId);
 	useEffect(() => {
 		setAddOpen(false);
 	}, [contributorDetails]);
@@ -54,14 +53,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 
 	const getMetricCurrencyIcon = (item: any) => {
 		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
-		console.log(selectedMetric);
-		console.log(selectedCurrencyDetail);
 		let component: React.ReactNode = <></>;
 		if (selectedMetric.name === 'Currency') {
 			component = (
 				<>
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{`${item.startValue || 0}/`}
+					{
+						goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`
+					}
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
 					{`${item.targetValue || 0}`}
 				</>
@@ -69,7 +68,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		} else if (selectedMetric.name === 'Percentage') {
 			component = (
 				<>
-					{item.startValue || 0}
+					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
 					<PercentageIcon />
 					{`/${item.targetValue || 0}`}
 					<PercentageIcon />
@@ -79,7 +78,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					<NumbersIcon />
-					{` ${item.startValue || 0}/${item.targetValue || 0}`}
+					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
+					{`${item.targetValue || 0}`}
 				</>
 			);
 		}
