@@ -95,9 +95,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				contributors:
 					keyDetails?.contributors && keyDetails.contributors.length > 0
 						? keyDetails.contributors.map((item: any) => {
-							item.objectiveName = goalDetail.okr.objectiveName;
-							return item;
-						})
+								item.objectiveName = goalDetail.okr.objectiveName;
+								return item;
+						  })
 						: [],
 				goalStatusId: okr.goalStatusId || 2,
 			});
@@ -109,9 +109,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				contributors:
 					kr?.contributors && kr.contributors.length > 0
 						? kr.contributors.map((item: any) => {
-							item.objectiveName = goalDetail.okr.objectiveName;
-							return item;
-						})
+								item.objectiveName = goalDetail.okr.objectiveName;
+								return item;
+						  })
 						: [],
 				goalStatusId: okr.goalStatusId || 2,
 			});
@@ -286,7 +286,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	return (
 		<Fragment>
-			{keyData &&
+			{keyData && (
 				<Fragment key={keyAttribute.id || keyData.id}>
 					{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 
@@ -372,14 +372,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													type={'kr'}
 													t={t}
 													createKr={true}
-													updateProgress={() => { }}
-													showEditLoader={() => { }}
+													updateProgress={() => {}}
+													showEditLoader={() => {}}
 													currentUser={currentUser}
 													okrMasterData={props.okrMasterData}
 												/>
 											) : (
 												<Box className='obj-progress'>
-													<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														valueLabelDisplay='off'
+														marks={false}
+														disabled
+													/>
 													<Typography variant='body2'>{t('noMetricSelected')}</Typography>
 												</Box>
 											)}
@@ -443,7 +448,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						/>
 					)}
 				</Fragment>
-			}
+			)}
 		</Fragment>
 	);
 };
