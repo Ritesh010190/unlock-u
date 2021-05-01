@@ -1,6 +1,9 @@
 # build environment
 FROM node:12.2.0-alpine as build
 
+ENV NODE_OPTIONS=--max_old_space_size=4096
+
+
 RUN set -x \
     && apk add --no-cache bash git openssh \
     && git --version && bash --version && ssh -V && npm -v && node -v && yarn -v

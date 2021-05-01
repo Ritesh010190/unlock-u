@@ -19,7 +19,7 @@ import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
-import { OkrProgressBar } from '../OkrListing/OkrProgressBar';
+import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 
 interface keyResultFormDataProps {
 	index: Number;
