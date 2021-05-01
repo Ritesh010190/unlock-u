@@ -58,9 +58,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{
-						goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`
-					}
+					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
 					{`${item.targetValue || 0}`}
 				</>

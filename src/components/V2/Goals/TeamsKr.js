@@ -119,7 +119,7 @@ export default class TeamsOkr extends Component {
 			}
 		}
 	};
-	
+
 	checkNumber = (value) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
@@ -144,53 +144,55 @@ export default class TeamsOkr extends Component {
 			moment(new Date(otherDate || new Date())),
 			'days'
 		);
-		return keyName === 'dueDate' ? 
-					daysDiff > 0 ? date : ''
-					: datesDifferenceInDays ? date : '';
+		return keyName === 'dueDate' ? (daysDiff > 0 ? date : '') : datesDifferenceInDays ? date : '';
 	};
 	getValidField(field, fieldType, value, nodeData) {
-		let treeData = Object.assign([],nodeData);
+		let treeData = Object.assign([], nodeData);
 		if (fieldType === 'date') {
-			let otherKey  = 'dueDate';
+			let otherKey = 'dueDate';
 			let errorMsg = 'Start date should be greater than due date';
-			if(field === 'dueDate'){
+			if (field === 'dueDate') {
 				otherKey = 'startDate';
 				errorMsg = 'Due date should not be lesser than start date';
 			}
-			if(treeData[0][otherKey]){
-				treeData[0][field] = this.getDateDifference(value,treeData[0][otherKey],field);
-			} else{
+			if (treeData[0][otherKey]) {
+				treeData[0][field] = this.getDateDifference(value, treeData[0][otherKey], field);
+			} else {
 				treeData[0][field] = value;
 			}
-			if(treeData[0][field] === ''){
-				if(treeData[0]['invalid']){
+			if (treeData[0][field] === '') {
+				if (treeData[0]['invalid']) {
 					treeData[0]['invalid'][field] = errorMsg;
-				}else{
-					treeData[0]['invalid'] = {}
+				} else {
+					treeData[0]['invalid'] = {};
 					treeData[0]['invalid'][field] = errorMsg;
 				}
-			} else if (treeData[0]['invalid']){
+			} else if (treeData[0]['invalid']) {
 				delete treeData[0]['invalid'][field];
 			}
 		} else {
 			treeData[0][field] = this.checkNumber(value);
-			if(!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')){
-				if(treeData[0]['invalid']){
+			if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
+				if (treeData[0]['invalid']) {
 					treeData[0]['invalid'][field] = 'This field is required';
-				}else{
-					treeData[0]['invalid'] = {}
+				} else {
+					treeData[0]['invalid'] = {};
 					treeData[0]['invalid'][field] = 'This field is required';
 				}
 			} else {
-				if(treeData[0]['invalid']){
+				if (treeData[0]['invalid']) {
 					delete treeData[0]['invalid'][field];
 				}
 			}
-			if(treeData[0]['targetValue'] && treeData[0]['currentValue'] && treeData[0]['targetValue'] == treeData[0]['currentValue']) {
-				if(treeData[0]['invalid']){
+			if (
+				treeData[0]['targetValue'] &&
+				treeData[0]['currentValue'] &&
+				treeData[0]['targetValue'] == treeData[0]['currentValue']
+			) {
+				if (treeData[0]['invalid']) {
 					treeData[0]['invalid']['targetValue'] = 'Current and Target value is same';
-				}else{
-					treeData[0]['invalid'] = {'targetValue':'Current and Target value is same'}
+				} else {
+					treeData[0]['invalid'] = { targetValue: 'Current and Target value is same' };
 				}
 			}
 		}
@@ -202,9 +204,9 @@ export default class TeamsOkr extends Component {
 			value = formatDate(value);
 		}
 		treeData = this.getValidField(field, fieldType, value, treeData);
-		if(treeData[0]['invalid'] && Object.keys(treeData[0]['invalid']).length>0) {
+		if (treeData[0]['invalid'] && Object.keys(treeData[0]['invalid']).length > 0) {
 			//this.state.disableButton = true;
-		} else{
+		} else {
 			//this.state.disableButton = false;
 		}
 		this.treeObj.refreshNode(NodeId, treeData);
@@ -337,7 +339,7 @@ export default class TeamsOkr extends Component {
 															>
 																Cancel
 															</Button>
-													
+
 															<Button
 																disabled={this.state.disableButton}
 																className='button-blue-filled'
@@ -456,11 +458,9 @@ export const PageFormSection = (props) => {
 					handleDateChange={(date) => {
 						valueChanged(date, 'startDate', 'date');
 					}}
-					error={props.data['invalid'] && props.data['invalid']['startDate']  ? true : false}
+					error={props.data['invalid'] && props.data['invalid']['startDate'] ? true : false}
 					helperText={
-						props.data['invalid'] && props.data['invalid']['startDate']
-							? props.data['invalid']['startDate']
-							: ''
+						props.data['invalid'] && props.data['invalid']['startDate'] ? props.data['invalid']['startDate'] : ''
 					}
 				/>
 				<DatePicker
@@ -474,12 +474,8 @@ export const PageFormSection = (props) => {
 					handleDateChange={(date) => {
 						valueChanged(date, 'dueDate', 'date');
 					}}
-					error={props.data['invalid'] && props.data['invalid']['dueDate']  ? true : false}
-					helperText={
-						props.data['invalid'] && props.data['invalid']['dueDate']
-							? props.data['invalid']['dueDate']
-							: ''
-					}
+					error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
+					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 				/>
 			</Box>
 			{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
@@ -512,7 +508,7 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
-							error={props.data['invalid'] && props.data['invalid']['currentValue']  ? true : false}
+							error={props.data['invalid'] && props.data['invalid']['currentValue'] ? true : false}
 							helperText={
 								props.data['invalid'] && props.data['invalid']['currentValue']
 									? props.data['invalid']['currentValue']
@@ -549,7 +545,7 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
-							error={props.data['invalid'] && props.data['invalid']['targetValue']  ? true : false}
+							error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
 							helperText={
 								props.data['invalid'] && props.data['invalid']['targetValue']
 									? props.data['invalid']['targetValue']
