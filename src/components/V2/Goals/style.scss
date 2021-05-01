@@ -401,6 +401,10 @@
 						padding-bottom: 1.875em;
 						.MuiTextField-root {
 							padding-right: 2em;
+							max-width: 12.25em;
+							p{
+								white-space: pre-wrap;
+							}
 							&:hover {
 								.MuiFormLabel-root {
 									color: $color1;
