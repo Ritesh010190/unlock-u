@@ -30,14 +30,11 @@ export default class PeopleMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 		console.log('99999999999', localBindData);
-		
 	}
 
 	componentDidMount() {
-		this.props.getPeopleData();		
-		
+		this.props.getPeopleData();
 	}
-	
 
 	onItemClick(args) {
 		switch (args.item.text) {
