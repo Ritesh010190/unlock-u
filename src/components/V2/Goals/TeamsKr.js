@@ -194,6 +194,13 @@ export default class TeamsOkr extends Component {
 				} else {
 					treeData[0]['invalid'] = { targetValue: 'Current and Target value is same' };
 				}
+			} else if (
+				treeData[0]['targetValue'] &&
+				treeData[0]['currentValue'] &&
+				treeData[0]['targetValue'] != treeData[0]['currentValue'] &&
+				treeData[0]['invalid']
+			) {
+				delete treeData[0]['invalid']['targetValue'];
 			}
 		}
 		return treeData;
