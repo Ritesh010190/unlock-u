@@ -14,6 +14,17 @@ export interface PeopleCompactCardProps {}
 const PeopleCompactCard: React.FC<any> = (props: any) => {
 	const { currentUser, data, t } = props;
 	const okr = data.data;
+	const [anchorEl, setAnchorEl] = React.useState<any>(null);
+	const [open, setOpen] = React.useState<boolean>(false);
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-compact-view'>
@@ -64,7 +75,13 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<Box className='alignment-okrlist-hover'>
+						<Box
+							className='alignment-okrlist-hover'
+							aria-owns={open ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={handleOpen}
+							onMouseLeave={handleClose}
+						>
 							<List className='card-key-result'>
 								<ListItem>
 									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
@@ -74,7 +91,14 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 								</ListItem>
 							</List>
 
-							<AlignmentOkrListPopover {...props} data={data?.data} />
+							<AlignmentOkrListPopover
+								{...props}
+								data={data?.data}
+								open={open}
+								setOpen={setOpen}
+								anchorEl={anchorEl}
+								setAnchorEl={setAnchorEl}
+							/>
 						</Box>
 					</Box>
 				</Box>

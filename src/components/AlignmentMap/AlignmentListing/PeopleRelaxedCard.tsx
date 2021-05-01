@@ -70,7 +70,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								<CircularProgress
 									percentage={data?.data.score}
 									score={data?.data.score}
-									dueDate={data?.data?.CycleEndDate}
+									dueDate={data?.data.CycleEndDate}
 								/>
 							</Box>
 							<OkrPopperMenu
@@ -89,7 +89,13 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 					</Box>
 					<Box className='card-toggle'>
 						<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
-						<Box className='alignment-okrlist-hover'>
+						<Box
+							className='alignment-okrlist-hover'
+							aria-owns={open ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={handleOpen}
+							onMouseLeave={handleClose}
+						>
 							<List className='card-key-result'>
 								<ListItem>
 									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
@@ -99,7 +105,14 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 								</ListItem>
 							</List>
 
-							<AlignmentOkrListPopover {...props} data={data?.data} />
+							<AlignmentOkrListPopover
+								{...props}
+								data={data?.data}
+								open={open}
+								setOpen={setOpen}
+								anchorEl={anchorEl}
+								setAnchorEl={setAnchorEl}
+							/>
 						</Box>
 					</Box>
 				</Box>
