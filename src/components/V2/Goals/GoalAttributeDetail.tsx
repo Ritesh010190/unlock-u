@@ -101,7 +101,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
-			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
+			setGoalsAttribute({ ...goalsAttribute, isPrivate: objectiveDetail.isPrivate, objectiveName: objectiveDetail.objectiveName });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
@@ -228,8 +228,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												goalsAttribute.isPrivate === false
 													? goalsAttribute.isPrivate
 													: objectiveDetail.isPrivate
-													? objectiveDetail.isPrivate
-													: goalsAttribute.isPrivate
+														? objectiveDetail.isPrivate
+														: goalsAttribute.isPrivate
 											}
 											onChange={(event) => {
 												setIsSaveDisabled(false);
@@ -271,7 +271,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box className='assignment-type-div'>
 						{!goalsAttribute.isPrivate && (
 							<Box>
-								{!objectiveDetail.isPrivate && (
+								{/* {!objectiveDetail.isPrivate && ( */}
 									<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
 										<Box className='kr-field-row assigned-btn'>
 											<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
@@ -282,9 +282,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															''
 														) : (
 															<OKRButton
-																className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																	item.goalTypeId === currentGoalId ? 'active' : ''
-																}`}
+																className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
+																	}`}
 																handleClick={(event: any) => {
 																	onHandleAssignmentTypeClick(event, item);
 																}}
@@ -302,7 +301,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-								)}
+								{/* )} */}
 							</Box>
 						)}
 						<TeamsOkr
@@ -332,7 +331,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box>
 						{!goalsAttribute.isPrivate && (
 							<Box>
-								{!objectiveDetail.isPrivate && (
+								{/* {!objectiveDetail.isPrivate && ( */}
 									<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 										<Box className='kr-field-row assigned-btn'>
 											<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
@@ -393,7 +392,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-								)}
+								{/* )} */}
 							</Box>
 						)}
 					</Box>
@@ -416,7 +415,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
 							helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
 							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => {}}
+							handleKeyboardButtonClick={() => { }}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
@@ -444,7 +443,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							error={''}
 							helperText={''}
 							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => {}}
+							handleKeyboardButtonClick={() => { }}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
