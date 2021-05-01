@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import TeamsOkr from '../../../V2/Goals/TeamsOkr';
+import TeamsKr from '../../../V2/Goals/TeamsKr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -442,7 +442,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		);
 	};
 	const onHandleAddUserClick = (event: any) => {
-		if (objectiveDetail.goalTypeId === 2) {
+		let goalTypeID = 2;
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
+			goalTypeID = goalDetail.okr.goalTypeId;
+		} else {
+			goalTypeID = objectiveDetail.goalTypeId;
+		}
+		if (goalTypeID === 2) {
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -559,6 +565,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						  })
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
+			console.log(updateContributors);
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
@@ -566,6 +573,44 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setSelectedContributorDetails(contributorObject);
 			setIsContributorUpdated(true);
 		}
+	};
+
+	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
+		let updateContributors: any = [];
+		selectedTeams.forEach((selectedTeam: any) => {
+			let idVal = selectedTeam.id;
+			if (!selectedTeam.isParent) {
+				idVal = selectedTeam.id.split('_')[1];
+			}
+			let contData = {
+				employeeId: idVal,
+				assignmentTypeId: 0,
+				objectiveName: contributorDetail.objectiveName,
+				fullName: selectedTeam.fullName,
+				keyResult: contributorDetail.keyResult,
+				score: 0,
+				startDate: selectedTeam.startDate,
+				dueDate: selectedTeam.dueDate,
+				currentValue: selectedTeam.currentValue,
+				targetValue: selectedTeam.targetValue,
+				krAssignerMessage: contributorDetail.krAssignerMessage,
+				krStatusId: 0,
+				goalStatusId: 0,
+				cycleId: 0,
+				year: 0,
+				startValue: 0,
+				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
+				isTeamSelected: selectedTeam.isParent ? true : false,
+				selectedMetric: selectedMetricDetail,
+			};
+			updateContributors.push(contData);
+		});
+		console.log(updateContributors);
+		setContributorDetails(updateContributors);
+		setShowTeamsOkr(false);
+		updateKeyAttrDetail('contributors', updateContributors);
+		setIsButtonDisable(false);
+		setIsContributorUpdated(true);
 	};
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
@@ -678,70 +723,125 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const getUserTeams = async () => {
-		const apiRes = await props.getUserTeamsData('?goalType=2');
-		setTreeNodesData(null);
-		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+		if (completeOrgData.length === 0) {
+			const apiRes = await props.getUserTeamsData('?goalType=2');
+			setTreeNodesData(null);
+			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+				setTeamsLoading(false);
+				setTeamDetails(apiRes?.data?.entityList || []);
+				prepareTeamData(apiRes?.data?.entityList || []);
+			}
+		} else {
 			setTeamsLoading(false);
-			setTeamDetails(apiRes?.data?.entityList || []);
-			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
 
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
 		let tCount = 0;
-		for (let ii = 0; ii < data?.length; ii++) {
-			let orgData = data[ii];
+		let selValParent: string[] = [];
+		let selValChild: string[] = [];
+		let selVal: string[] = [];
+		let nodesData: any = {};
+		let parentCounter: any = {};
+		if (keyAttribute.contributors && keyAttribute.contributors.length > 0) {
+			keyAttribute.contributors.forEach((contributor: any) => {
+				if (contributor.isTeamSelected === true) {
+					selVal.push(contributor.teamId);
+					selValParent.push(contributor.teamId);
+					nodesData[contributor.teamId] = contributor;
+				} else {
+					selVal.push(contributor.teamId + '_' + contributor.employeeId);
+					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
+					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
+					if (parentCounter[contributor.teamId]) {
+						parentCounter[contributor.teamId]++;
+					} else {
+						nodesData[contributor.teamId] = contributor;
+						parentCounter[contributor.teamId] = 1;
+					}
+				}
+			});
+		}
+		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
 				id: orgData.organisationId,
-				fullname: orgData.organisationName,
-				//teamCount: orgData.teamCount,
+				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
 				canHaveForm: true,
 				children: [
 					{
 						id: '',
-						fullname: '',
+						fullName: '',
 					},
 				],
 				isParent: true,
 				secondaryText: orgData.parentName,
 				imagePath: orgData.imagePath,
+				isChecked:
+					selValParent.indexOf(orgData.organisationId) !== -1 ||
+					(parentCounter[orgData.organisationId] &&
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
+				hasForm:
+					selValParent.indexOf(orgData.organisationId) !== -1 ||
+					(parentCounter[orgData.organisationId] &&
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
+				expanded: false,
 			};
+			if (nodesData[orgData.organisationId]) {
+				teamObj = Object.assign(teamObj, {
+					dueDate: nodesData[orgData.organisationId]['dueDate'],
+					currentValue: nodesData[orgData.organisationId]['currentValue'],
+					startDate: nodesData[orgData.organisationId]['startDate'],
+					targetValue: nodesData[orgData.organisationId]['targetValue'],
+				});
+			}
 			let orgEmpData = orgData.teamEmployees;
-			let childrenData = [];
-			for (let jj = 0; jj < orgEmpData?.length; jj++) {
+			let childrenData: any[] = [];
+			orgEmpData.forEach((childData: any) => {
+				let childKey = orgData.organisationId + '_' + childData.employeeId;
+				let isExists = selValChild.indexOf(childKey) !== -1;
+				if (
+					selValParent.indexOf(orgData.organisationId) !== -1 ||
+					(parentCounter[orgData.organisationId] &&
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
+				) {
+					isExists = false;
+				}
 				let childObj = {
-					id: orgEmpData[jj].employeeId,
-					fullname: orgEmpData[jj].firstName + ' ' + orgEmpData[jj].lastName,
-					teamCount: orgEmpData[jj].teamCount,
-					membersCount: orgEmpData[jj].membersCount,
-					//checked: selectedValues?.includes(orgEmpData[jj].organisationId),
-					secondaryText: orgEmpData[jj].designation,
-					imagePath: orgEmpData[jj].imagePath,
+					id: orgData.organisationId + '_' + childData.employeeId,
+					isChecked: isExists,
+					employeeId: childData.employeeId,
+					fullName: childData.firstName + ' ' + childData.lastName,
+					teamCount: childData.teamCount,
+					membersCount: childData.membersCount,
+					secondaryText: childData.designation,
+					imagePath: childData.imagePath,
 					canHaveForm: true,
 					isParent: false,
+					parentID: orgData.organisationId,
+					hasForm: isExists,
+					teamId: orgData.organisationId,
 				};
+				if (isExists === true) {
+					teamObj.expanded = true;
+				}
+				if (nodesData[childKey]) {
+					childObj = Object.assign(childObj, {
+						dueDate: nodesData[childKey]['dueDate'],
+						currentValue: nodesData[childKey]['currentValue'],
+						startDate: nodesData[childKey]['startDate'],
+						targetValue: nodesData[childKey]['targetValue'],
+					});
+				}
 				childrenData.push(childObj);
 				tCount++;
-			}
+			});
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
-		}
-		let selVal: string[] = [];
-		for (let aa = 0; aa < objectiveDetail?.teamOkrRequests?.length; aa++) {
-			for (let bb = 0; bb < completeOrgData.length; bb++) {
-				if (completeOrgData[bb].id == objectiveDetail.teamOkrRequests[aa].id) {
-					completeOrgData[bb].isChecked = true;
-				}
-				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
-						completeOrgData[bb].children[cc].isChecked = true;
-					}
-				}
-			}
-		}
+		});
+
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -752,7 +852,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let filteredData: any = [];
 		if (searchString.target.value.length > 3) {
 			for (let kk = 0; kk < teamDetails.length; kk++) {
-				if (completeOrgData[kk].fullname.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
+				if (completeOrgData[kk].fullName.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
 					filteredData.push(completeOrgData[kk]);
 				}
 			}
@@ -1143,7 +1243,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										isButtonDisable={hideDefaultButton || isButtonDisable}
 									/>
 
-									<TeamsOkr
+									<TeamsKr
 										{...props}
 										setSelectedTeams={setSelectedTeams}
 										selectedTeams={selectedTeams}
@@ -1163,8 +1263,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 										totalCount={totalCount}
 										t={t}
+										selectedContributorDetails={selectedContributorDetails}
+										keyAttribute={keyAttribute}
 										chartType={'kr'}
-									></TeamsOkr>
+										okrMasterData={okrMasterData}
+										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
+										getCurrencyIcon={getCurrencyIcon}
+										selectedMetricDetail={selectedMetricDetail}
+									></TeamsKr>
 
 									{addContributorOpen ? (
 										<SearchUserPopover
@@ -1208,6 +1314,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											getCurrencyIcon={getCurrencyIcon}
 											onDeleteContributor={onDeleteContributor}
 											t={props.t}
+											goalTypeId={
+												goalDetail && goalDetail?.okr?.goalTypeId
+													? goalDetail.okr.goalTypeId
+													: objectiveDetail.goalTypeId
+											}
 										/>
 									)}
 								</Box>
