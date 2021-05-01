@@ -285,160 +285,169 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	return (
-		<Fragment key={keyAttribute.id || keyData.id}>
-			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
+		<Fragment>
+			{keyData && (
+				<Fragment key={keyAttribute.id || keyData.id}>
+					{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 
-			{!Boolean(goalDetail.okr) && (
-				<Box className='create-kr'>
-					<Box className='create-obj-col'>
-						<Box className='okr-col1'>
-							<TextField
-								className='add-kr'
-								value={keyData.keyDescription}
-								onChange={handleKRNameChange}
-								multiline
-								error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
-								helperText={
-									(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
-								}
-								rows={2}
-								placeholder={t('TypeKeyResultName')}
-								InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-								disabled={
-									(!objectiveDetail?.objectiveName &&
-										objectiveDetail?.objectiveName?.length === 0 &&
-										!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
-									(isAutoSaving && !keyData.isTyped) ||
-									objectiveDetail?.objectiveName?.trim() === ''
-								}
-							/>
-						</Box>
-						{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-							<Fragment>
-								<Box className='okr-col2 contributors'>
-									<Box className='contributors-avatar-group'>
-										<Avatar
-											className='contributor-owner'
-											key={`user-icon-${loginUserAvatar.employeeId}`}
-											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-											src={loginUserAvatar.imagePath || ''}
-										>
-											{getUserName({
-												firstName: loginUserAvatar.firstName || '',
-												lastName: loginUserAvatar.lastName || '',
-												fullName: loginUserAvatar.fullName || '',
-											})}
-										</Avatar>
-										<AvatarGroup max={3} className='contributor-list'>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-										</AvatarGroup>
-									</Box>
-								</Box>
-								<Box className='okr-col3'>
-									<Box className='date-settings'>
-										<Box className='calender-date'>
-											<DatePicker
-												value={keyData.dueDate}
-												handleDateChange={handleKRDateChange}
-												name={''}
-												showLabel={false}
-												minDate={new Date(objectiveStartDate || new Date())}
-												maxDate={new Date(objectiveEndDate || new Date())}
-												error={''}
-												helperText={''}
-												format='MMM d'
-												disableToolbar={false}
-												open={openCalender}
-												handleKeyboardButtonClick={handleKeyboardButtonClick}
-												durationCycleDetail={durationCycleDetail}
-												handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-												module='add-key'
-											/>
-										</Box>
-									</Box>
-								</Box>
-								<Box className='okr-col4'>
-									{keyData.metricId ? (
-										<OkrProgressBar
-											parentOkr={objectiveDetail}
-											okr={keyData}
-											type={'kr'}
-											t={t}
-											createKr={true}
-											updateProgress={() => {}}
-											showEditLoader={() => {}}
-											currentUser={currentUser}
-											okrMasterData={props.okrMasterData}
-										/>
-									) : (
-										<Box className='obj-progress'>
-											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-											<Typography variant='body2'>{t('noMetricSelected')}</Typography>
-										</Box>
-									)}
-
-									<OKRButton
-										title={t('deleteKeyResult')}
-										className='delete-btn'
-										handleClick={(event) => deleteAddedKR(event, keyData)}
-										icon={<DeleteIcon />}
+					{!Boolean(goalDetail.okr) && (
+						<Box className='create-kr'>
+							<Box className='create-obj-col'>
+								<Box className='okr-col1'>
+									<TextField
+										className='add-kr 90899'
+										value={keyData.keyDescription}
+										onChange={handleKRNameChange}
+										multiline
+										error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
+										helperText={
+											(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
+										}
+										rows={2}
+										placeholder={t('TypeKeyResultName')}
+										InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+										disabled={
+											(!objectiveDetail?.objectiveName &&
+												objectiveDetail?.objectiveName?.length === 0 &&
+												!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
+											(isAutoSaving && !keyData.isTyped) ||
+											objectiveDetail?.objectiveName?.trim() === ''
+										}
 									/>
 								</Box>
-							</Fragment>
-						) : (
-							<></>
-						)}
-					</Box>
-					{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-						<Box className='okr-field-actions'>
-							<OKRButton
-								title={t('KrAttributeText')}
-								className='settings-btn'
-								handleClick={handleDrawerOpen}
-								icon={<SettingsIcon />}
-							/>
-							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
-							{keyData?.isTyped && isAutoSaving ? (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+									<Fragment>
+										<Box className='okr-col2 contributors'>
+											<Box className='contributors-avatar-group'>
+												<Avatar
+													className='contributor-owner'
+													key={`user-icon-${loginUserAvatar.employeeId}`}
+													alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+													src={loginUserAvatar.imagePath || ''}
+												>
+													{getUserName({
+														firstName: loginUserAvatar.firstName || '',
+														lastName: loginUserAvatar.lastName || '',
+														fullName: loginUserAvatar.fullName || '',
+													})}
+												</Avatar>
+												<AvatarGroup max={3} className='contributor-list'>
+													<Skeleton variant='circle' animation={false}>
+														<Avatar />
+													</Skeleton>
+													<Skeleton variant='circle' animation={false}>
+														<Avatar />
+													</Skeleton>
+												</AvatarGroup>
+											</Box>
+										</Box>
+										<Box className='okr-col3'>
+											<Box className='date-settings'>
+												<Box className='calender-date'>
+													<DatePicker
+														value={keyData.dueDate}
+														handleDateChange={handleKRDateChange}
+														name={''}
+														showLabel={false}
+														minDate={new Date(objectiveStartDate || new Date())}
+														maxDate={new Date(objectiveEndDate || new Date())}
+														error={''}
+														helperText={''}
+														format='MMM d'
+														disableToolbar={false}
+														open={openCalender}
+														handleKeyboardButtonClick={handleKeyboardButtonClick}
+														durationCycleDetail={durationCycleDetail}
+														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+														module='add-key'
+													/>
+												</Box>
+											</Box>
+										</Box>
+										<Box className='okr-col4'>
+											{keyData.metricId ? (
+												<OkrProgressBar
+													parentOkr={objectiveDetail}
+													okr={keyData}
+													type={'kr'}
+													t={t}
+													createKr={true}
+													updateProgress={() => {}}
+													showEditLoader={() => {}}
+													currentUser={currentUser}
+													okrMasterData={props.okrMasterData}
+												/>
+											) : (
+												<Box className='obj-progress'>
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														valueLabelDisplay='off'
+														marks={false}
+														disabled
+													/>
+													<Typography variant='body2'>{t('noMetricSelected')}</Typography>
+												</Box>
+											)}
+
+											<OKRButton
+												title={t('deleteKeyResult')}
+												className='delete-btn'
+												handleClick={(event) => deleteAddedKR(event, keyData)}
+												icon={<DeleteIcon />}
+											/>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
+							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+								<Box className='okr-field-actions'>
+									<OKRButton
+										title={t('KrAttributeText')}
+										className='settings-btn'
+										handleClick={handleDrawerOpen}
+										icon={<SettingsIcon />}
+									/>
+									{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
+									{keyData?.isTyped && isAutoSaving ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+									)}
 								</Box>
 							) : (
-								keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+								<></>
 							)}
 						</Box>
-					) : (
-						<></>
 					)}
-				</Box>
-			)}
-			{openDrawer && (
-				<KeyResultAttributes
-					open={openDrawer}
-					handleDrawerClose={handleDrawerClose}
-					isKRAttributeUpdated={isKRAttributeUpdated}
-					setIsUpdated={setIsUpdated}
-					krAttrDateError={krAttrDateError}
-					setKeyAttribute={setKeyAttribute}
-					keyAttribute={keyAttribute}
-					setKRAttrDateError={setKRAttrDateError}
-					loader={krLoader}
-					{...props}
-				/>
-			)}
-			{modalProps.open && (
-				<AlertDialog
-					module={modalProps.module ? modalProps.module : 'user'}
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+					{openDrawer && (
+						<KeyResultAttributes
+							open={openDrawer}
+							handleDrawerClose={handleDrawerClose}
+							isKRAttributeUpdated={isKRAttributeUpdated}
+							setIsUpdated={setIsUpdated}
+							krAttrDateError={krAttrDateError}
+							setKeyAttribute={setKeyAttribute}
+							keyAttribute={keyAttribute}
+							setKRAttrDateError={setKRAttrDateError}
+							loader={krLoader}
+							{...props}
+						/>
+					)}
+					{modalProps.open && (
+						<AlertDialog
+							module={modalProps.module ? modalProps.module : 'user'}
+							message={modalProps.message}
+							handleCloseModal={handleCloseModal}
+							modalOpen={modalProps.open}
+						/>
+					)}
+				</Fragment>
 			)}
 		</Fragment>
 	);
