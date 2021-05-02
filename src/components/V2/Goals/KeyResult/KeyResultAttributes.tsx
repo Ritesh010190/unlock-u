@@ -213,20 +213,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-							let SvgIcon: any = `${item.name}Icon`;
-							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
-							item.Component = Icon[SvgIcon];
-							item.activeButton = '';
-							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-								item.activeButton = Enums.ACTIVE;
-								item.isDisabled = true;
-								updateKeyAttrDetail('metricId', item.metricId);
-							}
-							return item;
-					  })
+						let SvgIcon: any = `${item.name}Icon`;
+						let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+						item.Component = Icon[SvgIcon];
+						item.activeButton = '';
+						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+							item.activeButton = Enums.ACTIVE;
+							item.isDisabled = true;
+							updateKeyAttrDetail('metricId', item.metricId);
+						}
+						return item;
+					})
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -288,13 +288,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-						item.activeButton = '';
-						item.isDisabled = false;
-						if (item.metricId === data.metricId) {
-							item.activeButton = 'active';
-						}
-						return item;
-				  })
+					item.activeButton = '';
+					item.isDisabled = false;
+					if (item.metricId === data.metricId) {
+						item.activeButton = 'active';
+					}
+					return item;
+				})
 				: [];
 
 		if (data.metricId === 2) {
@@ -558,11 +558,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? isExist
 						? contributorDetails.map((item: any) => {
-								if (isExist && item.employeeId === contributorDetail.employeeId) {
-									item = contributorDetail;
-								}
-								return item;
-						  })
+							if (isExist && item.employeeId === contributorDetail.employeeId) {
+								item = contributorDetail;
+							}
+							return item;
+						})
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			console.log(updateContributors);
@@ -732,6 +732,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				prepareTeamData(apiRes?.data?.entityList || []);
 			}
 		} else {
+			setTreeNodesData(completeOrgData);
 			setTeamsLoading(false);
 		}
 	};
@@ -744,25 +745,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let selVal: string[] = [];
 		let nodesData: any = {};
 		let parentCounter: any = {};
+		let contributor = [];
 		if (keyAttribute.contributors && keyAttribute.contributors.length > 0) {
-			keyAttribute.contributors.forEach((contributor: any) => {
-				if (contributor.isTeamSelected === true) {
-					selVal.push(contributor.teamId);
-					selValParent.push(contributor.teamId);
-					nodesData[contributor.teamId] = contributor;
-				} else {
-					selVal.push(contributor.teamId + '_' + contributor.employeeId);
-					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
-					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
-					if (parentCounter[contributor.teamId]) {
-						parentCounter[contributor.teamId]++;
-					} else {
-						nodesData[contributor.teamId] = contributor;
-						parentCounter[contributor.teamId] = 1;
-					}
-				}
-			});
+			contributor = keyAttribute.contributors
+		}  else if(contributorDetails && contributorDetails.length > 0){
+			contributor = contributorDetails;
 		}
+		contributor.forEach((contributor: any) => {
+			if (contributor.isTeamSelected === true) {
+				selVal.push(contributor.teamId);
+				selValParent.push(contributor.teamId);
+				nodesData[contributor.teamId] = contributor;
+			} else {
+				selVal.push(contributor.teamId + '_' + contributor.employeeId);
+				selValChild.push(contributor.teamId + '_' + contributor.employeeId);
+				nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
+				if (parentCounter[contributor.teamId]) {
+					parentCounter[contributor.teamId]++;
+				} else {
+					nodesData[contributor.teamId] = contributor;
+					parentCounter[contributor.teamId] = 1;
+				}
+			}
+		});
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -788,6 +793,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					(parentCounter[orgData.organisationId] &&
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
 				expanded: false,
+				startDate: keyAttribute.startDate ? keyAttribute.startDate :  keyData.startDate,
+				dueDate: keyAttribute.duetDate ? keyAttribute.dueDate :  keyData.dueDate,
+
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -823,6 +831,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					parentID: orgData.organisationId,
 					hasForm: isExists,
 					teamId: orgData.organisationId,
+					startDate: keyAttribute.startDate ? keyAttribute.startDate :keyData.startDate,
+				    dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 				};
 				if (isExists === true) {
 					teamObj.expanded = true;
@@ -850,19 +860,35 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const searchNode = (searchString: any) => {
 		let filteredData: any = [];
-		if (searchString.target.value.length > 3) {
-			for (let kk = 0; kk < teamDetails.length; kk++) {
-				if (completeOrgData[kk].fullName.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
-					filteredData.push(completeOrgData[kk]);
+		if (searchString.length >= 3) {
+			completeOrgData.forEach((teamData: any) => {
+				let dataToAdd : any = {};
+				if (teamData.fullName.toLowerCase().indexOf(searchString.toLowerCase()) > -1) {
+					dataToAdd = teamData;
+				} else if(teamData.children && teamData.children.length > 0){
+					let childToAdd :any[] = [];
+					teamData.children.forEach((childData: any) => {
+						if (childData.fullName.toLowerCase().indexOf(searchString.toLowerCase()) > -1) {
+							childToAdd.push(childData);
+						}
+					});
+					if(childToAdd.length > 0) {
+						dataToAdd = Object.assign(dataToAdd, teamData);
+						dataToAdd.expanded = true;
+						dataToAdd.children = childToAdd;
+					}
 				}
-			}
+				if(Object.keys(dataToAdd).length>0) {
+					filteredData.push(dataToAdd);
+				}
+			})
 			setTreeNodesData(filteredData);
 		} else {
 			setTreeNodesData(completeOrgData);
 		}
 	};
-	const setDataUpdated = () => {};
-	const setIsSaveDisabled = () => {};
+	const setDataUpdated = () => { };
+	const setIsSaveDisabled = () => { };
 
 	return (
 		<Fragment>
@@ -1124,10 +1150,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.startValue
 													? keyAttribute.startValue
 													: isStartValueUpdated
-													? keyAttribute.startValue
 														? keyAttribute.startValue
-														: ''
-													: keyData.startValue || ''
+															? keyAttribute.startValue
+															: ''
+														: keyData.startValue || ''
 											}
 											className='current-value'
 											label={'Current'}
@@ -1167,10 +1193,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.targetValue
 													? keyAttribute.targetValue
 													: isTargetValueUpdated
-													? keyAttribute.targetValue
 														? keyAttribute.targetValue
-														: ''
-													: keyData.targetValue || ''
+															? keyAttribute.targetValue
+															: ''
+														: keyData.targetValue || ''
 											}
 											className='target-value'
 											label={'Target'}
@@ -1215,8 +1241,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<Box
 									className={
 										hideDefaultButton || addContributorOpen
-											? 'kr-assign-contributor add-contributor-open'
-											: 'kr-assign-contributor'
+											? 'kr-assign-contributor assignee-data add-contributor-open'
+											: 'kr-assign-contributor assignee-data'
 									}
 								>
 									<Box className='assign-contributor-label'>

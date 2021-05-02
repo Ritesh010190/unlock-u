@@ -2,7 +2,7 @@ import React, { Fragment, Component, useState, useCallback } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-import { debounce } from 'lodash';
+import { debounce, throttle } from 'lodash';
 import noFound from '../../../images/no-found.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@material-ui/core';
@@ -37,6 +37,7 @@ export default class TeamsOkr extends Component {
 			metricId: '5',
 		};
 		let treeObj;
+		this.handleInputThrottled = throttle(this.handleInput, 700)
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
@@ -90,9 +91,9 @@ export default class TeamsOkr extends Component {
 		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.props.setOpen(false);
 	};
-	onSearchData = (searchString) => {
-		this.props.searchNode(searchString);
-	};
+	handleInput = searchString => {
+        this.props.searchNode(searchString)
+    }
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
@@ -313,10 +314,10 @@ export default class TeamsOkr extends Component {
 														<SearchIcon />
 													</div>
 													<InputBase
-														placeholder={'Search Team'}
+														placeholder={'Search Team(s) and Individual(s)'}
 														className='search-area'
 														autoFocus={true}
-														onChange={(e) => this.onSearchData(e)}
+														onChange={(e) => this.handleInputThrottled(e.target.value)}
 													/>
 												</div>
 												{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (

@@ -106,7 +106,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 					<Box className='kr-metrics-fileds'>
 						<Box display='flex'>
 							<TextField
-								value={expandContributor?.startValue || ''}
+								value={goalTypeId !== 1 ? `${expandContributor.startValue || 0}` : `${expandContributor.currentValue || 0}`}
 								className='current-value'
 								label={'Current'}
 								disabled={true}

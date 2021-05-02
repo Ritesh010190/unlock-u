@@ -2555,3 +2555,13 @@ span.text-name {
 .kr-tree {
 	max-height: 635px;
 }
+.tree-view-popover{
+	.search-btn{
+		.search-area input{
+			width:100%;
+			font-size:14px;
+			padding:8px 0 7px 25px;
+
+		}
+	}
+}
