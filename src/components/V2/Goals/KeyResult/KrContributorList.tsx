@@ -66,7 +66,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		} else if (selectedMetric.name === 'Percentage') {
 			component = (
 				<>
-					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
+					{goalTypeId !== 1 ? `${item.startValue || 0}` : `${item.currentValue || 0}`}
 					<PercentageIcon />
 					{`/${item.targetValue || 0}`}
 					<PercentageIcon />
