@@ -7,6 +7,7 @@ import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export interface CompactStandaloneCardProps {}
 
@@ -75,7 +76,16 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='cardHeader-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								<OkrProgressBar
+									parentOkr={[]}
+									okr={okr}
+									type={'krAlignmentMap'}
+									t={t}
+									updateProgress={props.updateProgress}
+									showEditLoader={() => {}}
+									currentUser={currentUser}
+									okrMasterData={props.okrMasterData}
+								/>
 							</Box>
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
