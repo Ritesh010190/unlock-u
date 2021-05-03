@@ -71,11 +71,11 @@ export const OkrCard: React.FC<any> = (props) => {
 	useEffect(() => {
 		getTeamDetails();
 		if (openTeamDetails) {
-			console.log('kkkkk', openTeamDetails);
-			viewSelectedTeamsOkr('', openTeamDetails, '')
+			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
 	// useEffect(() => {
 	// 	console.log(props.okrType);
 	// 	if (props.okrType === 'team') {
