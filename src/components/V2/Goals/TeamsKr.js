@@ -36,7 +36,7 @@ export default class TeamsOkr extends Component {
 			metricId: '5',
 		};
 		let treeObj;
-		this.handleInputThrottled = throttle(this.handleInput, 700)
+		this.handleInputThrottled = throttle(this.handleInput, 700);
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
@@ -90,9 +90,9 @@ export default class TeamsOkr extends Component {
 		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.props.setOpen(false);
 	};
-	handleInput = searchString => {
-        this.props.searchNode(searchString)
-    }
+	handleInput = (searchString) => {
+		this.props.searchNode(searchString);
+	};
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
