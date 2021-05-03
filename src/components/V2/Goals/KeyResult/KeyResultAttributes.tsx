@@ -49,6 +49,7 @@ import TeamsKr from '../../../V2/Goals/TeamsKr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
+		currentUser,
 		open,
 		durationCycleDetail,
 		handleDrawerClose,
@@ -211,20 +212,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-							let SvgIcon: any = `${item.name}Icon`;
-							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
-							item.Component = Icon[SvgIcon];
-							item.activeButton = '';
-							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-								item.activeButton = Enums.ACTIVE;
-								item.isDisabled = true;
-								updateKeyAttrDetail('metricId', item.metricId);
-							}
-							return item;
-					  })
+						let SvgIcon: any = `${item.name}Icon`;
+						let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+						item.Component = Icon[SvgIcon];
+						item.activeButton = '';
+						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+							item.activeButton = Enums.ACTIVE;
+							item.isDisabled = true;
+							updateKeyAttrDetail('metricId', item.metricId);
+						}
+						return item;
+					})
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -286,13 +287,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-						item.activeButton = '';
-						item.isDisabled = false;
-						if (item.metricId === data.metricId) {
-							item.activeButton = 'active';
-						}
-						return item;
-				  })
+					item.activeButton = '';
+					item.isDisabled = false;
+					if (item.metricId === data.metricId) {
+						item.activeButton = 'active';
+					}
+					return item;
+				})
 				: [];
 
 		if (data.metricId === 2) {
@@ -556,11 +557,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? isExist
 						? contributorDetails.map((item: any) => {
-								if (isExist && item.employeeId === contributorDetail.employeeId) {
-									item = contributorDetail;
-								}
-								return item;
-						  })
+							if (isExist && item.employeeId === contributorDetail.employeeId) {
+								item = contributorDetail;
+							}
+							return item;
+						})
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
@@ -896,8 +897,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setTreeNodesData(completeOrgData);
 		}
 	};
-	const setDataUpdated = () => {};
-	const setIsSaveDisabled = () => {};
+	const setDataUpdated = () => { };
+	const setIsSaveDisabled = () => { };
 
 	return (
 		<Fragment>
@@ -1149,6 +1150,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
+								<Box className='msg'>Your key result will not display a metric for tracking progress.</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
@@ -1159,10 +1161,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.startValue
 													? keyAttribute.startValue
 													: isStartValueUpdated
-													? keyAttribute.startValue
 														? keyAttribute.startValue
-														: ''
-													: keyData.startValue || ''
+															? keyAttribute.startValue
+															: ''
+														: keyData.startValue || ''
 											}
 											className='current-value'
 											label={'Current'}
@@ -1202,10 +1204,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.targetValue
 													? keyAttribute.targetValue
 													: isTargetValueUpdated
-													? keyAttribute.targetValue
 														? keyAttribute.targetValue
-														: ''
-													: keyData.targetValue || ''
+															? keyAttribute.targetValue
+															: ''
+														: keyData.targetValue || ''
 											}
 											className='target-value'
 											label={'Target'}
@@ -1255,7 +1257,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}
 								>
 									<Box className='assign-contributor-label'>
-										<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										<Box display='flex' alignItems='center'>
+											{!currentUser ? (
+												<OKRButton
+													className='add-btn2'
+													icon={<AddIconSvg />}
+													color='primary'
+													handleClick={onHandleAddUserClick}
+													disabled={false}
+												/>
+											) : (
+												<></>
+											)}
+											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 && (
 												<OKRButton
@@ -1269,14 +1284,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 
-									<UserAvatarGroup
-										contributorDetails={contributorDetails}
-										handleAddUserClick={onHandleAddUserClick}
-										addButtonClassName='add-btn'
-										avatarClassName=''
-										isButtonVisible={true}
-										isButtonDisable={hideDefaultButton || isButtonDisable}
-									/>
+									<Box className='keyResultAttributeAvatar'>
+										<UserAvatarGroup
+											contributorDetails={contributorDetails}
+											handleAddUserClick={onHandleAddUserClick}
+											addButtonClassName='add-btn'
+											avatarClassName=''
+											isButtonVisible={false}
+											isButtonDisable={hideDefaultButton || isButtonDisable}
+										/>
+									</Box>
 
 									<TeamsKr
 										{...props}
