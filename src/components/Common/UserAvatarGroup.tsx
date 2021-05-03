@@ -85,8 +85,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							(item: ContributorDetailsProps) =>
 								item &&
 								!item.isSource &&
-								(item.employeeId || 
-								item.teamId) && (
+								(item.employeeId || item.teamId) && (
 									<Avatar
 										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
 										key={`user-icon-${item.employeeId}`}
