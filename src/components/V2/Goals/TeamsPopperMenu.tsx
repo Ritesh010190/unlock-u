@@ -66,25 +66,24 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>,
 										]}
-									{!isLocked &&
-										!currentUser &&
-										team?.keyCount &&
-										team?.keyCount > 0 ? ([
-											<MenuItem
-												onClick={(event: any) => {
-													event.preventDefault();
-													event.stopPropagation();
-													setAnchorEl(null);
-													setOpenMenu(false);
-													handleMenuAction('nudgeTeam', team, type);
-												}}
-											>
-												<ListItemIcon>
-													<NudgeTeamIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('nudgeTeam')} />
-											</MenuItem>,
-										]) : ([])}
+									{!isLocked && !currentUser && team?.keyCount && team?.keyCount > 0
+										? [
+												<MenuItem
+													onClick={(event: any) => {
+														event.preventDefault();
+														event.stopPropagation();
+														setAnchorEl(null);
+														setOpenMenu(false);
+														handleMenuAction('nudgeTeam', team, type);
+													}}
+												>
+													<ListItemIcon>
+														<NudgeTeamIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('nudgeTeam')} />
+												</MenuItem>,
+										  ]
+										: []}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
