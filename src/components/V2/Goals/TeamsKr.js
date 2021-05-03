@@ -8,7 +8,7 @@ import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName, formatDate } from '../../../config/utils';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
-import { BooleanIcon, CurrencyIcon,  NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { BooleanIcon, CurrencyIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
