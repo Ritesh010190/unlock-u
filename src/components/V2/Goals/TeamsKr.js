@@ -446,7 +446,10 @@ export const PageFormSection = (props) => {
 				''
 			)}
 			<div className='assign-target-title disp-flex'>
-				<span className='assign-title disp-flex'>Assign a Target</span>
+			{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+			<span className='assign-title disp-flex'>Assign a Target</span> ) :(
+                <span className='assign-title disp-flex'></span>
+			)}
 				<span className='disp-flex' onClick={resetForm}>
 					Reset
 				</span>
