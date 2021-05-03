@@ -20,7 +20,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { setLocalStorageItem } from '../../../services/StorageService';
-import { USER_VIEW } from '../../../config/app-url';
+import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
@@ -38,6 +38,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		updateNudgeTeams,
 		getMyTeamOKRDetails,
 		fetchOkr,
+		openTeamDetails,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -69,6 +70,10 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		getTeamDetails();
+		if (openTeamDetails) {
+			console.log('kkkkk', openTeamDetails);
+			viewSelectedTeamsOkr('', openTeamDetails, '')
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	// useEffect(() => {
@@ -161,14 +166,24 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		if (employeeId !== team?.leaderDetails?.employeeId) {
 			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
+			// setting redirect url for dashboard teamsOkr tab
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: HOME,
+					tabToOpen: 'TEAMSOKR',
+				})
+			);
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
 	};
 	const viewSelectedTeamsOkr = (event: any, selectedTeamDetails: any, teamName: string) => {
-		event.preventDefault();
-		event.stopPropagation();
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 		if (teamName === 'All') {
 			// View All Teams
 			setTeamsOKR(null);

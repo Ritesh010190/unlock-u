@@ -140,6 +140,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const [tabValue, setTabValue] = useState<Number>(0);
+	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -152,6 +153,26 @@ export const OkrListing: React.FC<any> = (props) => {
 			window.removeEventListener('scroll', scrollList);
 		};
 	});
+
+	useEffect(() => {
+		backUrlNavigation();
+	}, []);
+
+	const backUrlNavigation = () => {
+		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+		const cUrl = window.location.href.split('/');
+		if (backUrl && backUrl.url && cUrl.indexOf(backUrl.url.substr(1)) > -1) {
+			if (backUrl.tabToOpen && backUrl.tabToOpen === 'TEAMSOKR') {
+				setTabValue(1);
+				// execute when back to teams deatails view
+				const teamDetails = JSON.parse(getLocalStorageItem('teamId') || '{}');
+				if (backUrl.teamDetails && teamDetails) {
+					setOpenTeamDetails(teamDetails);
+				}
+				removeLocalStorageItem('backUrl');
+			}
+		}
+	};
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		if (!showArchiveList) {
@@ -1944,7 +1965,13 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={1}>
-					<OkrCard {...props} userDetail={userDetail} showApiMsgs={showApiMsgs} fetchOkr={fetchOkr} />
+					<OkrCard
+						{...props}
+						userDetail={userDetail}
+						showApiMsgs={showApiMsgs}
+						fetchOkr={fetchOkr}
+						openTeamDetails={openTeamDetails}
+					/>
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
