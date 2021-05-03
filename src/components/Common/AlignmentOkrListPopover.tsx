@@ -1,9 +1,21 @@
 import React, { FC, Fragment, useState } from 'react';
-import { Accordion, AccordionDetails, AccordionSummary, Box, MenuItem, MenuList, Typography } from '@material-ui/core';
-import { getMonthDate, getTime, getUserDetails } from '../../config/utils';
-import { LinkIcon } from '../../config/svg/CommonSvg';
+import {
+	Accordion,
+	AccordionDetails,
+	AccordionSummary,
+	Box,
+	ClickAwayListener,
+	MenuItem,
+	MenuList,
+	Popper,
+	Typography,
+} from '@material-ui/core';
+import { getMonthDate, getOkrProgressDetails, getTime, getUserDetails } from '../../config/utils';
+import OKRFlag from '../../images/okrFlag.svg';
+import krFlag from '../../images/krFlag.svg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { OKRButton } from './OKRButton';
+import CircularProgress from '../AlignmentMap/CircularProgress';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -29,15 +41,100 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 		}
 	};
 	const loggedInUserDetail = currentUser ? currentUser : getUserDetails();
-	const [expanded, setExpanded] = useState('panel1');
-
-	const handleChange = (panel: any) => (event: any, newExpanded: any) => {
-		setExpanded(newExpanded ? panel : false);
+	const getProgessPercentage = (kr: any) => {
+		const { color } = getOkrProgressDetails({
+			value: kr.krScore,
+			dueDate: kr.dueDate,
+		});
+		return (
+			<Typography className='kr-score' style={{ color: color }}>
+				{kr?.krScore}%
+			</Typography>
+		);
 	};
-	console.log(data.peopleViewObjectives.objectiveCount);
+	const getProgessStandalonePercentage = (item: any) => {
+		const { color } = getOkrProgressDetails({
+			value: item.score,
+			dueDate: item.dueDate,
+		});
+		return (
+			<Typography className='kr-score' style={{ color: color }}>
+				{item?.score}%
+			</Typography>
+		);
+	};
 	return (
 		<Fragment>
-			<Box className={data.objectiveCount > 0 ? 'alignment-okr-popover' : 'alignment-okr-popover only-kr-popover'}>
+			<Popper className='alignment-okr-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
+				<ClickAwayListener onClickAway={handleClose}>
+					<Box className='' onKeyDown={handleListKeyDown}>
+						<Box className='alignment-okr-popover-inner'>
+							<Box className='alignment-okr-popover-shadow'>
+								<MenuList className='alignment-okr-list'>
+									{data.peopleViewObjectives &&
+										data.peopleViewObjectives.length > 0 &&
+										data.peopleViewObjectives.map((item: any, index: any) => (
+											<Fragment>
+												{item?.objectiveType === 1 ? (
+													<MenuItem>
+														<Box className='alignment-okr'>
+															<Box className='alignment-okr-left'>
+																<img src={OKRFlag} alt='okricon' />
+																<Box className='okr-title'>
+																	<Typography variant='h4'>{item.name}</Typography>
+																</Box>
+																<Box className='okr-cycle-info'></Box>
+															</Box>
+															<Box className='alignment-okr-right'>
+																<Box className='progressChart'>
+																	<CircularProgress
+																		percentage={item?.score}
+																		score={item?.score}
+																		dueDate={item?.dueDate}
+																	/>
+																</Box>
+															</Box>
+														</Box>
+														<MenuList className='alignment-kr-list'>
+															{item.peopleViewKeyResults &&
+																item.peopleViewKeyResults.length > 0 &&
+																item.peopleViewKeyResults.map((kr: any, idx: any) => (
+																	<MenuItem>
+																		<Box className='alignment-okr-left'>
+																			<img src={krFlag} alt='kricon' />
+																			<Box className='okr-title'>
+																				<Typography variant='h4'>{kr.krName}</Typography>
+																			</Box>
+																		</Box>
+																		<Box className='alignment-okr-right'>{getProgessPercentage(kr)}</Box>
+																	</MenuItem>
+																))}
+														</MenuList>
+													</MenuItem>
+												) : (
+													<MenuItem className='only-orphan-kr'>
+														<MenuList className='alignment-kr-list'>
+															<MenuItem>
+																<Box className='alignment-okr-left'>
+																	<img src={krFlag} alt='kricon' />
+																	<Box className='okr-title'>
+																		<Typography variant='h4'>{item.name}</Typography>
+																	</Box>
+																</Box>
+																<Box className='alignment-okr-right'>{getProgessStandalonePercentage(item)}</Box>
+															</MenuItem>
+														</MenuList>
+													</MenuItem>
+												)}
+											</Fragment>
+										))}
+								</MenuList>
+							</Box>
+						</Box>
+					</Box>
+				</ClickAwayListener>
+			</Popper>
+			{/*	<Box className={data.objectiveCount > 0 ? 'alignment-okr-popover' : 'alignment-okr-popover only-kr-popover'}>
 				<Box className='alignment-okr-popover-inner'>
 					{data.peopleViewObjectives &&
 						data.peopleViewObjectives.length > 0 &&
@@ -129,7 +226,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 							</Fragment>
 						))}
 				</Box>
-			</Box>
+								</Box> */}
 		</Fragment>
 	);
 };
