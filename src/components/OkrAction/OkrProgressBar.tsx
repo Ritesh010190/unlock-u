@@ -19,12 +19,14 @@ import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } f
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
+import CircularProgress from './CircularProgress';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData, createKr } = props;
+	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	const { color } = getOkrProgressDetails({
-		value: okr.score,
-		dueDate: okr.dueDate,
+		value: okr.score || okr.krScore,
+		dueDate: okr.dueDate || okr.krDueDate,
 	});
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -37,6 +39,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		newValue: 0,
 		currentYear: 0,
 	});
+
+	useEffect(() => {
+		if (showEditLoader.id === 0) {
+			handleClose('');
+		}
+	}, [showEditLoader]);
 
 	useEffect(() => {
 		if (fieldProgress.goalKeyId > 0) {
@@ -53,15 +61,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setProgressValue(okr.currentValue);
+		setProgressValue(okr.currentValue || okr.krCurrentValue);
 		// if (okr.metricId !== 5) {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
 		// }
 	};
 	const handleClose = (event: any) => {
-		event.preventDefault();
-		event.stopPropagation();
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 		setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
@@ -91,7 +101,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 
 	const handleSwitchChange = (event: any) => {
@@ -101,7 +111,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		const newValue = event.target.checked ? 100 : 0;
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
@@ -113,7 +123,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
 			delayedQuery({
-				goalKeyId: okr.goalKeyId,
+				goalKeyId: okr.goalKeyId || okr.krId,
 				assignmentTypeId: assignmentTypeId,
 				newValue: newValue,
 				currentYear: currentYear,
@@ -192,20 +202,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
 								</Typography>
 							</Box>
 						</Box>
 
-						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
-							<Box className='progress-save-loader'>
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+						{showEditLoader &&
+							(okr.goalKeyId === showEditLoader.id || okr.krId === showEditLoader.id) &&
+							showEditLoader.status === 'pending' && (
+								<Box className='progress-save-loader'>
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
 					</Fragment>
 				) : okr.metricId === 2 ? (
 					//=== Currency
@@ -228,19 +240,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
 								</Typography>
 							</Box>
 						</Box>
-						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
-							<Box className='progress-save-loader'>
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+						{showEditLoader &&
+							(okr.goalKeyId === showEditLoader.id || okr.krId === showEditLoader.id) &&
+							showEditLoader.status === 'pending' && (
+								<Box className='progress-save-loader'>
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
 					</Fragment>
 				) : okr.metricId === 3 ? (
 					//=== Numbers
@@ -261,19 +275,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
 								</Typography>
 							</Box>
 						</Box>
-						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
-							<Box className='progress-save-loader'>
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+						{showEditLoader &&
+							(okr.goalKeyId === showEditLoader.id || okr.krId === showEditLoader.id) &&
+							showEditLoader.status === 'pending' && (
+								<Box className='progress-save-loader'>
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
 					</Fragment>
 				) : okr.metricId === 4 ? (
 					//=== Boolean
@@ -287,15 +303,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Grid item>Achieved</Grid>
 							</Grid>
 						</Typography>
-						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
-							<Box className='progress-save-loader'>
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+						{showEditLoader &&
+							(okr.goalKeyId === showEditLoader.id || okr.krId === showEditLoader.id) &&
+							showEditLoader.status === 'pending' && (
+								<Box className='progress-save-loader'>
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
 					</Box>
 				) : okr.metricId === 5 ? (
 					//=== No Unit
@@ -315,15 +333,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 						</Box>
 
-						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
-							<Box className='progress-save-loader'>
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+						{showEditLoader &&
+							(okr.goalKeyId === showEditLoader.id || okr.krId === showEditLoader.id) &&
+							showEditLoader.status === 'pending' && (
+								<Box className='progress-save-loader'>
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
 					</Fragment>
 				) : (
 					<></>
@@ -677,7 +697,35 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+			{type === 'krAlignmentMap' ? (
+				<Fragment>
+					{okr?.score || okr?.score === 0 ? (
+						<Box onClick={handleToggle}>
+							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+						</Box>
+					) : (
+						<Box onClick={handleToggle}>
+							<Typography className='kr-percentage' style={{ color: color }}>
+								{okr?.krScore}%
+							</Typography>
+						</Box>
+					)}
+
+					<Popper
+						className='popper-progress-bar alignment-popper-progress-bar'
+						open={openProgressDetail}
+						anchorEl={anchorEl}
+						placement='bottom'
+						transition
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+							</Grow>
+						)}
+					</Popper>
+				</Fragment>
+			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />

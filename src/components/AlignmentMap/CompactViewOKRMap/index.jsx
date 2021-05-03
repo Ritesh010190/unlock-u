@@ -79,6 +79,8 @@ export default class CompactViewOKRMap extends SampleBase {
 					data={data}
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}
@@ -88,6 +90,8 @@ export default class CompactViewOKRMap extends SampleBase {
 				{...this.props}
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
+				updateProgress={this.props.updateProgress}
+				showEditLoader={this.props.showEditLoader}
 			/>
 		);
 	};
@@ -119,7 +123,6 @@ export default class CompactViewOKRMap extends SampleBase {
 	};
 
 	increase() {
-		console.log('hiiii');
 		let height = '500px';
 		this.setState({ dHeight: height });
 	}
@@ -164,19 +167,19 @@ export default class CompactViewOKRMap extends SampleBase {
 								items={[
 									{
 										type: 'Button',
-										tooltipText: 'ZoomIn',
+										//tooltipText: 'ZoomIn',
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'ZoomOut',
+										//tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'Reset',
+										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
@@ -297,9 +300,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
+	obj.click = () => {};
 	obj.isExpanded = true;
 	return obj;
 }

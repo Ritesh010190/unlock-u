@@ -3,13 +3,13 @@ import * as React from 'react';
 import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { getUserName } from '../../../config/utils';
 
 export interface PeopleRootNodeProps {}
 
 const PeopleRootNode: React.FC<any> = (props: any) => {
 	const { data, currentUser, userDetail } = props;
 	const okr = data.data;
-	// console.log("Peopleroot========", props)
 	return (
 		<React.Fragment>
 			<Box className='people-root-node'>
@@ -22,7 +22,7 @@ const PeopleRootNode: React.FC<any> = (props: any) => {
 				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
 					<Avatar src={userDetail.imagePath} />
 				) : userDetail && userDetail.firstName ? (
-					<Avatar>{'RP'}</Avatar>
+					<Avatar>{getUserName(userDetail)}</Avatar>
 				) : (
 					<Avatar></Avatar>
 				)}

@@ -2,27 +2,21 @@ import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-
 import React, { useState, useEffect } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
-import cardLink from '../../../images/cardLink.svg';
-import CircularProgress from '../CircularProgress';
+import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getMonthDate, getOkrProgressDetails } from '../../../config/utils';
+import { getMonthDate } from '../../../config/utils';
 import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { GoalAttributes } from './GoalAttributes';
-import {
-	getCurrentQuarterAndYear,
-	formatDate,
-	createUUID,
-	getUserDetails,
-	getDifferenceBetweenDates,
-} from '../../../config/utils';
+import { getDifferenceBetweenDates } from '../../../config/utils';
 import moment from 'moment';
+import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export interface RelaxedCardProps {}
 
@@ -43,6 +37,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		keyDetailObject,
 		setGoalDetail,
 		setModalProps,
+		updateProgress,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -137,19 +132,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				}
 			});
 		}
-	};
-
-	const getProgessPercentage = (kr: any) => {
-		const { color } = getOkrProgressDetails({
-			value: kr.krScore,
-			dueDate: kr.krDueDate,
-		});
-
-		return (
-			<Typography className='kr-percentage' style={{ color: color }}>
-				{kr?.krScore}%
-			</Typography>
-		);
 	};
 	return (
 		<React.Fragment>
@@ -278,7 +260,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<LinkIcon />
 								</IconButton>
 								<Box className='kr-item-col1'>
-									<img src={krFlag} />
+									<img src={krFlag} alt='kr flag' />
 									<Tooltip arrow placement='top' title={kr?.krName}>
 										<Typography variant='h4' className='kr-details'>
 											{kr?.krName}
@@ -286,7 +268,16 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Tooltip>
 								</Box>
 								<Box className='kr-item-col2'>
-									{getProgessPercentage(kr)}
+									<OkrProgressBar
+										parentOkr={okr}
+										okr={kr}
+										type={'krAlignmentMap'}
+										t={t}
+										updateProgress={props.updateProgress}
+										showEditLoader={() => {}}
+										currentUser={currentUser}
+										okrMasterData={props.okrMasterData}
+									/>
 
 									{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 										<OkrPopperMenu

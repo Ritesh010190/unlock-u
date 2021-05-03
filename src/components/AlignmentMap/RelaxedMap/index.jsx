@@ -64,6 +64,8 @@ export default class RelaxedMap extends SampleBase {
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
 					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}
@@ -74,6 +76,8 @@ export default class RelaxedMap extends SampleBase {
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
 				setModalProps={this.props.setModalProps}
+				updateProgress={this.props.updateProgress}
+				showEditLoader={this.props.showEditLoader}
 			/>
 		);
 	};
@@ -105,7 +109,6 @@ export default class RelaxedMap extends SampleBase {
 	};
 
 	increase() {
-		console.log('hiiii');
 		let height = '500px';
 		this.setState({ dHeight: height });
 	}
@@ -150,19 +153,19 @@ export default class RelaxedMap extends SampleBase {
 								items={[
 									{
 										type: 'Button',
-										tooltipText: 'ZoomIn',
+										//tooltipText: 'ZoomIn',
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'ZoomOut',
+										//tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'Reset',
+										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
@@ -283,9 +286,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
+	obj.click = () => {};
 	obj.isExpanded = true;
 	return obj;
 }
@@ -305,7 +306,6 @@ function connectorDefaults(connector, diagram) {
 	let sourceNode = diagram.getObject(connector.sourceID);
 	let targetNode = diagram.getObject(connector.targetID);
 	if (sourceNode.data.objectiveUniqueId === '1596') {
-		console.log(sourceNode, targetNode, connector);
 		// connector.sourcePortID = 'port1'; //sourceNode.ports[0].id;
 		// connector.targetPortID = 'port2'; //targetNode.ports[1].id;
 

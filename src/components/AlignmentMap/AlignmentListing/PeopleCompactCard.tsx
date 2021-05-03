@@ -1,19 +1,30 @@
 import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
-import CircularProgress from '../CircularProgress';
+import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 
 export interface PeopleCompactCardProps {}
 
 const PeopleCompactCard: React.FC<any> = (props: any) => {
 	const { currentUser, data, t } = props;
 	const okr = data.data;
+	const [anchorEl, setAnchorEl] = React.useState<any>(null);
+	const [open, setOpen] = React.useState<boolean>(false);
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-compact-view'>
@@ -47,7 +58,11 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={data?.data.score} />
+								<CircularProgress
+									percentage={data?.data.score}
+									score={data?.data.score}
+									dueDate={data?.data?.cycleEndDate}
+								/>
 							</Box>
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
@@ -64,7 +79,13 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<Box className='alignment-okrlist-hover'>
+						<Box
+							className='alignment-okrlist-hover'
+							aria-owns={open ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={handleOpen}
+							onMouseLeave={handleClose}
+						>
 							<List className='card-key-result'>
 								<ListItem>
 									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
@@ -74,7 +95,14 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 								</ListItem>
 							</List>
 
-							<AlignmentOkrListPopover {...props} data={data?.data} />
+							<AlignmentOkrListPopover
+								{...props}
+								data={data?.data}
+								open={open}
+								setOpen={setOpen}
+								anchorEl={anchorEl}
+								setAnchorEl={setAnchorEl}
+							/>
 						</Box>
 					</Box>
 				</Box>

@@ -9,19 +9,19 @@ import {
 	Paper,
 	Popper,
 } from '@material-ui/core';
-import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon, ViewPeopleOkrIcon } from '../../../config/svg/CommonSvg';
-import { OKRButton } from '../../Common/OKRButton';
-import { Enums } from '../../../config/enums';
-import Feedback from '../../Feedback';
-import { getUserDetails } from '../../../config/utils';
+import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { Enums } from '../../config/enums';
+import Feedback from '../Feedback';
+import { getUserDetails } from '../../config/utils';
 import {
 	AskFeedbackIcon,
 	GiveFeedbackIcon,
 	RequestOneOnOneIcon,
 	ViewFeedback,
-} from '../../../config/svg/PersonalFeedbackSvg';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { USER_VIEW } from '../../../config/app-url';
+} from '../../config/svg/PersonalFeedbackSvg';
+import { setLocalStorageItem } from '../../services/StorageService';
+import { USER_VIEW } from '../../config/app-url';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -69,6 +69,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			if (resp.data.entity) {
 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 			}
+			props.updatePrevRoute(props.currentRoute);
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}

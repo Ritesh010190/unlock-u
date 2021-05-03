@@ -2,16 +2,15 @@ import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
-import cardLink from '../../images/cardLink.svg';
 import krFlag from '../../../images/krFlag.svg';
-import CircularProgress from '../CircularProgress';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import DatePicker from '../../Common/DatePicker';
 import { getMonthDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const {
@@ -28,6 +27,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		currentCycleEndDate,
 		setOpenDrawer,
 		setModalProps,
+		updateProgress,
 	} = props;
 	const okr = data.data;
 
@@ -184,7 +184,16 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								<OkrProgressBar
+									parentOkr={[]}
+									okr={okr}
+									type={'krAlignmentMap'}
+									t={t}
+									updateProgress={props.updateProgress}
+									showEditLoader={() => {}}
+									currentUser={currentUser}
+									okrMasterData={props.okrMasterData}
+								/>
 							</Box>
 						</Box>
 					</Box>

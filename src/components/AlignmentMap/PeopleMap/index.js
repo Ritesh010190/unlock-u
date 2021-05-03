@@ -29,7 +29,6 @@ export default class PeopleMap extends SampleBase {
 			dHeight: '200px',
 		};
 		template = this.diagramTemplate;
-		console.log('99999999999', localBindData);
 	}
 
 	componentDidMount() {
@@ -56,7 +55,6 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log(data);
 		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
 		if (cardobject.length > 0) {
 			cardobject.forEach(function (value, index) {
@@ -72,6 +70,8 @@ export default class PeopleMap extends SampleBase {
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
 					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}
@@ -145,19 +145,19 @@ export default class PeopleMap extends SampleBase {
 								items={[
 									{
 										type: 'Button',
-										tooltipText: 'ZoomIn',
+										//tooltipText: 'ZoomIn',
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'ZoomOut',
+										// tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'Reset',
+										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
