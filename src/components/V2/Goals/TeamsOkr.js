@@ -1,5 +1,4 @@
 import React, { Fragment, Component } from 'react';
-import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noFound from '../../../images/no-found.svg';

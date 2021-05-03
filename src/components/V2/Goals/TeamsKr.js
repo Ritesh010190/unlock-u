@@ -1,5 +1,4 @@
 import React, { Fragment, Component, useState, useCallback } from 'react';
-import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import { debounce, throttle } from 'lodash';
@@ -9,8 +8,7 @@ import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName, formatDate } from '../../../config/utils';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
-
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { BooleanIcon, CurrencyIcon,  NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
