@@ -290,7 +290,7 @@
 							top:1.33em;
 						}
 						&:before{
-							top:1.24em;
+							top:1.20em;
 							
 						}
 					}
@@ -850,14 +850,14 @@
 	}
 	&.people-compact-view{
 		.people-view-card-inner{
-          padding-top:20px;
-		  padding-bottom: 20px;
+          padding-top:1.25em;
+		  padding-bottom: 1.25em;
 		}
 		.progressChart{
-           padding-top:6px;
+           padding-top:0.375em;
 		}
 		.card-toggle{
-           margin-top:-15px;
+           margin-top:-0.9375em;
 		}
 		.MuiIconButton-root.connect-icon{
 			top:47px;
@@ -1028,7 +1028,7 @@
 				box-sizing: border-box;
 				border-radius: 6px;
 				color: $backgroundColor7;
-				font-weight: 700;
+				font-weight: $fontWeightBold;
 				padding: 0;
 				margin: 0;
 				text-align: center;
