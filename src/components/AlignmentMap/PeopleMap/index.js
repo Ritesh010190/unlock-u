@@ -70,6 +70,8 @@ export default class PeopleMap extends SampleBase {
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
 					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}

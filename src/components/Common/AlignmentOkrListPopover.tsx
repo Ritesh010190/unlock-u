@@ -15,7 +15,7 @@ import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { OKRButton } from './OKRButton';
-import CircularProgress from '../AlignmentMap/CircularProgress';
+import CircularProgress from '../OkrAction/CircularProgress';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;

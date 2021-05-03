@@ -17,7 +17,6 @@ import { SampleBase } from '../RelaxedMap/sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import { localBindData } from './peopleviewData';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
 let diagramInstance;
@@ -68,6 +67,8 @@ export default class CompactViewPeopleMap extends SampleBase {
 					{...this.props}
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}

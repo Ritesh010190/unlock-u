@@ -370,6 +370,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							handleDeleteOkr={handleDeleteOkr}
 							setOpenDrawer={setOpenDrawer}
 							setModalProps={setModalProps}
+							getAlignmentData={getAlignmentData}
 						/>
 					}
 				</AlignmentMapTabPanel>

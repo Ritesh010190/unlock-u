@@ -79,6 +79,8 @@ export default class CompactViewOKRMap extends SampleBase {
 					data={data}
 					userDetail={this.props.userDetail}
 					handleDeleteOkr={this.props.handleDeleteOkr}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}
@@ -88,6 +90,8 @@ export default class CompactViewOKRMap extends SampleBase {
 				{...this.props}
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
+				updateProgress={this.props.updateProgress}
+				showEditLoader={this.props.showEditLoader}
 			/>
 		);
 	};

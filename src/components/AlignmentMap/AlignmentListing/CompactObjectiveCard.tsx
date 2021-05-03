@@ -2,7 +2,7 @@ import { Box, IconButton, List, ListItem, Tooltip, Typography } from '@material-
 import * as React from 'react';
 import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
-import CircularProgress from '../CircularProgress';
+import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 

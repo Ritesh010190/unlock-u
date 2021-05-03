@@ -1,7 +1,7 @@
 import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
-import CircularProgress from '../CircularProgress';
+import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';

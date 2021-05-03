@@ -64,6 +64,8 @@ export default class RelaxedMap extends SampleBase {
 					handleDeleteOkr={this.props.handleDeleteOkr}
 					setOpenDrawer={this.props.setOpenDrawer}
 					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
 				/>
 			);
 		}
@@ -74,6 +76,8 @@ export default class RelaxedMap extends SampleBase {
 				userDetail={this.props.userDetail}
 				handleDeleteOkr={this.props.handleDeleteOkr}
 				setModalProps={this.props.setModalProps}
+				updateProgress={this.props.updateProgress}
+				showEditLoader={this.props.showEditLoader}
 			/>
 		);
 	};

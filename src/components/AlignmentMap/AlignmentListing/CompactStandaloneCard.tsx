@@ -2,7 +2,7 @@ import { Box, Button, IconButton, List, ListItem, Tooltip, Typography } from '@m
 import * as React from 'react';
 import { KebabIcon, IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
-import CircularProgress from '../CircularProgress';
+import CircularProgress from '../../OkrAction/CircularProgress';
 import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';

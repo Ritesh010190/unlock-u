@@ -19,9 +19,11 @@ import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } f
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
+import CircularProgress from './CircularProgress';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData, createKr } = props;
+	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	const { color } = getOkrProgressDetails({
 		value: okr.score || okr.krScore,
 		dueDate: okr.dueDate || okr.krDueDate,
@@ -99,7 +101,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 
 	const handleSwitchChange = (event: any) => {
@@ -109,7 +111,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		const newValue = event.target.checked ? 100 : 0;
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId, assignmentTypeId, newValue, currentYear);
+		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
@@ -121,7 +123,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
 			delayedQuery({
-				goalKeyId: okr.goalKeyId,
+				goalKeyId: okr.goalKeyId || okr.krId,
 				assignmentTypeId: assignmentTypeId,
 				newValue: newValue,
 				currentYear: currentYear,
@@ -179,7 +181,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress {okr.metricId}
+					Update Progress
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -697,11 +699,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					<Box onClick={handleToggle}>
-						<Typography className='kr-percentage' style={{ color: color }}>
-							{okr?.krScore}%
-						</Typography>
-					</Box>
+					{okr?.score ? (
+						<Box onClick={handleToggle}>
+							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+						</Box>
+					) : (
+						<Box onClick={handleToggle}>
+							<Typography className='kr-percentage' style={{ color: color }}>
+								{okr?.krScore}%
+							</Typography>
+						</Box>
+					)}
+
 					<Popper
 						className='popper-progress-bar alignment-popper-progress-bar'
 						open={openProgressDetail}
