@@ -185,8 +185,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='progressChart'>
-								{/* <CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} /> */}
-
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 						</Box>
 					</Box>
