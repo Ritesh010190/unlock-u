@@ -58,7 +58,11 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='people-header-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={data?.data.score} />
+								<CircularProgress
+									percentage={data?.data.score}
+									score={data?.data.score}
+									dueDate={data?.data?.cycleEndDate}
+								/>
 							</Box>
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
