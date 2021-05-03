@@ -40,7 +40,11 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	const loggedInUserDetail = currentUser ? currentUser : getUserDetails();
+
+	const okrList =
+		data.peopleViewObjectives && data.peopleViewObjectives.filter((item: any) => item.objectiveType === 1);
+	const standAloneKrList =
+		data.peopleViewObjectives && data.peopleViewObjectives.filter((item: any) => item.objectiveType === 2);
 	const getProgessPercentage = (kr: any) => {
 		const { color } = getOkrProgressDetails({
 			value: kr.krScore,
@@ -71,62 +75,56 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 						<Box className='alignment-okr-popover-inner'>
 							<Box className='alignment-okr-popover-shadow'>
 								<MenuList className='alignment-okr-list'>
-									{data.peopleViewObjectives &&
-										data.peopleViewObjectives.length > 0 &&
-										data.peopleViewObjectives.map((item: any, index: any) => (
-											<Fragment>
-												{item?.objectiveType === 1 ? (
-													<MenuItem>
-														<Box className='alignment-okr'>
-															<Box className='alignment-okr-left'>
-																<img src={OKRFlag} alt='okricon' />
-																<Box className='okr-title'>
-																	<Typography variant='h4'>{item.name}</Typography>
-																</Box>
-																<Box className='okr-cycle-info'></Box>
-															</Box>
-															<Box className='alignment-okr-right'>
-																<Box className='progressChart'>
-																	<CircularProgress
-																		percentage={item?.score}
-																		score={item?.score}
-																		dueDate={item?.dueDate}
-																	/>
-																</Box>
-															</Box>
+									{okrList.length > 0 &&
+										okrList.map((item: any, index: any) => (
+											<MenuItem>
+												<Box className='alignment-okr'>
+													<Box className='alignment-okr-left'>
+														<img src={OKRFlag} alt='okricon' />
+														<Box className='okr-title'>
+															<Typography variant='h4'>{item.name}</Typography>
 														</Box>
-														<MenuList className='alignment-kr-list'>
-															{item.peopleViewKeyResults &&
-																item.peopleViewKeyResults.length > 0 &&
-																item.peopleViewKeyResults.map((kr: any, idx: any) => (
-																	<MenuItem>
-																		<Box className='alignment-okr-left'>
-																			<img src={krFlag} alt='kricon' />
-																			<Box className='okr-title'>
-																				<Typography variant='h4'>{kr.krName}</Typography>
-																			</Box>
-																		</Box>
-																		<Box className='alignment-okr-right'>{getProgessPercentage(kr)}</Box>
-																	</MenuItem>
-																))}
-														</MenuList>
-													</MenuItem>
-												) : (
-													<MenuItem className='only-orphan-kr'>
-														<MenuList className='alignment-kr-list'>
+														<Box className='okr-cycle-info'></Box>
+													</Box>
+													<Box className='alignment-okr-right'>
+														<Box className='progressChart'>
+															<CircularProgress percentage={item?.score} score={item?.score} dueDate={item?.dueDate} />
+														</Box>
+													</Box>
+												</Box>
+												<MenuList className='alignment-kr-list'>
+													{item.peopleViewKeyResults &&
+														item.peopleViewKeyResults.length > 0 &&
+														item.peopleViewKeyResults.map((kr: any, idx: any) => (
 															<MenuItem>
 																<Box className='alignment-okr-left'>
 																	<img src={krFlag} alt='kricon' />
 																	<Box className='okr-title'>
-																		<Typography variant='h4'>{item.name}</Typography>
+																		<Typography variant='h4'>{kr.krName}</Typography>
 																	</Box>
 																</Box>
-																<Box className='alignment-okr-right'>{getProgessStandalonePercentage(item)}</Box>
+																<Box className='alignment-okr-right'>{getProgessPercentage(kr)}</Box>
 															</MenuItem>
-														</MenuList>
+														))}
+												</MenuList>
+											</MenuItem>
+										))}
+									standAloneKrList
+									{standAloneKrList.length > 0 &&
+										standAloneKrList.map((item: any, index: any) => (
+											<MenuItem className='only-orphan-kr'>
+												<MenuList className='alignment-kr-list'>
+													<MenuItem>
+														<Box className='alignment-okr-left'>
+															<img src={krFlag} alt='kricon' />
+															<Box className='okr-title'>
+																<Typography variant='h4'>{item.name}</Typography>
+															</Box>
+														</Box>
+														<Box className='alignment-okr-right'>{getProgessStandalonePercentage(item)}</Box>
 													</MenuItem>
-												)}
-											</Fragment>
+												</MenuList>
+											</MenuItem>
 										))}
 								</MenuList>
 							</Box>
