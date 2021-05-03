@@ -39,6 +39,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
+		if (showEditLoader.id === 0) {
+			handleClose('');
+		}
+	}, [showEditLoader]);
+
+	useEffect(() => {
 		if (fieldProgress.goalKeyId > 0) {
 			updateProgress(
 				fieldProgress.goalKeyId,
@@ -60,8 +66,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		// }
 	};
 	const handleClose = (event: any) => {
-		event.preventDefault();
-		event.stopPropagation();
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 		setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);

@@ -3,34 +3,17 @@ import React, { Fragment, Component } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noFound from '../../../images/no-found.svg';
-import {
-	TreeViewComponent,
-	AccordionComponent,
-	AccordionItemDirective,
-	AccordionItemsDirective,
-} from '@syncfusion/ej2-react-navigations';
-import {
-	Avatar,
-	Box,
-	ListItemText,
-	Typography,
-	ListItemAvatar,
-	InputBase,
-	Button,
-	Chip,
-	TextField,
-	Menu,
-} from '@material-ui/core';
+import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
+import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName } from '../../../config/utils';
 import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
-import { enableRipple } from '@syncfusion/ej2-base';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
 import AlertDialog from '../../Common/Dialog';
 
-enableRipple(true);
+//enableRipple(true);
 
 export default class TeamsOkr extends Component {
 	constructor(props) {
@@ -97,7 +80,7 @@ export default class TeamsOkr extends Component {
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 		} else {
 			let nodeData = this.treeObj.getTreeData(nodeDetails.id);
-			if (nodeData[0].canHaveForm && nodeDetails.isChecked == 'false') {
+			if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'false') {
 				nodeDetails.hasForm = true;
 				nodeData[0].hasForm = true;
 			} else {
@@ -105,8 +88,8 @@ export default class TeamsOkr extends Component {
 				nodeData[0].hasForm = false;
 			}
 			this.treeObj.refreshNode(nodeDetails.id, nodeData);
-			this.nodeChecked(nodeDetails, nodeDetails.isChecked == 'true' ? false : true);
-			if (nodeDetails.isChecked == 'true') {
+			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' ? false : true);
+			if (nodeDetails.isChecked === 'true') {
 				this.treeObj.uncheckAll([nodeDetails.id]);
 			} else {
 				this.treeObj.checkAll([nodeDetails.id]);
@@ -152,20 +135,6 @@ export default class TeamsOkr extends Component {
 					)}
 				</div>
 			);
-			return (
-				<AccordionComponent>
-					<AccordionItemsDirective>
-						<AccordionItemDirective
-							header={(e) => {
-								return <UserInfo userInfo={data} />;
-							}}
-							content={(e) => {
-								return <PageFormSection data={data} />;
-							}}
-						/>
-					</AccordionItemsDirective>
-				</AccordionComponent>
-			);
 		} else {
 			return <UserInfo userInfo={data} chartProps={this.props} />;
 		}
@@ -204,7 +173,7 @@ export default class TeamsOkr extends Component {
 		if (action === 1) {
 			let filterTeams = [];
 			this.props.selectedTeams.forEach((data) => {
-				if (data.id != this.state.deleteNodeId) {
+				if (data.id !== this.state.deleteNodeId) {
 					filterTeams.push(data);
 				}
 			});
@@ -249,13 +218,13 @@ export default class TeamsOkr extends Component {
 									</div>
 									{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
 										<Box>
-											<div className='select-all'>
+											<div className='select-all disp-none'>
 												<CheckBoxComponent
 													ref={(treeview) => {
 														this.checkAll = treeview;
 													}}
 													label={
-														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length !== 0 &&
 														this.state.selectedTeamIds.length === this.props.totalCount
 															? 'Reset All'
 															: 'Select All'
@@ -264,11 +233,11 @@ export default class TeamsOkr extends Component {
 														this.selectAllChanged(e, e.target.checked);
 													}}
 													indeterminate={
-														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length !== 0 &&
 														this.state.selectedTeamIds.length !== this.props.totalCount
 													}
 													checked={
-														this.state.selectedTeamIds.length != 0 &&
+														this.state.selectedTeamIds.length !== 0 &&
 														this.state.selectedTeamIds.length === this.props.totalCount
 													}
 												/>
@@ -350,6 +319,7 @@ export default class TeamsOkr extends Component {
 										return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
 									}
 								}
+								return '';
 							})}
 							{this.props.selectedTeams.length > 4 ? (
 								<Box>
@@ -373,7 +343,7 @@ export default class TeamsOkr extends Component {
 									}}
 									transformOrigin={{
 										vertical: 'top',
-										horizontal: 'left',
+										horizontal: 'right',
 									}}
 									keepMounted
 									open={Boolean(this.state.anchorEl)}
@@ -417,6 +387,7 @@ export default class TeamsOkr extends Component {
 												</div>
 											);
 										}
+										return '';
 									})}
 								</Menu>
 							}
@@ -522,13 +493,17 @@ export const UserInfo = (props) => {
 				</div>
 				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
 					<p className='MuiTypography-root MuiTypography-body2'>
-						{kr.teamCount != undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
-						{kr.membersCount != undefined && kr.teamCount != undefined ? (
+						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
+						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
 						) : (
 							''
 						)}
-						{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Members</span> : ''}
+						{kr.membersCount != undefined ? (
+							<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
+						) : (
+							''
+						)}
 					</p>
 				) : (
 					<p className='MuiTypography-root MuiTypography-body2'>

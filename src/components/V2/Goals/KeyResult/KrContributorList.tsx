@@ -18,11 +18,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 		getCurrencyIcon,
 		okrMasterData,
 		onDeleteContributor,
+		goalTypeId,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
-
 	useEffect(() => {
 		setAddOpen(false);
 	}, [contributorDetails]);
@@ -58,7 +58,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{`${item.startValue || 0}/`}
+					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
 					{`${item.targetValue || 0}`}
 				</>
@@ -66,7 +66,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		} else if (selectedMetric.name === 'Percentage') {
 			component = (
 				<>
-					{item.startValue || 0}
+					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
 					<PercentageIcon />
 					{`/${item.targetValue || 0}`}
 					<PercentageIcon />
@@ -76,7 +76,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					<NumbersIcon />
-					{` ${item.startValue || 0}/${item.targetValue || 0}`}
+					{goalTypeId !== 1 ? `${item.startValue || 0}/` : `${item.currentValue || 0}/`}
+					{`${item.targetValue || 0}`}
 				</>
 			);
 		}
@@ -177,11 +178,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col3'>
 								<Typography variant='body2'>{t('commonDueDate')}</Typography>
 							</ListItem>
-							<ListItem className='user-col4'>
-								<Typography variant='body2' className=''>
-									{t('acceptance')}
-								</Typography>
-							</ListItem>
+							{goalTypeId !== 1 && (
+								<ListItem className='user-col4'>
+									<Typography variant='body2' className=''>
+										{t('acceptance')}
+									</Typography>
+								</ListItem>
+							)}
 							<ListItem className='user-col5'>
 								<Box className='btn-wrap'>Action</Box>
 							</ListItem>
@@ -207,7 +210,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 														avatarGroupClassName='contributor-user-avatar'
 													/>
 													<Box className='contributor-user-info'>
-														<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+														<Typography variant='h4'>
+															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
+														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
 													</Box>
 												</Box>
@@ -218,11 +223,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 											<ListItem className='user-col3'>
 												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
 											</ListItem>
-											<ListItem className='user-col4'>
-												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
-													{getContributorStatus(item, 1)}
-												</Typography>
-											</ListItem>
+											{goalTypeId !== 1 && (
+												<ListItem className='user-col4'>
+													<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
+														{getContributorStatus(item, 1)}
+													</Typography>
+												</ListItem>
+											)}
 											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
 													<OKRButton
@@ -270,7 +277,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 									avatarGroupClassName='contributor-user-avatar'
 								/>
 								<Box className='contributor-people-info'>
-									<Typography variant='h4'>{`${expandContributor?.firstName} ${expandContributor?.lastName}`}</Typography>
+									<Typography variant='h4'>
+										{expandContributor.fullName
+											? expandContributor.fullName
+											: `${expandContributor?.firstName} ${expandContributor?.lastName}`}
+									</Typography>
 									<Typography variant='body2'>{expandContributor?.designation}</Typography>
 								</Box>
 							</Box>
