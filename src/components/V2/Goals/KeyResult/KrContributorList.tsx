@@ -32,8 +32,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 		const selectedMetricId = keyAttribute?.metricId
 			? keyAttribute.metricId
 			: keyData?.metricId === 0
-			? 5
-			: keyData?.metricId;
+				? 5
+				: keyData?.metricId;
 		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 		let selectedCurrencyDetail: any = {};
 		const selectedMetric =
@@ -168,7 +168,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	return (
 		<Box>
 			{contributorDetails && contributorDetails.length ? (
-				<Box className='kr-contributor-listing' onClick={() => {}}>
+				<Box className='kr-contributor-listing' onClick={() => { }}>
 					<Box className='kr-contributor-list-head'>
 						<List component='ul'>
 							<ListItem className='user-col1'>
@@ -322,7 +322,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
 							</Box>
 						) : (
-							<></>
+							goalTypeId !== 1 ? <></> : <Box className='kr-field-row'>
+								<FormLabel component='legend'>{t('objective')}</FormLabel>
+								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
+							</Box>
 						)}
 						<Box className='kr-field-row'>
 							<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>

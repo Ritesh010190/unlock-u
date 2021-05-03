@@ -28,7 +28,6 @@ export default class TeamsOkr extends Component {
 			disableButton: false,
 			anchorEl: null,
 			selTeams: [],
-			s1: this.props.selectedTeams,
 			modalOpen: false,
 			selectedTeamIds: [],
 			nextClicked: false,
@@ -37,7 +36,7 @@ export default class TeamsOkr extends Component {
 			metricId: '5',
 		};
 		let treeObj;
-		this.handleInputThrottled = throttle(this.handleInput, 700);
+		this.handleInputThrottled = throttle(this.handleInput, 700)
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
@@ -88,12 +87,12 @@ export default class TeamsOkr extends Component {
 		}
 	};
 	handleClose = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
+		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.props.setOpen(false);
 	};
-	handleInput = (searchString) => {
-		this.props.searchNode(searchString);
-	};
+	handleInput = searchString => {
+        this.props.searchNode(searchString)
+    }
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
 		let nodeData = this.treeObj.getTreeData(nodeDetails.id);
@@ -260,7 +259,6 @@ export default class TeamsOkr extends Component {
 	onSaveContributorDetailClick = (event, krContributorDetail) => {
 		this.props.setDataUpdated(true);
 		this.handleClose();
-		this.props.setSelectedTeams(this.state.crTeams);
 		this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
 		this.props.setIsSaveDisabled(false);
 		this.setState({ nextClicked: false, prevClicked: false });
@@ -283,7 +281,7 @@ export default class TeamsOkr extends Component {
 	};
 
 	handleCancel = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
+		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.handleClose();
 	};
 
@@ -597,7 +595,7 @@ export const UserInfo = (props) => {
 					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
 						{kr.fullName}
 					</span>
-					{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+					{kr.isParent ? (
 						<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
 							{kr.secondaryText}
 						</p>
@@ -605,7 +603,7 @@ export const UserInfo = (props) => {
 						''
 					)}
 				</div>
-				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+				{kr.isParent ? (
 					<p className='MuiTypography-root MuiTypography-body2'>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (

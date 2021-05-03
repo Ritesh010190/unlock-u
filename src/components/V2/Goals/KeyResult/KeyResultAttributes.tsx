@@ -116,11 +116,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const loggedInUserDetail = getUserDetails();
 
 	const [teamDetails, setTeamDetails] = useState<any>(null);
-	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedValues, setSelectedValues] = React.useState<any>([]);
 	const [treeNodesData, setTreeNodesData] = React.useState<any>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
-	const [showChips, setShowChips] = useState<boolean>(false);
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [totalCount, setTotalCount] = useState<number>(0);
@@ -565,7 +563,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						  })
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
-			console.log(updateContributors);
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
@@ -642,12 +639,25 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				data: contributor,
 			});
 		} else if (type === 'Edit') {
-			setSelectedContributorDetails({ ...contributor });
-			setAddContributorAnchorEl(null);
-			setAddContributorOpen(false);
-			setHideDefaultButton(true);
-			setIsButtonDisable(true);
-			setIsListEnabled((prev) => !prev);
+			let goalTypeID = 2;
+			if (goalDetail && goalDetail?.okr?.goalTypeId) {
+				goalTypeID = goalDetail.okr.goalTypeId;
+			} else {
+				goalTypeID = objectiveDetail.goalTypeId;
+			}
+			if (goalTypeID === 2) {
+				setSelectedContributorDetails({ ...contributor });
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+				setHideDefaultButton(true);
+				setIsButtonDisable(true);
+				setIsListEnabled((prev) => !prev);
+			} else {
+				setSelectedContributorDetails({ ...contributor });
+				setIsListEnabled((prev) => !prev);
+				setShowTeamsOkr(true);
+				callTreeNodes();
+			}
 		}
 	};
 	const deleteContributorFromKR = async (contributor: any) => {
@@ -1270,8 +1280,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 									<TeamsKr
 										{...props}
-										setSelectedTeams={setSelectedTeams}
-										selectedTeams={selectedTeams}
 										selectedValues={selectedValues}
 										setSelectedValues={setSelectedValues}
 										treeNodesData={treeNodesData}
@@ -1280,17 +1288,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										open={showTeamsOkr}
 										setOpen={setShowTeamsOkr}
 										callTreeNodes={callTreeNodes}
-										showChips={showChips}
-										setShowChips={setShowChips}
 										teamsLoading={teamsLoading}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}
-										editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 										totalCount={totalCount}
 										t={t}
 										selectedContributorDetails={selectedContributorDetails}
 										keyAttribute={keyAttribute}
-										chartType={'kr'}
 										okrMasterData={okrMasterData}
 										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
 										getCurrencyIcon={getCurrencyIcon}

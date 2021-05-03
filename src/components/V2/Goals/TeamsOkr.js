@@ -12,9 +12,6 @@ import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
 import AlertDialog from '../../Common/Dialog';
-
-//enableRipple(true);
-
 export default class TeamsOkr extends Component {
 	constructor(props) {
 		super(props);
