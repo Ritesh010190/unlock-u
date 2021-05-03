@@ -697,24 +697,24 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					<Box onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+					<Box onClick={handleToggle}>
 						<Typography className='kr-percentage' style={{ color: color }}>
 							{okr?.krScore}%
 						</Typography>
+						<Popper
+							className='popper-progress-bar alignment-popper-progress-bar'
+							open={openProgressDetail}
+							anchorEl={anchorEl}
+							placement='bottom'
+							transition
+						>
+							{({ TransitionProps }) => (
+								<Grow {...TransitionProps}>
+									<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+								</Grow>
+							)}
+						</Popper>
 					</Box>
-					<Popper
-						className='popper-progress-bar'
-						open={openProgressDetail}
-						anchorEl={anchorEl}
-						placement='bottom'
-						transition
-					>
-						{({ TransitionProps }) => (
-							<Grow {...TransitionProps}>
-								<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
-							</Grow>
-						)}
-					</Popper>
 				</Fragment>
 			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 				<Box className='obj-progress'>

@@ -322,11 +322,11 @@
 							}
 						}
 						&:after{
-							top:50px;
+							top:49px;
 							transform: translate(-3.2em, -50%);
 						}
 						&:before{
-							top:50px;
+							top:49px;
 							transform:translate(2.8em, -50%);
 							right: 50%;
 						}
@@ -1097,3 +1097,11 @@
 	}
 }
 
+.alignment-popper-progress-bar{
+	margin-top: 10px;
+
+	&[x-placement="top"]{
+       margin-bottom: 10px;
+	   margin-top:0px;
+	}
+}
