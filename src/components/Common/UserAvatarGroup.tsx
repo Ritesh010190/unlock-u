@@ -13,6 +13,7 @@ interface ContributorDetailsProps {
 	imagePath?: string;
 	fullName?: String;
 	isSource?: boolean;
+	teamId?: String | Number;
 }
 interface UserAvatarGroupProps {
 	contributorDetails?: Array<ContributorDetailsProps>;
@@ -84,7 +85,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							(item: ContributorDetailsProps) =>
 								item &&
 								!item.isSource &&
-								item.employeeId && (
+								(item.employeeId || item.teamId) && (
 									<Avatar
 										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
 										key={`user-icon-${item.employeeId}`}
