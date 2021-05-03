@@ -1,5 +1,5 @@
 import React, { Fragment, Component, useState, useCallback } from 'react';
-import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
+//import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import { debounce } from 'lodash';
