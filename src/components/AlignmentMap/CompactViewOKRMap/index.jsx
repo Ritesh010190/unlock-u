@@ -119,7 +119,6 @@ export default class CompactViewOKRMap extends SampleBase {
 	};
 
 	increase() {
-		console.log('hiiii');
 		let height = '500px';
 		this.setState({ dHeight: height });
 	}
@@ -297,9 +296,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
+	obj.click = () => {};
 	obj.isExpanded = true;
 	return obj;
 }

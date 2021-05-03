@@ -10,7 +10,6 @@ export interface PeopleRootNodeProps {}
 const PeopleRootNode: React.FC<any> = (props: any) => {
 	const { data, currentUser, userDetail } = props;
 	const okr = data.data;
-	// console.log("Peopleroot========", props)
 	return (
 		<React.Fragment>
 			<Box className='people-root-node'>

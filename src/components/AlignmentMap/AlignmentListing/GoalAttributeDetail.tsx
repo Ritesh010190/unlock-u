@@ -46,7 +46,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		updateGoalDueDate,
 		updateGoalStartDate,
 	} = props;
-	console.log('goalsAttributegoalsAttribute', props);
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
@@ -190,7 +189,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							helperText={(goalAttrDateError.type === 'name' && goalAttrDateError?.helperText) || ''}
 							value={goalsAttribute.name}
 							onChange={(event: any) => {
-								console.log('999', event.target.value, goalsAttribute);
 								setIsSaveDisabled(false);
 								setGoalsAttribute({ ...goalsAttribute, name: event.target.value });
 							}}

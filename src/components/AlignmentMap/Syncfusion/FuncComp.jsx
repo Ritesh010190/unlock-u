@@ -88,7 +88,6 @@ var shape = { type: 'HTML' };
 // };
 
 const diagramTemplate = (data) => {
-	console.log('data', data);
 	const getIcon = (data) => {
 		return <button className='fl-right dot_icon'>More</button>;
 	};
@@ -241,7 +240,6 @@ const SyncfusionFunc = () => {
 	};
 
 	const nodeDefaults = (obj, diagram) => {
-		console.log('nodeDefaults', obj, diagram);
 		//obj.backgroundColor = obj.data.color;
 		obj.shape = {
 			type: 'Basic',

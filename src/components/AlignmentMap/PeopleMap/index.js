@@ -29,7 +29,6 @@ export default class PeopleMap extends SampleBase {
 			dHeight: '200px',
 		};
 		template = this.diagramTemplate;
-		console.log('99999999999', localBindData);
 	}
 
 	componentDidMount() {
@@ -56,7 +55,6 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log(data);
 		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
 		if (cardobject.length > 0) {
 			cardobject.forEach(function (value, index) {
