@@ -67,7 +67,9 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 											</MenuItem>,
 										]}
 									{!isLocked &&
-										!currentUser && [
+										!currentUser &&
+										team?.keyCount &&
+										team?.keyCount > 0 && [
 											<MenuItem
 												onClick={(event: any) => {
 													event.preventDefault();

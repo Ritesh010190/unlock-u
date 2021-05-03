@@ -636,5 +636,6 @@
 	"viewOkr": "View OKRs",
 	"nudgeTeam": "Nudge Team",
 	"actionAlreadyTaken": "Action already taken",
-	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?"
+	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?",
+	"assignBtn": "Assign"
 }
