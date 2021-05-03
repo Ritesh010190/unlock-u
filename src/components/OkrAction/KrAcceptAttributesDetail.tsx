@@ -13,13 +13,12 @@ import {
 	ListItem,
 	Menu,
 } from '@material-ui/core';
-import DatePicker from '../../../Common/DatePicker';
-import { OKRButton } from '../../../Common/OKRButton';
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-import { formatDate, getCurrencyIcon, getMonthDate } from '../../../../config/utils';
-import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { Enums } from '../../../../config/enums';
-// import { AddIconSvg } from '../../../../config/svg/CommonSvg';
+import DatePicker from '../Common/DatePicker';
+import { OKRButton } from '../Common/OKRButton';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
+import { formatDate, getCurrencyIcon, getMonthDate } from '../../config/utils';
+import { UserAvatarGroup } from '../Common/UserAvatarGroup';
+import { Enums } from '../../config/enums';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {

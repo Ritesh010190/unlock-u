@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Avatar, Box, List, ListItem, TextField, Typography } from '@material-ui/core';
-import DeclineImage from '../../../../images/decline-img.svg';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { getFullName, getMonthDate, getUserName } from '../../../../config/utils';
+import DeclineImage from '../../images/decline-img.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { getFullName, getMonthDate, getUserName } from '../../config/utils';
 
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 	const { declineMessage, setDeclineMessage, okr, kr } = props;
