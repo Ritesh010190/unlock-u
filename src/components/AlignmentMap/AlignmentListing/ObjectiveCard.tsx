@@ -23,6 +23,7 @@ import {
 	getDifferenceBetweenDates,
 } from '../../../config/utils';
 import moment from 'moment';
+import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export interface RelaxedCardProps {}
 
@@ -286,7 +287,16 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Tooltip>
 								</Box>
 								<Box className='kr-item-col2'>
-									{getProgessPercentage(kr)}
+									<OkrProgressBar
+										parentOkr={okr}
+										okr={kr}
+										type={'krAlignmentMap'}
+										t={t}
+										updateProgress={() => {}}
+										showEditLoader={() => {}}
+										currentUser={currentUser}
+										okrMasterData={props.okrMasterData}
+									/>
 
 									{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 										<OkrPopperMenu
