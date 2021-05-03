@@ -697,13 +697,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					<Box onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+					<Box onClick={handleToggle}>
 						<Typography className='kr-percentage' style={{ color: color }}>
 							{okr?.krScore}%
 						</Typography>
 					</Box>
 					<Popper
-						className='popper-progress-bar'
+						className='popper-progress-bar alignment-popper-progress-bar'
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom'
