@@ -97,7 +97,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
-		console.log('kr, Okr =====>', kr, okr);
 		const keyData = type === 2 ? kr : okr;
 		const id = type === 1 || type === 5 ? okr.objectiveId : keyData.krId;
 		let goalType = type === 1 || type === 5 ? 1 : 2;

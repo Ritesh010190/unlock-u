@@ -4,7 +4,7 @@ import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import CircularProgress from '../CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 
 export interface CompactObjectveCardProps {}
 

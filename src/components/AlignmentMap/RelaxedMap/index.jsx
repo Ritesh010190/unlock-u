@@ -105,7 +105,6 @@ export default class RelaxedMap extends SampleBase {
 	};
 
 	increase() {
-		console.log('hiiii');
 		let height = '500px';
 		this.setState({ dHeight: height });
 	}
@@ -283,9 +282,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
+	obj.click = () => {};
 	obj.isExpanded = true;
 	return obj;
 }
@@ -305,7 +302,6 @@ function connectorDefaults(connector, diagram) {
 	let sourceNode = diagram.getObject(connector.sourceID);
 	let targetNode = diagram.getObject(connector.targetID);
 	if (sourceNode.data.objectiveUniqueId === '1596') {
-		console.log(sourceNode, targetNode, connector);
 		// connector.sourcePortID = 'port1'; //sourceNode.ports[0].id;
 		// connector.targetPortID = 'port2'; //targetNode.ports[1].id;
 

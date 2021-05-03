@@ -14,7 +14,7 @@ import {
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
-import { OkrPopperMenu } from '../OkrPopperMenu';
+import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';

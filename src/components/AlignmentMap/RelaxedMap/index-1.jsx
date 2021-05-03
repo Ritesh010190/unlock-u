@@ -144,7 +144,6 @@ export default class RelaxedMap extends SampleBase {
 	};
 
 	render() {
-		console.log('this.props', this.props);
 		const { alignResult } = this.props;
 		if (!alignResult) {
 			return <div>not loaded</div>;
@@ -308,9 +307,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {
-		// console.log('hi--------------------');
-	};
+	obj.click = () => {};
 	obj.isExpanded = false;
 	return obj;
 }
@@ -336,6 +333,4 @@ function connectorDefaults(connector, diagram) {
 	return connector;
 }
 
-function onDiagramClick(args) {
-	console.log(args);
-}
+function onDiagramClick(args) {}

@@ -6,7 +6,7 @@ import CircularProgress from '../CircularProgress';
 import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 
 export interface CompactStandaloneCardProps {}
 

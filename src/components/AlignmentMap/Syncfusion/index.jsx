@@ -125,7 +125,6 @@ export default class Syncfusion extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		console.log('data', data, data.data);
 		// let backgroundColor1 = '#fff';
 		// if (data.data.color) {
 		//backgroundColor1 = data.data.color;

@@ -11,7 +11,7 @@ import DatePicker from '../../Common/DatePicker';
 import { getMonthDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const {
@@ -28,6 +28,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		currentCycleEndDate,
 		setOpenDrawer,
 		setModalProps,
+		updateProgress,
 	} = props;
 	const okr = data.data;
 

@@ -7,7 +7,6 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { getCurrentUserDetails, getQuarterStartEnd, getUserDetails } from '../../config/utils';
 import { AlignmentHeader } from './AlignmentHeader';
 import './style.scss';
-import { AlignmentListing } from './AlignmentListing';
 
 export const AlignmentMap: React.FC<any> = (props) => {
 	const { getPeopleMapList, getAlignmentList, resetAlignment, updateStatus, getOkrStatusList } = props;
