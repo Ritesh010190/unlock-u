@@ -1150,7 +1150,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
-								<Box className='msg'>Your key result will not display a metric for tracking progress.</Box>
+								<Box className='msg'>
+									{t('trackingProgress')}
+									</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
