@@ -69,7 +69,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 									{!isLocked &&
 										!currentUser &&
 										team?.keyCount &&
-										team?.keyCount > 0 && [
+										team?.keyCount > 0 ? ([
 											<MenuItem
 												onClick={(event: any) => {
 													event.preventDefault();
@@ -84,7 +84,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('nudgeTeam')} />
 											</MenuItem>,
-										]}
+										]) : ([])}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
