@@ -7,7 +7,7 @@ import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails 
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { OkrPopperMenu } from '../OkrPopperMenu';
+import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from './ListTooltip';
 

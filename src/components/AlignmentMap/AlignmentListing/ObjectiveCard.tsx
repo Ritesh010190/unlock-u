@@ -13,7 +13,7 @@ import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OkrPopperMenu } from '../../V2/Goals/OkrPopperMenu';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { GoalAttributes } from './GoalAttributes';
 import {
 	getCurrentQuarterAndYear,
@@ -44,6 +44,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		keyDetailObject,
 		setGoalDetail,
 		setModalProps,
+		updateProgress,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -138,19 +139,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				}
 			});
 		}
-	};
-
-	const getProgessPercentage = (kr: any) => {
-		const { color } = getOkrProgressDetails({
-			value: kr.krScore,
-			dueDate: kr.krDueDate,
-		});
-
-		return (
-			<Typography className='kr-percentage' style={{ color: color }}>
-				{kr?.krScore}%
-			</Typography>
-		);
 	};
 	return (
 		<React.Fragment>
