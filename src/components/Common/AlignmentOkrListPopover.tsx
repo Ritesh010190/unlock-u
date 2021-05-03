@@ -112,7 +112,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														</MenuList>
 													</MenuItem>
 												) : (
-													<MenuItem>
+													<MenuItem className='only-orphan-kr'>
 														<MenuList className='alignment-kr-list'>
 															<MenuItem>
 																<Box className='alignment-okr-left'>

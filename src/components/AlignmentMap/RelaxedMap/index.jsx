@@ -150,19 +150,19 @@ export default class RelaxedMap extends SampleBase {
 								items={[
 									{
 										type: 'Button',
-										tooltipText: 'ZoomIn',
+										//tooltipText: 'ZoomIn',
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'ZoomOut',
+										//tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
 									{
 										type: 'Button',
-										tooltipText: 'Reset',
+										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},

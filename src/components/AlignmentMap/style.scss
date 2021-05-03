@@ -192,6 +192,10 @@
 	            top: 10.85em;
 				z-index: 99;
 				background:none;
+				width: 10% !important;;
+				.e-hscroll-bar{
+					width:100%
+				}
 			}
 			.e-toolbar-items,.e-hscroll-content{
 				justify-content: flex-end;
@@ -229,10 +233,73 @@
 					div{
 						display: none!important;
 					}
+					&:before,&:after{
+						text-transform: none; /* opinion 2 */
+						font-size: .9em; /* opinion 3 */
+						line-height: 1;
+						user-select: none;
+						pointer-events: none;
+						position: absolute;
+						//display: none;
+						opacity: 0;
+						transition: 0.5s;
+					}
+					&::before{
+						content: '';
+						border: 10px solid transparent;
+						top: 8px;
+						border-right-width: 0;
+						border-left-color: #6b6d70;						
+						transform:translate(2.8em, -50%);
+						right: 50%;
+						transition: 0.5s;
+					}
+					&:after{
+						content: attr(aria-label);
+						position: absolute;
+						top:28px;
+						right: 0;
+						display: inline-block;
+						padding: 10px 10px;
+						border-radius: 3px;
+						background: #6b6d70;
+						color: #fff;
+						font-size: 12px;
+						white-space: nowrap;
+						z-index: 9999;
+						font-family: bold;
+						font-family: $fontFamily;
+						top:18px;
+						right: 0;
+						transform: translate(-3em, -50%);
+						transition: 0.5s;
+					}
 					&[aria-label="Zoom In"]{
 						.e-tbar-btn-text{
                            background: url(../../images/plus-icon.svg) no-repeat center center;
 						   background-size: 12px;
+						}
+						&:hover{
+							&:before,&:after{
+								display:block;
+								opacity: 1;
+							}
+							&::after{
+								transform: translate(-3em, -50%);
+							}
+							&::before{
+								
+					           	transform: translate(3em, -50%);
+							}
+						}
+						&:after{
+							top:16px;
+							transform: translate(-3.2em, -50%);
+						}
+						&:before{
+							top:15px;
+							transform:translate(2.8em, -50%);
+							right: 50%;
 						}
 					}
 					&[aria-label="Zoom Out"]{
@@ -240,11 +307,55 @@
                            background: url(../../images/minus-icon.svg) no-repeat center center;
 						   background-size: 12px;
 						}
+						&:hover{
+							&:before,&:after{
+								display:block;
+								opacity: 1;
+								
+							}
+							&::after{
+								transform: translate(-3em, -50%);
+							}
+							&::before{
+								
+					           	transform: translate(3em, -50%);
+							}
+						}
+						&:after{
+							top:50px;
+							transform: translate(-3.2em, -50%);
+						}
+						&:before{
+							top:50px;
+							transform:translate(2.8em, -50%);
+							right: 50%;
+						}
 					}	
 					&[aria-label="Reset"]{
 						.e-tbar-btn-text{
                            background: url(../../images/reset.svg) no-repeat center center;
 						   background-size: 15px;
+						}
+						&:hover{
+							&:before,&:after{
+								display:block;
+								opacity: 1;
+							}
+							&::after{
+								transform: translate(-3em, -50%);
+							}
+							&::before{
+								
+					           	transform: translate(3em, -50%);
+							}
+						}
+						&:after{
+							top:80px;
+							transform: translate(-3.2em, -50%);
+						}
+						&:before{
+							top:80px;
+							transform:translate(2.8em, -50%);
 						}
 					}
 				}
@@ -736,6 +847,7 @@
 		margin-bottom: 0;
 		.card-key-result{
 			padding-top:3px!important;
+			width:auto;
 			.MuiListItem-root{
 				.MuiTypography-body2{
 					font-weight: $fontWeightBold;
@@ -905,6 +1017,10 @@
 			.MuiTouchRipple-root{
 				display: none
 			}
+			&.only-orphan-kr{
+				//border-bottom: 0px;
+				
+			}
 		}
 	}
 	ul.alignment-kr-list{
@@ -980,3 +1096,4 @@
 		@include box-shadow(0px 0px 30px $color3Light4);
 	}
 }
+
