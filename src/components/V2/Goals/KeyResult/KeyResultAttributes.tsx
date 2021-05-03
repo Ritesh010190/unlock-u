@@ -580,8 +580,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				idVal = selectedTeam.id.split('_')[1];
 			}
 			let contData = {
-				employeeId: idVal,
-				assignmentTypeId: 0,
+				employeeId: selectedTeam.isParent ? 0 : idVal,
+				assignmentTypeId: 2,
 				objectiveName: contributorDetail.objectiveName,
 				fullName: selectedTeam.fullName,
 				keyResult: contributorDetail.keyResult,
@@ -591,10 +591,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				currentValue: selectedTeam.currentValue,
 				targetValue: selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
-				krStatusId: 0,
-				goalStatusId: 0,
-				cycleId: 0,
-				year: 0,
+				krStatusId: 2,
+				goalStatusId: 2,
+				cycleId: getLocalStorageItem('currentCycleId') || 0,
+				year: year,
 				startValue: 0,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				isTeamSelected: selectedTeam.isParent ? true : false,
