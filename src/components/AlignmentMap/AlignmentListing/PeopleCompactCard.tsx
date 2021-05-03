@@ -1,0 +1,114 @@
+import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
+import * as React from 'react';
+import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
+import CircularProgress from '../../OkrAction/CircularProgress';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { OKRButton } from '../../Common/OKRButton';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { Enums } from '../../../config/enums';
+import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
+import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+
+export interface PeopleCompactCardProps {}
+
+const PeopleCompactCard: React.FC<any> = (props: any) => {
+	const { currentUser, data, t } = props;
+	const okr = data.data;
+	const [anchorEl, setAnchorEl] = React.useState<any>(null);
+	const [open, setOpen] = React.useState<boolean>(false);
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+	return (
+		<React.Fragment>
+			<Box className='people-view-card people-compact-view'>
+				<Box className='people-view-card-inner'>
+					<Box className='people-header'>
+						<IconButton className='connect-icon connect-icon-first'>
+							<IndividualSmallIcon />
+						</IconButton>
+						<IconButton className='connect-icon connect-icon-arrow'>
+							<RightArrowIcon />
+						</IconButton>
+
+						<Box className='people-header-col1'>
+							<UserAvatarGroup
+								avatarClassName=''
+								isButtonVisible={false}
+								isButtonDisable={true}
+								avatarGroupClassName='contributor-user-avatar'
+								loginUserAvatar={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+											: okr
+										: okr
+								}
+							/>
+							<Box className='contributor-people-info'>
+								<Typography variant='h4'>{`${data?.data.firstName} ${data?.data.lastName}`}</Typography>
+								<Typography variant='body2'>{data?.data.designation}</Typography>
+							</Box>
+						</Box>
+						<Box className='people-header-col2'>
+							<Box className='progressChart'>
+								<CircularProgress
+									percentage={data?.data.score}
+									score={data?.data.score}
+									dueDate={data?.data?.cycleEndDate}
+								/>
+							</Box>
+							<OkrPopperMenu
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								okr={okr}
+								type={1}
+								t={t}
+								currentUser={currentUser}
+								handleDeleteOkr={() => {}}
+								poperPlacement={'bottom-start'}
+								peopleMap={true}
+								poperContainer={false}
+								{...props}
+							/>
+						</Box>
+					</Box>
+					<Box className='card-toggle'>
+						<Box
+							className='alignment-okrlist-hover'
+							aria-owns={open ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={handleOpen}
+							onMouseLeave={handleClose}
+						>
+							<List className='card-key-result'>
+								<ListItem>
+									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
+								</ListItem>
+								<ListItem>
+									<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
+								</ListItem>
+							</List>
+
+							<AlignmentOkrListPopover
+								{...props}
+								data={data?.data}
+								open={open}
+								setOpen={setOpen}
+								anchorEl={anchorEl}
+								setAnchorEl={setAnchorEl}
+							/>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+		</React.Fragment>
+	);
+};
+
+export default PeopleCompactCard;

@@ -23,10 +23,13 @@ import {
 	USER_ROUTES,
 	ADMIN_ROUTES,
 	INSIGHT,
+	ALIGNMENTMAPS,
 	USER_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
+	TEST,
+	TEST2,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -39,7 +42,8 @@ import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
-// import Organizations from '../components/Admin/Organizations';
+import Syncfusion from '../components/AlignmentMap/Syncfusion/index';
+import SyncfusionFunc from '../components/AlignmentMap/RelaxedMap';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -298,13 +302,15 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/goal-map' exact component={AlignmentMap} />
-				<PrivateRoute path='/goal-map-poc' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
 				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 				<PrivateRoute path={INSIGHT} exact component={Reports} />
+				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
+				<PrivateRoute path={TEST} exact component={Syncfusion} />
+				<PrivateRoute path={TEST2} exact component={SyncfusionFunc} />
 			</RenderRoute>
 		</Switch>
 	);
