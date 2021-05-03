@@ -179,9 +179,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					Update Progress {okr.metricId}
 				</Typography>
-				{okr.mertricId === 1 ? (
+				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
 						<Box className='currency-updated-field'>
@@ -217,7 +217,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 					</Fragment>
-				) : okr.mertricId === 2 ? (
+				) : okr.metricId === 2 ? (
 					//=== Currency
 					<Fragment>
 						<Box className='currency-updated-field'>
@@ -254,7 +254,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 					</Fragment>
-				) : okr.mertricId === 3 ? (
+				) : okr.metricId === 3 ? (
 					//=== Numbers
 					<Fragment>
 						<Box className='currency-updated-field'>
@@ -289,7 +289,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 					</Fragment>
-				) : okr.mertricId === 4 ? (
+				) : okr.metricId === 4 ? (
 					//=== Boolean
 					<Box className='boolean-popover-bar'>
 						<Typography component='div' className='boolean-matric'>
@@ -313,7 +313,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 					</Box>
-				) : okr.mertricId === 5 ? (
+				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
 						<Typography>{okr.currentValue}%</Typography>
@@ -697,24 +697,24 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					<Box onClick={handleToggle}>
+					<Box onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 						<Typography className='kr-percentage' style={{ color: color }}>
 							{okr?.krScore}%
 						</Typography>
-						<Popper
-							className='popper-progress-bar alignment-popper-progress-bar'
-							open={openProgressDetail}
-							anchorEl={anchorEl}
-							placement='bottom'
-							transition
-						>
-							{({ TransitionProps }) => (
-								<Grow {...TransitionProps}>
-									<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
-								</Grow>
-							)}
-						</Popper>
 					</Box>
+					<Popper
+						className='popper-progress-bar'
+						open={openProgressDetail}
+						anchorEl={anchorEl}
+						placement='bottom'
+						transition
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+							</Grow>
+						)}
+					</Popper>
 				</Fragment>
 			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 				<Box className='obj-progress'>
