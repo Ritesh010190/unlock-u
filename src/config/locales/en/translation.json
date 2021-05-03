@@ -637,5 +637,6 @@
 	"nudgeTeam": "Nudge Team",
 	"actionAlreadyTaken": "Action already taken",
 	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?",
-	"assignBtn": "Assign"
+	"assignBtn": "Assign",
+	"trackingProgress":"Your key result will not display a metric for tracking progress."
 }

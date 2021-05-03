@@ -49,6 +49,7 @@ import TeamsKr from '../../../V2/Goals/TeamsKr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
+		currentUser,
 		open,
 		durationCycleDetail,
 		handleDrawerClose,
@@ -1149,6 +1150,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
+								<Box className='msg'>{t('trackingProgress')}</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
@@ -1255,7 +1257,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}
 								>
 									<Box className='assign-contributor-label'>
-										<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										<Box display='flex' alignItems='center'>
+											{!currentUser ? (
+												<OKRButton
+													className='add-btn2'
+													icon={<AddIconSvg />}
+													color='primary'
+													handleClick={onHandleAddUserClick}
+													disabled={false}
+												/>
+											) : (
+												<></>
+											)}
+											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 && (
 												<OKRButton
@@ -1269,14 +1284,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 
-									<UserAvatarGroup
-										contributorDetails={contributorDetails}
-										handleAddUserClick={onHandleAddUserClick}
-										addButtonClassName='add-btn'
-										avatarClassName=''
-										isButtonVisible={true}
-										isButtonDisable={hideDefaultButton || isButtonDisable}
-									/>
+									<Box className='keyResultAttributeAvatar'>
+										<UserAvatarGroup
+											contributorDetails={contributorDetails}
+											handleAddUserClick={onHandleAddUserClick}
+											addButtonClassName='add-btn'
+											avatarClassName=''
+											isButtonVisible={false}
+											isButtonDisable={hideDefaultButton || isButtonDisable}
+										/>
+									</Box>
 
 									<TeamsKr
 										{...props}

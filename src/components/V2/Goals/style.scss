@@ -188,6 +188,7 @@
 		}
 	}
 }
+
 .okr-field-actions {
 	position: relative;
 	@include flex;
@@ -402,7 +403,7 @@
 						.MuiTextField-root {
 							padding-right: 2em;
 							max-width: 12.25em;
-							p{
+							p {
 								white-space: pre-wrap;
 							}
 							&:hover {
@@ -432,6 +433,13 @@
 					}
 					.kr-measure-unit {
 						padding-bottom: 1.875em;
+						.msg {
+							font-style: italic;
+							font-weight: 500;
+							font-size: 14px;
+							color: $color3Light2;
+							margin-top: 0.3125em;
+						}
 						.measure-btn {
 							margin-right: 0.625em;
 							width: 6.25em;
@@ -653,6 +661,7 @@
 		padding-bottom: 0.9375em;
 		legend {
 			padding-bottom: 0px !important;
+			margin-left: 5px;
 		}
 		.expand-btn {
 			text-decoration: none !important;
@@ -676,7 +685,7 @@
 	.contributors {
 		.contributor-list {
 			.MuiAvatarGroup-avatar {
-				margin-left: 0;
+				// margin-left: 0;
 				margin-right: 5px;
 				&.MuiAvatar-colorDefault {
 					&:nth-child(3) {
@@ -805,7 +814,7 @@
 			margin-right: 0;
 		}
 	}
-	.drawer-footer-actions{
+	.drawer-footer-actions {
 		background: $color10;
 	}
 }
@@ -1702,7 +1711,6 @@
 }
 .e-treeview .e-list-item.e-active > .e-text-content .e-list-text {
 	width: 100%;
-	
 }
 .team-expanded-form {
 	padding: 1em 4.25em 1.5em;
@@ -1718,7 +1726,7 @@
 		display: flex;
 		.assign-title {
 			display: flex;
-    		flex: 1;
+			flex: 1;
 		}
 	}
 	.kr-metrics-fileds {
@@ -1727,7 +1735,7 @@
 			margin: 0 1em;
 		}
 	}
-	&::after{
+	&::after {
 		content: '';
 		position: absolute;
 		background: #e5f0ff;
@@ -1739,7 +1747,8 @@
 	}
 }
 
-.current-value .kr-metrics-fileds svg, .target-value  .kr-metrics-fileds svg{
-    width: 14px;
-    height: 14px;
+.current-value .kr-metrics-fileds svg,
+.target-value .kr-metrics-fileds svg {
+	width: 14px;
+	height: 14px;
 }
