@@ -118,18 +118,22 @@ export default class TeamsOkr extends Component {
 		}
 	};
 
-	checkNumber = (value) => {
+	checkNumber = (value, oldValue) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
 		if (this.props.keyAttribute.metricId && this.props.keyAttribute.metricId === 2) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
 				return parseFloat(!Boolean(value) ? 0 : value);
+			} else {
+				return oldValue;
 			}
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
 				return parseInt(!Boolean(value) ? 0 : value);
+			} else {
+				return oldValue;
 			}
 		}
 	};
@@ -169,7 +173,7 @@ export default class TeamsOkr extends Component {
 				delete treeData[0]['invalid'][field];
 			}
 		} else {
-			treeData[0][field] = this.checkNumber(value);
+			treeData[0][field] = this.checkNumber(value, treeData[0][field]);
 			if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
 				if (treeData[0]['invalid']) {
 					treeData[0]['invalid'][field] = 'This field is required';
@@ -264,13 +268,26 @@ export default class TeamsOkr extends Component {
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
 		let parentArr = [];
+		let parentTreeData = {};
 		selectedT.forEach((nodeId) => {
 			let treeData = this.treeObj.getTreeData(nodeId);
 			if (treeData.length > 0) {
 				if (treeData[0].isParent) {
-					parentArr.push(treeData[0].id);
-					nodes.push(treeData[0]);
+					parentTreeData[treeData[0].id] = treeData[0];
+					//parentArr.push(treeData[0].id);
+					//nodes.push(treeData[0]);
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
+					let parentID = treeData[0].parentID;
+					if (treeData[0].parentID && parentTreeData[parentID]) {
+						treeData[0]['dueDate'] = parentTreeData[parentID]['dueDate'];
+						treeData[0]['startDate'] = parentTreeData[parentID]['startDate'];
+						if (parentTreeData[parentID]['currentValue']) {
+							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
+						}
+						if (parentTreeData[parentID]['targetValue']) {
+							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
+						}
+					}
 					nodes.push(treeData[0]);
 				}
 			}

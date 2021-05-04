@@ -2047,6 +2047,7 @@ body {
 	z-index: 99999;
 	&.teamPopover{
 		min-width: 636px;
+		margin-top: -20px;
 	}
 	ul.contributor-details-list {
 		padding: 0px 0;

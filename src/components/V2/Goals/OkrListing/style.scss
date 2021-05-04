@@ -1968,11 +1968,20 @@
 }
 .tree-view-popover {
 	width: 635px;
-	.search-icon {
-		height: 48px !important;
+	.search-btn {
+		input{
+			width:100%;
+		}
+		.search-icon {
+			height: 48px !important;
+		}
+		.search-area .Mui-focused{
+			height: 48px;
+
+		}
 	}
-	.search-area {
-		height: 48px;
+	.search-btn .Mui-focused input{
+		width:100%;
 	}
 }
 .teams-list .e-treeview .e-list-item {
@@ -2583,4 +2592,14 @@ span.text-name {
 
 .e-ripple-element {
 	display: none;
+}
+.error-span {
+	display: block;
+    color: #f44336;
+    margin: 0;
+    font-size: 0.75rem;
+    margin-top: 3px;
+    text-align: left;
+    font-weight: 400;
+    line-height: 1.66;
 }
