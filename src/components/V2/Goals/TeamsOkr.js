@@ -174,6 +174,7 @@ export default class TeamsOkr extends Component {
 				}
 			});
 			this.props.setSelectedTeams(filterTeams);
+			this.props.setIsSaveDisabled(true);
 		}
 		this.setState({ modalOpen: false, deleteNodeId: 0 });
 	};
