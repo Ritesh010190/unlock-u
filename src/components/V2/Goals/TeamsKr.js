@@ -36,7 +36,7 @@ export default class TeamsOkr extends Component {
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
 	}
-	componentDidMount() {}
+	componentDidMount() { }
 	componentDidUpdate(prevP, prevS) {
 		if (this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
 			this.setState({ metricId: this.props.keyAttribute.metricId });
@@ -434,24 +434,28 @@ export const PageFormSection = (props) => {
 
 	return (
 		<div className='team-expanded-form'>
-			{props.data.isParent === true ? (
-				<UserAvatarGroup
-					contributorDetails={props.data.children}
-					avatarClassName='contributor-people-img'
-					avatarGroupClassName='contributor-user-avatar'
-				/>
-			) : (
-				''
-			)}
+			<Box display='flex' justifyContent='space-between'>
+				{props.data.isParent === true ? (
+					<UserAvatarGroup
+						contributorDetails={props.data.children}
+						avatarClassName='contributor-people-img'
+						avatarGroupClassName='contributor-user-avatar'
+					/>
+				) : (
+					''
+				)}
+
+				<span className='disp-flex reset' onClick={resetForm}>
+					Reset
+				</span>
+			</Box>
+
 			<div className='assign-target-title disp-flex'>
 				{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
 				)}
-				<span className='disp-flex' onClick={resetForm}>
-					Reset
-				</span>
 			</div>
 			<Box className='date-settings'>
 				<DatePicker
