@@ -101,7 +101,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
-			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
+		setGoalsAttribute({
+			...goalsAttribute,
+			isPrivate: objectiveDetail.isPrivate,
+			objectiveName: objectiveDetail.objectiveName,
+		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
@@ -271,7 +275,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box className='assignment-type-div'>
 						{!goalsAttribute.isPrivate && (
 							<Box>
-								{!objectiveDetail.isPrivate && (
+								{/*!objectiveDetail.isPrivate && (*/
 									<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
 										<Box className='kr-field-row assigned-btn'>
 											<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
@@ -302,7 +306,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-								)}
+								/*)*/}
 							</Box>
 						)}
 						<TeamsOkr
@@ -332,7 +336,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box>
 						{!goalsAttribute.isPrivate && (
 							<Box>
-								{!objectiveDetail.isPrivate && (
+								{/*!objectiveDetail.isPrivate && (*/
 									<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 										<Box className='kr-field-row assigned-btn'>
 											<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
@@ -393,7 +397,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-								)}
+								/*)*/}
 							</Box>
 						)}
 					</Box>
