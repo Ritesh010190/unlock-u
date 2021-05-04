@@ -36,7 +36,7 @@ export default class TeamsOkr extends Component {
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
 	}
-	componentDidMount() { }
+	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
 		if (this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
 			this.setState({ metricId: this.props.keyAttribute.metricId });
