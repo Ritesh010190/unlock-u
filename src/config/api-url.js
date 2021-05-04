@@ -4,6 +4,7 @@ import {
 	UserManagement,
 	OkrManagement,
 	FEEDBACK_BASE_URL,
+	AlignmentMap,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -90,10 +91,11 @@ export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
 
 /** ---------- alignment --------------- */
-export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentGoalMap`;
+export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/AllLevelOkrViewResponse`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 export const ALIGNMENT_GRAPH_DETAIL = `${OkrManagement}/Alignment/AlignmentGoalMapGraph`;
+export const PEOPLE_MAP_LIST = `${AlignmentMap}/People/PeopleView`;
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
 export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;

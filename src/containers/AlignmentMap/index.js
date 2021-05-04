@@ -1,76 +1,58 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import AlignmentMap from '../../components/AlignmentMap';
-import { updatePage, updateRoute, getPreviousCycleDetails, updatePrevRoute } from '../../action/common';
+import { AlignmentMap } from '../../components/AlignmentMap/index';
+import { withRouter } from 'react-router-dom';
+import { getAlignmentList, resetAlignment, getPeopleMapList } from '../../action/alignment';
+import { searchEmployee } from '../../action/search';
+import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
-	getAlignmentList,
-	getAlignmentObjectivesList,
-	resetAlignment,
-	updateAlignmentStatus,
-	getAlignmentGraphList,
-} from '../../action/alignment';
+	updateStatus,
+	getOkrStatusList,
+	deleteObjective,
+	deleteContributor,
+	getOkrMasterData,
+	acceptKr,
+	getDashboardDetail,
+	getKrDetail,
+	getOkrDetail,
+	updateKrProgressValue,
+} from '../../action/myGoal';
 import {
-	resetFeedback,
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+} from '../../action/personalFeedback';
+import {
 	giveFeedback,
 	askFeedback,
-	commentFeedback,
+	resetFeedback,
 	requestOneToOneFeedback,
-	fetchFeedback,
+	commentFeedback,
 } from '../../action/feedback';
-import {
-	resetOkr,
-	addMyGoals,
-	updateKrProgress,
-	deleteObjective,
-	getAlignObjective,
-	editMyGoals,
-	updateStatus,
-	deleteContributor,
-	unlockRequest,
-	alignMyGoals,
-	getOkrStatusList,
-	getEmployeeViewGoals,
-	checkAlignStatus,
-	updateGoalDetails,
-	getGoalsDetails,
-} from '../../action/myGoal';
-import { searchEmployee } from '../../action/search';
-
 const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
-		listOkrSuccess: 'success',
-		globalSearchPage: state.commonReducer.globalSearchPage,
+		peopleResult: state.peopleReducer.peopleViewResult,
+		peopleStatus: state.peopleReducer.peopleViewStatus,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrSuccess: state.okrReducer.listOkrSuccess,
 		listOkrError: state.okrReducer.listOkrError,
 
-		listAlignOkrPending: state.okrReducer.listAlignOkrPending,
-		listAlignOkrResult: state.okrReducer.listAlignOkrResult,
-		listAlignOkrSuccess: state.okrReducer.listAlignOkrSuccess,
-		listAlignOkrError: state.okrReducer.listAlignOkrError,
-
-		fetchFeedbackPending: state.feedbackReducer.fetchFeedbackPending,
-		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
-		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
-		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
-
-		searchResult: state.searchReducer.searchResult,
+		// new reducer state for okr master data
+		okrMasterData: state.okrReducer.okrMasterData,
+		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
 		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
-
-		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
-		addGoalsStatus: state.okrReducer.addGoalsStatus,
-		editGoalsStatus: state.okrReducer.editGoalsStatus,
-		updateKrProgressStatus: state.okrReducer.updateKrProgressStatus,
-		alignGoalsStatus: state.okrReducer.alignGoalsStatus,
-
-		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
-		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
-		prevRoute: state.commonReducer.prevRoute,
 	};
 };
 
@@ -78,38 +60,40 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			getAlignmentList,
-			getAlignmentObjectivesList,
-			updatePage,
-			updateRoute,
-			resetFeedback,
+			getPeopleMapList,
 			resetAlignment,
 			updateStatus,
-			searchEmployee,
+			getOkrStatusList,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
+			deleteObjective,
+			deleteContributor,
 			giveFeedback,
 			askFeedback,
-			resetOkr,
-			commentFeedback,
-			addMyGoals,
-			deleteObjective,
-			updateKrProgress,
-			editMyGoals,
-			deleteContributor,
-			getPreviousCycleDetails,
-			unlockRequest,
-			alignMyGoals,
-			getOkrStatusList,
-			getEmployeeViewGoals,
-			getAlignObjective,
+			resetFeedback,
 			requestOneToOneFeedback,
-			fetchFeedback,
+			commentFeedback,
+			searchEmployee,
+			updatePage,
+			getPreviousCycleDetails,
+			updateRoute,
 			updatePrevRoute,
-			checkAlignStatus,
-			updateAlignmentStatus,
-			updateGoalDetails,
-			getGoalsDetails,
-			getAlignmentGraphList,
+			getOkrMasterData,
+			acceptKr,
+			getDashboardDetail,
+			getKrDetail,
+			getOkrDetail,
+			getUserById,
+			updateKrProgressValue,
 		},
 		dispatch
 	);
 
-export default connect(mapStateToProps, mapDispatchToProps)(AlignmentMap);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(AlignmentMap));

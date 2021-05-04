@@ -1873,6 +1873,7 @@
 		}
 	}
 }
+
 .okr-assign-btn-grp.kr-assign-contributor-attr {
 	background: transparent;
 	margin: 0;
@@ -1979,12 +1980,12 @@
 	overflow: visible !important;
 	&.e-hover {
 		& > .e-fullrow {
-			background-color: $backgroundColor13;
+			background-color: $backgroundColor19;
 			z-index: -999;
 		}
 	}
 	.e-fullrow {
-		background-color: $backgroundColor13;
+		background-color: $backgroundColor19;
 		z-index: -999;
 	}
 }
@@ -2578,4 +2579,8 @@ span.text-name {
 }
 .kr-tree {
 	max-height: 635px;
+}
+
+.e-ripple-element {
+	display: none;
 }

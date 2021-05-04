@@ -5,6 +5,7 @@ import { ThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
 import './styles/base.scss';
+import './styles/syncfusion.css';
 
 const App = (props) => {
 	const theme = createMuiTheme({

@@ -266,3 +266,63 @@ export const TeamIcon = () => (
 		/>
 	</svg>
 );
+export const RelaxedIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect x='1' y='1' width='3.6' height='3.6' rx='1.8' stroke='#626262' stroke-width='2' />
+		<rect x='9' y='1' width='6' height='5.2' rx='1' stroke='#626262' stroke-width='2' />
+		<rect x='9' y='9.79999' width='6' height='5.2' rx='1' stroke='#626262' stroke-width='2' />
+		<path
+			d='M2.3999 4.79999V10.8C2.3999 11.9046 3.29533 12.8 4.3999 12.8H8.3999'
+			stroke='#626262'
+			stroke-width='1.4'
+			stroke-linecap='round'
+		/>
+		<path d='M4.80005 3.20001L8.80005 3.20001' stroke='#626262' stroke-width='1.4' stroke-linecap='round' />
+	</svg>
+);
+
+export const CompactIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect x='1' y='1' width='3.6' height='3.6' rx='1.8' stroke='#626262' stroke-width='2' />
+		<rect x='9' y='1' width='6' height='2.8' rx='1' stroke='#626262' stroke-width='2' />
+		<path
+			d='M2.3999 4.80001V11.6C2.3999 12.7046 3.29533 13.6 4.3999 13.6H8.7999'
+			stroke='#626262'
+			stroke-width='1.4'
+			stroke-linecap='round'
+		/>
+		<path d='M4.80005 3.20001L8.80005 3.20001' stroke='#626262' stroke-width='1.4' stroke-linecap='round' />
+		<rect x='9' y='12.2' width='6' height='2.8' rx='1' stroke='#626262' stroke-width='2' />
+	</svg>
+);
+
+export const UltraCompactIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect x='1' y='1' width='3.6' height='3.6' rx='1.8' stroke='#626262' stroke-width='2' />
+		<rect x='7.99995' y='0.8' width='7.2' height='1.6' rx='0.8' stroke='#626262' stroke-width='1.6' />
+		<path
+			d='M2.3999 4.79999V12.4C2.3999 13.5046 3.29533 14.4 4.3999 14.4H8.7999'
+			stroke='#626262'
+			stroke-width='1.4'
+			stroke-linecap='round'
+		/>
+		<path d='M4.80005 1.60001L8.80005 1.60001' stroke='#626262' stroke-width='1.4' stroke-linecap='round' />
+		<rect x='7.99995' y='13.6' width='7.2' height='1.6' rx='0.8' stroke='#626262' stroke-width='1.6' />
+	</svg>
+);
+export const ExpandIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M4.65934 5.90135C4.29555 5.51478 4.31401 4.90649 4.70058 4.5427L7.55731 1.85429C7.94235 1.49193 8.54293 1.49193 8.92797 1.85429L11.7847 4.5427C12.1713 4.90649 12.1897 5.51478 11.8259 5.90135C11.4621 6.28792 10.8539 6.30638 10.4673 5.94259L8.24264 3.84901L6.01799 5.94259C5.63142 6.30638 5.02313 6.28792 4.65934 5.90135Z'
+			fill='#626262'
+		/>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M11.8407 10.0692C12.2045 10.4558 12.186 11.0641 11.7994 11.4279L8.94269 14.1163C8.55765 14.4786 7.95707 14.4786 7.57203 14.1163L4.7153 11.4279C4.32873 11.0641 4.31027 10.4558 4.67406 10.0692C5.03785 9.68267 5.64614 9.6642 6.03271 10.028L8.25736 12.1216L10.482 10.028C10.8686 9.6642 11.4769 9.68267 11.8407 10.0692Z'
+			fill='#626262'
+		/>
+	</svg>
+);
