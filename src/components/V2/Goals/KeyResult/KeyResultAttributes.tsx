@@ -764,13 +764,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else if (contributorDetails && contributorDetails.length > 0) {
 			contributor = contributorDetails;
 		}
-		if(contributor.length === 0) {
-			if(keyAttribute.teamId){
+		if (contributor.length === 0) {
+			if (keyAttribute.teamId) {
 				selValParent.push(keyAttribute.teamId);
-			} else if(objectiveDetail && objectiveDetail.teamOkrRequests && objectiveDetail.teamOkrRequests.length>0){
-				objectiveDetail.teamOkrRequests.forEach((data:any) => {
+			} else if (objectiveDetail && objectiveDetail.teamOkrRequests && objectiveDetail.teamOkrRequests.length > 0) {
+				objectiveDetail.teamOkrRequests.forEach((data: any) => {
 					selValParent.push(data.id ? data.id : data.teamId);
-				})
+				});
 			}
 		}
 		contributor.forEach((contributor: any) => {
@@ -1305,17 +1305,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Box>
 
 									<Box className='keyResultAttributeAvatar'>
-									{contributorDetails && contributorDetails.length ? (
-										<UserAvatarGroup
+										{contributorDetails && contributorDetails.length ? (
+											<UserAvatarGroup
 												contributorDetails={contributorDetails}
 												handleAddUserClick={onHandleAddUserClick}
 												addButtonClassName='add-btn'
 												avatarClassName=''
 												isButtonVisible={false}
 												isButtonDisable={hideDefaultButton || isButtonDisable}
-											/>) :
+											/>
+										) : (
 											<></>
-									}
+										)}
 									</Box>
 
 									<TeamsKr

@@ -278,13 +278,13 @@ export default class TeamsOkr extends Component {
 					//nodes.push(treeData[0]);
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
 					let parentID = treeData[0].parentID;
-					if(treeData[0].parentID && parentTreeData[parentID]) {
+					if (treeData[0].parentID && parentTreeData[parentID]) {
 						treeData[0]['dueDate'] = parentTreeData[parentID]['dueDate'];
 						treeData[0]['startDate'] = parentTreeData[parentID]['startDate'];
-						if(parentTreeData[parentID]['currentValue']) {
+						if (parentTreeData[parentID]['currentValue']) {
 							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
 						}
-						if(parentTreeData[parentID]['targetValue']) {
+						if (parentTreeData[parentID]['targetValue']) {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
 						}
 					}
