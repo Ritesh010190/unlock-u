@@ -101,11 +101,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		objectiveDetail.objectiveName &&
-			setGoalsAttribute({
-				...goalsAttribute,
-				isPrivate: objectiveDetail.isPrivate,
-				objectiveName: objectiveDetail.objectiveName,
-			});
+			setGoalsAttribute({ ...goalsAttribute, objectiveName: objectiveDetail.objectiveName });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
@@ -275,38 +271,38 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box className='assignment-type-div'>
 						{!goalsAttribute.isPrivate && (
 							<Box>
-								{/* {!objectiveDetail.isPrivate && ( */}
-								<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-									<Box className='kr-field-row assigned-btn'>
-										<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
-										{goalTypes && goalTypes.length ? (
-											<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-												{goalTypes.map((item: any) =>
-													item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
-														''
-													) : (
-														<OKRButton
-															className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																item.goalTypeId === currentGoalId ? 'active' : ''
-															}`}
-															handleClick={(event: any) => {
-																onHandleAssignmentTypeClick(event, item);
-															}}
-															text={item.name}
-															icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-															disabled={
-																goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'
-															}
-														/>
-													)
-												)}
-											</ButtonGroup>
-										) : (
-											<></>
-										)}
+								{!objectiveDetail.isPrivate && (
+									<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+										<Box className='kr-field-row assigned-btn'>
+											<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
+											{goalTypes && goalTypes.length ? (
+												<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+													{goalTypes.map((item: any) =>
+														item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
+															''
+														) : (
+															<OKRButton
+																className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+																	item.goalTypeId === currentGoalId ? 'active' : ''
+																}`}
+																handleClick={(event: any) => {
+																	onHandleAssignmentTypeClick(event, item);
+																}}
+																text={item.name}
+																icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+																disabled={
+																	goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'
+																}
+															/>
+														)
+													)}
+												</ButtonGroup>
+											) : (
+												<></>
+											)}
+										</Box>
 									</Box>
-								</Box>
-								{/* )} */}
+								)}
 							</Box>
 						)}
 						<TeamsOkr
@@ -336,68 +332,68 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box>
 						{!goalsAttribute.isPrivate && (
 							<Box>
-								{/* {!objectiveDetail.isPrivate && ( */}
-								<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-									<Box className='kr-field-row assigned-btn'>
-										<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-										{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
-											<Box className=' teams-listing'>
-												<ListItemAvatar>
-													<Avatar
-														className='avatar-default'
-														alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-														src={goalsAttribute.ownerImagePath}
-													>
-														{getUserName({
-															firstName: goalsAttribute.ownerFirstName,
-															lastName: goalsAttribute.ownerLastName,
-															fullName: '',
-														})}
-													</Avatar>
-												</ListItemAvatar>
-												<Box className='contributor-info'>
-													<ListItemText
-														className='contributor-name'
-														primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-														secondary={
-															loggedInUserDetail.employeeId === goalsAttribute.owner ? (
-																<Typography variant='body2'>Myself</Typography>
-															) : (
-																<></>
-															)
-														}
-													/>
-													<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
+								{!objectiveDetail.isPrivate && (
+									<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+										<Box className='kr-field-row assigned-btn'>
+											<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+											{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
+												<Box className=' teams-listing'>
+													<ListItemAvatar>
+														<Avatar
+															className='avatar-default'
+															alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+															src={goalsAttribute.ownerImagePath}
+														>
+															{getUserName({
+																firstName: goalsAttribute.ownerFirstName,
+																lastName: goalsAttribute.ownerLastName,
+																fullName: '',
+															})}
+														</Avatar>
+													</ListItemAvatar>
+													<Box className='contributor-info'>
+														<ListItemText
+															className='contributor-name'
+															primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+															secondary={
+																loggedInUserDetail.employeeId === goalsAttribute.owner ? (
+																	<Typography variant='body2'>Myself</Typography>
+																) : (
+																	<></>
+																)
+															}
+														/>
+														<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
+													</Box>
 												</Box>
-											</Box>
-										) : (
-											<Box className=' teams-listing'>
-												<ListItemAvatar>
-													<Avatar
-														className='avatar-default'
-														alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-														src={loggedInUserDetail.imagePath}
-													>
-														{getUserName({
-															firstName: loggedInUserDetail.firstName,
-															lastName: loggedInUserDetail.lastName,
-															fullName: '',
-														})}
-													</Avatar>
-												</ListItemAvatar>
-												<Box className='contributor-info'>
-													<ListItemText
-														className='contributor-name'
-														primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-														secondary={<Typography variant='body2'>Myself</Typography>}
-													/>
-													<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											) : (
+												<Box className=' teams-listing'>
+													<ListItemAvatar>
+														<Avatar
+															className='avatar-default'
+															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+															src={loggedInUserDetail.imagePath}
+														>
+															{getUserName({
+																firstName: loggedInUserDetail.firstName,
+																lastName: loggedInUserDetail.lastName,
+																fullName: '',
+															})}
+														</Avatar>
+													</ListItemAvatar>
+													<Box className='contributor-info'>
+														<ListItemText
+															className='contributor-name'
+															primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+															secondary={<Typography variant='body2'>Myself</Typography>}
+														/>
+														<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+													</Box>
 												</Box>
-											</Box>
-										)}
+											)}
+										</Box>
 									</Box>
-								</Box>
-								{/* )} */}
+								)}
 							</Box>
 						)}
 					</Box>

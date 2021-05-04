@@ -1697,10 +1697,10 @@
 .e-accordion .e-acrdn-item.e-expand-state.e-select,
 .e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header,
 .e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header {
-	background: unset;
-	background-color: unset;
-	border-color: unset;
-	border: none;
+	background: unset !important;
+	background-color: unset !important;
+	border-color: unset !important;
+	border: none !important;
 }
 .team-expanded-form {
 	.date-settings {
@@ -1716,7 +1716,6 @@
 	padding: 1em 4.25em 1.5em;
 	background: #e5f0ff;
 	position: relative;
-	z-index: -999;
 	.contributors {
 		margin-bottom: 1.25em;
 	}
