@@ -17,6 +17,7 @@ import {
 	getOkrDetail,
 	updateKrProgressValue,
 } from '../../action/myGoal';
+import { fetchFeedback } from '../../action/feedback';
 import {
 	requestOneToOnePersonalFeedback,
 	askDetailsPersonalFeedback,
@@ -92,6 +93,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrDetail,
 			getUserById,
 			updateKrProgressValue,
+			fetchFeedback,
 		},
 		dispatch
 	);

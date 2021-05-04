@@ -26,7 +26,7 @@ export default function ViewFeedback(props) {
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, objId } = props;
-	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
+	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
@@ -39,6 +39,7 @@ export default function ViewFeedback(props) {
 		submit: false,
 	});
 
+	const keyDetails = objective.keyDetails || objective.okrViewKeyResults;
 	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId;
 
@@ -189,8 +190,8 @@ export default function ViewFeedback(props) {
 								<Collapse in={checked}>
 									<List>
 										{keysDetail.map((item) => (
-											<ListItem key={`krDesc${item.goalKeyId}`}>
-												<ListItemText primary={item.keyDescription} />
+											<ListItem key={`krDesc${item.goalKeyId || item.krId}`}>
+												<ListItemText primary={item.keyDescription || item.krName} />
 											</ListItem>
 										))}
 									</List>
@@ -201,7 +202,10 @@ export default function ViewFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
+										primary={
+											keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription ||
+											keysDetail.find((item) => item.krId === typeOnId)?.krName
+										}
 									/>
 								</ListItem>
 							</List>
