@@ -13,14 +13,14 @@ import WelcomeImage from '../../../../images/my-goal-bg.svg';
 import { ObjectiveList } from './ObjectiveList';
 import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../../config/enums';
-import { KrAcceptAttributes } from './KrAcceptAttributes';
+import { KrAcceptAttributes } from './../../../OkrAction/KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
-import { KrDeclineAttributes } from './KrDeclineAttributes';
+import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
 import { getFullName, getUserDetails, isCurrentCycle } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
@@ -1669,7 +1669,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
-			{props.listOkrSuccess !== 'pending' && (
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective

@@ -11,8 +11,10 @@ interface ContributorDetailsProps {
 	firstName?: String;
 	lastName?: String;
 	imagePath?: string;
+	image?: string;
 	fullName?: String;
 	isSource?: boolean;
+	teamId?: String | Number;
 }
 interface UserAvatarGroupProps {
 	contributorDetails?: Array<ContributorDetailsProps>;
@@ -24,9 +26,11 @@ interface UserAvatarGroupProps {
 	isButtonDisable?: boolean;
 	max?: number;
 	loginUserAvatar?: any;
+	showLoginUserAvatar?: any;
 	currentUser?: any;
 	contributorDetailsType?: boolean;
 	isOnHoverVisible?: Boolean;
+	poperContainer?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -41,6 +45,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		currentUser,
 		contributorDetailsType,
 		isOnHoverVisible = true,
+		showLoginUserAvatar = true,
+		poperContainer,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -64,12 +70,12 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={isOnHoverVisible && handleOpen}
 				onMouseLeave={isOnHoverVisible && handleClose}
 			>
-				{loginUserAvatar && (
+				{Boolean(loginUserAvatar) && loginUserAvatar && (
 					<Avatar
 						className='contributor-owner'
 						key={`user-icon-${loginUserAvatar.employeeId}`}
 						alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-						src={loginUserAvatar.imagePath || ''}
+						src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
 					>
 						{getUserName({
 							firstName: loginUserAvatar.firstName || '',
@@ -84,12 +90,12 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							(item: ContributorDetailsProps) =>
 								item &&
 								!item.isSource &&
-								item.employeeId && (
+								(item.employeeId || item.teamId) && (
 									<Avatar
 										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
 										key={`user-icon-${item.employeeId}`}
 										alt={`${item.firstName} ${item.lastName}`}
-										src={item.imagePath || ''}
+										src={item.imagePath || item.image || ''}
 									>
 										{getUserName({
 											firstName: item.firstName || '',
@@ -101,7 +107,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						)}
 					</AvatarGroup>
 				) : (
-					!loginUserAvatar && (
+					!loginUserAvatar &&
+					showLoginUserAvatar && (
 						<Avatar className='avatar-default'>
 							<ProfileIcon />
 						</Avatar>
@@ -116,6 +123,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						setAnchorEl={setAnchorEl}
 						contributorDetails={contributorDetails}
 						loginUserAvatar={loginUserAvatar}
+						poperContainer={poperContainer}
 					/>
 				)}
 			</Box>

@@ -13,3 +13,6 @@ export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
 
 /** feedback */
 export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api';
+
+/** alignment */
+export const AlignmentMap = 'https://okrservice-dev-alignmentmap.compunnel.com/api';
