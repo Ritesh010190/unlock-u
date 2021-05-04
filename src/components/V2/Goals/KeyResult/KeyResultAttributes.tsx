@@ -1150,7 +1150,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
-								<Box className='msg'>{t('trackingProgress')}</Box>
+								{selectedMetricDetail?.selectedMetric &&
+								(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
+									selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
+									<Box className='msg'>{t('trackingProgress')}</Box>
+								) : (
+									<></>
+								)}
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (

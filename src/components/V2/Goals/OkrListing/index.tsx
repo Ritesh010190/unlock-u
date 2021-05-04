@@ -1669,7 +1669,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
-			{props.listOkrSuccess !== 'pending' && (
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
