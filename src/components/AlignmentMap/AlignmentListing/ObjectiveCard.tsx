@@ -150,11 +150,17 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<img src={OKRFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={okr?.name} arrow>
+								{okr?.name.length > 92 ? (
+									<Tooltip title={okr?.name} arrow>
+										<Typography variant='h4' className='cardTitle'>
+											{okr?.name.substring(0, 95)}...
+										</Typography>
+									</Tooltip>
+								) : (
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
-								</Tooltip>
+								)}
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
@@ -261,11 +267,17 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</IconButton>
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
-									<Tooltip arrow placement='top' title={kr?.krName}>
+									{kr?.krName.length > 40 ? (
+										<Tooltip arrow placement='top' title={kr?.krName}>
+											<Typography variant='h4' className='kr-details'>
+												{kr?.krName.substring(0, 40)}...
+											</Typography>
+										</Tooltip>
+									) : (
 										<Typography variant='h4' className='kr-details'>
 											{kr?.krName}
 										</Typography>
-									</Tooltip>
+									)}
 								</Box>
 								<Box className='kr-item-col2'>
 									<OkrProgressBar
