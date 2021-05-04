@@ -2017,7 +2017,9 @@
 		}
 	}
 	.e-treeview {
-		
+		.e-list-item .e-ul{
+			padding: 0 0 0 38px;
+		}
 		.e-list-item div.e-icons::before {
 			font-family: "e-icons";
 			content: '\e324';
