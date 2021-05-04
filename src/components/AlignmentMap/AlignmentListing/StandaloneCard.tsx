@@ -85,6 +85,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='cardHeader-col2'>
 							<OkrPopperMenu
+								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}
 								type={3}
@@ -92,7 +93,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								handleDeleteOkr={handleDeleteOkr}
 								KRType={'Standalone'}
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
-								{...props}
+								alignmentMap={true}
 								currentUser={currentUser}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}

@@ -13,7 +13,7 @@ import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon, ViewPeopleOkrIcon } fro
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
-import { getUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import {
 	AskFeedbackIcon,
 	GiveFeedbackIcon,
@@ -33,10 +33,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleAcceptDeclineClick,
 		KRType,
 		isLocked,
-		currentUser,
 		poperClassName,
 		poperPlacement,
 		peopleMap = false,
+		alignmentMap = false,
 		poperContainer,
 	} = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
@@ -47,6 +47,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
 
 	const userDetail: any = getUserDetails();
+	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -68,6 +69,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 			if (resp.data.entity) {
 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+				setCurrentUser(resp.data.entity);
 			}
 			props.updatePrevRoute(props.currentRoute);
 			props.history.push(USER_VIEW);
@@ -102,6 +104,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ViewPeopleOkrIcon />
 											</ListItemIcon>
 											<ListItemText primary={t('viewOkr')} />
+										</MenuItem>
+									)}
+									{alignmentMap && !peopleMap && okr.employeeId && userDetail.employeeId !== okr.employeeId && (
+										<MenuItem
+											onClick={() => {
+												setAnchorEl(null);
+												setOpenMenu(false);
+												setFeedback({ open: true, reqType: 5, okr, kr, goalType, goalId });
+											}}
+										>
+											<ListItemIcon>
+												<GiveFeedbackIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('menuItemGiveFeedback')} />
 										</MenuItem>
 									)}
 									{currentUser &&
