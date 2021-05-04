@@ -1980,12 +1980,12 @@
 	overflow: visible !important;
 	&.e-hover {
 		& > .e-fullrow {
-			background-color: $backgroundColor19;
+			// background-color: $backgroundColor19;
 			z-index: -999;
 		}
 	}
 	.e-fullrow {
-		background-color: $backgroundColor19;
+		// background-color: $backgroundColor19;
 		z-index: -999;
 	}
 }
