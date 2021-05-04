@@ -70,11 +70,17 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={'Description'} arrow>
+								{okr?.name.length > 95 ? (
+									<Tooltip arrow title={okr?.name}>
+										<Typography variant='h4' className='cardTitle'>
+											{okr?.name.substring(0, 95)}...
+										</Typography>
+									</Tooltip>
+								) : (
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
-								</Tooltip>
+								)}
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

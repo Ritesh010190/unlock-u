@@ -1,5 +1,5 @@
 import React, { FC, Fragment, useEffect, useRef, useState } from 'react';
-import { Box, ClickAwayListener, MenuItem, MenuList, Popper, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, MenuItem, MenuList, Popper, Tooltip, Typography } from '@material-ui/core';
 import { getMonthDate, getOkrProgressDetails } from '../../config/utils';
 import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
@@ -71,7 +71,13 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														<Box className='alignment-okr-left'>
 															<img src={OKRFlag} alt='okricon' />
 															<Box className='okr-title'>
-																<Typography variant='h4'>{item.name}</Typography>
+																{item.name.length > 88 ? (
+																	<Tooltip arrow title={item.name}>
+																		<Typography variant='h4'>{item.name.substring(0, 88)}...</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='h4'>{item.name}</Typography>
+																)}
 															</Box>
 															<Box className='okr-cycle-info'></Box>
 														</Box>
@@ -93,7 +99,13 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 																	<Box className='alignment-okr-left'>
 																		<img src={krFlag} alt='kricon' />
 																		<Box className='okr-title'>
-																			<Typography variant='h4'>{kr.krName}</Typography>
+																			{kr.krName.length > 32 ? (
+																				<Tooltip arrow title={kr.krName}>
+																					<Typography variant='h4'>{kr.krName.substring(0, 32)}...</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='h4'>{kr.krName}</Typography>
+																			)}
 																		</Box>
 																	</Box>
 																	<Box className='alignment-okr-right'>{getProgessPercentage(kr)}</Box>
@@ -116,7 +128,13 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														<Box className='alignment-okr-left'>
 															<img src={krFlag} alt='kricon' />
 															<Box className='okr-title'>
-																<Typography variant='h4'>{item.name}</Typography>
+																{item.name.length > 32 ? (
+																	<Tooltip arrow title={item.name}>
+																		<Typography variant='h4'>{item.name.substring(0, 32)}...</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='h4'>{item.name}</Typography>
+																)}
 															</Box>
 														</Box>
 														<Box className='alignment-okr-right'>{getProgessStandalonePercentage(item)}</Box>
