@@ -442,7 +442,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														!isLocked &&
 														!showArchiveList &&
 														!currentUser &&
-														kr.teamId !== Enums.ZERO &&
+														// kr.teamId !== Enums.ZERO &&
 														kr?.owner === userDetail?.employeeId && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
