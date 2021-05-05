@@ -91,7 +91,7 @@ export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
 
 /** ---------- alignment --------------- */
-export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/AllLevelOkrViewResponse`;
+export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 export const ALIGNMENT_GRAPH_DETAIL = `${OkrManagement}/Alignment/AlignmentGoalMapGraph`;

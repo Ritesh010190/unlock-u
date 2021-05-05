@@ -1,16 +1,14 @@
 import React, { Fragment, Component, useState, useCallback } from 'react';
-//import '../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-import { debounce } from 'lodash';
+import { debounce, throttle } from 'lodash';
 import noFound from '../../../images/no-found.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName, formatDate } from '../../../config/utils';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
-
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { BooleanIcon, CurrencyIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
@@ -28,7 +26,6 @@ export default class TeamsOkr extends Component {
 			disableButton: false,
 			anchorEl: null,
 			selTeams: [],
-			s1: this.props.selectedTeams,
 			modalOpen: false,
 			selectedTeamIds: [],
 			nextClicked: false,
@@ -37,6 +34,7 @@ export default class TeamsOkr extends Component {
 			metricId: '5',
 		};
 		let treeObj;
+		this.handleInputThrottled = throttle(this.handleInput, 700);
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
@@ -87,10 +85,10 @@ export default class TeamsOkr extends Component {
 		}
 	};
 	handleClose = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
+		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.props.setOpen(false);
 	};
-	onSearchData = (searchString) => {
+	handleInput = (searchString) => {
 		this.props.searchNode(searchString);
 	};
 	nodeClicked = (args) => {
@@ -120,18 +118,22 @@ export default class TeamsOkr extends Component {
 		}
 	};
 
-	checkNumber = (value) => {
+	checkNumber = (value, oldValue) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
 		if (this.props.keyAttribute.metricId && this.props.keyAttribute.metricId === 2) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
 				return parseFloat(!Boolean(value) ? 0 : value);
+			} else {
+				return oldValue;
 			}
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
 				return parseInt(!Boolean(value) ? 0 : value);
+			} else {
+				return oldValue;
 			}
 		}
 	};
@@ -171,7 +173,7 @@ export default class TeamsOkr extends Component {
 				delete treeData[0]['invalid'][field];
 			}
 		} else {
-			treeData[0][field] = this.checkNumber(value);
+			treeData[0][field] = this.checkNumber(value, treeData[0][field]);
 			if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
 				if (treeData[0]['invalid']) {
 					treeData[0]['invalid'][field] = 'This field is required';
@@ -259,7 +261,6 @@ export default class TeamsOkr extends Component {
 	onSaveContributorDetailClick = (event, krContributorDetail) => {
 		this.props.setDataUpdated(true);
 		this.handleClose();
-		this.props.setSelectedTeams(this.state.crTeams);
 		this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
 		this.props.setIsSaveDisabled(false);
 		this.setState({ nextClicked: false, prevClicked: false });
@@ -267,13 +268,26 @@ export default class TeamsOkr extends Component {
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
 		let parentArr = [];
+		let parentTreeData = {};
 		selectedT.forEach((nodeId) => {
 			let treeData = this.treeObj.getTreeData(nodeId);
 			if (treeData.length > 0) {
 				if (treeData[0].isParent) {
-					parentArr.push(treeData[0].id);
-					nodes.push(treeData[0]);
+					parentTreeData[treeData[0].id] = treeData[0];
+					//parentArr.push(treeData[0].id);
+					//nodes.push(treeData[0]);
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
+					let parentID = treeData[0].parentID;
+					if (treeData[0].parentID && parentTreeData[parentID]) {
+						treeData[0]['dueDate'] = parentTreeData[parentID]['dueDate'];
+						treeData[0]['startDate'] = parentTreeData[parentID]['startDate'];
+						if (parentTreeData[parentID]['currentValue']) {
+							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
+						}
+						if (parentTreeData[parentID]['targetValue']) {
+							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
+						}
+					}
 					nodes.push(treeData[0]);
 				}
 			}
@@ -282,7 +296,7 @@ export default class TeamsOkr extends Component {
 	};
 
 	handleCancel = () => {
-		this.setState({ s1: [], selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
+		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
 		this.handleClose();
 	};
 
@@ -313,10 +327,10 @@ export default class TeamsOkr extends Component {
 														<SearchIcon />
 													</div>
 													<InputBase
-														placeholder={'Search Team'}
+														placeholder={'Search Team(s) and Individual(s)'}
 														className='search-area'
 														autoFocus={true}
-														onChange={(e) => this.onSearchData(e)}
+														onChange={(e) => this.handleInputThrottled(e.target.value)}
 													/>
 												</div>
 												{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
@@ -437,20 +451,28 @@ export const PageFormSection = (props) => {
 
 	return (
 		<div className='team-expanded-form'>
-			{props.data.isParent === true ? (
-				<UserAvatarGroup
-					contributorDetails={props.data.children}
-					avatarClassName='contributor-people-img'
-					avatarGroupClassName='contributor-user-avatar'
-				/>
-			) : (
-				''
-			)}
-			<div className='assign-target-title disp-flex'>
-				<span className='assign-title disp-flex'>Assign a Target</span>
-				<span className='disp-flex' onClick={resetForm}>
+			<Box display='flex' justifyContent='space-between'>
+				{props.data.isParent === true ? (
+					<UserAvatarGroup
+						contributorDetails={props.data.children}
+						avatarClassName='contributor-people-img'
+						avatarGroupClassName='contributor-user-avatar'
+					/>
+				) : (
+					''
+				)}
+
+				<span className='disp-flex reset' onClick={resetForm}>
 					Reset
 				</span>
+			</Box>
+
+			<div className='assign-target-title disp-flex'>
+				{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+					<span className='assign-title disp-flex'>Assign a Target</span>
+				) : (
+					<span className='assign-title disp-flex'></span>
+				)}
 			</div>
 			<Box className='date-settings'>
 				<DatePicker
@@ -596,7 +618,7 @@ export const UserInfo = (props) => {
 					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
 						{kr.fullName}
 					</span>
-					{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+					{kr.isParent ? (
 						<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
 							{kr.secondaryText}
 						</p>
@@ -604,7 +626,7 @@ export const UserInfo = (props) => {
 						''
 					)}
 				</div>
-				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
+				{kr.isParent ? (
 					<p className='MuiTypography-root MuiTypography-body2'>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (

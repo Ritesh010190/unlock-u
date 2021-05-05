@@ -277,6 +277,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
 				objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
 				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
+				objectiveDetail.goalTypeId !== 1 ||
+				(objectiveDetail.goalTypeId === 1 &&
+					objectiveDetail.teamOkrRequests.length === 0 &&
+					objectiveDetail.teamOkrRequests.length !== 0 &&
+					objectiveDetail.teamOkrRequests !== goalsAttribute?.teamOkrRequests) ||
 				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false

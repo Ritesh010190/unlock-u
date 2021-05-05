@@ -138,6 +138,7 @@
 	.main-wrapper{
 		padding-bottom: 0px;
 		max-width: 100%;
+		//min-height: 0;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
@@ -223,8 +224,9 @@
 					.e-tbar-btn-text{
 						text-indent: -9999px;
 						display: block;
-						width: 100%;
+						width: 27px;
 						margin:0;
+						padding: 0px;
 					}
 					div{
 						display: none!important;
@@ -321,7 +323,7 @@
 							}
 						}
 						&:after,&:before{
-							top:80px;
+							top:81px;
 						}
 						
 					}
@@ -349,7 +351,7 @@
 			max-width: 3.625em;
 			.CircularProgressbar{
 				.CircularProgressbar-text{
-					font-size: 20px!important;
+					font-size: 16px!important;
 					font-weight:bold;
 					font-family:$fontFamily ;
 				}
@@ -441,10 +443,10 @@
 			}
 			.cardTitle{
 				overflow: hidden;
-				text-overflow: ellipsis;
-				display: -webkit-box;
-				-webkit-line-clamp: 2;
-				-webkit-box-orient: vertical;
+				//text-overflow: ellipsis;
+				//display: -webkit-box;
+				//-webkit-line-clamp: 2;
+				//-webkit-box-orient: vertical;
 			}
 		}
 		.kebab-icon{
@@ -559,10 +561,10 @@
 				padding-right: 1.25em;
 				.kr-details {
 					overflow: hidden;
-					text-overflow: ellipsis;
-					display: -webkit-box;
-					-webkit-line-clamp: 1;
-					-webkit-box-orient: vertical;
+					//text-overflow: ellipsis;
+					//display: -webkit-box;
+					//-webkit-line-clamp: 1;
+					//-webkit-box-orient: vertical;
 					padding-left: 0.4375em;
 					font-weight: normal;
 				}
@@ -914,9 +916,9 @@
 	background: $backgroundColor1;
 	box-shadow: 0px 0px 30px $color3Light4;
 	border-radius: 0.375em;
-	min-width: 500px;
-	max-width: 500px;
-	z-index: 99999;	
+	min-width: 480px;
+	max-width: 480px;
+	z-index: 9999;	
 	.alignment-okr-popover-inner{
 		max-height: 350px;
 	    overflow-y: auto;
@@ -944,30 +946,31 @@
 						width:78%;
 						@include flex;
 						align-items: flex-start;
-                         padding-top: 0.5625em;
+                         padding-top: 0.571em;
 						.okr-title{				
 				        	margin-left: 0.625em;
 							margin-bottom: 0.3125em;
 							width:100%;
 							.MuiTypography-h4{	
 								overflow: hidden;
-								text-overflow: ellipsis;
-								display: -webkit-box;
-								-webkit-line-clamp: 2;
-								-webkit-box-orient: vertical;	
+								//text-overflow: ellipsis;
+								//display: -webkit-box;
+								//-webkit-line-clamp: 2;
+								//-webkit-box-orient: vertical;	
 								white-space: normal;	
 								font-size: $textSize3;	
+								line-height: 1.42em;
 							}
 						}	
 										
 					}
 					.alignment-okr-right{
 						text-align: right;
-						.progressChart {
-							max-width: 2.5em;
+						.progressChart {   
+							 max-width: 58px;
 							.CircularProgressbar{
 								.CircularProgressbar-text{
-									font-size: 22px!important;
+									font-size: 16px!important;
 									font-weight:bold;
 									font-family:$fontFamily ;
 								}
@@ -981,10 +984,6 @@
 			.MuiTouchRipple-root{
 				display: none
 			}
-			&.only-orphan-kr{
-				//border-bottom: 0px;
-				
-			}
 		}
 	}
 	ul.alignment-kr-list{
@@ -993,7 +992,7 @@
 		li{
 			@include flex;
 			justify-content: space-between;
-			padding: 4px 10px;
+			padding: 3px 0.625em;
 			cursor: pointer;
 			background: $backgroundColor9!important;
             border: 1px solid $backgroundColor12;
@@ -1004,15 +1003,14 @@
 			}
 			.alignment-okr-left{
 				width:78%;
-				@include flex;
-				
+				@include flex;				
 				.okr-title{
 					margin-left: 0.625em;
 					margin-bottom: 0;
 					width:100%;
 					.MuiTypography-h4{		
 				        overflow: hidden;
-				        text-overflow: ellipsis;
+				       // text-overflow: ellipsis;
 						font-weight: normal;
 						font-size: $textSize3;			
 					}
@@ -1026,19 +1024,44 @@
 				background: #f8f9fa;
 				border: 1px solid #e1e1e2;
 				box-sizing: border-box;
-				border-radius: 6px;
+				@include border-radius(6px);
 				color: $backgroundColor7;
 				font-weight: $fontWeightBold;
 				padding: 0;
 				margin: 0;
 				text-align: center;
-				height: 1.6875em;
-				line-height: 1.6875em;
+				height: 2em;
+				line-height:2em;
 			  }
 			}
 		}
 	}
-
+    .standalone-krlist{
+	padding: 1em 0.625em 1em;
+    border-top: 1px solid $color10;
+    position: relative;
+    margin-top: 1.28em;
+		 .standalone-head{
+			position: absolute;
+			top: -9px;
+			font-size: 10px;
+			color: $color9Light1;
+			//opacity: 0.5;
+			padding-right: 0.5em;
+			padding-left: 0.5em;
+			left:0.5em;
+			background:$backgroundColor1;
+			
+		 }
+		 ul.alignment-kr-list{
+			 li{
+				 margin-bottom: 0.6em;
+				 &:last-child{
+					 margin-bottom: 0;
+				 }
+			 }
+		 }
+	} 
 }
 
 .alignment-okrlist-hover{

@@ -7,6 +7,7 @@ import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export interface CompactStandaloneCardProps {}
 
@@ -66,16 +67,31 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={okr?.name} arrow>
+								{okr?.name.length > 80 ? (
+									<Tooltip arrow title={okr?.name}>
+										<Typography variant='h4' className='cardTitle'>
+											{okr?.name.substring(0, 80)}...
+										</Typography>
+									</Tooltip>
+								) : (
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
-								</Tooltip>
+								)}
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								<OkrProgressBar
+									parentOkr={[]}
+									okr={okr}
+									type={'krAlignmentMap'}
+									t={t}
+									updateProgress={props.updateProgress}
+									showEditLoader={() => {}}
+									currentUser={currentUser}
+									okrMasterData={props.okrMasterData}
+								/>
 							</Box>
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}

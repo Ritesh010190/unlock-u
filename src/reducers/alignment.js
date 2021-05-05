@@ -16,7 +16,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				alignStatus: 'success',
-				alignResult: action.payload.entity,
+				alignResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_ALIGN_FAILED:
 			return {
