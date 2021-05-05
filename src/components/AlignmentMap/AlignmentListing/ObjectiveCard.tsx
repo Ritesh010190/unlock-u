@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-ui/core';
+import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
@@ -8,14 +8,12 @@ import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 import { getMonthDate } from '../../../config/utils';
-import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { GoalAttributes } from './GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
-import moment from 'moment';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export interface RelaxedCardProps {}
@@ -25,59 +23,25 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		t,
 		currentUser,
 		data,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
 		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
 		goalDetailObject,
 		keyDetailObject,
-		setGoalDetail,
 		setModalProps,
-		updateProgress,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
-
-	const defaultGaolDateError = { error: '', helperText: '', type: '' };
-	const defaultFormError = { error: '', helperText: '', type: '' };
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
-	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
-	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
 
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
-	const [showKr, setShowKr] = useState<Boolean>(false);
-	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [loader, setLoader] = useState<Boolean>(false);
-	const [autoSaveData, setAutoSaveData] = useState<any>(null);
-	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
-
-	const validGoalAttributeForm = (formData: any) => {
-		if (!formData.objectiveName) {
-			setGaolAttrDateError({
-				error: t('objectiveNameError'),
-				helperText: t('objectiveNameError'),
-				type: 'objectiveName',
-			});
-			return false;
-		} else if (formData.objectiveName?.trim() === '') {
-			setGaolAttrDateError({
-				error: t('objectiveNameError'),
-				helperText: t('objectiveNameError'),
-				type: 'objectiveName',
-			});
-			return false;
-		}
-		return true;
-	};
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		setOpenObjectAttribute(false);
@@ -150,7 +114,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						)}
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={OKRFlag} />
+								<img src={OKRFlag} alt={'Okr flag'} />
 							</Box>
 							<Box className='okr-after-edit'>
 								{okr?.name.length > 92 ? (
@@ -230,28 +194,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>
-										<DatePicker
-											currentCycleEndDate={currentCycleEndDate}
-											value={getMonthDate(okr?.dueDate)}
-											handleDateChange={() => {}} //(date: any) => handleDateChange(date, okr)
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(currentCycleEndDate)}
-											//error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={() => {}} //handleKeyboardButtonClick
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={(detail: any) =>
-												handleKREndOfMonthDateSelection(detail.endOfMonthDate)
-											}
-											module='goal'
-										/>
-									</Box>
+									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
 									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>
@@ -342,11 +285,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							t={t}
 							{...props}
 							isGoalAttributeUpdated={isGoalAttributeUpdated}
-							goalAttrDateError={goalAttrDateError}
 							setIsSaveDisabled={setIsSaveDisabled}
 							setGoalsAttribute={setGoalsAttribute}
 							goalsAttribute={goalsAttribute}
-							setGaolAttrDateError={setGaolAttrDateError}
 							loader={loader}
 						/>
 					)}
