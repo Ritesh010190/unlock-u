@@ -2607,21 +2607,32 @@ span.text-name {
 	.teams-data{
 		.tree-view-popover{
 			.disp-none{
-
+                display:none;
 			}
 			.teams-list{
 				ul{
-					padding:0px;
+					padding:1em 0;
 					li{
-						margin-left:25px;
+						.e-text-content{
+							margin-left:25px;
+						}
+						.e-fullrow{
+							display:none;
+						}
 					}
 					li.e-list-item.e-active, li.e-list-item.e-hover{
 						background: #E5F0FF;
-						margin-left:25px;
+						
 					}
 				}
 			}
 		}
+	}
+
+}
+.assignee-data{ 
+	.keyResultAttributeAvatar{
+		padding-left: 0.6em;
 	}
 
 }

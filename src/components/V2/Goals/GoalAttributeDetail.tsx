@@ -145,8 +145,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			const filteredDataset = apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0);
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
-			setTeamDetails(apiRes?.data?.entityList || []);
-			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
