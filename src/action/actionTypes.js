@@ -181,6 +181,9 @@ export const FETCH_ALIGN_SUCCESS = 'FETCH_ALIGN_SUCCESS';
 export const FETCH_ALIGN_FAILED = 'FETCH_ALIGN_FAILED';
 export const RESET_ALIGNMENT = 'RESET_ALIGNMENT';
 export const UPDATE_ALIGNMENT = 'UPDATE_ALIGNMENT';
+export const FETCH_TEAM_ALIGN_PENDING = 'FETCH_TEAM_ALIGN_PENDING';
+export const FETCH_TEAM_ALIGN_SUCCESS = 'FETCH_TEAM_ALIGN_SUCCESS';
+export const FETCH_TEAM_ALIGN_FAILED = 'FETCH_TEAM_ALIGN_FAILED';
 /** ==================== ALIGN End ================================== */
 
 /** ==================== PERSONAL FEEDBACK ================================== */

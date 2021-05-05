@@ -90,10 +90,10 @@ export default class TeamMap extends SampleBase {
 	}
 
 	render() {
-		const { alignResult } = this.props;
+		const { alignTeamResult } = this.props;
 		//const { t } = useTranslation();
 		let alignmentData = [];
-		if (alignResult.length <= 0) {
+		if (alignTeamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -106,9 +106,9 @@ export default class TeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData =
-				alignResult &&
-				alignResult.length > 0 &&
-				alignResult.map((item, i) => {
+				alignTeamResult &&
+				alignTeamResult.length > 0 &&
+				alignTeamResult.map((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
 						item.parent = '';

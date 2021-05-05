@@ -1,17 +1,22 @@
 import { Box } from '@material-ui/core';
-import React, { Fragment, useState } from 'react';
-import { getUserDetails } from '../../../config/utils';
+import React, { Fragment, useEffect, useState } from 'react';
+import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
 import CompactViewPeopleMap from '../CompactViewPeopleMap';
 import { Enums } from '../../../config/enums';
 import TeamMap from '../TeamMap';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const { tabFilter, tabValue, handleDeleteOkr } = props;
 	const userDetail = getUserDetails();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+
+	let { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
@@ -22,6 +27,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
+	};
+
+	useEffect(() => {
+		if (tabValue === 1) {
+			fetchTeamsAlignmentMap();
+		}
+	}, [tabValue]);
+
+	const fetchTeamsAlignmentMap = () => {
+		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props.fetchTeamsAlignmentMap(data);
 	};
 	return (
 		<Fragment>
