@@ -37,7 +37,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab icon={<AllOkrsIcon />} label='All' {...a11yProps(0)} />
-			{/*<Tab icon={<TeamIcon />} label='Team OKRs' {...a11yProps(1)} />*/}
+			{<Tab icon={<TeamIcon />} label='Team OKRs' {...a11yProps(1)} />}
 		</Tabs>
 	);
 };
