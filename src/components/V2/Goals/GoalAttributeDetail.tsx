@@ -145,6 +145,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			const filteredDataset = apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0);
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
+			setTeamDetails(apiRes?.data?.entityList || []);
+			prepareTeamData(apiRes?.data?.entityList || []);
 		}
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
@@ -171,6 +173,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			completeOrgData.forEach((orgData: any) => {
 				if (orgData.id == selectedT.id) {
 					orgData.isChecked = true;
+					orgData.selected = true;
 				}
 			});
 		});
@@ -306,11 +309,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{goalsAttribute.goalTypeId === 1 && (selectedTeams == null || selectedTeams.length === 0) ? (
-												<span className='error-span'>Please select a team</span>
-											) : (
+											{
+												goalsAttribute.goalTypeId === 1  && (selectedTeams == null || selectedTeams.length === 0)
+												?
+													<span className='error-span'>Please select a team</span>
+												:
 												<></>
-											)}
+											}
 										</Box>
 									</Box>
 									/*)*/

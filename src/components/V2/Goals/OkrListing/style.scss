@@ -2603,3 +2603,25 @@ span.text-name {
     font-weight: 400;
     line-height: 1.66;
 }
+.teamPopover{
+	.teams-data{
+		.tree-view-popover{
+			.disp-none{
+
+			}
+			.teams-list{
+				ul{
+					padding:0px;
+					li{
+						margin-left:25px;
+					}
+					li.e-list-item.e-active, li.e-list-item.e-hover{
+						background: #E5F0FF;
+						margin-left:25px;
+					}
+				}
+			}
+		}
+	}
+
+}

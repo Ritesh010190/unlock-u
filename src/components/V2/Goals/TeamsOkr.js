@@ -37,6 +37,10 @@ export default class TeamsOkr extends Component {
 					selIds.push(element.id.toString());
 				});
 				this.setState({ s1: this.props.selectedTeams, selectedTeamIds: selIds });
+				if(this.treeObj) {
+					this.treeObj.selectedNodes = selIds
+					this.treeObj.checkedNodes = selIds
+				}
 			} else {
 				if (this.state.s1.length !== 0) {
 					this.setState({ s1: [], selectedTeamIds: [] });
@@ -75,33 +79,25 @@ export default class TeamsOkr extends Component {
 		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 		} else {
-			let nodeData = this.treeObj.getTreeData(nodeDetails.id);
-			if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'false') {
-				nodeDetails.hasForm = true;
-				nodeData[0].hasForm = true;
-			} else {
-				nodeDetails.hasForm = false;
-				nodeData[0].hasForm = false;
-			}
-			this.treeObj.refreshNode(nodeDetails.id, nodeData);
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' ? false : true);
 			if (nodeDetails.isChecked === 'true') {
-				this.treeObj.uncheckAll([nodeDetails.id]);
+				this.treeObj.uncheckAll();
 			} else {
-				this.treeObj.checkAll([nodeDetails.id]);
+				this.treeObj.checkedNodes = [nodeDetails.id];
 			}
 		}
 	};
 	nodeChecked = (data, isChecked) => {
-		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
-		if (isChecked === true) {
+		//this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
+		this.state.selectedTeamIds = [data.id];
+		/*if (isChecked === true) {
 			this.state.selectedTeamIds.push(data.id);
 		} else {
 			const index = this.state.selectedTeamIds.indexOf(data.id, 0);
 			if (index > -1) {
 				this.state.selectedTeamIds.splice(index, 1);
 			}
-		}
+		}*/
 		if (this.state.selectedTeamIds?.length > 0) {
 			if (this.state.selectedTeamIds.length === this.props.totalCount) {
 				this.checkAll.checked = true;
@@ -117,23 +113,7 @@ export default class TeamsOkr extends Component {
 	};
 
 	nodeTemplate = (data) => {
-		if (data.canHaveForm) {
-			return (
-				<div>
-					<div className='header'>
-						<UserInfo userInfo={data} chartProps={this.props} />
-					</div>
-					{data.hasForm && (
-						<div className='child'>
-							{' '}
-							<PageFormSection data={data} />
-						</div>
-					)}
-				</div>
-			);
-		} else {
-			return <UserInfo userInfo={data} chartProps={this.props} />;
-		}
+		return <UserInfo userInfo={data} chartProps={this.props} />;
 	};
 
 	handleSave = () => {
@@ -244,7 +224,7 @@ export default class TeamsOkr extends Component {
 													ref={(treeview) => {
 														this.treeObj = treeview;
 													}}
-													showCheckBox={true}
+													showCheckBox={false}
 													fields={{
 														dataSource: this.props.treeNodesData,
 														id: 'id',
@@ -253,6 +233,7 @@ export default class TeamsOkr extends Component {
 													}}
 													nodeTemplate={this.nodeTemplate.bind(this)}
 													nodeClicked={this.nodeClicked.bind(this)}
+													allowMultiSelection={false}
 												/>
 											</div>
 
@@ -415,42 +396,6 @@ export default class TeamsOkr extends Component {
 		);
 	}
 }
-
-export const PageFormSection = (props) => {
-	return (
-		<div className='pageForm disp-none'>
-			<Box className='date-settings'>
-				<DatePicker
-					id={'kr-start-date'}
-					name={''}
-					showLabel={false}
-					// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-					// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
-
-					format='MMM d, yyyy'
-					open={true}
-					disableToolbar={false}
-					module='key-attribute'
-				/>
-				<DatePicker
-					id={'kr-due-date'}
-					name={''}
-					showLabel={true}
-					format='MMM d, yyyy'
-					open={true}
-					disableToolbar={false}
-				/>
-			</Box>
-			<Box display='flex'>
-				<TextField className='current-value' label={'Current'} placeholder={'selectedCurrency'} fullWidth />
-				<Box className='matrics-field-seprator' component='span'>
-					{'/'}
-				</Box>
-				<TextField className='target-value' label={'Target'} placeholder={'selectedCurrency'} fullWidth />
-			</Box>
-		</div>
-	);
-};
 
 export const UserInfo = (props) => {
 	let kr = props.userInfo;
