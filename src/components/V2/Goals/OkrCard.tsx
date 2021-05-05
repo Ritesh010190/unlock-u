@@ -19,7 +19,7 @@ import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
@@ -39,6 +39,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		getMyTeamOKRDetails,
 		fetchOkr,
 		openTeamDetails,
+		saveActionType,
+		setSaveActionType,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -69,12 +71,21 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 		getTeamDetails();
 		if (openTeamDetails) {
 			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	// based on saveActionType teamokrdetail reloaded
+	// [todo] add check of type e.g. teams tab / all tab
+	useEffect(() => {
+		const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
+			getMyTeamOKR(teamData);
+		}
+	}, [saveActionType]);
 
 	// useEffect(() => {
 	// 	console.log(props.okrType);
@@ -139,6 +150,9 @@ export const OkrCard: React.FC<any> = (props) => {
 						setTeamsOKRDetails(entity);
 					}
 					props.showLoader(false);
+					if (saveActionType) {
+						setSaveActionType(null);
+					}
 				})
 				.catch((_error: any) => {
 					showApiMsgs('There is no Okr for the particular Team.', 'error');

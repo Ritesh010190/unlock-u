@@ -141,6 +141,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
+	const [saveActionType, setSaveActionType] = useState<any>(null);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -1461,6 +1462,12 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('team');
 		}
 	};
+
+	// based on save action type calling okrTeamDetails api
+	const addObjectiveCallback = (type: any) => {
+		setSaveActionType(type);
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -1692,6 +1699,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
+					hetere kkk
 					{props.okrMasterData && (
 						<CreateObjective
 							{...props}
@@ -1714,6 +1722,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							showApiMsgs={showApiMsgs}
 							isTabChanged={isTabChanged}
 							setIsTabChanged={setIsTabChanged}
+							addObjectiveCallback={addObjectiveCallback}
 						/>
 					)}
 				</Fragment>
@@ -1971,6 +1980,8 @@ export const OkrListing: React.FC<any> = (props) => {
 						showApiMsgs={showApiMsgs}
 						fetchOkr={fetchOkr}
 						openTeamDetails={openTeamDetails}
+						saveActionType={saveActionType}
+						setSaveActionType={setSaveActionType}
 					/>
 				</OkrTabPanel>
 			</Box>
