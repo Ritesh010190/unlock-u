@@ -55,7 +55,7 @@ export default class TeamMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		return <TeamOkrRelaxedCard {...this.props} />;
+		return <TeamOkrRelaxedCard {...this.props} 	data={data}/>;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
