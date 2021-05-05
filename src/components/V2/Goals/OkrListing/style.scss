@@ -2622,3 +2622,36 @@ span.text-name {
     font-weight: 400;
     line-height: 1.66;
 }
+.teamPopover{
+	.teams-data{
+		.tree-view-popover{
+			.disp-none{
+                display:none;
+			}
+			.teams-list{
+				ul{
+					padding:1em 0;
+					li{
+						.e-text-content{
+							margin-left:25px;
+						}
+						.e-fullrow{
+							display:none;
+						}
+					}
+					li.e-list-item.e-active, li.e-list-item.e-hover{
+						background: #E5F0FF;
+						
+					}
+				}
+			}
+		}
+	}
+
+}
+.assignee-data{ 
+	.keyResultAttributeAvatar{
+		padding-left: 0.6em;
+	}
+
+}
