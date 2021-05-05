@@ -138,6 +138,7 @@
 	.main-wrapper{
 		padding-bottom: 0px;
 		max-width: 100%;
+		//min-height: 0;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
@@ -223,8 +224,9 @@
 					.e-tbar-btn-text{
 						text-indent: -9999px;
 						display: block;
-						width: 100%;
+						width: 27px;
 						margin:0;
+						padding: 0px;
 					}
 					div{
 						display: none!important;
@@ -321,7 +323,7 @@
 							}
 						}
 						&:after,&:before{
-							top:80px;
+							top:81px;
 						}
 						
 					}
@@ -349,7 +351,7 @@
 			max-width: 3.625em;
 			.CircularProgressbar{
 				.CircularProgressbar-text{
-					font-size: 20px!important;
+					font-size: 16px!important;
 					font-weight:bold;
 					font-family:$fontFamily ;
 				}
@@ -968,7 +970,7 @@
 							 max-width: 58px;
 							.CircularProgressbar{
 								.CircularProgressbar-text{
-									font-size: 22px!important;
+									font-size: 16px!important;
 									font-weight:bold;
 									font-family:$fontFamily ;
 								}
