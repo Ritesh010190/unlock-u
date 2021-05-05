@@ -171,6 +171,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			completeOrgData.forEach((orgData: any) => {
 				if (orgData.id == selectedT.id) {
 					orgData.isChecked = true;
+					orgData.selected = true;
 				}
 			});
 		});

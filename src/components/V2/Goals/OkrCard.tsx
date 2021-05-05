@@ -19,8 +19,8 @@ import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
@@ -38,6 +38,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		updateNudgeTeams,
 		getMyTeamOKRDetails,
 		fetchOkr,
+		openTeamDetails,
+		saveActionType,
+		setSaveActionType,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -68,9 +71,22 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		getTeamDetails();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
+		getTeamDetails();
+		if (openTeamDetails) {
+			viewSelectedTeamsOkr('', openTeamDetails, '');
+		}
 	}, []);
+
+	// based on saveActionType teamokrdetail reloaded
+	// [todo] add check of type e.g. teams tab / all tab
+	useEffect(() => {
+		const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
+			getMyTeamOKR(teamData);
+		}
+	}, [saveActionType]);
+
 	// useEffect(() => {
 	// 	console.log(props.okrType);
 	// 	if (props.okrType === 'team') {
@@ -134,6 +150,9 @@ export const OkrCard: React.FC<any> = (props) => {
 						setTeamsOKRDetails(entity);
 					}
 					props.showLoader(false);
+					if (saveActionType) {
+						setSaveActionType(null);
+					}
 				})
 				.catch((_error: any) => {
 					showApiMsgs('There is no Okr for the particular Team.', 'error');
@@ -161,14 +180,24 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		if (employeeId !== team?.leaderDetails?.employeeId) {
 			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
+			// setting redirect url for dashboard teamsOkr tab
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: HOME,
+					tabToOpen: 'TEAMSOKR',
+				})
+			);
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
 	};
 	const viewSelectedTeamsOkr = (event: any, selectedTeamDetails: any, teamName: string) => {
-		event.preventDefault();
-		event.stopPropagation();
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 		if (teamName === 'All') {
 			// View All Teams
 			setTeamsOKR(null);

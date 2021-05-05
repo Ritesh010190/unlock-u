@@ -12,6 +12,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
+		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		if (props.prevRoute) {
 			props.history.push(props.prevRoute);
@@ -20,9 +21,6 @@ export const PeopleHeader: React.FC<any> = (props) => {
 			props.history.push(HOME);
 			props.updateRoute(HOME);
 		}
-		setTimeout(() => {
-			removeLocalStorageItem('currentUser');
-		}, 0);
 	};
 	const getStatusName = (code: any, statusName: any) => {
 		return (

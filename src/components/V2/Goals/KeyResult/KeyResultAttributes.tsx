@@ -604,7 +604,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			};
 			updateContributors.push(contData);
 		});
-		console.log(updateContributors);
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
 		updateKeyAttrDetail('contributors', updateContributors);
@@ -773,6 +772,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				});
 			}
 		}
+
 		contributor.forEach((contributor: any) => {
 			if (contributor.isTeamSelected === true) {
 				//selVal.push(contributor.teamId);
@@ -790,6 +790,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}*/
 			}
 		});
+		if (selValParent.length > 0) {
+			data = data.filter((item: any) => item.organisationId == selValParent[0]);
+			setTeamDetails(data);
+		} else if (selValChild.length > 0) {
+			let teamIdToFilter = selValChild[0].split('_')[0];
+			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
+			setTeamDetails(data);
+		}
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -816,7 +824,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
 				expanded: false,
 				startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
-				dueDate: keyAttribute.duetDate ? keyAttribute.dueDate : keyData.dueDate,
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 				currentValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
@@ -875,7 +883,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
-
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -1340,6 +1347,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
 										getCurrencyIcon={getCurrencyIcon}
 										selectedMetricDetail={selectedMetricDetail}
+										keyData={keyData}
 									></TeamsKr>
 
 									{addContributorOpen ? (

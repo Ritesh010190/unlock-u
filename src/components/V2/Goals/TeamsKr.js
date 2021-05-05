@@ -38,8 +38,11 @@ export default class TeamsOkr extends Component {
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if (this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
-			this.setState({ metricId: this.props.keyAttribute.metricId });
+		if (
+			this.props.selectedMetricDetail.selectedMetric.metricId &&
+			this.state.metricId != this.props.selectedMetricDetail.selectedMetric.metricId
+		) {
+			this.setState({ metricId: this.props.selectedMetricDetail.selectedMetric.metricId });
 		}
 		if (this.state.callAgain === true) {
 			this.setState({ callAgain: false });
@@ -108,10 +111,6 @@ export default class TeamsOkr extends Component {
 					nodeDetails.hasForm = false;
 					nodeData[0].hasForm = false;
 					nodeDetails.hasChildren = false;
-					nodeData[0]['dueDate'] = '';
-					nodeData[0]['startDate'] = '';
-					nodeData[0]['currentValue'] = '';
-					nodeData[0]['targetValue'] = '';
 				}
 				this.treeObj.refreshNode(nodeDetails.id, nodeData);
 			}
@@ -121,7 +120,10 @@ export default class TeamsOkr extends Component {
 	checkNumber = (value, oldValue) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
-		if (this.props.keyAttribute.metricId && this.props.keyAttribute.metricId === 2) {
+		if (
+			this.props.selectedMetricDetail.selectedMetric.metricId &&
+			this.props.selectedMetricDetail.selectedMetric.metricId === 2
+		) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
 				return parseFloat(!Boolean(value) ? 0 : value);
@@ -223,10 +225,18 @@ export default class TeamsOkr extends Component {
 	};
 	resetForm = (NodeId) => {
 		let treeData = this.treeObj.getTreeData(NodeId);
-		treeData[0]['dueDate'] = '';
-		treeData[0]['startDate'] = '';
-		treeData[0]['currentValue'] = '';
-		treeData[0]['targetValue'] = '';
+		treeData[0]['dueDate'] = this.props.keyAttribute.dueDate
+			? this.props.keyAttribute.dueDate
+			: this.props.keyData.dueDate;
+		treeData[0]['startDate'] = this.props.keyAttribute.startDate
+			? this.props.keyAttribute.startDate
+			: this.props.keyData.startDate;
+		treeData[0]['currentValue'] = this.props.keyAttribute.startValue
+			? this.props.keyAttribute.startValue
+			: this.props.keyData.startValue;
+		treeData[0]['targetValue'] = this.props.keyAttribute.targetValue
+			? this.props.keyAttribute.targetValue
+			: this.props.keyData.targetValue;
 		delete treeData[0]['invalid'];
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
@@ -279,12 +289,14 @@ export default class TeamsOkr extends Component {
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
 					let parentID = treeData[0].parentID;
 					if (treeData[0].parentID && parentTreeData[parentID]) {
-						treeData[0]['dueDate'] = parentTreeData[parentID]['dueDate'];
-						treeData[0]['startDate'] = parentTreeData[parentID]['startDate'];
-						if (parentTreeData[parentID]['currentValue']) {
+						treeData[0]['dueDate'] =
+							treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : parentTreeData[parentID]['dueDate'];
+						treeData[0]['startDate'] =
+							treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : parentTreeData[parentID]['startDate'];
+						if (parentTreeData[parentID]['currentValue'] && !treeData[0]['currentValue']) {
 							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
 						}
-						if (parentTreeData[parentID]['targetValue']) {
+						if (parentTreeData[parentID]['targetValue'] && !treeData[0]['targetValue']) {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
 						}
 					}
@@ -318,7 +330,13 @@ export default class TeamsOkr extends Component {
 					this.state.nextClicked === false ? (
 						<Box>
 							{this.props.open ? (
-								<Box className='contributor-details-popover'>
+								<Box
+									className={
+										this.props.keyAttribute && !this.props.keyAttribute.goalKeyId
+											? 'contributor-details-popover createdPopover'
+											: 'contributor-details-popover'
+									}
+								>
 									<ClickAwayListener onClickAway={this.handleClose}>
 										<Box className='contributors contibutor-score teams-data'>
 											<Box className='tree-view-popover contributor-details-popover'>
@@ -459,7 +477,7 @@ export const PageFormSection = (props) => {
 						avatarGroupClassName='contributor-user-avatar'
 					/>
 				) : (
-					''
+					<span className='avatar-box'></span>
 				)}
 
 				<span className='disp-flex reset' onClick={resetForm}>
@@ -468,7 +486,9 @@ export const PageFormSection = (props) => {
 			</Box>
 
 			<div className='assign-target-title disp-flex'>
-				{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+				{props.selectedMetricDetail.selectedMetric.metricId &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -507,13 +527,15 @@ export const PageFormSection = (props) => {
 					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 				/>
 			</Box>
-			{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+			{props.selectedMetricDetail.selectedMetric.metricId &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField
 							className='current-value'
 							label={'Current'}
-							placeholder={props.keyAttribute.metricId === 2 ? '0.00' : '0'}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
 							defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
 							fullWidth
 							onChange={(e) => {
@@ -550,7 +572,7 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='target-value'
 							label={'Target'}
-							placeholder={props.keyAttribute.metricId === 2 ? '0.00' : '0'}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
 							defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
 							fullWidth
 							onChange={(e) => {

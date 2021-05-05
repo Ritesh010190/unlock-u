@@ -12,7 +12,7 @@ import { TeamsOkrList } from './TeamsOkrList';
 import '../Dashboard/style.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { setLocalStorageItem } from '../../../services/StorageService';
-import { USER_VIEW } from '../../../config/app-url';
+import { USER_VIEW, HOME } from '../../../config/app-url';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -73,6 +73,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		if (employeeId !== teamsOKR?.leaderDetails?.employeeId) {
 			setLocalStorageItem('currentUser', JSON.stringify(teamsOKR?.leaderDetails || userDetail));
+			// setting redirect url for dashboard teamsOkr tab
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: HOME,
+					tabToOpen: 'TEAMSOKR',
+					teamDetails: true,
+				})
+			);
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
