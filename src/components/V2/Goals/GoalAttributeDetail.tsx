@@ -142,8 +142,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamsLoading(false);
-			setTeamDetails(apiRes?.data?.entityList || []);
-			prepareTeamData(apiRes?.data?.entityList || []);
+			const filteredDataset = apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0);
+			setTeamDetails(filteredDataset || []);
+			prepareTeamData(filteredDataset || []);
 		}
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
@@ -302,6 +303,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														)
 													)}
 												</ButtonGroup>
+											) : (
+												<></>
+											)}
+											{goalsAttribute.goalTypeId === 1 && (selectedTeams == null || selectedTeams.length === 0) ? (
+												<span className='error-span'>Please select a team</span>
 											) : (
 												<></>
 											)}
