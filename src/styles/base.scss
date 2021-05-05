@@ -2045,6 +2045,9 @@ body {
 	border-radius: 0.375em;
 	min-width: 440px;
 	z-index: 99999;
+	&.createdPopover{
+		margin-top: -2.8em;
+	}
 	&.teamPopover{
 		min-width: 636px;
 		margin-top: -20px;
