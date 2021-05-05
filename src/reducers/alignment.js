@@ -3,6 +3,7 @@ import * as actionTypes from './../action/actionTypes';
 const INITIAL_STATE = {
 	alignResult: [],
 	alignStatus: '',
+	alignTeamResult: [],
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
@@ -32,7 +33,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				alignStatus: 'success',
-				alignResult: action.payload.entityList,
+				alignTeamResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_TEAM_ALIGN_FAILED:
 			return {
