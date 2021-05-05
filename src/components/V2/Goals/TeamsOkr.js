@@ -37,9 +37,9 @@ export default class TeamsOkr extends Component {
 					selIds.push(element.id.toString());
 				});
 				this.setState({ s1: this.props.selectedTeams, selectedTeamIds: selIds });
-				if(this.treeObj) {
-					this.treeObj.selectedNodes = selIds
-					this.treeObj.checkedNodes = selIds
+				if (this.treeObj) {
+					this.treeObj.selectedNodes = selIds;
+					this.treeObj.checkedNodes = selIds;
 				}
 			} else {
 				if (this.state.s1.length !== 0) {

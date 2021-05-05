@@ -309,13 +309,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{
-												goalsAttribute.goalTypeId === 1  && (selectedTeams == null || selectedTeams.length === 0)
-												?
-													<span className='error-span'>Please select a team</span>
-												:
+											{goalsAttribute.goalTypeId === 1 && (selectedTeams == null || selectedTeams.length === 0) ? (
+												<span className='error-span'>Please select a team</span>
+											) : (
 												<></>
-											}
+											)}
 										</Box>
 									</Box>
 									/*)*/
