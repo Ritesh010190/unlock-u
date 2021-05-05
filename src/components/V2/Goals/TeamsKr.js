@@ -318,7 +318,13 @@ export default class TeamsOkr extends Component {
 					this.state.nextClicked === false ? (
 						<Box>
 							{this.props.open ? (
-								<Box className={this.props.keyAttribute && !this.props.keyAttribute.goalKeyId ? 'contributor-details-popover createdPopover' : 'contributor-details-popover'}>
+								<Box
+									className={
+										this.props.keyAttribute && !this.props.keyAttribute.goalKeyId
+											? 'contributor-details-popover createdPopover'
+											: 'contributor-details-popover'
+									}
+								>
 									<ClickAwayListener onClickAway={this.handleClose}>
 										<Box className='contributors contibutor-score teams-data'>
 											<Box className='tree-view-popover contributor-details-popover'>
