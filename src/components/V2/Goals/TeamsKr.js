@@ -38,7 +38,10 @@ export default class TeamsOkr extends Component {
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if (this.props.selectedMetricDetail.selectedMetric.metricId && this.state.metricId != this.props.selectedMetricDetail.selectedMetric.metricId) {
+		if (
+			this.props.selectedMetricDetail.selectedMetric.metricId &&
+			this.state.metricId != this.props.selectedMetricDetail.selectedMetric.metricId
+		) {
 			this.setState({ metricId: this.props.selectedMetricDetail.selectedMetric.metricId });
 		}
 		if (this.state.callAgain === true) {
@@ -117,7 +120,10 @@ export default class TeamsOkr extends Component {
 	checkNumber = (value, oldValue) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
-		if (this.props.selectedMetricDetail.selectedMetric.metricId && this.props.selectedMetricDetail.selectedMetric.metricId === 2) {
+		if (
+			this.props.selectedMetricDetail.selectedMetric.metricId &&
+			this.props.selectedMetricDetail.selectedMetric.metricId === 2
+		) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
 				return parseFloat(!Boolean(value) ? 0 : value);
@@ -219,10 +225,18 @@ export default class TeamsOkr extends Component {
 	};
 	resetForm = (NodeId) => {
 		let treeData = this.treeObj.getTreeData(NodeId);
-		treeData[0]['dueDate'] = this.props.keyAttribute.dueDate ? this.props.keyAttribute.dueDate : this.props.keyData.dueDate;
-		treeData[0]['startDate'] = this.props.keyAttribute.startDate ? this.props.keyAttribute.startDate : this.props.keyData.startDate;
-		treeData[0]['currentValue'] = this.props.keyAttribute.startValue ? this.props.keyAttribute.startValue : this.props.keyData.startValue;
-		treeData[0]['targetValue'] = this.props.keyAttribute.targetValue ? this.props.keyAttribute.targetValue : this.props.keyData.targetValue;
+		treeData[0]['dueDate'] = this.props.keyAttribute.dueDate
+			? this.props.keyAttribute.dueDate
+			: this.props.keyData.dueDate;
+		treeData[0]['startDate'] = this.props.keyAttribute.startDate
+			? this.props.keyAttribute.startDate
+			: this.props.keyData.startDate;
+		treeData[0]['currentValue'] = this.props.keyAttribute.startValue
+			? this.props.keyAttribute.startValue
+			: this.props.keyData.startValue;
+		treeData[0]['targetValue'] = this.props.keyAttribute.targetValue
+			? this.props.keyAttribute.targetValue
+			: this.props.keyData.targetValue;
 		delete treeData[0]['invalid'];
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
@@ -275,8 +289,10 @@ export default class TeamsOkr extends Component {
 				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
 					let parentID = treeData[0].parentID;
 					if (treeData[0].parentID && parentTreeData[parentID]) {
-						treeData[0]['dueDate'] = treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : parentTreeData[parentID]['dueDate'];
-						treeData[0]['startDate'] = treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : parentTreeData[parentID]['startDate'];
+						treeData[0]['dueDate'] =
+							treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : parentTreeData[parentID]['dueDate'];
+						treeData[0]['startDate'] =
+							treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : parentTreeData[parentID]['startDate'];
 						if (parentTreeData[parentID]['currentValue'] && !treeData[0]['currentValue']) {
 							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
 						}
@@ -458,13 +474,15 @@ export const PageFormSection = (props) => {
 					<span className='avatar-box'></span>
 				)}
 
-				<span className='disp-flex reset' onClick={resetForm}> 
+				<span className='disp-flex reset' onClick={resetForm}>
 					Reset
 				</span>
 			</Box>
 
 			<div className='assign-target-title disp-flex'>
-				{props.selectedMetricDetail.selectedMetric.metricId && props.selectedMetricDetail.selectedMetric.metricId !== 5 && props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+				{props.selectedMetricDetail.selectedMetric.metricId &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -503,7 +521,9 @@ export const PageFormSection = (props) => {
 					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 				/>
 			</Box>
-			{props.selectedMetricDetail.selectedMetric.metricId && props.selectedMetricDetail.selectedMetric.metricId !== 5 && props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+			{props.selectedMetricDetail.selectedMetric.metricId &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField

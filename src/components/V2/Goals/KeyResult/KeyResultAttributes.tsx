@@ -772,7 +772,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				});
 			}
 		}
-	
+
 		contributor.forEach((contributor: any) => {
 			if (contributor.isTeamSelected === true) {
 				//selVal.push(contributor.teamId);
@@ -790,10 +790,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}*/
 			}
 		});
-		if(selValParent.length > 0){
+		if (selValParent.length > 0) {
 			data = data.filter((item: any) => item.organisationId == selValParent[0]);
 			setTeamDetails(data);
-		}else if(selValChild.length > 0){
+		} else if (selValChild.length > 0) {
 			let teamIdToFilter = selValChild[0].split('_')[0];
 			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
 			setTeamDetails(data);
