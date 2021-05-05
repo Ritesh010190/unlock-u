@@ -40,6 +40,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		showApiMsgs,
 		isTabChanged,
 		setIsTabChanged,
+		addObjectiveCallback,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
@@ -591,6 +592,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					...goalDetailObject,
 					myGoalsDetails: [{ ...keyDetailObject }],
 				});
+				addObjectiveCallback(type);
 			} else {
 				if (response !== 'error' && response?.goalObjectiveId) {
 					setAutoSaveData(response ? response : {});
