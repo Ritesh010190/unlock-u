@@ -6,6 +6,7 @@ import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
 import CompactViewPeopleMap from '../CompactViewPeopleMap';
 import { Enums } from '../../../config/enums';
+import TeamMap from '../TeamMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const { tabFilter, tabValue, handleDeleteOkr } = props;
@@ -26,31 +27,59 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		<Fragment>
 			<Box className='tabpanel-inner'>
 				{tabFilter === 'relaxed' ? (
-					<Box className='relaxed-tab'>
-						<RelaxedMap
-							{...props}
-							userDetail={userDetail}
-							tabValue={tabValue}
-							tabFilter={tabFilter}
-							handleDeleteOkr={handleDeleteOkr}
-							setOpenDrawer={props.setOpenDrawer}
-							setModalProps={props.setModalProps}
-							updateProgress={updateProgress}
-							showEditLoader={showEditLoader}
-						/>
-					</Box>
+					<Fragment>
+						{tabValue === 0 ? (
+							<Box className='relaxed-tab'>
+								<RelaxedMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								/>
+							</Box>
+						) : tabValue === 1 ? (
+							<Box className='team-relaxed-tab'>
+								<TeamMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Fragment>
 				) : tabFilter === 'compact' ? (
-					<Box className='compact-tab'>
-						<CompactViewOKRMap
-							{...props}
-							userDetail={userDetail}
-							tabValue={tabValue}
-							tabFilter={tabFilter}
-							handleDeleteOkr={handleDeleteOkr}
-							updateProgress={updateProgress}
-							showEditLoader={showEditLoader}
-						/>
-					</Box>
+					<Fragment>
+						{tabValue === 0 ? (
+							<Box className='compact-tab'>
+								<CompactViewOKRMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								/>
+							</Box>
+						) : tabValue === 1 ? (
+							<Box className='compact-tab'> team compact tab</Box>
+						) : (
+							<></>
+						)}
+					</Fragment>
 				) : tabFilter === 'ultracompact' ? (
 					<Box className='ultraCompact-tab'>Ultra Compact</Box>
 				) : tabFilter === 'peoplerelaxed' ? (
