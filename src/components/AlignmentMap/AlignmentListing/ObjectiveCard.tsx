@@ -138,13 +138,16 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
-						<IconButton className='connect-icon connect-icon-arrow'>
-							<RightArrowIcon />
-						</IconButton>
-
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
+						{okr?.parent !== '' && (
+							<IconButton className='connect-icon connect-icon-arrow'>
+								<RightArrowIcon />
+							</IconButton>
+						)}
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
 								<img src={OKRFlag} />
@@ -263,9 +266,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>
-								<IconButton className='connect-icon connect-icon-link'>
-									<LinkIcon />
-								</IconButton>
+								{okr?.parent !== '' && (
+									<IconButton className='connect-icon connect-icon-link'>
+										<LinkIcon />
+									</IconButton>
+								)}
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
 									{kr?.krName.length > 40 ? (
