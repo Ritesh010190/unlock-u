@@ -401,6 +401,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setFeedback={setFeedback}
 					userDetail={userDetail}
 					currentUser={currentUser}
+					alignmentMap={alignmentMap}
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}

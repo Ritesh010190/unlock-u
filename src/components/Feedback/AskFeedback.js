@@ -20,7 +20,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
-import { createUUID, getTime, getUserName } from '../../config/utils';
+import { createUUID, getTime, getUserDetails, getUserName } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
 
@@ -48,13 +48,7 @@ export default function AskFeedback(props) {
 	};
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const keysDetail = keyDetails
-		? keyDetails
-		: myGoalsDetails
-		? myGoalsDetails
-		: okrViewKeyResults
-		? okrViewKeyResults
-		: [];
+	const keysDetail = keyDetails || myGoalsDetails || okrViewKeyResults || [];
 
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
@@ -137,7 +131,7 @@ export default function AskFeedback(props) {
 
 	const feedbackRequest = (e) => {
 		const feedbackOnTypeId = type === 'okr' ? REQUEST_TYPE_OKR : REQUEST_TYPE_KR;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		const userDetail = getUserDetails();
 		if (userDetail) {
 			if (isAskFeedback) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
@@ -204,6 +198,34 @@ export default function AskFeedback(props) {
 					status: 3,
 				};
 				props.giveFeedback(giveFeedback);
+			} else if (props.alignmentMap) {
+				let feedTypeId = feedbackOnTypeId;
+				let feedbackOnId = 0;
+				if (type === 'okr' && props.alignmentMap && objective.objectiveType) {
+					feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+				} else if ((type === 'okr' || objective.feedbackOnTypeId === 1) && objective.assignmentTypeId) {
+					feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+				} else {
+					feedbackOnId = getSelectedKR();
+				}
+				let raisedForId = objective.employeeId || 0;
+
+				if (keyDetails) {
+					feedTypeId = objective.feedbackOnTypeId;
+					feedbackOnId = objective.feedbackOnId;
+					raisedForId = notificationBy;
+				}
+				const giveFeedback = {
+					feedbackDetailId: 0,
+					raisedTypeId: 1,
+					raisedForId,
+					feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
+					feedbackOnTypeId: feedTypeId,
+					feedbackOnId,
+					sharedRemark: formData.message,
+					status: 3,
+				};
+				props.giveFeedback(giveFeedback);
 			}
 			// eslint-disable-next-line no-restricted-globals
 		}
@@ -253,28 +275,7 @@ export default function AskFeedback(props) {
 			}
 		}, 100);
 	}, []);
-	/* ---- Not in Use --- Commented code 
-	const givenByDetail = (feedback) => {
-		return (
-			<ListItem alignItems='flex-start'>
-				<ListItemAvatar>
-					{feedback.imagePath ? <Avatar src={feedback.imagePath} /> : <Avatar>{getUserName(feedback)}</Avatar>}
-				</ListItemAvatar>
-				<ListItemText
-					primary={`${feedback.firstName} ${feedback.lastName}`}
-					secondary={
-						<Fragment>
-							<Typography component='small' variant='body2'>
-								{getTime(feedback.createdOn)}
-							</Typography>
-							<Typography component='span'>{feedback.feedbackDetail}</Typography>
-						</Fragment>
-					}
-				/>
-			</ListItem>
-		);
-	};
-	*/
+
 	return (
 		<Fragment>
 			<div className='okr-drawer-area' onClick={handleEvent}>

@@ -26,7 +26,10 @@ export default function ViewFeedback(props) {
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, objId } = props;
-	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
+	const { objectiveName, myGoalsDetails, keyDetails, okrViewKeyResults } = objective || {
+		objectiveName: '',
+		myGoalsDetails: [],
+	};
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
@@ -39,11 +42,10 @@ export default function ViewFeedback(props) {
 		submit: false,
 	});
 
-	const keyDetails = objective.keyDetails || objective.okrViewKeyResults;
 	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId;
 
-	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
+	const keysDetail = keyDetails || myGoalsDetails || okrViewKeyResults || [];
 
 	const setMessageValue = (event) => {
 		props.setFormDataUpdated(true);
