@@ -150,8 +150,8 @@ export default class RelaxedMap extends SampleBase {
 		}
 
 		const dataResult =
-			alignResult.okrViewResponses &&
-			alignResult.okrViewResponses.map((item, i) => {
+			alignResult &&
+			alignResult.map((item, i) => {
 				item.index = i + 1;
 				return item;
 			});

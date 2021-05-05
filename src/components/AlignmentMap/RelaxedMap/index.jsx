@@ -131,8 +131,8 @@ export default class RelaxedMap extends SampleBase {
 		} else {
 			alignmentData =
 				alignResult &&
-				alignResult.okrViewResponses.length > 0 &&
-				alignResult.okrViewResponses.map((item, i) => {
+				alignResult.length > 0 &&
+				alignResult.map((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
 						item.parent = '';
