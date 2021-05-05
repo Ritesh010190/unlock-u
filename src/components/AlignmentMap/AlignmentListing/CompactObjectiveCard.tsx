@@ -16,12 +16,16 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
-						<IconButton className='connect-icon connect-icon-arrow'>
-							<RightArrowIcon />
-						</IconButton>
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
+						{okr?.parent !== '' && (
+							<IconButton className='connect-icon connect-icon-arrow'>
+								<RightArrowIcon />
+							</IconButton>
+						)}
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>

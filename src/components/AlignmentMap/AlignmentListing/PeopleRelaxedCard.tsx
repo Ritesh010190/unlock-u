@@ -32,19 +32,31 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 	const handleChange = (panel: any) => (event: any, newExpanded: any) => {
 		setExpanded(newExpanded ? panel : false);
 	};
-
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-relax-view'>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
-						<IconButton className='connect-icon connect-icon-arrow'>
-							<RightArrowIcon />
-						</IconButton>
-
+						{data?.data.isContributorExist === true && data?.data.isParent === false && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
+						{data?.data.isContributorExist === false && data?.data.isParent === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
+						{data?.data.isSourceExist === true && data?.data.isParent === true && (
+							<IconButton className='connect-icon connect-icon-arrow'>
+								<RightArrowIcon />
+							</IconButton>
+						)}
+						{data?.data.isSourceExist === false && data?.data.isParent === false && (
+							<IconButton className='connect-icon connect-icon-arrow'>
+								<RightArrowIcon />
+							</IconButton>
+						)}
 						<Box className='people-header-col1'>
 							<UserAvatarGroup
 								avatarClassName=''

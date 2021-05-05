@@ -53,15 +53,16 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-
 	return (
 		<React.Fragment>
 			<Box className='alignment-card orphan-card'>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
 						</IconButton>

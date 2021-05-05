@@ -56,9 +56,11 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card compact-view compact-view-orphan'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
 						</IconButton>
