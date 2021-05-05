@@ -49,6 +49,7 @@ import TeamsKr from '../../../V2/Goals/TeamsKr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
+		currentUser,
 		open,
 		durationCycleDetail,
 		handleDrawerClose,
@@ -584,6 +585,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				assignmentTypeId: 2,
 				objectiveName: contributorDetail.objectiveName,
 				fullName: selectedTeam.fullName,
+				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				score: 0,
 				startDate: selectedTeam.startDate,
@@ -656,6 +658,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setSelectedContributorDetails({ ...contributor });
 				setIsListEnabled((prev) => !prev);
 				setShowTeamsOkr(true);
+				setTreeNodesData(null);
 				callTreeNodes();
 			}
 		}
@@ -742,7 +745,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				prepareTeamData(apiRes?.data?.entityList || []);
 			}
 		} else {
-			setTreeNodesData(completeOrgData);
+			prepareTeamData(teamDetails);
 			setTeamsLoading(false);
 		}
 	};
@@ -761,21 +764,30 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else if (contributorDetails && contributorDetails.length > 0) {
 			contributor = contributorDetails;
 		}
+		if (contributor.length === 0) {
+			if (keyAttribute.teamId) {
+				selValParent.push(keyAttribute.teamId);
+			} else if (objectiveDetail && objectiveDetail.teamOkrRequests && objectiveDetail.teamOkrRequests.length > 0) {
+				objectiveDetail.teamOkrRequests.forEach((data: any) => {
+					selValParent.push(data.id ? data.id : data.teamId);
+				});
+			}
+		}
 		contributor.forEach((contributor: any) => {
 			if (contributor.isTeamSelected === true) {
-				selVal.push(contributor.teamId);
+				//selVal.push(contributor.teamId);
 				selValParent.push(contributor.teamId);
-				nodesData[contributor.teamId] = contributor;
+				//nodesData[contributor.teamId] = contributor;
 			} else {
 				selVal.push(contributor.teamId + '_' + contributor.employeeId);
 				selValChild.push(contributor.teamId + '_' + contributor.employeeId);
 				nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
-				if (parentCounter[contributor.teamId]) {
+				/*if (parentCounter[contributor.teamId]) {
 					parentCounter[contributor.teamId]++;
 				} else {
 					nodesData[contributor.teamId] = contributor;
 					parentCounter[contributor.teamId] = 1;
-				}
+				}*/
 			}
 		});
 		data.forEach((orgData: any) => {
@@ -805,6 +817,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 				dueDate: keyAttribute.duetDate ? keyAttribute.dueDate : keyData.dueDate,
+				currentValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -853,6 +867,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						startDate: nodesData[childKey]['startDate'],
 						targetValue: nodesData[childKey]['targetValue'],
 					});
+					teamObj.expanded = true;
 				}
 				childrenData.push(childObj);
 				tCount++;
@@ -1149,6 +1164,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
+								{selectedMetricDetail?.selectedMetric &&
+								(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
+									selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
+									<Box className='msg'>{t('trackingProgress')}</Box>
+								) : (
+									<></>
+								)}
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
@@ -1255,7 +1277,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}
 								>
 									<Box className='assign-contributor-label'>
-										<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										<Box display='flex' alignItems='center'>
+											{!currentUser ? (
+												<OKRButton
+													className='add-btn2'
+													icon={<AddIconSvg />}
+													color='primary'
+													handleClick={onHandleAddUserClick}
+													disabled={false}
+												/>
+											) : (
+												<></>
+											)}
+											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 && (
 												<OKRButton
@@ -1269,14 +1304,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 
-									<UserAvatarGroup
-										contributorDetails={contributorDetails}
-										handleAddUserClick={onHandleAddUserClick}
-										addButtonClassName='add-btn'
-										avatarClassName=''
-										isButtonVisible={true}
-										isButtonDisable={hideDefaultButton || isButtonDisable}
-									/>
+									<Box className='keyResultAttributeAvatar'>
+										{contributorDetails && contributorDetails.length ? (
+											<UserAvatarGroup
+												contributorDetails={contributorDetails}
+												handleAddUserClick={onHandleAddUserClick}
+												addButtonClassName='add-btn'
+												avatarClassName=''
+												isButtonVisible={false}
+												isButtonDisable={hideDefaultButton || isButtonDisable}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
 
 									<TeamsKr
 										{...props}

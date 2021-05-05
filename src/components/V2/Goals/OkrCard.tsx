@@ -173,6 +173,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			// View All Teams
 			setTeamsOKR(null);
 			localStorage.removeItem('teamId');
+			getTeamDetails();
 		} else {
 			// viewTeams OKR
 			getMyTeamOKR(selectedTeamDetails);
