@@ -1990,9 +1990,12 @@
 	.search-btn {
 		input{
 			width:100%;
+			height: 54px;
 		}
 		.search-icon {
-			height: 48px !important;
+			height: 54px !important;
+			padding: 0 20px;
+			width: auto;
 		}
 		.search-area .Mui-focused{
 			height: 48px;
