@@ -190,8 +190,8 @@ export default class TeamsOkr extends Component {
 			}
 			if (
 				treeData[0]['targetValue'] &&
-				treeData[0]['currentValue'] &&
-				treeData[0]['targetValue'] == treeData[0]['currentValue']
+				treeData[0]['startValue'] &&
+				treeData[0]['targetValue'] == treeData[0]['startValue']
 			) {
 				if (treeData[0]['invalid']) {
 					treeData[0]['invalid']['targetValue'] = 'Current and Target value is same';
@@ -200,8 +200,8 @@ export default class TeamsOkr extends Component {
 				}
 			} else if (
 				treeData[0]['targetValue'] &&
-				treeData[0]['currentValue'] &&
-				treeData[0]['targetValue'] != treeData[0]['currentValue'] &&
+				treeData[0]['startValue'] &&
+				treeData[0]['targetValue'] != treeData[0]['startValue'] &&
 				treeData[0]['invalid']
 			) {
 				delete treeData[0]['invalid']['targetValue'];
@@ -231,7 +231,7 @@ export default class TeamsOkr extends Component {
 		treeData[0]['startDate'] = this.props.keyAttribute.startDate
 			? this.props.keyAttribute.startDate
 			: this.props.keyData.startDate;
-		treeData[0]['currentValue'] = this.props.keyAttribute.startValue
+		treeData[0]['startValue'] = this.props.keyAttribute.startValue
 			? this.props.keyAttribute.startValue
 			: this.props.keyData.startValue;
 		treeData[0]['targetValue'] = this.props.keyAttribute.targetValue
@@ -293,8 +293,8 @@ export default class TeamsOkr extends Component {
 							treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : parentTreeData[parentID]['dueDate'];
 						treeData[0]['startDate'] =
 							treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : parentTreeData[parentID]['startDate'];
-						if (parentTreeData[parentID]['currentValue'] && !treeData[0]['currentValue']) {
-							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
+						if (parentTreeData[parentID]['startValue'] && !treeData[0]['startValue']) {
+							treeData[0]['startValue'] = parentTreeData[parentID]['startValue'];
 						}
 						if (parentTreeData[parentID]['targetValue'] && !treeData[0]['targetValue']) {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
@@ -536,10 +536,10 @@ export const PageFormSection = (props) => {
 							className='current-value'
 							label={'Current'}
 							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
+							defaultValue={props.data['startValue'] ? props.data['startValue'] : ''}
 							fullWidth
 							onChange={(e) => {
-								valueChanged(e.target.value, 'currentValue', 'text');
+								valueChanged(e.target.value, 'startValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
@@ -559,11 +559,9 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
-							error={props.data['invalid'] && props.data['invalid']['currentValue'] ? true : false}
+							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
 							helperText={
-								props.data['invalid'] && props.data['invalid']['currentValue']
-									? props.data['invalid']['currentValue']
-									: ''
+								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
 							}
 						/>
 						<Box className='matrics-field-seprator' component='span'>
