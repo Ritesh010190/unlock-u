@@ -272,23 +272,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const isGoalAttributeUpdated = () => {
-		return objectiveDetail &&
-			!isSaveDisabled &&
-			((goalsAttribute.objectiveDescription &&
-				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
-				objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
-				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
-				objectiveDetail.goalTypeId !== 1 ||
-				(objectiveDetail.goalTypeId === 1 &&
-					objectiveDetail.teamOkrRequests.length === 0 &&
-					objectiveDetail.teamOkrRequests.length !== 0 &&
-					objectiveDetail.teamOkrRequests !== goalsAttribute?.teamOkrRequests) ||
-				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
-				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
-			? false
-			: isSaveDisabled
-			? true
-			: true;
+		let isUpdateed = ((goalsAttribute.objectiveDescription &&
+			objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
+			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
+			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate);
+		if (goalsAttribute.goalTypeId && objectiveDetail.goalTypeId !== goalsAttribute?.goalTypeId) {
+			isUpdateed = goalsAttribute.goalTypeId !== 1  || 
+									(
+										goalsAttribute.teamOkrRequests !== undefined &&
+										goalsAttribute.teamOkrRequests !== null &&  
+										goalsAttribute.teamOkrRequests.length !== 0 && 
+										objectiveDetail.teamOkrRequests !== goalsAttribute.teamOkrRequests
+									);
+		}
+		return !isUpdateed;
 	};
 
 	const validGoalAttributeForm = (formData: any) => {
