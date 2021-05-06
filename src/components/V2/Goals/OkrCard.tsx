@@ -55,6 +55,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
+	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -76,6 +77,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (openTeamDetails) {
 			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
+		setShowNudgeBar(true);
 	}, []);
 
 	// based on saveActionType teamokrdetail reloaded
@@ -122,6 +124,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					setTeamDetails([]);
 				}
 				props.showLoader(false);
+				setShowNudgeBar(true);
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team OKR for the particular user.', 'error');
@@ -149,6 +152,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						}
 						setTeamsOKRDetails(entity);
 					}
+					setShowNudgeBar(true);
 					props.showLoader(false);
 					if (saveActionType) {
 						setSaveActionType(null);
@@ -274,12 +278,22 @@ export const OkrCard: React.FC<any> = (props) => {
 		});
 	};
 	const getAttentionTeamsCount = () => {
-		const filterData =
-			teamDetails && teamDetails?.length > 0
-				? teamDetails.filter(
-						(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
-				  )
-				: 0;
+		let filterData = [];
+		if (teamsOKR && teamsOKRDetails) {
+			filterData =
+				teamsOKRDetails.myGoalOkrResponses && teamsOKRDetails.myGoalOkrResponses.length > 0
+					? teamsOKRDetails.myGoalOkrResponses.filter(
+							(item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO
+					  )
+					: 0;
+		} else {
+			filterData =
+				teamDetails && teamDetails?.length > 0
+					? teamDetails.filter(
+							(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
+					  )
+					: 0;
+		}
 		return (filterData && filterData.length) || 0;
 	};
 
@@ -361,25 +375,30 @@ export const OkrCard: React.FC<any> = (props) => {
 						</Fragment>
 					)}
 				</Box>
-				<Box className='nudge-message-box'>
-					{teamsOKR && teamsOKR.teamScore < 1 ? (
-						<Box className='nudge-bar'>
-							<Typography variant='body2'>
-								{`No progress in last 7 days. Take the next few mins to update progress.`}
-							</Typography>
-						</Box>
-					) : (
-						teamDetails &&
-						teamDetails?.length > 0 && (
+				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
+					<Box className='nudge-message-box'>
+						{teamsOKR && teamsOKR.teamScore < 1 ? (
 							<Box className='nudge-bar'>
 								<Typography variant='body2'>
-									{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
+									{`No progress in last 7 days. Take the next few mins to update progress.`}
 								</Typography>
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
 							</Box>
-						)
-					)}
-				</Box>
+						) : (
+							teamDetails &&
+							teamDetails?.length > 0 && (
+								<Box className='nudge-bar'>
+									<Typography variant='body2'>
+										{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
+									</Typography>
+									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
+								</Box>
+							)
+						)}
+					</Box>
+				) : (
+					''
+				)}
 			</Box>
 			{teamsOKR ? (
 				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses ? (
