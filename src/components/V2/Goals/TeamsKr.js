@@ -561,9 +561,7 @@ export const PageFormSection = (props) => {
 							}}
 							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
 							helperText={
-								props.data['invalid'] && props.data['invalid']['startValue']
-									? props.data['invalid']['startValue']
-									: ''
+								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
 							}
 						/>
 						<Box className='matrics-field-seprator' component='span'>

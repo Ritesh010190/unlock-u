@@ -272,18 +272,18 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const isGoalAttributeUpdated = () => {
-		let isUpdateed = ((goalsAttribute.objectiveDescription &&
-			objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
+		let isUpdateed =
+			(goalsAttribute.objectiveDescription &&
+				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
 			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
-			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate);
+			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate;
 		if (goalsAttribute.goalTypeId && objectiveDetail.goalTypeId !== goalsAttribute?.goalTypeId) {
-			isUpdateed = goalsAttribute.goalTypeId !== 1  || 
-									(
-										goalsAttribute.teamOkrRequests !== undefined &&
-										goalsAttribute.teamOkrRequests !== null &&  
-										goalsAttribute.teamOkrRequests.length !== 0 && 
-										objectiveDetail.teamOkrRequests !== goalsAttribute.teamOkrRequests
-									);
+			isUpdateed =
+				goalsAttribute.goalTypeId !== 1 ||
+				(goalsAttribute.teamOkrRequests !== undefined &&
+					goalsAttribute.teamOkrRequests !== null &&
+					goalsAttribute.teamOkrRequests.length !== 0 &&
+					objectiveDetail.teamOkrRequests !== goalsAttribute.teamOkrRequests);
 		}
 		return !isUpdateed;
 	};
