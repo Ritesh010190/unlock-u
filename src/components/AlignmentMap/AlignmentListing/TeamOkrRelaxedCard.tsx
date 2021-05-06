@@ -1,13 +1,8 @@
 import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { IndividualSmallIcon, KebabIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
-import CircularProgress from '../../OkrAction/CircularProgress';
+import { KebabIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { Enums } from '../../../config/enums';
-import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
-import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getFullName, getUserName } from '../../../config/utils';
 
 export interface TeamOkrRelaxedCardProps {
@@ -15,7 +10,7 @@ export interface TeamOkrRelaxedCardProps {
 }
 
 const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
-	const { currentUser, data, handleDeleteOkr, t } = props;
+	const { data } = props;
 	const teamOkr = data.data;
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';

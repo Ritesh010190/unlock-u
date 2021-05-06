@@ -17,7 +17,7 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import TeamOkrCompactCard from '../AlignmentListing/TeamOkrCompactCard';
 
 let diagramInstance;
 let template;
@@ -55,7 +55,7 @@ export default class TeamMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		return <TeamOkrRelaxedCard {...this.props} 	data={data}/>;
+		return <TeamOkrRelaxedCard {...this.props} data={data} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -105,6 +105,7 @@ export default class TeamMap extends SampleBase {
 				</Box>
 			);
 		} else {
+			console.log(alignTeamResult);
 			alignmentData =
 				alignTeamResult &&
 				alignTeamResult.length > 0 &&

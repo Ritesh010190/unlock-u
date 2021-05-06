@@ -22,8 +22,11 @@
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	background: $color12Light1;
-
+	background: $color12Light1;	
+    &.secondary-tab-team{
+		align-items: center;
+		justify-content: space-between;
+	}
 	.secondary-filters {
 		@include flex;
 		max-width: 12.5em;
@@ -81,6 +84,35 @@
 				@include box-shadow(0px 0px 10px $backgroundColor15);
 				z-index: 1;
 				@include transition-value(0.25s ease-out);
+			}
+		}
+	}
+	.nudge-message-box{
+		padding-right: 3.875em;
+		.nudge-bar {
+			padding: 0.375em 0.625em;
+			@include flex;
+			align-items: center;
+			background: #fff1f0;
+			border: 1px solid #fda4a0;
+			color: $backgroundColor6;
+			@include border-radius(3px);
+			.MuiTypography-body2 {
+				color: $backgroundColor6;
+			}
+			.cancel-btn {
+				padding: 0;
+				margin-left: 0.25em;
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				svg {
+					width: 0.625em;
+					height: 0.625em;
+					path {
+						fill: $backgroundColor6;
+					}
+				}
 			}
 		}
 	}
@@ -186,7 +218,7 @@
 				overflow: hidden!important;
 				right:4.5%;
 	            position: fixed;
-	            top: 10.85em;
+	            top: 10.80em;
 				z-index: 99;
 				background:none;
 				width: 10% !important;;
@@ -1231,5 +1263,23 @@
 			}
 		}
 		
+	}
+	&.alignment-teams-compact-card{
+		min-height: 116px;
+		.teams-card-top{
+			.teams-card-actions{
+				 @include flex;
+				 align-items: flex-start;
+				 .progressChart{
+					 padding-top: 0.4375em;
+				 }
+			}
+		}
+		.teams-card-bottom{
+			.team-okr-count{
+				margin-top: -1.5625em;
+				padding-top: 0;
+			}
+		}
 	}
 }

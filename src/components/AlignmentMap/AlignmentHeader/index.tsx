@@ -344,7 +344,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Typography variant='h3' className='page-title'>
 									{t('alignmentMap')}
 								</Typography>
-								<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange} />
+								<AlignmentMapTabs
+									tabValue={tabValue}
+									setTabFilter={setTabFilter}
+									tabFilter={tabFilter}
+									handleTabChange={handleTabChange}
+									setTabButtonFilter={setTabButtonFilter}
+									tabButtonFilter={tabButtonFilter}
+								/>
 							</Fragment>
 						)}
 					</Box>
