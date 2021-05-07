@@ -13,6 +13,7 @@ import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
+import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 
 //enableRipple(true);
@@ -32,6 +33,7 @@ export default class TeamsOkr extends Component {
 			prevClicked: false,
 			crTeams: [],
 			metricId: '5',
+			showAlert: false,
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
@@ -314,9 +316,17 @@ export default class TeamsOkr extends Component {
 
 	handleNext = () => {
 		const selectedT = this.treeObj.getAllCheckedNodes();
-		this.props.setSelectedValues(selectedT);
-		let nodes = this.getSelectedNodes(selectedT);
-		this.setState({ nextClicked: true, crTeams: nodes });
+		if (!this.state.selectedTeamIds.length && !selectedT.length) {
+			this.setState({ showAlert: true });
+		} else {
+			this.props.setSelectedValues(selectedT);
+			let nodes = this.getSelectedNodes(selectedT);
+			this.setState({ nextClicked: true, crTeams: nodes, showAlert: false });
+		}
+	};
+
+	handleCloseModal = () => {
+		this.setState({ showAlert: !this.state.showAlert });
 	};
 
 	handleBack = () => {
@@ -437,6 +447,14 @@ export default class TeamsOkr extends Component {
 					)
 				) : (
 					''
+				)}
+				{this.state.showAlert && (
+					<AlertDialog
+						isCancel={true}
+						message={this.props.t('selectContrib')}
+						handleCloseModal={this.handleCloseModal}
+						modalOpen
+					/>
 				)}
 			</Fragment>
 		);
