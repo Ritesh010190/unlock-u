@@ -1,11 +1,10 @@
-import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-ui/core';
+import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
-import { IndividualSmallIcon, InfoIcon, KebabIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import DatePicker from '../../Common/DatePicker';
 import { getMonthDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -13,22 +12,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
-	const {
-		t,
-		handleDeleteOkr,
-		data,
-		isLocked,
-		currentUser,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
-		currentCycleEndDate,
-		setOpenDrawer,
-		setModalProps,
-		updateProgress,
-	} = props;
+	const { t, handleDeleteOkr, data, currentUser, setOpenDrawer, setModalProps } = props;
 	const okr = data.data;
 
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -53,15 +37,16 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-
 	return (
 		<React.Fragment>
 			<Box className='alignment-card orphan-card'>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
 						</IconButton>
@@ -164,28 +149,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>
-										<DatePicker
-											currentCycleEndDate={currentCycleEndDate}
-											value={getMonthDate(okr?.dueDate)}
-											handleDateChange={() => {}} //(date: any) => handleDateChange(date, okr)
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(currentCycleEndDate)}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={() => {}} //handleKeyboardButtonClick
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={(detail: any) =>
-												handleKREndOfMonthDateSelection(detail.endOfMonthDate)
-											}
-											module='goal'
-										/>
-									</Box>
+									<Box className='calender-date'>{getMonthDate(okr?.dueDate)} </Box>
 									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>

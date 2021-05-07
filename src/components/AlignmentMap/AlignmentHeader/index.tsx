@@ -13,6 +13,7 @@ import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
+import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -343,7 +344,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Typography variant='h3' className='page-title'>
 									{t('alignmentMap')}
 								</Typography>
-								<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange} />
+								<AlignmentMapTabs
+									tabValue={tabValue}
+									setTabFilter={setTabFilter}
+									tabFilter={tabFilter}
+									handleTabChange={handleTabChange}
+									setTabButtonFilter={setTabButtonFilter}
+									tabButtonFilter={tabButtonFilter}
+								/>
 							</Fragment>
 						)}
 					</Box>
@@ -354,6 +362,28 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			<Box className='alignment-tab-panel'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
 					<AlignmentMapSecondaryTabs
+						{...props}
+						tabValue={tabValue}
+						handleTabChange={handleTabChange}
+						setTabFilter={setTabFilter}
+						tabFilter={tabFilter}
+						setTabButtonFilter={setTabButtonFilter}
+						tabButtonFilter={tabButtonFilter}
+					/>
+					{
+						<AlignmentListing
+							{...props}
+							tabValue={tabValue}
+							tabFilter={tabFilter}
+							handleDeleteOkr={handleDeleteOkr}
+							setOpenDrawer={setOpenDrawer}
+							setModalProps={setModalProps}
+							getAlignmentData={getAlignmentData}
+						/>
+					}
+				</AlignmentMapTabPanel>
+				<AlignmentMapTabPanel value={tabValue} index={1}>
+					<AlignmentMapTeamsSecondaryTabs
 						{...props}
 						tabValue={tabValue}
 						handleTabChange={handleTabChange}

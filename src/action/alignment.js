@@ -5,6 +5,7 @@ import {
 	getAllParentByObjective,
 	alignmentMapGraphAPI,
 	peopleMapAPI,
+	alignmentTeamMapAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -36,6 +37,38 @@ export const getAlignmentList = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchAlignmentFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+const fetchTeamAlignmentPending = () => ({
+	type: actionTypes.FETCH_TEAM_ALIGN_PENDING,
+});
+const fetchTeamAlignmentCompleted = (payload) => ({
+	type: actionTypes.FETCH_TEAM_ALIGN_SUCCESS,
+	payload,
+});
+const fetchTeamAlignmentFailed = (error) => ({
+	type: actionTypes.FETCH_TEAM_ALIGN_FAILED,
+	error,
+});
+export const fetchTeamsAlignmentMap = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchTeamAlignmentPending());
+		return alignmentTeamMapAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchTeamAlignmentCompleted(response.data));
+				} else {
+					dispatch(fetchTeamAlignmentFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchTeamAlignmentFailed(error));
 				dispatch(showLoader(false));
 			});
 	};

@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-import { getAlignmentList, resetAlignment, getPeopleMapList } from '../../action/alignment';
+import { getAlignmentList, resetAlignment, getPeopleMapList, fetchTeamsAlignmentMap } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
@@ -40,6 +40,10 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
+
+		alignTeamStatus: state.alignReducer.alignTeamStatus,
+		alignTeamResult: state.alignReducer.alignTeamResult,
+
 		peopleResult: state.peopleReducer.peopleViewResult,
 		peopleStatus: state.peopleReducer.peopleViewStatus,
 
@@ -94,6 +98,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserById,
 			updateKrProgressValue,
 			fetchFeedback,
+			fetchTeamsAlignmentMap,
 		},
 		dispatch
 	);
