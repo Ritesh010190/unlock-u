@@ -105,7 +105,6 @@ export default class TeamMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			console.log(alignTeamResult);
 			alignmentData =
 				alignTeamResult &&
 				alignTeamResult.length > 0 &&
@@ -117,7 +116,6 @@ export default class TeamMap extends SampleBase {
 					return item;
 				});
 		}
-
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
@@ -163,7 +161,7 @@ export default class TeamMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'objectiveUniqueId',
+								id: 'objectiveuniqueId',
 								parentId: 'parent',
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),

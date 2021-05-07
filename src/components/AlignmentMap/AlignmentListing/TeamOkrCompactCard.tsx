@@ -1,9 +1,9 @@
 import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, PolygonIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import CircularProgress from '../../OkrAction/CircularProgress';
 
 export interface TeamOkrCompactCardProps {
@@ -37,7 +37,13 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 						<RightArrowIcon />
 					</IconButton>
 					<Box className='teams-info-details'>
-						<Avatar src={teamOkr?.teamLogo}>
+						<Avatar
+							src={teamOkr?.teamLogo}
+							style={{
+								backgroundColor: teamOkr?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+								color: teamOkr?.teamLogo ? 'transparent' : getRandomColor(),
+							}}
+						>
 							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
 						</Avatar>
 						<Box className='team-info-text'>
@@ -55,21 +61,25 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 					</Box>
 					<Box className='teams-card-actions'>
 						<Box className='progressChart'>
-							<CircularProgress percentage={teamOkr?.teamScore} score={teamOkr?.teamScore} />
+							<CircularProgress percentage={teamOkr?.teamScore} score={teamOkr?.teamScore} dueDate={teamOkr?.dueDate} />
 						</Box>
 						<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 					</Box>
 				</Box>
 				<Box className='teams-card-bottom'>
-					<Box className='team-okr-count'>
-						<List className='card-key-result'>
-							<ListItem>
-								<Typography variant='body2'>{teamOkr?.objectiveCount} Objectives</Typography>
-							</ListItem>
-							<ListItem>
-								<Typography variant='body2'>{teamOkr?.keyResultCount} Key Results</Typography>
-							</ListItem>
-						</List>
+					<Box className='team-progress-text'>
+						{teamOkr?.teamScore === 0 ? (
+							<Typography variant='body2' className='progress-not-started'>
+								0% Progress in last 7 Days
+							</Typography>
+						) : teamOkr?.teamScore > 0 ? (
+							<Typography variant='body2' className='progress-started'>
+								<PolygonIcon />
+								{`${teamOkr?.teamScore || 0}% Progress in last 7 Days`}
+							</Typography>
+						) : (
+							<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+						)}
 					</Box>
 				</Box>
 			</Box>

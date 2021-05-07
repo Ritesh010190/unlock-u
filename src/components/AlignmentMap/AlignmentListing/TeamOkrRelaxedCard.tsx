@@ -1,9 +1,9 @@
 import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, ProfileIcon, PolygonIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export interface TeamOkrRelaxedCardProps {
 	isOnHoverTrue?: Boolean;
@@ -25,6 +25,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 		}
 		return colorClass;
 	};
+
 	console.log(teamOkr);
 	return (
 		<React.Fragment>
@@ -37,7 +38,13 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						<RightArrowIcon />
 					</IconButton>
 					<Box className='teams-info-details'>
-						<Avatar src={teamOkr?.teamLogo}>
+						<Avatar
+							src={teamOkr?.teamLogo}
+							style={{
+								backgroundColor: teamOkr?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
+								color: teamOkr?.teamLogo ? 'transparent' : getRandomColor(),
+							}}
+						>
 							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
 						</Avatar>
 						<Box className='team-info-text'>
@@ -65,6 +72,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 							</Typography>
 						) : teamOkr?.teamScore > 0 ? (
 							<Typography variant='body2' className='progress-started'>
+								<PolygonIcon />
 								{`${teamOkr?.teamScore || 0}% Progress in last 7 Days`}
 							</Typography>
 						) : (
