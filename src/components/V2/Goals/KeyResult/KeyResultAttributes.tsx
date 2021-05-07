@@ -797,6 +797,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
 			setTeamDetails(data);
 		}
+		let startDate = getMinDate(
+			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+		);
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -822,7 +826,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					(parentCounter[orgData.organisationId] &&
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
 				expanded: false,
-				startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
@@ -861,7 +865,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					parentID: orgData.organisationId,
 					hasForm: isExists,
 					teamId: orgData.organisationId,
-					startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					startDate: startDate,
 					dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 				};
 				if (isExists === true) {
@@ -1305,13 +1309,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
-											{contributorDetails && contributorDetails.length > 0 && (
+											{contributorDetails && contributorDetails.length > 0 ? (
 												<OKRButton
 													className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
 													handleClick={onHandleShowAllContributors}
+												/>
+											) : (
+												<OKRButton
+													className={'expand-btn collapse disabled'}
+													disabled={hideDefaultButton}
+													icon={<RightArrowIcon />}
+													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													// handleClick={onHandleShowAllContributors}
 												/>
 											)}
 										</Box>

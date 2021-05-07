@@ -1236,6 +1236,9 @@ body {
 .popper-menu-list {
 	margin-right: 1.65em;
 	z-index: 9990;
+	&.team-list-menu{
+		z-index: 9;
+	}
 	.MuiPaper-elevation1 {
 		box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 		border-radius: 6px;
@@ -2050,7 +2053,7 @@ body {
 	}
 	&.teamPopover{
 		min-width: 636px;
-		margin-top: -20px;
+		// margin-top: -20px;
 	}
 	ul.contributor-details-list {
 		padding: 0px 0;

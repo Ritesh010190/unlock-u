@@ -1480,6 +1480,13 @@
 	}
 }
 /*Tab Panel Actions CSS*/
+
+.team-list-menu{
+	@include custom-scrollbar;
+	max-height:16em;
+	overflow-y: auto;
+}
+
 .okr-tabpanel-actions {
 	padding: 1.25em 0;
 	@include flex;
