@@ -33,11 +33,12 @@ export default class TeamsOkr extends Component {
 			prevClicked: false,
 			crTeams: [],
 			metricId: '5',
+			showAlert: false
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
 	}
-	componentDidMount() {}
+	componentDidMount() { }
 	componentDidUpdate(prevP, prevS) {
 		if (
 			this.props.selectedMetricDetail.selectedMetric.metricId &&
@@ -78,24 +79,15 @@ export default class TeamsOkr extends Component {
 		}
 	}
 	nodeChecked = (data, isChecked) => {
-		console.log(this.state.selectedTeamIds);
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
-		console.log(this.state.selectedTeamIds);
-		console.log(data.id);
 		if (isChecked === true) {
 			this.state.selectedTeamIds.push(data.id);
 		} else {
 			const index = this.state.selectedTeamIds.indexOf(data.id, 0);
-			console.log(index);
 			if (index > -1) {
 				this.state.selectedTeamIds.splice(index, 1);
-				// const copy = [...this.state.selectedTeamIds];
-				// const filtered = copy.filter((i) => !i.includes(data.id));
-				// this.setState({ selectedTeamIds: filtered });
 			}
 		}
-		console.log('nodechecked');
-		console.log(this.state.selectedTeamIds, this.state.selTeams, this.state.crTeams);
 	};
 	handleClose = () => {
 		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
@@ -323,16 +315,19 @@ export default class TeamsOkr extends Component {
 	};
 
 	handleNext = () => {
-		if (!this.state.selectedTeamIds.length) {
-			alert('show alert');
-			// <AlertDialog module='delete' message={t('OrgLogoRemoveAlert')} handleCloseModal={() => ()} modalOpen />;
+		const selectedT = this.treeObj.getAllCheckedNodes();
+		if (!this.state.selectedTeamIds.length && !selectedT.length) {
+			this.setState({ showAlert: true });
 		} else {
-			const selectedT = this.treeObj.getAllCheckedNodes();
 			this.props.setSelectedValues(selectedT);
 			let nodes = this.getSelectedNodes(selectedT);
-			this.setState({ nextClicked: true, crTeams: nodes });
+			this.setState({ nextClicked: true, crTeams: nodes, showAlert: false });
 		}
 	};
+
+	handleCloseModal = () => {
+		this.setState({ showAlert: !this.state.showAlert });
+	}
 
 	handleBack = () => {
 		this.setState({ nextClicked: false, prevClicked: true });
@@ -453,6 +448,9 @@ export default class TeamsOkr extends Component {
 				) : (
 					''
 				)}
+				{this.state.showAlert &&
+					<AlertDialog isCancel={true} message={this.props.t('selectContrib')} handleCloseModal={this.handleCloseModal} modalOpen />
+				}
 			</Fragment>
 		);
 	}
@@ -502,8 +500,8 @@ export const PageFormSection = (props) => {
 
 			<div className='assign-target-title disp-flex'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+					props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+					props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -543,8 +541,8 @@ export const PageFormSection = (props) => {
 				/>
 			</Box>
 			{props.selectedMetricDetail.selectedMetric.metricId &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField

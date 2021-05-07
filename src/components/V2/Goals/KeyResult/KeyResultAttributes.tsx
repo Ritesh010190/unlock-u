@@ -1315,7 +1315,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												/>
 											) : (
 												<OKRButton
-													className={'expand-btn expand disabled'}
+													className={'expand-btn collapse disabled'}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
