@@ -33,12 +33,12 @@ export default class TeamsOkr extends Component {
 			prevClicked: false,
 			crTeams: [],
 			metricId: '5',
-			showAlert: false
+			showAlert: false,
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
 	}
-	componentDidMount() { }
+	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
 		if (
 			this.props.selectedMetricDetail.selectedMetric.metricId &&
@@ -327,7 +327,7 @@ export default class TeamsOkr extends Component {
 
 	handleCloseModal = () => {
 		this.setState({ showAlert: !this.state.showAlert });
-	}
+	};
 
 	handleBack = () => {
 		this.setState({ nextClicked: false, prevClicked: true });
@@ -448,9 +448,14 @@ export default class TeamsOkr extends Component {
 				) : (
 					''
 				)}
-				{this.state.showAlert &&
-					<AlertDialog isCancel={true} message={this.props.t('selectContrib')} handleCloseModal={this.handleCloseModal} modalOpen />
-				}
+				{this.state.showAlert && (
+					<AlertDialog
+						isCancel={true}
+						message={this.props.t('selectContrib')}
+						handleCloseModal={this.handleCloseModal}
+						modalOpen
+					/>
+				)}
 			</Fragment>
 		);
 	}
@@ -500,8 +505,8 @@ export const PageFormSection = (props) => {
 
 			<div className='assign-target-title disp-flex'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
-					props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-					props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -541,8 +546,8 @@ export const PageFormSection = (props) => {
 				/>
 			</Box>
 			{props.selectedMetricDetail.selectedMetric.metricId &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField
