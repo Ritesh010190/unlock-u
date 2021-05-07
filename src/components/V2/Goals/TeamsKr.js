@@ -48,7 +48,7 @@ export default class TeamsOkr extends Component {
 			this.setState({ callAgain: false });
 		} else {
 			if (
-				(prevS.nextClicked === true || prevS.prevClicked === true) &&
+				prevS.nextClicked === true &&
 				this.props.treeNodesData &&
 				this.props.treeNodesData.length > 0 &&
 				this.treeObj

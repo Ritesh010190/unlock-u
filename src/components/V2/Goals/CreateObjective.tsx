@@ -272,22 +272,44 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const isGoalAttributeUpdated = () => {
-		let isUpdateed =
+		let isUpdated =
 			(goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
 			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
+			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
+			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
 			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate;
-		if (goalsAttribute.goalTypeId && objectiveDetail.goalTypeId !== goalsAttribute?.goalTypeId) {
-			isUpdateed =
+
+		if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+			isUpdated =
 				goalsAttribute.goalTypeId !== 1 ||
 				(goalsAttribute.teamOkrRequests !== undefined &&
 					goalsAttribute.teamOkrRequests !== null &&
 					goalsAttribute.teamOkrRequests.length !== 0 &&
-					objectiveDetail.teamOkrRequests !== goalsAttribute.teamOkrRequests);
+					!isTeamArraySame());
+		} else {
+			if (goalsAttribute.goalTypeId == 1) {
+				isUpdated =
+					goalsAttribute.teamOkrRequests !== undefined &&
+					goalsAttribute.teamOkrRequests !== null &&
+					goalsAttribute.teamOkrRequests.length !== 0 &&
+					!isTeamArraySame();
+			}
 		}
-		return !isUpdateed;
+		return !isUpdated;
 	};
-
+	const isTeamArraySame = () => {
+		//This check is here for only 1 team as of now;
+		let isSame = true;
+		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
+			isSame = false;
+		} else if (!goalsAttribute.teamOkrRequests[0].id || objectiveDetail.teamOkrRequests[0].id) {
+			isSame = false;
+		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
+			isSame = false;
+		}
+		return isSame;
+	};
 	const validGoalAttributeForm = (formData: any) => {
 		if (!formData.objectiveName) {
 			setGaolAttrDateError({
