@@ -194,10 +194,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	};
 	const setDeletedNodes = (nodes: any) => {
-		setGoalsAttribute({...goalsAttribute, teamOkrRequests:nodes})
+		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
 		objectiveDetail.teamOkrRequests = nodes;
 		setSelectedTeams(nodes);
-	}
+	};
 
 	return (
 		<Box className='okr-drawer-content'>

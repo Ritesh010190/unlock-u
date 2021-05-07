@@ -800,7 +800,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let startDate = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
-		)
+		);
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
