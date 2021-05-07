@@ -13,6 +13,7 @@ import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
+import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 
 //enableRipple(true);
@@ -77,15 +78,24 @@ export default class TeamsOkr extends Component {
 		}
 	}
 	nodeChecked = (data, isChecked) => {
+		console.log(this.state.selectedTeamIds);
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
+		console.log(this.state.selectedTeamIds);
+		console.log(data.id);
 		if (isChecked === true) {
 			this.state.selectedTeamIds.push(data.id);
 		} else {
 			const index = this.state.selectedTeamIds.indexOf(data.id, 0);
+			console.log(index);
 			if (index > -1) {
 				this.state.selectedTeamIds.splice(index, 1);
+				// const copy = [...this.state.selectedTeamIds];
+				// const filtered = copy.filter((i) => !i.includes(data.id));
+				// this.setState({ selectedTeamIds: filtered });
 			}
 		}
+		console.log('nodechecked');
+		console.log(this.state.selectedTeamIds, this.state.selTeams, this.state.crTeams);
 	};
 	handleClose = () => {
 		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
@@ -313,10 +323,15 @@ export default class TeamsOkr extends Component {
 	};
 
 	handleNext = () => {
-		const selectedT = this.treeObj.getAllCheckedNodes();
-		this.props.setSelectedValues(selectedT);
-		let nodes = this.getSelectedNodes(selectedT);
-		this.setState({ nextClicked: true, crTeams: nodes });
+		if (!this.state.selectedTeamIds.length) {
+			alert('show alert');
+			// <AlertDialog module='delete' message={t('OrgLogoRemoveAlert')} handleCloseModal={() => ()} modalOpen />;
+		} else {
+			const selectedT = this.treeObj.getAllCheckedNodes();
+			this.props.setSelectedValues(selectedT);
+			let nodes = this.getSelectedNodes(selectedT);
+			this.setState({ nextClicked: true, crTeams: nodes });
+		}
 	};
 
 	handleBack = () => {
