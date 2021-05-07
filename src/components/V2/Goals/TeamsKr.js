@@ -13,6 +13,7 @@ import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
+import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 
 //enableRipple(true);
@@ -77,15 +78,24 @@ export default class TeamsOkr extends Component {
 		}
 	}
 	nodeChecked = (data, isChecked) => {
+		console.log(this.state.selectedTeamIds);
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
+		console.log(this.state.selectedTeamIds);
+		console.log(data.id);
 		if (isChecked === true) {
 			this.state.selectedTeamIds.push(data.id);
 		} else {
 			const index = this.state.selectedTeamIds.indexOf(data.id, 0);
+			console.log(index);
 			if (index > -1) {
 				this.state.selectedTeamIds.splice(index, 1);
+				// const copy = [...this.state.selectedTeamIds];
+				// const filtered = copy.filter((i) => !i.includes(data.id));
+				// this.setState({ selectedTeamIds: filtered });
 			}
 		}
+		console.log('nodechecked');
+		console.log(this.state.selectedTeamIds, this.state.selTeams, this.state.crTeams);
 	};
 	handleClose = () => {
 		this.setState({ selectedTeamIds: [], callAgain: true, nextClicked: false, prevClicked: false });
@@ -190,8 +200,8 @@ export default class TeamsOkr extends Component {
 			}
 			if (
 				treeData[0]['targetValue'] &&
-				treeData[0]['currentValue'] &&
-				treeData[0]['targetValue'] == treeData[0]['currentValue']
+				treeData[0]['startValue'] &&
+				treeData[0]['targetValue'] == treeData[0]['startValue']
 			) {
 				if (treeData[0]['invalid']) {
 					treeData[0]['invalid']['targetValue'] = 'Current and Target value is same';
@@ -200,8 +210,8 @@ export default class TeamsOkr extends Component {
 				}
 			} else if (
 				treeData[0]['targetValue'] &&
-				treeData[0]['currentValue'] &&
-				treeData[0]['targetValue'] != treeData[0]['currentValue'] &&
+				treeData[0]['startValue'] &&
+				treeData[0]['targetValue'] != treeData[0]['startValue'] &&
 				treeData[0]['invalid']
 			) {
 				delete treeData[0]['invalid']['targetValue'];
@@ -231,7 +241,7 @@ export default class TeamsOkr extends Component {
 		treeData[0]['startDate'] = this.props.keyAttribute.startDate
 			? this.props.keyAttribute.startDate
 			: this.props.keyData.startDate;
-		treeData[0]['currentValue'] = this.props.keyAttribute.startValue
+		treeData[0]['startValue'] = this.props.keyAttribute.startValue
 			? this.props.keyAttribute.startValue
 			: this.props.keyData.startValue;
 		treeData[0]['targetValue'] = this.props.keyAttribute.targetValue
@@ -293,8 +303,8 @@ export default class TeamsOkr extends Component {
 							treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : parentTreeData[parentID]['dueDate'];
 						treeData[0]['startDate'] =
 							treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : parentTreeData[parentID]['startDate'];
-						if (parentTreeData[parentID]['currentValue'] && !treeData[0]['currentValue']) {
-							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
+						if (parentTreeData[parentID]['startValue'] && !treeData[0]['startValue']) {
+							treeData[0]['startValue'] = parentTreeData[parentID]['startValue'];
 						}
 						if (parentTreeData[parentID]['targetValue'] && !treeData[0]['targetValue']) {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
@@ -313,10 +323,15 @@ export default class TeamsOkr extends Component {
 	};
 
 	handleNext = () => {
-		const selectedT = this.treeObj.getAllCheckedNodes();
-		this.props.setSelectedValues(selectedT);
-		let nodes = this.getSelectedNodes(selectedT);
-		this.setState({ nextClicked: true, crTeams: nodes });
+		if (!this.state.selectedTeamIds.length) {
+			alert('show alert');
+			// <AlertDialog module='delete' message={t('OrgLogoRemoveAlert')} handleCloseModal={() => ()} modalOpen />;
+		} else {
+			const selectedT = this.treeObj.getAllCheckedNodes();
+			this.props.setSelectedValues(selectedT);
+			let nodes = this.getSelectedNodes(selectedT);
+			this.setState({ nextClicked: true, crTeams: nodes });
+		}
 	};
 
 	handleBack = () => {
@@ -536,10 +551,10 @@ export const PageFormSection = (props) => {
 							className='current-value'
 							label={'Current'}
 							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
+							defaultValue={props.data['startValue'] ? props.data['startValue'] : ''}
 							fullWidth
 							onChange={(e) => {
-								valueChanged(e.target.value, 'currentValue', 'text');
+								valueChanged(e.target.value, 'startValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
@@ -559,11 +574,9 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
-							error={props.data['invalid'] && props.data['invalid']['currentValue'] ? true : false}
+							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
 							helperText={
-								props.data['invalid'] && props.data['invalid']['currentValue']
-									? props.data['invalid']['currentValue']
-									: ''
+								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
 							}
 						/>
 						<Box className='matrics-field-seprator' component='span'>

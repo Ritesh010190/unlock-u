@@ -590,14 +590,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				score: 0,
 				startDate: selectedTeam.startDate,
 				dueDate: selectedTeam.dueDate,
-				currentValue: selectedTeam.currentValue,
+				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				krStatusId: 2,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
 				year: year,
-				startValue: 0,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
@@ -825,13 +824,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				currentValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
 					dueDate: nodesData[orgData.organisationId]['dueDate'],
-					currentValue: nodesData[orgData.organisationId]['currentValue'],
+					startValue: nodesData[orgData.organisationId]['startValue'],
 					startDate: nodesData[orgData.organisationId]['startDate'],
 					targetValue: nodesData[orgData.organisationId]['targetValue'],
 				});
@@ -871,11 +870,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				if (nodesData[childKey]) {
 					childObj = Object.assign(childObj, {
 						dueDate: nodesData[childKey]['dueDate'],
-						currentValue: nodesData[childKey]['currentValue'],
+						startValue: nodesData[childKey]['startValue'],
 						startDate: nodesData[childKey]['startDate'],
 						targetValue: nodesData[childKey]['targetValue'],
 					});
 					teamObj.expanded = true;
+				} else {
+					childObj = Object.assign(childObj, {
+						dueDate: teamObj['dueDate'],
+						startValue: teamObj['startValue'],
+						startDate: teamObj['startDate'],
+						targetValue: teamObj['targetValue'],
+					});
 				}
 				childrenData.push(childObj);
 				tCount++;
