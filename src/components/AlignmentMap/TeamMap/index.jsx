@@ -17,7 +17,7 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import TeamOkrCompactCard from '../AlignmentListing/TeamOkrCompactCard';
 
 let diagramInstance;
 let template;
@@ -55,7 +55,7 @@ export default class TeamMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		return <TeamOkrRelaxedCard {...this.props} />;
+		return <TeamOkrRelaxedCard {...this.props} data={data} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -116,7 +116,6 @@ export default class TeamMap extends SampleBase {
 					return item;
 				});
 		}
-
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
@@ -162,7 +161,7 @@ export default class TeamMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'objectiveUniqueId',
+								id: 'objectiveuniqueId',
 								parentId: 'parent',
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),

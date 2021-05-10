@@ -42,9 +42,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
-				{tabFilter === 'relaxed' ? (
+				{tabValue === 0 ? (
 					<Fragment>
-						{tabValue === 0 ? (
+						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
 								{alignResult && alignResult.length > 0 ? (
 									<RelaxedMap
@@ -80,11 +80,37 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									<Fragment>No Data Found</Fragment>
 								)}
 							</Box>
+						) : tabFilter === 'ultracompact' ? (
+							<Box className='ultraCompact-tab'>Ultra Compact</Box>
+						) : tabFilter === 'peoplerelaxed' ? (
+							<Box className='people-relexed-tab'>
+								<PeopleMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								/>
+							</Box>
+						) : tabFilter === 'peoplecompact' ? (
+							<Box className='people-compact-tab'>
+								<CompactViewPeopleMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								/>
+							</Box>
+						) : tabFilter === 'peopleultracompact' ? (
+							<Box className='people-ultracompact-tab'>people ultra compact view</Box>
 						) : (
 							<></>
 						)}
 					</Fragment>
-				) : tabFilter === 'compact' ? (
+				) : tabValue === 1 ? (
 					<Fragment>
 						{tabValue === 0 ? (
 							<Box className='compact-tab'>
@@ -102,8 +128,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									<Fragment>No Data Found</Fragment>
 								)}
 							</Box>
-						) : tabValue === 1 ? (
-							<Box className='compact-tab'> team compact tab</Box>
+						) : tabFilter === 'compact' ? (
+							<Box className='compact-tab'>Team compact tab</Box>
 						) : (
 							<></>
 						)}
@@ -143,7 +169,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabFilter === 'peopleultracompact' ? (
 					<Box className='people-ultracompact-tab'>people ultra compact view</Box>
 				) : (
-					<></>
+					<Box>tab 2</Box>
 				)}
 			</Box>
 		</Fragment>
