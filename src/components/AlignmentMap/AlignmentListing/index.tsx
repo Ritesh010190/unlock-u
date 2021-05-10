@@ -80,8 +80,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : alignStatus === 'pending' ? (
-									<>Loading</>
-								) : (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : alignStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
 											<Box textAlign='center'>
@@ -97,6 +101,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Fragment>
+								) : (
+									<></>
 								)}
 							</Box>
 						) : tabFilter === 'compact' ? (
@@ -112,8 +118,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : alignStatus === 'pending' ? (
-									<>Loading</>
-								) : (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : alignStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
 											<Box textAlign='center'>
@@ -129,6 +139,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Fragment>
+								) : (
+									<></>
 								)}
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
@@ -145,7 +157,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : peopleStatus === 'pending' ? (
-									<>Loading</>
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
 								) : peopleStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
@@ -163,7 +179,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										</Box>
 									</Fragment>
 								) : (
-									<>ghhhhh</>
+									<></>
 								)}
 							</Box>
 						) : tabFilter === 'peoplecompact' ? (
@@ -178,8 +194,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : peopleStatus === 'pending' ? (
-									<>Loading</>
-								) : (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : peopleStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
 											<Box textAlign='center'>
@@ -195,6 +215,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Fragment>
+								) : (
+									<></>
 								)}
 							</Box>
 						) : tabFilter === 'peopleultracompact' ? (
@@ -220,8 +242,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : teamStatus === 'pending' ? (
-									<>Loading</>
-								) : (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : teamStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
 											<Box textAlign='center'>
@@ -237,6 +263,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Fragment>
+								) : (
+									<></>
 								)}
 							</Box>
 						) : tabFilter === 'compact' ? (
@@ -244,8 +272,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
 									<Box>Team compact tab</Box>
 								) : teamStatus === 'pending' ? (
-									<>Loading</>
-								) : (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : teamStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
 											<Box textAlign='center'>
@@ -261,6 +293,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Fragment>
+								) : (
+									<></>
 								)}
 							</Box>
 						) : (
