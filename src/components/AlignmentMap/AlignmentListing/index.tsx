@@ -1,4 +1,4 @@
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
 import CompactViewOKRMap from '../CompactViewOKRMap';
@@ -8,10 +8,14 @@ import CompactViewPeopleMap from '../CompactViewPeopleMap';
 import { Enums } from '../../../config/enums';
 import TeamMap from '../TeamMap';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import AlignmentImage from '../../../images/alignment-bg.svg';
+import { useTranslation } from 'react-i18next';
 
 export const AlignmentListing: React.FC<any> = (props) => {
-	const { tabFilter, tabValue, handleDeleteOkr, alignResult, alignTeamResult } = props;
+	const { tabFilter, tabValue, handleDeleteOkr, alignResult, alignTeamResult, peopleResult } = props;
 	const userDetail = getUserDetails();
+	const { t } = useTranslation();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 
 	let { currentYear } = getQuarterStartEnd();
@@ -59,60 +63,24 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : (
-									<Fragment>No Data Found</Fragment>
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
 								)}
 							</Box>
-						) : tabValue === 1 ? (
-							<Box className='team-relaxed-tab'>
-								{alignTeamResult && alignTeamResult.length <= 0 ? (
-									<TeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
-								) : (
-									<Fragment>No Data Found</Fragment>
-								)}
-							</Box>
-						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>Ultra Compact</Box>
-						) : tabFilter === 'peoplerelaxed' ? (
-							<Box className='people-relexed-tab'>
-								<PeopleMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								/>
-							</Box>
-						) : tabFilter === 'peoplecompact' ? (
-							<Box className='people-compact-tab'>
-								<CompactViewPeopleMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								/>
-							</Box>
-						) : tabFilter === 'peopleultracompact' ? (
-							<Box className='people-ultracompact-tab'>people ultra compact view</Box>
-						) : (
-							<></>
-						)}
-					</Fragment>
-				) : tabValue === 1 ? (
-					<Fragment>
-						{tabValue === 0 ? (
+						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
 								{alignResult && alignResult.length > 0 ? (
 									<CompactViewOKRMap
@@ -125,49 +93,149 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 									/>
 								) : (
-									<Fragment>No Data Found</Fragment>
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
 								)}
 							</Box>
-						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>Team compact tab</Box>
+						) : tabFilter === 'ultracompact' ? (
+							<Box className='ultraCompact-tab'>Ultra Compact</Box>
+						) : tabFilter === 'peoplerelaxed' ? (
+							<Box className='people-relexed-tab'>
+								{peopleResult && peopleResult.length > 0 ? (
+									<PeopleMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								)}
+							</Box>
+						) : tabFilter === 'peoplecompact' ? (
+							<Box className='people-compact-tab'>
+								{peopleResult && peopleResult.length > 0 ? (
+									<CompactViewPeopleMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								)}
+							</Box>
+						) : tabFilter === 'peopleultracompact' ? (
+							<Box className='people-ultracompact-tab'>people ultra compact view</Box>
 						) : (
 							<></>
 						)}
 					</Fragment>
-				) : tabFilter === 'ultracompact' ? (
-					<Box className='ultraCompact-tab'>Ultra Compact</Box>
-				) : tabFilter === 'peoplerelaxed' ? (
-					<Box className='people-relexed-tab'>
-						{alignResult && alignResult.length > 0 ? (
-							<PeopleMap
-								{...props}
-								userDetail={userDetail}
-								tabValue={tabValue}
-								tabFilter={tabFilter}
-								updateProgress={updateProgress}
-								showEditLoader={showEditLoader}
-							/>
+				) : tabValue === 1 ? (
+					<Fragment>
+						{tabFilter === 'relaxed' ? (
+							<Box className='relaxed-tab'>
+								{alignTeamResult && alignTeamResult.length > 0 ? (
+									<TeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								)}
+							</Box>
+						) : tabFilter === 'compact' ? (
+							<Box className='compact-tab'>
+								{alignTeamResult && alignTeamResult.length > 0 ? (
+									<Box>Team compact tab</Box>
+								) : (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								)}
+							</Box>
 						) : (
-							<Fragment>No Data Found</Fragment>
+							<></>
 						)}
-					</Box>
-				) : tabFilter === 'peoplecompact' ? (
-					<Box className='people-compact-tab'>
-						{alignResult && alignResult.length > 0 ? (
-							<CompactViewPeopleMap
-								{...props}
-								userDetail={userDetail}
-								tabValue={tabValue}
-								tabFilter={tabFilter}
-								updateProgress={updateProgress}
-								showEditLoader={showEditLoader}
-							/>
-						) : (
-							<Fragment>No Data Found</Fragment>
-						)}
-					</Box>
-				) : tabFilter === 'peopleultracompact' ? (
-					<Box className='people-ultracompact-tab'>people ultra compact view</Box>
+					</Fragment>
 				) : (
 					<Box>tab 2</Box>
 				)}

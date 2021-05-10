@@ -221,7 +221,9 @@
 	            top: 10.80em;
 				z-index: 99;
 				background:none;
-				width: 10% !important;;
+				width: 10% !important;
+				@include flex;
+				justify-content: flex-end;
 				.e-hscroll-bar{
 					width:100%
 				}
@@ -233,6 +235,7 @@
 				display: flex!important;
 				background:none;
 				padding:0px;
+				width:27px;
 				.e-scroll-nav{
 					display: none;
 				}
@@ -616,6 +619,7 @@
 					padding: 0.125em 0.4375em;
 					margin: 0 0.3125em;
 					text-align: center;
+					cursor: pointer;
 				}
 				.kebab-icon{
 					padding: 0;
@@ -715,7 +719,9 @@
 			}
 		}
 	}
-	
+	.CircularProgressbar{
+		cursor: pointer;
+	}
 }
 
 .date-settings.alignment-date-settings{
