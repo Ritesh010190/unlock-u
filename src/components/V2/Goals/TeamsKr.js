@@ -96,36 +96,36 @@ export default class TeamsOkr extends Component {
 		let objData = Object.assign([], this.props.completeOrgData);
 		let treeData1 = [];
 		//if (this.treeObj) {
-			let treeData = this.props.treeNodesData;
-			let element;
-			if(treeData.length > 0){
-				element = Object.assign({}, treeData[0]);
-			} else {
-				element = Object.assign({}, this.props.completeOrgData[0]);
-			}
-			let childData = [];
-			if (this.props.completeOrgData && this.props.completeOrgData.length > 0) {
-				this.props.completeOrgData[0].children.forEach((child, key) => {
-					let childIndex = -1;
-					if(element.children) {
-						childIndex = element.children.findIndex((child1) => child.id == child1.id);
-					}
-					if (childIndex > -1) {
-						childData.push(element.children[childIndex]);
-						element.expanded = true;
-						element.isChecked = false;
-					} else {
-						childData.push(child);
-					}
-					if (this.state.selectedTeamIds.indexOf(childData[key].id.toString()) !== -1) {
-						childData[key].isChecked = true;
-						childData[key].hasForm = true;
-					}
-				});
-				element.children = childData;
-				objData[0] = element;
-				treeData1.push(element);
-			}
+		let treeData = this.props.treeNodesData;
+		let element;
+		if (treeData.length > 0) {
+			element = Object.assign({}, treeData[0]);
+		} else {
+			element = Object.assign({}, this.props.completeOrgData[0]);
+		}
+		let childData = [];
+		if (this.props.completeOrgData && this.props.completeOrgData.length > 0) {
+			this.props.completeOrgData[0].children.forEach((child, key) => {
+				let childIndex = -1;
+				if (element.children) {
+					childIndex = element.children.findIndex((child1) => child.id == child1.id);
+				}
+				if (childIndex > -1) {
+					childData.push(element.children[childIndex]);
+					element.expanded = true;
+					element.isChecked = false;
+				} else {
+					childData.push(child);
+				}
+				if (this.state.selectedTeamIds.indexOf(childData[key].id.toString()) !== -1) {
+					childData[key].isChecked = true;
+					childData[key].hasForm = true;
+				}
+			});
+			element.children = childData;
+			objData[0] = element;
+			treeData1.push(element);
+		}
 		//}
 		if (searchString.length >= 3) {
 			let teamData = objData[0];
