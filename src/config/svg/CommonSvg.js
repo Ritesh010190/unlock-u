@@ -733,5 +733,5 @@ export const PrivateIcon = () => (
 			stroke='#626262'
 			stroke-width='0.4'
 		/>
-</svg>
+	</svg>
 );
