@@ -619,6 +619,7 @@
 					padding: 0.125em 0.4375em;
 					margin: 0 0.3125em;
 					text-align: center;
+					cursor: pointer;
 				}
 				.kebab-icon{
 					padding: 0;
@@ -718,7 +719,9 @@
 			}
 		}
 	}
-	
+	.CircularProgressbar{
+		cursor: pointer;
+	}
 }
 
 .date-settings.alignment-date-settings{
