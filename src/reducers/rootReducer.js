@@ -8,7 +8,6 @@ import feedbackReducer from '../reducers/feedback';
 import organizationReducer from '../reducers/organization';
 import rolesReducer from '../reducers/roles';
 import usersReducer from '../reducers/users';
-import peopleReducer from '../reducers/people';
 import alignReducer from '../reducers/alignment';
 import forgotPasswordReducer from '../reducers/forgotPassword';
 import resetPasswordReducer from '../reducers/resetPassword';
@@ -26,7 +25,6 @@ const mainReducer = combineReducers({
 	organizationReducer,
 	rolesReducer,
 	usersReducer,
-	peopleReducer,
 	alignReducer,
 	ssoLoginReducer,
 });

@@ -13,7 +13,17 @@ import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
 
 export const AlignmentListing: React.FC<any> = (props) => {
-	const { tabFilter, tabValue, handleDeleteOkr, alignResult, alignTeamResult, peopleResult } = props;
+	const {
+		tabFilter,
+		tabValue,
+		handleDeleteOkr,
+		alignResult,
+		alignStatus,
+		teamResult,
+		teamStatus,
+		peopleResult,
+		peopleStatus,
+	} = props;
 	const userDetail = getUserDetails();
 	const { t } = useTranslation();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
@@ -50,7 +60,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								{alignResult && alignResult.length > 0 ? (
+								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<RelaxedMap
 										{...props}
 										userDetail={userDetail}
@@ -62,6 +72,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 									/>
+								) : alignStatus === 'pending' ? (
+									<>Loading</>
 								) : (
 									<Fragment>
 										<Box className='welcome-content'>
@@ -82,7 +94,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
-								{alignResult && alignResult.length > 0 ? (
+								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<CompactViewOKRMap
 										{...props}
 										userDetail={userDetail}
@@ -92,6 +104,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 									/>
+								) : alignStatus === 'pending' ? (
+									<>Loading</>
 								) : (
 									<Fragment>
 										<Box className='welcome-content'>
@@ -114,7 +128,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							<Box className='ultraCompact-tab'>Ultra Compact</Box>
 						) : tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
-								{peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -123,7 +137,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 									/>
-								) : (
+								) : peopleStatus === 'pending' ? (
+									<>Loading</>
+								) : peopleStatus === 'success' ? (
 									<Fragment>
 										<Box className='welcome-content'>
 											<Box textAlign='center'>
@@ -139,11 +155,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Fragment>
+								) : (
+									<>ghhhhh</>
 								)}
 							</Box>
 						) : tabFilter === 'peoplecompact' ? (
 							<Box className='people-compact-tab'>
-								{peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<CompactViewPeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -152,6 +170,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 									/>
+								) : peopleStatus === 'pending' ? (
+									<>Loading</>
 								) : (
 									<Fragment>
 										<Box className='welcome-content'>
@@ -180,7 +200,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								{alignTeamResult && alignTeamResult.length > 0 ? (
+								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
 									<TeamMap
 										{...props}
 										userDetail={userDetail}
@@ -192,6 +212,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 									/>
+								) : teamStatus === 'pending' ? (
+									<>Loading</>
 								) : (
 									<Fragment>
 										<Box className='welcome-content'>
@@ -212,8 +234,10 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
-								{alignTeamResult && alignTeamResult.length > 0 ? (
+								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
 									<Box>Team compact tab</Box>
+								) : teamStatus === 'pending' ? (
+									<>Loading</>
 								) : (
 									<Fragment>
 										<Box className='welcome-content'>

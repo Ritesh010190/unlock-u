@@ -3,7 +3,10 @@ import * as actionTypes from './../action/actionTypes';
 const INITIAL_STATE = {
 	alignResult: [],
 	alignStatus: '',
-	alignTeamResult: [],
+	teamStatus: '',
+	teamResult: [],
+	peopleStatus: '',
+	peopleResult: [],
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
@@ -24,21 +27,37 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 				...state,
 				alignStatus: 'error',
 			};
+		case actionTypes.FETCH_PEOPLE_PENDING:
+			return {
+				...state,
+				peopleStatus: 'pending',
+			};
+		case actionTypes.FETCH_PEOPLE_SUCCESS:
+			return {
+				...state,
+				peopleStatus: 'success',
+				peopleResult: action.payload.entity,
+			};
+		case actionTypes.FETCH_PEOPLE_FAILED:
+			return {
+				...state,
+				peopleStatus: 'error',
+			};
 		case actionTypes.FETCH_TEAM_ALIGN_PENDING:
 			return {
 				...state,
-				alignStatus: 'pending',
+				teamStatus: 'pending',
 			};
 		case actionTypes.FETCH_TEAM_ALIGN_SUCCESS:
 			return {
 				...state,
-				alignStatus: 'success',
-				alignTeamResult: action.payload.entityList,
+				teamStatus: 'success',
+				teamResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_TEAM_ALIGN_FAILED:
 			return {
 				...state,
-				alignStatus: 'error',
+				teamStatus: 'error',
 			};
 		case actionTypes.UPDATE_ALIGNMENT:
 			return {

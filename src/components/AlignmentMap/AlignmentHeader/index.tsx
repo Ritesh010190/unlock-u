@@ -8,13 +8,7 @@ import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
 import AlertDialog from '../../Common/Dialog';
-import {
-	createUUID,
-	formatDate,
-	getEndDateForEveryMonthForQuarter,
-	getUserDetails,
-	isCurrentCycle,
-} from '../../../config/utils';
+import { getUserDetails, isCurrentCycle } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
@@ -24,7 +18,6 @@ import { GoalsActionItem } from '../../V2/PageHeader/GoalsActionItem';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { CreateObjective } from '../../V2/Goals/CreateObjective';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -65,8 +58,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const anchorRef = useRef<HTMLButtonElement>(null);
-	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 
 	useEffect(() => {
 		return () => {
