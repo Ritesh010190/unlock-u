@@ -56,9 +56,11 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card compact-view compact-view-orphan'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
 						</IconButton>
@@ -67,11 +69,17 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={okr?.name} arrow>
+								{okr?.name.length > 80 ? (
+									<Tooltip arrow title={okr?.name}>
+										<Typography variant='h4' className='cardTitle'>
+											{okr?.name.substring(0, 80)}...
+										</Typography>
+									</Tooltip>
+								) : (
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
-								</Tooltip>
+								)}
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

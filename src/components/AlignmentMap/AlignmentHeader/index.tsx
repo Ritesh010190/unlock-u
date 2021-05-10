@@ -1,5 +1,5 @@
-import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import React, { useState, Fragment, useEffect, useRef } from 'react';
+import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import './style.scss';
@@ -8,15 +8,28 @@ import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
 import AlertDialog from '../../Common/Dialog';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails, isCurrentCycle } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
+import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
+import { GoalsActionItem } from '../../V2/PageHeader/GoalsActionItem';
+import PersonalFeedbackMenu from '../../PersonalFeedback';
+import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { getAlignmentData, deleteContributor, acceptKr, fetchOkr } = props;
+	const {
+		getAlignmentData,
+		deleteContributor,
+		acceptKr,
+		fetchOkr,
+		isLocked,
+		//setShowAlignGoal,
+		//goalDetail,
+	} = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<String>('relaxed');
@@ -24,6 +37,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
+	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -43,6 +57,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [myGoalList, setMyGoalList] = useState<any>([]);
+	const anchorRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
 		return () => {
@@ -327,6 +342,40 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
+	/* */
+	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
+		if (year !== currentYear) {
+			window.location.reload();
+			setAnchorEl(null);
+			setOpen(false);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(anchorEl ? false : true);
+		}
+	};
+
+	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
+	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const showAddGoalForm = (show: Boolean) => {
+		setFormSubmit(false);
+		setGoalDetail({});
+		setShowAlignGoal(false);
+		setShowAddGoal(show);
+	};
+
+	const scrollTo = (e: any) => {
+		let element = document.getElementById('myObjective');
+		let topPos = element?.offsetTop;
+		topPos = topPos ? topPos - 50 : 0;
+		if (element) {
+			setTimeout(function () {
+				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+			}, 200);
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -343,17 +392,79 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Typography variant='h3' className='page-title'>
 									{t('alignmentMap')}
 								</Typography>
-								<AlignmentMapTabs tabValue={tabValue} handleTabChange={handleTabChange} />
+								<AlignmentMapTabs
+									tabValue={tabValue}
+									setTabFilter={setTabFilter}
+									tabFilter={tabFilter}
+									handleTabChange={handleTabChange}
+									setTabButtonFilter={setTabButtonFilter}
+									tabButtonFilter={tabButtonFilter}
+								/>
 							</Fragment>
 						)}
 					</Box>
-					<Box className={`content-header-right`}></Box>
+					<Box className={`content-header-right`}>
+						{!currentUser ? (
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						) : (
+							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						)}
+						{!isLocked && !currentUser && isCurrentCycle() && (
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								ref={anchorRef}
+								onClick={handleToggle}
+							>
+								<AddIconSvg />
+							</Button>
+						)}
+						<GoalsActionItem
+							open={open}
+							anchorEl={anchorEl}
+							closePopup={closePopup}
+							{...props}
+							setShowAlignGoal={setShowAlignGoal}
+							showAddGoalForm={showAddGoalForm}
+							scrollTo={scrollTo}
+						/>
+						{modalProps.open && (
+							<AlertDialog
+								module='myGoal'
+								message={modalProps.message}
+								handleCloseModal={handleCloseModal}
+								modalOpen={modalProps.open}
+							/>
+						)}
+					</Box>
 				</Box>
 			</Box>
 
 			<Box className='alignment-tab-panel'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
 					<AlignmentMapSecondaryTabs
+						{...props}
+						tabValue={tabValue}
+						handleTabChange={handleTabChange}
+						setTabFilter={setTabFilter}
+						tabFilter={tabFilter}
+						setTabButtonFilter={setTabButtonFilter}
+						tabButtonFilter={tabButtonFilter}
+					/>
+					{
+						<AlignmentListing
+							{...props}
+							tabValue={tabValue}
+							tabFilter={tabFilter}
+							handleDeleteOkr={handleDeleteOkr}
+							setOpenDrawer={setOpenDrawer}
+							setModalProps={setModalProps}
+							getAlignmentData={getAlignmentData}
+						/>
+					}
+				</AlignmentMapTabPanel>
+				<AlignmentMapTabPanel value={tabValue} index={1}>
+					<AlignmentMapTeamsSecondaryTabs
 						{...props}
 						tabValue={tabValue}
 						handleTabChange={handleTabChange}
