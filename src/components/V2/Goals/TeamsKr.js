@@ -32,6 +32,7 @@ export default class TeamsOkr extends Component {
 			prevClicked: false,
 			crTeams: [],
 			metricId: '5',
+			disabledNodes: [],
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
@@ -48,6 +49,16 @@ export default class TeamsOkr extends Component {
 			this.setState({ callAgain: false });
 		} else {
 			if (
+				this.state.disabledNodes.length === 0 &&
+				this.props.treeNodesData &&
+				this.props.treeNodesData.length > 0 &&
+				this.treeObj &&
+				this.props.disabledNodes.length > 0
+			) {
+				this.setState({ disabledNodes: this.props.disabledNodes });
+				//this.treeObj.disableNodes(this.props.disabledNodes);
+			}
+			if (
 				(prevS.nextClicked === true || prevS.prevClicked === true) &&
 				this.props.treeNodesData &&
 				this.props.treeNodesData.length > 0 &&
@@ -59,12 +70,19 @@ export default class TeamsOkr extends Component {
 					if (prevS.selectedTeamIds.indexOf(parentData.id.toString()) !== -1) {
 						parentData.isChecked = true;
 						parentData.hasForm = true;
+					} else {
+						parentData.isChecked = false;
+						parentData.hasForm = false;
 					}
 					parentData.children.forEach((childData) => {
 						if (prevS.selectedTeamIds.indexOf(childData.id.toString()) !== -1) {
 							childData.isChecked = true;
 							childData.hasForm = true;
 							expandedNodes.push(parentData.id.toString());
+							treeData.expanded = true;
+						} else {
+							childData.isChecked = false;
+							childData.hasForm = false;
 						}
 					});
 				});
@@ -175,17 +193,17 @@ export default class TeamsOkr extends Component {
 					nodeDetails.hasChildren = false;
 				}
 				if (nodeData[0].parentID) {
-					this.treeObj.uncheckAll([nodeData[0].parentID]);
+					//this.treeObj.uncheckAll([nodeData[0].parentID]);
 					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
-						this.treeObj.checkAll([nodeDetails.id]);
+						//this.treeObj.checkAll([nodeDetails.id]);
 					} else {
-						this.treeObj.uncheckAll([nodeDetails.id]);
+						//this.treeObj.uncheckAll([nodeDetails.id]);
 					}
-					let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
-					parentNodeData[0].isChecked = false;
-					parentNodeData[0].hasForm = false;
+					//let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
+					//parentNodeData[0].isChecked = false;
+					//parentNodeData[0].hasForm = false;
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
-					this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
+					//this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
 				} else {
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
 					let childList = [];
@@ -196,6 +214,7 @@ export default class TeamsOkr extends Component {
 					}
 					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 						this.treeObj.checkAll(childList);
+						//this.treeObj.disableNodes(childList);
 					} else {
 						this.treeObj.uncheckAll(childList);
 					}
@@ -416,7 +435,8 @@ export default class TeamsOkr extends Component {
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
-		this.setState({ nextClicked: true, crTeams: nodes });
+		let selectedIDs = nodes.map((field) => field.id);
+		this.setState({ nextClicked: true, crTeams: nodes, selectedTeamIds: selectedIDs });
 	};
 
 	handleBack = () => {
@@ -467,7 +487,6 @@ export default class TeamsOkr extends Component {
 																}}
 																nodeTemplate={this.nodeTemplate.bind(this)}
 																nodeClicked={this.nodeClicked.bind(this)}
-																autoCheck={false}
 															/>
 														</div>
 
