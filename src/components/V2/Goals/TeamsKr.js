@@ -13,7 +13,6 @@ import { ClickAwayListener } from '@material-ui/core';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
-import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 
 //enableRipple(true);
@@ -33,7 +32,6 @@ export default class TeamsOkr extends Component {
 			prevClicked: false,
 			crTeams: [],
 			metricId: '5',
-			showAlert: false,
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
@@ -50,7 +48,7 @@ export default class TeamsOkr extends Component {
 			this.setState({ callAgain: false });
 		} else {
 			if (
-				prevS.nextClicked === true &&
+				(prevS.nextClicked === true || prevS.prevClicked === true) &&
 				this.props.treeNodesData &&
 				this.props.treeNodesData.length > 0 &&
 				this.treeObj
@@ -94,7 +92,61 @@ export default class TeamsOkr extends Component {
 		this.props.setOpen(false);
 	};
 	handleInput = (searchString) => {
-		this.props.searchNode(searchString);
+		let filteredData = [];
+		let objData = Object.assign([], this.props.completeOrgData);
+		let treeData1 = [];
+		if (this.treeObj) {
+			let treeData = this.treeObj.getTreeData();
+			let element = Object.assign({}, treeData[0]);
+			let childData = [];
+			if (this.props.completeOrgData && this.props.completeOrgData.length > 0) {
+				this.props.completeOrgData[0].children.forEach((child, key) => {
+					let childIndex = element.children.findIndex((child1) => child.id == child1.id);
+					if (childIndex > -1) {
+						childData.push(element.children[childIndex]);
+						element.expanded = true;
+						element.isChecked = false;
+					} else {
+						childData.push(child);
+					}
+					if (this.state.selectedTeamIds.indexOf(childData[key].id.toString()) !== -1) {
+						childData[key].isChecked = true;
+						childData[key].hasForm = true;
+					}
+				});
+				element.children = childData;
+				objData[0] = element;
+				treeData1.push(element);
+			}
+		}
+		if (searchString.length >= 3) {
+			let teamData = objData[0];
+			let dataToAdd = {};
+			if (teamData.fullName.toLowerCase().indexOf(searchString.toLowerCase()) > -1) {
+				dataToAdd = teamData;
+			} else if (teamData.children && teamData.children.length > 0) {
+				let childToAdd = [];
+				teamData.children.forEach((childData) => {
+					if (childData.fullName.toLowerCase().indexOf(searchString.toLowerCase()) > -1) {
+						childToAdd.push(childData);
+					}
+				});
+				if (childToAdd.length > 0) {
+					dataToAdd = Object.assign(dataToAdd, teamData);
+					dataToAdd.expanded = true;
+					dataToAdd.children = childToAdd;
+				}
+			}
+			if (Object.keys(dataToAdd).length > 0) {
+				filteredData.push(dataToAdd);
+			}
+			this.props.setTreeNodesData(filteredData);
+		} else {
+			this.props.setTreeNodesData(treeData1);
+			if (treeData1.length > 0) {
+				//this.treeObj.refreshNode(objData[0].id);
+			}
+		}
 	};
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
@@ -114,7 +166,32 @@ export default class TeamsOkr extends Component {
 					nodeData[0].hasForm = false;
 					nodeDetails.hasChildren = false;
 				}
-				this.treeObj.refreshNode(nodeDetails.id, nodeData);
+				if (nodeData[0].parentID) {
+					this.treeObj.uncheckAll([nodeData[0].parentID]);
+					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
+						this.treeObj.checkAll([nodeDetails.id]);
+					} else {
+						this.treeObj.uncheckAll([nodeDetails.id]);
+					}
+					let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
+					parentNodeData[0].isChecked = false;
+					parentNodeData[0].hasForm = false;
+					this.treeObj.refreshNode(nodeDetails.id, nodeData);
+					this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
+				} else {
+					this.treeObj.refreshNode(nodeDetails.id, nodeData);
+					let childList = [];
+					if (nodeData[0].children) {
+						nodeData[0].children.forEach((child) => {
+							childList.push(child.id);
+						});
+					}
+					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
+						this.treeObj.checkAll(childList);
+					} else {
+						this.treeObj.uncheckAll(childList);
+					}
+				}
 			}
 		}
 	};
@@ -286,9 +363,21 @@ export default class TeamsOkr extends Component {
 			if (treeData.length > 0) {
 				if (treeData[0].isParent) {
 					parentTreeData[treeData[0].id] = treeData[0];
-					//parentArr.push(treeData[0].id);
-					//nodes.push(treeData[0]);
-				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
+					treeData[0].children.forEach((child) => {
+						if (parentArr.indexOf(child.id) === -1) {
+							child['dueDate'] = treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : child['dueDate'];
+							child['startDate'] = treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : child['startDate'];
+							if (treeData[0]['startValue']) {
+								child['startValue'] = treeData[0]['startValue'];
+							}
+							if (treeData[0]['targetValue']) {
+								child['targetValue'] = treeData[0]['targetValue'];
+							}
+							nodes.push(child);
+							parentArr.push(child.id);
+						}
+					});
+				} else if (parentArr.indexOf(treeData[0].id) === -1) {
 					let parentID = treeData[0].parentID;
 					if (treeData[0].parentID && parentTreeData[parentID]) {
 						treeData[0]['dueDate'] =
@@ -302,6 +391,7 @@ export default class TeamsOkr extends Component {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
 						}
 					}
+					parentArr.push(treeData[0].id);
 					nodes.push(treeData[0]);
 				}
 			}
@@ -316,17 +406,9 @@ export default class TeamsOkr extends Component {
 
 	handleNext = () => {
 		const selectedT = this.treeObj.getAllCheckedNodes();
-		if (!this.state.selectedTeamIds.length && !selectedT.length) {
-			this.setState({ showAlert: true });
-		} else {
-			this.props.setSelectedValues(selectedT);
-			let nodes = this.getSelectedNodes(selectedT);
-			this.setState({ nextClicked: true, crTeams: nodes, showAlert: false });
-		}
-	};
-
-	handleCloseModal = () => {
-		this.setState({ showAlert: !this.state.showAlert });
+		this.props.setSelectedValues(selectedT);
+		let nodes = this.getSelectedNodes(selectedT);
+		this.setState({ nextClicked: true, crTeams: nodes });
 	};
 
 	handleBack = () => {
@@ -377,6 +459,7 @@ export default class TeamsOkr extends Component {
 																}}
 																nodeTemplate={this.nodeTemplate.bind(this)}
 																nodeClicked={this.nodeClicked.bind(this)}
+																autoCheck={false}
 															/>
 														</div>
 
@@ -447,14 +530,6 @@ export default class TeamsOkr extends Component {
 					)
 				) : (
 					''
-				)}
-				{this.state.showAlert && (
-					<AlertDialog
-						isCancel={true}
-						message={this.props.t('selectContrib')}
-						handleCloseModal={this.handleCloseModal}
-						modalOpen
-					/>
 				)}
 			</Fragment>
 		);
