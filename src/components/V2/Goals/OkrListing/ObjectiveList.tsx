@@ -442,7 +442,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														!isLocked &&
 														!showArchiveList &&
 														!currentUser &&
-														kr.teamId !== Enums.ZERO &&
+														// kr.teamId !== Enums.ZERO &&
 														kr?.owner === userDetail?.employeeId && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
@@ -587,7 +587,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && (
+							{!showArchiveList && !isLocked && !currentUser && okr?.owner === userDetail?.employeeId && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'

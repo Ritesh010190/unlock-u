@@ -38,8 +38,11 @@ export default class TeamsOkr extends Component {
 	}
 	componentDidMount() {}
 	componentDidUpdate(prevP, prevS) {
-		if (this.props.keyAttribute.metricId && this.state.metricId != this.props.keyAttribute.metricId) {
-			this.setState({ metricId: this.props.keyAttribute.metricId });
+		if (
+			this.props.selectedMetricDetail.selectedMetric.metricId &&
+			this.state.metricId != this.props.selectedMetricDetail.selectedMetric.metricId
+		) {
+			this.setState({ metricId: this.props.selectedMetricDetail.selectedMetric.metricId });
 		}
 		if (this.state.callAgain === true) {
 			this.setState({ callAgain: false });
@@ -89,7 +92,61 @@ export default class TeamsOkr extends Component {
 		this.props.setOpen(false);
 	};
 	handleInput = (searchString) => {
-		this.props.searchNode(searchString);
+		let filteredData = [];
+		let objData = Object.assign([], this.props.completeOrgData);
+		let treeData1 = [];
+		if (this.treeObj) {
+			let treeData = this.treeObj.getTreeData();
+			let element = Object.assign({}, treeData[0]);
+			let childData = [];
+			if (this.props.completeOrgData && this.props.completeOrgData.length > 0) {
+				this.props.completeOrgData[0].children.forEach((child, key) => {
+					let childIndex = element.children.findIndex((child1) => child.id == child1.id);
+					if (childIndex > -1) {
+						childData.push(element.children[childIndex]);
+						element.expanded = true;
+						element.isChecked = false;
+					} else {
+						childData.push(child);
+					}
+					if (this.state.selectedTeamIds.indexOf(childData[key].id.toString()) !== -1) {
+						childData[key].isChecked = true;
+						childData[key].hasForm = true;
+					}
+				});
+				element.children = childData;
+				objData[0] = element;
+				treeData1.push(element);
+			}
+		}
+		if (searchString.length >= 3) {
+			let teamData = objData[0];
+			let dataToAdd = {};
+			if (teamData.fullName.toLowerCase().indexOf(searchString.toLowerCase()) > -1) {
+				dataToAdd = teamData;
+			} else if (teamData.children && teamData.children.length > 0) {
+				let childToAdd = [];
+				teamData.children.forEach((childData) => {
+					if (childData.fullName.toLowerCase().indexOf(searchString.toLowerCase()) > -1) {
+						childToAdd.push(childData);
+					}
+				});
+				if (childToAdd.length > 0) {
+					dataToAdd = Object.assign(dataToAdd, teamData);
+					dataToAdd.expanded = true;
+					dataToAdd.children = childToAdd;
+				}
+			}
+			if (Object.keys(dataToAdd).length > 0) {
+				filteredData.push(dataToAdd);
+			}
+			this.props.setTreeNodesData(filteredData);
+		} else {
+			this.props.setTreeNodesData(treeData1);
+			if (treeData1.length > 0) {
+				//this.treeObj.refreshNode(objData[0].id);
+			}
+		}
 	};
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
@@ -108,12 +165,33 @@ export default class TeamsOkr extends Component {
 					nodeDetails.hasForm = false;
 					nodeData[0].hasForm = false;
 					nodeDetails.hasChildren = false;
-					nodeData[0]['dueDate'] = '';
-					nodeData[0]['startDate'] = '';
-					nodeData[0]['currentValue'] = '';
-					nodeData[0]['targetValue'] = '';
 				}
-				this.treeObj.refreshNode(nodeDetails.id, nodeData);
+				if (nodeData[0].parentID) {
+					this.treeObj.uncheckAll([nodeData[0].parentID]);
+					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
+						this.treeObj.checkAll([nodeDetails.id]);
+					} else {
+						this.treeObj.uncheckAll([nodeDetails.id]);
+					}
+					let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
+					parentNodeData[0].isChecked = false;
+					parentNodeData[0].hasForm = false;
+					this.treeObj.refreshNode(nodeDetails.id, nodeData);
+					this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
+				} else {
+					this.treeObj.refreshNode(nodeDetails.id, nodeData);
+					let childList = [];
+					if (nodeData[0].children) {
+						nodeData[0].children.forEach((child) => {
+							childList.push(child.id);
+						});
+					}
+					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
+						this.treeObj.checkAll(childList);
+					} else {
+						this.treeObj.uncheckAll(childList);
+					}
+				}
 			}
 		}
 	};
@@ -121,7 +199,10 @@ export default class TeamsOkr extends Component {
 	checkNumber = (value, oldValue) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
-		if (this.props.keyAttribute.metricId && this.props.keyAttribute.metricId === 2) {
+		if (
+			this.props.selectedMetricDetail.selectedMetric.metricId &&
+			this.props.selectedMetricDetail.selectedMetric.metricId === 2
+		) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
 				return parseFloat(!Boolean(value) ? 0 : value);
@@ -188,8 +269,8 @@ export default class TeamsOkr extends Component {
 			}
 			if (
 				treeData[0]['targetValue'] &&
-				treeData[0]['currentValue'] &&
-				treeData[0]['targetValue'] == treeData[0]['currentValue']
+				treeData[0]['startValue'] &&
+				treeData[0]['targetValue'] == treeData[0]['startValue']
 			) {
 				if (treeData[0]['invalid']) {
 					treeData[0]['invalid']['targetValue'] = 'Current and Target value is same';
@@ -198,8 +279,8 @@ export default class TeamsOkr extends Component {
 				}
 			} else if (
 				treeData[0]['targetValue'] &&
-				treeData[0]['currentValue'] &&
-				treeData[0]['targetValue'] != treeData[0]['currentValue'] &&
+				treeData[0]['startValue'] &&
+				treeData[0]['targetValue'] != treeData[0]['startValue'] &&
 				treeData[0]['invalid']
 			) {
 				delete treeData[0]['invalid']['targetValue'];
@@ -223,10 +304,18 @@ export default class TeamsOkr extends Component {
 	};
 	resetForm = (NodeId) => {
 		let treeData = this.treeObj.getTreeData(NodeId);
-		treeData[0]['dueDate'] = '';
-		treeData[0]['startDate'] = '';
-		treeData[0]['currentValue'] = '';
-		treeData[0]['targetValue'] = '';
+		treeData[0]['dueDate'] = this.props.keyAttribute.dueDate
+			? this.props.keyAttribute.dueDate
+			: this.props.keyData.dueDate;
+		treeData[0]['startDate'] = this.props.keyAttribute.startDate
+			? this.props.keyAttribute.startDate
+			: this.props.keyData.startDate;
+		treeData[0]['startValue'] = this.props.keyAttribute.startValue
+			? this.props.keyAttribute.startValue
+			: this.props.keyData.startValue;
+		treeData[0]['targetValue'] = this.props.keyAttribute.targetValue
+			? this.props.keyAttribute.targetValue
+			: this.props.keyData.targetValue;
 		delete treeData[0]['invalid'];
 		this.treeObj.refreshNode(NodeId, treeData);
 		this.props.setTreeNodesData(this.treeObj.getTreeData());
@@ -274,20 +363,35 @@ export default class TeamsOkr extends Component {
 			if (treeData.length > 0) {
 				if (treeData[0].isParent) {
 					parentTreeData[treeData[0].id] = treeData[0];
-					//parentArr.push(treeData[0].id);
-					//nodes.push(treeData[0]);
-				} else if (parentArr.indexOf(treeData[0].parentID) === -1) {
+					treeData[0].children.forEach((child) => {
+						if (parentArr.indexOf(child.id) === -1) {
+							child['dueDate'] = treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : child['dueDate'];
+							child['startDate'] = treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : child['startDate'];
+							if (treeData[0]['startValue']) {
+								child['startValue'] = treeData[0]['startValue'];
+							}
+							if (treeData[0]['targetValue']) {
+								child['targetValue'] = treeData[0]['targetValue'];
+							}
+							nodes.push(child);
+							parentArr.push(child.id);
+						}
+					});
+				} else if (parentArr.indexOf(treeData[0].id) === -1) {
 					let parentID = treeData[0].parentID;
 					if (treeData[0].parentID && parentTreeData[parentID]) {
-						treeData[0]['dueDate'] = parentTreeData[parentID]['dueDate'];
-						treeData[0]['startDate'] = parentTreeData[parentID]['startDate'];
-						if (parentTreeData[parentID]['currentValue']) {
-							treeData[0]['currentValue'] = parentTreeData[parentID]['currentValue'];
+						treeData[0]['dueDate'] =
+							treeData[0]['dueDate'] != '' ? treeData[0]['dueDate'] : parentTreeData[parentID]['dueDate'];
+						treeData[0]['startDate'] =
+							treeData[0]['startDate'] != '' ? treeData[0]['startDate'] : parentTreeData[parentID]['startDate'];
+						if (parentTreeData[parentID]['startValue'] && !treeData[0]['startValue']) {
+							treeData[0]['startValue'] = parentTreeData[parentID]['startValue'];
 						}
-						if (parentTreeData[parentID]['targetValue']) {
+						if (parentTreeData[parentID]['targetValue'] && !treeData[0]['targetValue']) {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
 						}
 					}
+					parentArr.push(treeData[0].id);
 					nodes.push(treeData[0]);
 				}
 			}
@@ -318,7 +422,13 @@ export default class TeamsOkr extends Component {
 					this.state.nextClicked === false ? (
 						<Box>
 							{this.props.open ? (
-								<Box className='contributor-details-popover'>
+								<Box
+									className={
+										this.props.keyAttribute && !this.props.keyAttribute.goalKeyId
+											? 'contributor-details-popover createdPopover'
+											: 'contributor-details-popover'
+									}
+								>
 									<ClickAwayListener onClickAway={this.handleClose}>
 										<Box className='contributors contibutor-score teams-data'>
 											<Box className='tree-view-popover contributor-details-popover'>
@@ -349,6 +459,7 @@ export default class TeamsOkr extends Component {
 																}}
 																nodeTemplate={this.nodeTemplate.bind(this)}
 																nodeClicked={this.nodeClicked.bind(this)}
+																autoCheck={false}
 															/>
 														</div>
 
@@ -459,7 +570,7 @@ export const PageFormSection = (props) => {
 						avatarGroupClassName='contributor-user-avatar'
 					/>
 				) : (
-					''
+					<span className='avatar-box'></span>
 				)}
 
 				<span className='disp-flex reset' onClick={resetForm}>
@@ -468,7 +579,9 @@ export const PageFormSection = (props) => {
 			</Box>
 
 			<div className='assign-target-title disp-flex'>
-				{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+				{props.selectedMetricDetail.selectedMetric.metricId &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -507,17 +620,19 @@ export const PageFormSection = (props) => {
 					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 				/>
 			</Box>
-			{props.keyAttribute.metricId && props.keyAttribute.metricId !== 5 && props.keyAttribute.metricId !== 4 ? (
+			{props.selectedMetricDetail.selectedMetric.metricId &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField
 							className='current-value'
 							label={'Current'}
-							placeholder={props.keyAttribute.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['currentValue'] ? props.data['currentValue'] : ''}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
+							defaultValue={props.data['startValue'] ? props.data['startValue'] : ''}
 							fullWidth
 							onChange={(e) => {
-								valueChanged(e.target.value, 'currentValue', 'text');
+								valueChanged(e.target.value, 'startValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
@@ -537,11 +652,9 @@ export const PageFormSection = (props) => {
 									</InputAdornment>
 								),
 							}}
-							error={props.data['invalid'] && props.data['invalid']['currentValue'] ? true : false}
+							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
 							helperText={
-								props.data['invalid'] && props.data['invalid']['currentValue']
-									? props.data['invalid']['currentValue']
-									: ''
+								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
 							}
 						/>
 						<Box className='matrics-field-seprator' component='span'>
@@ -550,7 +663,7 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='target-value'
 							label={'Target'}
-							placeholder={props.keyAttribute.metricId === 2 ? '0.00' : '0'}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
 							defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
 							fullWidth
 							onChange={(e) => {

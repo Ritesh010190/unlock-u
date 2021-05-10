@@ -590,21 +590,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				score: 0,
 				startDate: selectedTeam.startDate,
 				dueDate: selectedTeam.dueDate,
-				currentValue: selectedTeam.currentValue,
+				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				krStatusId: 2,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
 				year: year,
-				startValue: 0,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
 			};
 			updateContributors.push(contData);
 		});
-		console.log(updateContributors);
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
 		updateKeyAttrDetail('contributors', updateContributors);
@@ -773,6 +771,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				});
 			}
 		}
+
 		contributor.forEach((contributor: any) => {
 			if (contributor.isTeamSelected === true) {
 				//selVal.push(contributor.teamId);
@@ -790,6 +789,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}*/
 			}
 		});
+		if (selValParent.length > 0) {
+			data = data.filter((item: any) => item.organisationId == selValParent[0]);
+			setTeamDetails(data);
+		} else if (selValChild.length > 0) {
+			let teamIdToFilter = selValChild[0].split('_')[0];
+			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
+			setTeamDetails(data);
+		}
+		let startDate = getMinDate(
+			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+		);
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -815,15 +826,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					(parentCounter[orgData.organisationId] &&
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
 				expanded: false,
-				startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
-				dueDate: keyAttribute.duetDate ? keyAttribute.dueDate : keyData.dueDate,
-				currentValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				startDate: startDate,
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
+				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
 					dueDate: nodesData[orgData.organisationId]['dueDate'],
-					currentValue: nodesData[orgData.organisationId]['currentValue'],
+					startValue: nodesData[orgData.organisationId]['startValue'],
 					startDate: nodesData[orgData.organisationId]['startDate'],
 					targetValue: nodesData[orgData.organisationId]['targetValue'],
 				});
@@ -854,7 +865,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					parentID: orgData.organisationId,
 					hasForm: isExists,
 					teamId: orgData.organisationId,
-					startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					startDate: startDate,
 					dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 				};
 				if (isExists === true) {
@@ -863,11 +874,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				if (nodesData[childKey]) {
 					childObj = Object.assign(childObj, {
 						dueDate: nodesData[childKey]['dueDate'],
-						currentValue: nodesData[childKey]['currentValue'],
+						startValue: nodesData[childKey]['startValue'],
 						startDate: nodesData[childKey]['startDate'],
 						targetValue: nodesData[childKey]['targetValue'],
 					});
 					teamObj.expanded = true;
+				} else {
+					childObj = Object.assign(childObj, {
+						dueDate: teamObj['dueDate'],
+						startValue: teamObj['startValue'],
+						startDate: teamObj['startDate'],
+						targetValue: teamObj['targetValue'],
+					});
 				}
 				childrenData.push(childObj);
 				tCount++;
@@ -875,7 +893,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
-
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -1292,13 +1309,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
-											{contributorDetails && contributorDetails.length > 0 && (
+											{contributorDetails && contributorDetails.length > 0 ? (
 												<OKRButton
 													className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
 													handleClick={onHandleShowAllContributors}
+												/>
+											) : (
+												<OKRButton
+													className={'expand-btn collapse disabled'}
+													disabled={hideDefaultButton}
+													icon={<RightArrowIcon />}
+													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													// handleClick={onHandleShowAllContributors}
 												/>
 											)}
 										</Box>
@@ -1340,6 +1365,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
 										getCurrencyIcon={getCurrencyIcon}
 										selectedMetricDetail={selectedMetricDetail}
+										keyData={keyData}
 									></TeamsKr>
 
 									{addContributorOpen ? (

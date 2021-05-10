@@ -119,7 +119,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		setCurrentGoalId(item.goalTypeId);
-		goalsAttribute.goalTypeId = item.goalTypeId;
+		setGoalsAttribute({ ...goalsAttribute, goalTypeId: item.goalTypeId });
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
 			setShowTeamsOkr(true);
 			getUserTeams();
@@ -171,6 +171,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			completeOrgData.forEach((orgData: any) => {
 				if (orgData.id == selectedT.id) {
 					orgData.isChecked = true;
+					orgData.selected = true;
 				}
 			});
 		});
@@ -191,6 +192,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		} else {
 			setTreeNodesData(completeOrgData);
 		}
+	};
+	const setDeletedNodes = (nodes: any) => {
+		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
+		objectiveDetail.teamOkrRequests = nodes;
+		setSelectedTeams(nodes);
 	};
 
 	return (
@@ -337,6 +343,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
 							totalCount={totalCount}
 							t={t}
+							setDeletedNodes={setDeletedNodes}
 							chartType={'okr'}
 						></TeamsOkr>
 					</Box>
@@ -433,6 +440,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
+								setIsSaveDisabled(false);
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 									updateGoalStartDate(detail, true);
 								} else {
@@ -445,6 +453,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							durationCycleDetail={durationCycleDetail}
 							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
+								setIsSaveDisabled(false);
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 									updateGoalDueDate(date, true);
 								} else {
