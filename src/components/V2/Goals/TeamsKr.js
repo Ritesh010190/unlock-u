@@ -52,10 +52,10 @@ export default class TeamsOkr extends Component {
 				this.state.disabledNodes.length === 0 &&
 				this.props.treeNodesData &&
 				this.props.treeNodesData.length > 0 &&
-				this.treeObj && 
-				this.props.disabledNodes.length > 0 
+				this.treeObj &&
+				this.props.disabledNodes.length > 0
 			) {
-				this.setState({disabledNodes: this.props.disabledNodes})
+				this.setState({ disabledNodes: this.props.disabledNodes });
 				//this.treeObj.disableNodes(this.props.disabledNodes);
 			}
 			if (
@@ -435,7 +435,7 @@ export default class TeamsOkr extends Component {
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
-		let selectedIDs = nodes.map(field => field.id);
+		let selectedIDs = nodes.map((field) => field.id);
 		this.setState({ nextClicked: true, crTeams: nodes, selectedTeamIds: selectedIDs });
 	};
 
