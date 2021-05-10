@@ -95,7 +95,7 @@ export default class TeamsOkr extends Component {
 		let filteredData = [];
 		let objData = Object.assign([], this.props.completeOrgData);
 		let treeData1 = [];
-		if(this.treeObj) {
+		if (this.treeObj) {
 			let treeData = this.treeObj.getTreeData();
 			let element = Object.assign({}, treeData[0]);
 			let childData = [];
@@ -103,11 +103,11 @@ export default class TeamsOkr extends Component {
 				this.props.completeOrgData[0].children.forEach((child, key) => {
 					let childIndex = element.children.findIndex((child1) => child.id == child1.id);
 					if (childIndex > -1) {
-						childData.push(element.children[childIndex])
+						childData.push(element.children[childIndex]);
 						element.expanded = true;
 						element.isChecked = false;
 					} else {
-						childData.push(child)
+						childData.push(child);
 					}
 					if (this.state.selectedTeamIds.indexOf(childData[key].id.toString()) !== -1) {
 						childData[key].isChecked = true;
@@ -143,7 +143,7 @@ export default class TeamsOkr extends Component {
 			this.props.setTreeNodesData(filteredData);
 		} else {
 			this.props.setTreeNodesData(treeData1);
-			if(treeData1.length>0){
+			if (treeData1.length > 0) {
 				//this.treeObj.refreshNode(objData[0].id);
 			}
 		}
@@ -166,11 +166,11 @@ export default class TeamsOkr extends Component {
 					nodeData[0].hasForm = false;
 					nodeDetails.hasChildren = false;
 				}
-				if(nodeData[0].parentID){
+				if (nodeData[0].parentID) {
 					this.treeObj.uncheckAll([nodeData[0].parentID]);
 					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 						this.treeObj.checkAll([nodeDetails.id]);
-					} else{
+					} else {
 						this.treeObj.uncheckAll([nodeDetails.id]);
 					}
 					let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
@@ -178,14 +178,13 @@ export default class TeamsOkr extends Component {
 					parentNodeData[0].hasForm = false;
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
 					this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
-					
-				} else{
+				} else {
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
 					let childList = [];
-					if(nodeData[0].children) {
-						nodeData[0].children.forEach(child =>{
+					if (nodeData[0].children) {
+						nodeData[0].children.forEach((child) => {
 							childList.push(child.id);
-						})
+						});
 					}
 					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 						this.treeObj.checkAll(childList);
@@ -375,7 +374,7 @@ export default class TeamsOkr extends Component {
 								child['targetValue'] = treeData[0]['targetValue'];
 							}
 							nodes.push(child);
-							parentArr.push(child.id)
+							parentArr.push(child.id);
 						}
 					});
 				} else if (parentArr.indexOf(treeData[0].id) === -1) {
@@ -392,7 +391,7 @@ export default class TeamsOkr extends Component {
 							treeData[0]['targetValue'] = parentTreeData[parentID]['targetValue'];
 						}
 					}
-					parentArr.push(treeData[0].id)
+					parentArr.push(treeData[0].id);
 					nodes.push(treeData[0]);
 				}
 			}
