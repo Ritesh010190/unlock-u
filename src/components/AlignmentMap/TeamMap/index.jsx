@@ -93,7 +93,7 @@ export default class TeamMap extends SampleBase {
 		const { alignTeamResult } = this.props;
 		//const { t } = useTranslation();
 		let alignmentData = [];
-		if (alignTeamResult.length <= 0) {
+		if (alignTeamResult && alignTeamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>

@@ -10,7 +10,7 @@ import TeamMap from '../TeamMap';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentListing: React.FC<any> = (props) => {
-	const { tabFilter, tabValue, handleDeleteOkr, alignResult } = props;
+	const { tabFilter, tabValue, handleDeleteOkr, alignResult, alignTeamResult } = props;
 	const userDetail = getUserDetails();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 
@@ -64,17 +64,21 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabValue === 1 ? (
 							<Box className='team-relaxed-tab'>
-								<TeamMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
-									setOpenDrawer={props.setOpenDrawer}
-									setModalProps={props.setModalProps}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								/>
+								{alignTeamResult && alignTeamResult.length <= 0 ? (
+									<TeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : (
+									<Fragment>No Data Found</Fragment>
+								)}
 							</Box>
 						) : (
 							<></>
