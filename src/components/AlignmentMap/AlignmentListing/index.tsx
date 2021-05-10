@@ -10,7 +10,7 @@ import TeamMap from '../TeamMap';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentListing: React.FC<any> = (props) => {
-	const { tabFilter, tabValue, handleDeleteOkr } = props;
+	const { tabFilter, tabValue, handleDeleteOkr, alignResult } = props;
 	const userDetail = getUserDetails();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 
@@ -46,17 +46,21 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabValue === 0 ? (
 							<Box className='relaxed-tab'>
-								<RelaxedMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
-									setOpenDrawer={props.setOpenDrawer}
-									setModalProps={props.setModalProps}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								/>
+								{alignResult && alignResult.length > 0 ? (
+									<RelaxedMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : (
+									<Fragment>No Data Found</Fragment>
+								)}
 							</Box>
 						) : tabValue === 1 ? (
 							<Box className='team-relaxed-tab'>
@@ -80,15 +84,19 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabValue === 0 ? (
 							<Box className='compact-tab'>
-								<CompactViewOKRMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								/>
+								{alignResult && alignResult.length > 0 ? (
+									<CompactViewOKRMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : (
+									<Fragment>No Data Found</Fragment>
+								)}
 							</Box>
 						) : tabValue === 1 ? (
 							<Box className='compact-tab'> team compact tab</Box>
@@ -100,25 +108,33 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Box className='ultraCompact-tab'>Ultra Compact</Box>
 				) : tabFilter === 'peoplerelaxed' ? (
 					<Box className='people-relexed-tab'>
-						<PeopleMap
-							{...props}
-							userDetail={userDetail}
-							tabValue={tabValue}
-							tabFilter={tabFilter}
-							updateProgress={updateProgress}
-							showEditLoader={showEditLoader}
-						/>
+						{alignResult && alignResult.length > 0 ? (
+							<PeopleMap
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								updateProgress={updateProgress}
+								showEditLoader={showEditLoader}
+							/>
+						) : (
+							<Fragment>No Data Found</Fragment>
+						)}
 					</Box>
 				) : tabFilter === 'peoplecompact' ? (
 					<Box className='people-compact-tab'>
-						<CompactViewPeopleMap
-							{...props}
-							userDetail={userDetail}
-							tabValue={tabValue}
-							tabFilter={tabFilter}
-							updateProgress={updateProgress}
-							showEditLoader={showEditLoader}
-						/>
+						{alignResult && alignResult.length > 0 ? (
+							<CompactViewPeopleMap
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								updateProgress={updateProgress}
+								showEditLoader={showEditLoader}
+							/>
+						) : (
+							<Fragment>No Data Found</Fragment>
+						)}
 					</Box>
 				) : tabFilter === 'peopleultracompact' ? (
 					<Box className='people-ultracompact-tab'>people ultra compact view</Box>
