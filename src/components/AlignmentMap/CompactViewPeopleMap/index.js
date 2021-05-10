@@ -31,7 +31,7 @@ export default class CompactViewPeopleMap extends SampleBase {
 	}
 
 	componentDidMount() {
-		this.props.getPeopleData();
+		//this.props.getPeopleData();
 	}
 
 	onItemClick(args) {

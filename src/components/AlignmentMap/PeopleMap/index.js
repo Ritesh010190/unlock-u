@@ -32,7 +32,7 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	componentDidMount() {
-		this.props.getPeopleData();
+		//this.props.getPeopleData();
 	}
 
 	onItemClick(args) {

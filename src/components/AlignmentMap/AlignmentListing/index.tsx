@@ -44,10 +44,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (tabValue === 1) {
+		if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
+			getPeopleData();
+		} else if (tabValue === 1) {
 			fetchTeamsAlignmentMap();
 		}
-	}, [tabValue]);
+	}, [tabValue, tabFilter]);
+
+	const getPeopleData = () => {
+		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props.getPeopleMapList(data);
+	};
 
 	const fetchTeamsAlignmentMap = () => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
