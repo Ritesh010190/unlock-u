@@ -215,17 +215,19 @@
 		.control-panel{
 			padding: 0 3%;
 			#toolbar_diagram{
-				overflow: hidden!important;
+				//overflow: hidden!important;
 				right:4.5%;
 	            position: fixed;
 	            top: 10.80em;
 				z-index: 99;
 				background:none;
-				width: 10% !important;
+				width: 27px !important;
 				@include flex;
-				justify-content: flex-end;
+				justify-content: flex-end;				
+				overflow: visible!important;
 				.e-hscroll-bar{
-					width:100%
+					width:100%;
+					overflow: visible!important;
 				}
 			}
 			.e-toolbar-items,.e-hscroll-content{
@@ -282,7 +284,7 @@
 						top: 0.66em;
 						border-right-width: 0;
 						border-left-color: #6b6d70;	
-						@include transform(translate(2.8em, -50%));
+						@include transform(translate(-1.1em, -50%));
 						right: 53%;
 					}
 					&:after{
@@ -309,7 +311,7 @@
 							@include transform(translate(-3em, -50%));
 						}
 						&::before{								
-							@include transform(translate(3em, -50%));				           	
+							@include transform(translate(-1em, -50%));				           	
 						}
 					}
 					&[aria-label="Zoom In"]{
