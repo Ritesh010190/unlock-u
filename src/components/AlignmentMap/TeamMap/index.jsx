@@ -163,7 +163,7 @@ export default class TeamMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'objectiveuniqueId',
+								id: 'objectiveId',
 								parentId: 'parent',
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),

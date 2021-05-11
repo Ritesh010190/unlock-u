@@ -45,7 +45,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 								color: teamOkr?.teamLogo ? 'transparent' : getRandomColor(),
 							}}
 						>
-							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
+							{getUserName({ firstName: '', lastName: '', fullName: teamOkr?.teamName })}
 						</Avatar>
 						<Box className='team-info-text'>
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
