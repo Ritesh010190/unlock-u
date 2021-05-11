@@ -68,18 +68,30 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
+								<TeamMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								/>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-									<RelaxedMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
+									// <RelaxedMap
+									// 	{...props}
+									// 	userDetail={userDetail}
+									// 	tabValue={tabValue}
+									// 	tabFilter={tabFilter}
+									// 	handleDeleteOkr={handleDeleteOkr}
+									// 	setOpenDrawer={props.setOpenDrawer}
+									// 	setModalProps={props.setModalProps}
+									// 	updateProgress={updateProgress}
+									// 	showEditLoader={showEditLoader}
+									// />
+									<></>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
