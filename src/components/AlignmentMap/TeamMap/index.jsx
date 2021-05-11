@@ -17,7 +17,9 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
-import TeamOkrCompactCard from '../AlignmentListing/TeamOkrCompactCard';
+import { localBindData } from './teamsData';
+import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 
 let diagramInstance;
 let template;
@@ -54,6 +56,35 @@ export default class TeamMap extends SampleBase {
 			cardobject.forEach(function (value, index) {
 				value.style.zIndex = cardobject.length - index;
 			});
+		}
+
+		if (data && data.data.objectiveId !== 0) {
+			if (data.data && data.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={data}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+					/>
+				);
+			} else if (data.data && data.data.objectiveType === 1) {
+				return (
+					<ObjectiveCard
+						{...this.props}
+						data={data}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+					/>
+				);
+			}
 		}
 		return <TeamOkrRelaxedCard {...this.props} data={data} />;
 	};
@@ -93,7 +124,7 @@ export default class TeamMap extends SampleBase {
 
 	render() {
 		const { teamResult } = this.props;
-		console.log('teamResult===>', teamResult);
+		
 		let alignmentData = [];
 		if (teamResult && teamResult.length <= 0) {
 			return (
@@ -165,7 +196,6 @@ export default class TeamMap extends SampleBase {
 							dataSourceSettings={{
 								id: 'objectiveId',
 								parentId: 'parent',
-								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
