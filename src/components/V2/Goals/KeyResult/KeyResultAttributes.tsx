@@ -213,20 +213,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-						let SvgIcon: any = `${item.name}Icon`;
-						let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
-						item.Component = Icon[SvgIcon];
-						item.activeButton = '';
-						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-							item.activeButton = Enums.ACTIVE;
-							item.isDisabled = true;
-							updateKeyAttrDetail('metricId', item.metricId);
-						}
-						return item;
-					})
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+								item.isDisabled = true;
+								updateKeyAttrDetail('metricId', item.metricId);
+							}
+							return item;
+					  })
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -288,13 +288,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-					item.activeButton = '';
-					item.isDisabled = false;
-					if (item.metricId === data.metricId) {
-						item.activeButton = 'active';
-					}
-					return item;
-				})
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
 				: [];
 
 		if (data.metricId === 2) {
@@ -558,11 +558,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? isExist
 						? contributorDetails.map((item: any) => {
-							if (isExist && item.employeeId === contributorDetail.employeeId) {
-								item = contributorDetail;
-							}
-							return item;
-						})
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
@@ -933,8 +933,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setTreeNodesData(completeOrgData);
 		}
 	};
-	const setDataUpdated = () => { };
-	const setIsSaveDisabled = () => { };
+	const setDataUpdated = () => {};
+	const setIsSaveDisabled = () => {};
 
 	return (
 		<Fragment>
@@ -1187,8 +1187,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Popper>
 								</Box>
 								{selectedMetricDetail?.selectedMetric &&
-									(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
-										selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
+								(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
+									selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
 									<Box className='msg'>{t('trackingProgress')}</Box>
 								) : (
 									<></>
@@ -1203,10 +1203,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.startValue
 													? keyAttribute.startValue
 													: isStartValueUpdated
+													? keyAttribute.startValue
 														? keyAttribute.startValue
-															? keyAttribute.startValue
-															: ''
-														: keyData.startValue || ''
+														: ''
+													: keyData.startValue || ''
 											}
 											className='current-value'
 											label={'Current'}
@@ -1246,10 +1246,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.targetValue
 													? keyAttribute.targetValue
 													: isTargetValueUpdated
+													? keyAttribute.targetValue
 														? keyAttribute.targetValue
-															? keyAttribute.targetValue
-															: ''
-														: keyData.targetValue || ''
+														: ''
+													: keyData.targetValue || ''
 											}
 											className='target-value'
 											label={'Target'}
@@ -1328,7 +1328,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-												// handleClick={onHandleShowAllContributors}
+													// handleClick={onHandleShowAllContributors}
 												/>
 											)}
 										</Box>
