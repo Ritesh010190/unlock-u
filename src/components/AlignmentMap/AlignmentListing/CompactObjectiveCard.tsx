@@ -9,7 +9,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 export interface CompactObjectveCardProps {}
 
 const CompactObjectveCard: React.FC<any> = (props: any) => {
-	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer } = props;
+	const { t, currentUser, data, handleDeleteOkr } = props;
 	const okr = data.data;
 	return (
 		<React.Fragment>
@@ -29,7 +29,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={OKRFlag} />
+								<img src={OKRFlag} alt='Okr flag' />
 							</Box>
 							<Box className='okr-after-edit'>
 								{okr?.name.length > 80 ? (
