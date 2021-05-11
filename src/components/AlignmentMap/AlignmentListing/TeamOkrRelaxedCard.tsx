@@ -68,7 +68,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 					<Box className='team-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
-								0% Progress in last 7 Days
+								{teamOkr?.teamScore || 0}% Progress in last 7 Days
 							</Typography>
 						) : teamOkr?.teamScore > 0 ? (
 							<Typography variant='body2' className='progress-started'>

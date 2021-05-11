@@ -57,6 +57,7 @@ export default class TeamMap extends SampleBase {
 		}
 		return <TeamOkrRelaxedCard {...this.props} data={data} />;
 	};
+
 	rendereComplete() {
 		// diagramInstance.reset();
 		// diagramInstance.fitToPage();
@@ -68,6 +69,7 @@ export default class TeamMap extends SampleBase {
 	handleMenuClick = (data, element) => {
 		alert(data.data.TextToShow + ' ' + element + 'd successfully');
 	};
+
 	projectActionList = (data) => {
 		let actions = [];
 		if (data.data.menuOptions) {
@@ -90,10 +92,10 @@ export default class TeamMap extends SampleBase {
 	}
 
 	render() {
-		const { alignTeamResult } = this.props;
-		//const { t } = useTranslation();
+		const { teamResult } = this.props;
+		console.log('teamResult===>', teamResult);
 		let alignmentData = [];
-		if (alignTeamResult && alignTeamResult.length <= 0) {
+		if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -106,9 +108,9 @@ export default class TeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData =
-				alignTeamResult &&
-				alignTeamResult.length > 0 &&
-				alignTeamResult.map((item, i) => {
+				teamResult &&
+				teamResult.length > 0 &&
+				teamResult.map((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
 						item.parent = '';
