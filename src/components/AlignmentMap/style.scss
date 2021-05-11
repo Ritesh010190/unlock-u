@@ -876,6 +876,13 @@
 			border: 1px solid $backgroundColor12;
 			@include border-radius(6px);
 		}
+		.cardHeader{
+			.cardHeader-col1 {
+				.cardTitle{
+					font-weight: normal;
+				}
+			}
+		}
 		.kebab-icon{
 			margin-right: -0.1875em;
 		}
@@ -911,10 +918,6 @@
 					}
 				 }	
 			}
-			 			 
-			 .card-toggle{
-				 
-			 }
 			 
 		 }
 	}
