@@ -202,7 +202,7 @@
 			}
 		}			
 	}
-	.people-relexed-tab,.people-compact-tab,.ultraCompact-tab,.people-ultracompact-tab{
+	.people-relexed-tab,.people-compact-tab,.people-ultracompact-tab{
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
 				@include transform(translate(16px , 0px));
@@ -211,6 +211,9 @@
 	}
 	.ultraCompact-tab{
 		.diagram-control-pane{
+			[id*="_tarDec_groupElement"] {
+				@include transform(translate(-20px , 0px));
+			}	
 			#diagram_diagramPorts_svg{
 				rect{
 					@include transform(translate(2px , 9px));
