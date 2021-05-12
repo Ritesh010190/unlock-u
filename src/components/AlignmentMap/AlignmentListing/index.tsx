@@ -13,6 +13,7 @@ import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import PeopleUltraCompactCard from './PeopleUltraCompactCard';
+import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -260,7 +261,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'peopleultracompact' ? (
 							<Box className='people-ultracompact-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-									<PeopleUltraCompactCard
+									<UltraCompactViewPeopleMap
 										{...props}
 										userDetail={userDetail}
 										tabValue={tabValue}

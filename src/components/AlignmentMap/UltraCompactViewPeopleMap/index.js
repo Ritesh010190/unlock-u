@@ -21,7 +21,7 @@ import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleUltraCompactCard from '../AlignmentListing/PeopleUltraCompactCard';
 let diagramInstance;
 let template;
-export default class CompactViewPeopleMap extends SampleBase {
+export default class UltraCompactViewPeopleMap extends SampleBase {
 	constructor(props) {
 		super(props);
 		this.state = {
@@ -198,8 +198,8 @@ export default class CompactViewPeopleMap extends SampleBase {
 								type: 'ComplexHierarchicalTree',
 								//orientation: 'RightToLeft',
 								orientation: 'LeftToRight',
-								horizontalSpacing: 200,
-								verticalSpacing: 130,
+								horizontalSpacing: 100,
+								verticalSpacing: 15,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
 								getLayoutInfo: (node, options) => {
@@ -263,9 +263,9 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 500;
-	obj.height = 118;
-	obj.offsetX = 500;
+	obj.width = 404;
+	obj.height = 66;
+	obj.offsetX = 404;
 	//obj.offsetY = obj.data.index * 300;
 	if (obj.data && obj.data.actionLevel === 0) {
 		obj.width = 120;

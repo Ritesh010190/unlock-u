@@ -1,33 +1,23 @@
-import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
+import { Box, IconButton, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
-import CircularProgress from '../../OkrAction/CircularProgress';
+import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { Enums } from '../../../config/enums';
-import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { getOkrProgressDetails } from '../../../config/utils';
 
 export interface PeopleUltraCompactCardProps {}
 
 const PeopleUltraCompactCard: React.FC<any> = (props: any) => {
 	const { currentUser, data, t } = props;
 	const okr = data.data;
-	const [anchorEl, setAnchorEl] = React.useState<any>(null);
-	const [open, setOpen] = React.useState<boolean>(false);
-
-	const handleOpen = (event: any) => {
-		setAnchorEl(event.currentTarget);
-		setOpen(true);
-	};
-	const handleClose = () => {
-		setOpen(false);
-		setAnchorEl(null);
-	};
+	const { color } = getOkrProgressDetails({
+		value: okr.score || okr.krScore,
+		dueDate: okr.cycleEndDate || okr.cycleEndDate,
+	});
 	return (
 		<React.Fragment>
-			<Box className='people-view-card people-compact-view'>
+			<Box className='people-view-card people-ultra-view'>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
 						{data?.data.isContributorExist === false && data?.data.isParent === true && (
@@ -61,16 +51,13 @@ const PeopleUltraCompactCard: React.FC<any> = (props: any) => {
 							/>
 							<Box className='contributor-people-info'>
 								<Typography variant='h4'>{`${data?.data.firstName} ${data?.data.lastName}`}</Typography>
-								<Typography variant='body2'>{data?.data.designation}</Typography>
 							</Box>
 						</Box>
 						<Box className='people-header-col2'>
-							<Box className='progressChart'>
-								<CircularProgress
-									percentage={data?.data.score}
-									score={data?.data.score}
-									dueDate={data?.data?.cycleEndDate}
-								/>
+							<Box className='progressText'>
+								<Typography variant='body1' style={{ color: color }}>
+									{okr?.score}%
+								</Typography>
 							</Box>
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
