@@ -539,6 +539,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										setModalProps={props.setModalProps}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										currentUser={currentUser}
 									/>
 								) : teamStatus === 'pending' ? (
 									<Box className='welcome-content'>
