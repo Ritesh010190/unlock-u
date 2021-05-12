@@ -16,6 +16,8 @@ import {
 	getKrDetail,
 	getOkrDetail,
 	updateKrProgressValue,
+	getUserTeamsData,
+	updateGoalAttributes,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -97,6 +99,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateKrProgressValue,
 			fetchFeedback,
 			fetchTeamsAlignmentMap,
+			getUserTeamsData,
+			updateGoalAttributes,
 		},
 		dispatch
 	);
