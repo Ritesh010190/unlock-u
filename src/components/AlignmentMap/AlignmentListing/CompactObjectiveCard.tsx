@@ -21,7 +21,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
-						{okr?.parent !== '' && (
+						{okr?.isSourceExist === true && (
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
