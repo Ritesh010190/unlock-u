@@ -1,16 +1,16 @@
 import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, ProfileIcon, PolygonIcon } from '../../../config/svg/CommonSvg';
+import { ProfileIcon, PolygonIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OKRButton } from '../../Common/OKRButton';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import { TeamsPopperMenu } from './../../OkrAction/TeamsPropperMenu';
 
 export interface TeamOkrRelaxedCardProps {
 	isOnHoverTrue?: Boolean;
 }
 
 const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
-	const { data } = props;
+	const { data, t, currentUser } = props;
 	const teamOkr = data.data;
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -26,17 +26,20 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 		return colorClass;
 	};
 
-	console.log(teamOkr);
 	return (
 		<React.Fragment>
 			<Box className='alignment-teams-card'>
 				<Box className='teams-card-top'>
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-					<IconButton className='connect-icon connect-icon-arrow right-arrow'>
-						<RightArrowIcon />
-					</IconButton>
+					{teamOkr?.isContributorExist === true && (
+						<IconButton className='connect-icon connect-icon-first '>
+							<RightArrowIcon />
+						</IconButton>
+					)}
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow'>
+							<RightArrowIcon />
+						</IconButton>
+					)}
 					<Box className='teams-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}
@@ -45,7 +48,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 								color: teamOkr?.teamLogo ? 'transparent' : getRandomColor(),
 							}}
 						>
-							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
+							{getUserName({ firstName: '', lastName: '', fullName: teamOkr?.teamName })}
 						</Avatar>
 						<Box className='team-info-text'>
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
@@ -61,14 +64,14 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='teams-card-actions'>
-						<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+						<TeamsPopperMenu team={teamOkr} t={t} currentUser={currentUser} {...props} type={'teams'} />
 					</Box>
 				</Box>
 				<Box className='teams-card-bottom'>
 					<Box className='team-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
-								0% Progress in last 7 Days
+								{teamOkr?.teamScore || 0}% Progress in last 7 Days
 							</Typography>
 						) : teamOkr?.teamScore > 0 ? (
 							<Typography variant='body2' className='progress-started'>

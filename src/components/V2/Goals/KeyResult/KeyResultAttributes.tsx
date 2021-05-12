@@ -123,6 +123,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [totalCount, setTotalCount] = useState<number>(0);
+	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
 
 	const [modalProps, setModalProps] = useState({
 		open: false,
@@ -872,6 +873,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				if (isExists === true) {
 					teamObj.expanded = true;
 				}
+				if (teamObj.isChecked === true) {
+					disabledNodes.push(childObj.id);
+				}
 				if (nodesData[childKey]) {
 					childObj = Object.assign(childObj, {
 						dueDate: nodesData[childKey]['dueDate'],
@@ -1368,6 +1372,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										selectedMetricDetail={selectedMetricDetail}
 										keyData={keyData}
 										completeOrgData={completeOrgData}
+										disabledNodes={disabledNodes}
 									></TeamsKr>
 
 									{addContributorOpen ? (

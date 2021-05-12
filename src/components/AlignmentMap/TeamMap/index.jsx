@@ -17,7 +17,9 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
-import TeamOkrCompactCard from '../AlignmentListing/TeamOkrCompactCard';
+import { localBindData } from './teamsData';
+import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 
 let diagramInstance;
 let template;
@@ -55,8 +57,38 @@ export default class TeamMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		return <TeamOkrRelaxedCard {...this.props} data={data} />;
+
+		if (data && data.data.objectiveId !== 0) {
+			if (data.data && data.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={data}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+					/>
+				);
+			} else if (data.data && data.data.objectiveType === 1) {
+				return (
+					<ObjectiveCard
+						{...this.props}
+						data={data}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+					/>
+				);
+			}
+		}
+		return <TeamOkrRelaxedCard {...this.props} data={data} currentUser={this.props.currentUser} />;
 	};
+
 	rendereComplete() {
 		// diagramInstance.reset();
 		// diagramInstance.fitToPage();
@@ -68,6 +100,7 @@ export default class TeamMap extends SampleBase {
 	handleMenuClick = (data, element) => {
 		alert(data.data.TextToShow + ' ' + element + 'd successfully');
 	};
+
 	projectActionList = (data) => {
 		let actions = [];
 		if (data.data.menuOptions) {
@@ -90,10 +123,10 @@ export default class TeamMap extends SampleBase {
 	}
 
 	render() {
-		const { alignTeamResult } = this.props;
-		//const { t } = useTranslation();
+		const { teamResult } = this.props;
+
 		let alignmentData = [];
-		if (alignTeamResult && alignTeamResult.length <= 0) {
+		if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -106,9 +139,9 @@ export default class TeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData =
-				alignTeamResult &&
-				alignTeamResult.length > 0 &&
-				alignTeamResult.map((item, i) => {
+				teamResult &&
+				teamResult.length > 0 &&
+				teamResult.map((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
 						item.parent = '';
@@ -116,6 +149,8 @@ export default class TeamMap extends SampleBase {
 					return item;
 				});
 		}
+
+		console.log(alignmentData);
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
@@ -161,9 +196,8 @@ export default class TeamMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'objectiveuniqueId',
+								id: 'objectiveUniqueId',
 								parentId: 'parent',
-								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
@@ -253,8 +287,8 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
 	obj.height = 180;
-	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
+	obj.offsetX = 800;
+	obj.offsetY = 100;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {

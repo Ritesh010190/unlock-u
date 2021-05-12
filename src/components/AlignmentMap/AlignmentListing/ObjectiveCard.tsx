@@ -244,7 +244,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
-						{okr?.parent !== '' && (
+						{okr?.isSourceExist === true && (
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
@@ -257,7 +257,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								{okr?.name.length > 92 ? (
 									<Tooltip title={okr?.name} arrow>
 										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 95)}...
+											{okr?.name.substring(0, 92)}...
 										</Typography>
 									</Tooltip>
 								) : (

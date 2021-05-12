@@ -17,6 +17,8 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
+import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
+import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 
 export const AlignmentListing: React.FC<any> = (props) => {
@@ -406,7 +408,43 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								)}
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>Ultra Compact</Box>
+							<Box className='ultraCompact-tab'>
+								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
+									<UltraCompactViewOKRMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : alignStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : alignStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
 						) : tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
@@ -482,7 +520,42 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								)}
 							</Box>
 						) : tabFilter === 'peopleultracompact' ? (
-							<Box className='people-ultracompact-tab'>people ultra compact view</Box>
+							<Box className='people-ultracompact-tab'>
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+									<UltraCompactViewPeopleMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : peopleStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : peopleStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
 						) : (
 							<></>
 						)}
@@ -502,6 +575,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										setModalProps={props.setModalProps}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										currentUser={currentUser}
 									/>
 								) : teamStatus === 'pending' ? (
 									<Box className='welcome-content'>

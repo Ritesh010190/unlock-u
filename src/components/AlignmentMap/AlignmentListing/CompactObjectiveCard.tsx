@@ -9,7 +9,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 export interface CompactObjectveCardProps {}
 
 const CompactObjectveCard: React.FC<any> = (props: any) => {
-	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer } = props;
+	const { t, currentUser, data, handleDeleteOkr } = props;
 	const okr = data.data;
 	return (
 		<React.Fragment>
@@ -21,7 +21,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
-						{okr?.parent !== '' && (
+						{okr?.isSourceExist === true && (
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
@@ -29,13 +29,13 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={OKRFlag} />
+								<img src={OKRFlag} alt='Okr flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 80 ? (
+								{okr?.name.length > 70 ? (
 									<Tooltip arrow title={okr?.name}>
 										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 80)}...
+											{okr?.name.substring(0, 70)}...
 										</Typography>
 									</Tooltip>
 								) : (

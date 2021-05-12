@@ -180,8 +180,8 @@ export default class PeopleMap extends SampleBase {
 							dataSourceSettings={{
 								id: 'employeeUniqueId',
 								parentId: 'parent',
-								dataSource: new DataManager(localBindData),
-								// dataSource: new DataManager(peopleData),
+								//dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(peopleData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
 									nodeModel.template = template;
