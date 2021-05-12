@@ -314,7 +314,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								<OKRButton
 									key={teamDetails[team]?.teamId}
 									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
-									text={teamDetails[team].teamName}
+									text={teamDetails[team].teamName + "-" + teamDetails[team].teamScore}
 									handleClick={(event: any) =>
 										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
 									}
@@ -357,7 +357,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 																</Avatar>
 															</ListItemAvatar>
-															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+															<ListItemText primary={<Typography variant='h5'>{team.teamName + "-" + team.teamScore}</Typography>} />
 														</MenuItem>
 													))}
 													<MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
