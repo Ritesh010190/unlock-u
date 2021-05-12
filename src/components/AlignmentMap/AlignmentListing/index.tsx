@@ -1,17 +1,24 @@
 import { Box, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
-import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
+import {
+	getQuarterStartEnd,
+	getUserDetails,
+	getCurrentUserDetails,
+	createUUID,
+	formatDate,
+} from '../../../config/utils';
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
 import CompactViewPeopleMap from '../CompactViewPeopleMap';
 import { Enums } from '../../../config/enums';
 import TeamMap from '../TeamMap';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
+import { useSnackbar } from 'notistack';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -24,14 +31,87 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		teamStatus,
 		peopleResult,
 		peopleStatus,
+		isDashboard,
+		listOkrResult,
+		okrMasterData,
+		addUpdateObjective,
 	} = props;
-	const userDetail = getUserDetails();
+
+	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
+	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
+	const [openDialog, setOpenDialog] = useState<boolean>(false);
+	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
+	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
+
+	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+	const year = getLocalStorageItem('currentYear') || null;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const userDetail: any = getUserDetails();
+	const currentUser: any = getCurrentUserDetails();
+	const { employeeId }: any = getUserDetails();
+	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
+	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
+	const [showChips, setShowChips] = useState<boolean>(false);
 
 	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
+	// const selectedYear = getLocalStorageItem('year') || currentYear;
+	// const cycleId = getLocalStorageItem('cycleId') || 0;
+
+	const keyDetailObject = {
+		id: createUUID(),
+		goalKeyId: Enums.ZERO,
+		keyDescription: '',
+		keyNotes: '',
+		score: Enums.ZERO,
+		startDate: formatDate(new Date()),
+		dueDate: formatDate(currentCycleEndDate),
+		importedType: Enums.ZERO,
+		importedId: Enums.ZERO,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		contributors: [],
+		metricId: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		startValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		assignmentTypeId: Enums.TWO,
+		krStatusId: Enums.TWO,
+		goalStatusId: Enums.TWO,
+		isNewKey: true,
+		owner: userDetail?.employeeId || Enums.ZERO,
+	};
+	const goalDetailObject = {
+		goalObjectiveId: Enums.ZERO,
+		employeeId,
+		year,
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: currentCycleId,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(currentCycleEndDate),
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		sequence: Enums.ZERO,
+		goalStatusId: Enums.TWO,
+		goalTypeId: Enums.TWO,
+		myGoalsDetails: [],
+		showCurrentTarget: false,
+		metricName: '',
+		owner: userDetail?.employeeId || Enums.ZERO,
+		teamOkrRequests: [],
+	};
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
@@ -61,6 +141,161 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props.fetchTeamsAlignmentMap(data);
 	};
+	const fetchOkr = (isLoader: boolean) => {
+		setGoalDetail({});
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardDetail(data, isLoader);
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
+			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getEmployeeViewGoals(data);
+		} else if (isDashboard && cycleId !== 0 && !currentUser) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			// added CASE: team - so that api can triggered when team-okr progress updated.
+			if (props.okrType === 'goal' || props.okrType === 'team') {
+				props.getDashboardDetail(data, isLoader);
+			}
+		}
+	};
+
+	const setGoalStatusId = (type: number, data: any) => {
+		if (type === Enums.TWO && data.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
+			data.goalStatusId = type;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = type || item.goalStatusId;
+					return item;
+				});
+			}
+		}
+
+		if (type === Enums.THREE || type === Enums.FOUR) {
+			data.goalStatusId = Enums.GOAL_STATUS_DRAFT;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = Enums.GOAL_STATUS_DRAFT || item.goalStatusId;
+					return item;
+				});
+			}
+		}
+	};
+
+	const setDefaultData = (data: any, masterData: any, type: number) => {
+		const { goalTypes, goalStatus } = okrMasterData;
+		if (data.goalTypeId === Enums.ZERO) {
+			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+			data.goalTypeId = goalTypeId;
+		}
+		if (data.goalStatusId === Enums.ZERO) {
+			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
+			data.goalStatusId = goalStatusId;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = goalStatusId || item.goalStatusId;
+					return item;
+				});
+			}
+		}
+		setGoalStatusId(type, data);
+	};
+
+	const showAddGoalForm = (show: Boolean) => {
+		setFormSubmit(false);
+		setGoalDetail({});
+		setShowAlignGoal(false);
+		setShowAddGoal(show);
+	};
+
+	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
+		}
+
+		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		/**---Max Id ------------ */
+		setFormSubmit(true);
+		const { metricMasters } = okrMasterData || [];
+		const noUnit = metricMasters?.find((item: any) => item.isDefault);
+		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
+		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
+			item.keyDescription = item?.keyDescription?.trim();
+			if (item.metricId === 0) {
+				item.metricId = noUnit?.metricId;
+			}
+			setGoalStatusId(type, item);
+			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
+			item.contributors = objectiveDetail?.isPrivate
+				? []
+				: item.contributors.map((contributor: any) => {
+						setGoalStatusId(type, contributor);
+						return contributor;
+				  });
+
+			return item;
+		});
+		const filterData = updatedGoalDetail.filter((elem: any) => !elem.isNewKey);
+
+		let data = { ...objectiveDetail, objectiveName: objectiveDetail?.objectiveName.trim(), myGoalsDetails: filterData };
+		/** set default data to save goals */
+		setDefaultData(data, okrMasterData, type);
+
+		try {
+			const dataToSave = isAdd ? [{ ...data }] : { ...data };
+			const response = await addUpdateObjective(dataToSave, isAdd);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setShowArchiveList(false);
+				setFormSubmit(false);
+				if (type === Enums.ONE) {
+					showAddGoalForm(true);
+					fetchOkr(true);
+				} else if (type === Enums.TWO || type === Enums.THREE) {
+					showAddGoalForm(false);
+					fetchOkr(true);
+				} else if (type === Enums.FOUR) {
+					const responseModal = isAdd
+						? response?.data?.entityList && response?.data?.entityList.length
+							? response?.data?.entityList[0]
+							: {}
+						: response?.data?.entity || {};
+					return responseModal || {};
+				}
+				setTimeout(() => {
+					enqueueSnackbar(response?.data?.messageList?.Result, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				}, 1200);
+				return 'success';
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				setFormSubmit(false);
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+				return 'error';
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				setFormSubmit(false);
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+				return 'error';
+			}
+		} catch (e) {
+			setFormSubmit(false);
+			console.error(e);
+		}
+	};
+
+	const setDataUpdated = () => {};
+	const setIsSaveDisabled = () => {};
+
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -79,6 +314,33 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										setModalProps={props.setModalProps}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
+										setIsGoalCreated={setIsGoalCreated}
+										isGoalCreated={isGoalCreated}
+										saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+										setFormSubmit={setFormSubmit}
+										formSubmit={formSubmit}
+										// showAddGoal={showAddGoal}
+										// showAddGoalForm={showAddGoalForm}
+										currentCycleId={currentCycleId}
+										currentCycleEndDate={currentCycleEndDate}
+										fetchOkr={fetchOkr}
+										t={t}
+										currentUser={currentUser}
+										durationCycleDetail={durationCycleDetail}
+										year={year}
+										highlightGoalId={highlightGoalId}
+										setHighlightGoalId={setHighlightGoalId}
+										keyDetailObject={keyDetailObject}
+										goalDetailObject={goalDetailObject}
+										isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+										setDataUpdated={setDataUpdated}
+										setIsSaveDisabled={setIsSaveDisabled}
+										// open={showTeamsOkr}
+										setOpen={setShowTeamsOkr}
+										showChips={showChips}
+										setShowChips={setShowChips}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>

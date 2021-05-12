@@ -844,16 +844,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			orgEmpData.forEach((childData: any) => {
 				let childKey = orgData.organisationId + '_' + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
+				let parentExists = false;
 				if (
 					selValParent.indexOf(orgData.organisationId) !== -1 ||
 					(parentCounter[orgData.organisationId] &&
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
 				) {
-					isExists = false;
+					parentExists = true;
 				}
 				let childObj = {
 					id: orgData.organisationId + '_' + childData.employeeId,
-					isChecked: isExists,
+					isChecked: isExists || parentExists,
 					employeeId: childData.employeeId,
 					fullName: childData.firstName + ' ' + childData.lastName,
 					teamCount: childData.teamCount,
@@ -1366,6 +1367,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										getCurrencyIcon={getCurrencyIcon}
 										selectedMetricDetail={selectedMetricDetail}
 										keyData={keyData}
+										completeOrgData={completeOrgData}
 									></TeamsKr>
 
 									{addContributorOpen ? (
