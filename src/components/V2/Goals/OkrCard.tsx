@@ -284,15 +284,15 @@ export const OkrCard: React.FC<any> = (props) => {
 			filterData =
 				teamsOKRDetails.myGoalOkrResponses && teamsOKRDetails.myGoalOkrResponses.length > 0
 					? teamsOKRDetails.myGoalOkrResponses.filter(
-						(item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO
-					)
+							(item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO
+					  )
 					: 0;
 		} else {
 			filterData =
 				teamDetails && teamDetails?.length > 0
 					? teamDetails.filter(
-						(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
-					)
+							(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
+					  )
 					: 0;
 		}
 		return (filterData && filterData.length) || 0;
@@ -359,9 +359,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 																</Avatar>
 															</ListItemAvatar>
-															<ListItemText
-																primary={<Typography variant='h5'>{team.teamName}</Typography>}
-															/>
+															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
 
 															<ProgressLabel percentage={team.teamScore} />
 														</MenuItem>

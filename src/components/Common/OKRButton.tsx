@@ -21,13 +21,19 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 		<Tooltip title={title || ''} arrow>
 			<Button className={className || ''} onClick={handleClick} disabled={disabled || false}>
 				<span className='icon'>{icon}</span> <span>{text || ''}</span>
-				{!isNaN(percentage) &&
-					<span className={
-						percentage === 0 ?
-							'percentage notStarted' : percentage <= 5 ?
-								'percentage atRisk' : percentage <= 7 ?
-									'percentage lagging' : 'percentage completed'}>{`${percentage}%`}</span>
-				}
+				{!isNaN(percentage) && (
+					<span
+						className={
+							percentage === 0
+								? 'percentage notStarted'
+								: percentage <= 5
+								? 'percentage atRisk'
+								: percentage <= 7
+								? 'percentage lagging'
+								: 'percentage completed'
+						}
+					>{`${percentage}%`}</span>
+				)}
 			</Button>
 		</Tooltip>
 	);
