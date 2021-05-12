@@ -202,16 +202,23 @@
 			}
 		}			
 	}
-	.people-relexed-tab,.people-compact-tab,.ultraCompact-tab{
+	.people-relexed-tab,.people-compact-tab,.people-ultracompact-tab{
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
-				@include transform(translate(-20px , 0px));
+				@include transform(translate(16px , 0px));
 			}			
 		}	
 	}
 	.ultraCompact-tab{
-		.diagram-control-pane #diagram_diagramPorts_svg rect{
-			@include transform(translate(2px , 9px));
+		.diagram-control-pane{
+			[id*="_tarDec_groupElement"] {
+				@include transform(translate(-20px , 0px));
+			}	
+			#diagram_diagramPorts_svg{
+				rect{
+					@include transform(translate(2px , 9px));
+				}
+			}
 		}
 	}
 	.diagram-control-pane{
@@ -907,19 +914,10 @@
 				padding: 3px 0.25em;
 				width:83%;
 				z-index: -9;
+				@include transition;
 			}
 		} 
-		&:hover{
-			&.orphan-btn-active{
-				.cardHeader{
-					.cardHeader-col1{
-					   //opacity:0 ;
-					   //pointer-events: none;
-					}
-				 }	
-			}
-			 
-		 }
+		
 	}
 }
 .people-view-card{
@@ -1031,11 +1029,52 @@
 			}
 		}
 	}
+	&.people-ultra-view{
+		max-width: 25.25em;
+		min-width: 25.25em;
+		.people-view-card-inner{
+			padding:1.09em 1.375em;
+		}
+		.people-header{
+           align-items: center;
+		   padding:0px;
+		   .people-header-col1{
+			align-items: center;
+			.contributors{
+				.contributors-avatar-group{
+					> .MuiAvatar-colorDefault,> .contributor-owner{
+						width:30px;
+						height: 30px;
+						font-size:$textSize2;
+					}
+				}
+			}
+		   }
+		   .people-header-col2{
+			align-items: center;
+			.progressText{
+				margin-right: 0.8125em;
+				.MuiTypography-body1{
+                   font-weight: $fontWeightBold;
+				}
+			}
+		   }
+		   .kebab-icon{
+			   margin-top:0px;
+			   margin-right: -0.875em;
+		   }
+		}
+		.MuiIconButton-root.connect-icon{
+			top:50%;
+			margin-top:-0.75em;
+			
+		}
+	}
 }
 .people-root-node{
 	width:7.5em;
 	height: 7.5em;
-	border: 1px solid $backgroundColor13;
+	border: 2px solid $color1;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 10px 30px $color3Light3);
 	background-color: $backgroundColor1;
@@ -1267,6 +1306,14 @@
 	&:hover{	
 	   @include box-shadow(0px 10px 30px $color3Light3);
 		
+	}
+	.MuiIconButton-root{
+		
+		&.connect-icon {
+			svg {
+				width:11px;
+			}
+		}
 	}
 	.teams-card-top {
 		@include flex;

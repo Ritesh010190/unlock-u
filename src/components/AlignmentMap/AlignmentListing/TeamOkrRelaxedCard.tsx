@@ -31,7 +31,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 			<Box className='alignment-teams-card'>
 				<Box className='teams-card-top'>
 					{teamOkr?.isContributorExist === true && (
-						<IconButton className='connect-icon connect-icon-first'>
+						<IconButton className='connect-icon connect-icon-first '>
 							<RightArrowIcon />
 						</IconButton>
 					)}

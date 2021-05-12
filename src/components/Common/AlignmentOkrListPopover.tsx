@@ -71,9 +71,9 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														<Box className='alignment-okr-left'>
 															<img src={OKRFlag} alt='okricon' />
 															<Box className='okr-title'>
-																{item.name.length > 88 ? (
+																{item.name.length > 75 ? (
 																	<Tooltip arrow title={item.name}>
-																		<Typography variant='h4'>{item.name.substring(0, 88)}...</Typography>
+																		<Typography variant='h4'>{item.name.substring(0, 75)}...</Typography>
 																	</Tooltip>
 																) : (
 																	<Typography variant='h4'>{item.name}</Typography>
