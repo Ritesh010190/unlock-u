@@ -669,7 +669,7 @@
 			padding: 0;
 			font-size: 12px;
 			color: $color9;
-			&.disabled{
+			&.disabled {
 				pointer-events: none;
 				opacity: 0.3;
 			}
@@ -1510,6 +1510,45 @@
 		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 42.02%);
 	}
 }
+
+/*Label percentage*/
+.percentage-label {
+	@include border-radius(3px);
+	font-size: $textSize3;
+	font-weight: 700;
+	border: 1.4px solid rgba(12, 188, 116, 0.2);
+	min-width: 47px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	&.notStarted {
+		border: 1.4px solid rgba(98, 98, 98, 0.2);
+		color: $color9;
+	}
+	&.atRisk {
+		p {
+			color: $backgroundColor6;
+		}
+		border: 1.4px solid rgba(255, 0, 0, 0.2);
+	}
+	&.lagging {
+		p {
+			color: $backgroundColor7;
+		}
+		border: 1.4px solid rgba(255, 0, 0, 0.2);
+	}
+	&.completed {
+		p {
+			color: $color11;
+		}
+		border: 1.4px solid rgba(255, 0, 0, 0.2);
+	}
+	p {
+		font-weight: 700;
+		font-size: 14px;
+	}
+}
+
 /*Tab Panel Actions CSS*/
 .okr-tabpanel-actions {
 	padding: 1.375em 0 0.5em;
@@ -1537,13 +1576,34 @@
 					}
 				}
 				&.team-btn {
+					padding: 0 0 0 15px;
+					border: 0;
 					color: #798819;
 					background: #e8e9a1;
-					border: 1.4px solid #e8e9a1;
+					.percentage {
+						padding: 6px;
+						@include border-radius(0 5px 5px 0);
+						background: #ff9401;
+						color: #fff;
+						margin-left: 10px;
+						&.notStarted {
+							background: #e3e6ea;
+							color: #222;
+						}
+						&.atRisk {
+							background: #ff0000;
+						}
+						&.lagging {
+							background: #ff9401;
+						}
+						&.completed {
+							background: #0cbc74;
+						}
+					}
 					&:last-child {
 						color: #df6321;
 						background: #fde1cd;
-						border: 1.4px solid #fde1cd;
+						border: 0;
 					}
 				}
 			}
@@ -1717,10 +1777,10 @@
 	width: 100%;
 }
 
-.keyResultAttributeAvatar{
-	.contributor-list .MuiAvatarGroup-avatar{
+.keyResultAttributeAvatar {
+	.contributor-list .MuiAvatarGroup-avatar {
 		margin-left: -8px !important;
-	}	
+	}
 }
 
 .team-expanded-form {
@@ -1729,11 +1789,11 @@
 	position: relative;
 	.contributors {
 		margin-bottom: 1.25em;
-		.contributor-list .MuiAvatarGroup-avatar{
+		.contributor-list .MuiAvatarGroup-avatar {
 			margin-left: -8px !important;
 		}
 	}
-	.reset{
+	.reset {
 		color: $backgroundColor18;
 		font-size: 14px;
 		line-height: 1;

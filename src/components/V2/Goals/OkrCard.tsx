@@ -25,6 +25,7 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import { TeamIcon } from '../../../config/svg/MyGoalSvg';
+import ProgressLabel from '../../Common/ProgressLabel';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -283,15 +284,15 @@ export const OkrCard: React.FC<any> = (props) => {
 			filterData =
 				teamsOKRDetails.myGoalOkrResponses && teamsOKRDetails.myGoalOkrResponses.length > 0
 					? teamsOKRDetails.myGoalOkrResponses.filter(
-							(item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO
-					  )
+						(item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO
+					)
 					: 0;
 		} else {
 			filterData =
 				teamDetails && teamDetails?.length > 0
 					? teamDetails.filter(
-							(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
-					  )
+						(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
+					)
 					: 0;
 		}
 		return (filterData && filterData.length) || 0;
@@ -310,14 +311,15 @@ export const OkrCard: React.FC<any> = (props) => {
 							/>
 						)}
 						{teamDetails && teamDetails?.length >= 2 ? (
-							[0, 1].map((team: any) => (
+							[0, 1, 2, 3].map((team: any) => (
 								<OKRButton
 									key={teamDetails[team]?.teamId}
 									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
-									text={teamDetails[team].teamName + '-' + teamDetails[team].teamScore}
+									text={teamDetails[team].teamName}
 									handleClick={(event: any) =>
 										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
 									}
+									percentage={teamDetails[team]?.teamScore}
 								/>
 							))
 						) : (
@@ -358,16 +360,18 @@ export const OkrCard: React.FC<any> = (props) => {
 																</Avatar>
 															</ListItemAvatar>
 															<ListItemText
-																primary={<Typography variant='h5'>{team.teamName + '-' + team.teamScore}</Typography>}
+																primary={<Typography variant='h5'>{team.teamName}</Typography>}
 															/>
+
+															<ProgressLabel percentage={team.teamScore} />
 														</MenuItem>
 													))}
-													<MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
+													{/* <MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
 														<ListItemAvatar className='view-teams-icon'>
 															<TeamIcon />
 														</ListItemAvatar>
 														<ListItemText primary={<Typography variant='h5'>View all Teams</Typography>} />
-													</MenuItem>
+													</MenuItem> */}
 												</MenuList>
 											</ClickAwayListener>
 										</Paper>
