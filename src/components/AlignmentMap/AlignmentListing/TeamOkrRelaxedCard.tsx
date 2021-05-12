@@ -37,7 +37,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						</IconButton>
 					)}
 					{teamOkr?.isSourceExist === true && (
-						<IconButton className='connect-icon connect-icon-arrow'>
+						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
 							<RightArrowIcon />
 						</IconButton>
 					)}

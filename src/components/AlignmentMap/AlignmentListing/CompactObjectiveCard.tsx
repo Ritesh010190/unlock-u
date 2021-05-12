@@ -21,11 +21,12 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
-						{okr?.isSourceExist === true && (
-							<IconButton className='connect-icon connect-icon-arrow'>
-								<RightArrowIcon />
-							</IconButton>
-						)}
+						{okr?.isSourceExist === true ||
+							(okr?.teamName !== '' && (
+								<IconButton className='connect-icon connect-icon-arrow'>
+									<RightArrowIcon />
+								</IconButton>
+							))}
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
