@@ -907,6 +907,7 @@
 				padding: 3px 0.25em;
 				width:83%;
 				z-index: -9;
+				@include transition;
 			}
 		} 
 		&:hover{
