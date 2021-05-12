@@ -19,8 +19,8 @@ import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
@@ -38,6 +38,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		updateNudgeTeams,
 		getMyTeamOKRDetails,
 		fetchOkr,
+		openTeamDetails,
+		saveActionType,
+		setSaveActionType,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -52,6 +55,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
+	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -68,9 +72,23 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		getTeamDetails();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
+		getTeamDetails();
+		if (openTeamDetails) {
+			viewSelectedTeamsOkr('', openTeamDetails, '');
+		}
+		setShowNudgeBar(true);
 	}, []);
+
+	// based on saveActionType teamokrdetail reloaded
+	// [todo] add check of type e.g. teams tab / all tab
+	useEffect(() => {
+		const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
+			getMyTeamOKR(teamData);
+		}
+	}, [saveActionType]);
+
 	// useEffect(() => {
 	// 	console.log(props.okrType);
 	// 	if (props.okrType === 'team') {
@@ -106,6 +124,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					setTeamDetails([]);
 				}
 				props.showLoader(false);
+				setShowNudgeBar(true);
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team OKR for the particular user.', 'error');
@@ -133,7 +152,11 @@ export const OkrCard: React.FC<any> = (props) => {
 						}
 						setTeamsOKRDetails(entity);
 					}
+					setShowNudgeBar(true);
 					props.showLoader(false);
+					if (saveActionType) {
+						setSaveActionType(null);
+					}
 				})
 				.catch((_error: any) => {
 					showApiMsgs('There is no Okr for the particular Team.', 'error');
@@ -161,14 +184,24 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		if (employeeId !== team?.leaderDetails?.employeeId) {
 			setLocalStorageItem('currentUser', JSON.stringify(team?.leaderDetails || userDetail));
+			// setting redirect url for dashboard teamsOkr tab
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: HOME,
+					tabToOpen: 'TEAMSOKR',
+				})
+			);
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
 	};
 	const viewSelectedTeamsOkr = (event: any, selectedTeamDetails: any, teamName: string) => {
-		event.preventDefault();
-		event.stopPropagation();
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 		if (teamName === 'All') {
 			// View All Teams
 			setTeamsOKR(null);
@@ -245,12 +278,22 @@ export const OkrCard: React.FC<any> = (props) => {
 		});
 	};
 	const getAttentionTeamsCount = () => {
-		const filterData =
-			teamDetails && teamDetails?.length > 0
-				? teamDetails.filter(
-						(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
-				  )
-				: 0;
+		let filterData = [];
+		if (teamsOKR && teamsOKRDetails) {
+			filterData =
+				teamsOKRDetails.myGoalOkrResponses && teamsOKRDetails.myGoalOkrResponses.length > 0
+					? teamsOKRDetails.myGoalOkrResponses.filter(
+							(item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO
+					  )
+					: 0;
+		} else {
+			filterData =
+				teamDetails && teamDetails?.length > 0
+					? teamDetails.filter(
+							(item: any) => item?.keyCount > 0 && (item.progress === Enums.ONE || item.progress === Enums.TWO) && item
+					  )
+					: 0;
+		}
 		return (filterData && filterData.length) || 0;
 	};
 
@@ -332,25 +375,30 @@ export const OkrCard: React.FC<any> = (props) => {
 						</Fragment>
 					)}
 				</Box>
-				<Box className='nudge-message-box'>
-					{teamsOKR && teamsOKR.teamScore < 1 ? (
-						<Box className='nudge-bar'>
-							<Typography variant='body2'>
-								{`No progress in last 7 days. Take the next few mins to update progress.`}
-							</Typography>
-						</Box>
-					) : (
-						teamDetails &&
-						teamDetails?.length > 0 && (
+				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
+					<Box className='nudge-message-box'>
+						{teamsOKR && teamsOKR.teamScore < 1 ? (
 							<Box className='nudge-bar'>
 								<Typography variant='body2'>
-									{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
+									{`No progress in last 7 days. Take the next few mins to update progress.`}
 								</Typography>
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
 							</Box>
-						)
-					)}
-				</Box>
+						) : (
+							teamDetails &&
+							teamDetails?.length > 0 && (
+								<Box className='nudge-bar'>
+									<Typography variant='body2'>
+										{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
+									</Typography>
+									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
+								</Box>
+							)
+						)}
+					</Box>
+				) : (
+					''
+				)}
 			</Box>
 			{teamsOKR ? (
 				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses ? (

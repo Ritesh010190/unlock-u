@@ -12,21 +12,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 export interface CompactStandaloneCardProps {}
 
 const CompactStandaloneCard: React.FC<any> = (props: any) => {
-	const {
-		t,
-		handleDeleteOkr,
-		data,
-		isLocked,
-		currentUser,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
-		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
-		currentCycleEndDate,
-		setOpenDrawer,
-		setModalProps,
-	} = props;
+	const { t, handleDeleteOkr, data, currentUser, setOpenDrawer, setModalProps } = props;
 	const okr = data.data;
 
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -66,7 +52,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						</IconButton>
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={krFlag} />
+								<img src={krFlag} alt='Kr Flag' />
 							</Box>
 							<Box className='okr-after-edit'>
 								{okr?.name.length > 80 ? (
@@ -96,6 +82,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<OkrPopperMenu
+								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}
 								type={3}
@@ -103,7 +90,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								handleDeleteOkr={handleDeleteOkr}
 								KRType={'Standalone'}
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
-								{...props}
+								alignmentMap={true}
 								currentUser={currentUser}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}

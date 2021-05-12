@@ -40,12 +40,10 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
-
-		alignTeamStatus: state.alignReducer.alignTeamStatus,
-		alignTeamResult: state.alignReducer.alignTeamResult,
-
-		peopleResult: state.peopleReducer.peopleViewResult,
-		peopleStatus: state.peopleReducer.peopleViewStatus,
+		teamStatus: state.alignReducer.teamStatus,
+		teamResult: state.alignReducer.teamResult,
+		peopleResult: state.alignReducer.peopleResult,
+		peopleStatus: state.alignReducer.peopleStatus,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,

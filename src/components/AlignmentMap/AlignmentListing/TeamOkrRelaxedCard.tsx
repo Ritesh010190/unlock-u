@@ -31,12 +31,16 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-teams-card'>
 				<Box className='teams-card-top'>
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-					<IconButton className='connect-icon connect-icon-arrow right-arrow'>
-						<RightArrowIcon />
-					</IconButton>
+					{teamOkr?.isContributorExist === true && (
+						<IconButton className='connect-icon connect-icon-first'>
+							<RightArrowIcon />
+						</IconButton>
+					)}
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow'>
+							<RightArrowIcon />
+						</IconButton>
+					)}
 					<Box className='teams-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}
@@ -45,7 +49,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 								color: teamOkr?.teamLogo ? 'transparent' : getRandomColor(),
 							}}
 						>
-							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
+							{getUserName({ firstName: '', lastName: '', fullName: teamOkr?.teamName })}
 						</Avatar>
 						<Box className='team-info-text'>
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
@@ -68,7 +72,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 					<Box className='team-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
-								0% Progress in last 7 Days
+								{teamOkr?.teamScore || 0}% Progress in last 7 Days
 							</Typography>
 						) : teamOkr?.teamScore > 0 ? (
 							<Typography variant='body2' className='progress-started'>

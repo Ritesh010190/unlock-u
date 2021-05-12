@@ -638,5 +638,6 @@
 	"assignBtn": "Assign",
 	"trackingProgress":"Your key result will not display a metric for tracking progress.",
 	"noTeamFound": "No teams found!",
-	"alignmentMap":"Alignment Map"
+	"alignmentMap":"Alignment Map",
+	"selectContrib": "User should have atleast one contributor."
 }

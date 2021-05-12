@@ -31,12 +31,16 @@ const TeamOkrRelaxedCompactCard: React.FC<TeamOkrRelaxedCompactCardProps> = (pro
 		<React.Fragment>
 			<Box className='alignment-teams-card alignment-teams-compact-card'>
 				<Box className='teams-card-top'>
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-					<IconButton className='connect-icon connect-icon-arrow right-arrow'>
-						<RightArrowIcon />
-					</IconButton>
+					{teamOkr?.isContributorExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow'>
+							<RightArrowIcon />
+						</IconButton>
+					)}
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
+							<RightArrowIcon />
+						</IconButton>
+					)}
 					<Box className='teams-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}

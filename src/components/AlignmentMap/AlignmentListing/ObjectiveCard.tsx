@@ -2,7 +2,7 @@ import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -107,7 +107,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
-						{okr?.parent !== '' && (
+						{okr?.isSourceExist === true && (
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
@@ -120,7 +120,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								{okr?.name.length > 92 ? (
 									<Tooltip title={okr?.name} arrow>
 										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 95)}...
+											{okr?.name.substring(0, 92)}...
 										</Typography>
 									</Tooltip>
 								) : (
@@ -149,7 +149,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+						{okr?.isPrivate === false ? (
+							<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+						) : (
+							<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+						)}
 						<Box className='okr-field-actions' onClick={() => setOpenObjectAttribute(true)}>
 							{/* <OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} /> */}
 						</Box>

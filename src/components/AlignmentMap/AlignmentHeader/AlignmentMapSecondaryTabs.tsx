@@ -28,14 +28,14 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
 						<OKRButton icon={<CompactIcon />} title={'Compact'} handleClick={() => setTabFilter('compact')}></OKRButton>
 					</ListItem>
-					{/*<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
+					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
 							title={'Ultra Compact'}
 							handleClick={() => setTabFilter('ultracompact')}
 						></OKRButton>
 					</ListItem>
-					<ListItem>
+					{/*	<ListItem>
 						<OKRButton icon={<ExpandIcon />} title={'Expand All'}></OKRButton>
 			       </ListItem>*/}
 					<ListItem className='active-color'></ListItem>
