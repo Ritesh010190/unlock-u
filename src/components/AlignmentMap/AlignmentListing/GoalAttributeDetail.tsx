@@ -57,10 +57,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const loggedInUserDetail = getUserDetails();
-	useEffect(() => {
-		objectiveDetail.name && setGoalsAttribute({ ...goalsAttribute, name: objectiveDetail.name });
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [objectiveDetail]);
+	// useEffect(() => {
+	// 	objectiveDetail.name && setGoalsAttribute({ ...goalsAttribute, name: objectiveDetail.name });
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [objectiveDetail]);
 
 	useEffect(() => {
 		selectedTeams &&
@@ -187,10 +187,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 							error={(goalAttrDateError.type === 'name' && goalAttrDateError?.error) || ''}
 							helperText={(goalAttrDateError.type === 'name' && goalAttrDateError?.helperText) || ''}
-							value={goalsAttribute.name}
+							value={goalsAttribute.objectiveName}
 							onChange={(event: any) => {
 								setIsSaveDisabled(false);
-								setGoalsAttribute({ ...goalsAttribute, name: event.target.value });
+								setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 							}}
 						/>
 					</Box>
@@ -360,7 +360,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
-							value={goalsAttribute.dueDate ? goalsAttribute.dueDate : objectiveDetail.dueDate}
+							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 									updateGoalDueDate(date, true);
