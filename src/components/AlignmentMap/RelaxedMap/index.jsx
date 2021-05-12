@@ -78,6 +78,26 @@ export default class RelaxedMap extends SampleBase {
 				setModalProps={this.props.setModalProps}
 				updateProgress={this.props.updateProgress}
 				showEditLoader={this.props.showEditLoader}
+				showAddGoalForm={this.props.showAddGoalForm}
+				showAddGoal={this.props.showAddGoal}
+				durationCycleDetail={this.props.durationCycleDetail}
+				currentCycleEndDate={this.props.currentCycleEndDate}
+				currentCycleId={this.props.currentCycleId}
+				year={this.props.year}
+				t={this.props.t}
+				fetchOkr={this.props.fetchOkr}
+				setGoalDetail={this.props.setGoalDetail}
+				setIsGoalCreated={this.props.setIsGoalCreated}
+				saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+				setFormSubmit={this.props.setFormSubmit}
+				formSubmit={this.props.formSubmit}
+				isGoalCreated={this.props.isGoalCreated}
+				keyDetailObject={this.props.keyDetailObject}
+				goalDetailObject={this.props.goalDetailObject}
+				// showApiMsgs={showApiMsgs}
+				// isTabChanged={isTabChanged}
+				// setIsTabChanged={setIsTabChanged}
+				// addObjectiveCallback={addObjectiveCallback}
 			/>
 		);
 	};

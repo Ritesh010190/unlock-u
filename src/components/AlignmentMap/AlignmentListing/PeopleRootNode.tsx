@@ -13,12 +13,16 @@ const PeopleRootNode: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Box className='people-root-node'>
-				<IconButton className='connect-icon'>
-					<IndividualSmallIcon />
-				</IconButton>
-				<IconButton className='connect-icon connect-icon-arrow'>
-					<RightArrowIcon />
-				</IconButton>
+				{okr?.isContributorExist === true && (
+					<IconButton className='connect-icon'>
+						<IndividualSmallIcon />
+					</IconButton>
+				)}
+				{okr?.isSourceExist === true && (
+					<IconButton className='connect-icon connect-icon-arrow'>
+						<RightArrowIcon />
+					</IconButton>
+				)}
 				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
 					<Avatar src={userDetail.imagePath} />
 				) : userDetail && userDetail.firstName ? (

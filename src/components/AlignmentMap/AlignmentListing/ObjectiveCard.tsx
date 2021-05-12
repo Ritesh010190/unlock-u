@@ -15,6 +15,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { GoalAttributes } from './GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import moment from 'moment';
 
 export interface RelaxedCardProps {}
 
@@ -30,6 +31,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		goalDetailObject,
 		keyDetailObject,
 		setModalProps,
+		goalDetail,
+		setGoalDetail,
+		fetchOkr,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -39,12 +43,138 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
 
+	const defaultGaolDateError = { error: '', helperText: '', type: '' };
+
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
 	const [loader, setLoader] = useState<Boolean>(false);
+	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
+	const [snackbarProps, setSnackbarProps] = useState<any>({});
+
+	useEffect(() => {
+		// setShowKr(false);
+		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+
+		if (showAttributeDrawer && actionType === 'editGoal') {
+			setGoalsAttribute(okr);
+			setOpenDrawer(true);
+		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
+			setObjectiveDetail(okr);
+			// setShowKr(true);
+		}
+
+		return () => {
+			// setShowKr(false);
+		};
+	}, [goalDetail]);
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
-		setOpenObjectAttribute(false);
+		console.log('goalsAttribute', goalsAttribute);
+		// setShowKr(false);
+		setGaolAttrDateError(defaultGaolDateError);
+		if (type === 'save') {
+			setSnackbarProps({});
+			const datesDifferenceInDays = moment(
+				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())
+			).isAfter(
+				new Date(goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate || new Date()),
+				'days'
+			);
+			if (Boolean(datesDifferenceInDays)) {
+				setGaolAttrDateError({
+					error: t('startDateDueDateError'),
+					helperText: t('startDateDueDateError'),
+					type: 'dueDate',
+				});
+			} else {
+				// if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+				if (validGoalAttributeForm(goalsAttribute)) {
+					setLoader(true);
+					const data = { ...goalsAttribute };
+					const response = await props.updateGoalAttributes(data);
+					if (response && response.data && response.data.status === 200) {
+						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+						setLoader(false);
+						setIsSaveDisabled(true);
+						setGaolAttrDateError(defaultGaolDateError);
+						// setOpenDrawer(false);
+						setOpenObjectAttribute(false);
+						setGoalsAttribute({});
+						setGoalDetail({});
+						fetchOkr();
+						props.getAlignmentData();
+					}
+				}
+				// } else {
+				// 	if (validGoalAttributeForm(goalsAttribute)) {
+				// 		if (goalsAttribute.teamOkrRequests?.length > 0) {
+				// 			objectiveDetail.goalTypeId = 1;
+				// 		}
+				// 		setObjectiveDetail({
+				// 			...objectiveDetail,
+				// 			objectiveName: goalsAttribute.objectiveName
+				// 				? goalsAttribute.objectiveName
+				// 				: objectiveDetail.objectiveName,
+				// 			isPrivate:
+				// 				goalsAttribute.isPrivate === false
+				// 					? goalsAttribute.isPrivate
+				// 					: objectiveDetail.isPrivate
+				// 					? objectiveDetail.isPrivate
+				// 					: goalsAttribute.isPrivate,
+				// 			objectiveDescription: goalsAttribute.objectiveDescription
+				// 				? goalsAttribute.objectiveDescription
+				// 				: objectiveDetail.objectiveDescription,
+				// 			startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
+				// 			endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
+				// 			myGoalsDetails: goalsAttribute.myGoalsDetails
+				// 				? goalsAttribute.myGoalsDetails
+				// 				: objectiveDetail.myGoalsDetails,
+				// 			teamOkrRequests: goalsAttribute.teamOkrRequests
+				// 				? goalsAttribute.teamOkrRequests
+				// 				: objectiveDetail.teamOkrRequests,
+				// 		});
+				// 		setIsSaveDisabled(true);
+				// 		setGaolAttrDateError(defaultGaolDateError);
+				// 		setOpenDrawer(false);
+				// 		setGoalsAttribute({});
+				// 	}
+				// }
+			}
+		} else if (type === 'close') {
+			// setShowKr(false);
+			setGoalDetail({});
+			if (!isGoalAttributeUpdated()) {
+				setModalProps({
+					open: true,
+					type: 'GoalAttr',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+					details: { id: '' },
+				});
+			} else {
+				setGoalsAttribute({});
+				setOpenDrawer(false);
+			}
+		}
+	};
+
+	const validGoalAttributeForm = (formData: any) => {
+		if (!formData.objectiveName) {
+			setGaolAttrDateError({
+				error: t('objectiveNameError'),
+				helperText: t('objectiveNameError'),
+				type: 'objectiveName',
+			});
+			return false;
+		} else if (formData.objectiveName?.trim() === '') {
+			setGaolAttrDateError({
+				error: t('objectiveNameError'),
+				helperText: t('objectiveNameError'),
+				type: 'objectiveName',
+			});
+			return false;
+		}
+		return true;
 	};
 
 	useEffect(() => {
@@ -97,6 +227,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			});
 		}
 	};
+
+	const openSettingsDrawer = async () => {
+		const okrDtl = await props.getOkrDetail(okr.objectiveId);
+		console.log('okrDtl', okrDtl.data, okr);
+		setGoalsAttribute(okrDtl.data.entity);
+		setOpenObjectAttribute(true);
+	};
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
@@ -107,7 +244,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
-						{okr?.parent !== '' && (
+						{okr?.isSourceExist === true && (
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
@@ -154,8 +291,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						) : (
 							<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
 						)}
-						<Box className='okr-field-actions' onClick={() => setOpenObjectAttribute(true)}>
-							{/* <OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} /> */}
+						<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 						</Box>
 						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
@@ -293,6 +430,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setGoalsAttribute={setGoalsAttribute}
 							goalsAttribute={goalsAttribute}
 							loader={loader}
+							goalAttrDateError={goalAttrDateError}
+							setGaolAttrDateError={setGaolAttrDateError}
 						/>
 					)}
 				</Box>

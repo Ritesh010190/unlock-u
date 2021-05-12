@@ -149,6 +149,8 @@ export default class TeamMap extends SampleBase {
 					return item;
 				});
 		}
+
+		console.log(alignmentData);
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
@@ -194,7 +196,7 @@ export default class TeamMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'objectiveId',
+								id: 'objectiveUniqueId',
 								parentId: 'parent',
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
@@ -285,8 +287,8 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
 	obj.height = 180;
-	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
+	obj.offsetX = 800;
+	obj.offsetY = 100;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
