@@ -18,6 +18,7 @@ import {
 	updateKrProgressValue,
 	getUserTeamsData,
 	updateGoalAttributes,
+	updateNudgeTeams,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -101,6 +102,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchTeamsAlignmentMap,
 			getUserTeamsData,
 			updateGoalAttributes,
+			updateNudgeTeams,
 		},
 		dispatch
 	);

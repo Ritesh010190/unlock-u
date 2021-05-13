@@ -64,7 +64,14 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='teams-card-actions'>
-						<TeamsPopperMenu team={teamOkr} t={t} currentUser={currentUser} {...props} type={'teams'} />
+						<TeamsPopperMenu
+							team={teamOkr}
+							t={t}
+							currentUser={currentUser}
+							{...props}
+							type={'teams'}
+							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+						/>
 					</Box>
 				</Box>
 				<Box className='teams-card-bottom'>
