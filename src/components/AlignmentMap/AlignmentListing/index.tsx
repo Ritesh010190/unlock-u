@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
+import CompactViewTeamMap from '../CompactViewTeamMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -606,7 +607,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
 								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<Box>Team compact tab</Box>
+									<CompactViewTeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
 								) : teamStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>

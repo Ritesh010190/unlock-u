@@ -1,6 +1,6 @@
-import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
+import { Avatar, Box, IconButton, Link, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, PolygonIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, PolygonIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
@@ -30,12 +30,12 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-teams-card alignment-teams-compact-card'>
 				<Box className='teams-card-top'>
-					{teamOkr?.isContributorExist === true && (
-						<IconButton className='connect-icon connect-icon-arrow'>
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow connect-icon-first'>
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					{teamOkr?.isSourceExist === true && (
+					{teamOkr?.isContributorExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
 							<RightArrowIcon />
 						</IconButton>
@@ -74,7 +74,7 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 					<Box className='team-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
-								0% Progress in last 7 Days
+								{teamOkr?.teamScore || 0}% Progress in last 7 Days
 							</Typography>
 						) : teamOkr?.teamScore > 0 ? (
 							<Typography variant='body2' className='progress-started'>

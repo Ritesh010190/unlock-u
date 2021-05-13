@@ -30,13 +30,13 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-teams-card'>
 				<Box className='teams-card-top'>
-					{teamOkr?.isContributorExist === true && (
-						<IconButton className='connect-icon connect-icon-first '>
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow connect-icon-first '>
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					{teamOkr?.isSourceExist === true && (
-						<IconButton className='connect-icon connect-icon-arrow'>
+					{teamOkr?.isContributorExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
 							<RightArrowIcon />
 						</IconButton>
 					)}
