@@ -115,6 +115,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				) {
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
+					viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
 				} else {
 					/* const { messageList } = response?.data;
 					if (messageList) {
