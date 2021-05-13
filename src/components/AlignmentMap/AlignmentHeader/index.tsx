@@ -21,15 +21,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		getAlignmentData,
-		deleteContributor,
-		acceptKr,
-		fetchOkr,
-		isLocked,
-		//setShowAlignGoal,
-		//goalDetail,
-	} = props;
+	const { getAlignmentData, deleteContributor, acceptKr, isLocked } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<String>('relaxed');
@@ -460,6 +452,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							setOpenDrawer={setOpenDrawer}
 							setModalProps={setModalProps}
 							getAlignmentData={getAlignmentData}
+							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						/>
 					}
 				</AlignmentMapTabPanel>
@@ -482,6 +475,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							setOpenDrawer={setOpenDrawer}
 							setModalProps={setModalProps}
 							getAlignmentData={getAlignmentData}
+							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						/>
 					}
 				</AlignmentMapTabPanel>

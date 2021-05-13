@@ -1310,6 +1310,14 @@
 	.MuiIconButton-root{
 		
 		&.connect-icon {
+			&.connect-icon-first.connect-icon-arrow{
+				right: auto;
+				left:-1.375em;
+				svg{
+					transform: rotate(180deg);
+				}
+			}
+			
 			svg {
 				width:11px;
 			}
