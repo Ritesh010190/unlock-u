@@ -428,7 +428,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -568,6 +568,8 @@ export const getRandomColor = () => {
 	];
 	return colorArr[randomIndex];
 };
+
+/* show 0 in front of number if number is between 1 to 9*/
 
 export const minTwoDigits = (n) => {
 	if (n === 0) {
