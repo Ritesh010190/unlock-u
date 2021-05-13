@@ -150,7 +150,6 @@ export default class TeamMap extends SampleBase {
 				});
 		}
 
-		console.log(alignmentData);
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />

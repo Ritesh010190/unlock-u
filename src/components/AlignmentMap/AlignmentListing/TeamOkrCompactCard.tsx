@@ -30,12 +30,12 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-teams-card alignment-teams-compact-card'>
 				<Box className='teams-card-top'>
-					{teamOkr?.isContributorExist === true && (
-						<IconButton className='connect-icon connect-icon-first'>
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow connect-icon-first'>
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					{teamOkr?.isSourceExist === true && (
+					{teamOkr?.isContributorExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
 							<RightArrowIcon />
 						</IconButton>
