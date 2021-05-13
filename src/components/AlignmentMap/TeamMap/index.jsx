@@ -86,7 +86,7 @@ export default class TeamMap extends SampleBase {
 				);
 			}
 		}
-		return <TeamOkrRelaxedCard {...this.props} data={data} />;
+		return <TeamOkrRelaxedCard {...this.props} data={data} currentUser={this.props.currentUser} />;
 	};
 
 	rendereComplete() {

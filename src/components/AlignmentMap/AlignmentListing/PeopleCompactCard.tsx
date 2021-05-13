@@ -30,6 +30,11 @@ const PeopleCompactCard: React.FC<any> = (props: any) => {
 			<Box className='people-view-card people-compact-view'>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
+						{data?.data.isContributorExist === true && data?.data.isParent === false && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
 						{data?.data.isContributorExist === false && data?.data.isParent === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />

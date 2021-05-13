@@ -1,16 +1,16 @@
 import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, ProfileIcon, PolygonIcon } from '../../../config/svg/CommonSvg';
+import { ProfileIcon, PolygonIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OKRButton } from '../../Common/OKRButton';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import { TeamsPopperMenu } from './../../OkrAction/TeamsPropperMenu';
 
 export interface TeamOkrRelaxedCardProps {
 	isOnHoverTrue?: Boolean;
 }
 
 const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
-	const { data } = props;
+	const { data, t, currentUser } = props;
 	const teamOkr = data.data;
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -26,13 +26,12 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 		return colorClass;
 	};
 
-	console.log(teamOkr);
 	return (
 		<React.Fragment>
 			<Box className='alignment-teams-card'>
 				<Box className='teams-card-top'>
 					{teamOkr?.isContributorExist === true && (
-						<IconButton className='connect-icon connect-icon-first'>
+						<IconButton className='connect-icon connect-icon-first '>
 							<RightArrowIcon />
 						</IconButton>
 					)}
@@ -65,7 +64,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='teams-card-actions'>
-						<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+						<TeamsPopperMenu team={teamOkr} t={t} currentUser={currentUser} {...props} type={'teams'} />
 					</Box>
 				</Box>
 				<Box className='teams-card-bottom'>

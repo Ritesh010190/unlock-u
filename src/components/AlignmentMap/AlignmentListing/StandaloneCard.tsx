@@ -55,10 +55,10 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 95 ? (
+								{okr?.name.length > 92 ? (
 									<Tooltip arrow title={okr?.name}>
 										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 95)}...
+											{okr?.name.substring(0, 92)}...
 										</Typography>
 									</Tooltip>
 								) : (
