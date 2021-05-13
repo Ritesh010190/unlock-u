@@ -43,6 +43,9 @@ export default class RelaxedMap extends SampleBase {
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
 				break;
+			case 'ToggleExpand':
+				expandAll();
+				break;
 			default:
 				break;
 		}
@@ -189,6 +192,12 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
+									{
+										type: 'Button',
+										//tooltipText: 'Reset',
+										text: 'ToggleExpand',
+										//prefixIcon: 'e-diagram-icons e-diagram-reset',
+									},
 								]}
 							/>
 						</Box>
@@ -261,7 +270,7 @@ export default class RelaxedMap extends SampleBase {
 						</DiagramComponent>
 					</Box>
 				</Box>
-				<button onClick={() => expandAll()}>Expand All</button>
+				{/* <button onClick={() => expandAll()}>Expand All</button> */}
 			</Box>
 		);
 	}
