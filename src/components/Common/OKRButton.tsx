@@ -1,5 +1,6 @@
 import React from 'react';
 import { Button, Tooltip } from '@material-ui/core';
+import { minTwoDigits } from '../../config/utils';
 
 type Color = 'inherit' | 'primary' | 'secondary' | 'default';
 
@@ -21,18 +22,12 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 		<Tooltip title={title || ''} arrow>
 			<Button className={className || ''} onClick={handleClick} disabled={disabled || false}>
 				<span className='icon'>{icon}</span> <span>{text || ''}</span>
-				{!isNaN(percentage) && (
+
+				{percentage && !isNaN(percentage?.teamScore) && (
 					<span
-						className={
-							percentage === 0
-								? 'percentage notStarted'
-								: percentage <= 5
-								? 'percentage atRisk'
-								: percentage <= 7
-								? 'percentage lagging'
-								: 'percentage completed'
-						}
-					>{`${percentage}%`}</span>
+						style={{ background: `#${percentage.progressCode}` }}
+						className="percentage"
+					>{minTwoDigits(percentage.teamScore)}%</span>
 				)}
 			</Button>
 		</Tooltip>

@@ -312,7 +312,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							/>
 						)} */}
 						{teamDetails && teamDetails?.length >= 2 ? (
-							[0, 1, 2, 3].map((team: any) => (
+							[0, 1].map((team: any) => (
 								<OKRButton
 									key={teamDetails[team]?.teamId}
 									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
@@ -320,7 +320,7 @@ export const OkrCard: React.FC<any> = (props) => {
 									handleClick={(event: any) =>
 										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
 									}
-									percentage={teamDetails[team]?.teamScore}
+									percentage={teamDetails[team]}
 								/>
 							))
 						) : (
@@ -362,7 +362,7 @@ export const OkrCard: React.FC<any> = (props) => {
 															</ListItemAvatar>
 															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
 
-															<ProgressLabel percentage={team.teamScore} />
+															<ProgressLabel percentage={team} />
 														</MenuItem>
 													))}
 													{/* <MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>

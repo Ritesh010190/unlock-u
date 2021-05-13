@@ -1,32 +1,24 @@
 import { Box, Typography } from '@material-ui/core';
 import React, { Fragment } from 'react';
-
+import { minTwoDigits } from '../../config/utils';
 export interface ProgressLabelProps {
-	percentage?: any;
+    percentage?: any;
 }
 
 const ProgressLabel: React.SFC<ProgressLabelProps> = (props) => {
-	const { percentage } = props;
-	return (
-		<Fragment>
-			{!isNaN(percentage) && (
-				<Box
-					display='flex'
-					className={
-						percentage === 0
-							? 'percentage-label notStarted'
-							: percentage <= 5
-							? 'percentage-label atRisk'
-							: percentage <= 7
-							? 'percentage-label lagging'
-							: 'percentage-label completed'
-					}
-				>
-					<Typography>{percentage}%</Typography>
-				</Box>
-			)}
-		</Fragment>
-	);
+    const { percentage } = props;
+    return (
+        <Fragment>
+            {percentage && !isNaN(percentage.teamScore) && (
+                <Box
+                    display='flex'
+                    style={{ background: `#${percentage.progressCode}` }}
+                    className={'percentage-label'}>
+                    <Typography>{minTwoDigits(percentage.teamScore)}%</Typography>
+                </Box>
+            )}
+        </Fragment>
+    );
 };
 
 export default ProgressLabel;

@@ -1515,35 +1515,12 @@
 .percentage-label {
 	@include border-radius(3px);
 	font-size: $textSize3;
-	font-weight: 700;
-	border: 1.4px solid rgba(12, 188, 116, 0.2);
 	min-width: 47px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	&.notStarted {
-		border: 1.4px solid rgba(98, 98, 98, 0.2);
-		color: $color9;
-	}
-	&.atRisk {
-		p {
-			color: $backgroundColor6;
-		}
-		border: 1.4px solid rgba(255, 0, 0, 0.2);
-	}
-	&.lagging {
-		p {
-			color: $backgroundColor7;
-		}
-		border: 1.4px solid rgba(255, 0, 0, 0.2);
-	}
-	&.completed {
-		p {
-			color: $color11;
-		}
-		border: 1.4px solid rgba(255, 0, 0, 0.2);
-	}
 	p {
+		color: $backgroundColor1 !important;
 		font-weight: 700;
 		font-size: 14px;
 	}
@@ -1583,22 +1560,8 @@
 					.percentage {
 						padding: 6px;
 						@include border-radius(0 5px 5px 0);
-						background: #ff9401;
 						color: #fff;
 						margin-left: 10px;
-						&.notStarted {
-							background: #e3e6ea;
-							color: #222;
-						}
-						&.atRisk {
-							background: #ff0000;
-						}
-						&.lagging {
-							background: #ff9401;
-						}
-						&.completed {
-							background: #0cbc74;
-						}
 					}
 					&:last-child {
 						color: #df6321;
