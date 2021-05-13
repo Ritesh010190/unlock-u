@@ -21,7 +21,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 	return (
 		<Tooltip title={title || ''} arrow>
 			<Button className={className || ''} onClick={handleClick} disabled={disabled || false}>
-				<span className='icon'>{icon}</span> <span>{text || ''}</span>
+				<span className='icon'>{icon}</span> {text || ''}
 				{percentage && !isNaN(percentage?.teamScore) && (
 					<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
 						{minTwoDigits(percentage.teamScore)}%
