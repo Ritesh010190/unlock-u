@@ -113,7 +113,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
-					// response?.data?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
+					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
 					viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
