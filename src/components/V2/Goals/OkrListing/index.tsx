@@ -1986,6 +1986,17 @@ export const OkrListing: React.FC<any> = (props) => {
 						setSaveActionType={setSaveActionType}
 					/>
 				</OkrTabPanel>
+				<OkrTabPanel value={tabValue} index={2}>
+					<OkrCard
+						{...props}
+						userDetail={userDetail}
+						showApiMsgs={showApiMsgs}
+						fetchOkr={fetchOkr}
+						openTeamDetails={openTeamDetails}
+						saveActionType={saveActionType}
+						setSaveActionType={setSaveActionType}
+					/>
+				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
 				<KrAcceptAttributes
