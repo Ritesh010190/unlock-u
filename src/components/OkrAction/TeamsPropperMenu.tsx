@@ -20,7 +20,7 @@ import Home from '../../containers/Home';
 // import { getUserDetails } from '../../../config/utils';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
-	const { t, isLocked, currentUser, team, type } = props;
+	const { t, isLocked, currentUser, team, type, poperPlacement } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -141,7 +141,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 				className='popper-menu-list okr-list-popper-menu'
 				open={openMenu}
 				anchorEl={anchorEl}
-				placement='bottom-end'
+				placement={poperPlacement || 'bottom-end'}
 				transition
 			>
 				{({ TransitionProps }) => (

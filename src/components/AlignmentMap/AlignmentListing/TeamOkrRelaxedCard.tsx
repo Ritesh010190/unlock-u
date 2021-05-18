@@ -70,6 +70,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 							currentUser={currentUser}
 							{...props}
 							type={'teams'}
+							poperPlacement={'bottom-start'}
 							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						/>
 					</Box>
