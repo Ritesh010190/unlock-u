@@ -41,7 +41,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [goalDetail, setGoalDetail] = useState<any>({
+		actionType: 'editGoal',
+		showAttributeDrawer: true,
+		goalDetail: {},
+	});
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
@@ -143,7 +147,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		props.fetchTeamsAlignmentMap(data);
 	};
 	const fetchOkr = (isLoader: boolean) => {
-		setGoalDetail({});
+		// setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
@@ -202,7 +206,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
-		setGoalDetail({});
+		// setGoalDetail({});
 		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
