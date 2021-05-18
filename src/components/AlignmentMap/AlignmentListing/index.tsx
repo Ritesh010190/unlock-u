@@ -21,6 +21,7 @@ import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
+import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -608,6 +609,46 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							<Box className='compact-tab'>
 								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
 									<CompactViewTeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : teamStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : teamStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : tabFilter === 'ultracompact' ? (
+							<Box className='ultraCompact-tab'>
+								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
+									<UltraCompactViewTeamMap
 										{...props}
 										userDetail={userDetail}
 										tabValue={tabValue}
