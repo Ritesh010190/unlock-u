@@ -13,8 +13,10 @@ import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../config/svg/CommonSv
 import { OKRButton } from '../Common/OKRButton';
 import AlertDialog from '../Common/Dialog';
 import { Enums } from '../../config/enums';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
+import { HOME } from '../../config/app-url';
+import Home from '../../containers/Home';
 // import { getUserDetails } from '../../../config/utils';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
@@ -53,9 +55,16 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
 		if (menuName === 'viewOKR') {
 			// viewTeams OKR
-			alert('WIP');
-			// getMyTeamOKR(selectedTeamDetails);
-			// localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: HOME,
+					tabToOpen: 'TEAMSOKR',
+				})
+			);
+			setLocalStorageItem('teamId', JSON.stringify(selectedTeamDetails));
+			props.history.push(HOME);
+			props.updateRoute(HOME);
 		} else if (menuName === 'nudgeTeam') {
 			setModalProps({
 				open: true,
