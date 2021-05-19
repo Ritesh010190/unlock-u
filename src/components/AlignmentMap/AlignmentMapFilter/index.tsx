@@ -12,6 +12,7 @@ import {
 	Button,
 	Link,
 	Box,
+	Switch,
 } from '@material-ui/core';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
@@ -108,6 +109,14 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											<ListItem>
 												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'On Track'} />
 												<Typography className='color-circle on-track-circle'></Typography>
+											</ListItem>
+										</List>
+									</Box>
+									<Box className='private-public-filter'>
+										<List>
+											<ListItem>
+												<Typography variant='body2'>View Private OKRs</Typography>
+												<Switch name='checkedB' />
 											</ListItem>
 										</List>
 									</Box>
