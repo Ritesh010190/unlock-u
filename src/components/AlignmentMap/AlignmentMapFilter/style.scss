@@ -2,6 +2,7 @@
 .alignment-map-filter{
     @include flex;
     align-items: center;
+    margin-left: 20px;
     .filter-chip {
         ul {
             @include flex;

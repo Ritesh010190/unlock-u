@@ -11,6 +11,7 @@ import {
 	FormControlLabel,
 	Button,
 	Link,
+	Box,
 } from '@material-ui/core';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
@@ -37,7 +38,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
-			<div className='filter-chip'>
+			<Box className='filter-chip'>
 				<List>
 					<ListItem key={`typeC`}>
 						<Typography variant='body2'>{'Assigned'}</Typography>
@@ -58,7 +59,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<Link>Clear All</Link>
 					</ListItem>
 				</List>
-			</div>
+			</Box>
 			<Popper
 				className='alignmentmap-filter-list'
 				open={openFilter}
@@ -71,7 +72,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
-									<div className='okr-type-filter'>
+									<Box className='okr-type-filter'>
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
 											<ListItem key={`typeChk`}>
@@ -87,9 +88,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Individual'} />
 											</ListItem>
 										</List>
-									</div>
+									</Box>
 
-									<div className='okr-progress-filter'>
+									<Box className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
 											<ListItem>
@@ -109,7 +110,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												<Typography className='color-circle on-track-circle'></Typography>
 											</ListItem>
 										</List>
-									</div>
+									</Box>
 								</Fragment>
 							</Paper>
 						</ClickAwayListener>
