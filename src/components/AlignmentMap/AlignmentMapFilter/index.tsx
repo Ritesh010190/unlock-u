@@ -1,0 +1,121 @@
+import React, { Fragment, useState, useRef } from 'react';
+import {
+	Popper,
+	Grow,
+	Typography,
+	List,
+	ListItem,
+	Checkbox,
+	Paper,
+	ClickAwayListener,
+	FormControlLabel,
+	Button,
+	Link,
+} from '@material-ui/core';
+import './style.scss';
+import { CancelIcon } from '../../../config/svg/Action';
+import { FilterIcon } from '../../../config/svg/CommonSvg';
+
+export const AlignmentMapFilter: React.FC<any> = (props) => {
+	const { t } = props;
+	const [openFilter, setOpenFilter] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const anchorRef = useRef(null);
+
+	const handleToggleFilter = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpenFilter((prev) => !prev);
+	};
+
+	const handleClose = (event: any) => {
+		setAnchorEl(null);
+		setOpenFilter(false);
+	};
+
+	return (
+		<Fragment>
+			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
+				<FilterIcon />
+			</Button>
+			<div className='filter-chip'>
+				<List>
+					<ListItem key={`typeC`}>
+						<Typography variant='body2'>{'Assigned'}</Typography>
+						<Button className='cancel-btn'>
+							<CancelIcon />
+						</Button>
+					</ListItem>
+					<ListItem key={`progressC`}>
+						<Typography variant='body2'>{'In Progress'}</Typography>
+						<Button className='cancel-btn'>
+							<CancelIcon />
+						</Button>
+					</ListItem>
+					<ListItem className='more-filter-count'>
+						<Typography variant='body2'>+1</Typography>
+					</ListItem>
+					<ListItem className='clear-all'>
+						<Link>Clear All</Link>
+					</ListItem>
+				</List>
+			</div>
+			<Popper
+				className='alignmentmap-filter-list'
+				open={openFilter}
+				anchorEl={anchorEl}
+				transition
+				placement='bottom-start'
+			>
+				{({ TransitionProps }) => (
+					<Grow {...TransitionProps}>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Paper>
+								<Fragment>
+									<div className='okr-type-filter'>
+										<Typography variant='body2'>By Type:</Typography>
+										<List>
+											<ListItem key={`typeChk`}>
+												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Assigned'} />
+											</ListItem>
+											<ListItem key={`typeChk`}>
+												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Aligned'} />
+											</ListItem>
+											<ListItem key={`typeChk`}>
+												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Standalone'} />
+											</ListItem>
+											<ListItem key={`typeChk`}>
+												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Individual'} />
+											</ListItem>
+										</List>
+									</div>
+
+									<div className='okr-progress-filter'>
+										<Typography variant='body2'>By Progress:</Typography>
+										<List>
+											<ListItem>
+												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'Not Started'} />
+												<Typography className='color-circle not-started-circle'></Typography>
+											</ListItem>
+											<ListItem>
+												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'At Risk'} />
+												<Typography className='color-circle at-risk-circle'></Typography>
+											</ListItem>
+											<ListItem>
+												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'In Progress'} />
+												<Typography className='color-circle in-progress-circle'></Typography>
+											</ListItem>
+											<ListItem>
+												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'On Track'} />
+												<Typography className='color-circle on-track-circle'></Typography>
+											</ListItem>
+										</List>
+									</div>
+								</Fragment>
+							</Paper>
+						</ClickAwayListener>
+					</Grow>
+				)}
+			</Popper>
+		</Fragment>
+	);
+};

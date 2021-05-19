@@ -18,6 +18,7 @@ import { GoalsActionItem } from '../../V2/PageHeader/GoalsActionItem';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AlignmentMapFilter } from '../AlignmentMapFilter';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -392,6 +393,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									setTabButtonFilter={setTabButtonFilter}
 									tabButtonFilter={tabButtonFilter}
 								/>
+								<Box className='alignment-map-filter'>
+									<AlignmentMapFilter />
+								</Box>
 							</Fragment>
 						)}
 					</Box>
