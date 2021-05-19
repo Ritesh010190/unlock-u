@@ -60,6 +60,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 				JSON.stringify({
 					url: HOME,
 					tabToOpen: 'TEAMSOKR',
+					teamDetails: true,
 				})
 			);
 			setLocalStorageItem('teamId', JSON.stringify(selectedTeamDetails));
