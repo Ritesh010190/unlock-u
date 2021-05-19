@@ -273,7 +273,7 @@ function nodeDefaults(obj, diagram) {
 	// obj.offsetY = obj.data.index * 300;
 	if (obj.data && obj.data.actionLevel === 0) {
 		obj.width = 120;
-		obj.height = 120;		
+		obj.height = 120;
 		obj.expandIcon.offset = { x: 0.5, y: 1.05 };
 		obj.collapseIcon.offset = { x: 0.5, y: 1.05 };
 	}
