@@ -216,11 +216,12 @@
 			}	
 			#diagram_diagramPorts_svg{
 				rect{
-					@include transform(translate(2px , 9px));
+				//	@include transform(translate(2px , 9px));
 				}
 			}
 		}
 	}
+	
 	.diagram-control-pane{
 		margin:0 0px;
 
@@ -1310,6 +1311,14 @@
 	.MuiIconButton-root{
 		
 		&.connect-icon {
+			&.connect-icon-first.connect-icon-arrow{
+				right: auto;
+				left:-1.375em;
+				svg{
+					transform: rotate(180deg);
+				}
+			}
+			
 			svg {
 				width:11px;
 			}
@@ -1455,6 +1464,40 @@
 			.team-progress-text{
 				margin-top: -1.5625em;
 			}
+		}
+	}
+	&.alignment-teams-ultracompact-card{
+		min-height: 4.125em;
+		padding: 1.125em 1.25em;
+		min-width: 25.25em;
+		max-width: 25.25em;
+		.MuiIconButton-root{
+			&.connect-icon{
+				top:0.5em;
+			}
+		}
+		.teams-card-top{
+			.MuiAvatar-colorDefault{
+				width:30px;
+				height: 30px;
+			}
+			.teams-info-details{
+				align-items: center
+			}
+			.teams-card-actions{
+				 @include flex;
+				 align-items: center;
+				 margin: 0;		
+				 .kebab-icon{
+                    margin: 0 -0.6875em 0 0.9375em;
+				 }		 
+			}
+			.progressText{
+				.MuiTypography-body1{
+					font-weight: $fontWeightBold;
+					font-size: $textSize3;
+				}
+			} 
 		}
 	}
 }

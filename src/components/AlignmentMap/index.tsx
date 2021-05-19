@@ -9,7 +9,7 @@ import { AlignmentHeader } from './AlignmentHeader';
 import './style.scss';
 
 export const AlignmentMap: React.FC<any> = (props) => {
-	const { getPeopleMapList, getAlignmentList, resetAlignment, updateStatus, getOkrStatusList } = props;
+	const { getAlignmentList, resetAlignment, updateStatus, getOkrStatusList } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 

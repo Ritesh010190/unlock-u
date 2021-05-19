@@ -1,12 +1,6 @@
 import { Box, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	getQuarterStartEnd,
-	getUserDetails,
-	getCurrentUserDetails,
-	createUUID,
-	formatDate,
-} from '../../../config/utils';
+import { getUserDetails, getCurrentUserDetails, createUUID, formatDate } from '../../../config/utils';
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
@@ -20,6 +14,8 @@ import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
+import CompactViewTeamMap from '../CompactViewTeamMap';
+import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -48,15 +44,10 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	});
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
-	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
-	const [openDialog, setOpenDialog] = useState<boolean>(false);
-	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
-
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+
 	const year = getLocalStorageItem('currentYear') || null;
-	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
-	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
@@ -64,14 +55,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const { employeeId }: any = getUserDetails();
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
-	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [showChips, setShowChips] = useState<boolean>(false);
-
-	let { currentYear } = getQuarterStartEnd();
-	// const selectedYear = getLocalStorageItem('year') || currentYear;
-	// const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const keyDetailObject = {
 		id: createUUID(),
@@ -207,8 +191,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		// setGoalDetail({});
-		setShowAlignGoal(false);
-		setShowAddGoal(show);
+		// setShowAlignGoal(false);
+		// setShowAddGoal(show);
+		// setGoalDetail({});
 	};
 
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
@@ -249,7 +234,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			const dataToSave = isAdd ? [{ ...data }] : { ...data };
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setShowArchiveList(false);
 				setFormSubmit(false);
 				if (type === Enums.ONE) {
 					showAddGoalForm(true);
@@ -342,8 +326,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}
-										// open={showTeamsOkr}
-										setOpen={setShowTeamsOkr}
 										showChips={showChips}
 										setShowChips={setShowChips}
 									/>
@@ -610,7 +592,57 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
 								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<Box>Team compact tab</Box>
+									<CompactViewTeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : teamStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : teamStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : tabFilter === 'ultracompact' ? (
+							<Box className='ultraCompact-tab'>
+								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
+									<UltraCompactViewTeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
 								) : teamStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>

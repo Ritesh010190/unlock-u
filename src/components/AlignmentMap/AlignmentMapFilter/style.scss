@@ -1,0 +1,150 @@
+@import '../../../styles/globalVariable.scss';
+.alignment-map-filter{
+    @include flex;
+    align-items: center;
+    margin-left: 20px;
+    .filter-chip {
+        ul {
+            @include flex;
+            flex-wrap: wrap;
+            padding: 0;
+            &:before {
+                display: none;
+            }
+            li {
+                padding: 4px 10px 4px 10px;
+                background: $backgroundColor1;
+                width: auto;
+                border-radius: 40px;
+                overflow: hidden;
+                margin: 0 0 0 7px;
+                border:1.4px solid rgba(161, 171, 185, 0.5);
+                @include flex;
+                &:before {
+                    display: none;
+                }
+                .MuiTypography-body2{
+                  max-width: 32px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                  font-weight: 500;
+                }
+                .MuiAvatar-root {
+                    margin: 2px 0.5em 2px 2px;
+                    width: 30px;
+                    height: 30px;
+                }
+                button {
+                    margin-left: 7px;
+                    padding: 0;
+                    min-width: auto;
+                    border-radius: 100%;
+                    &:hover {
+                        background: none;
+                    }
+                    .MuiTouchRipple-root {
+                        display: none;
+                    }
+                }
+                .cancel-btn {
+                    svg {
+                        max-width: 0.75em;
+                    }
+                }
+                &.clear-all {
+                    padding: 0 11px;
+                    box-shadow: 0px 5px 10px rgba(41, 41, 41, 0.15);
+                    a {
+                        font-size: $textSize2;
+                        color: $color1;
+                        text-decoration: none;
+                        font-weight: 500;
+                    }
+                }
+                &.more-filter-count{
+                    width:32px;
+                    height: 32px;
+                    @include border-radius(100%);
+                    padding: 0;
+                    justify-content: center;
+                    a{
+                        font-size: $textSize3;
+                        color: $color9;
+                        text-decoration: none;
+                        font-weight: 500;
+                    }
+                }
+                
+            }
+        }
+    }
+}
+.alignmentmap-filter-list {
+	width: 230px;
+	margin-top: 0.5em;
+	z-index: 9;
+	.MuiPaper-elevation1 {
+		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+		@include border-radius(6px);
+        &:before{
+            width: 0.75em;
+            height: 0.75em;
+            content: '';
+            position: absolute;
+            left: 0.7em;
+            top: -0.3em;
+            background: $backgroundColor1;
+            transform: rotate(45deg);
+        }
+	}
+	.MuiTypography-body2 {
+		padding: 1.5em 1.5em 0em;
+        font-weight: 500;
+	}
+	ul {
+		padding: 0;
+		li {
+			padding: 0 1.125em;
+			border-bottom: 1px solid $color2Light3;
+			&:hover {
+				background: $color10;
+			}
+			.Mui-checked + .MuiFormControlLabel-label {
+				color: $color1;
+			}
+            .MuiFormControlLabel-root{
+                .MuiTypography-body1{
+                    font-size: $textSize3;
+                }
+            }
+		}
+	}
+    .okr-progress-filter{
+        ul{
+            li{
+                @include flex;
+                justify-content: space-between;
+                .color-circle{
+                    width:15px;
+                    height: 15px;
+                    @include border-radius(100%);
+                    background:#A1ABB9;
+                    margin-right: 4px;
+                    &.not-started-circle{
+                        background:#A1ABB9;
+                    }
+                    &.at-risk-circle{
+                        background:#FA0000;
+                    }
+                    &.in-progress-circle{
+                        background:#FF9C07;
+                    }
+                    &.on-track-circle{
+                        background:#09CC8C;
+                    }
+                }
+            }
+        }
+    }
+}

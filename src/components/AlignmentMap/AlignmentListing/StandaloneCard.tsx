@@ -113,9 +113,6 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 
-					{/*okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
-						
-					)*/}
 					<Box className='alignedRow'>
 						<Box className='usersAligned'>
 							<UserAvatarGroup

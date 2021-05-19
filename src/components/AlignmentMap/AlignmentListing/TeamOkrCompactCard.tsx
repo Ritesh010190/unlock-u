@@ -1,41 +1,29 @@
-import { Avatar, Box, IconButton, Link, List, ListItem, Slider, Typography } from '@material-ui/core';
+import { Avatar, Box, IconButton, Link, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, PolygonIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
+import { PolygonIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OKRButton } from '../../Common/OKRButton';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import CircularProgress from '../../OkrAction/CircularProgress';
+import { TeamsPopperMenu } from '../../OkrAction/TeamsPropperMenu';
 
 export interface TeamOkrCompactCardProps {
 	isOnHoverTrue?: Boolean;
 }
 
 const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
-	const { data } = props;
+	const { data, currentUser } = props;
 	const teamOkr = data.data;
-	const getCardColor = (progress: any) => {
-		let colorClass = 'grey';
-		if (progress) {
-			if (progress?.toLowerCase() === 'ffc200') {
-				colorClass = 'yellow';
-			} else if (progress?.toLowerCase() === 'ff2200') {
-				colorClass = 'red';
-			} else if (progress?.toLowerCase() === '60a917') {
-				colorClass = 'green';
-			}
-		}
-		return colorClass;
-	};
+
 	return (
 		<React.Fragment>
 			<Box className='alignment-teams-card alignment-teams-compact-card'>
 				<Box className='teams-card-top'>
-					{teamOkr?.isContributorExist === true && (
-						<IconButton className='connect-icon connect-icon-arrow'>
+					{teamOkr?.isSourceExist === true && (
+						<IconButton className='connect-icon connect-icon-arrow connect-icon-first'>
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					{teamOkr?.isSourceExist === true && (
+					{teamOkr?.isContributorExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
 							<RightArrowIcon />
 						</IconButton>
@@ -67,14 +55,22 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 						<Box className='progressChart'>
 							<CircularProgress percentage={teamOkr?.teamScore} score={teamOkr?.teamScore} dueDate={teamOkr?.dueDate} />
 						</Box>
-						<OKRButton className='kebab-icon' icon={<KebabIcon />} />
+						<TeamsPopperMenu
+							team={teamOkr}
+							t={props.t}
+							currentUser={currentUser}
+							{...props}
+							type={'teams'}
+							poperPlacement={'bottom-start'}
+							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+						/>
 					</Box>
 				</Box>
 				<Box className='teams-card-bottom'>
 					<Box className='team-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
-								0% Progress in last 7 Days
+								{teamOkr?.teamScore || 0}% Progress in last 7 Days
 							</Typography>
 						) : teamOkr?.teamScore > 0 ? (
 							<Typography variant='body2' className='progress-started'>
