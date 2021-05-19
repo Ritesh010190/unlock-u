@@ -28,13 +28,17 @@ export default class RelaxedMap extends SampleBase {
 		super(props);
 		this.state = {
 			dHeight: '200px',
-			keyRes: false
+			keyRes: false,
 		};
 		template = this.diagramTemplate;
 	}
 
 	componentWillReceiveProps() {
-		if (this.props.listOkrResult && this.props.listOkrResult.myGoalOkrResponses && this.props.listOkrResult.myGoalOkrResponses.length > 0) {
+		if (
+			this.props.listOkrResult &&
+			this.props.listOkrResult.myGoalOkrResponses &&
+			this.props.listOkrResult.myGoalOkrResponses.length > 0
+		) {
 			if (this.props.alignResult && this.props.alignResult.length > 0) {
 				console.log(this.props.alignResult);
 				console.log(this.props.listOkrResult);
@@ -47,8 +51,6 @@ export default class RelaxedMap extends SampleBase {
 			console.log(this.props.listOkrResult);
 		}
 	}
-
-
 
 	onItemClick(args) {
 		switch (args.item.text) {
@@ -115,10 +117,10 @@ export default class RelaxedMap extends SampleBase {
 				isGoalCreated={this.props.isGoalCreated}
 				keyDetailObject={this.props.keyDetailObject}
 				goalDetailObject={this.props.goalDetailObject}
-			// showApiMsgs={showApiMsgs}
-			// isTabChanged={isTabChanged}
-			// setIsTabChanged={setIsTabChanged}
-			// addObjectiveCallback={addObjectiveCallback}
+				// showApiMsgs={showApiMsgs}
+				// isTabChanged={isTabChanged}
+				// setIsTabChanged={setIsTabChanged}
+				// addObjectiveCallback={addObjectiveCallback}
 			/>
 		);
 	};
@@ -275,10 +277,10 @@ export default class RelaxedMap extends SampleBase {
 								getConnectorDefaults={(connector, diagram) => {
 									return connectorDefaults(connector, diagram);
 								}}
-							//   created={() => {
-							//     //fits the diagram content within the viewport
-							//     diagramInstance.fitToPage();
-							//   }}
+								//   created={() => {
+								//     //fits the diagram content within the viewport
+								//     diagramInstance.fitToPage();
+								//   }}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 							</DiagramComponent>
@@ -344,7 +346,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => { };
+	obj.click = () => {};
 	obj.isExpanded = true;
 	return obj;
 }
