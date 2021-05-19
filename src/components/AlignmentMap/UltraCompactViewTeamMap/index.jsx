@@ -219,7 +219,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 								orientation: 'LeftToRight',
 								// orientation: 'TopToBottom',
 								horizontalSpacing: 200,
-								verticalSpacing:40,
+								verticalSpacing: 58,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
 								getLayoutInfo: (node, options) => {
