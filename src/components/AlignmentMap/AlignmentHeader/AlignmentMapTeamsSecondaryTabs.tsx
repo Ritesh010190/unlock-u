@@ -11,9 +11,19 @@ import {
 } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
+import { Enums } from '../../../config/enums';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter } = props;
+	const { setTabFilter, tabFilter, teamResult } = props;
+	console.log('teamResult===>', teamResult);
+
+	const getAttentionTeamsCount = () => {
+		const filterData =
+			teamResult && teamResult.length > 0
+				? teamResult.filter((item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO)
+				: 0;
+		return (filterData && filterData.length) || 0;
+	};
 
 	return (
 		<Box className='tabs-secondary secondary-tab-team' id='secondary-tab'>
@@ -39,7 +49,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 			<Box className='nudge-message-box'>
 				<Box className='nudge-bar'>
 					<Typography variant='body2'>
-						1 items need your attention. Take the next few mins to update progress.
+						{getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.
 					</Typography>
 					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 				</Box>
