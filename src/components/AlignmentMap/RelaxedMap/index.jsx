@@ -18,6 +18,8 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import { Fragment } from 'react';
+import { KeyResultAttributes } from '../../V2/Goals/KeyResult/KeyResultAttributes';
 
 let diagramInstance;
 let template;
@@ -26,9 +28,28 @@ export default class RelaxedMap extends SampleBase {
 		super(props);
 		this.state = {
 			dHeight: '200px',
+			keyRes: false
 		};
 		template = this.diagramTemplate;
 	}
+
+	componentWillReceiveProps() {
+		if (this.props.listOkrResult && this.props.listOkrResult.myGoalOkrResponses && this.props.listOkrResult.myGoalOkrResponses.length > 0) {
+			if (this.props.alignResult && this.props.alignResult.length > 0) {
+				console.log(this.props.alignResult);
+				console.log(this.props.listOkrResult);
+			}
+		}
+	}
+
+	componentDidMount() {
+		if (this.props.listOkrResult) {
+			console.log(this.props.listOkrResult);
+		}
+	}
+
+
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -94,10 +115,10 @@ export default class RelaxedMap extends SampleBase {
 				isGoalCreated={this.props.isGoalCreated}
 				keyDetailObject={this.props.keyDetailObject}
 				goalDetailObject={this.props.goalDetailObject}
-				// showApiMsgs={showApiMsgs}
-				// isTabChanged={isTabChanged}
-				// setIsTabChanged={setIsTabChanged}
-				// addObjectiveCallback={addObjectiveCallback}
+			// showApiMsgs={showApiMsgs}
+			// isTabChanged={isTabChanged}
+			// setIsTabChanged={setIsTabChanged}
+			// addObjectiveCallback={addObjectiveCallback}
 			/>
 		);
 	};
@@ -162,107 +183,124 @@ export default class RelaxedMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane'>
-				<MenuComponent items={this.menuItems} />
-				<Box className='control-panel'>
-					<Box className='control-section'>
-						<Box className='content-wrapper'>
-							<ToolbarComponent
-								id='toolbar_diagram'
-								clicked={this.onItemClick}
-								items={[
-									{
-										type: 'Button',
-										//tooltipText: 'ZoomIn',
-										text: 'Zoom In',
-										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
-									},
-									{
-										type: 'Button',
-										//tooltipText: 'ZoomOut',
-										text: 'Zoom Out',
-										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
-									},
-									{
-										type: 'Button',
-										//tooltipText: 'Reset',
-										text: 'Reset',
-										//prefixIcon: 'e-diagram-icons e-diagram-reset',
-									},
-								]}
-							/>
+			<Fragment>
+				<Box className='diagram-control-pane'>
+					<MenuComponent items={this.menuItems} />
+					<Box className='control-panel'>
+						<Box className='control-section'>
+							<Box className='content-wrapper'>
+								<ToolbarComponent
+									id='toolbar_diagram'
+									clicked={this.onItemClick}
+									items={[
+										{
+											type: 'Button',
+											//tooltipText: 'ZoomIn',
+											text: 'Zoom In',
+											//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
+										},
+										{
+											type: 'Button',
+											//tooltipText: 'ZoomOut',
+											text: 'Zoom Out',
+											//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+										},
+										{
+											type: 'Button',
+											//tooltipText: 'Reset',
+											text: 'Reset',
+											//prefixIcon: 'e-diagram-icons e-diagram-reset',
+										},
+									]}
+								/>
+							</Box>
 						</Box>
 					</Box>
-				</Box>
-				<Box className='control-section'>
-					<Box className='content-wrapper'>
-						<DiagramComponent
-							id='diagram'
-							ref={(diagram) => (diagramInstance = diagram)}
-							width={'100%'}
-							height={'1500px'}
-							snapSettings={{ constraints: SnapConstraints.None }}
-							nodeTemplate={template}
-							// backgroundColor='#6BA5D7'
-							//configures data source settings
-							dataSourceSettings={{
-								id: 'objectiveUniqueId',
-								parentId: 'parent',
-								//dataSource: new DataManager(localBindData),
-								dataSource: new DataManager(alignmentData),
-								doBinding: (nodeModel, data, diagram) => {
-									nodeModel.nodeTemplate = template.bind(data);
-									nodeModel.template = template;
-									nodeModel.style = { boder: '1px solid #000000' };
-									nodeModel.shape = {
-										type: 'HTML',
-									};
-								},
-							}}
-							//Disables all interactions except zoom/pan
-							tool={DiagramTools.ZoomPan}
-							//Configures automatic layout
-							layout={{
-								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
-								type: 'ComplexHierarchicalTree',
-								// type: 'HierarchicalTree',
-								orientation: 'LeftToRight',
-								// orientation: 'TopToBottom',
-								horizontalSpacing: 200,
-								verticalSpacing: 130,
-								arrangement: ChildArrangement.Linear,
-								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
+					<Box className='control-section'>
+						<Box className='content-wrapper'>
+							<DiagramComponent
+								id='diagram'
+								ref={(diagram) => (diagramInstance = diagram)}
+								width={'100%'}
+								height={'1500px'}
+								snapSettings={{ constraints: SnapConstraints.None }}
+								nodeTemplate={template}
+								// backgroundColor='#6BA5D7'
+								//configures data source settings
+								dataSourceSettings={{
+									id: 'objectiveUniqueId',
+									parentId: 'parent',
+									//dataSource: new DataManager(localBindData),
+									dataSource: new DataManager(alignmentData),
+									doBinding: (nodeModel, data, diagram) => {
+										nodeModel.nodeTemplate = template.bind(data);
+										nodeModel.template = template;
+										nodeModel.style = { boder: '1px solid #000000' };
+										nodeModel.shape = {
+											type: 'HTML',
+										};
+									},
+								}}
+								//Disables all interactions except zoom/pan
+								tool={DiagramTools.ZoomPan}
+								//Configures automatic layout
+								layout={{
+									// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
+									connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+									enableAnimation: true,
+									type: 'ComplexHierarchicalTree',
+									// type: 'HierarchicalTree',
+									orientation: 'LeftToRight',
+									// orientation: 'TopToBottom',
+									horizontalSpacing: 200,
+									verticalSpacing: 130,
+									arrangement: ChildArrangement.Linear,
+									// arrangement: ChildArrangement.NonLinear,
+									getLayoutInfo: (node, options) => {
+										/* tslint:disable:no-string-literal */
+										if (node.data['TextToShow'] === 'General Manager') {
+											options.assistants.push(options.children[0]);
+											options.children.splice(0, 1);
+										}
+										if (!options.hasSubTree) {
+											options.type = 'Right';
+										}
+									},
+								}}
+								//Defines the default node and connector properties
+								getNodeDefaults={(obj, diagram) => {
 									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
-							}}
-							//Defines the default node and connector properties
-							getNodeDefaults={(obj, diagram) => {
-								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram);
-							}}
-							getConnectorDefaults={(connector, diagram) => {
-								return connectorDefaults(connector, diagram);
-							}}
+									return nodeDefaults(obj, diagram);
+								}}
+								getConnectorDefaults={(connector, diagram) => {
+									return connectorDefaults(connector, diagram);
+								}}
 							//   created={() => {
 							//     //fits the diagram content within the viewport
 							//     diagramInstance.fitToPage();
 							//   }}
-						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
-						</DiagramComponent>
+							>
+								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							</DiagramComponent>
+						</Box>
 					</Box>
 				</Box>
-			</Box>
+				{/* {this.state.keyRes &&
+					<KeyResultAttributes
+						open={this.state.keyRes}
+						// keyData={keyData}
+						// // handleDrawerClose={handleDrawerClose}
+						// isKRAttributeUpdated={true}
+						// setIsUpdated={setIsUpdated}
+						// krAttrDateError={krAttrDateError}
+						// setKeyAttribute={setKeyAttribute}
+						// keyAttribute={keyAttribute}
+						// setKRAttrDateError={setKRAttrDateError}
+						// loader={krLoader}
+						// {...props}
+					/>
+				} */}
+			</Fragment>
 		);
 	}
 }
@@ -306,7 +344,7 @@ function nodeDefaults(obj, diagram) {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
 	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {};
+	obj.click = () => { };
 	obj.isExpanded = true;
 	return obj;
 }
