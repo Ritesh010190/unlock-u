@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -9,19 +9,39 @@ import {
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
+	Button,
 } from '@material-ui/core';
-import { AlignObjectiveIcon, SetGoalIcon } from '../../config/svg/MyGoalSvg';
-import { PageHeaderProps } from '../V2/PageHeader/dataTypes';
-import { SearchUserPopover } from '../V2/Goals/SearchUserPopover';
-import { USER_VIEW } from '../../config/app-url';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
+import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { USER_VIEW } from '../../../config/app-url';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { isCurrentCycle } from '../../../config/utils';
 
+export interface PageHeaderProps {
+	showAddGoalForm: (hideShowFlag: Boolean) => void;
+	scrollTo: () => void;
+	setShowAlignGoal: (hideShowFlag: Boolean) => void;
+	history?: any;
+	updateRoute: (route: string) => void;
+	resetOkr: () => void;
+	isLocked: boolean;
+	currentUser?: any;
+}
 export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
-	const { open, anchorEl, closePopup, showAddGoalForm, scrollTo } = props;
+	const { isLocked, showAddGoalForm, scrollTo, currentUser } = props;
 	const { t } = useTranslation();
-	const [addContributorOpen, setAddContributorOpen] = React.useState<boolean>(false);
-	const [addContributorAnchorEl, setAddContributorAnchorEl] = React.useState<HTMLElement | null>(null);
-	const [customStyle, setCustomStyle] = React.useState<Boolean>(false);
+
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const currentYear = getLocalStorageItem('currentYear') || null;
+	const year: any = getLocalStorageItem('year') || null;
+	const anchorRef = useRef<HTMLButtonElement>(null);
+
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
@@ -43,8 +63,30 @@ export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
+
+	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
+		if (year !== currentYear) {
+			window.location.reload();
+			setAnchorEl(null);
+			setOpen(false);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(anchorEl ? false : true);
+		}
+	};
+	const closePopup = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
+
 	return (
 		<React.Fragment>
+			{!isLocked && !currentUser && isCurrentCycle() && (
+				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
+					<AddIconSvg />
+				</Button>
+			)}
+
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>

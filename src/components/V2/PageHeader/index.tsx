@@ -26,8 +26,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		showArchiveList,
 		setShowAlignGoal,
 	} = props;
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
+
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const anchorRef = useRef<HTMLButtonElement>(null);
@@ -37,11 +36,6 @@ export const PageHeader: React.FC<any> = (props) => {
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
 
-	useEffect(() => {
-		return () => {
-			closePopup();
-		};
-	}, [props]);
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPeopleHeader);
 		return () => {
@@ -53,24 +47,6 @@ export const PageHeader: React.FC<any> = (props) => {
 	 *
 	 * @param event
 	 */
-	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-	};
-
-	/**
-	 *
-	 */
-	const closePopup = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
 
 	/**
 	 *
@@ -171,26 +147,6 @@ export const PageHeader: React.FC<any> = (props) => {
 							) : (
 								<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							)}
-							{!isLocked && !currentUser && isCurrentCycle() && (
-								<Button
-									className={open ? 'add-btn active' : 'add-btn'}
-									color='primary'
-									ref={anchorRef}
-									onClick={handleToggle}
-								>
-									<AddIconSvg />
-								</Button>
-							)}
-
-							<CreateAlignOkr
-								open={open}
-								anchorEl={anchorEl}
-								closePopup={closePopup}
-								{...props}
-								setShowAlignGoal={setShowAlignGoal}
-								showAddGoalForm={showAddGoalForm}
-								scrollTo={scrollTo}
-							/>
 
 							{modalProps.open && (
 								<AlertDialog

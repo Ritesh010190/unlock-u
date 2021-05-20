@@ -123,9 +123,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
-	const anchorRef = useRef<HTMLButtonElement>(null);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
 	//Select OKR Type
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
@@ -1296,21 +1293,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			module: 'myGoal',
 		});
 	};
-	const closePopup = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
 
-	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-	};
 	const handleOkrTypeChange = (event: any) => {
 		setOkrType(event.target.value);
 	};
@@ -1634,26 +1617,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									{!isLocked && !currentUser && isCurrentCycle() && (
-										<Button
-											className={open ? 'add-btn active' : 'add-btn'}
-											color='primary'
-											ref={anchorRef}
-											onClick={handleToggle}
-										>
-											<AddIconSvg />
-										</Button>
-									)}
-
-									<CreateAlignOkr
-										open={open}
-										anchorEl={anchorEl}
-										closePopup={closePopup}
-										{...props}
-										showAddGoalForm={showAddGoalForm}
-										scrollTo={scrollTo}
-										setShowAlignGoal={setShowAlignGoal}
-									/>
 								</Box>
 							</Fragment>
 						) : (
@@ -1675,26 +1638,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									{!isLocked && !currentUser && isCurrentCycle() && (
-										<Button
-											className={open ? 'add-btn active' : 'add-btn'}
-											color='primary'
-											ref={anchorRef}
-											onClick={handleToggle}
-										>
-											<AddIconSvg />
-										</Button>
-									)}
-
-									<CreateAlignOkr
-										open={open}
-										anchorEl={anchorEl}
-										closePopup={closePopup}
-										{...props}
-										showAddGoalForm={showAddGoalForm}
-										scrollTo={scrollTo}
-										setShowAlignGoal={setShowAlignGoal}
-									/>
 								</Box>
 							</Box>
 						)}
