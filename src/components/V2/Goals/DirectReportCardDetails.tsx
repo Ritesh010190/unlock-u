@@ -5,6 +5,7 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import { LinkIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
+import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 
 export const DirectReportCardDetails: React.FC<any> = (props) => {
 	const { teamsOKRDetails, teamsOKR, userDetail, t, currentUser, handleMenuAction } = props;
@@ -58,13 +59,14 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 					<Box className='okr-tabpanel-card-bottom'>
 						<Box className='user-progress-text'>
 							<Box>
-								<Typography variant='body2' className='progress-not-started'>
-									0% Progress in last 7 Days
+								<Typography variant='body2' className='progress-started'>
+									<ProgressUpArrow />
+									2% last 7 Days
 								</Typography>
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
-										<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
-										<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
+										<Typography variant='body2'>2 Objective(s)</Typography>
+										<Typography variant='body2'>5 Key Result(s)</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -73,7 +75,9 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 					<Box className='direct-reports-bottom'>
 						<Box className='teams-tags'>
 							<Box className='team-tag recruitment-tag'>
-								<Typography variant='body2'>Recruitment</Typography>
+								<Box className='team-tag-text'>
+									<Typography variant='body2'>Recruitment</Typography>
+								</Box>
 								<Box className='team-progress red'>
 									<Typography variant='body2'>20%</Typography>
 								</Box>
@@ -110,13 +114,14 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 					<Box className='okr-tabpanel-card-bottom'>
 						<Box className='user-progress-text'>
 							<Box>
-								<Typography variant='body2' className='progress-not-started'>
-									0% Progress in last 7 Days
+								<Typography variant='body2' className='progress-started'>
+									<ProgressUpArrow />
+									2% last 7 Days
 								</Typography>
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
-										<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
-										<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
+										<Typography variant='body2'>2 Objective(s)</Typography>
+										<Typography variant='body2'>5 Key Result(s)</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -125,7 +130,9 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 					<Box className='direct-reports-bottom'>
 						<Box className='teams-tags'>
 							<Box className='team-tag recruitment-tag'>
-								<Typography variant='body2'>Recruitment</Typography>
+								<Box className='team-tag-text'>
+									<Typography variant='body2'>Performance M</Typography>
+								</Box>
 								<Box className='team-progress red'>
 									<Typography variant='body2'>20%</Typography>
 								</Box>
@@ -134,6 +141,60 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 						<Box className='user-count-txt'>
 							<ProfileIcon />
 							<Typography variant='body2'>2</Typography>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='okr-tabpanel-card'>
+					<Box className='okr-tabpanel-card-top'>
+						<Box className='user-info-details'>
+							<Avatar></Avatar>
+							<Box className='user-info-text'>
+								<Typography variant='h4'>Heike Hänsel</Typography>
+								<Typography variant='body2'>Business Development Manager</Typography>
+								<Typography className='contribution-text' variant='body2'>
+									<LinkIcon /> 5 Contributions
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='okr-tabpanel-card-actions'>
+							<TeamsPopperMenu
+								team={teamsOKRDetails}
+								t={t}
+								currentUser={currentUser}
+								{...props}
+								handleMenuAction={handleMenuAction}
+							/>
+						</Box>
+					</Box>
+					<Box className='okr-tabpanel-card-bottom'>
+						<Box className='user-progress-text'>
+							<Box>
+								<Typography variant='body2' className='progress-not-started'>
+									0% Progress in last 7 Days
+								</Typography>
+								<Box className='tabpanel-okr-counts'>
+									<Box className='okr-counts-text'>
+										<Typography variant='body2'>5 Objective(s)</Typography>
+										<Typography variant='body2'>3 Key Result(s)</Typography>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='direct-reports-bottom'>
+						<Box className='teams-tags'>
+							<Box className='team-tag recruitment-tag'>
+								<Box className='team-tag-text'>
+									<Typography variant='body2'>Recruitment</Typography>
+								</Box>
+								<Box className='team-progress red'>
+									<Typography variant='body2'>20%</Typography>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='user-count-txt'>
+							<ProfileIcon />
+							<Typography variant='body2'>11</Typography>
 						</Box>
 					</Box>
 				</Box>
