@@ -3,7 +3,7 @@ import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { GoalsActionItem } from './GoalsActionItem';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { isCurrentCycle } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import SearchView from '../../MyGoal/SearchView';
@@ -182,7 +182,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								</Button>
 							)}
 
-							<GoalsActionItem
+							<CreateAlignOkr
 								open={open}
 								anchorEl={anchorEl}
 								closePopup={closePopup}

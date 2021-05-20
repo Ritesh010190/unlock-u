@@ -26,7 +26,7 @@ import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
-import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
+import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
 import './style.scss';
 import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -1645,7 +1645,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Button>
 									)}
 
-									<GoalsActionItem
+									<CreateAlignOkr
 										open={open}
 										anchorEl={anchorEl}
 										closePopup={closePopup}
@@ -1686,7 +1686,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Button>
 									)}
 
-									<GoalsActionItem
+									<CreateAlignOkr
 										open={open}
 										anchorEl={anchorEl}
 										closePopup={closePopup}

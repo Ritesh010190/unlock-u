@@ -14,7 +14,7 @@ import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
-import { GoalsActionItem } from '../../V2/PageHeader/GoalsActionItem';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -427,7 +427,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<AddIconSvg />
 							</Button>
 						)}
-						<GoalsActionItem
+						<CreateAlignOkr
 							open={open}
 							anchorEl={anchorEl}
 							closePopup={closePopup}

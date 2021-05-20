@@ -10,13 +10,13 @@ import {
 	ListItemAvatar,
 	ListItemText,
 } from '@material-ui/core';
-import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
-import { PageHeaderProps } from './dataTypes';
-import { SearchUserPopover } from '../Goals/SearchUserPopover';
-import { USER_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { AlignObjectiveIcon, SetGoalIcon } from '../../config/svg/MyGoalSvg';
+import { PageHeaderProps } from '../V2/PageHeader/dataTypes';
+import { SearchUserPopover } from '../V2/Goals/SearchUserPopover';
+import { USER_VIEW } from '../../config/app-url';
+import { setLocalStorageItem } from '../../services/StorageService';
 
-export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
+export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
 	const { open, anchorEl, closePopup, showAddGoalForm, scrollTo } = props;
 	const { t } = useTranslation();
 	const [addContributorOpen, setAddContributorOpen] = React.useState<boolean>(false);
@@ -49,17 +49,13 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
-							{/* <GoalsActionItem closePopup={closePopup} {...props} showAddGoalForm={showAddGoalForm} /> */}
 							<ClickAwayListener onClickAway={() => closePopup()}>
 								<List>
 									<ListItem
 										className='align-to-colleague'
 										onClick={(e) => {
-											//closePopup();
 											onHandleAddUserClick(e);
 											closePopup();
-											//showAddGoalForm(false);
-											//setShowAlignGoal(true);
 										}}
 									>
 										<ListItemAvatar>
