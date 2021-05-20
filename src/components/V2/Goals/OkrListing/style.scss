@@ -1988,8 +1988,8 @@
 .tree-view-popover {
 	width: 635px;
 	.search-btn {
-		input{
-			width:100%;
+		input {
+			width: 100%;
 			height: 54px;
 		}
 		.search-icon {
@@ -1997,13 +1997,12 @@
 			padding: 0 20px;
 			width: auto;
 		}
-		.search-area .Mui-focused{
+		.search-area .Mui-focused {
 			height: 48px;
-
 		}
 	}
-	.search-btn .Mui-focused input{
-		width:100%;
+	.search-btn .Mui-focused input {
+		width: 100%;
 	}
 }
 .teams-list .e-treeview .e-list-item {
@@ -2466,8 +2465,7 @@ span.text-name {
 	grid-column-gap: 1.25em;
 	display: grid;
 }
-.teams-card {
-	padding: 1.25em;
+.okr-tabpanel-card {
 	margin-top: 1.375em;
 	border-radius: 6px;
 	min-height: 157px;
@@ -2476,32 +2474,39 @@ span.text-name {
 	flex-direction: column;
 	justify-content: space-between;
 	@include box-shadow(0px 0px 5px $color3Light4);
-	.teams-card-top {
+	.okr-tabpanel-card-top {
 		@include flex;
 		justify-content: space-between;
-		.teams-info-details {
+		padding: 1.25em;
+		.user-info-details {
 			@include flex;
 		}
 		.MuiAvatar-colorDefault {
 			font-weight: $fontWeightMed;
 		}
-		.team-info-text {
+		.user-info-text {
 			margin-left: 0.75em;
 			a {
 				color: $color1;
 				text-decoration: underline;
 			}
+			.contribution-text {
+				padding: 0.25em 0 1em;
+				font-weight: $fontWeightBold;
+			}
 		}
-		.teams-card-actions {
+		.okr-tabpanel-card-actions {
 			margin-top: -0.5em;
 			margin-right: -1.1em;
 		}
 	}
-	.teams-card-bottom {
-		.team-progress-text {
+	.okr-tabpanel-card-bottom {
+		padding: 0.75em 1.25em;
+		.user-progress-text {
 			@include flex;
 			justify-content: space-between;
 			align-items: center;
+			height: 2.25em;
 			.MuiTypography-body2 {
 				font-weight: $fontWeightBold;
 				&.progress-not-started {
@@ -2512,7 +2517,7 @@ span.text-name {
 				}
 			}
 		}
-		.team-progress-bar {
+		.user-progress-bar {
 			button {
 				padding: 0;
 				border: none;
@@ -2569,10 +2574,10 @@ span.text-name {
 				}
 			}
 		}
-		.team-okr-counts {
+		.tabpanel-okr-counts {
 			@include flex;
 			justify-content: space-between;
-			padding-top: 0.5em;
+			padding-top: 0.25em;
 		}
 	}
 	.okr-counts-text {
@@ -2608,6 +2613,38 @@ span.text-name {
 			width: 12px;
 		}
 	}
+	.direct-reports-bottom {
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.75em 1.25em;
+		border-top: 1px solid $color5;
+		.teams-tags {
+			.team-tag {
+				@include flex;
+				@include border-radius(3px);
+				overflow: hidden;
+				.MuiTypography-body2 {
+					padding: 0.2em 0.5em;
+					font-weight: $fontWeightBold;
+				}
+				&.recruitment-tag {
+					background: #fce1ce;
+					.MuiTypography-body2 {
+						color: #df6321;
+					}
+				}
+				.team-progress {
+					.MuiTypography-body2 {
+						color: $backgroundColor1;
+					}
+					&.red {
+						background: $backgroundColor6;
+					}
+				}
+			}
+		}
+	}
 }
 .kr-tree {
 	max-height: 635px;
@@ -2618,44 +2655,42 @@ span.text-name {
 }
 .error-span {
 	display: block;
-    color: #f44336;
-    margin: 0;
-    font-size: 0.75rem;
-    margin-top: 3px;
-    text-align: left;
-    font-weight: 400;
-    line-height: 1.66;
+	color: #f44336;
+	margin: 0;
+	font-size: 0.75rem;
+	margin-top: 3px;
+	text-align: left;
+	font-weight: 400;
+	line-height: 1.66;
 }
-.teamPopover{
-	.teams-data{
-		.tree-view-popover{
-			.disp-none{
-                display:none;
+.teamPopover {
+	.teams-data {
+		.tree-view-popover {
+			.disp-none {
+				display: none;
 			}
-			.teams-list{
-				ul{
-					padding:1em 0;
-					li{
-						.e-text-content{
-							margin-left:25px;
+			.teams-list {
+				ul {
+					padding: 1em 0;
+					li {
+						.e-text-content {
+							margin-left: 25px;
 						}
-						.e-fullrow{
-							display:none;
+						.e-fullrow {
+							display: none;
 						}
 					}
-					li.e-list-item.e-active, li.e-list-item.e-hover{
-						background: #E5F0FF;
-						
+					li.e-list-item.e-active,
+					li.e-list-item.e-hover {
+						background: #e5f0ff;
 					}
 				}
 			}
 		}
 	}
-
 }
-.assignee-data{ 
-	.keyResultAttributeAvatar{
+.assignee-data {
+	.keyResultAttributeAvatar {
 		padding-left: 0.6em;
 	}
-
 }
