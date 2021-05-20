@@ -17,7 +17,7 @@ import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs
 import { GoalsActionItem } from '../../V2/PageHeader/GoalsActionItem';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -350,6 +350,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
@@ -367,7 +368,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}, 200);
 		}
 	};
-
+	const sendUnlockRequest = () => {
+		setModalProps({
+			open: true,
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			unlockRequest: true,
+		});
+	};
 	return (
 		<Fragment>
 			<Box
@@ -396,7 +403,16 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className={`content-header-right`}>
-						{!currentUser ? (
+						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
+						{props.listOkrResult && !currentUser ? (
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
