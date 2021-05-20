@@ -19,7 +19,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { t } = props;
+	const { t, listOkrStatusResult, handleFilterChanged } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const anchorRef = useRef(null);
@@ -76,6 +76,16 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 									<Box className='okr-type-filter'>
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
+											{listOkrStatusResult && listOkrStatusResult.okrStatusDetails &&
+												listOkrStatusResult.okrStatusDetails.length > 0 &&
+												listOkrStatusResult.okrStatusDetails.map((item: any, index: number) => (
+													<ListItem key={index} >
+														<FormControlLabel control={<Checkbox onChange={handleFilterChanged} id={item.id} color='primary' />} label={item.statusName} />
+													</ListItem>
+												))
+											}
+										</List>
+										{/* <List>
 											<ListItem key={`typeChk`}>
 												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Assigned'} />
 											</ListItem>
@@ -88,10 +98,12 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											<ListItem key={`typeChk`}>
 												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Individual'} />
 											</ListItem>
-										</List>
+										</List> */}
 									</Box>
 
-									<Box className='okr-progress-filter'>
+									{/* Below filter are commennted for now */}
+
+									{/* <Box className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
 											<ListItem>
@@ -119,7 +131,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												<Switch name='checkedB' />
 											</ListItem>
 										</List>
-									</Box>
+									</Box> */}
 								</Fragment>
 							</Paper>
 						</ClickAwayListener>

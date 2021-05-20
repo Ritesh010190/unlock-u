@@ -91,7 +91,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 				/>
 			</ButtonGroup>
 			<Box className='alignment-map-filter'>
-				<AlignmentMapFilter />
+				<AlignmentMapFilter {...props} />
 			</Box>
 		</Box>
 	);
