@@ -19,6 +19,7 @@ import {
 	getUserTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
+	resetOkr,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -103,6 +104,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserTeamsData,
 			updateGoalAttributes,
 			updateNudgeTeams,
+			resetOkr,
 		},
 		dispatch
 	);
