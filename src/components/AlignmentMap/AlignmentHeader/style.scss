@@ -1,48 +1,8 @@
 @import '../../../styles/globalVariable.scss';
 .content-header {
-	padding: 2em 3%;
-	.content-header-wrap{
-		@include flex;
-		align-items: center;
-        justify-content: space-between;
-		width:100%;
-	}
 	.content-header-left{
 		@include flex;
 		align-items: center;
-	}
-	.content-header-right {
-		@include flex;
-		align-items: center;
-		button {
-			margin-left: 1em;
-		}
-		.add-btn {
-			min-width: auto;
-			width: 50px;
-			height: 50px;
-			background: $color1;
-			@include border-radius(100%);
-			@include transition;
-			@include animation(pulse 2s infinite);
-			&:hover {
-				background: $color1;
-				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
-			}
-			svg {
-				transition: 0.5s all;
-			}
-			&.active {
-				svg {
-					transform: rotate(45deg);
-				}
-			}
-		}
-		&.create-form-display {
-			.add-btn {
-				animation: none;
-			}
-		}
 	}
 	&.content-header-primary{
 		position: -webkit-sticky;
@@ -63,7 +23,6 @@
 				position: absolute;
 				top: 100%;
 				left: 0;
-				//background: linear-gradient(90deg, rgba(161, 171, 185, 0.5) 90.37%, rgba(229, 240, 255, 0) 100%);
 				background: rgba(161, 171, 185, 0.5);
 			}
 		}
