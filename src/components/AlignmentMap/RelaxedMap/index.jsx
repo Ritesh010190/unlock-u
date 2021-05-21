@@ -18,7 +18,6 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { localBindData } from './alignmentData';
 
 let diagramInstance;
 let template;
@@ -209,8 +208,8 @@ export default class RelaxedMap extends SampleBase {
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
 								parentId: 'parent',
-								dataSource: new DataManager(localBindData),
-								//dataSource: new DataManager(alignmentData),
+								//dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
 									nodeModel.template = template;

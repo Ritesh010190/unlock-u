@@ -8,7 +8,7 @@ import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
 import AlertDialog from '../../Common/Dialog';
-import { getUserDetails, isCurrentCycle } from '../../../config/utils';
+import { getCurrentUserDetails, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
@@ -35,9 +35,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
-	const currentUser = getLocalStorageItem('currentUser')
-		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
-		: null;
+	const currentUser = getCurrentUserDetails();
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -358,16 +356,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setShowAddGoal(show);
 	};
 
-	const scrollTo = (e: any) => {
-		let element = document.getElementById('myObjective');
-		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 50 : 0;
-		if (element) {
-			setTimeout(function () {
-				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
-			}, 200);
-		}
-	};
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
@@ -417,25 +405,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								ref={anchorRef}
-								onClick={handleToggle}
-							>
-								<AddIconSvg />
-							</Button>
-						)}
-						<CreateAlignOkr
-							open={open}
-							anchorEl={anchorEl}
-							closePopup={closePopup}
-							{...props}
-							setShowAlignGoal={setShowAlignGoal}
-							showAddGoalForm={showAddGoalForm}
-							scrollTo={scrollTo}
-						/>
+						<CreateAlignOkr />
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'

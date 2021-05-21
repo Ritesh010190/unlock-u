@@ -16,20 +16,17 @@ import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { USER_VIEW } from '../../../config/app-url';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { isCurrentCycle } from '../../../config/utils';
+import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
 
-export interface PageHeaderProps {
-	showAddGoalForm: (hideShowFlag: Boolean) => void;
-	scrollTo: () => void;
-	setShowAlignGoal: (hideShowFlag: Boolean) => void;
+export interface CreateAlignOkrProps {
+	showAddGoalForm?: (hideShowFlag: Boolean) => void;
 	history?: any;
-	updateRoute: (route: string) => void;
+	updateRoute?: (route: string) => void;
 	resetOkr: () => void;
-	isLocked: boolean;
-	currentUser?: any;
+	listOkrResult?: any;
 }
-export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
-	const { isLocked, showAddGoalForm, scrollTo, currentUser } = props;
+export const CreateAlignOkr: React.FC<any> = (props) => {
+	const { showAddGoalForm } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -38,6 +35,8 @@ export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 
+	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
+	const currentUser = getCurrentUserDetails();
 	const currentYear = getLocalStorageItem('currentYear') || null;
 	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
@@ -61,6 +60,17 @@ export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
+		}
+	};
+
+	const scrollTo = (e: any) => {
+		let element = document.getElementById('myObjective');
+		let topPos = element?.offsetTop;
+		topPos = topPos ? topPos - 50 : 0;
+		if (element) {
+			setTimeout(function () {
+				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+			}, 200);
 		}
 	};
 
@@ -110,7 +120,7 @@ export const CreateAlignOkr: React.FC<PageHeaderProps> = (props) => {
 										onClick={(e) => {
 											closePopup();
 											showAddGoalForm(true);
-											scrollTo();
+											scrollTo(e);
 										}}
 									>
 										<ListItemAvatar>
