@@ -40,7 +40,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	const handleFilterChanged = (e: any, obj: any, index: number) => {
 		const { name, value, id, checked } = e.target;
-		let newItem = [...selectArrayId]
+		let newItem = [...selectArrayId];
 		let item = newItem.indexOf(obj.id);
 
 		if (newItem.includes(obj.id)) {
@@ -53,25 +53,25 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 		setSelectedFilters((prevState: any) => ({
 			...prevState,
-			[name]: checked
+			[name]: checked,
 		}));
 
 		let filters = [...filterObjs];
 		filters[index].isChecked = checked;
 		setFilterObjs(filters);
 		setFilter(true);
-	}
+	};
 
 	const clearFilter = () => {
 		let filters = [...filterObjs];
-		filters.map((item: any) => item.isChecked = false);
+		filters.map((item: any) => (item.isChecked = false));
 		setFilterObjs(filters);
-	}
+	};
 
 	useEffect(() => {
-		console.log(selectedFilters)
+		console.log(selectedFilters);
 		console.log(selectArrayId);
-		console.log(filterObjs)
+		console.log(filterObjs);
 	}, [selectedFilters, selectArrayId]);
 
 	useEffect(() => {
@@ -88,20 +88,20 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			<Box className='filter-chip'>
 				<List>
 					{filter &&
-						filterObjs && filterObjs.length > 0 &&
+						filterObjs &&
+						filterObjs.length > 0 &&
 						filterObjs.map((item: any, index: any) => (
 							<Fragment>
-								{item.isChecked &&
+								{item.isChecked && (
 									<ListItem key={index}>
 										<Typography variant='body2'>{item.statusName}</Typography>
 										<Button className='cancel-btn'>
 											<CancelIcon />
 										</Button>
 									</ListItem>
-								}
+								)}
 							</Fragment>
-						))
-					}
+						))}
 					{/* <ListItem key={`typeC`}>
 						<Typography variant='body2'>{'Assigned'}</Typography>
 						<Button className='cancel-btn'>
@@ -140,11 +140,21 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											{filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
-													<ListItem key={index} >
-														<FormControlLabel control={<Checkbox value={item.isChecked} onChange={(e) => handleFilterChanged(e, item, index)} name={item.code} id={item.id} color='primary' />} label={item.statusName} />
+													<ListItem key={index}>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	value={item.isChecked}
+																	onChange={(e) => handleFilterChanged(e, item, index)}
+																	name={item.code}
+																	id={item.id}
+																	color='primary'
+																/>
+															}
+															label={item.statusName}
+														/>
 													</ListItem>
-												))
-											}
+												))}
 										</List>
 										{/* <List>
 											<ListItem key={`typeChk`}>
