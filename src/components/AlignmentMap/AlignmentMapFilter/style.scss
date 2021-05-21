@@ -1,25 +1,15 @@
 @import '../../../styles/globalVariable.scss';
-.alignment-map-filter{
+.goal-okr-filter.alignment-map-filter{
     @include flex;
     align-items: center;
     margin-left: 1.25em;
     .filter-chip {
-        ul {
-            @include flex;
-            flex-wrap: wrap;
-            padding: 0;
-            &:before {
-                display: none;
-            }
+        ul {          
             li {
-                padding: 0.25em 0.625em 0.25em 0.625em;
-                background: $backgroundColor1;
-                width: auto;
-                @include border-radius(40px);
-                overflow: hidden;
+                padding: 0.25em 0.625em 0.25em 0.625em;             
                 margin: 0 0 0 0.4375em;
                 border:1.4px solid $color2Light1;
-                @include flex;
+                min-height: 32px;
                 &:before {
                     display: none;
                 }
@@ -30,16 +20,8 @@
                   white-space: nowrap;
                   font-weight: $fontWeightMed;
                 }
-                .MuiAvatar-root {
-                    margin: 2px 0.5em 2px 2px;
-                    width: 30px;
-                    height: 30px;
-                }
                 button {
                     margin-left: 0.4375em;
-                    padding: 0;
-                    min-width: auto;
-                    border-radius: 100%;
                     &:hover {
                         background: none;
                     }
@@ -47,19 +29,11 @@
                         display: none;
                     }
                 }
-                .cancel-btn {
-                    svg {
-                        max-width: 0.75em;
-                    }
-                }
                 &.clear-all {
                     padding: 0 11px;
                     @include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));                
                     a {
                         font-size: $textSize2;
-                        color: $color1;
-                        text-decoration: none;
-                        font-weight: $fontWeightMed;
                     }
                 }
                 &.more-filter-count{
@@ -82,8 +56,6 @@
 }
 .alignmentmap-filter-list {
 	width: 230px;
-	margin-top: 0.5em;
-	z-index: 9;
 	.MuiPaper-elevation1 {
         @include box-shadow(0px 30px 30px rgba(41, 41, 41, 0.3));
 		@include border-radius(6px);
@@ -99,20 +71,12 @@
         }
 	}
 	.MuiTypography-body2 {
-		padding: 1.5em 1.5em 0em;
+		padding-bottom: 0em;
         font-weight: $fontWeightMed;
 	}
 	ul {
-		padding: 0;
 		li {
-			padding: 0 1.125em;
-			border-bottom: 1px solid $color2Light3;
-			&:hover {
-				background: $color10;
-			}
-			.Mui-checked + .MuiFormControlLabel-label {
-				color: $color1;
-			}
+			padding: 0 1.125em;			
             .MuiFormControlLabel-root{
                 .MuiTypography-body1{
                     font-size: $textSize3;

@@ -90,7 +90,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					}}
 				/>
 			</ButtonGroup>
-			<Box className='alignment-map-filter'>
+			<Box className='goal-okr-filter alignment-map-filter'>
 				<AlignmentMapFilter {...props} />
 			</Box>
 		</Box>

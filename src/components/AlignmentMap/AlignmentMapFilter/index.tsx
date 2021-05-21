@@ -125,7 +125,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				</List>
 			</Box>
 			<Popper
-				className='alignmentmap-filter-list'
+				className='okr-filter alignmentmap-filter-list'
 				open={openFilter}
 				anchorEl={anchorEl}
 				transition
