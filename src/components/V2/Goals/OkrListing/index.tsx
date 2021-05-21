@@ -1617,6 +1617,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+									<CreateAlignOkr {...props} />
 								</Box>
 							</Fragment>
 						) : (
@@ -1638,6 +1639,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+									<CreateAlignOkr {...props} />
 								</Box>
 							</Box>
 						)}
