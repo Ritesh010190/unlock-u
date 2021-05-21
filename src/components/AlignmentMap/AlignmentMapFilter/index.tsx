@@ -26,7 +26,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const [selectedFilters, setSelectedFilters] = useState<any>({});
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
 	const [filter, setFilter] = useState<boolean>(false);
-	const [filterObjs, setFilterObjs] = useState<any>({});
+	const [filterObjs, setFilterObjs] = useState<any>([]);
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -73,7 +73,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		console.log(selectedFilters);
 		console.log(selectArrayId);
 		console.log(filterObjs);
-		// addAlignmentFilter([value]);
+		addAlignmentFilter(filterObjs);
 	}, [selectedFilters, selectArrayId]);
 
 	useEffect(() => {

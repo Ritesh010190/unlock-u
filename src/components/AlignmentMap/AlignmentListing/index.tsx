@@ -32,6 +32,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		listOkrResult,
 		okrMasterData,
 		addUpdateObjective,
+		addAlignmentFilter,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -114,6 +115,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		// reset filters on tab change
+		addAlignmentFilter([]);
 		if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
 			getPeopleData();
 		} else if (tabValue === 1) {

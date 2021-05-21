@@ -9,7 +9,7 @@ import { AlignmentHeader } from './AlignmentHeader';
 import './style.scss';
 
 export const AlignmentMap: React.FC<any> = (props) => {
-	const { getAlignmentList, resetAlignment, updateStatus, getOkrStatusList } = props;
+	const { getAlignmentList, resetAlignment, updateStatus, getOkrStatusList, alignmentFilterData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -28,7 +28,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		props.getOkrMasterData();
 		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
-			getAlignmentData();
+			// getAlignmentData();
 			fetchOkr();
 		} else {
 			enqueueSnackbar(t('orgCycleInvalid'), {
@@ -42,6 +42,10 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		};
 	}, [history.location]);
 
+	useEffect(() => {
+		getAlignmentData();
+	}, [alignmentFilterData]);
+
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -50,7 +54,14 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	};
 
 	const getAlignmentData = () => {
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		const filters = alignmentFilterData.length
+			? '&' +
+			  alignmentFilterData
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
+			: '';
+		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 		getAlignmentList(data);
 	};
 
