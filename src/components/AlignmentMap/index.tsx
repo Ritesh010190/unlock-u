@@ -42,9 +42,9 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		};
 	}, [history.location]);
 
-	useEffect(() => {
+	/* useEffect(() => {
 		getAlignmentData();
-	}, [alignmentFilterData]);
+	}, [alignmentFilterData]); */
 
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
@@ -53,7 +53,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		}
 	};
 
-	const getAlignmentData = () => {
+	/* const getAlignmentData = () => {
 		if (cycleId !== 0) {
 			let filters = alignmentFilterData.length
 				? alignmentFilterData
@@ -65,11 +65,11 @@ export const AlignmentMap: React.FC<any> = (props) => {
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			getAlignmentList(data);
 		}
-	};
+	}; */
 
 	return (
 		<Fragment>
-			<AlignmentHeader {...props} getAlignmentData={getAlignmentData} t={t} fetchOkr={fetchOkr} />
+			<AlignmentHeader {...props} t={t} fetchOkr={fetchOkr} />
 		</Fragment>
 	);
 };

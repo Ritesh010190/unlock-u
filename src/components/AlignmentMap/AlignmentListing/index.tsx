@@ -118,24 +118,22 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		// reset filters on tab change
-		addAlignmentFilter([]);
-		// if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
-		// 	console.log('userffect');
-		// 	// getPeopleData();
+		// if (alignmentFilterData.length) {
+		// 	addAlignmentFilter([]);
 		// } else 
-		console.log('tabFilter', tabFilter);
-		if (tabValue === 1 && tabFilter === 'relaxed') {
+		if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
+			getPeopleData();
+		} else if (tabValue === 1 && tabFilter === 'relaxed') {
 			fetchTeamsAlignmentMap();
 		}
 	}, [tabValue, tabFilter]);
 
 	useEffect(() => {
-		console.log('userffect alignmentFilterData');
 		getPeopleData();
 	}, [alignmentFilterData]);
 
 	const getPeopleData = () => {
-		if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
+		if (tabValue === 0 && ['peoplerelaxed', 'peoplecompact', 'peopleultracompact'].indexOf(tabFilter) > -1) {
 			let filters = alignmentFilterData.length
 				? alignmentFilterData
 						.filter((item: any) => item.isChecked)

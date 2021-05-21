@@ -98,7 +98,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		addAlignmentFilter(filterObjs);
+		const copy = filterObjs.filter((item: any) => item.isChecked);
+		addAlignmentFilter(copy);
 	}, [filterObjs]);
 
 	useEffect(() => {
@@ -121,9 +122,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			<Box className='filter-chip'>
 				<List>
 					{filter &&
-						filterObjs &&
-						filterObjs.length > 0 &&
-						filterObjs.map((item: any, index: any) => (
+						alignmentFilterData &&
+						alignmentFilterData.length > 0 &&
+						alignmentFilterData.slice(0, 2).map((item: any, index: any) => (
 							<Fragment>
 								{item.isChecked && (
 									<ListItem key={index}>
@@ -137,26 +138,17 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						))}
 
 					{filterApplied && (
-						<ListItem className='clear-all'>
-							<Link onClick={clearFilter}>Clear All</Link>
-						</ListItem>
+						<>
+							{alignmentFilterData.length > 2 && (
+								<ListItem className='more-filter-count'>
+									<Typography variant='body2'>+{alignmentFilterData.length - 2}</Typography>
+								</ListItem>
+							)}
+							<ListItem className='clear-all'>
+								<Link onClick={clearFilter}>Clear All</Link>
+							</ListItem>
+						</>
 					)}
-
-					{/* <ListItem key={`typeC`}>
-						<Typography variant='body2'>{'Assigned'}</Typography>
-						<Button className='cancel-btn'>
-							<CancelIcon />
-						</Button>
-					</ListItem>
-					<ListItem key={`progressC`}>
-						<Typography variant='body2'>{'In Progress'}</Typography>
-						<Button className='cancel-btn'>
-							<CancelIcon />
-						</Button>
-					</ListItem>
-					<ListItem className='more-filter-count'>
-						<Typography variant='body2'>+1</Typography>
-					</ListItem> */}
 				</List>
 			</Box>
 			<Popper
@@ -209,7 +201,10 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															}
 															label={item.statusName}
 														/>
-														<Typography className='color-circle at-risk-circle'></Typography>
+														<Typography
+															className='color-circle'
+															style={{ backgroundColor: `#${item.color}` }}
+														></Typography>
 													</ListItem>
 												))}
 										</List>

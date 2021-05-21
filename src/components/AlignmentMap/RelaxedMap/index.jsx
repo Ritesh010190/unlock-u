@@ -267,9 +267,9 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-							created={() => {
+							/* created={() => {
 								return expandAll(true);
-							}}
+							}} */
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
@@ -371,15 +371,18 @@ function connectorDefaults(connector, diagram) {
 
 function expandAll(isOnLoad = false) {
 	//fits the diagram content within the viewport
+	// if (diagramInstance) {
 	diagramInstance.fitToPage();
-	setTimeout(
-		() => {
-			for (var i = 0; i < diagramInstance.nodes.length; i++) {
-				console.log(diagramInstance.nodes[i].isExpanded);
-				diagramInstance.nodes[i].isExpanded = isOnLoad ? false : !diagramInstance.nodes[i].isExpanded;
-			}
-			diagramInstance.dataBind();
-		},
-		isOnLoad ? 1000 : 100
-	);
+	if (diagramInstance) {
+		setTimeout(
+			() => {
+				for (var i = 0; i < diagramInstance.nodes.length; i++) {
+					diagramInstance.nodes[i].isExpanded = isOnLoad ? false : !diagramInstance.nodes[i].isExpanded;
+				}
+				diagramInstance.dataBind();
+			},
+			isOnLoad ? 1000 : 100
+		);
+	}
+	// }
 }
