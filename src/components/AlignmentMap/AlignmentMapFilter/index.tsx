@@ -98,11 +98,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		console.log(selectedFilters);
-		console.log(selectArrayId);
-		console.log(filterObjs);
-		// addAlignmentFilter([value]);
-	}, [selectedFilters, selectArrayId]);
+		addAlignmentFilter(filterObjs);
+	}, [filterObjs]);
 
 	useEffect(() => {
 		if (listOkrStatusResult && listOkrStatusResult.okrStatusDetails) {
