@@ -2,7 +2,13 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-import { getAlignmentList, resetAlignment, getPeopleMapList, fetchTeamsAlignmentMap } from '../../action/alignment';
+import {
+	getAlignmentList,
+	resetAlignment,
+	getPeopleMapList,
+	fetchTeamsAlignmentMap,
+	addAlignmentFilter,
+} from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
@@ -60,6 +66,8 @@ const mapStateToProps = (state) => {
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
 		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+
+		alignmentFilterData: state.alignReducer.alignmentFilterData,
 	};
 };
 
@@ -104,6 +112,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserTeamsData,
 			updateGoalAttributes,
 			updateNudgeTeams,
+			addAlignmentFilter,
 		},
 		dispatch
 	);

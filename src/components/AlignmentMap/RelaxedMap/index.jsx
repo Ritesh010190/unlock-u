@@ -43,6 +43,9 @@ export default class RelaxedMap extends SampleBase {
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
 				break;
+			case 'ToggleExpand':
+				expandAll();
+				break;
 			default:
 				break;
 		}
@@ -189,6 +192,12 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
+									{
+										type: 'Button',
+										//tooltipText: 'Reset',
+										text: 'ToggleExpand',
+										//prefixIcon: 'e-diagram-icons e-diagram-reset',
+									},
 								]}
 							/>
 						</Box>
@@ -253,15 +262,15 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-							//   created={() => {
-							//     //fits the diagram content within the viewport
-							//     diagramInstance.fitToPage();
-							//   }}
+							created={() => {
+								return expandAll(true);
+							}}
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
 					</Box>
 				</Box>
+				{/* <button onClick={() => expandAll()}>Expand All</button> */}
 			</Box>
 		);
 	}
@@ -298,15 +307,13 @@ function nodeDefaults(obj, diagram) {
 	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 500;
 	obj.height = 180;
-	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
+	obj.offsetX = window.innerWidth / 2;
+	// obj.offsetY = obj.data.index * 300;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
 	// 	obj.offsetY = obj.data.index * 250;
 	// }
-	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {};
 	obj.isExpanded = true;
 	return obj;
 }
@@ -355,4 +362,19 @@ function connectorDefaults(connector, diagram) {
 	}
 
 	return connector;
+}
+
+function expandAll(isOnLoad = false) {
+	//fits the diagram content within the viewport
+	diagramInstance.fitToPage();
+	setTimeout(
+		() => {
+			for (var i = 0; i < diagramInstance.nodes.length; i++) {
+				console.log(diagramInstance.nodes[i].isExpanded);
+				diagramInstance.nodes[i].isExpanded = isOnLoad ? false : !diagramInstance.nodes[i].isExpanded;
+			}
+			diagramInstance.dataBind();
+		},
+		isOnLoad ? 1000 : 100
+	);
 }
