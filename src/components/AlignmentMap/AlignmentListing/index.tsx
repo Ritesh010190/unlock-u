@@ -16,6 +16,7 @@ import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
+import { createSocket } from 'dgram';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -33,6 +34,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		okrMasterData,
 		addUpdateObjective,
 		addAlignmentFilter,
+		alignmentFilterData,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -117,16 +119,33 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		// reset filters on tab change
 		addAlignmentFilter([]);
-		if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
-			getPeopleData();
-		} else if (tabValue === 1) {
+		// if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
+		// 	console.log('userffect');
+		// 	// getPeopleData();
+		// } else 
+		console.log('tabFilter', tabFilter);
+		if (tabValue === 1 && tabFilter === 'relaxed') {
 			fetchTeamsAlignmentMap();
 		}
 	}, [tabValue, tabFilter]);
 
+	useEffect(() => {
+		console.log('userffect alignmentFilterData');
+		getPeopleData();
+	}, [alignmentFilterData]);
+
 	const getPeopleData = () => {
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-		props.getPeopleMapList(data);
+		if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
+			let filters = alignmentFilterData.length
+				? alignmentFilterData
+						.filter((item: any) => item.isChecked)
+						.map((item: any) => `searchTexts=${item.code}`)
+						.join('&')
+				: '';
+			filters = filters ? `&${filters}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			props.getPeopleMapList(data);
+		}
 	};
 
 	const fetchTeamsAlignmentMap = () => {

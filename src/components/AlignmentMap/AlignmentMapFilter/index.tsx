@@ -19,14 +19,19 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { t, listOkrStatusResult, addAlignmentFilter } = props;
+	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const anchorRef = useRef(null);
-	const [selectedFilters, setSelectedFilters] = useState<any>({});
+	// const [selectedFilters, setSelectedFilters] = useState<any>({});
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
 	const [filter, setFilter] = useState<boolean>(false);
+	const [filterApplied, setfilterApplied] = useState<boolean>(false);
 	const [filterObjs, setFilterObjs] = useState<any>([]);
+
+	useEffect(() => {
+		console.log(openFilter);
+	}, [openFilter]);
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -36,6 +41,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
 		setOpenFilter(false);
+		console.log(filterObjs);
 	};
 
 	const handleFilterChanged = (e: any, obj: any, index: number) => {
@@ -51,15 +57,21 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			setSelectArrayId(newItem);
 		}
 
-		setSelectedFilters((prevState: any) => ({
-			...prevState,
-			[name]: checked,
-		}));
+		// setSelectedFilters((prevState: any) => ({
+		// 	...prevState,
+		// 	[name]: checked,
+		// }));
 
 		let filters = [...filterObjs];
 		filters[index].isChecked = checked;
 		setFilterObjs(filters);
 		setFilter(true);
+		let filtersItems = filterObjs.filter((item: any) => item.isChecked);
+		if (filtersItems.length > 0) {
+			setfilterApplied(true);
+		} else {
+			setfilterApplied(false);
+		}
 		// addAlignmentFilter([value]);
 	};
 
@@ -67,20 +79,39 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		let filters = [...filterObjs];
 		filters.map((item: any) => (item.isChecked = false));
 		setFilterObjs(filters);
+		setfilterApplied(false);
+	};
+
+	const handleCloseChip = (id: number) => {
+		let dataFilters = [...filterObjs];
+		let removedChip = dataFilters.map((item: any) => {
+			if (item.id === id) {
+				item.isChecked = false;
+			}
+			return item;
+		});
+		let findFilter = dataFilters.filter((item: any) => item.isChecked);
+		if (!findFilter.length) {
+			setfilterApplied(false);
+		}
+		setFilterObjs(removedChip);
 	};
 
 	useEffect(() => {
-		console.log(selectedFilters);
-		console.log(selectArrayId);
-		console.log(filterObjs);
 		addAlignmentFilter(filterObjs);
-	}, [selectedFilters, selectArrayId]);
+	}, [filterObjs]);
 
 	useEffect(() => {
 		if (listOkrStatusResult && listOkrStatusResult.okrStatusDetails) {
 			setFilterObjs(listOkrStatusResult.okrStatusDetails);
 		}
 	}, [listOkrStatusResult]);
+
+	useEffect(() => {
+		if (!alignmentFilterData.length && filterApplied) {
+			clearFilter();
+		}
+	}, [alignmentFilterData]);
 
 	return (
 		<Fragment>
@@ -97,13 +128,20 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 								{item.isChecked && (
 									<ListItem key={index}>
 										<Typography variant='body2'>{item.statusName}</Typography>
-										<Button className='cancel-btn'>
+										<Button className='cancel-btn' onClick={() => handleCloseChip(item.id)}>
 											<CancelIcon />
 										</Button>
 									</ListItem>
 								)}
 							</Fragment>
 						))}
+
+					{filterApplied && (
+						<ListItem className='clear-all'>
+							<Link onClick={clearFilter}>Clear All</Link>
+						</ListItem>
+					)}
+
 					{/* <ListItem key={`typeC`}>
 						<Typography variant='body2'>{'Assigned'}</Typography>
 						<Button className='cancel-btn'>
@@ -119,16 +157,13 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 					<ListItem className='more-filter-count'>
 						<Typography variant='body2'>+1</Typography>
 					</ListItem> */}
-					<ListItem className='clear-all'>
-						<Link onClick={clearFilter}>Clear All</Link>
-					</ListItem>
 				</List>
 			</Box>
 			<Popper
-				className='alignmentmap-filter-list'
+				className='okr-filter alignmentmap-filter-list'
 				open={openFilter}
 				anchorEl={anchorEl}
-				transition
+				id='filtersPopper'
 				placement='bottom-start'
 			>
 				{({ TransitionProps }) => (
@@ -136,17 +171,36 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
-									<Box className='okr-type-filter'>
-										<Typography variant='body2'>By Type:</Typography>
+									{/* <Box className='okr-type-filter'> */}
+									<Box className='okr-progress-filter'>
+										<Typography variant='body2'>By Progress:</Typography>
 										<List>
-											{filterObjs &&
+											{openFilter &&
+												filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
+													// <ListItem key={index}>
+													// 	<FormControlLabel
+													// 		control={
+													// 			<Checkbox
+													// 				checked={item.isChecked}
+													// 				value={item.id}
+													// 				onChange={(e) => handleFilterChanged(e, item, index)}
+													// 				name={item.code}
+													// 				id={item.id}
+													// 				color='primary'
+													// 			/>
+													// 		}
+													// 		label={item.statusName}
+													// 	/>
+													// </ListItem>
+
 													<ListItem key={index}>
 														<FormControlLabel
 															control={
 																<Checkbox
-																	value={item.isChecked}
+																	checked={item.isChecked}
+																	value={item.id}
 																	onChange={(e) => handleFilterChanged(e, item, index)}
 																	name={item.code}
 																	id={item.id}
@@ -155,6 +209,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															}
 															label={item.statusName}
 														/>
+														<Typography className='color-circle at-risk-circle'></Typography>
 													</ListItem>
 												))}
 										</List>
@@ -176,8 +231,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 									{/* Below filter are commennted for now */}
 
-									{/* <Box className='okr-progress-filter'>
-										<Typography variant='body2'>By Progress:</Typography>
+									{/* <Box className='okr-type-filter'>
+										<Typography variant='body2'>By Type:</Typography>
 										<List>
 											<ListItem>
 												<FormControlLabel

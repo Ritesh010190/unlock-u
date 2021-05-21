@@ -54,15 +54,17 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	};
 
 	const getAlignmentData = () => {
-		const filters = alignmentFilterData.length
-			? '&' +
-			  alignmentFilterData
-					.filter((item: any) => item.isChecked)
-					.map((item: any) => `searchTexts=${item.code}`)
-					.join('&')
-			: '';
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
-		getAlignmentList(data);
+		if (cycleId !== 0) {
+			let filters = alignmentFilterData.length
+				? alignmentFilterData
+						.filter((item: any) => item.isChecked)
+						.map((item: any) => `searchTexts=${item.code}`)
+						.join('&')
+				: '';
+			filters = filters ? `&${filters}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			getAlignmentList(data);
+		}
 	};
 
 	return (
