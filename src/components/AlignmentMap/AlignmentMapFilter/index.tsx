@@ -19,7 +19,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { addAlignmentFilter, t, listOkrStatusResult } = props;
+	const { t, listOkrStatusResult, addAlignmentFilter } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const anchorRef = useRef(null);
@@ -72,6 +72,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		} else {
 			setfilterApplied(false);
 		}
+		addAlignmentFilter([value]);
 	};
 
 	const clearFilter = () => {
@@ -100,6 +101,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		console.log(selectedFilters);
 		console.log(selectArrayId);
 		console.log(filterObjs);
+		// addAlignmentFilter([value]);
 	}, [selectedFilters, selectArrayId]);
 
 	useEffect(() => {
@@ -155,7 +157,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				</List>
 			</Box>
 			<Popper
-				className='alignmentmap-filter-list'
+				className='okr-filter alignmentmap-filter-list'
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'

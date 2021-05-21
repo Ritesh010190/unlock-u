@@ -16,6 +16,7 @@ import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
 
@@ -24,11 +25,33 @@ let template;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
+		const { alignResult } = this.props;
+		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			dHeight: '200px',
+			mapData: alignResult,
+			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
 	}
+
+	componentDidUpdate() {
+		console.log('Component did update', this.props.alignmentFilterData, this.state.mapData);
+		const parentData = this.state.mapData
+			.filter(
+				(item) =>
+					// item.employeeId !== this.state.loggedInUser.employeeId ||
+					item.employeeId === this.state.loggedInUser.employeeId &&
+					this.props.alignmentFilterData.indexOf(item.progress) > -1
+				// && item.parent.indexOf(this.item.objectiveUniqueId)
+			)
+			.map((i) => i.objectiveUniqueId);
+		console.log(parentData);
+		const filteredData = this.state.mapData.filter(
+			(item) => parentData.indexOf(item.objectiveUniqueId) > -1 || parentData.indexOf(item.parent[0]) > -1 || parentData
+		);
+		console.log(filteredData);
+	}
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -104,10 +127,10 @@ export default class RelaxedMap extends SampleBase {
 			/>
 		);
 	};
-	rendereComplete() {
-		// diagramInstance.reset();
-		// diagramInstance.fitToPage();
-	}
+	// rendereComplete() {
+	// 	// diagramInstance.reset();
+	// 	// diagramInstance.fitToPage();
+	// }
 	RenameCard = (data) => {
 		alert(data.data.TextToShow);
 	};
