@@ -56,6 +56,7 @@ const mapStateToProps = (state) => {
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
 		listOkrSuccess: state.okrReducer.listOkrSuccess,
 		listOkrError: state.okrReducer.listOkrError,
 
