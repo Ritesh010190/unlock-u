@@ -6,6 +6,7 @@ import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import { LinkIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import CircularProgress from '../../OkrAction/CircularProgress';
 
 export const DirectReportCardDetails: React.FC<any> = (props) => {
 	const { teamsOKRDetails, teamsOKR, userDetail, t, currentUser, handleMenuAction } = props;
@@ -47,6 +48,9 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
+							<Box className='progressChart'>
+								<CircularProgress percentage={80} score='80%' />
+							</Box>
 							<TeamsPopperMenu
 								team={teamsOKRDetails}
 								t={t}
@@ -102,6 +106,9 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
+							<Box className='progressChart'>
+								<CircularProgress percentage={35} />
+							</Box>
 							<TeamsPopperMenu
 								team={teamsOKRDetails}
 								t={t}
@@ -129,7 +136,7 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 					</Box>
 					<Box className='direct-reports-bottom'>
 						<Box className='teams-tags'>
-							<Box className='team-tag recruitment-tag'>
+							<Box className='team-tag performance-tag'>
 								<Box className='team-tag-text'>
 									<Typography variant='body2'>Performance M</Typography>
 								</Box>
@@ -157,6 +164,9 @@ export const DirectReportCardDetails: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
+							<Box className='progressChart'>
+								<CircularProgress percentage={42} />
+							</Box>
 							<TeamsPopperMenu
 								team={teamsOKRDetails}
 								t={t}

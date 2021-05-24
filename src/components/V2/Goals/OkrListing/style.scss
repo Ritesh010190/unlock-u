@@ -2496,8 +2496,21 @@ span.text-name {
 			}
 		}
 		.okr-tabpanel-card-actions {
-			margin-top: -0.5em;
-			margin-right: -1.1em;
+			@include flex;
+			.kebab-icon {
+				margin-top: -0.75em;
+				margin-right: -1.1em;
+			}
+			.progressChart {
+				max-width: 3.625em;
+				.CircularProgressbar {
+					.CircularProgressbar-text {
+						font-size: 20px !important;
+						font-weight: bold;
+						font-family: $fontFamily;
+					}
+				}
+			}
 		}
 	}
 	.okr-tabpanel-card-bottom {
@@ -2638,6 +2651,12 @@ span.text-name {
 					background: #fce1ce;
 					.MuiTypography-body2 {
 						color: #df6321;
+					}
+				}
+				&.performance-tag {
+					background: #e8e8a5;
+					.MuiTypography-body2 {
+						color: #798819;
 					}
 				}
 				.team-progress {
