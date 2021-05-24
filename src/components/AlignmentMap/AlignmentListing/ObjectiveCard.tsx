@@ -17,9 +17,10 @@ import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
+	console.log(props.goalDetail)
 	const {
 		t,
 		currentUser,
@@ -34,6 +35,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
+		listOkrResult
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -44,12 +46,48 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	});
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
-
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
 	const [loader, setLoader] = useState<Boolean>(false);
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
+	const [keyAttribute, setKeyAttribute] = useState<any>({});
+	const [keyRes, setKeyRes] = useState<boolean>();
+	const [dataUpdated, setdataUpdated] = useState<boolean>(false);
+
+	const handleKRClick = (krObj: any, okr: any) =>  {
+		let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okr.objectiveId);
+		if (currentORK.length > 0) {
+			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalObjectiveId === krObj.krId);
+			setKeyAttribute(getKR[0]);
+			setGoalDetail((prev: any) => ({
+				...prev,
+				okr: currentORK[0],
+				kr: getKR[0],
+				actionType: 'editKR',
+				showAttributeDrawer: true,
+			}));
+			setKeyRes(true);
+		}
+	}
+
+	useEffect(() => {
+		if (okr && listOkrResult && listOkrResult.myGoalOkrResponses) {
+			let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okr.objectiveId);
+			if (currentORK.length > 0) {
+				let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalObjectiveId === kr.krId);
+				setKeyAttribute(getKR[0]);
+				setGoalDetail((prev: any) => ({
+					...prev,
+					okr: currentORK[0],
+					kr: getKR[0],
+					actionType: 'editKR',
+					showAttributeDrawer: true,
+				}));
+				setKeyRes(true)
+			}
+		}
+	}, [listOkrResult])
 
 	useEffect(() => {
 		// setShowKr(false);
@@ -142,7 +180,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			}
 		} else if (type === 'close') {
 			// setShowKr(false);
-			setGoalDetail({});
+			// setGoalDetail({});
 			if (!isGoalAttributeUpdated()) {
 				setModalProps({
 					open: true,
@@ -192,8 +230,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-			? true
-			: true;
+				? true
+				: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -234,6 +272,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		setGoalsAttribute(okrDtl.data.entity);
 		setOpenObjectAttribute(true);
 	};
+
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
@@ -308,10 +347,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
+											(items: any) =>
+												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+												items.userType !== 'Owner'
+										)
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -376,7 +415,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => {}}
+										showEditLoader={() => { }}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
@@ -410,6 +449,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											currentUser={currentUser}
 											poperPlacement={'bottom-start'}
 											poperContainer={false}
+											handleKRClick={handleKRClick}
+											keyAttribute={keyAttribute}
+											setKeyAttribute={setKeyAttribute}
+											keyRes={keyRes}
+											setKeyRes={setKeyRes}
 										/>
 									)}
 								</Box>

@@ -26,6 +26,7 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
+	console.log(props)
 	const {
 		t,
 		okr,
@@ -41,6 +42,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		alignmentMap = false,
 		poperContainer,
 		listOkrResult,
+		setGoalDetail,
+		goalDetail,
+		handleKRClick,
+		keyAttribute,
+		keyRes,
+		setKeyRes
 	} = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
@@ -48,38 +55,41 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr?.goalObjectiveId || okr?.objectiveId : keyData?.goalKeyId || keyData?.krId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
-	const [keyRes, setKeyRes] = useState<boolean>(false);
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
 
-	const [keyAttribute, setKeyAttribute] = useState<any>({});
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 
-	useEffect(() => {
-		setKeyAttribute({
-			...listOkrResult,
-		});
-	}, []);
+	// useEffect(() => {
+	// 	if (okr && listOkrResult && listOkrResult.myGoalOkrResponses && kr) {
+	// 		debugger
+	// 		let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okr.objectiveId);
+	// 		if (currentORK.length > 0) {
+	// 			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalObjectiveId === kr.krId);
+	// 			setKeyAttribute(getKR[0]);
+	// 			setGoalDetail((prev: any) => ({
+	// 				...prev,
+	// 				okr: currentORK[0],
+	// 				kr: getKR[0],
+	// 				actionType: 'editKR',
+	// 				showAttributeDrawer: true,
+	// 			}))
+	// 		}
+	// 	}
+	// }, [keyRes]);
 
-	const openDrawer = (okr: any, kr: any, KRType: any) => {
-		console.log(okr, kr, KRType);
-		// const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
-		// const keyDetails = okr?.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
-		setKeyAttribute({
-			...kr,
-			keyDescription: kr.krName,
-			keyNotes: kr,
-			startDate: kr.krDueDate,
-			dueDate: kr.krDueDate,
-		});
-	};
+	// const handleClickKR = () => {
+	// }
+	// const handleClickKR = async (krObj: any, okrObj: any) => {
+	// 	setKeyRes(true);
+	// }
 
 	const handleDrawerClose = async (_event: any, type: String) => {
 		if (type === 'close') {
-			setKeyRes(false);
+			// setKeyRes(false);
 		}
 	};
 
@@ -173,64 +183,64 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										<>
 											{(okr?.krStatusId === Enums.KR_STATUS_PENDING ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
-												<MenuItem
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
-													}}
-													key={'accept-okr'}
-												>
-													<ListItemIcon>
-														<AcceptIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
-												</MenuItem>,
-												<MenuItem
-													key={'decline-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
-													}}
-												>
-													<ListItemIcon>
-														<DeclineIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('decline')} />
-												</MenuItem>,
-											]}
-											{((goalType === 'okr' && !okr?.isLastStatusDraft) ||
-												(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
-												<>
 													<MenuItem
-														key={'req-feedback-okr'}
-														onClick={() => {
-															setAnchorEl(null);
-															setKeyRes(true);
-															openDrawer(okr, kr, KRType);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('KrAttributeText')} />
-													</MenuItem>
-													<MenuItem
-														key={'req-feedback-okr'}
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
-															setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+															handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
+														}}
+														key={'accept-okr'}
+													>
+														<ListItemIcon>
+															<AcceptIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('accept')} />
+													</MenuItem>,
+													<MenuItem
+														key={'decline-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
 														}}
 													>
 														<ListItemIcon>
-															<AskFeedbackIcon />
+															<DeclineIcon />
 														</ListItemIcon>
-														<ListItemText primary={t('requestFeedback')} />
-													</MenuItem>
-												</>
-											)}
+														<ListItemText primary={t('decline')} />
+													</MenuItem>,
+												]}
+											{((goalType === 'okr' && !okr?.isLastStatusDraft) ||
+												(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
+													<>
+														<MenuItem
+															key={'req-feedback-okr2'}
+															onClick={() => {
+																handleKRClick(kr, okr);
+																setAnchorEl(null);
+																setKeyRes(!keyRes);
+															}}
+														>
+															<ListItemIcon>
+																<SettingsIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('KrAttributeText')} />
+														</MenuItem>
+														<MenuItem
+															key={'req-feedback-okr'}
+															onClick={() => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+															}}
+														>
+															<ListItemIcon>
+																<AskFeedbackIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('requestFeedback')} />
+														</MenuItem>
+													</>
+												)}
 											{((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 												<MenuItem
 													key={'read-feedback-okr'}
@@ -308,53 +318,53 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</MenuItem>,
 										]}
 									{!isLocked &&
-									!currentUser &&
-									!alignmentMap &&
-									!peopleMap &&
-									(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
+										!currentUser &&
+										!alignmentMap &&
+										!peopleMap &&
+										(okr?.krStatusId === Enums.KR_STATUS_PENDING || keyData?.krStatusId === Enums.KR_STATUS_PENDING)
 										? [
-												<MenuItem
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
-													}}
-													key={'accept-okr'}
-												>
-													<ListItemIcon>
-														<AcceptIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
-												</MenuItem>,
-												<MenuItem
-													key={'decline-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
-													}}
-												>
-													<ListItemIcon>
-														<DeclineIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('decline')} />
-												</MenuItem>,
-												<MenuItem
-													key={'req-one-on-one-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-													}}
-												>
-													<ListItemIcon>
-														<RequestOneOnOneIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('requestOnetoOne')} />
-												</MenuItem>,
-										  ]
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
+												}}
+												key={'accept-okr'}
+											>
+												<ListItemIcon>
+													<AcceptIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('accept')} />
+											</MenuItem>,
+											<MenuItem
+												key={'decline-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
+												}}
+											>
+												<ListItemIcon>
+													<DeclineIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('decline')} />
+											</MenuItem>,
+											<MenuItem
+												key={'req-one-on-one-okr'}
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+												}}
+											>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestOnetoOne')} />
+											</MenuItem>,
+										]
 										: !currentUser && !peopleMap && !alignmentMap && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
-										? [
+											? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
 													<MenuItem
@@ -417,11 +427,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
-										  ]
-										: !isLocked &&
-										  !peopleMap &&
-										  !alignmentMap &&
-										  !currentUser && (
+											]
+											: !isLocked &&
+											!peopleMap &&
+											!alignmentMap &&
+											!currentUser && (
 												<MenuItem
 													key={'delete-all'}
 													onClick={(e: any) => {
@@ -435,7 +445,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('delete')} />
 												</MenuItem>
-										  )}
+											)}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -464,9 +474,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					isKRAttributeUpdated={true}
 					setIsUpdated={setIsUpdated}
 					krAttrDateError={krAttrDateError}
-					setKeyAttribute={setKeyAttribute}
 					keyAttribute={keyAttribute}
 					setKRAttrDateError={setKRAttrDateError}
+					goalDetail={goalDetail}
+					// loader={krLoader}
 					// loader={krLoader}
 					{...props}
 				/>

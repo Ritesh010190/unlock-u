@@ -19,6 +19,7 @@ import {
 	getUserTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
+	checkAlignStatus
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -79,6 +80,7 @@ const mapDispatchToProps = (dispatch) =>
 			cancelRequestPersonalFeedback,
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
+			checkAlignStatus,
 			deleteObjective,
 			deleteContributor,
 			giveFeedback,
