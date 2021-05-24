@@ -621,7 +621,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{/* {props.listOkrSuccess !== 'pending' && (
+			{showAddGoal && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
@@ -633,6 +633,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							currentCycleId={currentCycleId}
 							year={year}
 							t={t}
+							goalDetail={goalDetail}
 							fetchOkr={fetchOkr}
 							setGoalDetail={setGoalDetail}
 							setIsGoalCreated={setIsGoalCreated}
@@ -649,7 +650,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						/>
 					)}
 				</Fragment>
-			)} */}
+			)}
 
 			{!showAddGoal && (
 				<Box className='alignment-tab-panel'>
