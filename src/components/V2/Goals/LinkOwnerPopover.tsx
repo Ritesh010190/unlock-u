@@ -65,9 +65,7 @@ export const LinkOwnerPopover: React.FC<any> = (props) => {
 										onChange={(e) => searchLink(e.target.value)}
 										value={searchValue}
 									/>
-									<span onClick={(e) => searchLink('')}>
-										{/* <LinkDeleteIcon /> */}
-									</span>
+									<span onClick={(e) => searchLink('')}>{/* <LinkDeleteIcon /> */}</span>
 								</div>
 							</Box>
 							<Box className='link_objective_data' id='custom-scroll'>
@@ -93,8 +91,8 @@ export const LinkOwnerPopover: React.FC<any> = (props) => {
 														})}
 													</Avatar>
 												</ListItemAvatar>
-                                                <Typography className='objective-label'>{item.objectiveName}</Typography>
-                                                <Typography variant='body2'>{item.objectiveName}</Typography>
+												<Typography className='objective-label'>{item.objectiveName}</Typography>
+												<Typography variant='body2'>{item.objectiveName}</Typography>
 												<Typography className='objective-chips'>
 													<span className='objective-chip quarter-chip'> {item.dueCycle}</span>
 													<span className='objective-chip performance-chip'> {item.teamName}</span>
