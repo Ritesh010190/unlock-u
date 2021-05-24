@@ -88,4 +88,4 @@ export const getKrDetailAPI = (data) => getRequest(`${GET_KR_DETAIL}/${data}`, d
 export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`, data);
 
 export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
-export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTIVE_DATA}/${data}`, data);
+export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTIVE_DATA}?${data}`, data);

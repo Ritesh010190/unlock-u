@@ -217,9 +217,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			}
 		}, 200);
 		if (linkObjectiveData.length == 0) {
-			const apiRes = await props.getLinkObjectiveData('');
+			const apiRes = await props.getLinkObjectiveData(`teamId=${goalDetail.okr.teamId}`);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-				setLinkObjectiveData(apiRes.data.entityList);
+				setLinkObjectiveData(apiRes.data.entity.teamEmployees);
 			}
 		}
 		setlinkOwnerLoading(false);
