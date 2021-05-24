@@ -20,7 +20,7 @@ export const LinkOwnerPopover: React.FC<any> = (props) => {
 	const [filteredList, setfilteredList] = useState<any[]>(linkObjectiveData);
 	const [searchValue, setsearchValue] = useState<string>('');
 	useEffect(() => {
-		if (linkObjectiveData.length > 0) {
+		if (linkObjectiveData && linkObjectiveData.length > 0) {
 			setfilteredList(linkObjectiveData);
 			setsearchValue('');
 		}
@@ -81,22 +81,21 @@ export const LinkOwnerPopover: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<Avatar
 														className='avatar-default'
-														alt={`${item.objectiveName} ${item.objectiveName}`}
+														alt={`${item.firstName} ${item.lastName}`}
 														src={item.ownerImagePath}
 													>
 														{getUserName({
-															firstName: item.objectiveName,
-															lastName: item.objectiveName,
+															firstName: item.firstName,
+															lastName: item.lastName,
 															fullName: '',
 														})}
 													</Avatar>
 												</ListItemAvatar>
-												<Typography className='objective-label'>{item.objectiveName}</Typography>
-												<Typography variant='body2'>{item.objectiveName}</Typography>
+												<Typography className='objective-label'>{`${item.firstName} ${item.lastName}`}</Typography>
+												<Typography variant='body2'>{item.designation}</Typography>
 												<Typography className='objective-chips'>
-													<span className='objective-chip quarter-chip'> {item.dueCycle}</span>
-													<span className='objective-chip performance-chip'> {item.teamName}</span>
-													{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
+													<span className='objective-chip quarter-chip'> {item.firstName}</span>
+													<span className='objective-chip performance-chip'> {item.lastName}</span>
 												</Typography>
 											</li>
 										))}
