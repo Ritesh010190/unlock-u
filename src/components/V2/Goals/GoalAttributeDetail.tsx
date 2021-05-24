@@ -444,11 +444,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-					
+
 					{goalsAttribute.goalTypeId === 1 ? (
 						<Box className='link-objective-label' onClick={onHandleLinkOwnerClick}>
 							<LinkingIcon />
-						Change Owner
+							Change Owner
 						</Box>
 					) : (
 						<></>
