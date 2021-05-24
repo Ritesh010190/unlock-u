@@ -1,12 +1,10 @@
-import React, { useRef, useState, Fragment, useEffect } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
-import { isCurrentCycle } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
-import SearchView from '../../MyGoal/SearchView';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PeopleHeader } from './PeopleHeader';
 import { PersonalFeedbackAction } from './PersonalFeedbackAction';
@@ -14,22 +12,10 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		showAddGoalForm,
-		listOkrResult,
-		t,
-		year,
-		currentCycleId,
-		listOkrSuccess,
-		scrollTo,
-		isLocked,
-		showArchiveList,
-		setShowAlignGoal,
-	} = props;
+	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess } = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
-	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const currentUser = getLocalStorageItem('currentUser')

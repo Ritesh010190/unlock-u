@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -6,7 +6,7 @@ import moment from 'moment';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { GoalOkrFilter } from '../OkrFilter';
-import { CreateObjective } from '../CreateObjective';
+import { CreateObjective } from '../../../OkrAction/CreateAlignOkr/CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
 import WelcomeImage from '../../../../images/my-goal-bg.svg';
@@ -21,9 +21,9 @@ import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
-import { getFullName, getUserDetails, isCurrentCycle } from '../../../../config/utils';
+import { getFullName, getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
@@ -64,9 +64,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		showArchiveList,
 		showHideArchiveList,
 		setArchiveMyGoalList,
-		isLocked,
 		scrollTo,
-		setShowAlignGoal,
 		setHighlightGoalId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -1437,7 +1435,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
-		// showAddGoalForm(false);
 		setIsTabChanged(true);
 		if (newValue === 0) {
 			props.updateGoalType('goal');

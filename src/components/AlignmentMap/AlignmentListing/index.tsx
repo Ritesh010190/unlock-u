@@ -32,6 +32,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		listOkrResult,
 		okrMasterData,
 		addUpdateObjective,
+		showAddGoal,
+		showAddGoalForm,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -182,11 +184,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			}
 		}
 		setGoalStatusId(type, data);
-	};
-
-	const showAddGoalForm = (show: Boolean) => {
-		setFormSubmit(false);
-		setGoalDetail({});
 	};
 
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
