@@ -444,10 +444,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-					<Box className='link-objective-label' onClick={onHandleLinkOwnerClick}>
-						<LinkingIcon />
+					
+					{goalsAttribute.goalTypeId === 1 ? (
+						<Box className='link-objective-label' onClick={onHandleLinkOwnerClick}>
+							<LinkingIcon />
 						Change Owner
-					</Box>
+						</Box>
+					) : (
+						<></>
+					)}
+
 					<LinkOwnerPopover
 						popperAddClassName={'link-objective-popover'}
 						linkOwnerOpen={linkOwnerOpen}
