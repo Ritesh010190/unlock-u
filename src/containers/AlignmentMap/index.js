@@ -19,7 +19,7 @@ import {
 	getUserTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
-	checkAlignStatus
+	checkAlignStatus,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {

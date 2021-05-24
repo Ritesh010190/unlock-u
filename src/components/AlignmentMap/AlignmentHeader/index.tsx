@@ -349,7 +349,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {}, okr: {}, showAttributeDrawer: true });
+	const [goalDetail, setGoalDetail] = useState<any>({
+		actionType: '',
+		goalDetail: {},
+		okr: {},
+		showAttributeDrawer: true,
+	});
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});

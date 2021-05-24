@@ -42,7 +42,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {}, okr:{} });
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {}, okr: {} });
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [showArchiveList, setShowArchiveList] = useState<boolean>(false);
