@@ -30,6 +30,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
+import { LinkOwnerPopover } from './LinkOwnerPopover';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -61,6 +62,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const [totalCount, setTotalCount] = useState<number>(0);
+	const [linkOwnerLoading, setlinkOwnerLoading] = useState<boolean>(false);
+	const [linkOwnerOpen, setLinkOwnerOpen] = useState<boolean>(false);
+	const [linkObjectiveData, setLinkObjectiveData] = useState<any[]>([]);
 
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
@@ -197,6 +201,28 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
 		objectiveDetail.teamOkrRequests = nodes;
 		setSelectedTeams(nodes);
+	};
+
+	const linkSelectedOwner = (selectedLink: any) => {
+		setLinkOwnerOpen(false);
+	};
+
+	const onHandleLinkOwnerClick = async (event: any) => {
+		setlinkOwnerLoading(true);
+		setLinkOwnerOpen(true);
+		setTimeout(function () {
+			let element = document.getElementById('owner-link');
+			if (element) {
+				element.scrollIntoView();
+			}
+		}, 200);
+		if (linkObjectiveData.length == 0) {
+			const apiRes = await props.getLinkObjectiveData('');
+			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+				setLinkObjectiveData(apiRes.data.entityList);
+			}
+		}
+		setlinkOwnerLoading(false);
 	};
 
 	return (
@@ -418,6 +444,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
+					<Box className='link-objective-label' onClick={onHandleLinkOwnerClick}>
+						<LinkingIcon />
+						Change Owner
+					</Box>
+					<LinkOwnerPopover
+						popperAddClassName={'link-objective-popover'}
+						linkOwnerOpen={linkOwnerOpen}
+						linkObjectiveData={linkObjectiveData}
+						setLinkOwnerOpen={setLinkOwnerOpen}
+						linkSelectedOwner={linkSelectedOwner}
+						selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
+						t={t}
+						linkOwnerLoading={linkOwnerLoading}
+					></LinkOwnerPopover>
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
