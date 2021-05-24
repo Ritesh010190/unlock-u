@@ -621,7 +621,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{props.listOkrSuccess !== 'pending' && (
+			{/* {props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
@@ -649,7 +649,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						/>
 					)}
 				</Fragment>
-			)}
+			)} */}
 
 			{!showAddGoal && (
 				<Box className='alignment-tab-panel'>
