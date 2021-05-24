@@ -570,7 +570,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box
-				className='content-header content-header-primary'
+				className={
+					showAddGoal === true
+						? 'content-header content-header-primary create-card-active'
+						: 'content-header content-header-primary'
+				}
+				//className='content-header content-header-primary'
 				display='flex'
 				alignItems='center'
 				justifyContent='space-between'
@@ -594,7 +599,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							</Fragment>
 						)}
 					</Box>
-					<Box className={`content-header-right`}>
+					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
