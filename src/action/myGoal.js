@@ -32,7 +32,7 @@ import {
 	getMyTeamDetailsAPI,
 	updateNudgeTeamsAPI,
 	getMyTeamOKRDetailsAPI,
-	getLinkObjectivedDataApi
+	getLinkObjectivedDataApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
