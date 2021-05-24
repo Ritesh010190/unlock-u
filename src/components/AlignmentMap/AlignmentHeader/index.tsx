@@ -2,6 +2,7 @@ import React, { useState, Fragment, useEffect, useRef } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import '../../../styles/globalComponents.scss';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
@@ -622,7 +623,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			</Box>
 
 			{showAddGoal && props.listOkrSuccess !== 'pending' && (
-				<Fragment>
+				<Box className='alignment-create-card'>
 					{props.okrMasterData && (
 						<CreateObjective
 							{...props}
@@ -649,7 +650,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							addObjectiveCallback={addObjectiveCallback}
 						/>
 					)}
-				</Fragment>
+				</Box>
 			)}
 
 			{!showAddGoal && (
