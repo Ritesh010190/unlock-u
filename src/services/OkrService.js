@@ -36,6 +36,7 @@ import {
 	MY_TEAM_OKR_DETAILS_VIEW,
 	PEOPLE_MAP_LIST,
 	ALIGNMENT_TEAM_LIST,
+	GET_LINK_OBJECTIVE_DATA
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -87,3 +88,4 @@ export const getKrDetailAPI = (data) => getRequest(`${GET_KR_DETAIL}/${data}`, d
 export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`, data);
 
 export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
+export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTIVE_DATA}/${data}`, data);
