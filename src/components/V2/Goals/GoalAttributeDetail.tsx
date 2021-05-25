@@ -31,6 +31,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 import { LinkOwnerPopover } from './LinkOwnerPopover';
+import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -376,66 +377,84 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 					<Box>
 						{!goalsAttribute.isPrivate && (
-							<Box>
+							<Box className='owner-box'>
 								{
 									/*!objectiveDetail.isPrivate && (*/
 									<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 										<Box className='kr-field-row assigned-btn'>
 											<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
 											{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
-												<Box className=' teams-listing'>
-													<ListItemAvatar>
-														<Avatar
-															className='avatar-default'
-															alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-															src={goalsAttribute.ownerImagePath}
-														>
-															{getUserName({
-																firstName: goalsAttribute.ownerFirstName,
-																lastName: goalsAttribute.ownerLastName,
-																fullName: '',
-															})}
-														</Avatar>
-													</ListItemAvatar>
-													<Box className='contributor-info'>
-														<ListItemText
-															className='contributor-name'
-															primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-															secondary={
-																loggedInUserDetail.employeeId === goalsAttribute.owner ? (
-																	<Typography variant='body2'>Myself</Typography>
-																) : (
-																	<></>
-																)
-															}
-														/>
-														<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
+												<Fragment>
+													<Box className='teams-listing'>
+														<Box className='owner-info'>
+															<ListItemAvatar>
+																<Avatar
+																	className='avatar-default'
+																	alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+																	src={goalsAttribute.ownerImagePath}
+																>
+																	{getUserName({
+																		firstName: goalsAttribute.ownerFirstName,
+																		lastName: goalsAttribute.ownerLastName,
+																		fullName: '',
+																	})}
+																</Avatar>
+															</ListItemAvatar>
+															<Box className='contributor-info'>
+																<ListItemText
+																	className='contributor-name'
+																	primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+																	secondary={
+																		loggedInUserDetail.employeeId === goalsAttribute.owner ? (
+																			<Typography variant='body2'>Myself</Typography>
+																		) : (
+																			<></>
+																		)
+																	}
+																/>
+																<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
+															</Box>
+														</Box>
+														{goalsAttribute.goalTypeId === 1 ? (
+															<OKRButton icon={<DownFilledArrow />} handleClick={onHandleLinkOwnerClick}></OKRButton>
+														) : (
+															<></>
+														)}
 													</Box>
-												</Box>
+												</Fragment>
 											) : (
-												<Box className=' teams-listing'>
-													<ListItemAvatar>
-														<Avatar
-															className='avatar-default'
-															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-															src={loggedInUserDetail.imagePath}
-														>
-															{getUserName({
-																firstName: loggedInUserDetail.firstName,
-																lastName: loggedInUserDetail.lastName,
-																fullName: '',
-															})}
-														</Avatar>
-													</ListItemAvatar>
-													<Box className='contributor-info'>
-														<ListItemText
-															className='contributor-name'
-															primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-															secondary={<Typography variant='body2'>Myself</Typography>}
-														/>
-														<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+												<Fragment>
+													<Box className='teams-listing'>
+														<Box className='owner-info'>
+															<ListItemAvatar>
+																<Avatar
+																	className='avatar-default'
+																	alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+																	src={loggedInUserDetail.imagePath}
+																>
+																	{getUserName({
+																		firstName: loggedInUserDetail.firstName,
+																		lastName: loggedInUserDetail.lastName,
+																		fullName: '',
+																	})}
+																</Avatar>
+															</ListItemAvatar>
+															<Box className='contributor-info'>
+																<ListItemText
+																	className='contributor-name'
+																	primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+																	secondary={<Typography variant='body2'>Myself</Typography>}
+																/>
+																<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+															</Box>
+														</Box>
+														{goalsAttribute.goalTypeId === 1 ? (
+															<OKRButton icon={<DownFilledArrow />} handleClick={onHandleLinkOwnerClick}></OKRButton>
+														) : (
+															<></>
+														)}
 													</Box>
-												</Box>
+												</Fragment>
 											)}
 										</Box>
 									</Box>
@@ -444,15 +463,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-
-					{goalsAttribute.goalTypeId === 1 ? (
-						<Box className='link-objective-label' onClick={onHandleLinkOwnerClick}>
-							<LinkingIcon />
-							Change Owner
-						</Box>
-					) : (
-						<></>
-					)}
 
 					<LinkOwnerPopover
 						popperAddClassName={'link-objective-popover'}

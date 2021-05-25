@@ -2,6 +2,7 @@ import React, { useState, Fragment, useEffect, useRef } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import '../../../styles/globalComponents.scss';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
@@ -569,7 +570,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box
-				className='content-header content-header-primary'
+				className={
+					showAddGoal === true
+						? 'content-header content-header-primary create-card-active'
+						: 'content-header content-header-primary'
+				}
+				//className='content-header content-header-primary'
 				display='flex'
 				alignItems='center'
 				justifyContent='space-between'
@@ -593,7 +599,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							</Fragment>
 						)}
 					</Box>
-					<Box className={`content-header-right`}>
+					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
@@ -621,8 +627,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{/* {props.listOkrSuccess !== 'pending' && (
-				<Fragment>
+			{showAddGoal && props.listOkrSuccess !== 'pending' && (
+				<Box className='alignment-create-card'>
 					{props.okrMasterData && (
 						<CreateObjective
 							{...props}
@@ -633,6 +639,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							currentCycleId={currentCycleId}
 							year={year}
 							t={t}
+							goalDetail={goalDetail}
 							fetchOkr={fetchOkr}
 							setGoalDetail={setGoalDetail}
 							setIsGoalCreated={setIsGoalCreated}
@@ -648,8 +655,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							addObjectiveCallback={addObjectiveCallback}
 						/>
 					)}
-				</Fragment>
-			)} */}
+				</Box>
+			)}
 
 			{!showAddGoal && (
 				<Box className='alignment-tab-panel'>

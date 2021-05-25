@@ -1902,7 +1902,21 @@
 }
 .teams-listing {
 	display: flex;
+	align-items: center;
 	padding: 0.5em 0 0.5em 0em;
+	.owner-info {
+		@include flex;
+	}
+	.MuiButton-root {
+		margin-left: 3.5em;
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		padding: 0;
+		.icon {
+			padding: 0;
+		}
+	}
 	.contributor-info {
 		.contributor-name {
 			.MuiTypography-root {
@@ -1988,8 +2002,8 @@
 .tree-view-popover {
 	width: 635px;
 	.search-btn {
-		input{
-			width:100%;
+		input {
+			width: 100%;
 			height: 54px;
 		}
 		.search-icon {
@@ -1997,13 +2011,12 @@
 			padding: 0 20px;
 			width: auto;
 		}
-		.search-area .Mui-focused{
+		.search-area .Mui-focused {
 			height: 48px;
-
 		}
 	}
-	.search-btn .Mui-focused input{
-		width:100%;
+	.search-btn .Mui-focused input {
+		width: 100%;
 	}
 }
 .teams-list .e-treeview .e-list-item {
@@ -2618,44 +2631,42 @@ span.text-name {
 }
 .error-span {
 	display: block;
-    color: #f44336;
-    margin: 0;
-    font-size: 0.75rem;
-    margin-top: 3px;
-    text-align: left;
-    font-weight: 400;
-    line-height: 1.66;
+	color: #f44336;
+	margin: 0;
+	font-size: 0.75rem;
+	margin-top: 3px;
+	text-align: left;
+	font-weight: 400;
+	line-height: 1.66;
 }
-.teamPopover{
-	.teams-data{
-		.tree-view-popover{
-			.disp-none{
-                display:none;
+.teamPopover {
+	.teams-data {
+		.tree-view-popover {
+			.disp-none {
+				display: none;
 			}
-			.teams-list{
-				ul{
-					padding:1em 0;
-					li{
-						.e-text-content{
-							margin-left:25px;
+			.teams-list {
+				ul {
+					padding: 1em 0;
+					li {
+						.e-text-content {
+							margin-left: 25px;
 						}
-						.e-fullrow{
-							display:none;
+						.e-fullrow {
+							display: none;
 						}
 					}
-					li.e-list-item.e-active, li.e-list-item.e-hover{
-						background: #E5F0FF;
-						
+					li.e-list-item.e-active,
+					li.e-list-item.e-hover {
+						background: #e5f0ff;
 					}
 				}
 			}
 		}
 	}
-
 }
-.assignee-data{ 
-	.keyResultAttributeAvatar{
+.assignee-data {
+	.keyResultAttributeAvatar {
 		padding-left: 0.6em;
 	}
-
 }
