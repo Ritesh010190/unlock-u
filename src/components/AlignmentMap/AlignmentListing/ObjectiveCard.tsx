@@ -1,22 +1,21 @@
-import { Avatar, Box, Button, IconButton, Tooltip, Typography } from '@material-ui/core';
+import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
 import { getMonthDate } from '../../../config/utils';
-import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { GoalAttributes } from './GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
-import moment from 'moment';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import moment from 'moment';
 
 export interface RelaxedCardProps {}
 
@@ -25,40 +24,139 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		t,
 		currentUser,
 		data,
-		handleDateChange,
-		openCalender,
-		handleKeyboardButtonClick,
 		durationCycleDetail,
-		handleKREndOfMonthDateSelection,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
 		goalDetailObject,
 		keyDetailObject,
-		setGoalDetail,
 		setModalProps,
-		updateProgress,
+		goalDetail,
+		setGoalDetail,
+		fetchOkr,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
-
-	const defaultGaolDateError = { error: '', helperText: '', type: '' };
-	const defaultFormError = { error: '', helperText: '', type: '' };
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
-	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
-	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
+
+	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
-	const [showKr, setShowKr] = useState<Boolean>(false);
-	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [loader, setLoader] = useState<Boolean>(false);
-	const [autoSaveData, setAutoSaveData] = useState<any>(null);
-	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
+	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
+	const [snackbarProps, setSnackbarProps] = useState<any>({});
+
+	useEffect(() => {
+		// setShowKr(false);
+		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+
+		if (showAttributeDrawer && actionType === 'editGoal') {
+			setGoalsAttribute(okr);
+			setOpenDrawer(true);
+		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
+			setObjectiveDetail(okr);
+			// setShowKr(true);
+		}
+
+		return () => {
+			// setShowKr(false);
+		};
+	}, [goalDetail]);
+
+	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
+		console.log('goalsAttribute', goalsAttribute);
+		// setShowKr(false);
+		setGaolAttrDateError(defaultGaolDateError);
+		if (type === 'save') {
+			setSnackbarProps({});
+			const datesDifferenceInDays = moment(
+				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())
+			).isAfter(
+				new Date(goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate || new Date()),
+				'days'
+			);
+			if (Boolean(datesDifferenceInDays)) {
+				setGaolAttrDateError({
+					error: t('startDateDueDateError'),
+					helperText: t('startDateDueDateError'),
+					type: 'dueDate',
+				});
+			} else {
+				// if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+				if (validGoalAttributeForm(goalsAttribute)) {
+					setLoader(true);
+					const data = { ...goalsAttribute };
+					const response = await props.updateGoalAttributes(data);
+					if (response && response.data && response.data.status === 200) {
+						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+						setLoader(false);
+						setIsSaveDisabled(true);
+						setGaolAttrDateError(defaultGaolDateError);
+						// setOpenDrawer(false);
+						setOpenObjectAttribute(false);
+						setGoalsAttribute({});
+						setGoalDetail({});
+						fetchOkr();
+						props.getAlignmentData();
+					}
+				}
+				// } else {
+				// 	if (validGoalAttributeForm(goalsAttribute)) {
+				// 		if (goalsAttribute.teamOkrRequests?.length > 0) {
+				// 			objectiveDetail.goalTypeId = 1;
+				// 		}
+				// 		setObjectiveDetail({
+				// 			...objectiveDetail,
+				// 			objectiveName: goalsAttribute.objectiveName
+				// 				? goalsAttribute.objectiveName
+				// 				: objectiveDetail.objectiveName,
+				// 			isPrivate:
+				// 				goalsAttribute.isPrivate === false
+				// 					? goalsAttribute.isPrivate
+				// 					: objectiveDetail.isPrivate
+				// 					? objectiveDetail.isPrivate
+				// 					: goalsAttribute.isPrivate,
+				// 			objectiveDescription: goalsAttribute.objectiveDescription
+				// 				? goalsAttribute.objectiveDescription
+				// 				: objectiveDetail.objectiveDescription,
+				// 			startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
+				// 			endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
+				// 			myGoalsDetails: goalsAttribute.myGoalsDetails
+				// 				? goalsAttribute.myGoalsDetails
+				// 				: objectiveDetail.myGoalsDetails,
+				// 			teamOkrRequests: goalsAttribute.teamOkrRequests
+				// 				? goalsAttribute.teamOkrRequests
+				// 				: objectiveDetail.teamOkrRequests,
+				// 		});
+				// 		setIsSaveDisabled(true);
+				// 		setGaolAttrDateError(defaultGaolDateError);
+				// 		setOpenDrawer(false);
+				// 		setGoalsAttribute({});
+				// 	}
+				// }
+			}
+		} else if (type === 'close') {
+			// setShowKr(false);
+			setGoalDetail({});
+			if (!isGoalAttributeUpdated()) {
+				setModalProps({
+					open: true,
+					type: 'GoalAttr',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+					details: { id: '' },
+				});
+			} else {
+				setGoalsAttribute({});
+				setOpenDrawer(false);
+			}
+		}
+	};
 
 	const validGoalAttributeForm = (formData: any) => {
 		if (!formData.objectiveName) {
@@ -77,10 +175,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			return false;
 		}
 		return true;
-	};
-
-	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
-		setOpenObjectAttribute(false);
 	};
 
 	useEffect(() => {
@@ -133,51 +227,72 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			});
 		}
 	};
+
+	const openSettingsDrawer = async () => {
+		const okrDtl = await props.getOkrDetail(okr.objectiveId);
+		console.log('okrDtl', okrDtl.data, okr);
+		setGoalsAttribute(okrDtl.data.entity);
+		setOpenObjectAttribute(true);
+	};
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
-						<IconButton className='connect-icon connect-icon-arrow'>
-							<RightArrowIcon />
-						</IconButton>
-
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
+						{okr?.isSourceExist === true && (
+							<IconButton className='connect-icon connect-icon-arrow'>
+								<RightArrowIcon />
+							</IconButton>
+						)}
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={OKRFlag} />
+								<img src={OKRFlag} alt={'Okr flag'} />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={okr?.name} arrow>
+								{okr?.name.length > 92 ? (
+									<Tooltip title={okr?.name} arrow>
+										<Typography variant='h4' className='cardTitle'>
+											{okr?.name.substring(0, 92)}...
+										</Typography>
+									</Tooltip>
+								) : (
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
-								</Tooltip>
+								)}
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
 							{/* {okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
 							<OkrPopperMenu
+								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}
 								type={1}
 								t={t}
 								currentUser={currentUser}
 								handleDeleteOkr={handleDeleteOkr}
+								alignmentMap={true}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}
-								{...props}
 							/>
 							{/* )} */}
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
-						<Box className='okr-field-actions' onClick={() => setOpenObjectAttribute(true)}>
-							{/* <OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} /> */}
+						{okr?.isPrivate === false ? (
+							<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+						) : (
+							<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+						)}
+						<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 						</Box>
 						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
@@ -220,28 +335,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>
-										<DatePicker
-											currentCycleEndDate={currentCycleEndDate}
-											value={getMonthDate(okr?.dueDate)}
-											handleDateChange={() => {}} //(date: any) => handleDateChange(date, okr)
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(currentCycleEndDate)}
-											//error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={() => {}} //handleKeyboardButtonClick
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={(detail: any) =>
-												handleKREndOfMonthDateSelection(detail.endOfMonthDate)
-											}
-											module='goal'
-										/>
-									</Box>
+									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
 									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>
@@ -256,16 +350,24 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>
-								<IconButton className='connect-icon connect-icon-link'>
-									<LinkIcon />
-								</IconButton>
+								{okr?.parent !== '' && (
+									<IconButton className='connect-icon connect-icon-link'>
+										<LinkIcon />
+									</IconButton>
+								)}
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
-									<Tooltip arrow placement='top' title={kr?.krName}>
+									{kr?.krName.length > 40 ? (
+										<Tooltip arrow placement='top' title={kr?.krName}>
+											<Typography variant='h4' className='kr-details'>
+												{kr?.krName.substring(0, 40)}...
+											</Typography>
+										</Tooltip>
+									) : (
 										<Typography variant='h4' className='kr-details'>
 											{kr?.krName}
 										</Typography>
-									</Tooltip>
+									)}
 								</Box>
 								<Box className='kr-item-col2'>
 									<OkrProgressBar
@@ -281,6 +383,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 									{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 										<OkrPopperMenu
+											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
 											kr={kr}
@@ -288,21 +391,22 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											t={t}
 											handleDeleteOkr={handleDeleteOkr}
 											KRType={'WithParent'}
+											alignmentMap={true}
 											handleAcceptDeclineClick={handleAcceptDeclineClick}
-											{...props}
 											currentUser={currentUser}
 											poperPlacement={'bottom-start'}
 											poperContainer={false}
 										/>
 									) : (
 										<OkrPopperMenu
+											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
 											kr={kr}
 											type={2}
 											t={t}
 											handleDeleteOkr={handleDeleteOkr}
-											{...props}
+											alignmentMap={true}
 											currentUser={currentUser}
 											poperPlacement={'bottom-start'}
 											poperContainer={false}
@@ -322,12 +426,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							t={t}
 							{...props}
 							isGoalAttributeUpdated={isGoalAttributeUpdated}
-							goalAttrDateError={goalAttrDateError}
 							setIsSaveDisabled={setIsSaveDisabled}
 							setGoalsAttribute={setGoalsAttribute}
 							goalsAttribute={goalsAttribute}
-							setGaolAttrDateError={setGaolAttrDateError}
 							loader={loader}
+							goalAttrDateError={goalAttrDateError}
+							setGaolAttrDateError={setGaolAttrDateError}
 						/>
 					)}
 				</Box>

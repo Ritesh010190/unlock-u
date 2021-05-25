@@ -4,7 +4,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { CreateKeyResult } from './KeyResult/CreateKeyResult';
+import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';

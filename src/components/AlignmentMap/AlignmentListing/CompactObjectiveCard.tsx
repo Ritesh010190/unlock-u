@@ -9,30 +9,40 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 export interface CompactObjectveCardProps {}
 
 const CompactObjectveCard: React.FC<any> = (props: any) => {
-	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer } = props;
+	const { t, currentUser, data, handleDeleteOkr } = props;
 	const okr = data.data;
 	return (
 		<React.Fragment>
 			<Box className='alignment-card compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						<IconButton className='connect-icon connect-icon-first'>
-							<IndividualSmallIcon />
-						</IconButton>
-						<IconButton className='connect-icon connect-icon-arrow'>
-							<RightArrowIcon />
-						</IconButton>
+						{okr?.isContributorExist === true && (
+							<IconButton className='connect-icon connect-icon-first'>
+								<IndividualSmallIcon />
+							</IconButton>
+						)}
+						{okr?.isSourceExist === true && (
+							<IconButton className='connect-icon connect-icon-arrow'>
+								<RightArrowIcon />
+							</IconButton>
+						)}
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={OKRFlag} />
+								<img src={OKRFlag} alt='Okr flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								<Tooltip title={okr?.name} arrow>
+								{okr?.name.length > 70 ? (
+									<Tooltip arrow title={okr?.name}>
+										<Typography variant='h4' className='cardTitle'>
+											{okr?.name.substring(0, 70)}...
+										</Typography>
+									</Tooltip>
+								) : (
 									<Typography variant='h4' className='cardTitle'>
 										{okr?.name}
 									</Typography>
-								</Tooltip>
+								)}
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

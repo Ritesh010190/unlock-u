@@ -32,7 +32,7 @@ export default class PeopleMap extends SampleBase {
 	}
 
 	componentDidMount() {
-		this.props.getPeopleData();
+		//this.props.getPeopleData();
 	}
 
 	onItemClick(args) {
@@ -180,7 +180,7 @@ export default class PeopleMap extends SampleBase {
 							dataSourceSettings={{
 								id: 'employeeUniqueId',
 								parentId: 'parent',
-								// dataSource: new DataManager(localBindData),
+								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(peopleData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
@@ -199,8 +199,8 @@ export default class PeopleMap extends SampleBase {
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
 								// enableAnimation: true,
 								type: 'ComplexHierarchicalTree',
-								// orientation: 'RightToLeft',
-								orientation: 'LeftToRight',
+								orientation: 'RightToLeft',
+								// orientation: 'LeftToRight',
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
 								arrangement: ChildArrangement.Linear,
@@ -253,12 +253,12 @@ function nodeDefaults(obj, diagram) {
 		shape: '',
 		fill: 'white',
 		fillOpacity: 0.1,
-		offset: { x: 0.5, y: 1.01 },
+		offset: { x: 0.49, y: 1.015 },
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.5, y: 1.01 };
+	obj.collapseIcon.offset = { x: 0.49, y: 1.015 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;
@@ -274,7 +274,8 @@ function nodeDefaults(obj, diagram) {
 	if (obj.data && obj.data.actionLevel === 0) {
 		obj.width = 120;
 		obj.height = 120;
-		// obj.offsetX = 120;
+		obj.expandIcon.offset = { x: 0.5, y: 1.05 };
+		obj.collapseIcon.offset = { x: 0.5, y: 1.05 };
 	}
 	obj.isExpanded = true;
 	return obj;

@@ -1,7 +1,7 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { debounce } from 'lodash';
-import { DurationCycleDetailProps } from './dataTypes';
-import { GoalAttributes } from './GoalAttributes';
+import { DurationCycleDetailProps } from '../../V2/Goals/dataTypes';
+import { GoalAttributes } from '../../V2/Goals/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import {
 	getCurrentQuarterAndYear,
@@ -13,8 +13,8 @@ import {
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
-import { CreateKeyResult } from './KeyResult/CreateKeyResult';
-import { CommonMessages } from './CommonMessages';
+import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
+import { CommonMessages } from '../../V2/Goals/CommonMessages';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;

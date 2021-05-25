@@ -15,28 +15,12 @@ import {
 import { Box, Button, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
-// import { IconButton, DirectionalHint } from "office-ui-fabric-react";
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-// import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData } from './diagram-data-2';
-// import FullCard from './FullCard';
-// import StandaloneCard from './StandaloneCard';
-import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { getQuarterStartEnd, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlignmentImage from '../../../images/alignment-bg.svg';
-import { useTranslation } from 'react-i18next';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 
 let diagramInstance;
-// let hSpacing;
-// let vSpacing;
-// let orien;
-// let typ;
 let template;
 export default class CompactViewOKRMap extends SampleBase {
 	constructor(props) {
@@ -136,17 +120,14 @@ export default class CompactViewOKRMap extends SampleBase {
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
 		} else {
 			alignmentData =
 				alignResult &&
-				alignResult.okrViewResponses.length > 0 &&
-				alignResult.okrViewResponses.map((item, i) => {
+				alignResult.length > 0 &&
+				alignResult.map((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
 						item.parent = '';

@@ -177,7 +177,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		checked: {},
 	}))(Switch);
 
-	const getActionableProgressBar = () => {
+	const getActionableAlignmentMapPB = () => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
@@ -318,12 +318,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.currentValue}%</Typography>
+						<Typography>{okr.score}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
-								value={okr.currentValue}
+								value={okr.currentValue || okr.krCurrentValue}
 								min={0}
 								max={100}
 								valueLabelDisplay='off'
@@ -344,6 +344,171 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							)}
+					</Fragment>
+				) : (
+					<></>
+				)}
+			</Paper>
+		);
+	};
+
+	const getActionableProgressBar = () => {
+		return (
+			<Paper>
+				<Typography variant='h5' className='popper-progress-title'>
+					Update Progress
+				</Typography>
+				{okr.metricId === 1 ? (
+					//=== Percentage
+					<Fragment>
+						<Box className='currency-updated-field'>
+							<TextField
+								placeholder={'0'}
+								value={progressValue}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								onChange={(e: any) => handleFieldChange(e.target.value)}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<PercentageIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='current-traget-value'>
+								<Typography>
+									{okr.startValue} to {okr.targetValue}
+								</Typography>
+							</Box>
+						</Box>
+
+						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+							<Box className='progress-save-loader'>
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							</Box>
+						)}
+					</Fragment>
+				) : okr.metricId === 2 ? (
+					//=== Currency
+					<Fragment>
+						<Box className='currency-updated-field'>
+							<TextField
+								placeholder={'0'}
+								value={progressValue}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								onChange={(e: any) => {
+									handleFieldChange(e.target.value);
+								}}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='current-traget-value'>
+								<Typography>
+									{okr.startValue} to {okr.targetValue}
+								</Typography>
+							</Box>
+						</Box>
+						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+							<Box className='progress-save-loader'>
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							</Box>
+						)}
+					</Fragment>
+				) : okr.metricId === 3 ? (
+					//=== Numbers
+					<Fragment>
+						<Box className='currency-updated-field'>
+							<TextField
+								placeholder={'0'}
+								value={progressValue}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								onChange={(e: any) => handleFieldChange(e.target.value)}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<NumbersIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='current-traget-value'>
+								<Typography>
+									{okr.startValue} to {okr.targetValue}
+								</Typography>
+							</Box>
+						</Box>
+						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+							<Box className='progress-save-loader'>
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							</Box>
+						)}
+					</Fragment>
+				) : okr.metricId === 4 ? (
+					//=== Boolean
+					<Box className='boolean-popover-bar'>
+						<Typography component='div' className='boolean-matric'>
+							<Grid component='label' container alignItems='center' spacing={1}>
+								<Grid item>Not achieved</Grid>
+								<Grid item>
+									<AntSwitch checked={progressValue ? true : false} onChange={handleSwitchChange} />
+								</Grid>
+								<Grid item>Achieved</Grid>
+							</Grid>
+						</Typography>
+						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+							<Box className='progress-save-loader'>
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							</Box>
+						)}
+					</Box>
+				) : okr.metricId === 5 ? (
+					//=== No Unit
+					<Fragment>
+						<Typography>{okr.score}%</Typography>
+						<Box className='no-unit-progress'>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.currentValue}
+								min={0}
+								max={100}
+								valueLabelDisplay='off'
+								marks={false}
+								step={10}
+								onChangeCommitted={handleSliderChange}
+							/>
+						</Box>
+
+						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+							<Box className='progress-save-loader'>
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							</Box>
+						)}
 					</Fragment>
 				) : (
 					<></>
@@ -720,7 +885,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
-								<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+								<ClickAwayListener onClickAway={handleClose}>{getActionableAlignmentMapPB()}</ClickAwayListener>
 							</Grow>
 						)}
 					</Popper>

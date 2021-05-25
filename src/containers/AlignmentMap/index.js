@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-import { getAlignmentList, resetAlignment, getPeopleMapList } from '../../action/alignment';
+import { getAlignmentList, resetAlignment, getPeopleMapList, fetchTeamsAlignmentMap } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
@@ -16,7 +16,16 @@ import {
 	getKrDetail,
 	getOkrDetail,
 	updateKrProgressValue,
+	getUserTeamsData,
+	updateGoalAttributes,
+	updateNudgeTeams,
+	resetOkr,
+	addUpdateObjective,
+	updateGoalAndKrName,
+	getKrContributors,
+	updateKrAttributes,
 } from '../../action/myGoal';
+import { fetchFeedback } from '../../action/feedback';
 import {
 	requestOneToOnePersonalFeedback,
 	askDetailsPersonalFeedback,
@@ -39,8 +48,10 @@ const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
 		alignResult: state.alignReducer.alignResult,
-		peopleResult: state.peopleReducer.peopleViewResult,
-		peopleStatus: state.peopleReducer.peopleViewStatus,
+		teamStatus: state.alignReducer.teamStatus,
+		teamResult: state.alignReducer.teamResult,
+		peopleResult: state.alignReducer.peopleResult,
+		peopleStatus: state.alignReducer.peopleStatus,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
@@ -92,6 +103,17 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrDetail,
 			getUserById,
 			updateKrProgressValue,
+			fetchFeedback,
+			fetchTeamsAlignmentMap,
+			getUserTeamsData,
+			updateGoalAttributes,
+			updateNudgeTeams,
+			resetOkr,
+
+			addUpdateObjective, // V2 API for add edit objective
+			updateGoalAndKrName,
+			getKrContributors,
+			updateKrAttributes,
 		},
 		dispatch
 	);
