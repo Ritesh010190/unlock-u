@@ -5,6 +5,9 @@
 	position: -webkit-sticky;
 	position: sticky;
 	top: 9.78em;
+	.okr-tabpanel-card{
+		max-width: 500px;
+	}
 }
 .tabpanel-inner{
 	padding:1.25em 0 0 0;
@@ -93,8 +96,8 @@
 			padding: 0.375em 0.625em;
 			@include flex;
 			align-items: center;
-			background: #fff1f0;
-			border: 1px solid #fda4a0;
+			background: $color16;
+			border: 1px solid $color15;
 			color: $backgroundColor6;
 			@include border-radius(3px);
 			.MuiTypography-body2 {
@@ -170,7 +173,6 @@
 	.main-wrapper{
 		padding-bottom: 0px;
 		max-width: 100%;
-		//min-height: 0;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
@@ -213,22 +215,15 @@
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
 				@include transform(translate(-20px , 0px));
-			}	
-			#diagram_diagramPorts_svg{
-				rect{
-				//	@include transform(translate(2px , 9px));
-				}
 			}
 		}
 	}
 	
 	.diagram-control-pane{
 		margin:0 0px;
-
 		.control-panel{
 			padding: 0 3%;
 			#toolbar_diagram{
-				//overflow: hidden!important;
 				right:4.5%;
 	            position: fixed;
 	            top: 10.80em;
@@ -390,7 +385,8 @@
 			   opacity: 0;
 			}
 		 }
-		 [id*="_icon_content_rect_groupElement"],[id*="_icon_content_groupElement"]{
+		 [id*="_icon_content_rect_groupElement"],
+		 [id*="_icon_content_groupElement"]{
 			rect{
 				rx: 50px !important;
 				ry: 50px !important;
@@ -432,7 +428,7 @@
 				content: '';
 				width: 0.3125em;
 				height: 0.3125em;
-				background: #A1ABB9;
+				background: $color2;
 				border-radius: 50%;
 				margin-left: 0.5625em;
 				margin-top: -0.15625em;
@@ -494,10 +490,6 @@
 			}
 			.cardTitle{
 				overflow: hidden;
-				//text-overflow: ellipsis;
-				//display: -webkit-box;
-				//-webkit-line-clamp: 2;
-				//-webkit-box-orient: vertical;
 			}
 		}
 		.kebab-icon{
@@ -612,10 +604,6 @@
 				padding-right: 1.25em;
 				.kr-details {
 					overflow: hidden;
-					//text-overflow: ellipsis;
-					//display: -webkit-box;
-					//-webkit-line-clamp: 1;
-					//-webkit-box-orient: vertical;
 					padding-left: 0.4375em;
 					font-weight: normal;
 				}
@@ -1124,7 +1112,6 @@
 		max-height: 350px;
 	    overflow-y: auto;
 		@include custom-scrollbar;
-		//min-height: 360px;
 	}
 	ul.alignment-okr-list{
 		padding: 0px 0;
@@ -1154,10 +1141,6 @@
 							width:100%;
 							.MuiTypography-h4{	
 								overflow: hidden;
-								//text-overflow: ellipsis;
-								//display: -webkit-box;
-								//-webkit-line-clamp: 2;
-								//-webkit-box-orient: vertical;	
 								white-space: normal;	
 								font-size: $textSize3;	
 								line-height: 1.42em;
@@ -1293,23 +1276,15 @@
 }
 .alignment-teams-card{
 	max-width: 31.25em;
-	border: 1px solid $backgroundColor13;
-	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $color3Light4);
-	background-color: $backgroundColor1;
-	position: relative;
 	min-width: 31.25em;
-	padding:1.125em 1.125em 0.5em;
-	min-height: 172px;
-	justify-content: space-between;
-	@include flex;
-	flex-direction: column;
+	@include border-radius(0.375em);
+	margin-top: 0px;
+	border: 1px solid $backgroundColor13;
 	&:hover{	
 	   @include box-shadow(0px 10px 30px $color3Light3);
 		
 	}
-	.MuiIconButton-root{
-		
+	.MuiIconButton-root{		
 		&.connect-icon {
 			&.connect-icon-first.connect-icon-arrow{
 				right: auto;
@@ -1317,138 +1292,41 @@
 				svg{
 					transform: rotate(180deg);
 				}
-			}
-			
+			}			
 			svg {
 				width:11px;
 			}
 		}
 	}
-	.teams-card-top {
-		@include flex;
-		justify-content: space-between;
-		.teams-info-details {
-			@include flex;
-		}
-		.MuiAvatar-colorDefault {
-			font-weight: $fontWeightMed;
-		}
-		.team-info-text {
-			margin-left: 0.75em;
-			a {
-				color: $color1;
-				text-decoration: underline;
+	.okr-tabpanel-card-top {
+		padding-bottom: 18px;		
+		.okr-tabpanel-card-actions {
+			.kebab-icon{
+				margin-top: -6px;
+				margin-right: -13px;
 			}
 		}
-		.teams-card-actions {
-			margin-top: -0.0625em;
-			margin-right: -0.75em;
-		}
-		}
+	}
 	
-	.teams-card-bottom{
-		.team-progress-text {
-			@include flex;
-			justify-content: space-between;
-			align-items: center;
-			padding: 0 0.4375em 0 0.125em;
-			.MuiTypography-body2 {
-				font-weight: $fontWeightBold;
-				&.progress-not-started {
-					color: $backgroundColor6;
-				}
-				&.progress-started {
-					color: $color1;
-					@include flex;
-					align-items: center;
-					svg{
-						margin-right: 2px;
-					}
-				}
-			}
-		}
-		.team-progress-bar {
-			button {
-				padding: 0;
-				border: none;
-				background: transparent;
-				width: 100%;
-				text-align: left;
-			}
-			.MuiSlider-root {
-				padding: 0;
-				height: 15px;
-				display: block;
-				.MuiSlider-rail {
-					height: 15px;
-					opacity: 1;
-					background: $color5;
-					@include border-radius(15px);
-				}
-				.MuiSlider-track {
-					height: 15px;
-					@include border-radius(15px);
-				}
-				.Mui-disabled {
-					display: none;
-				}
-				.MuiSlider-thumb {
-					width: 14px;
-					height: 14px;
-					margin-top: -7px;
-					margin-left: -5px;
-					top: 50%;
-					background: $backgroundColor1;
-					border: 1px solid $color2;
-					opacity: 0.5;
-				}
-				&.grey {
-					.MuiSlider-track {
-						background-color: #bdbdbd;
-					}
-				}
-				&.green {
-					.MuiSlider-track {
-						background-color: #60a917;
-					}
-				}
-				&.yellow {
-					.MuiSlider-track {
-						background-color: #ff9401;
-					}
-				}
-				&.red {
-					.MuiSlider-track {
-						background-color: #ff0000;
-					}
-				}
-			}
-		}
-		.team-okr-count{
-			@include flex;			
-			justify-content:space-between;
-			align-items: center;
-			padding-top: 0.625em;
-			.MuiTypography-body2 {
-				font-weight: $fontWeightBold;
-				
-			}
-			.team-contributor-count{
-				@include flex;		
-				align-items: center;
-				
+	.okr-tabpanel-card-bottom{
+		padding-top: 7px;
+		padding-bottom: 8px;	
+		.tabpanel-okr-counts{
+			padding-top: 8px;		
+			.user-count-txt{				
 				svg{
 					margin-right: 0.4375em;
-					max-width: 1em;
+					width: 1em;
 				}
 			}
 		}
 		
 	}
 	&.alignment-teams-compact-card{
-		min-height: 116px;
-		.teams-card-top{
-			.teams-card-actions{
+		min-height: 118px;
+		.okr-tabpanel-card-top{
+			padding-bottom: 0;
+			.okr-tabpanel-card-actions{
 				 @include flex;
 				 align-items: flex-start;
 				 .progressChart{
@@ -1456,19 +1334,17 @@
 				 }
 			}
 		}
-		.teams-card-bottom{		
-			.team-okr-count{
-				padding-top: 0;					
-		    	margin-top: -1.5625em;
-			}
-			.team-progress-text{
+		.okr-tabpanel-card-bottom{
+			padding-top: 0;		
+			
+			.user-progress-text{
 				margin-top: -1.5625em;
+				height: auto;
 			}
 		}
 	}
 	&.alignment-teams-ultracompact-card{
 		min-height: 4.125em;
-		padding: 1.125em 1.25em;
 		min-width: 25.25em;
 		max-width: 25.25em;
 		.MuiIconButton-root{
@@ -1476,20 +1352,22 @@
 				top:0.5em;
 			}
 		}
-		.teams-card-top{
+		.okr-tabpanel-card-top{
+			padding-top: 17px;
+			padding-bottom: 17px;
 			.MuiAvatar-colorDefault{
 				width:30px;
 				height: 30px;
 			}
-			.teams-info-details{
+			.user-info-details{
 				align-items: center
 			}
-			.teams-card-actions{
+			.okr-tabpanel-card-actions{
 				 @include flex;
 				 align-items: center;
 				 margin: 0;		
 				 .kebab-icon{
-                    margin: 0 -0.6875em 0 0.9375em;
+                    margin:1px -13px 0 0.9375em;
 				 }		 
 			}
 			.progressText{

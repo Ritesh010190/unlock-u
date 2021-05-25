@@ -28,8 +28,8 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-teams-card'>
-				<Box className='teams-card-top'>
+			<Box className='okr-tabpanel-card alignment-teams-card'>
+				<Box className='okr-tabpanel-card-top'>
 					{teamOkr?.isSourceExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow connect-icon-first '>
 							<RightArrowIcon />
@@ -40,7 +40,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					<Box className='teams-info-details'>
+					<Box className='user-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}
 							style={{
@@ -50,7 +50,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						>
 							{getUserName({ firstName: '', lastName: '', fullName: teamOkr?.teamName })}
 						</Avatar>
-						<Box className='team-info-text'>
+						<Box className='user-info-text'>
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
 							<Typography variant='body2'>
 								{`Leader - `}
@@ -63,7 +63,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-					<Box className='teams-card-actions'>
+					<Box className='okr-tabpanel-card-actions'>
 						<TeamsPopperMenu
 							team={teamOkr}
 							t={t}
@@ -75,8 +75,8 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='teams-card-bottom'>
-					<Box className='team-progress-text'>
+				<Box className='okr-tabpanel-card-bottom'>
+					<Box className='user-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
 								{teamOkr?.teamScore || 0}% Progress in last 7 Days
@@ -92,7 +92,7 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 
 						<Typography variant='h2'>{teamOkr?.teamScore}%</Typography>
 					</Box>
-					<Box className='team-progress-bar'>
+					<Box className='user-progress-bar'>
 						<Slider
 							className={`linear-slider ${getCardColor(teamOkr?.progressCode)}`}
 							value={teamOkr?.teamScore}
@@ -102,18 +102,14 @@ const TeamOkrRelaxedCard: React.FC<TeamOkrRelaxedCardProps> = (props: any) => {
 							disabled
 						/>
 					</Box>
-					<Box className='team-okr-count'>
-						<List className='card-key-result'>
-							<ListItem>
-								<Typography variant='body2'>{teamOkr?.objectiveCount} Objectives</Typography>
-							</ListItem>
-							<ListItem>
-								<Typography variant='body2'>{teamOkr?.keyResultCount} Key Results</Typography>
-							</ListItem>
-						</List>
-						<Box className='team-contributor-count'>
+					<Box className='tabpanel-okr-counts'>
+						<Box className='okr-counts-text'>
+							<Typography variant='body2'>{`${teamOkr?.objectiveCount || 0} Objective(s)`}</Typography>
+							<Typography variant='body2'>{`${teamOkr?.keyResultCount || 0} Key Result(s)`}</Typography>
+						</Box>
+						<Box className='user-count-txt'>
 							<ProfileIcon />
-							<Typography variant='body2'>{teamOkr?.memberCount}</Typography>
+							<Typography variant='body2'>{teamOkr?.memberCount || 0}</Typography>
 						</Box>
 					</Box>
 				</Box>
