@@ -117,6 +117,7 @@ export default class RelaxedMap extends SampleBase {
 				isGoalCreated={this.props.isGoalCreated}
 				keyDetailObject={this.props.keyDetailObject}
 				goalDetailObject={this.props.goalDetailObject}
+				getAlignmentData={this.props.getAlignmentData}
 				// showApiMsgs={showApiMsgs}
 				// isTabChanged={isTabChanged}
 				// setIsTabChanged={setIsTabChanged}
