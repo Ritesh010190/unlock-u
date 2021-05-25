@@ -223,7 +223,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
-		debugger
+		debugger;
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {

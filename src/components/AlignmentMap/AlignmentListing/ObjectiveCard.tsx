@@ -18,10 +18,10 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
-	console.log(props)
+	console.log(props);
 	const {
 		t,
 		currentUser,
@@ -37,7 +37,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		setGoalDetail,
 		fetchOkr,
 		// keyData,
-		listOkrResult
+		listOkrResult,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -64,7 +64,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 
-	const [keyData, setKeyData] = useState<any>({})
+	const [keyData, setKeyData] = useState<any>({});
 
 	const handleKRClick = async (e: any, krObj: any, okrObj: any) => {
 		e.preventDefault();
@@ -76,17 +76,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		// setGoalsAttribute(okrDtl.data.entity);
 		// setOpenObjectAttribute(true);
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		let currentORK = okrs.myGoalOkrResponses.filter(
-			(item: any) => item.goalObjectiveId === okrObj.objectiveId
-		);
+		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
 		let obj = {
 			kr: getKR[0],
 			okr: currentORK[0],
 			actionType: 'editKR',
 			goalDetail: {},
-			showAttributeDrawer: true
-		}
+			showAttributeDrawer: true,
+		};
 		setKeyRes(true);
 		setKeyAttribute(getKR[0]);
 		// setKeyData(getKR[0]);
@@ -182,9 +180,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		// }
 	};
 
-
 	const handleDrawerClose = async (_event: any, type: String) => {
-		debugger
+		debugger;
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
 		if (type === 'save') {
@@ -277,7 +274,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			? false
 			: true;
 	};
-
 
 	// useEffect(() => {
 	// 	if (okr && listOkrResult && listOkrResult.myGoalOkrResponses) {
@@ -426,11 +422,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const handleKebabClick = (kr: any, type: any) => {
 		// let krDlt = okr.filter((item:any ) => item.goalObjectiveId)
 		if (type === 2) {
-			setKeyData(okr)
+			setKeyData(okr);
 		} else if (type === 4) {
-			setKeyData(kr)
+			setKeyData(kr);
 		}
-	}
+	};
 
 	useEffect(() => {
 		setGoalsAttribute(okr);
@@ -447,8 +443,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-				? true
-				: true;
+			? true
+			: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -489,7 +485,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		setGoalsAttribute(okrDtl.data.entity);
 		setOpenObjectAttribute(true);
 	};
-
 
 	return (
 		<React.Fragment>
@@ -565,10 +560,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-											(items: any) =>
-												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-												items.userType !== 'Owner'
-										)
+												(items: any) =>
+													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+													items.userType !== 'Owner'
+										  )
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -633,7 +628,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => { }}
+										showEditLoader={() => {}}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
