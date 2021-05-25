@@ -69,7 +69,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
-		console.log('-alignmentFilterData-', alignmentFilterData);
 		getAlignmentData();
 	}, [alignmentFilterData]);
 

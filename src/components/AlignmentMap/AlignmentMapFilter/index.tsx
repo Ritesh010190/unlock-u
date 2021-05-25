@@ -29,10 +29,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const [filterApplied, setfilterApplied] = useState<boolean>(false);
 	const [filterObjs, setFilterObjs] = useState<any>([]);
 
-	useEffect(() => {
-		console.log(openFilter);
-	}, [openFilter]);
-
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
@@ -41,7 +37,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
 		setOpenFilter(false);
-		console.log(filterObjs);
 	};
 
 	const handleFilterChanged = (e: any, obj: any, index: number) => {

@@ -70,7 +70,6 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 				...INITIAL_STATE,
 			};
 		case actionTypes.ADD_ALIGNMENT_FILTER:
-			console.log('action', action);
 			return {
 				...state,
 				alignmentFilterData: action.filter,
