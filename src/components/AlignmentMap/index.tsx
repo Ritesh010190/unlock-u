@@ -28,7 +28,6 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		props.getOkrMasterData();
 		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
-			// getAlignmentData();
 			fetchOkr();
 		} else {
 			enqueueSnackbar(t('orgCycleInvalid'), {
@@ -52,20 +51,6 @@ export const AlignmentMap: React.FC<any> = (props) => {
 			props.getDashboardDetail(data);
 		}
 	};
-
-	/* const getAlignmentData = () => {
-		if (cycleId !== 0) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
-			getAlignmentList(data);
-		}
-	}; */
 
 	return (
 		<Fragment>
