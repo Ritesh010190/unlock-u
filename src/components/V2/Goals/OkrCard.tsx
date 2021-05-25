@@ -426,7 +426,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					<Box></Box>
 				)
 			) : (
-				<Box className='okr-card-main'>
+				<Box hidden className='okr-card-main'>
 					{teamDetails && teamDetails?.length > 0 ? (
 						teamDetails.map((team: any) => (
 							<Box
