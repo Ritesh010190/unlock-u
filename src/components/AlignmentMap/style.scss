@@ -5,6 +5,9 @@
 	position: -webkit-sticky;
 	position: sticky;
 	top: 9.78em;
+	.okr-tabpanel-card{
+		max-width: 500px;
+	}
 }
 .tabpanel-inner{
 	padding:1.25em 0 0 0;
