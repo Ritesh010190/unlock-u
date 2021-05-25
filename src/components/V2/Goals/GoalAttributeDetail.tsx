@@ -224,7 +224,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				element.scrollIntoView();
 			}
 		}, 200);
-		let tId = goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
+		let tId =
+			goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
 		const apiRes = await props.getLinkObjectiveData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setLinkObjectiveData(apiRes.data.entity.teamEmployees);
