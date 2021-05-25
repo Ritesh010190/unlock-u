@@ -26,6 +26,9 @@
     &.secondary-tab-team{
 		align-items: center;
 		justify-content: space-between;
+		.alignment-map-filter{
+			margin-left: 0;
+		}
 	}
 	.secondary-filters {
 		@include flex;

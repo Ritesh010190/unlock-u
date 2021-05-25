@@ -3,6 +3,7 @@
     @include flex;
     align-items: center;
     margin-left: 1.25em;
+    flex: 1;
     .filter-chip {
         ul {          
             li {
