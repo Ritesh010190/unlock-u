@@ -34,6 +34,7 @@ import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
+import { DirectReportCard } from '../DirectReportCard';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1927,6 +1928,9 @@ export const OkrListing: React.FC<any> = (props) => {
 						saveActionType={saveActionType}
 						setSaveActionType={setSaveActionType}
 					/>
+				</OkrTabPanel>
+				<OkrTabPanel value={tabValue} index={2}>
+					<DirectReportCard />
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (

@@ -26,6 +26,7 @@ import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
+import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -685,6 +686,29 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					</AlignmentMapTabPanel>
 					<AlignmentMapTabPanel value={tabValue} index={1}>
 						<AlignmentMapTeamsSecondaryTabs
+							{...props}
+							tabValue={tabValue}
+							handleTabChange={handleTabChange}
+							setTabFilter={setTabFilter}
+							tabFilter={tabFilter}
+							setTabButtonFilter={setTabButtonFilter}
+							tabButtonFilter={tabButtonFilter}
+						/>
+						{
+							<AlignmentListing
+								{...props}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={handleDeleteOkr}
+								setOpenDrawer={setOpenDrawer}
+								setModalProps={setModalProps}
+								getAlignmentData={getAlignmentData}
+								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+							/>
+						}
+					</AlignmentMapTabPanel>
+					<AlignmentMapTabPanel value={tabValue} index={2}>
+						<AlignmentMapDirectReportsSecondaryTabs
 							{...props}
 							tabValue={tabValue}
 							handleTabChange={handleTabChange}
