@@ -7,7 +7,7 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getMonthDate } from '../../../config/utils';
+import { getCurrentUserDetails, getMonthDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -16,10 +16,12 @@ import { GoalAttributes } from './GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
+	console.log(props)
 	const {
 		t,
 		currentUser,
@@ -34,15 +36,20 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
-		listOkrResult,
+		// keyData,
+		listOkrResult
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
+	const [showKr, setShowKr] = useState(false);
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
@@ -54,39 +61,223 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 
-	const handleKRClick = (e: any, krObj: any, okrObj: any) => {
+	const year = getLocalStorageItem('currentYear');
+	const [krLoader, setKrLoader] = useState<Boolean>(false);
+
+	const [keyData, setKeyData] = useState<any>({})
+
+	const handleKRClick = async (e: any, krObj: any, okrObj: any) => {
 		e.preventDefault();
-		let currentORK = listOkrResult.myGoalOkrResponses.filter(
+		// const okrDtl = await props.getOkrDetail(okr.objectiveId);
+		// const krDtl = await props.getKrDetail(krObj.krId);
+		// console.log('okrDtl', okrDtl.data, okr);
+		// console.log('krDtl', krDtl.entity);
+
+		// setGoalsAttribute(okrDtl.data.entity);
+		// setOpenObjectAttribute(true);
+		let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		let currentORK = okrs.myGoalOkrResponses.filter(
 			(item: any) => item.goalObjectiveId === okrObj.objectiveId
 		);
 		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
 		let obj = {
-			okr: currentORK[0],
 			kr: getKR[0],
+			okr: currentORK[0],
 			actionType: 'editKR',
 			goalDetail: {},
-		};
-
-		// setGoalDetail({
-		// 	...goalDetail,
-		// 	kr: getKR[0],
-		// 	okr: currentORK[0],
-		// 	actionType: 'editKR',
-		// 	goalDetail: {}
-		// });
-
-		setGoalDetail((prev: any) => ({
-			...prev,
-		}));
+			showAttributeDrawer: true
+		}
 		setKeyRes(true);
 		setKeyAttribute(getKR[0]);
-		console.log('RESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS', keyRes);
+		// setKeyData(getKR[0]);
+		setdataUpdated(obj);
+		// setGoalDetail(obj);
+		// setGoalDetail((prevState: any) => {
+		// 	return ({
+		// 		...prevState,
+		// 		kr: getKR[0],
+		// 		okr: currentORK[0],
+		// 		// actionType: 'editKR',
+		// 		// goalDetail: {}
+		// 	})
+		// });
+
+		// setGoalDetail((prev: any) => ({
+		// 	...prev,
+		// }));
+		// console.log('RESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS', keyRes);
 	};
 
-	useEffect(() => {
-		// setGoalDetail(dataUpdated)
-		console.log(goalDetail);
-	}, [keyRes]);
+	const validateAddKRForm = (formData: any) => {
+		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
+		if (formData.keyDescription === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyDescription',
+			});
+			return false;
+		} else if (formData.keyDescription.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyDescription',
+			});
+			return false;
+		}
+		return true;
+	};
+
+	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
+		debugger;
+		const { myGoalsDetails } = objectiveDetail;
+		let updatedDetail = [];
+		if (isKeyData) {
+			updatedDetail = myGoalsDetails.map((element: any) => {
+				if (element.id === item.id) {
+					element.startDate = keyAttribute.startDate ? keyAttribute.startDate : element.startDate;
+					element.dueDate = keyAttribute.dueDate ? keyAttribute.dueDate : element.dueDate;
+					element.startValue = keyAttribute.startValue ? keyAttribute.startValue : element.startValue;
+					element.targetValue = keyAttribute.targetValue ? keyAttribute.targetValue : element.targetValue;
+					element.metricId = keyAttribute.metricId ? keyAttribute.metricId : element.metricId;
+					element.currencyId = keyAttribute.currencyId ? keyAttribute.currencyId : element.currencyId;
+					element.showCurrentTarget = keyAttribute.showCurrentTarget
+						? keyAttribute.showCurrentTarget
+						: element.showCurrentTarget;
+					element.metricName = keyAttribute.metricName ? keyAttribute.metricName : element.metricName;
+					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
+					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
+					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
+					element.isNewKey = false;
+				}
+				return element;
+			});
+		} else {
+			updatedDetail = myGoalsDetails.map((element: any) => {
+				if (element.id === item.id) {
+					if (key === 'keyDescription' || key === 'dueDate') {
+						element.isTyped = true;
+						element.isNewKey = false;
+					}
+					element[key] = value;
+				} else {
+					element.isTyped = false;
+				}
+				return element;
+			});
+		}
+
+		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+		// if (key === 'keyDescription' || key === 'dueDate') {
+		// 	getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+		// }
+	};
+
+
+	const handleDrawerClose = async (_event: any, type: String) => {
+		debugger
+		setKRAttrDateError(defaultKRDateError);
+		setIsUpdated(false);
+		if (type === 'save') {
+			setSnackbarProps({});
+			const datesDifferenceInDays = moment(
+				new Date(keyAttribute.startDate ? keyAttribute.startDate : keyData?.startDate || new Date())
+			).isAfter(new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date()), 'days');
+			if (Boolean(datesDifferenceInDays)) {
+				setIsUpdated(true);
+				setKRAttrDateError({
+					error: t('startDateDueDateError'),
+					helperText: t('startDateEndDateError'),
+					type: 'Date',
+				});
+				setShowKr(false);
+			} else {
+				const { showAttributeDrawer, actionType } = dataUpdated || {};
+				if (showAttributeDrawer && actionType === 'editKR') {
+					const data = { ...keyAttribute, year };
+					if (validateAddKRForm(data)) {
+						setKrLoader(true);
+						const response = await props.updateKrAttributes(data);
+						if (response && response.data && response.data.status === 200) {
+							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							setKrLoader(false);
+							setGoalDetail({});
+							setdataUpdated({});
+							setShowKr(false);
+							props.fetchOkr();
+						} else {
+							setSnackbarProps({
+								show: true,
+								message: t('someErrorOccurred'),
+								variant: 'error',
+							});
+							setKrLoader(false);
+						}
+						setKRAttrDateError(defaultKRDateError);
+						setOpenDrawer(false);
+						setKeyAttribute({});
+					}
+				} else {
+					if (validateAddKRForm(keyAttribute)) {
+						if (showAttributeDrawer && actionType === 'addNewKr') {
+							setGoalDetail({ ...goalDetail, kr: { ...goalDetail.kr, ...keyAttribute }, saved: true });
+							setKRAttrDateError(defaultKRDateError);
+							setOpenDrawer(false);
+							setKeyAttribute({});
+							setShowKr(false);
+						} else {
+							updateFormDetail(keyData, '', '', true, keyAttribute);
+							setKRAttrDateError(defaultKRDateError);
+							setOpenDrawer(false);
+							setKeyAttribute({});
+							setShowKr(false);
+						}
+					}
+				}
+			}
+		} else if (type === 'close') {
+			if (!isKRAttributeUpdated()) {
+				setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' });
+			} else {
+				setOpenDrawer(false);
+				setShowKr(false);
+				setGoalDetail({});
+			}
+		}
+	};
+
+	const isKRAttributeUpdated = () => {
+		if ((goalDetail && goalDetail.actionType === 'editKR') || goalDetail.actionType === 'addNewKr') {
+			const keyDetails = goalDetail?.okr.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
+			return checkFormValues(keyDetails);
+		} else {
+			return checkFormValues(keyData);
+		}
+	};
+
+	const checkFormValues = (keyData: any) => {
+		return (keyAttribute.startDate && !getDifferenceBetweenDates(keyData.startDate, keyAttribute.startDate)) ||
+			(keyAttribute.dueDate && !getDifferenceBetweenDates(keyAttribute.dueDate, keyData.dueDate)) ||
+			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
+			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
+			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
+			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
+			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
+			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
+			? false
+			: true;
+	};
+
 
 	// useEffect(() => {
 	// 	if (okr && listOkrResult && listOkrResult.myGoalOkrResponses) {
@@ -232,6 +423,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		return true;
 	};
 
+	const handleKebabClick = (kr: any, type: any) => {
+		// let krDlt = okr.filter((item:any ) => item.goalObjectiveId)
+		if (type === 2) {
+			setKeyData(okr)
+		} else if (type === 4) {
+			setKeyData(kr)
+		}
+	}
+
 	useEffect(() => {
 		setGoalsAttribute(okr);
 	}, []);
@@ -247,8 +447,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-			? true
-			: true;
+				? true
+				: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -289,6 +489,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		setGoalsAttribute(okrDtl.data.entity);
 		setOpenObjectAttribute(true);
 	};
+
 
 	return (
 		<React.Fragment>
@@ -364,10 +565,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
+											(items: any) =>
+												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+												items.userType !== 'Owner'
+										)
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -432,7 +633,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => {}}
+										showEditLoader={() => { }}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
@@ -474,8 +675,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											setKeyRes={setKeyRes}
 											dataUpdated={dataUpdated}
 											setdataUpdated={setdataUpdated}
-											goalDetail={goalDetail}
-											setGoalDetail={setGoalDetail}
+											goalDetail={dataUpdated}
+											setGoalDetail={setdataUpdated}
+											handleDrawerClose={handleDrawerClose}
+											keyData={dataUpdated.kr}
+											handleKebabClick={handleKebabClick}
 										/>
 									)}
 								</Box>
@@ -495,7 +699,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setIsSaveDisabled={setIsSaveDisabled}
 							setGoalsAttribute={setGoalsAttribute}
 							goalsAttribute={goalsAttribute}
-							loader={loader}
+							loader={krLoader}
 							goalAttrDateError={goalAttrDateError}
 							setGaolAttrDateError={setGaolAttrDateError}
 						/>

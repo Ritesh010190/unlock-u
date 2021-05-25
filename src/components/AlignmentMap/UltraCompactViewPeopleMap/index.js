@@ -249,12 +249,12 @@ function nodeDefaults(obj, diagram) {
 		shape: '',
 		fill: 'white',
 		fillOpacity: 0.1,
-		offset: { x: 0.5, y: 1.01 },
+		offset: { x: 0.5, y: 1.018 },
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.5, y: 1.01 };
+	obj.collapseIcon.offset = { x: 0.5, y: 1.018 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;
@@ -271,6 +271,8 @@ function nodeDefaults(obj, diagram) {
 		obj.width = 120;
 		obj.height = 120;
 		// obj.offsetX = 120;
+		obj.expandIcon.offset = { x: 0.5, y: 1.05 };
+		obj.collapseIcon.offset = { x: 0.5, y: 1.05 };
 	}
 	obj.isExpanded = true;
 	return obj;

@@ -1,27 +1,35 @@
 import React, { useState, Fragment, useEffect, useRef } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import '../../../styles/globalComponents.scss';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { AlignmentMapSecondaryTabs } from './AlignmentMapSecondaryTabs';
 import { AlignmentListing } from '../AlignmentListing';
 import AlertDialog from '../../Common/Dialog';
-import { getUserDetails, isCurrentCycle } from '../../../config/utils';
+import {
+	createUUID,
+	formatDate,
+	getCurrentUserDetails,
+	getEndDateForEveryMonthForQuarter,
+	getUserDetails,
+} from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
-import { GoalsActionItem } from '../../V2/PageHeader/GoalsActionItem';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { getAlignmentData, deleteContributor, acceptKr, isLocked } = props;
+	const { getAlignmentData, deleteContributor, acceptKr, fetchOkr } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<String>('relaxed');
@@ -35,9 +43,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
-	const currentUser = getLocalStorageItem('currentUser')
-		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
-		: null;
+	const currentUser = getCurrentUserDetails();
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -91,6 +97,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
+		setIsTabChanged(true);
 	};
 	const scrollListHeader = (e: any) => {
 		let listobjelement = document.getElementById('secondary-tab');
@@ -320,7 +327,72 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 	};
 
-	/** Start method for Add to Objective */
+	/**
+	 * Start method for Add to Objective
+	 **/
+	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
+	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const { employeeId }: any = getUserDetails();
+	const [saveActionType, setSaveActionType] = useState<any>(null);
+	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
+	const keyDetailObject = {
+		id: createUUID(),
+		goalKeyId: Enums.ZERO,
+		keyDescription: '',
+		keyNotes: '',
+		score: Enums.ZERO,
+		startDate: formatDate(new Date()),
+		dueDate: formatDate(currentCycleEndDate),
+		importedType: Enums.ZERO,
+		importedId: Enums.ZERO,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		contributors: [],
+		metricId: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		startValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		assignmentTypeId: Enums.TWO,
+		krStatusId: Enums.TWO,
+		goalStatusId: Enums.TWO,
+		isNewKey: true,
+		owner: userDetail?.employeeId || Enums.ZERO,
+	};
+	const goalDetailObject = {
+		goalObjectiveId: Enums.ZERO,
+		employeeId,
+		year,
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: currentCycleId,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(currentCycleEndDate),
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		sequence: Enums.ZERO,
+		goalStatusId: Enums.TWO,
+		goalTypeId: Enums.TWO,
+		myGoalsDetails: [],
+		showCurrentTarget: false,
+		metricName: '',
+		owner: userDetail?.employeeId || Enums.ZERO,
+		teamOkrRequests: [],
+	};
+
+	// based on save action type calling okrTeamDetails api
+	const addObjectiveCallback = (type: any) => {
+		setSaveActionType(type);
+	};
 	const handleCloseModal = async (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
@@ -333,8 +405,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-
-	/* */
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
 		if (year !== currentYear) {
 			window.location.reload();
@@ -346,15 +416,131 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 	};
 
-	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
-	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
-	const [goalDetail, setGoalDetail] = useState<any>({
-		actionType: '',
-		goalDetail: {},
-		okr: {},
-		showAttributeDrawer: true,
-	});
+	const setDefaultData = (data: any, masterData: any, type: number) => {
+		const { goalTypes, goalStatus } = props.okrMasterData;
+		if (data.goalTypeId === Enums.ZERO) {
+			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+			data.goalTypeId = goalTypeId;
+		}
+		if (data.goalStatusId === Enums.ZERO) {
+			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
+			data.goalStatusId = goalStatusId;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = goalStatusId || item.goalStatusId;
+					return item;
+				});
+			}
+		}
+		setGoalStatusId(type, data);
+	};
+
+	const setGoalStatusId = (type: number, data: any) => {
+		if (type === Enums.TWO && data.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
+			data.goalStatusId = type;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = type || item.goalStatusId;
+					return item;
+				});
+			}
+		}
+
+		if (type === Enums.THREE || type === Enums.FOUR) {
+			data.goalStatusId = Enums.GOAL_STATUS_DRAFT;
+			if (data?.myGoalsDetails && data?.myGoalsDetails.length > 0) {
+				data.myGoalsDetails = data.myGoalsDetails.map((item: any) => {
+					item.goalStatusId = Enums.GOAL_STATUS_DRAFT || item.goalStatusId;
+					return item;
+				});
+			}
+		}
+	};
+	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
+		let maxGoalObjectiveId = 0;
+		if (props.listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...props.listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
+		}
+
+		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		/**---Max Id ------------ */
+		setFormSubmit(true);
+		const { metricMasters } = props.okrMasterData || [];
+		const noUnit = metricMasters?.find((item: any) => item.isDefault);
+		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
+		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
+			item.keyDescription = item?.keyDescription?.trim();
+			if (item.metricId === 0) {
+				item.metricId = noUnit?.metricId;
+			}
+			setGoalStatusId(type, item);
+			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
+			item.contributors = objectiveDetail?.isPrivate
+				? []
+				: item.contributors.map((contributor: any) => {
+						setGoalStatusId(type, contributor);
+						return contributor;
+				  });
+
+			return item;
+		});
+		const filterData = updatedGoalDetail.filter((elem: any) => !elem.isNewKey);
+
+		let data = { ...objectiveDetail, objectiveName: objectiveDetail?.objectiveName.trim(), myGoalsDetails: filterData };
+		/** set default data to save goals */
+		setDefaultData(data, props.okrMasterData, type);
+
+		try {
+			const dataToSave = isAdd ? [{ ...data }] : { ...data };
+			const response = await props.addUpdateObjective(dataToSave, isAdd);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setFormSubmit(false);
+				if (type === Enums.ONE) {
+					showAddGoalForm(true);
+					fetchOkr(true);
+				} else if (type === Enums.TWO || type === Enums.THREE) {
+					showAddGoalForm(false);
+					fetchOkr(true);
+				} else if (type === Enums.FOUR) {
+					const responseModal = isAdd
+						? response?.data?.entityList && response?.data?.entityList.length
+							? response?.data?.entityList[0]
+							: {}
+						: response?.data?.entity || {};
+					return responseModal || {};
+				}
+				setTimeout(() => {
+					enqueueSnackbar(response?.data?.messageList?.Result, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				}, 1200);
+				return 'success';
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				setFormSubmit(false);
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+				return 'error';
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				setFormSubmit(false);
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+				return 'error';
+			}
+		} catch (e) {
+			setFormSubmit(false);
+			console.error(e);
+		}
+	};
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
@@ -362,21 +548,34 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setShowAddGoal(show);
 	};
 
-	const scrollTo = (e: any) => {
-		let element = document.getElementById('myObjective');
-		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 50 : 0;
-		if (element) {
-			setTimeout(function () {
-				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
-			}, 200);
-		}
+	useEffect(() => {
+		const durationForQuarter = getEndDateForEveryMonthForQuarter(
+			cycleStartDate,
+			currentCycleEndDate,
+			year,
+			cycleDuration
+		);
+		setDurationCycleDetail(durationForQuarter);
+	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
+
+	/* Add Objective END*/
+	const sendUnlockRequest = () => {
+		setModalProps({
+			open: true,
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			unlockRequest: true,
+		});
 	};
 
 	return (
 		<Fragment>
 			<Box
-				className='content-header content-header-primary'
+				className={
+					showAddGoal === true
+						? 'content-header content-header-primary create-card-active'
+						: 'content-header content-header-primary'
+				}
+				//className='content-header content-header-primary'
 				display='flex'
 				alignItems='center'
 				justifyContent='space-between'
@@ -400,31 +599,22 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							</Fragment>
 						)}
 					</Box>
-					<Box className={`content-header-right`}>
-						{!currentUser ? (
+					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
+						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
+						{props.listOkrResult && !currentUser ? (
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						{!isLocked && !currentUser && isCurrentCycle() && (
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								ref={anchorRef}
-								onClick={handleToggle}
-							>
-								<AddIconSvg />
-							</Button>
-						)}
-						<GoalsActionItem
-							open={open}
-							anchorEl={anchorEl}
-							closePopup={closePopup}
-							{...props}
-							setShowAlignGoal={setShowAlignGoal}
-							showAddGoalForm={showAddGoalForm}
-							scrollTo={scrollTo}
-						/>
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
@@ -437,55 +627,87 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			<Box className='alignment-tab-panel'>
-				<AlignmentMapTabPanel value={tabValue} index={0}>
-					<AlignmentMapSecondaryTabs
-						{...props}
-						tabValue={tabValue}
-						handleTabChange={handleTabChange}
-						setTabFilter={setTabFilter}
-						tabFilter={tabFilter}
-						setTabButtonFilter={setTabButtonFilter}
-						tabButtonFilter={tabButtonFilter}
-					/>
-					{
-						<AlignmentListing
+			{showAddGoal && props.listOkrSuccess !== 'pending' && (
+				<Box className='alignment-create-card'>
+					{props.okrMasterData && (
+						<CreateObjective
 							{...props}
-							tabValue={tabValue}
-							tabFilter={tabFilter}
-							handleDeleteOkr={handleDeleteOkr}
-							setOpenDrawer={setOpenDrawer}
-							setModalProps={setModalProps}
-							getAlignmentData={getAlignmentData}
-							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+							showAddGoalForm={showAddGoalForm}
+							showAddGoal={showAddGoal}
+							durationCycleDetail={durationCycleDetail}
+							currentCycleEndDate={currentCycleEndDate}
+							currentCycleId={currentCycleId}
+							year={year}
+							t={t}
+							goalDetail={goalDetail}
+							fetchOkr={fetchOkr}
+							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
+							showApiMsgs={showApiMsgs}
+							isTabChanged={isTabChanged}
+							setIsTabChanged={setIsTabChanged}
+							addObjectiveCallback={addObjectiveCallback}
 						/>
-					}
-				</AlignmentMapTabPanel>
-				<AlignmentMapTabPanel value={tabValue} index={1}>
-					<AlignmentMapTeamsSecondaryTabs
-						{...props}
-						tabValue={tabValue}
-						handleTabChange={handleTabChange}
-						setTabFilter={setTabFilter}
-						tabFilter={tabFilter}
-						setTabButtonFilter={setTabButtonFilter}
-						tabButtonFilter={tabButtonFilter}
-					/>
-					{
-						<AlignmentListing
-							{...props}
-							tabValue={tabValue}
-							tabFilter={tabFilter}
-							handleDeleteOkr={handleDeleteOkr}
-							setOpenDrawer={setOpenDrawer}
-							setModalProps={setModalProps}
-							getAlignmentData={getAlignmentData}
-							isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-						/>
-					}
-				</AlignmentMapTabPanel>
-			</Box>
+					)}
+				</Box>
+			)}
 
+			{!showAddGoal && (
+				<Box className='alignment-tab-panel'>
+					<AlignmentMapTabPanel value={tabValue} index={0}>
+						<AlignmentMapSecondaryTabs
+							{...props}
+							tabValue={tabValue}
+							handleTabChange={handleTabChange}
+							setTabFilter={setTabFilter}
+							tabFilter={tabFilter}
+							setTabButtonFilter={setTabButtonFilter}
+							tabButtonFilter={tabButtonFilter}
+						/>
+						{
+							<AlignmentListing
+								{...props}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={handleDeleteOkr}
+								setOpenDrawer={setOpenDrawer}
+								setModalProps={setModalProps}
+								getAlignmentData={getAlignmentData}
+								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+							/>
+						}
+					</AlignmentMapTabPanel>
+					<AlignmentMapTabPanel value={tabValue} index={1}>
+						<AlignmentMapTeamsSecondaryTabs
+							{...props}
+							tabValue={tabValue}
+							handleTabChange={handleTabChange}
+							setTabFilter={setTabFilter}
+							tabFilter={tabFilter}
+							setTabButtonFilter={setTabButtonFilter}
+							tabButtonFilter={tabButtonFilter}
+						/>
+						{
+							<AlignmentListing
+								{...props}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={handleDeleteOkr}
+								setOpenDrawer={setOpenDrawer}
+								setModalProps={setModalProps}
+								getAlignmentData={getAlignmentData}
+								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+							/>
+						}
+					</AlignmentMapTabPanel>
+				</Box>
+			)}
 			{objectiveModalProps.open && (
 				<AlertDialog
 					module={objectiveModalProps.module ? objectiveModalProps.module : 'goals'}
@@ -520,6 +742,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
 				/>
 			)}
+
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}

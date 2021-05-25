@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-	Node,
 	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
@@ -11,87 +10,25 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
-	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
+import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
-// import { IconButton, DirectionalHint } from "office-ui-fabric-react";
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-// import { ProgressBarComponent } from '@syncfusion/ej2-react-progressbar';
-import { localBindData } from './diagram-data';
-// import FullCard from './FullCard';
-// import StandaloneCard from './StandaloneCard';
-import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import TeamOkrUltraCompactCard from '../AlignmentListing/TeamOkrUltraCompactCard';
+import { localBindData } from './teamsData';
+import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
+import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
 
-const SAMPLE_CSS = `.image-pattern-style {
-        background-color: white;
-        background-size: contain;
-        background-repeat: no-repeat;
-        height: 75px;
-        width: calc((100% - 18px) / 3);
-        cursor: pointer;
-        border: 1px solid #D5D5D5;
-        background-position: center;
-        float: left;
-    }
-
-    .image-pattern-style:hover {
-        border-color: gray;
-        border-width: 2px;
-    }
-
-    .row {
-        margin-left: 0px;
-        margin-right: 0px;
-    }
-
-    .row-header {
-        font-size: 13px;
-        font-weight: 500;
-    }
-
-    .row-header1 {
-        font-size: 12px;
-        padding-left: 2px;
-        font-weight: 400;
-    }
-
-    .property-panel-header {
-      padding-top: 15px;
-      padding-bottom: 15px;
-    }
-
-    .e-selected-orientation-style {
-        border-color: #006CE6;
-        border-width: 2px;
-    }
-
-    .e-selected-pattern-style {
-        border-color: #006CE6;
-        border-width: 2px;
-    }
-
-    .e-checkbox-wrapper .e-label {
-        font-size: 12px;
-    }
-
-    .diagram-control-pane .col-xs-6 {
-        padding-left: 0px;
-        padding-right: 0px;
-    }`;
 let diagramInstance;
-// let hSpacing;
-// let vSpacing;
-// let orien;
-// let typ;
 let template;
-
-export default class RelaxedMap extends SampleBase {
+export default class UltraCompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		this.state = {};
+		this.state = {
+			dHeight: '200px',
+		};
 		template = this.diagramTemplate;
 	}
 	onItemClick(args) {
@@ -114,12 +51,48 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	diagramTemplate = (data) => {
-		if (data.data && data.data.objectiveType === 2) {
-			return <StandaloneCard data={data} {...this.props} />;
+		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
+		if (cardobject.length > 0) {
+			cardobject.forEach(function (value, index) {
+				value.style.zIndex = cardobject.length - index;
+			});
 		}
-		return <ObjectiveCard data={data} {...this.props} />;
+
+		if (data && data.data.objectiveId !== 0) {
+			if (data.data && data.data.objectiveType === 2) {
+				return (
+					<UltraCompactStandaloneCard
+						{...this.props}
+						data={data}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+					/>
+				);
+			} else if (data.data && data.data.objectiveType === 1) {
+				return (
+					<UltraCompactObjectiveCard
+						{...this.props}
+						data={data}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+					/>
+				);
+			}
+		}
+		return <TeamOkrUltraCompactCard {...this.props} data={data} />;
 	};
-	rendereComplete() {}
+
+	rendereComplete() {
+		// diagramInstance.reset();
+		// diagramInstance.fitToPage();
+	}
 	RenameCard = (data) => {
 		alert(data.data.TextToShow);
 	};
@@ -127,6 +100,7 @@ export default class RelaxedMap extends SampleBase {
 	handleMenuClick = (data, element) => {
 		alert(data.data.TextToShow + ' ' + element + 'd successfully');
 	};
+
 	projectActionList = (data) => {
 		let actions = [];
 		if (data.data.menuOptions) {
@@ -143,70 +117,87 @@ export default class RelaxedMap extends SampleBase {
 		return actions;
 	};
 
+	increase() {
+		let height = '500px';
+		this.setState({ dHeight: height });
+	}
+
 	render() {
-		const { alignResult } = this.props;
-		if (!alignResult) {
-			return <div>not loaded</div>;
+		const { teamResult } = this.props;
+
+		let alignmentData = [];
+		if (teamResult && teamResult.length <= 0) {
+			return (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography>Loading...</Typography>
+						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
+						<Typography>Start aligning to Organizational Objectives</Typography> */}
+					</Box>
+				</Box>
+			);
+		} else {
+			alignmentData =
+				teamResult &&
+				teamResult.length > 0 &&
+				teamResult.map((item, i) => {
+					//item.index = i + 1;
+					if (item.parent.length === 0) {
+						item.parent = '';
+					}
+					return item;
+				});
 		}
 
-		const dataResult =
-			alignResult &&
-			alignResult.map((item, i) => {
-				item.index = i + 1;
-				return item;
-			});
 		return (
-			<div className='control-pane diagram-control-pane'>
-				<style>{SAMPLE_CSS}</style>
+			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
-				<div className='control-panel'>
-					<div className='control-section'>
-						<div className='content-wrapper' style={{ width: '100%' }}>
+				<Box className='control-panel'>
+					<Box className='control-section'>
+						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
 								clicked={this.onItemClick}
 								items={[
 									{
 										type: 'Button',
-										tooltipText: 'ZoomIn',
+										//tooltipText: 'ZoomIn',
 										text: 'Zoom In',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
-										tooltipText: 'ZoomOut',
+										//tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
 									},
-									{ type: 'Separator' },
 									{
 										type: 'Button',
-										tooltipText: 'Reset',
+										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
 								]}
 							/>
-						</div>
-					</div>
-				</div>
-				<div className='col-lg-8 control-section flex'>
-					<div className='content-wrapper' style={{ width: '100%' }}>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='control-section'>
+					<Box className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
-							height={window.innerHeight - 230}
+							height={'1500px'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'objectiveId',
-								parentId: 'Manager',
-								// dataSource: new DataManager(localBindData),
-								dataSource: new DataManager(dataResult),
+								id: 'objectiveUniqueId',
+								parentId: 'parent',
+								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
 									nodeModel.template = template;
@@ -217,7 +208,7 @@ export default class RelaxedMap extends SampleBase {
 								},
 							}}
 							//Disables all interactions except zoom/pan
-							//tool={DiagramTools.ZoomPan}
+							tool={DiagramTools.ZoomPan}
 							//Configures automatic layout
 							layout={{
 								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
@@ -225,10 +216,10 @@ export default class RelaxedMap extends SampleBase {
 								enableAnimation: true,
 								type: 'ComplexHierarchicalTree',
 								// type: 'HierarchicalTree',
-								// orientation: 'LeftToRight',
 								orientation: 'LeftToRight',
+								// orientation: 'TopToBottom',
 								horizontalSpacing: 200,
-								verticalSpacing: 30,
+								verticalSpacing: 58,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
 								getLayoutInfo: (node, options) => {
@@ -250,9 +241,6 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-							click={(args) => {
-								onDiagramClick(args);
-							}}
 							//   created={() => {
 							//     //fits the diagram content within the viewport
 							//     diagramInstance.fitToPage();
@@ -260,11 +248,9 @@ export default class RelaxedMap extends SampleBase {
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
-					</div>
-				</div>
-
-				<div className='col-lg-4 property-section' style={{ float: 'right', height: '80%' }}></div>
-			</div>
+					</Box>
+				</Box>
+			</Box>
 		);
 	}
 }
@@ -281,26 +267,27 @@ function nodeDefaults(obj, diagram) {
 	obj.expandIcon = {
 		height: 24,
 		width: 24,
-		shape: 'Minus',
+		shape: '',
 		fill: 'white',
-		offset: { x: 0.5, y: 1 },
+		fillOpacity: 0.1,
+		offset: { x: 0.5, y: 1.012 },
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.5, y: 1 };
+	obj.collapseIcon.offset = { x: 0.5, y: 1.012 };
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;
 	obj.collapseIcon.width = 24;
-	obj.collapseIcon.shape = 'Plus';
+	obj.collapseIcon.shape = '';
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 500;
-	obj.height = 180;
-	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
+	obj.width = 300;
+	obj.height = 41;
+	obj.offsetX = 300;
+	obj.offsetY = 66;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;
 	// } else {
@@ -308,7 +295,7 @@ function nodeDefaults(obj, diagram) {
 	// }
 	obj.pivot = { x: 1, y: 1 };
 	obj.click = () => {};
-	obj.isExpanded = false;
+	obj.isExpanded = true;
 	return obj;
 }
 //sets default value for Connector.
@@ -324,13 +311,36 @@ function connectorDefaults(connector, diagram) {
 		fill: '#5B708B',
 		strokeColor: '#5B708B',
 	};
-	// connector.ports = {
-	// 	sourcePoint: { x: 400, y: -500 },
-	// 	targetPoint: { x: 200, y: 400 },
-	// };
-	// connector.sourcePoint = { x: -400, y: -500 };
+	let sourceNode = diagram.getObject(connector.sourceID);
+	let targetNode = diagram.getObject(connector.targetID);
+	if (sourceNode.data.objectiveUniqueId === '1596') {
+		// connector.sourcePortID = 'port1'; //sourceNode.ports[0].id;
+		// connector.targetPortID = 'port2'; //targetNode.ports[1].id;
+
+		connector.sourceDecorator = {
+			style: {
+				strokeColor: '#6f409f',
+				fill: '#6f409f',
+				strokeWidth: 20,
+			},
+			shape: 'Arrow',
+		};
+		connector.targetDecorator = {
+			style: {
+				strokeColor: '#6f409f',
+				fill: '#6f409f',
+				strokeWidth: 2,
+			},
+			shape: 'Flat',
+		};
+
+		// connector.sourcePortID = sourceNode.ports[1].id;
+		// connector.targetPortID = targetNode.ports[0].id;
+
+		connector.targetDecorator.height = 20;
+		connector.targetDecorator.width = 20;
+		connector.style = { strokeWidth: 8, strokeColor: '#8E44AD' };
+	}
 
 	return connector;
 }
-
-function onDiagramClick(args) {}

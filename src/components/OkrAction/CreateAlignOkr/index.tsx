@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -9,19 +9,38 @@ import {
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
+	Button,
 } from '@material-ui/core';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
-import { PageHeaderProps } from './dataTypes';
-import { SearchUserPopover } from '../Goals/SearchUserPopover';
+import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { USER_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
 
-export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
-	const { open, anchorEl, closePopup, showAddGoalForm, scrollTo } = props;
+export interface CreateAlignOkrProps {
+	showAddGoalForm?: (hideShowFlag: Boolean) => void;
+	history?: any;
+	updateRoute?: (route: string) => void;
+	resetOkr: () => void;
+	listOkrResult?: any;
+}
+export const CreateAlignOkr: React.FC<any> = (props) => {
+	const { showAddGoalForm } = props;
 	const { t } = useTranslation();
-	const [addContributorOpen, setAddContributorOpen] = React.useState<boolean>(false);
-	const [addContributorAnchorEl, setAddContributorAnchorEl] = React.useState<HTMLElement | null>(null);
-	const [customStyle, setCustomStyle] = React.useState<Boolean>(false);
+
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
+	const currentUser = getCurrentUserDetails();
+	const currentYear = getLocalStorageItem('currentYear') || null;
+	const year: any = getLocalStorageItem('year') || null;
+	const anchorRef = useRef<HTMLButtonElement>(null);
+
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
@@ -43,23 +62,52 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
+
+	const scrollTo = (e: any) => {
+		let element = document.getElementById('myObjective');
+		let topPos = element?.offsetTop;
+		topPos = topPos ? topPos - 50 : 0;
+		if (element) {
+			setTimeout(function () {
+				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+			}, 200);
+		}
+	};
+
+	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
+		if (year !== currentYear) {
+			window.location.reload();
+			setAnchorEl(null);
+			setOpen(false);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(anchorEl ? false : true);
+		}
+	};
+	const closePopup = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
+
 	return (
 		<React.Fragment>
+			{!isLocked && !currentUser && isCurrentCycle() && (
+				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
+					<AddIconSvg />
+				</Button>
+			)}
+
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
-							{/* <GoalsActionItem closePopup={closePopup} {...props} showAddGoalForm={showAddGoalForm} /> */}
 							<ClickAwayListener onClickAway={() => closePopup()}>
 								<List>
 									<ListItem
 										className='align-to-colleague'
 										onClick={(e) => {
-											//closePopup();
 											onHandleAddUserClick(e);
 											closePopup();
-											//showAddGoalForm(false);
-											//setShowAlignGoal(true);
 										}}
 									>
 										<ListItemAvatar>
@@ -72,7 +120,7 @@ export const GoalsActionItem: React.FC<PageHeaderProps> = (props) => {
 										onClick={(e) => {
 											closePopup();
 											showAddGoalForm(true);
-											scrollTo();
+											scrollTo(e);
 										}}
 									>
 										<ListItemAvatar>

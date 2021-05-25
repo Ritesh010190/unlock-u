@@ -1,12 +1,10 @@
-import React, { useRef, useState, Fragment, useEffect } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { GoalsActionItem } from './GoalsActionItem';
-import { isCurrentCycle } from '../../../config/utils';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import AlertDialog from '../../Common/Dialog';
-import SearchView from '../../MyGoal/SearchView';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PeopleHeader } from './PeopleHeader';
 import { PersonalFeedbackAction } from './PersonalFeedbackAction';
@@ -14,34 +12,16 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		showAddGoalForm,
-		listOkrResult,
-		t,
-		year,
-		currentCycleId,
-		listOkrSuccess,
-		scrollTo,
-		isLocked,
-		showArchiveList,
-		setShowAlignGoal,
-	} = props;
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
+	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess } = props;
+
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
-	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
 
-	useEffect(() => {
-		return () => {
-			closePopup();
-		};
-	}, [props]);
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPeopleHeader);
 		return () => {
@@ -53,24 +33,6 @@ export const PageHeader: React.FC<any> = (props) => {
 	 *
 	 * @param event
 	 */
-	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-	};
-
-	/**
-	 *
-	 */
-	const closePopup = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
 
 	/**
 	 *
@@ -171,26 +133,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							) : (
 								<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							)}
-							{!isLocked && !currentUser && isCurrentCycle() && (
-								<Button
-									className={open ? 'add-btn active' : 'add-btn'}
-									color='primary'
-									ref={anchorRef}
-									onClick={handleToggle}
-								>
-									<AddIconSvg />
-								</Button>
-							)}
-
-							<GoalsActionItem
-								open={open}
-								anchorEl={anchorEl}
-								closePopup={closePopup}
-								{...props}
-								setShowAlignGoal={setShowAlignGoal}
-								showAddGoalForm={showAddGoalForm}
-								scrollTo={scrollTo}
-							/>
+							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
 
 							{modalProps.open && (
 								<AlertDialog
