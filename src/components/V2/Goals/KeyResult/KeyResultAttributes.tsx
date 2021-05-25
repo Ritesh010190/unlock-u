@@ -48,7 +48,6 @@ import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import TeamsKr from '../../../V2/Goals/TeamsKr';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
-	console.log(props);
 	const {
 		currentUser,
 		open,

@@ -66,8 +66,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	const [keyData, setKeyData] = useState<any>({});
 
-	const handleKRClick = async (e: any, krObj: any, okrObj: any) => {
-		e.preventDefault();
+	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
@@ -113,7 +112,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	};
 
 	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
-		debugger;
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {
@@ -158,7 +156,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	};
 
 	const handleDrawerClose = async (_event: any, type: String) => {
-		debugger;
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
 		if (type === 'save') {
@@ -620,6 +617,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											handleDrawerClose={handleDrawerClose}
 											keyData={dataUpdated.kr}
 											handleKebabClick={handleKebabClick}
+											loader={krLoader}
 										/>
 									) : (
 										<OkrPopperMenu
@@ -646,6 +644,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											setGoalDetail={setdataUpdated}
 											handleDrawerClose={handleDrawerClose}
 											keyData={dataUpdated.kr}
+											loader={krLoader}
 											handleKebabClick={handleKebabClick}
 										/>
 									)}
