@@ -18,7 +18,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
 	console.log(props);
@@ -188,7 +188,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setdataUpdated({});
 							setShowKr(false);
 							props.fetchOkr();
-							props.getAlignmentData()
+							props.getAlignmentData();
 						} else {
 							setSnackbarProps({
 								show: true,
@@ -321,8 +321,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-										? objectiveDetail.isPrivate
-										: goalsAttribute.isPrivate,
+									? objectiveDetail.isPrivate
+									: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -403,8 +403,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-				? true
-				: true;
+			? true
+			: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -520,10 +520,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-											(items: any) =>
-												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-												items.userType !== 'Owner'
-										)
+												(items: any) =>
+													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+													items.userType !== 'Owner'
+										  )
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -588,7 +588,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => { }}
+										showEditLoader={() => {}}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
