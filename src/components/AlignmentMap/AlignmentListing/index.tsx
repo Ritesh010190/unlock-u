@@ -120,7 +120,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		// reset filters on tab change
 		// if (alignmentFilterData.length) {
 		// 	addAlignmentFilter([]);
-		// } else 
+		// } else
 		if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
 			getPeopleData();
 		} else if (tabValue === 1 && tabFilter === 'relaxed') {
