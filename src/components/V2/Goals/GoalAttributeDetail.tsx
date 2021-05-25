@@ -205,6 +205,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const linkSelectedOwner = (selectedLink: any) => {
 		setLinkOwnerOpen(false);
+		let d = goalsAttribute;
+		goalsAttribute.owner = selectedLink.employeeId;
+		goalsAttribute.ownerDesignation = selectedLink.designation;
+		goalsAttribute.ownerEmailId = selectedLink.employeeId;
+		goalsAttribute.ownerFirstName = selectedLink.firstName;
+		goalsAttribute.ownerLastName = selectedLink.lastName;
+		goalsAttribute.ownerImagePath = selectedLink.imagePath;
+		goalsAttribute.ownerEmployeeCode = selectedLink.employeeCode;
 	};
 
 	const onHandleLinkOwnerClick = async (event: any) => {
@@ -216,11 +224,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				element.scrollIntoView();
 			}
 		}, 200);
-		if (linkObjectiveData.length == 0) {
-			const apiRes = await props.getLinkObjectiveData(`teamId=${goalDetail.okr.teamId}`);
-			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-				setLinkObjectiveData(apiRes.data.entity.teamEmployees);
-			}
+		let tId = goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
+		const apiRes = await props.getLinkObjectiveData(`teamId=${tId}`);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setLinkObjectiveData(apiRes.data.entity.teamEmployees);
 		}
 		setlinkOwnerLoading(false);
 	};
