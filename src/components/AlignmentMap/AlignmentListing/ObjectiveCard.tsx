@@ -17,10 +17,9 @@ import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
-	console.log(props.goalDetail);
 	const {
 		t,
 		currentUser,
@@ -52,42 +51,59 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
-	const [keyRes, setKeyRes] = useState<boolean>();
-	const [dataUpdated, setdataUpdated] = useState<boolean>(false);
+	const [keyRes, setKeyRes] = useState<boolean>(false);
+	const [dataUpdated, setdataUpdated] = useState<any>({});
 
-	const handleKRClick = (krObj: any, okr: any) => {
-		let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okr.objectiveId);
-		if (currentORK.length > 0) {
-			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalObjectiveId === krObj.krId);
-			setKeyAttribute(getKR[0]);
-			setGoalDetail((prev: any) => ({
-				...prev,
-				okr: currentORK[0],
-				kr: getKR[0],
-				actionType: 'editKR',
-				showAttributeDrawer: true,
-			}));
-			setKeyRes(true);
+	const handleKRClick = (e: any, krObj: any, okrObj: any) => {
+		e.preventDefault();
+		let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
+		let obj = {
+			okr: currentORK[0],
+			kr: getKR[0],
+			actionType: 'editKR',
+			goalDetail: {}
 		}
+
+		// setGoalDetail({
+		// 	...goalDetail,
+		// 	kr: getKR[0],
+		// 	okr: currentORK[0],
+		// 	actionType: 'editKR',
+		// 	goalDetail: {}
+		// });
+
+		setGoalDetail((prev: any) => ({
+			...prev
+		}))
+		setKeyRes(true);
+		setKeyAttribute(getKR[0]);
+		console.log("RESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS", keyRes)
 	};
 
 	useEffect(() => {
-		if (okr && listOkrResult && listOkrResult.myGoalOkrResponses) {
-			let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okr.objectiveId);
-			if (currentORK.length > 0) {
-				let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalObjectiveId === kr.krId);
-				setKeyAttribute(getKR[0]);
-				setGoalDetail((prev: any) => ({
-					...prev,
-					okr: currentORK[0],
-					kr: getKR[0],
-					actionType: 'editKR',
-					showAttributeDrawer: true,
-				}));
-				setKeyRes(true);
-			}
-		}
-	}, [listOkrResult]);
+		// setGoalDetail(dataUpdated)
+		console.log(goalDetail);
+	}, [keyRes])
+
+	// useEffect(() => {
+	// 	if (okr && listOkrResult && listOkrResult.myGoalOkrResponses) {
+	// 		let currentORK = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okr.objectiveId);
+	// 		if (currentORK.length > 0) {
+	// 			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalObjectiveId === kr.krId);
+	// 			setKeyAttribute(getKR[0]);
+	// 			// setGoalDetail((prev: any) => ({
+	// 			// 	...prev,
+	// 			// 	okr: currentORK[0],
+	// 			// 	kr: getKR[0],
+	// 			// 	actionType: 'editKR',
+	// 			// 	showAttributeDrawer: true,
+	// 			// }));
+	// 			setKeyRes(true);
+	// 		}
+	// 	}
+	// }, [keyRes]);
+
 
 	useEffect(() => {
 		// setShowKr(false);
@@ -230,8 +246,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-			? true
-			: true;
+				? true
+				: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -347,10 +363,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
+											(items: any) =>
+												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+												items.userType !== 'Owner'
+										)
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -415,7 +431,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => {}}
+										showEditLoader={() => { }}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
@@ -438,6 +454,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										/>
 									) : (
 										<OkrPopperMenu
+											key={kr?.krId}
 											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
@@ -454,6 +471,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											setKeyAttribute={setKeyAttribute}
 											keyRes={keyRes}
 											setKeyRes={setKeyRes}
+											dataUpdated={dataUpdated}
+											setdataUpdated={setdataUpdated}
+											goalDetail={goalDetail}
+											setGoalDetail={setGoalDetail}
 										/>
 									)}
 								</Box>
