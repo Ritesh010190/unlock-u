@@ -78,11 +78,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			goalDetail: {},
 			showAttributeDrawer: true,
 		};
-		getKR[0] = {...getKR[0],
+		getKR[0] = {
+			...getKR[0],
 			contributors: getKR[0].contributors.filter(
 				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-			)
-		}
+			),
+		};
 		setKeyRes(true);
 		setKeyAttribute(getKR[0]);
 		setdataUpdated(obj);
