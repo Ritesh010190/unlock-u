@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -6,7 +6,7 @@ import moment from 'moment';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { GoalOkrFilter } from '../OkrFilter';
-import { CreateObjective } from '../CreateObjective';
+import { CreateObjective } from '../../../OkrAction/CreateAlignOkr/CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
 import WelcomeImage from '../../../../images/my-goal-bg.svg';
@@ -21,12 +21,12 @@ import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
-import { getFullName, getUserDetails, isCurrentCycle } from '../../../../config/utils';
+import { getFullName, getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon } from '../../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
-import { GoalsActionItem } from '../../PageHeader/GoalsActionItem';
+import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
 import './style.scss';
 import { CommonMessages } from '../CommonMessages';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -64,9 +64,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		showArchiveList,
 		showHideArchiveList,
 		setArchiveMyGoalList,
-		isLocked,
 		scrollTo,
-		setShowAlignGoal,
 		setHighlightGoalId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -123,9 +121,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
-	const anchorRef = useRef<HTMLButtonElement>(null);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
 	//Select OKR Type
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
@@ -1296,21 +1291,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			module: 'myGoal',
 		});
 	};
-	const closePopup = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
 
-	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-	};
 	const handleOkrTypeChange = (event: any) => {
 		setOkrType(event.target.value);
 	};
@@ -1454,7 +1435,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabValue(newValue);
-		// showAddGoalForm(false);
 		setIsTabChanged(true);
 		if (newValue === 0) {
 			props.updateGoalType('goal');
@@ -1634,26 +1614,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									{!isLocked && !currentUser && isCurrentCycle() && (
-										<Button
-											className={open ? 'add-btn active' : 'add-btn'}
-											color='primary'
-											ref={anchorRef}
-											onClick={handleToggle}
-										>
-											<AddIconSvg />
-										</Button>
-									)}
-
-									<GoalsActionItem
-										open={open}
-										anchorEl={anchorEl}
-										closePopup={closePopup}
-										{...props}
-										showAddGoalForm={showAddGoalForm}
-										scrollTo={scrollTo}
-										setShowAlignGoal={setShowAlignGoal}
-									/>
+									<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
 								</Box>
 							</Fragment>
 						) : (
@@ -1675,26 +1636,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									{!isLocked && !currentUser && isCurrentCycle() && (
-										<Button
-											className={open ? 'add-btn active' : 'add-btn'}
-											color='primary'
-											ref={anchorRef}
-											onClick={handleToggle}
-										>
-											<AddIconSvg />
-										</Button>
-									)}
-
-									<GoalsActionItem
-										open={open}
-										anchorEl={anchorEl}
-										closePopup={closePopup}
-										{...props}
-										showAddGoalForm={showAddGoalForm}
-										scrollTo={scrollTo}
-										setShowAlignGoal={setShowAlignGoal}
-									/>
+									<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
 								</Box>
 							</Box>
 						)}

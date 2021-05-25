@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, ButtonGroup, List, ListItem, Typography } from '@material-ui/core';
 import {
@@ -15,8 +15,11 @@ import { Enums } from '../../../config/enums';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
+	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	console.log('teamResult===>', teamResult);
-
+	useEffect(() => {
+		setShowNudgeBar(true);
+	}, []);
 	const getAttentionTeamsCount = () => {
 		const filterData =
 			teamResult && teamResult.length > 0
@@ -29,16 +32,33 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 		<Box className='tabs-secondary secondary-tab-team' id='secondary-tab'>
 			<List className='secondary-filters'>
 				<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
-					<OKRButton icon={<RelaxedIcon />} title={'Relaxed'} handleClick={(e) => setTabFilter('relaxed')}></OKRButton>
+					<OKRButton
+						icon={<RelaxedIcon />}
+						title={'Relaxed'}
+						handleClick={(e) => {
+							setTabFilter('relaxed');
+							setShowNudgeBar(true);
+						}}
+					></OKRButton>
 				</ListItem>
 				<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
-					<OKRButton icon={<CompactIcon />} title={'Compact'} handleClick={() => setTabFilter('compact')}></OKRButton>
+					<OKRButton
+						icon={<CompactIcon />}
+						title={'Compact'}
+						handleClick={() => {
+							setTabFilter('compact');
+							setShowNudgeBar(true);
+						}}
+					></OKRButton>
 				</ListItem>
 				<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 					<OKRButton
 						icon={<UltraCompactIcon />}
 						title={'Ultra Compact'}
-						handleClick={() => setTabFilter('ultracompact')}
+						handleClick={() => {
+							setTabFilter('ultracompact');
+							setShowNudgeBar(true);
+						}}
 					></OKRButton>
 				</ListItem>
 				{/*	<ListItem>
@@ -46,14 +66,18 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 			       </ListItem>*/}
 				<ListItem className='active-color'></ListItem>
 			</List>
-			<Box className='nudge-message-box'>
-				<Box className='nudge-bar'>
-					<Typography variant='body2'>
-						{getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.
-					</Typography>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+			{showNudgeBar ? (
+				<Box className='nudge-message-box'>
+					<Box className='nudge-bar'>
+						<Typography variant='body2'>
+							{getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.
+						</Typography>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
+					</Box>
 				</Box>
-			</Box>
+			) : (
+				''
+			)}
 		</Box>
 	);
 };

@@ -35,6 +35,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		addUpdateObjective,
 		addAlignmentFilter,
 		alignmentFilterData,
+		showAddGoal,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();

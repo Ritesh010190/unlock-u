@@ -1,6 +1,5 @@
 import React, { Fragment, useState } from 'react';
 import moment from 'moment';
-import './style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
