@@ -1299,20 +1299,20 @@
 		}
 	}
 	.okr-tabpanel-card-top {
-		padding-bottom: 18px;		
+		padding-bottom: 1.125em;		
 		.okr-tabpanel-card-actions {
 			.kebab-icon{
-				margin-top: -6px;
-				margin-right: -13px;
+				margin-top: -0.375em;
+				margin-right: -0.8125em;
 			}
 		}
 	}
 	
 	.okr-tabpanel-card-bottom{
-		padding-top: 7px;
-		padding-bottom: 8px;	
+		padding-top: 0.4375em;
+		padding-bottom: 0.5em;	
 		.tabpanel-okr-counts{
-			padding-top: 8px;		
+			padding-top: 0.5em;		
 			.user-count-txt{				
 				svg{
 					margin-right: 0.4375em;
@@ -1330,7 +1330,8 @@
 				 @include flex;
 				 align-items: flex-start;
 				 .progressChart{
-					 padding-top: 0.4375em;
+					 padding-top: 0.25em;
+					 margin-right: -0.25em;
 				 }
 			}
 		}
@@ -1353,8 +1354,8 @@
 			}
 		}
 		.okr-tabpanel-card-top{
-			padding-top: 17px;
-			padding-bottom: 17px;
+			padding-top: 1.0625em;
+			padding-bottom: 1.0625em;
 			.MuiAvatar-colorDefault{
 				width:30px;
 				height: 30px;
@@ -1367,7 +1368,7 @@
 				 align-items: center;
 				 margin: 0;		
 				 .kebab-icon{
-                    margin:1px -13px 0 0.9375em;
+                    margin:0.0625em -0.8125em 0 0.9375em;
 				 }		 
 			}
 			.progressText{
