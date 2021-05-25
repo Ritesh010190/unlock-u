@@ -93,8 +93,8 @@
 			padding: 0.375em 0.625em;
 			@include flex;
 			align-items: center;
-			background: #fff1f0;
-			border: 1px solid #fda4a0;
+			background: $color16;
+			border: 1px solid $color15;
 			color: $backgroundColor6;
 			@include border-radius(3px);
 			.MuiTypography-body2 {
@@ -170,7 +170,6 @@
 	.main-wrapper{
 		padding-bottom: 0px;
 		max-width: 100%;
-		//min-height: 0;
 		&::before{
 			content: '';	
 			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
@@ -213,22 +212,15 @@
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
 				@include transform(translate(-20px , 0px));
-			}	
-			#diagram_diagramPorts_svg{
-				rect{
-				//	@include transform(translate(2px , 9px));
-				}
 			}
 		}
 	}
 	
 	.diagram-control-pane{
 		margin:0 0px;
-
 		.control-panel{
 			padding: 0 3%;
 			#toolbar_diagram{
-				//overflow: hidden!important;
 				right:4.5%;
 	            position: fixed;
 	            top: 10.80em;
@@ -390,7 +382,8 @@
 			   opacity: 0;
 			}
 		 }
-		 [id*="_icon_content_rect_groupElement"],[id*="_icon_content_groupElement"]{
+		 [id*="_icon_content_rect_groupElement"],
+		 [id*="_icon_content_groupElement"]{
 			rect{
 				rx: 50px !important;
 				ry: 50px !important;
@@ -432,7 +425,7 @@
 				content: '';
 				width: 0.3125em;
 				height: 0.3125em;
-				background: #A1ABB9;
+				background: $color2;
 				border-radius: 50%;
 				margin-left: 0.5625em;
 				margin-top: -0.15625em;
@@ -494,10 +487,6 @@
 			}
 			.cardTitle{
 				overflow: hidden;
-				//text-overflow: ellipsis;
-				//display: -webkit-box;
-				//-webkit-line-clamp: 2;
-				//-webkit-box-orient: vertical;
 			}
 		}
 		.kebab-icon{
@@ -612,10 +601,6 @@
 				padding-right: 1.25em;
 				.kr-details {
 					overflow: hidden;
-					//text-overflow: ellipsis;
-					//display: -webkit-box;
-					//-webkit-line-clamp: 1;
-					//-webkit-box-orient: vertical;
 					padding-left: 0.4375em;
 					font-weight: normal;
 				}
@@ -1124,7 +1109,6 @@
 		max-height: 350px;
 	    overflow-y: auto;
 		@include custom-scrollbar;
-		//min-height: 360px;
 	}
 	ul.alignment-okr-list{
 		padding: 0px 0;
@@ -1154,10 +1138,6 @@
 							width:100%;
 							.MuiTypography-h4{	
 								overflow: hidden;
-								//text-overflow: ellipsis;
-								//display: -webkit-box;
-								//-webkit-line-clamp: 2;
-								//-webkit-box-orient: vertical;	
 								white-space: normal;	
 								font-size: $textSize3;	
 								line-height: 1.42em;
@@ -1404,22 +1384,22 @@
 				}
 				&.grey {
 					.MuiSlider-track {
-						background-color: #bdbdbd;
+						background-color: $backgroundColor20;
 					}
 				}
 				&.green {
 					.MuiSlider-track {
-						background-color: #60a917;
+						background-color: $backgroundColor8;
 					}
 				}
 				&.yellow {
 					.MuiSlider-track {
-						background-color: #ff9401;
+						background-color: $backgroundColor7;
 					}
 				}
 				&.red {
 					.MuiSlider-track {
-						background-color: #ff0000;
+						background-color: $backgroundColor6;
 					}
 				}
 			}
