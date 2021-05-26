@@ -94,7 +94,10 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		const copy = filterObjs.filter((item: any) => item.isChecked);
-		addAlignmentFilter(copy);
+		if (filterObjs.length) {
+			console.log('000000000000', alignmentFilterData);
+			addAlignmentFilter(copy);
+		}
 	}, [filterObjs]);
 
 	useEffect(() => {
@@ -158,7 +161,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
-									{/* <Box className='okr-type-filter'> */}
 									<Box className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
@@ -166,22 +168,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
-													// <ListItem key={index}>
-													// 	<FormControlLabel
-													// 		control={
-													// 			<Checkbox
-													// 				checked={item.isChecked}
-													// 				value={item.id}
-													// 				onChange={(e) => handleFilterChanged(e, item, index)}
-													// 				name={item.code}
-													// 				id={item.id}
-													// 				color='primary'
-													// 			/>
-													// 		}
-													// 		label={item.statusName}
-													// 	/>
-													// </ListItem>
-
 													<ListItem key={index}>
 														<FormControlLabel
 															control={
