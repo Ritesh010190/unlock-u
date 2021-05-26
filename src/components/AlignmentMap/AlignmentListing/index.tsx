@@ -17,6 +17,7 @@ import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import DirectReportsMap from '../DirectReportsMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -668,7 +669,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								<OKRTabPanelCard />
+								<DirectReportsMap />
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>compact card</Box>
