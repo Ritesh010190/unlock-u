@@ -182,9 +182,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				sortingColumn={props.sortingColumn}
 				sortOrder={props.sortOrder}
 				showArchiveList={false}
-				expandCollapseAll={(type: any) => {
-					console.log(type);
-				}}
+				expandCollapseAll={(type: any) => {}}
 				isExpandAll={false}
 			/>
 			{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (

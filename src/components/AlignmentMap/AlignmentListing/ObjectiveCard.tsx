@@ -68,10 +68,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
-	useEffect(() => {
-		console.log(keyRes);
-	}, [modalProps]);
-
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
@@ -455,7 +451,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	const openSettingsDrawer = async () => {
 		const okrDtl = await props.getOkrDetail(okr.objectiveId);
-		console.log('okrDtl', okrDtl.data, okr);
 		setGoalsAttribute(okrDtl.data.entity);
 		setOpenObjectAttribute(true);
 	};
