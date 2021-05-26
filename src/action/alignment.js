@@ -150,3 +150,8 @@ export const getPeopleMapList = (data) => {
 			});
 	};
 };
+
+export const addAlignmentFilter = (filter) => ({
+	type: actionTypes.ADD_ALIGNMENT_FILTER,
+	filter,
+});
