@@ -133,7 +133,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	// }, [tabValue, tabFilter]);
 
 	useEffect(() => {
-		console.log('mm', alignmentFilterData)
+		console.log('mm', alignmentFilterData);
 		getPeopleData();
 		fetchTeamsAlignmentMap();
 	}, [alignmentFilterData]);

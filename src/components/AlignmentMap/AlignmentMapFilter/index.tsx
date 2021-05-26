@@ -101,7 +101,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	}, [filterObjs]);
 
 	useEffect(() => {
-		let items = JSON.parse( JSON.stringify(listOkrStatusResult));
+		let items = JSON.parse(JSON.stringify(listOkrStatusResult));
 		if (items && items.okrStatusDetails) {
 			setFilterObjs(items.okrStatusDetails);
 		}
