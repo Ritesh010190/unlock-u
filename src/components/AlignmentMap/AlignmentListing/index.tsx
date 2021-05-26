@@ -16,6 +16,7 @@ import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
+import { createSocket } from 'dgram';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 
 export const AlignmentListing: React.FC<any> = (props) => {
@@ -33,14 +34,19 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		listOkrResult,
 		okrMasterData,
 		addUpdateObjective,
+		addAlignmentFilter,
+		alignmentFilterData,
 		showAddGoal,
-		showAddGoalForm,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
-	const [goalDetail, setGoalDetail] = useState<any>({ kr: {}, actionType: '', goalDetail: {}, okr: {} });
+	const [goalDetail, setGoalDetail] = useState<any>({
+		actionType: 'editGoal',
+		showAttributeDrawer: true,
+		goalDetail: {},
+	});
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
@@ -112,25 +118,53 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	};
 
+	// useEffect(() => {
+	// reset filters on tab change
+	// if (alignmentFilterData.length) {
+	// 	addAlignmentFilter([]);
+	// } else
+	// console.log('----', tabValue, tabFilter);
+	// if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
+	// 	getPeopleData();
+	// } else if (tabValue === 1 && tabFilter === 'relaxed') {
+	// 	fetchTeamsAlignmentMap();
+	// }
+	// }, [tabValue, tabFilter]);
+
 	useEffect(() => {
-		if (tabValue === 0 && tabFilter === 'peoplerelaxed') {
-			getPeopleData();
-		} else if (tabValue === 1) {
-			fetchTeamsAlignmentMap();
-		}
-	}, [tabValue, tabFilter]);
+		getPeopleData();
+		fetchTeamsAlignmentMap();
+	}, [alignmentFilterData]);
 
 	const getPeopleData = () => {
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-		props.getPeopleMapList(data);
+		if (tabValue === 0 && ['peoplerelaxed', 'peoplecompact', 'peopleultracompact'].indexOf(tabFilter) > -1) {
+			let filters = alignmentFilterData.length
+				? alignmentFilterData
+						.filter((item: any) => item.isChecked)
+						.map((item: any) => `searchTexts=${item.code}`)
+						.join('&')
+				: '';
+			filters = filters ? `&${filters}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			props.getPeopleMapList(data);
+		}
 	};
 
 	const fetchTeamsAlignmentMap = () => {
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-		props.fetchTeamsAlignmentMap(data);
+		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+			let filters = alignmentFilterData.length
+				? alignmentFilterData
+						.filter((item: any) => item.isChecked)
+						.map((item: any) => `searchTexts=${item.code}`)
+						.join('&')
+				: '';
+			filters = filters ? `&${filters}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			props.fetchTeamsAlignmentMap(data);
+		}
 	};
 	const fetchOkr = (isLoader: boolean) => {
-		setGoalDetail({});
+		// setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
@@ -185,6 +219,14 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			}
 		}
 		setGoalStatusId(type, data);
+	};
+
+	const showAddGoalForm = (show: Boolean) => {
+		setFormSubmit(false);
+		// setGoalDetail({});
+		// setShowAlignGoal(false);
+		// setShowAddGoal(show);
+		// setGoalDetail({});
 	};
 
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {

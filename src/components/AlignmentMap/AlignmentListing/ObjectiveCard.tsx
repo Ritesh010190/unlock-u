@@ -403,6 +403,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		setGoalsAttribute(okr);
+		// setGoalDetail({ ...goalDetail, actionType: 'editGoal', showAttributeDrawer: true });
 	}, []);
 
 	const isGoalAttributeUpdated = () => {

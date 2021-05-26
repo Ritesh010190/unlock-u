@@ -56,11 +56,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
+	// const [showChips, setShowChips] = useState<boolean>(false);
+	// const [apiCalled, setApiCalled] = useState<boolean>(false);
+	// const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
-	// useEffect(() => {
-	// 	objectiveDetail.name && setGoalsAttribute({ ...goalsAttribute, name: objectiveDetail.name });
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [objectiveDetail]);
 
 	useEffect(() => {
 		selectedTeams &&
@@ -68,6 +67,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: selectedTeams });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
+
+	useEffect(() => {
+		if (goalDetail.okr && goalDetail.okr.goalObjectiveId !== 0 && goalDetail.okr.teamId !== 0) {
+			setSelectedTeams([{ id: goalDetail.okr.teamId, fullname: goalDetail.okr.teamName }]);
+			// setShowChips(true);
+		}
+	}, [goalDetail]);
 
 	useEffect(() => {
 		if (objectiveDetail.teamOkrRequests?.length > 0) {
@@ -79,7 +85,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				getUserTeams();
 			}
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
 
 	const getMinDate = (date: any) => {
@@ -270,6 +275,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														text={item.name}
 														icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 														key={'name_' + item.name}
+														disabled={
+															goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'
+														}
 													/>
 												)
 											)}
@@ -335,7 +343,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalStartDate(date, true);
+									updateGoalStartDate(date, false);
 								} else {
 									updateGoalStartDate(date, false);
 								}
@@ -351,7 +359,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalStartDate(detail, true);
+									updateGoalStartDate(detail, false);
 								} else {
 									updateGoalStartDate(detail, false);
 								}
@@ -363,7 +371,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalDueDate(date, true);
+									updateGoalDueDate(date, false);
 								} else {
 									updateGoalDueDate(date, false);
 								}
