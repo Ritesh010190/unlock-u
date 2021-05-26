@@ -44,8 +44,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setGoalDetail,
 		goalDetail,
 		keyRes,
-		setKeyRes,
-		setKeyAttribute,
 		keyAttribute,
 		handleKRClick,
 		handleDrawerClose,
@@ -60,9 +58,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
-	// const [keyRes, setKeyRes] = useState<boolean>(false);
-	// const [keyAttribute, setKeyAttribute] = useState<any>({});
-
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
@@ -195,8 +190,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															setAnchorEl(null);
 															handleKRClick(kr, okr);
 															setOpenMenu(false);
-															// handleClickKR(kr, okr);
-															// setKeyRes(true);
 														}}
 													>
 														<ListItemIcon>
