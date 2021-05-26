@@ -65,6 +65,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
@@ -76,6 +77,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			actionType: 'editKR',
 			goalDetail: {},
 			showAttributeDrawer: true,
+		};
+		getKR[0] = {
+			...getKR[0],
+			contributors: getKR[0].contributors.filter(
+				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+			),
 		};
 		setKeyRes(true);
 		setKeyAttribute(getKR[0]);
