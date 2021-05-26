@@ -258,7 +258,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length-1)
 			? false
 			: true;
 	};
@@ -364,6 +364,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				});
 			} else {
 				setGoalsAttribute({});
+				setOpenDrawer(false);
 				setOpenDrawer(false);
 			}
 		}
@@ -621,7 +622,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											keyAttribute={keyAttribute}
 											setKeyAttribute={setKeyAttribute}
 											keyRes={keyRes}
-											setKeyRes={setKeyRes}
+											// setKeyRes={setKeyRes}
 											dataUpdated={dataUpdated}
 											setdataUpdated={setdataUpdated}
 											goalDetail={dataUpdated}
@@ -630,6 +631,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											keyData={dataUpdated.kr}
 											handleKebabClick={handleKebabClick}
 											loader={krLoader}
+											showKr={showKr}
 										/>
 									) : (
 										<OkrPopperMenu
@@ -649,7 +651,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											keyAttribute={keyAttribute}
 											setKeyAttribute={setKeyAttribute}
 											keyRes={keyRes}
-											setKeyRes={setKeyRes}
+											// setKeyRes={setKeyRes}
+											showKr={showKr}
 											dataUpdated={dataUpdated}
 											setdataUpdated={setdataUpdated}
 											goalDetail={dataUpdated}
