@@ -17,6 +17,7 @@ import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 import { createSocket } from 'dgram';
+import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -707,8 +708,22 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Fragment>
+				) : tabValue === 2 ? (
+					<Fragment>
+						{tabFilter === 'relaxed' ? (
+							<Box className='relaxed-tab'>
+								<OKRTabPanelCard />
+							</Box>
+						) : tabFilter === 'compact' ? (
+							<Box className='compact-tab'>compact card</Box>
+						) : tabFilter === 'ultracompact' ? (
+							<Box className='ultraCompact-tab'>ultracompact card</Box>
+						) : (
+							<></>
+						)}
+					</Fragment>
 				) : (
-					<Box>tab 2</Box>
+					<></>
 				)}
 			</Box>
 		</Fragment>

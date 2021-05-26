@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
-import { AllOkrsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
+import { AllOkrsIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, addAlignmentFilter, ...other } = props;
