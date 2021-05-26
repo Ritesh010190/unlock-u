@@ -17,8 +17,9 @@ import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import AlertDialog from '../../Common/Dialog';
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
 	const {
@@ -42,7 +43,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	const [showKr, setShowKr] = useState(false);
-	// const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '' });
+	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
@@ -66,6 +67,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+
+	useEffect(() => {
+		console.log(keyRes);
+	}, [modalProps])
+
+
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
@@ -222,10 +229,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				}
 			}
 		} else if (type === 'close') {
-			setShowKr(false);
-			setdataUpdated({});
 			if (!isKRAttributeUpdated()) {
-				setModalProps({
+				setmodalPropsKR({
 					open: true,
 					type: 'editKR',
 					message: t('unSavedItemAlert'),
@@ -242,8 +247,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	const isKRAttributeUpdated = () => {
 		if ((dataUpdated && dataUpdated.actionType === 'editKR') || dataUpdated.actionType === 'addNewKr') {
-			const keyDetails = dataUpdated?.okr.assignmentTypeId === 1 ? dataUpdated.okr : dataUpdated.kr;
-			return checkFormValues(keyDetails);
+			const keyDetailsRes = dataUpdated?.okr.assignmentTypeId === 1 ? dataUpdated.okr : dataUpdated.kr;
+			return checkFormValues(keyDetailsRes);
 		} else {
 			return checkFormValues(keyData);
 		}
@@ -258,7 +263,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length-1)
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
 			? false
 			: true;
 	};
@@ -330,8 +335,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-									? objectiveDetail.isPrivate
-									: goalsAttribute.isPrivate,
+										? objectiveDetail.isPrivate
+										: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -413,8 +418,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-			? true
-			: true;
+				? true
+				: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -454,6 +459,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		console.log('okrDtl', okrDtl.data, okr);
 		setGoalsAttribute(okrDtl.data.entity);
 		setOpenObjectAttribute(true);
+	};
+
+	const handleCloseModal = async (event: any, type: Number) => {
+		if (type === 1) {
+			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+			setKeyRes(false);
+		} else {
+			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+		}
 	};
 
 	return (
@@ -530,10 +544,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
+											(items: any) =>
+												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+												items.userType !== 'Owner'
+										)
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -598,7 +612,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => {}}
+										showEditLoader={() => { }}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
@@ -687,6 +701,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 			</Box>
+
+			{modalPropsKR.open && (
+				<AlertDialog
+					module={modalPropsKR.module ? modalPropsKR.module : 'user'}
+					message={modalPropsKR.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalPropsKR.open}
+				/>
+			)}
 		</React.Fragment>
 	);
 };
