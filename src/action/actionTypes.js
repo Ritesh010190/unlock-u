@@ -191,3 +191,6 @@ export const UPDATE_PERSONAL_FEEDBACK_ONE_ON_ONE = 'UPDATE_PERSONAL_FEEDBACK_ONE
 /** ==================== END PERSONAL FEEDBACK ================================== */
 
 export const UPDATE_GOAT_TYPE = 'UPDATE_GOAT_TYPE';
+
+/** ================Filter types =========================*/
+export const ADD_ALIGNMENT_FILTER = 'ADD_ALIGNMENT_FILTER';

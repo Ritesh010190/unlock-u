@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
-import { AllOkrsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
+import { AllOkrsIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -46,6 +46,12 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				{...a11yProps(0)}
 			/>
 			{<Tab icon={<TeamIcon />} label='Team OKRs' onClick={() => setTabFilter('relaxed')} {...a11yProps(1)} />}
+			<Tab
+				icon={<DirectReportsIcon />}
+				label='Direct Reports'
+				onClick={() => setTabFilter('relaxed')}
+				{...a11yProps(2)}
+			/>
 		</Tabs>
 	);
 };
