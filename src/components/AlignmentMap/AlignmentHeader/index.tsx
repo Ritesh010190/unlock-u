@@ -116,6 +116,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		setTabButtonFilter('')
 		setTabValue(newValue);
 		setIsTabChanged(true);
 	};
@@ -707,6 +708,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					<AlignmentMapTabPanel value={tabValue} index={1}>
 						<AlignmentMapTeamsSecondaryTabs
 							{...props}
+							calledFrom={'okrViewPrimaryTab'}
 							tabValue={tabValue}
 							handleTabChange={handleTabChange}
 							setTabFilter={setTabFilter}
