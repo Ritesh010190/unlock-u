@@ -59,7 +59,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [totalCount, setTotalCount] = useState<number>(0);
 	const [linkOwnerLoading, setlinkOwnerLoading] = useState<boolean>(false);
 	const [linkOwnerOpen, setLinkOwnerOpen] = useState<boolean>(false);
-	const [addOwner, setAddOwner] = useState<boolean>(false);
 	const [linkObjectiveData, setLinkObjectiveData] = useState<any[]>([]);
 
 	useEffect(() => {
@@ -228,9 +227,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		setlinkOwnerLoading(false);
 	};
-	const handleAddOwner = () => {
-		setAddOwner(true);
-	};
+
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
 	return (
 		<Fragment>
@@ -423,7 +424,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															{goalsAttribute.goalTypeId === 1 ? (
-																<OKRButton icon={<DownFilledArrow />} handleClick={handleAddOwner}></OKRButton>
+																<OKRButton
+																	icon={<DownFilledArrow />}
+																	handleClick={(event) => {
+																		setCustomStyle(false);
+																		setAddContributorAnchorEl(
+																			addContributorAnchorEl ? null : anchorEl || event.currentTarget
+																		);
+																		setAddContributorOpen(true);
+																	}}
+																></OKRButton>
 															) : (
 																<></>
 															)}
@@ -456,7 +466,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															{goalsAttribute.goalTypeId === 1 ? (
-																<OKRButton icon={<DownFilledArrow />} handleClick={handleAddOwner}></OKRButton>
+																<OKRButton
+																	icon={<DownFilledArrow />}
+																	handleClick={(event) => {
+																		setCustomStyle(false);
+																		setAddContributorAnchorEl(
+																			addContributorAnchorEl ? null : anchorEl || event.currentTarget
+																		);
+																		setAddContributorOpen(true);
+																	}}
+																></OKRButton>
 															) : (
 																<></>
 															)}
@@ -544,7 +563,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</form>
 				</Box>
 			</Box>
-			{addOwner ? <SearchOwnerPopover {...props} /> : <></>}
+			<SearchOwnerPopover
+				{...props}
+				popperAddClassName={'search-add-contributor-popup'}
+				addContributorAnchorEl={addContributorAnchorEl}
+				addContributorOpen={addContributorOpen}
+				setAddContributorOpen={setAddContributorOpen}
+				setAddContributorAnchorEl={setAddContributorAnchorEl}
+				isCustomStyle={customStyle}
+				onSelectedUser={() => {}}
+				popperAnchorOrigin={{
+					vertical: 'bottom',
+					horizontal: 'right',
+				}}
+				searchPlaceHolderText={t('SearchEmployee')}
+				handleSearchUserInputChange={() => {}}
+			/>
 		</Fragment>
 	);
 };
