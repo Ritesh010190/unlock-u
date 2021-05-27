@@ -19,7 +19,8 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData } = props;
+	console.log(props.okrMasterData)
+	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData, tabButtonFilter, okrMasterData } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const anchorRef = useRef(null);
@@ -158,6 +159,67 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
+									{/* {Show these option only for okr view} */}
+									{tabButtonFilter && tabButtonFilter === 'okrView' &&
+										<>
+											<Box className='okr-type-filter'>
+												<Typography variant='body2'>By Type:</Typography>
+												<List>
+													{okrMasterData && okrMasterData.okrTypes && okrMasterData.okrTypes.length > 0 &&
+														okrMasterData.okrTypes.map((item: any, index: number) => (
+															<ListItem>
+																<FormControlLabel
+																	control={
+																		<Checkbox
+																			checked={item.isChecked}
+																			value={item.id}
+																			onChange={(e) => handleFilterChanged(e, item, index)}
+																			name={item.code}
+																			id={item.id}
+																			color='primary' />
+																	}
+																	label={'Not Started'}
+																/>
+																<Typography className='color-circle not-started-circle'></Typography>
+															</ListItem>
+														))
+													}
+
+													{/* <ListItem>
+														<FormControlLabel control={
+															<Checkbox
+																id={`score`}
+																color='primary'
+																onChange={(e) => handleFilterChanged(e, 'item', 1)}
+																checked={true} />}
+															label={'At Risk'} />
+														<Typography className='color-circle at-risk-circle'></Typography>
+													</ListItem>
+													<ListItem>
+														<FormControlLabel control={
+															<Checkbox
+																id={`score`}
+																color='primary'
+																onChange={(e) => handleFilterChanged(e, 'item', 1)}
+																checked={true} />
+														} label={'In Progress'} />
+														<Typography className='color-circle in-progress-circle'></Typography>
+													</ListItem>
+													<ListItem>
+														<FormControlLabel control={
+															<Checkbox
+																id={`score`}
+																color='primary'
+																onChange={(e) => handleFilterChanged(e, 'item', 1)}
+																checked={true} />}
+															label={'On Track'} />
+														<Typography className='color-circle on-track-circle'></Typography>
+													</ListItem> */}
+												</List>
+											</Box>
+										</>
+									}
+
 									{/* <Box className='okr-type-filter'> */}
 									<Box className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
@@ -219,42 +281,18 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 										</List> */}
 									</Box>
 
-									{/* Below filter are commennted for now */}
+									{/* {Show these option only for okr view} */}
+									{tabButtonFilter && tabButtonFilter === 'okrView' &&
+										<Box className='private-public-filter'>
+											<List>
+												<ListItem>
+													<Typography variant='body2'>View Private OKRs</Typography>
+													<Switch name='checkedB' />
+												</ListItem>
+											</List>
+										</Box>
+									}
 
-									{/* <Box className='okr-type-filter'>
-										<Typography variant='body2'>By Type:</Typography>
-										<List>
-											<ListItem>
-												<FormControlLabel
-													control={
-														<Checkbox id={`score`} color='primary' onChange={(e) => onChangeFilter(e, 'inprogress')} />
-													}
-													label={'Not Started'}
-												/>
-												<Typography className='color-circle not-started-circle'></Typography>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'At Risk'} />
-												<Typography className='color-circle at-risk-circle'></Typography>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'In Progress'} />
-												<Typography className='color-circle in-progress-circle'></Typography>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'On Track'} />
-												<Typography className='color-circle on-track-circle'></Typography>
-											</ListItem>
-										</List>
-									</Box>
-									<Box className='private-public-filter'>
-										<List>
-											<ListItem>
-												<Typography variant='body2'>View Private OKRs</Typography>
-												<Switch name='checkedB' />
-											</ListItem>
-										</List>
-									</Box> */}
 								</Fragment>
 							</Paper>
 						</ClickAwayListener>
