@@ -25,7 +25,7 @@ import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 import { LinkOwnerPopover } from './LinkOwnerPopover';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
-import { SearchUserPopover } from './SearchUserPopover';
+import { SearchOwnerPopover } from './SearchOwnerPopover';
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -544,7 +544,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</form>
 				</Box>
 			</Box>
-			{addOwner ? <SearchUserPopover {...props} /> : <></>};
+			{addOwner ? <SearchOwnerPopover {...props} /> : <></>}
 		</Fragment>
 	);
 };
