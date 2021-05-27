@@ -95,12 +95,16 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		const copy = filterObjs.filter((item: any) => item.isChecked);
-		addAlignmentFilter(copy);
+		if (filterObjs.length) {
+			console.log('000000000000', alignmentFilterData);
+			addAlignmentFilter(copy);
+		}
 	}, [filterObjs]);
 
 	useEffect(() => {
-		if (listOkrStatusResult && listOkrStatusResult.okrStatusDetails) {
-			setFilterObjs(listOkrStatusResult.okrStatusDetails);
+		let items = JSON.parse(JSON.stringify(listOkrStatusResult));
+		if (items && items.okrStatusDetails) {
+			setFilterObjs(items.okrStatusDetails);
 		}
 	}, [listOkrStatusResult]);
 
@@ -228,22 +232,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
-													// <ListItem key={index}>
-													// 	<FormControlLabel
-													// 		control={
-													// 			<Checkbox
-													// 				checked={item.isChecked}
-													// 				value={item.id}
-													// 				onChange={(e) => handleFilterChanged(e, item, index)}
-													// 				name={item.code}
-													// 				id={item.id}
-													// 				color='primary'
-													// 			/>
-													// 		}
-													// 		label={item.statusName}
-													// 	/>
-													// </ListItem>
-
 													<ListItem key={index}>
 														<FormControlLabel
 															control={
