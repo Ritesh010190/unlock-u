@@ -7,6 +7,7 @@ const INITIAL_STATE = {
 	teamResult: [],
 	peopleStatus: '',
 	peopleResult: [],
+	alignmentFilterData: [],
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
@@ -67,6 +68,11 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 		case actionTypes.RESET_ALIGNMENT:
 			return {
 				...INITIAL_STATE,
+			};
+		case actionTypes.ADD_ALIGNMENT_FILTER:
+			return {
+				...state,
+				alignmentFilterData: action.filter,
 			};
 		default:
 			return state;

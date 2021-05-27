@@ -30,10 +30,11 @@ import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectRepo
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { getAlignmentData, deleteContributor, acceptKr, fetchOkr } = props;
+	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList } = props;
+
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<String>('relaxed');
+	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -67,6 +68,24 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
+
+	useEffect(() => {
+		getAlignmentData();
+	}, [alignmentFilterData]);
+
+	const getAlignmentData = () => {
+		if (cycleId !== 0 && tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+			let filters = alignmentFilterData.length
+				? alignmentFilterData
+						.filter((item: any) => item.isChecked)
+						.map((item: any) => `searchTexts=${item.code}`)
+						.join('&')
+				: '';
+			filters = filters ? `&${filters}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			getAlignmentList(data);
+		}
+	};
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
