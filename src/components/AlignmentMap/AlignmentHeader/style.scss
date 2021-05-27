@@ -11,7 +11,7 @@
 		left: 0;
 		width: 100%;
 		z-index: 99;
-		transition: all 0.3s ease-in-out;
+		@include transition-value(all 0.3s ease-in-out) ;
 		padding-bottom: 0;
 		background: $color12Light1;
 		.content-header-wrap{
@@ -23,7 +23,7 @@
 				position: absolute;
 				top: 100%;
 				left: 0;
-				background: rgba(161, 171, 185, 0.5);
+				background: $color2Light1;
 			}
 		}
 		.page-title{
@@ -40,38 +40,5 @@
 
 
 
-/* OKR Listing tabs css*/
-.okr-tabs {
-	margin-right: 1em;
-	min-height: 60px;
-	.MuiTab-root {
-		min-width: auto;
-		min-height: 60px;
-		opacity: 1;
-		font-size: $textSize3;
-		margin: 0 0.5em;
-		.MuiTab-wrapper {
-			@include flex;
-			align-items: center;
-			flex-direction: unset;
-			svg {
-				width: 1em;
-				height: 1em;
-				margin: 0 0.3125em 0 0;
-			}
-		}
-		&.Mui-selected {
-			color: $color1;
-			svg {
-				path {
-					fill: $color1;
-				}
-			}
-		}
-	}
-	.MuiTabs-indicator {
-		height: 3px;
-		background-color: $color1;
-	}
-}
+
 

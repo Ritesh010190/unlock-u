@@ -162,12 +162,14 @@
 		}
 	}
 	&.team-progress-cards {
-		.teams-card {
+		.okr-tabpanel-card {
 			min-width: 400px;
-			height: 172px;
+			min-height: 172px;
 			margin-right: 1.25em;
 			margin-top: 0;
-			padding: 1.25em 1.25em 0.75em;
+			.okr-tabpanel-card-bottom {
+				padding: 0 1.25em 0.75em 1.25em;
+			}
 		}
 		.progress-card {
 			min-height: 172px;

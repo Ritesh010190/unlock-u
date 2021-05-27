@@ -16,8 +16,8 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-teams-card alignment-teams-compact-card'>
-				<Box className='teams-card-top'>
+			<Box className='okr-tabpanel-card alignment-teams-card alignment-teams-compact-card'>
+				<Box className='okr-tabpanel-card-top'>
 					{teamOkr?.isSourceExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow connect-icon-first'>
 							<RightArrowIcon />
@@ -28,7 +28,7 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					<Box className='teams-info-details'>
+					<Box className='user-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}
 							style={{
@@ -38,7 +38,7 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 						>
 							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
 						</Avatar>
-						<Box className='team-info-text'>
+						<Box className='user-info-text'>
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
 							<Typography variant='body2'>
 								{`Leader - `}
@@ -51,7 +51,7 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-					<Box className='teams-card-actions'>
+					<Box className='okr-tabpanel-card-actions'>
 						<Box className='progressChart'>
 							<CircularProgress percentage={teamOkr?.teamScore} score={teamOkr?.teamScore} dueDate={teamOkr?.dueDate} />
 						</Box>
@@ -66,8 +66,8 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='teams-card-bottom'>
-					<Box className='team-progress-text'>
+				<Box className='okr-tabpanel-card-bottom'>
+					<Box className='user-progress-text'>
 						{teamOkr?.teamScore === 0 ? (
 							<Typography variant='body2' className='progress-not-started'>
 								{teamOkr?.teamScore || 0}% Progress in last 7 Days

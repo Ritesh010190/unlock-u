@@ -23,8 +23,8 @@ const TeamOkrUltraCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) 
 	});
 	return (
 		<React.Fragment>
-			<Box className='alignment-teams-card alignment-teams-ultracompact-card'>
-				<Box className='teams-card-top'>
+			<Box className='okr-tabpanel-card alignment-teams-card alignment-teams-ultracompact-card'>
+				<Box className='okr-tabpanel-card-top'>
 					{teamOkr?.isSourceExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow connect-icon-first'>
 							<RightArrowIcon />
@@ -35,7 +35,7 @@ const TeamOkrUltraCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) 
 							<RightArrowIcon />
 						</IconButton>
 					)}
-					<Box className='teams-info-details'>
+					<Box className='user-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}
 							style={{
@@ -45,11 +45,11 @@ const TeamOkrUltraCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) 
 						>
 							{getUserName({ firstName: '', lastName: '', fullName: teamOkr.teamName })}
 						</Avatar>
-						<Box className='team-info-text'>
+						<Box className='user-info-text'>
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
 						</Box>
 					</Box>
-					<Box className='teams-card-actions'>
+					<Box className='okr-tabpanel-card-actions'>
 						<Box className='progressText'>
 							<Typography variant='body1' style={{ color: color }}>
 								{teamOkr?.teamScore}%

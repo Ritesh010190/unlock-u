@@ -12,11 +12,11 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
+import { AlignmentMapFilter } from '../AlignmentMapFilter';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
-	console.log('teamResult===>', teamResult);
 	useEffect(() => {
 		setShowNudgeBar(true);
 	}, []);
@@ -63,9 +63,12 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 				</ListItem>
 				{/*	<ListItem>
 						<OKRButton icon={<ExpandIcon />} title={'Expand All'}></OKRButton>
-			       </ListItem>*/}
+					</ListItem>*/}
 				<ListItem className='active-color'></ListItem>
 			</List>
+			<Box className='goal-okr-filter alignment-map-filter'>
+				<AlignmentMapFilter {...props} />
+			</Box>
 			{showNudgeBar ? (
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>

@@ -1,5 +1,5 @@
 @import '../../../../styles/globalVariable.scss';
-.wrapper-container {
+/*.wrapper-container {
 	&.sticky-list-shadow,
 	&.sticky-obj-shadow {
 		&:before {
@@ -567,8 +567,8 @@
 	.no-record-message {
 		padding-top: 1em;
 	}
-}
-/*Progress bar css*/
+}*/
+/*Progress bar css
 .my-obj-listing,
 .create-okr-card {
 	.obj-progress {
@@ -1670,7 +1670,7 @@
 			text-decoration: underline;
 		}
 		&::after {
-			/*content: '';
+		content: '';
 			background: url(../../../../images/grab-icon.svg) no-repeat center 4px;
 			z-index: 1;
 			position: absolute;
@@ -1679,7 +1679,7 @@
 			pointer-events: none;
 			width: 19px;
 			background-color: $backgroundColor1;
-			height: 20px;*/
+			height: 20px;
 		}
 	}
 	::-webkit-resizer {
@@ -1780,7 +1780,7 @@
 		}
 	}
 }
-/* OKR Listing tabs css*/
+/* OKR Listing tabs css
 .okr-tabs {
 	margin-right: 1em;
 	min-height: 60px;
@@ -1820,8 +1820,8 @@
 		padding: 0;
 	}
 }
-
-/*tree structure */
+*/
+/*tree structure 
 .k-treeview {
 	padding: 0px 0px;
 	border-width: 0;
@@ -2114,7 +2114,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 .link-objective-label {
 	color: #39a3fa;
 }
-
+*/
 // .obj-progress {
 // 	.MuiLinearProgress-root {
 // 		height: 15px;
@@ -2173,7 +2173,7 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 // 		line-height: 22px;
 // 	}
 // }
-.teams-okr-btns {
+/*.teams-okr-btns {
 	display: flex;
 	justify-content: flex-end;
 	padding: 1em;
@@ -2506,3 +2506,4 @@ span.text-name {
 		}
 	}
 }
+*/

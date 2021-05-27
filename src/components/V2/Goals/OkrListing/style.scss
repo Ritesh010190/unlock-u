@@ -2479,8 +2479,7 @@ span.text-name {
 	grid-column-gap: 1.25em;
 	display: grid;
 }
-.teams-card {
-	padding: 1.25em;
+.okr-tabpanel-card {
 	margin-top: 1.375em;
 	border-radius: 6px;
 	min-height: 157px;
@@ -2489,32 +2488,52 @@ span.text-name {
 	flex-direction: column;
 	justify-content: space-between;
 	@include box-shadow(0px 0px 5px $color3Light4);
-	.teams-card-top {
+	.okr-tabpanel-card-top {
 		@include flex;
 		justify-content: space-between;
-		.teams-info-details {
+		padding: 1.25em;
+		.user-info-details {
 			@include flex;
 		}
 		.MuiAvatar-colorDefault {
 			font-weight: $fontWeightMed;
 		}
-		.team-info-text {
+		.user-info-text {
 			margin-left: 0.75em;
 			a {
 				color: $color1;
 				text-decoration: underline;
 			}
+			.contribution-text {
+				padding: 0.25em 0 1em;
+				font-weight: $fontWeightBold;
+			}
 		}
-		.teams-card-actions {
-			margin-top: -0.5em;
-			margin-right: -1.1em;
+		.okr-tabpanel-card-actions {
+			@include flex;
+			.kebab-icon {
+				margin-top: -0.75em;
+				margin-right: -1.1em;
+			}
+			.progressChart {
+				max-width: 3.625em;
+				.CircularProgressbar {
+					.CircularProgressbar-text {
+						font-size: 20px !important;
+						font-weight: bold;
+						font-family: $fontFamily;
+					}
+				}
+			}
 		}
 	}
-	.teams-card-bottom {
-		.team-progress-text {
+	.okr-tabpanel-card-bottom {
+		padding: 0.75em 1.25em;
+		.user-progress-text {
 			@include flex;
 			justify-content: space-between;
 			align-items: center;
+			height: 2.25em;
 			.MuiTypography-body2 {
 				font-weight: $fontWeightBold;
 				&.progress-not-started {
@@ -2522,10 +2541,16 @@ span.text-name {
 				}
 				&.progress-started {
 					color: $color1;
+					@include flex;
+					align-items: center;
+					cursor: pointer;
+					svg {
+						margin-right: 0.25em;
+					}
 				}
 			}
 		}
-		.team-progress-bar {
+		.user-progress-bar {
 			button {
 				padding: 0;
 				border: none;
@@ -2582,10 +2607,10 @@ span.text-name {
 				}
 			}
 		}
-		.team-okr-counts {
+		.tabpanel-okr-counts {
 			@include flex;
 			justify-content: space-between;
-			padding-top: 0.5em;
+			padding-top: 0.25em;
 		}
 	}
 	.okr-counts-text {
@@ -2619,6 +2644,47 @@ span.text-name {
 		svg {
 			margin-right: 0.2em;
 			width: 12px;
+		}
+	}
+	.direct-reports-bottom {
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.75em 1.25em;
+		border-top: 1px solid $color5;
+		.teams-tags {
+			.team-tag {
+				@include flex;
+				@include border-radius(3px);
+				overflow: hidden;
+				.MuiTypography-body2 {
+					padding: 0.2em 0.45em;
+					font-weight: $fontWeightBold;
+				}
+				&.recruitment-tag {
+					background: #fce1ce;
+					.MuiTypography-body2 {
+						color: #df6321;
+					}
+				}
+				&.performance-tag {
+					background: #e8e8a5;
+					.MuiTypography-body2 {
+						color: #798819;
+					}
+				}
+				.team-progress {
+					.MuiTypography-body2 {
+						color: $backgroundColor1;
+					}
+					&.red {
+						background: $backgroundColor6;
+					}
+				}
+				.team-tag-text {
+					max-width: 100px;
+				}
+			}
 		}
 	}
 }
