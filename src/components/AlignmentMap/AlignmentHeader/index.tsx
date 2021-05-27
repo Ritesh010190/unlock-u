@@ -116,7 +116,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	const handleTabChange = (event: any, newValue: Number) => {
-		setTabButtonFilter('')
+		setTabButtonFilter('');
 		setTabValue(newValue);
 		setIsTabChanged(true);
 	};

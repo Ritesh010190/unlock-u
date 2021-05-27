@@ -19,7 +19,15 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData, tabButtonFilter, okrMasterData, calledFrom } = props;
+	const {
+		t,
+		listOkrStatusResult,
+		addAlignmentFilter,
+		alignmentFilterData,
+		tabButtonFilter,
+		okrMasterData,
+		calledFrom,
+	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const anchorRef = useRef(null);
@@ -188,7 +196,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Fragment>
 									{/* {Show these option only for okr view} */}
-									{((tabButtonFilter && tabButtonFilter === 'okrView') || (calledFrom && calledFrom !== 'okrViewPrimaryTab')) && (
+									{((tabButtonFilter && tabButtonFilter === 'okrView') ||
+										(calledFrom && calledFrom !== 'okrViewPrimaryTab')) && (
 										<>
 											<Box className='okr-type-filter'>
 												<Typography variant='body2'>By Type:</Typography>
