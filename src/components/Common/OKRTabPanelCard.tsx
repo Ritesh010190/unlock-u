@@ -6,6 +6,7 @@ import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { OKRButton } from './OKRButton';
+import { getUserName } from '../../config/utils';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, userDetail, t, currentUser } = props;
@@ -15,7 +16,22 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			<Box className='okr-tabpanel-card'>
 				<Box className='okr-tabpanel-card-top'>
 					<Box className='user-info-details'>
-						<Avatar></Avatar>
+						{directData?.imagePath ? (
+							<Avatar
+								className='avatar-default'
+								alt={`${directData?.firstName} ${directData?.lastName}`}
+								src={directData?.imagePath}
+							/>
+						) : (
+							<Avatar className='avatar-default'>
+								{getUserName({
+									firstName: directData?.firstName,
+									lastName: directData?.lastName,
+									fullName: directData?.fullname,
+								})}
+							</Avatar>
+						)}
+
 						<Box className='user-info-text'>
 							<Typography variant='h4'>
 								{directData?.firstName}

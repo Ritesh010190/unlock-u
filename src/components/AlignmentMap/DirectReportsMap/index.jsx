@@ -17,6 +17,7 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import { localBindData } from './localData';
 
 let diagramInstance;
@@ -55,6 +56,10 @@ export default class DirectReportsMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
+		if (data.data.employeeId == this.props.userDetail.employeeId) {
+			return <PeopleRootNode {...this.props} data={data} userDetail={this.props.userDetail} />;
+		}
+	
 		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
 	};
 	rendereComplete() {
