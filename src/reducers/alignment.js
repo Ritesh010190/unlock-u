@@ -10,7 +10,6 @@ const INITIAL_STATE = {
 	alignmentFilterData: [],
 	directReportResultStatus: '',
 	directReportResult: [],
-
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
