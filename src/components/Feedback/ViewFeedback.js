@@ -180,7 +180,13 @@ export default function ViewFeedback(props) {
 				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
-							{objective.assignmentTypeId !== 1 ? objectiveName : objective.keyDescription}
+							{/* This is for Dashboard Listing */}
+							{objective.assignmentTypeId && objective.assignmentTypeId !== 1
+								? objectiveName
+								: objective.keyDescription}
+
+							{/* This is for Alignment map */}
+							{objective.objectiveType ? objective.name : ''}
 						</Typography>
 					</div>
 					<div className='okr-keys'>
