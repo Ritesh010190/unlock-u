@@ -148,7 +148,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, [goalDetail]);
 
 	useEffect(() => {
-		console.log(keyAttribute);
 		if (keyAttribute && keyAttribute.contributors) {
 			setContributorDetails(keyAttribute.contributors);
 		} else if (keyData && keyData.contributors) {

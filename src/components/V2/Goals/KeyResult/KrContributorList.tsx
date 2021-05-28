@@ -8,7 +8,6 @@ import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRPopover } from '../../../Common/OKRPopover';
 
 export const KrContributorList: React.FC<any> = (props) => {
-	console.log(props);
 	const {
 		t,
 		objectiveDetail,
