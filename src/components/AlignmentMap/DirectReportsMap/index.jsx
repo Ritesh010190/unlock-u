@@ -113,7 +113,8 @@ export default class DirectReportsMap extends SampleBase {
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					//return item;
+					item.employeeId = JSON.stringify(item.employeeId);
+					return item;
 				});
 		}
 
@@ -162,10 +163,10 @@ export default class DirectReportsMap extends SampleBase {
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
-								id: 'Id',
-								parentId: 'Manager',
-								dataSource: new DataManager(localBindData),
-								//dataSource: new DataManager(alignmentData),
+								id: 'employeeId',
+								parentId: 'parent',
+								//dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.nodeTemplate = template.bind(data);
 									nodeModel.template = template;
