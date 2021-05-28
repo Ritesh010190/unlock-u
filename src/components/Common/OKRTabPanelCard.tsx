@@ -2,9 +2,10 @@ import React, { Fragment } from 'react';
 import { Box, Avatar, Typography } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
 import { TeamsPopperMenu } from '../V2/Goals/TeamsPopperMenu';
-import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
+import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
+import { OKRButton } from './OKRButton';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, userDetail, t, currentUser } = props;
@@ -30,7 +31,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='progressChart'>
 							<CircularProgress percentage={directData?.score} score={directData?.score} />
 						</Box>
-						<TeamsPopperMenu {...props} />
+						<OKRButton className='kebab-icon' icon={<KebabIcon />} />
 					</Box>
 				</Box>
 				<Box className='okr-tabpanel-card-bottom'>
