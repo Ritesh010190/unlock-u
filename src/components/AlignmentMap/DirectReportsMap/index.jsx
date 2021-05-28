@@ -55,7 +55,7 @@ export default class DirectReportsMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		return <OKRTabPanelCard />;
+		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -117,7 +117,6 @@ export default class DirectReportsMap extends SampleBase {
 					return item;
 				});
 		}
-
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />

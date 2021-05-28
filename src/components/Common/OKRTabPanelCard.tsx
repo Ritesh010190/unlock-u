@@ -7,7 +7,8 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { teamsOKRDetails, teamsOKR, userDetail, t, currentUser, handleMenuAction } = props;
+	const { data, userDetail, t, currentUser } = props;
+	const directData = data.data;
 	return (
 		<Fragment>
 			<Box className='okr-tabpanel-card'>
@@ -15,24 +16,21 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					<Box className='user-info-details'>
 						<Avatar></Avatar>
 						<Box className='user-info-text'>
-							<Typography variant='h4'>Beatrix Philipp</Typography>
-							<Typography variant='body2'>Director of National Sales</Typography>
+							<Typography variant='h4'>
+								{directData?.firstName}
+								{directData?.lastName}
+							</Typography>
+							<Typography variant='body2'>{directData?.designation}</Typography>
 							<Typography className='contribution-text' variant='body2'>
-								<LinkIcon /> 3 Contributions
+								<LinkIcon /> {directData?.contributions} Contributions
 							</Typography>
 						</Box>
 					</Box>
 					<Box className='okr-tabpanel-card-actions'>
 						<Box className='progressChart'>
-							<CircularProgress percentage={80} score='80%' />
+							<CircularProgress percentage={directData?.score} score={directData?.score} />
 						</Box>
-						<TeamsPopperMenu
-							team={teamsOKRDetails}
-							t={t}
-							currentUser={currentUser}
-							{...props}
-							handleMenuAction={handleMenuAction}
-						/>
+						<TeamsPopperMenu {...props} />
 					</Box>
 				</Box>
 				<Box className='okr-tabpanel-card-bottom'>
@@ -44,8 +42,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							</Typography>
 							<Box className='tabpanel-okr-counts'>
 								<Box className='okr-counts-text'>
-									<Typography variant='body2'>2 Objective(s)</Typography>
-									<Typography variant='body2'>5 Key Result(s)</Typography>
+									<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
+									<Typography variant='body2'>{directData?.keyResultCount} Key Result(s)</Typography>
 								</Box>
 							</Box>
 						</Box>
@@ -55,16 +53,16 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					<Box className='teams-tags'>
 						<Box className='team-tag recruitment-tag'>
 							<Box className='team-tag-text'>
-								<Typography variant='body2'>Recruitment</Typography>
+								<Typography variant='body2'>{directData?.organizationName}</Typography>
 							</Box>
 							<Box className='team-progress red'>
-								<Typography variant='body2'>20%</Typography>
+								<Typography variant='body2'>{directData?.progress}%</Typography>
 							</Box>
 						</Box>
 					</Box>
 					<Box className='user-count-txt'>
 						<ProfileIcon />
-						<Typography variant='body2'>5</Typography>
+						<Typography variant='body2'>{directData?.contributorsCount}</Typography>
 					</Box>
 				</Box>
 			</Box>
