@@ -55,7 +55,7 @@ export default class DirectReportsMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		return <OKRTabPanelCard />;
+		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -92,8 +92,8 @@ export default class DirectReportsMap extends SampleBase {
 	render() {
 		const { directReportResult } = this.props;
 		//const { t } = useTranslation();
-		console.log("directReportResult", directReportResult);
-		console.log("userDetail",this.props.userDetail);
+		console.log('directReportResult', directReportResult);
+		console.log('userDetail', this.props.userDetail);
 		let alignmentData = [];
 		if (directReportResult.length <= 0) {
 			return (
@@ -108,15 +108,14 @@ export default class DirectReportsMap extends SampleBase {
 				directReportResult &&
 				directReportResult.length > 0 &&
 				directReportResult.map((item, i) => {
-					if (item.employeeId === this.props.userDetail.employeeId){
+					if (item.employeeId === this.props.userDetail.employeeId) {
 						item.parent = '';
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					//return item;
+					return item;
 				});
 		}
-
 		return (
 			<Box className='diagram-control-pane'>
 				<MenuComponent items={this.menuItems} />
