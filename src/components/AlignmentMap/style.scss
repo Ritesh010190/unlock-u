@@ -1388,3 +1388,24 @@
 	padding-left:4%;
 	padding-right: 4%;
 }
+/**searched user info**/
+.back-link{
+	margin-right: 5px;
+	a{
+		@include flex;
+	}
+	svg{
+		width:10px;
+		path{
+			fill:$color1;
+			stroke: $color1;
+		}
+	}
+}
+.searched-user-info{
+	@include flex;
+	align-items: center;
+	.MuiAvatar-root{
+		margin-right: 9px;
+	}
+}
