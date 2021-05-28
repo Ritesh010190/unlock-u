@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, Avatar, Typography } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
-import { TeamsPopperMenu } from '../V2/Goals/TeamsPopperMenu';
 import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
