@@ -70,7 +70,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					<Box className='teams-tags'>
 						<Box className='team-tag recruitment-tag'>
 							<Box className='team-tag-text'>
-								<Typography variant='body2'>{directData?.organizationName}</Typography>
+								{directData?.organizationName.length > 10 ? (
+									<Typography variant='body2'>{directData?.organizationName.substring(0, 10)}...</Typography>
+								) : (
+									<Typography variant='body2'>{directData?.organizationName}</Typography>
+								)}
 							</Box>
 							<Box className='team-progress red'>
 								<Typography variant='body2'>{directData?.progress}%</Typography>

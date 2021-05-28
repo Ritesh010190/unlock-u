@@ -30,6 +30,7 @@ export default class DirectReportsMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 	}
+	
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -48,7 +49,7 @@ export default class DirectReportsMap extends SampleBase {
 				break;
 		}
 	}
-
+    
 	diagramTemplate = (data) => {
 		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
 		if (cardobject.length > 0) {
@@ -59,7 +60,7 @@ export default class DirectReportsMap extends SampleBase {
 		if (data.data.employeeId == this.props.userDetail.employeeId) {
 			return <PeopleRootNode {...this.props} data={data} userDetail={this.props.userDetail} />;
 		}
-	
+
 		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
 	};
 	rendereComplete() {
