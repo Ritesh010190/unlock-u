@@ -72,7 +72,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 			       </ListItem>*/}
 				<ListItem className='active-color'></ListItem>
 			</List>
-			<Box className='teams-filter team-filter-no-percentage'>
+			{/*	<Box className='teams-filter team-filter-no-percentage'>
 				<Box className='teams-filter-btns'>
 					<OKRButton className={`all-teams-btn`} text='All' />
 					<OKRButton key={'teamId'} className={`team-btn`} text={'Performance Management'} />
@@ -103,12 +103,6 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 												<ProgressLabel percentage={'40'} />
 											</MenuItem>
 
-											{/* <MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
-														<ListItemAvatar className='view-teams-icon'>
-															<TeamIcon />
-														</ListItemAvatar>
-														<ListItemText primary={<Typography variant='h5'>View all Teams</Typography>} />
-													</MenuItem> */}
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>
@@ -125,7 +119,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 			<Box className='searched-user-info'>
 				<Avatar></Avatar>
 				<Typography variant='h4'>Beatrix Philipp</Typography>
-			</Box>
+			</Box> */}
 		</Box>
 	);
 };

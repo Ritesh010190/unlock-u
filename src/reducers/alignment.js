@@ -8,6 +8,9 @@ const INITIAL_STATE = {
 	peopleStatus: '',
 	peopleResult: [],
 	alignmentFilterData: [],
+	directReportResultStatus: '',
+	directReportResult: [],
+
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
@@ -59,6 +62,22 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				teamStatus: 'error',
+			};
+		case actionTypes.FETCH_DIRECT_REPORTS_PENDING:
+			return {
+				...state,
+				directReportResultStatus: 'pending',
+			};
+		case actionTypes.FETCH_DIRECT_REPORTS_SUCCESS:
+			return {
+				...state,
+				teamStatus: 'success',
+				directReportResult: action.payload.entityList,
+			};
+		case actionTypes.FETCH_DIRECT_REPORTS_FAILED:
+			return {
+				...state,
+				directReportResultStatus: 'error',
 			};
 		case actionTypes.UPDATE_ALIGNMENT:
 			return {

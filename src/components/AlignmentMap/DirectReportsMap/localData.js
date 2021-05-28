@@ -26,13 +26,12 @@ exports.localBindData = [
 	//{ Id: '21', Role: 'Quality Control Department', Manager: 'parent', color: '#2E95D8' },
 	{
 		Id: 'group',
-		children: ['2', '3','4'],
-		Manager:'parent'
+		children: ['2', '3', '4'],
+		Manager: 'parent',
 	},
 	{
 		Id: 'group1',
-		children: ['5', '6','7'],
-		Manager:'parent'
+		children: ['5', '6', '7'],
+		Manager: 'parent',
 	},
-	
 ];

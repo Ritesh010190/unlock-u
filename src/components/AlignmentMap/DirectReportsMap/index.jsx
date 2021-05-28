@@ -90,10 +90,12 @@ export default class DirectReportsMap extends SampleBase {
 	}
 
 	render() {
-		const { alignResult } = this.props;
+		const { directReportResult } = this.props;
 		//const { t } = useTranslation();
+		console.log("directReportResult", directReportResult);
+		console.log("userDetail",this.props.userDetail);
 		let alignmentData = [];
-	/*	if (alignResult.length <= 0) {
+		if (directReportResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -103,16 +105,17 @@ export default class DirectReportsMap extends SampleBase {
 			);
 		} else {
 			alignmentData =
-				alignResult &&
-				alignResult.length > 0 &&
-				alignResult.map((item, i) => {
-					//item.index = i + 1;
-					if (item.parent.length === 0) {
+				directReportResult &&
+				directReportResult.length > 0 &&
+				directReportResult.map((item, i) => {
+					if (item.employeeId === this.props.userDetail.employeeId){
 						item.parent = '';
+					} else {
+						item.parent = this.props.userDetail.employeeId;
 					}
-					return item;
+					//return item;
 				});
-		}*/
+		}
 
 		return (
 			<Box className='diagram-control-pane'>
@@ -266,9 +269,9 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
-	connector.targetDecorator.shape = "None";
-    connector.type = "Orthogonal";
-    connector.constraints = 0;
-    connector.cornerRadius = 0;
-    return connector;
+	connector.targetDecorator.shape = 'None';
+	connector.type = 'Orthogonal';
+	connector.constraints = 0;
+	connector.cornerRadius = 0;
+	return connector;
 }
