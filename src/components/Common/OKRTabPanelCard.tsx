@@ -9,7 +9,7 @@ import { OKRButton } from './OKRButton';
 import { getUserName } from '../../config/utils';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, userDetail, t, currentUser } = props;
+	const { data } = props;
 	const directData = data.data;
 	return (
 		<Fragment>

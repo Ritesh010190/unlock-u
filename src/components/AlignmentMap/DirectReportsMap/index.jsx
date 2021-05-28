@@ -30,7 +30,7 @@ export default class DirectReportsMap extends SampleBase {
 		};
 		template = this.diagramTemplate;
 	}
-	
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -49,7 +49,7 @@ export default class DirectReportsMap extends SampleBase {
 				break;
 		}
 	}
-    
+
 	diagramTemplate = (data) => {
 		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
 		if (cardobject.length > 0) {
