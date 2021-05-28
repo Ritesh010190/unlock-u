@@ -33,7 +33,8 @@ function a11yProps(index: number) {
 }
 
 export const AlignmentMapTabs: React.FC<any> = (props) => {
-	const { tabValue, handleTabChange, tabFilter, setTabFilter, setTabButtonFilter, tabButtonFilter } = props;
+	const { tabValue, handleTabChange, tabFilter, setTabFilter, setTabButtonFilter, tabButtonFilter, userDetail } = props;
+	console.log(userDetail.directReports);
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
@@ -46,12 +47,16 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				{...a11yProps(0)}
 			/>
 			{<Tab icon={<TeamIcon />} label='Team OKRs' onClick={() => setTabFilter('relaxed')} {...a11yProps(1)} />}
-			<Tab
-				icon={<DirectReportsIcon />}
-				label='Direct Reports'
-				onClick={() => setTabFilter('relaxed')}
-				{...a11yProps(2)}
-			/>
+			{userDetail.directReports === true ? (
+				<Tab
+					icon={<DirectReportsIcon />}
+					label='Direct Reports'
+					onClick={() => setTabFilter('relaxed')}
+					{...a11yProps(2)}
+				/>
+			) : (
+				<></>
+			)}
 		</Tabs>
 	);
 };
