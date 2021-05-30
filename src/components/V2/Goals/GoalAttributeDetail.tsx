@@ -227,6 +227,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		setlinkOwnerLoading(false);
 	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
@@ -393,7 +400,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
 												{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
 													<Fragment>
-														<Box className='teams-listing'>
+														<Box
+															className='teams-listing'
+															onClick={(event) => {
+																setCustomStyle(false);
+																setAddContributorAnchorEl(
+																	addContributorAnchorEl ? null : anchorEl || event.currentTarget
+																);
+																setAddContributorOpen(true);
+															}}
+														>
 															<Box className='owner-info'>
 																<ListItemAvatar>
 																	<Avatar
@@ -424,16 +440,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															{goalsAttribute.goalTypeId === 1 ? (
-																<OKRButton
-																	icon={<DownFilledArrow />}
-																	handleClick={(event) => {
-																		setCustomStyle(false);
-																		setAddContributorAnchorEl(
-																			addContributorAnchorEl ? null : anchorEl || event.currentTarget
-																		);
-																		setAddContributorOpen(true);
-																	}}
-																></OKRButton>
+																<OKRButton icon={<DownFilledArrow />}></OKRButton>
 															) : (
 																<></>
 															)}
@@ -466,16 +473,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															{goalsAttribute.goalTypeId === 1 ? (
-																<OKRButton
-																	icon={<DownFilledArrow />}
-																	handleClick={(event) => {
-																		setCustomStyle(false);
-																		setAddContributorAnchorEl(
-																			addContributorAnchorEl ? null : anchorEl || event.currentTarget
-																		);
-																		setAddContributorOpen(true);
-																	}}
-																></OKRButton>
+																<OKRButton icon={<DownFilledArrow />}></OKRButton>
 															) : (
 																<></>
 															)}
@@ -565,7 +563,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			</Box>
 			<SearchOwnerPopover
 				{...props}
-				popperAddClassName={'search-add-contributor-popup'}
 				addContributorAnchorEl={addContributorAnchorEl}
 				addContributorOpen={addContributorOpen}
 				setAddContributorOpen={setAddContributorOpen}
@@ -577,7 +574,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					horizontal: 'right',
 				}}
 				searchPlaceHolderText={t('SearchEmployee')}
-				handleSearchUserInputChange={() => {}}
+				handleSearchUserInputChange={handleSearchUserInputChange}
 			/>
 		</Fragment>
 	);

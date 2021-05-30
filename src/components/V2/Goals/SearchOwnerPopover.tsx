@@ -11,24 +11,22 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		isCustomStyle,
 		onSelectedUser,
 		handleSearchUserInputChange,
-		popperAddClassName,
-		popperAnchorOrigin,
 		searchPlaceHolderText,
 	} = props;
 
 	return (
 		<OKRPopover
-			popperClassName={`search-contributor-popup ${popperAddClassName}`}
+			popperClassName={'search-owner-popup'}
 			popperInnerClass={'search-contributor-inner'}
-			addButtonClassName='add-btn3'
-			isButtonVisible={true}
+			isButtonVisible={false}
 			anchorEl={addContributorAnchorEl}
 			open={addContributorOpen}
 			setOpen={setAddContributorOpen}
 			setAnchorEl={setAddContributorAnchorEl}
 			handlePopperClose={() => {}}
 			useCustomStyle={isCustomStyle}
-			popperAnchorOrigin={popperAnchorOrigin}
+			popperAnchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+			popperTransformOrigin={{ vertical: 'top', horizontal: 'left' }}
 		>
 			<SearchUsers
 				module={'myGoal'}
