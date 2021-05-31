@@ -377,8 +377,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-										? objectiveDetail.isPrivate
-										: goalsAttribute.isPrivate,
+									? objectiveDetail.isPrivate
+									: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
