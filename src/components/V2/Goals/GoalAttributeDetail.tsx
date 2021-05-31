@@ -78,6 +78,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (objectiveDetail.teamOkrRequests?.length > 0) {
 			goalsAttribute.goalTypeId = 1;
 		}
+		if (objectiveDetail.owner && !goalsAttribute.owner) {
+			goalsAttribute.owner = objectiveDetail.owner;
+			goalsAttribute.ownerDesignation = objectiveDetail.ownerDesignation;
+			goalsAttribute.ownerEmailId = objectiveDetail.ownerEmailId;
+			goalsAttribute.ownerFirstName = objectiveDetail.ownerFirstName;
+			goalsAttribute.ownerLastName = objectiveDetail.ownerLastName;
+			goalsAttribute.ownerImagePath = objectiveDetail.ownerImagePath;
+			goalsAttribute.ownerEmployeeCode = objectiveDetail.ownerEmployeeCode;
+		}
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			if (goalsAttribute.goalTypeId === 1) {
@@ -407,7 +416,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 											<Box className='kr-field-row assigned-btn'>
 												<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-												{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
+												{goalsAttribute && goalsAttribute.owner && goalsAttribute.ownerFirstName ? (
 													<Fragment>
 														<Box
 															className='teams-listing'
