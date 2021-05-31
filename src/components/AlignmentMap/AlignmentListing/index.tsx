@@ -18,6 +18,7 @@ import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 import { createSocket } from 'dgram';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import DirectReportsMap from '../DirectReportsMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -37,6 +38,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		addAlignmentFilter,
 		alignmentFilterData,
 		showAddGoal,
+		directReportResultStatus,
+		directReportResult,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -135,7 +138,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		getPeopleData();
 		fetchTeamsAlignmentMap();
 	}, [alignmentFilterData]);
-
+	useEffect(() => {
+		fetchDirectsReportsMap();
+	}, []);
 	const getPeopleData = () => {
 		if (tabValue === 0 && ['peoplerelaxed', 'peoplecompact', 'peopleultracompact'].indexOf(tabFilter) > -1) {
 			let filters = alignmentFilterData.length
@@ -161,6 +166,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			filters = filters ? `&${filters}` : '';
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.fetchTeamsAlignmentMap(data);
+		}
+	};
+	const fetchDirectsReportsMap = () => {
+		if (tabValue === 2) {
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.fetchDirectsReportsMap(data);
 		}
 	};
 	const fetchOkr = (isLoader: boolean) => {
@@ -317,7 +328,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
-
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -710,7 +720,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								<OKRTabPanelCard />
+								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>compact card</Box>
