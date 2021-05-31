@@ -20,7 +20,6 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 	return (
 		<OKRPopover
 			popperClassName={'search-owner-popup'}
-			popperInnerClass={'search-contributor-inner'}
 			isButtonVisible={false}
 			anchorEl={addContributorAnchorEl}
 			open={addContributorOpen}
