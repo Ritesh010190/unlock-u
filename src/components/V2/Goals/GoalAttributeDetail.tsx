@@ -60,6 +60,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkOwnerLoading, setlinkOwnerLoading] = useState<boolean>(false);
 	const [linkOwnerOpen, setLinkOwnerOpen] = useState<boolean>(false);
 	const [linkObjectiveData, setLinkObjectiveData] = useState<any[]>([]);
+	const [showTeamsUsersOnly, setshowTeamsUsersOnly] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
@@ -199,33 +200,41 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const linkSelectedOwner = (selectedLink: any) => {
-		setLinkOwnerOpen(false);
-		let d = goalsAttribute;
-		goalsAttribute.owner = selectedLink.employeeId;
-		goalsAttribute.ownerDesignation = selectedLink.designation;
-		goalsAttribute.ownerEmailId = selectedLink.employeeId;
-		goalsAttribute.ownerFirstName = selectedLink.firstName;
-		goalsAttribute.ownerLastName = selectedLink.lastName;
-		goalsAttribute.ownerImagePath = selectedLink.imagePath;
-		goalsAttribute.ownerEmployeeCode = selectedLink.employeeCode;
+		//setLinkOwnerOpen(false);
+		setGoalsAttribute({
+			...goalsAttribute,
+			owner: selectedLink.employeeId,
+			ownerDesignation: selectedLink.designation,
+			ownerEmailId: selectedLink.employeeId,
+			ownerFirstName: selectedLink.firstName,
+			ownerLastName: selectedLink.lastName,
+			ownerImagePath: selectedLink.imagePath,
+			ownerEmployeeCode: selectedLink.employeeCode,
+		});
+		setAddContributorOpen(false);
 	};
 
-	const onHandleLinkOwnerClick = async (event: any) => {
-		setlinkOwnerLoading(true);
-		setLinkOwnerOpen(true);
-		setTimeout(function () {
-			let element = document.getElementById('owner-link');
-			if (element) {
-				element.scrollIntoView();
-			}
-		}, 200);
+	const onHandleLinkOwnerClick = async () => {
+		//setlinkOwnerLoading(true);
+		//setLinkOwnerOpen(true);
+		// setTimeout(function () {
+		// 	let element = document.getElementById('owner-link');
+		// 	if (element) {
+		// 		element.scrollIntoView();
+		// 	}
+		// }, 200);
+		setshowTeamsUsersOnly(false);
 		let tId =
 			goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
 		const apiRes = await props.getLinkObjectiveData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			apiRes.data.entity.teamEmployees.map((teamItem: any) => {
+				teamItem.organisationName = apiRes.data.entity.organisationName;
+			});
 			setLinkObjectiveData(apiRes.data.entity.teamEmployees);
+			setshowTeamsUsersOnly(true);
 		}
-		setlinkOwnerLoading(false);
+		//setlinkOwnerLoading(false);
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
@@ -408,6 +417,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	addContributorAnchorEl ? null : anchorEl || event.currentTarget
 																);
 																setAddContributorOpen(true);
+																onHandleLinkOwnerClick();
 															}}
 														>
 															<Box className='owner-info'>
@@ -439,7 +449,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
 																</Box>
 															</Box>
-															{goalsAttribute.goalTypeId === 1 ? (
+															{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
 																<OKRButton icon={<DownFilledArrow />}></OKRButton>
 															) : (
 																<></>
@@ -448,7 +458,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													</Fragment>
 												) : (
 													<Fragment>
-														<Box className='teams-listing'>
+														<Box
+															className='teams-listing'
+															onClick={(event) => {
+																setCustomStyle(false);
+																setAddContributorAnchorEl(
+																	addContributorAnchorEl ? null : anchorEl || event.currentTarget
+																);
+																setAddContributorOpen(true);
+																onHandleLinkOwnerClick();
+															}}
+														>
 															<Box className='owner-info'>
 																<ListItemAvatar>
 																	<Avatar
@@ -472,7 +492,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
 																</Box>
 															</Box>
-															{goalsAttribute.goalTypeId === 1 ? (
+															{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
 																<OKRButton icon={<DownFilledArrow />}></OKRButton>
 															) : (
 																<></>
@@ -561,21 +581,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</form>
 				</Box>
 			</Box>
-			<SearchOwnerPopover
-				{...props}
-				addContributorAnchorEl={addContributorAnchorEl}
-				addContributorOpen={addContributorOpen}
-				setAddContributorOpen={setAddContributorOpen}
-				setAddContributorAnchorEl={setAddContributorAnchorEl}
-				isCustomStyle={customStyle}
-				onSelectedUser={() => {}}
-				popperAnchorOrigin={{
-					vertical: 'bottom',
-					horizontal: 'right',
-				}}
-				searchPlaceHolderText={t('SearchEmployee')}
-				handleSearchUserInputChange={handleSearchUserInputChange}
-			/>
+			{showTeamsUsersOnly &&
+				<SearchOwnerPopover
+					{...props}
+					addContributorAnchorEl={addContributorAnchorEl}
+					addContributorOpen={addContributorOpen}
+					setAddContributorOpen={setAddContributorOpen}
+					setAddContributorAnchorEl={setAddContributorAnchorEl}
+					isCustomStyle={customStyle}
+					onSelectedUser={() => { }}
+					popperAnchorOrigin={{
+						vertical: 'bottom',
+						horizontal: 'right',
+					}}
+					searchPlaceHolderText={t('SearchOwner')}
+					handleSearchUserInputChange={handleSearchUserInputChange}
+					linkObjectiveData={linkObjectiveData}
+					showTeamsUsersOnly={showTeamsUsersOnly}
+					linkSelectedOwner={linkSelectedOwner}
+				/>
+			}
 		</Fragment>
 	);
 };

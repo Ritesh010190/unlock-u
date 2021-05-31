@@ -24,6 +24,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 		multiple,
 		text,
 		onInputChange,
+		linkObjectiveData,
+		showTeamsUsersOnly,
+		linkSelectedOwner
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -64,16 +67,26 @@ export const SearchUsers: React.FC<any> = (props) => {
 	}, [defaultFocus]);
 
 	useEffect(() => {
-		if (ref.current && ref.current.getInput().value !== '') {
-			makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
-				const options = initial.options.concat(resp.options);
-				setInitial({
-					...initial,
-					isLoading: false,
-					options,
-					totalCount: resp.totalCount,
-				});
+		if (showTeamsUsersOnly == true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
 			});
+		} else {
+			if (ref.current && ref.current.getInput().value !== '') {
+				makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
+					const options = initial.options.concat(resp.options);
+					setInitial({
+						...initial,
+						isLoading: false,
+						options,
+						totalCount: resp.totalCount,
+					});
+				});
+			}
 		}
 	}, [globalSearchPage]);
 
@@ -141,13 +154,24 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleSearch = async (query: any) => {
-		const resp = await makeAndHandleRequest(query);
-		setInitial({
-			...initial,
-			isLoading: false,
-			options: resp.options,
-			totalCount: resp.totalCount,
-		});
+		if (showTeamsUsersOnly == true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
+			});
+		}
+		else {
+			const resp = await makeAndHandleRequest(query);
+			setInitial({
+				...initial,
+				isLoading: false,
+				options: resp.options,
+				totalCount: resp.totalCount,
+			});
+		}
 	};
 
 	const _handleInputChange = (input: any) => {
@@ -169,37 +193,49 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleOnChange = (selected: any) => {
-		updatePage(1);
-
-		if (module === 'myGoal') {
-			if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
-				onSelectedUser(selected, ref);
-			}
-			setInitial({ ...initial, selected });
-			if (module === 'myGoal') {
-				try {
-					ref.current.blur();
-				} catch (err) {}
-				ref.current.clear();
-				setInitial({
-					isLoading: false,
-					options: [],
-					query: null,
-					page: 1,
-					selected: [],
-				});
-			}
+		if (showTeamsUsersOnly == true) {
+			linkSelectedOwner(selected[0]);
+			ref.current.clear();
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+				selected: [],
+			});
 		} else {
-			try {
-				ref.current.clear();
-				setInitial({
-					isLoading: false,
-					options: [],
-					query: null,
-					page: 1,
-					selected: [],
-				});
-			} catch (err) {}
+			updatePage(1);
+
+			if (module === 'myGoal') {
+				if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
+					onSelectedUser(selected, ref);
+				}
+				setInitial({ ...initial, selected });
+				if (module === 'myGoal') {
+					try {
+						ref.current.blur();
+					} catch (err) { }
+					ref.current.clear();
+					setInitial({
+						isLoading: false,
+						options: [],
+						query: null,
+						page: 1,
+						selected: [],
+					});
+				}
+			} else {
+				try {
+					ref.current.clear();
+					setInitial({
+						isLoading: false,
+						options: [],
+						query: null,
+						page: 1,
+						selected: [],
+					});
+				} catch (err) { }
+			}
 		}
 	};
 
@@ -237,6 +273,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
+					linkObjectiveData={linkObjectiveData}
+					showTeamsUsersOnly={showTeamsUsersOnly}
+					linkSelectedOwner={linkSelectedOwner}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
@@ -257,6 +296,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 											</Typography>
 											<Typography variant='body2' color='textSecondary'>
 												{option.designation}
+											</Typography>
+											<Typography className='objective-chips'>
+												<span className='objective-chip quarter-chip'> {option.organisationName}</span>
 											</Typography>
 										</Box>
 									</Box>

@@ -12,6 +12,9 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		onSelectedUser,
 		handleSearchUserInputChange,
 		searchPlaceHolderText,
+		linkObjectiveData,
+		showTeamsUsersOnly,
+		linkSelectedOwner
 	} = props;
 
 	return (
@@ -35,6 +38,9 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 				defaultFocus={true}
 				onInputChange={handleSearchUserInputChange}
 				placeHolderText={searchPlaceHolderText}
+				linkObjectiveData={linkObjectiveData}
+				showTeamsUsersOnly={showTeamsUsersOnly}
+				linkSelectedOwner={linkSelectedOwner}
 			/>
 		</OKRPopover>
 	);
