@@ -1,13 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Box } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Box, Chip } from '@material-ui/core';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import '../../styles/globalSearch.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
+import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 
 export const SearchUsers: React.FC<any> = (props) => {
 	const {
@@ -318,9 +319,17 @@ export const SearchUsers: React.FC<any> = (props) => {
 											<Typography variant='body2' color='textSecondary'>
 												{option.designation}
 											</Typography>
-											<Typography className='objective-chips'>
-												<span className='objective-chip quarter-chip'> {option.organisationName}</span>
-											</Typography>
+											<Box className='teams-chips'>
+												<Chip
+													className='chip'
+													style={{
+														backgroundColor: getRandomBackgroundColor(),
+														color: getRandomColor(),
+													}}
+													label={option.organisationName}
+													title={option.organisationName}
+												/>
+											</Box>
 										</Box>
 									</Box>
 								</Box>
