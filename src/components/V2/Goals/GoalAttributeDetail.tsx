@@ -581,7 +581,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</form>
 				</Box>
 			</Box>
-			{showTeamsUsersOnly &&
+			{showTeamsUsersOnly && (
 				<SearchOwnerPopover
 					{...props}
 					addContributorAnchorEl={addContributorAnchorEl}
@@ -589,7 +589,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					setAddContributorOpen={setAddContributorOpen}
 					setAddContributorAnchorEl={setAddContributorAnchorEl}
 					isCustomStyle={customStyle}
-					onSelectedUser={() => { }}
+					onSelectedUser={() => {}}
 					popperAnchorOrigin={{
 						vertical: 'bottom',
 						horizontal: 'right',
@@ -600,7 +600,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					showTeamsUsersOnly={showTeamsUsersOnly}
 					linkSelectedOwner={linkSelectedOwner}
 				/>
-			}
+			)}
 		</Fragment>
 	);
 };

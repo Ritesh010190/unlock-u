@@ -26,7 +26,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		onInputChange,
 		linkObjectiveData,
 		showTeamsUsersOnly,
-		linkSelectedOwner
+		linkSelectedOwner,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -162,8 +162,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 				options,
 				totalCount: 10000,
 			});
-		}
-		else {
+		} else {
 			const resp = await makeAndHandleRequest(query);
 			setInitial({
 				...initial,
@@ -214,7 +213,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 				if (module === 'myGoal') {
 					try {
 						ref.current.blur();
-					} catch (err) { }
+					} catch (err) {}
 					ref.current.clear();
 					setInitial({
 						isLoading: false,
@@ -234,7 +233,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 						page: 1,
 						selected: [],
 					});
-				} catch (err) { }
+				} catch (err) {}
 			}
 		}
 	};

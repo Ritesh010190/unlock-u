@@ -14,7 +14,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		searchPlaceHolderText,
 		linkObjectiveData,
 		showTeamsUsersOnly,
-		linkSelectedOwner
+		linkSelectedOwner,
 	} = props;
 
 	return (
