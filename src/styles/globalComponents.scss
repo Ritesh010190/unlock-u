@@ -612,3 +612,66 @@
 		}
 	}
 }
+
+/**Team Filter Buttons**/
+.teams-filter {
+	@include flex;
+	align-items: center;
+	.teams-filter-btns {
+		button {
+			margin-right: 0.5em;
+			padding: 0.33em 0.875em;
+			font-size: $textSize3;
+			font-weight: $fontWeightMed;
+			@include border-radius(6px);
+			@include transition;
+			min-height: 30px;
+			&:hover {
+				@include box-shadow(0px 10px 30px $color3Light3);
+			}
+			&.all-teams-btn {
+				background: $backgroundColor1;
+				border: 1.4px solid $color2Light1;
+				&.active {				
+					@include box-shadow(5px 8px 24px $color3Light3);
+				}
+			}
+			&.team-btn {
+				padding: 0 0 0 0.9375em;
+				border: 0;
+				color: $color18;
+				background: $backgroundColor21;
+				&.active {
+					@include box-shadow(0px 10px 30px $color3Light3);
+				}
+				.percentage {
+					padding: 6px;
+					@include border-radius(0 5px 5px 0);
+					color: $backgroundColor1;
+					margin-left: 10px;
+				}
+				&:last-child {
+					color: $color17;
+					background: $backgroundColor16;
+					border: 0;
+				}
+			}
+		}
+	}
+	.teams-filter-dropdown {
+		button {
+			width: 30px;
+			height: 30px;
+			@include border-radius(30px);
+		}
+	}
+	&.team-filter-no-percentage{
+		.teams-filter-btns {
+			button{
+				&.team-btn {
+					padding: 0 0.9375em 0 0.9375em;
+				}
+			}
+		}
+	}
+}
