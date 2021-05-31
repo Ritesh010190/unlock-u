@@ -75,7 +75,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 				options,
 				totalCount: 10000,
 			});
-			_handleInputChange(' ');
+			_handleSearch(' ');
 		} else {
 			if (ref.current && ref.current.getInput().value !== '') {
 				makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
@@ -156,7 +156,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const _handleSearch = async (query: any) => {
 		if (showTeamsUsersOnly == true) {
-			const options = linkObjectiveData;
+			let filteredLink: any[] = [];
+			if (query?.trim() == '') {
+				filteredLink = linkObjectiveData;
+			} else {
+				query = query?.trim();
+				linkObjectiveData.forEach((element: any) => {
+					if (element.firstName.toLowerCase().indexOf(query.toLowerCase()) > -1) {
+						filteredLink.push(element);
+					}
+				});
+			}
+			const options = filteredLink;
 			setInitial({
 				...initial,
 				isLoading: false,
@@ -176,19 +187,29 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const _handleInputChange = (input: any) => {
 		onInputChange(input, ref);
-		if (input === '') {
-			ref.current.clear();
+		if (showTeamsUsersOnly == true) {
+			const options = linkObjectiveData;
 			setInitial({
+				...initial,
 				isLoading: false,
-				options: [],
-				query: null,
-				page: 1,
-				selected: [],
+				options,
+				totalCount: 10000,
 			});
-			//	setDefaultId(0);
-		}
-		if (globalSearchPage > 1) {
-			updatePage(1);
+		} else {
+			if (input === '') {
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: '',
+					page: 1,
+					selected: [],
+				});
+				//	setDefaultId(0);
+			}
+			if (globalSearchPage > 1) {
+				updatePage(1);
+			}
 		}
 	};
 
