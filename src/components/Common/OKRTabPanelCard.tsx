@@ -6,7 +6,7 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { OKRButton } from './OKRButton';
 import { getUserName } from '../../config/utils';
-import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu'
+import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t } = props;
@@ -15,10 +15,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Grow
-				in={true}
-				style={{ transformOrigin: '0 0 0' }}
-				{...(true ? { timeout: 1000 } : {})}>
+			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1000 } : {})}>
 				<Box className='okr-tabpanel-card'>
 					<Box className='okr-tabpanel-card-top'>
 						<Box className='user-info-details'>
@@ -39,13 +36,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							)}
 
 							<Box className='user-info-text'>
-								<Typography variant='h4'>
-									{`${directData?.firstName} ${directData?.lastName}`}
-								</Typography>
+								<Typography variant='h4'>{`${directData?.firstName} ${directData?.lastName}`}</Typography>
 								<Typography variant='body2'>{directData?.designation}</Typography>
 								<Typography className='contribution-text' variant='body2'>
 									<LinkIcon /> {directData?.contributions} Contributions
-							</Typography>
+								</Typography>
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
@@ -72,8 +67,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<Box>
 								<Typography variant='body2' className='progress-started'>
 									<ProgressUpArrow />
-								2% last 7 Days
-							</Typography>
+									2% last 7 Days
+								</Typography>
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
 										<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
@@ -105,7 +100,6 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Grow>
-
 		</Fragment>
 	);
 };

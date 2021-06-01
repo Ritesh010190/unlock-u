@@ -14,9 +14,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
 
-	useEffect(() => {
-
-	}, []);
+	useEffect(() => {}, []);
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
@@ -32,7 +30,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 				flags[item?.organizationName] = true;
 				return true;
 			});
-			setOrganizations(removeFirstItem)
+			setOrganizations(removeFirstItem);
 			setfilters(newPlaces);
 		} else {
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
@@ -43,34 +41,39 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const handleFilterClick = (item: any, orgId?: string) => {
 		let filterdata = [...filters];
 		let filteredCardsData = copyOriginalData.filter((list: any) => list.organisationId === item.organisationId);
-		filterdata.map((item: any) => item.isActive = false);
+		filterdata.map((item: any) => (item.isActive = false));
 		filterdata.map((orgs: any) => {
 			if (orgs.organisationId === orgId) {
-				orgs.isActive = true
+				orgs.isActive = true;
 			}
 		});
 
 		setfilters(filterdata);
 		setAllSelected(false);
 		setOrganizations(filteredCardsData);
-	}
+	};
 
 	const handleAll = () => {
 		let filterdata = [...filters];
-		filterdata.map((item: any) => item.isActive = false);
+		filterdata.map((item: any) => (item.isActive = false));
 		setOrganizations(copyOriginalData);
 		setfilters(filterdata);
 		setAllSelected(true);
-	}
+	};
 
 	return (
 		<Fragment>
 			{/* Filters */}
 			<Box className='okr-tabpanel-actions'>
 				<Box className='teams-filter'>
-					{filters && filters.length > 0 &&
-						<TabsFilter showAll={allSelected} handleAll={handleAll} filters={filters} handleFilterClick={handleFilterClick} />
-					}
+					{filters && filters.length > 0 && (
+						<TabsFilter
+							showAll={allSelected}
+							handleAll={handleAll}
+							filters={filters}
+							handleFilterClick={handleFilterClick}
+						/>
+					)}
 				</Box>
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>
@@ -91,9 +94,11 @@ export const DirectReportCard: React.FC<any> = (props) => {
 
 			{/* Cards listing */}
 			<Box className='okr-card-main'>
-				{organizations && organizations.length > 0 && organizations.map((item: any, index: any) => (
-					<OKRTabPanelCard handleAll={handleAll} {...props} data={item} userDetail={userDetail} t={t} />
-				))}
+				{organizations &&
+					organizations.length > 0 &&
+					organizations.map((item: any, index: any) => (
+						<OKRTabPanelCard handleAll={handleAll} {...props} data={item} userDetail={userDetail} t={t} />
+					))}
 			</Box>
 		</Fragment>
 	);

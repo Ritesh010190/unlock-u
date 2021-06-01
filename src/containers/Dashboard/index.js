@@ -75,9 +75,7 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 
-import {
-	fetchDirectsReportsMap
-} from '../../action/alignment';
+import { fetchDirectsReportsMap } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
 	return {
@@ -183,7 +181,7 @@ const mapDispatchToProps = (dispatch) =>
 			getMyTeamOKRDetails,
 			showLoader,
 			updateGoalType,
-			fetchDirectsReportsMap
+			fetchDirectsReportsMap,
 		},
 		dispatch
 	);
