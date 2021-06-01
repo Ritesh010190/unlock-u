@@ -24,7 +24,6 @@ import { USER_VIEW, HOME } from '../../../config/app-url';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
-import { TeamIcon } from '../../../config/svg/MyGoalSvg';
 import ProgressLabel from '../../Common/ProgressLabel';
 
 export const OkrCard: React.FC<any> = (props) => {
@@ -57,6 +56,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
+	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -78,7 +78,6 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (openTeamDetails) {
 			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
-		setShowNudgeBar(true);
 	}, []);
 
 	// based on saveActionType teamokrdetail reloaded
@@ -89,18 +88,6 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(teamData);
 		}
 	}, [saveActionType]);
-
-	// useEffect(() => {
-	// 	console.log(props.okrType);
-	// 	if (props.okrType === 'team') {
-	// 		const teamDetails = localStorage.getItem('teamId');
-	// 		console.log(teamDetails);
-	// 		if (teamDetails) {
-	// 			getMyTeamOKR(JSON.parse(teamDetails));
-	// 		}
-	// 	}
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [props.okrType]);
 
 	const getTeamDetails = () => {
 		props.showLoader(true);
@@ -119,16 +106,9 @@ export const OkrCard: React.FC<any> = (props) => {
 					setTeamDetails(entityList);
 					viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
 				} else {
-					/* const { messageList } = response?.data;
-					if (messageList) {
-						const keys = Object.keys(messageList);
-						const messages = keys.map((item) => messageList[item]);
-						showApiMsgs(messages, 'error');
-					} */
 					setTeamDetails([]);
 				}
 				props.showLoader(false);
-				setShowNudgeBar(true);
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team OKR for the particular user.', 'error');
@@ -157,6 +137,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						setTeamsOKRDetails(entity);
 					}
 					setShowNudgeBar(true);
+					setShowTeamsBar(true);
 					props.showLoader(false);
 					if (saveActionType) {
 						setSaveActionType(null);
@@ -205,6 +186,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (event) {
 			event.preventDefault();
 			event.stopPropagation();
+			setAnchorEl(null);
+			setOpenTeamMenu(false);
 		}
 		if (teamName === 'All') {
 			// View All Teams
@@ -306,14 +289,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			<Box className='okr-tabpanel-actions'>
 				<Box className='teams-filter'>
 					<Box className='teams-filter-btns'>
-						{/* {teamDetails && teamDetails?.length > 0 && (
-							<OKRButton
-								className={`all-teams-btn ${teamsOKR ? '' : 'active'}`}
-								text='All'
-								handleClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}
-							/>
-						)} */}
-						{teamDetails && teamDetails?.length >= 2 ? (
+						{showTeamsBar && teamDetails && teamDetails?.length >= 2 ? (
 							[0, 1].map((team: any) => (
 								<OKRButton
 									key={teamDetails[team]?.teamId}
@@ -329,7 +305,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{teamDetails && teamDetails?.length > 2 && (
+					{showTeamsBar && teamDetails && teamDetails?.length > 2 && (
 						<Fragment>
 							<Box className='teams-filter-dropdown'>
 								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
@@ -367,12 +343,6 @@ export const OkrCard: React.FC<any> = (props) => {
 															<ProgressLabel percentage={team} />
 														</MenuItem>
 													))}
-													{/* <MenuItem onClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}>
-														<ListItemAvatar className='view-teams-icon'>
-															<TeamIcon />
-														</ListItemAvatar>
-														<ListItemText primary={<Typography variant='h5'>View all Teams</Typography>} />
-													</MenuItem> */}
 												</MenuList>
 											</ClickAwayListener>
 										</Paper>
@@ -431,22 +401,16 @@ export const OkrCard: React.FC<any> = (props) => {
 					{teamDetails && teamDetails?.length > 0 ? (
 						teamDetails.map((team: any) => (
 							<Box
-								className='teams-card'
+								className='okr-tabpanel-card'
 								style={{ cursor: 'pointer' }}
 								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 							>
-								<Box className='teams-card-top'>
-									<Box className='teams-info-details'>
-										<Avatar
-											// style={{
-											// 	backgroundColor: team?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-											// 	color: team?.teamLogo ? 'transparent' : getRandomColor(),
-											// }}
-											src={team?.teamLogo}
-										>
+								<Box className='okr-tabpanel-card-top'>
+									<Box className='user-info-details'>
+										<Avatar src={team?.teamLogo}>
 											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 										</Avatar>
-										<Box className='team-info-text'>
+										<Box className='user-info-text'>
 											<Typography variant='h4'>{team.teamName}</Typography>
 											<Typography variant='body2'>
 												{`Leader - `}
@@ -466,7 +430,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 									</Box>
-									<Box className='teams-card-actions'>
+									<Box className='okr-tabpanel-card-actions'>
 										<TeamsPopperMenu
 											team={team}
 											t={t}
@@ -477,8 +441,8 @@ export const OkrCard: React.FC<any> = (props) => {
 										/>
 									</Box>
 								</Box>
-								<Box className='teams-card-bottom'>
-									<Box className='team-progress-text'>
+								<Box className='okr-tabpanel-card-bottom'>
+									<Box className='user-progress-text'>
 										{team?.keyCount && team?.keyCount > 0 && team?.teamScore === 0 ? (
 											<Typography variant='body2' className='progress-not-started'>
 												0% Progress in last 7 Days
@@ -490,20 +454,11 @@ export const OkrCard: React.FC<any> = (props) => {
 										) : (
 											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 										)}
-										{/* {team?.keyCount && team?.keyCount > 0 ? (
-											<Typography variant='body2' className={`progress-text ${getCardColor(team?.progressCode)}`}>
-												{`${team?.teamScore || 0}% Progress in last 7 Days`}
-											</Typography>
-										) : (
-											<Typography variant='body2' className='progress-text'>
-												{`OKRs not yet created`}
-											</Typography>
-										)} */}
 										<Typography variant='h2'>
 											{`${team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}%`}
 										</Typography>
 									</Box>
-									<Box className='team-progress-bar'>
+									<Box className='user-progress-bar'>
 										<Slider
 											className={`linear-slider ${getCardColor(team?.progressCode)}`}
 											value={team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}

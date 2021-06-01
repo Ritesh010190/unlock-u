@@ -184,6 +184,9 @@ export const UPDATE_ALIGNMENT = 'UPDATE_ALIGNMENT';
 export const FETCH_TEAM_ALIGN_PENDING = 'FETCH_TEAM_ALIGN_PENDING';
 export const FETCH_TEAM_ALIGN_SUCCESS = 'FETCH_TEAM_ALIGN_SUCCESS';
 export const FETCH_TEAM_ALIGN_FAILED = 'FETCH_TEAM_ALIGN_FAILED';
+export const FETCH_DIRECT_REPORTS_PENDING = 'FETCH_DIRECT_REPORTS_PENDING';
+export const FETCH_DIRECT_REPORTS_SUCCESS = 'FETCH_DIRECT_REPORTS_SUCCESS';
+export const FETCH_DIRECT_REPORTS_FAILED = 'FETCH_DIRECT_REPORTS_FAILED';
 /** ==================== ALIGN End ================================== */
 
 /** ==================== PERSONAL FEEDBACK ================================== */
@@ -191,3 +194,6 @@ export const UPDATE_PERSONAL_FEEDBACK_ONE_ON_ONE = 'UPDATE_PERSONAL_FEEDBACK_ONE
 /** ==================== END PERSONAL FEEDBACK ================================== */
 
 export const UPDATE_GOAT_TYPE = 'UPDATE_GOAT_TYPE';
+
+/** ================Filter types =========================*/
+export const ADD_ALIGNMENT_FILTER = 'ADD_ALIGNMENT_FILTER';

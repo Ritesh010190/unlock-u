@@ -26,13 +26,15 @@ import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
+import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { getAlignmentData, deleteContributor, acceptKr, fetchOkr } = props;
+	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList } = props;
+
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<String>('relaxed');
+	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -66,6 +68,24 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
+
+	useEffect(() => {
+		getAlignmentData();
+	}, [alignmentFilterData]);
+
+	const getAlignmentData = () => {
+		if (cycleId !== 0 && tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+			let filters = alignmentFilterData.length
+				? alignmentFilterData
+						.filter((item: any) => item.isChecked)
+						.map((item: any) => `searchTexts=${item.code}`)
+						.join('&')
+				: '';
+			filters = filters ? `&${filters}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			getAlignmentList(data);
+		}
+	};
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
@@ -595,6 +615,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									handleTabChange={handleTabChange}
 									setTabButtonFilter={setTabButtonFilter}
 									tabButtonFilter={tabButtonFilter}
+									userDetail={userDetail}
 								/>
 							</Fragment>
 						)}
@@ -685,6 +706,29 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					</AlignmentMapTabPanel>
 					<AlignmentMapTabPanel value={tabValue} index={1}>
 						<AlignmentMapTeamsSecondaryTabs
+							{...props}
+							tabValue={tabValue}
+							handleTabChange={handleTabChange}
+							setTabFilter={setTabFilter}
+							tabFilter={tabFilter}
+							setTabButtonFilter={setTabButtonFilter}
+							tabButtonFilter={tabButtonFilter}
+						/>
+						{
+							<AlignmentListing
+								{...props}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={handleDeleteOkr}
+								setOpenDrawer={setOpenDrawer}
+								setModalProps={setModalProps}
+								getAlignmentData={getAlignmentData}
+								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+							/>
+						}
+					</AlignmentMapTabPanel>
+					<AlignmentMapTabPanel value={tabValue} index={2}>
+						<AlignmentMapDirectReportsSecondaryTabs
 							{...props}
 							tabValue={tabValue}
 							handleTabChange={handleTabChange}

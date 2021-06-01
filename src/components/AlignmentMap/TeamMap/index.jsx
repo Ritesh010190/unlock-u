@@ -124,7 +124,6 @@ export default class TeamMap extends SampleBase {
 
 	render() {
 		const { teamResult } = this.props;
-
 		let alignmentData = [];
 		if (teamResult && teamResult.length <= 0) {
 			return (

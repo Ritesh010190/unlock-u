@@ -6,6 +6,7 @@ import {
 	alignmentMapGraphAPI,
 	peopleMapAPI,
 	alignmentTeamMapAPI,
+	alignmentDirectsReportsMapAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -146,6 +147,44 @@ export const getPeopleMapList = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchPeopleMapFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+export const addAlignmentFilter = (filter) => ({
+	type: actionTypes.ADD_ALIGNMENT_FILTER,
+	filter,
+});
+
+//Direct Reports
+const fetchDirectsReportsPending = () => ({
+	type: actionTypes.FETCH_DIRECT_REPORTS_PENDING,
+});
+const fetchDirectsReportsCompleted = (payload) => ({
+	type: actionTypes.FETCH_DIRECT_REPORTS_SUCCESS,
+	payload,
+});
+const fetchDirectsReportsFailed = (error) => ({
+	type: actionTypes.FETCH_DIRECT_REPORTS_FAILED,
+	error,
+});
+export const fetchDirectsReportsMap = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchDirectsReportsPending());
+		return alignmentDirectsReportsMapAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchDirectsReportsCompleted(response.data));
+				} else {
+					dispatch(fetchDirectsReportsFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchDirectsReportsFailed(error));
 				dispatch(showLoader(false));
 			});
 	};

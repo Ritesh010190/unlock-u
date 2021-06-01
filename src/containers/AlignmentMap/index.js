@@ -2,7 +2,14 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
-import { getAlignmentList, resetAlignment, getPeopleMapList, fetchTeamsAlignmentMap } from '../../action/alignment';
+import {
+	getAlignmentList,
+	resetAlignment,
+	getPeopleMapList,
+	fetchTeamsAlignmentMap,
+	fetchDirectsReportsMap,
+	addAlignmentFilter,
+} from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
@@ -19,6 +26,7 @@ import {
 	getUserTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
+	checkAlignStatus,
 	resetOkr,
 	addUpdateObjective,
 	updateGoalAndKrName,
@@ -52,9 +60,12 @@ const mapStateToProps = (state) => {
 		teamResult: state.alignReducer.teamResult,
 		peopleResult: state.alignReducer.peopleResult,
 		peopleStatus: state.alignReducer.peopleStatus,
+		directReportResult: state.alignReducer.directReportResult,
+		directReportResultStatus: state.alignReducer.directReportResultStatus,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
 		listOkrSuccess: state.okrReducer.listOkrSuccess,
 		listOkrError: state.okrReducer.listOkrError,
 
@@ -64,6 +75,8 @@ const mapStateToProps = (state) => {
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
 		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+
+		alignmentFilterData: state.alignReducer.alignmentFilterData,
 	};
 };
 
@@ -84,6 +97,7 @@ const mapDispatchToProps = (dispatch) =>
 			cancelRequestPersonalFeedback,
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
+			checkAlignStatus,
 			deleteObjective,
 			deleteContributor,
 			giveFeedback,
@@ -108,8 +122,9 @@ const mapDispatchToProps = (dispatch) =>
 			getUserTeamsData,
 			updateGoalAttributes,
 			updateNudgeTeams,
+			addAlignmentFilter,
 			resetOkr,
-
+			fetchDirectsReportsMap,
 			addUpdateObjective, // V2 API for add edit objective
 			updateGoalAndKrName,
 			getKrContributors,

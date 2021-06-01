@@ -10,9 +10,18 @@ import {
 	UltraCompactIcon,
 } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
+import { AlignmentMapFilter } from '../AlignmentMapFilter';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
-	const { tabValue, handleTabChange, setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter } = props;
+	const {
+		tabValue,
+		handleTabChange,
+		setTabFilter,
+		tabFilter,
+		setTabButtonFilter,
+		tabButtonFilter,
+		addAlignmentFilter,
+	} = props;
 
 	return (
 		<Box className='tabs-secondary' id='secondary-tab'>
@@ -77,6 +86,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					handleClick={() => {
 						setTabButtonFilter('okrView');
 						setTabFilter('relaxed');
+						addAlignmentFilter([]);
 					}}
 				/>
 				<OKRButton
@@ -86,9 +96,13 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					handleClick={() => {
 						setTabButtonFilter('peopleView');
 						setTabFilter('peoplerelaxed');
+						addAlignmentFilter([]);
 					}}
 				/>
 			</ButtonGroup>
+			<Box className='goal-okr-filter alignment-map-filter'>
+				<AlignmentMapFilter {...props} />
+			</Box>
 		</Box>
 	);
 };
