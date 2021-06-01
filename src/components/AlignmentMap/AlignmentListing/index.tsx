@@ -16,8 +16,6 @@ import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
-import { createSocket } from 'dgram';
-import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import DirectReportsMap from '../DirectReportsMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
@@ -121,37 +119,39 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	};
 
-	// useEffect(() => {
-	// reset filters on tab change
-	// if (alignmentFilterData.length) {
-	// 	addAlignmentFilter([]);
-	// } else
-	// console.log('----', tabValue, tabFilter);
-	// if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
-	// 	getPeopleData();
-	// } else if (tabValue === 1 && tabFilter === 'relaxed') {
-	// 	fetchTeamsAlignmentMap();
-	// }
-	// 	console.log('--++++++', alignmentFilterData, tabValue, tabFilter);
-	// }, [tabValue, tabFilter]);
+	/* useEffect(() => {
+		// reset filters on tab change
+		// if (alignmentFilterData.length) {
+		// 	addAlignmentFilter([]);
+		// } else
+		// console.log('----', tabValue, tabFilter);
+		// if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
+		// 	getPeopleData();
+		// } else if (tabValue === 1 && tabFilter === 'relaxed') {
+		// 	fetchTeamsAlignmentMap();
+		// }
+		// console.log('--++++++', alignmentFilterData, tabValue, tabFilter);
+	}, [tabValue, tabFilter]); */
 
 	useEffect(() => {
 		getPeopleData();
 		fetchTeamsAlignmentMap();
+		fetchDirectsReportsMap();
 	}, [alignmentFilterData]);
 
-	useEffect(() => {
-		fetchDirectsReportsMap();
-	}, []);
+	const makeFilter = () => {
+		let filters = alignmentFilterData.length
+			? alignmentFilterData
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
+			: '';
+		return (filters = filters ? `&${filters}` : '');
+	};
+
 	const getPeopleData = () => {
 		if (tabValue === 0 && ['peoplerelaxed', 'peoplecompact', 'peopleultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
+			let filters = makeFilter();
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.getPeopleMapList(data);
 		}
@@ -159,23 +159,20 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
+			let filters = makeFilter();
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.fetchTeamsAlignmentMap(data);
 		}
 	};
+
 	const fetchDirectsReportsMap = () => {
 		if (tabValue === 2) {
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			let filters = makeFilter();
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.fetchDirectsReportsMap(data);
 		}
 	};
+
 	const fetchOkr = (isLoader: boolean) => {
 		// setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {

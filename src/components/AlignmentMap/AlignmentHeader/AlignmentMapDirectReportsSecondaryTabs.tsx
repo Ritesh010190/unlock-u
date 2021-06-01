@@ -21,6 +21,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow, LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import { AlignmentMapFilter } from '../AlignmentMapFilter';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
@@ -73,6 +74,9 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 			       </ListItem>*/}
 				<ListItem className='active-color'></ListItem>
 			</List>
+			<Box className='goal-okr-filter alignment-map-filter'>
+				<AlignmentMapFilter {...props} />
+			</Box>
 			{/*	<Box className='teams-filter team-filter-no-percentage'>
 				<Box className='teams-filter-btns'>
 					<OKRButton className={`all-teams-btn`} text='All' />
