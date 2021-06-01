@@ -76,7 +76,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 				options,
 				totalCount: 10000,
 			});
-			_handleSearch(' ');
 		} else {
 			if (ref.current && ref.current.getInput().value !== '') {
 				makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
