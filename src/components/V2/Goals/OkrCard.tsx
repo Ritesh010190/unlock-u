@@ -204,6 +204,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (event) {
 			event.preventDefault();
 			event.stopPropagation();
+			setAnchorEl(null);
+			setOpenTeamMenu(false);
 		}
 		if (teamName === 'All') {
 			// View All Teams
