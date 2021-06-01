@@ -767,6 +767,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							setTabButtonFilter={setTabButtonFilter}
 							tabButtonFilter={tabButtonFilter}
+							userDetail={userDetail}
 						/>
 						{
 							<AlignmentListing
