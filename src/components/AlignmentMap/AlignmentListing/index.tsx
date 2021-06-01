@@ -132,9 +132,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	// } else if (tabValue === 1 && tabFilter === 'relaxed') {
 	// 	fetchTeamsAlignmentMap();
 	// }
+	// 	console.log('--++++++', alignmentFilterData, tabValue, tabFilter);
 	// }, [tabValue, tabFilter]);
 
 	useEffect(() => {
+		console.log('mm', alignmentFilterData);
 		getPeopleData();
 		fetchTeamsAlignmentMap();
 	}, [alignmentFilterData]);
