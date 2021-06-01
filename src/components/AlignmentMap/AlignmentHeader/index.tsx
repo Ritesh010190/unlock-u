@@ -615,6 +615,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									handleTabChange={handleTabChange}
 									setTabButtonFilter={setTabButtonFilter}
 									tabButtonFilter={tabButtonFilter}
+									userDetail={userDetail}
 								/>
 							</Fragment>
 						)}

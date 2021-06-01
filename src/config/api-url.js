@@ -98,6 +98,7 @@ export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentA
 export const ALIGNMENT_GRAPH_DETAIL = `${OkrManagement}/Alignment/AlignmentGoalMapGraph`;
 export const PEOPLE_MAP_LIST = `${AlignmentMap}/People/PeopleView`;
 export const ALIGNMENT_TEAM_LIST = `${AlignmentMap}/Alignment/TeamsOkr`;
+export const ALIGNMENT_DIRECT_REPORTS_LIST = `${OkrManagement}/Dashboard/DirectReports`;
 
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
