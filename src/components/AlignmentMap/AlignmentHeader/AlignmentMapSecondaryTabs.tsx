@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Box, ButtonGroup, List, ListItem } from '@material-ui/core';
+import { Avatar, Box, ButtonGroup, Link, List, ListItem, Typography } from '@material-ui/core';
 import {
 	AllOkrsIcon,
 	CompactIcon,
@@ -11,6 +11,8 @@ import {
 } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
+import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import { LeftArrow } from '../../../config/svg/ArrowSvg';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 	const {
@@ -102,6 +104,16 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 			</ButtonGroup>
 			<Box className='goal-okr-filter alignment-map-filter'>
 				<AlignmentMapFilter {...props} />
+			</Box>
+			<Box className='back-link'>
+				<Link>
+					<LeftArrow />
+				</Link>
+			</Box>
+			<Box className='search-people-user-info'>
+				<Avatar></Avatar>
+				<Typography variant='h4'>Beatrix Philipp</Typography>
+				<OKRTabPanelCard {...props} data={props.currentUser} userDetail={props.userDetail} />
 			</Box>
 		</Box>
 	);

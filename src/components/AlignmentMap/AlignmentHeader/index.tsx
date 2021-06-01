@@ -632,23 +632,21 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			>
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
-						{!currentUser && (
-							<Fragment>
-								<Typography variant='h3' className='page-title'>
-									{t('alignmentMap')}
-								</Typography>
-								<AlignmentMapTabs
-									tabValue={tabValue}
-									setTabFilter={setTabFilter}
-									tabFilter={tabFilter}
-									handleTabChange={handleTabChange}
-									setTabButtonFilter={setTabButtonFilter}
-									tabButtonFilter={tabButtonFilter}
-									userDetail={userDetail}
-									{...props}
-								/>
-							</Fragment>
-						)}
+						<Fragment>
+							<Typography variant='h3' className='page-title'>
+								{t('alignmentMap')}
+							</Typography>
+							<AlignmentMapTabs
+								tabValue={tabValue}
+								setTabFilter={setTabFilter}
+								tabFilter={tabFilter}
+								handleTabChange={handleTabChange}
+								setTabButtonFilter={setTabButtonFilter}
+								tabButtonFilter={tabButtonFilter}
+								userDetail={userDetail}
+								{...props}
+							/>
+						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
@@ -720,6 +718,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							setTabButtonFilter={setTabButtonFilter}
 							tabButtonFilter={tabButtonFilter}
+							userDetail={userDetail}
+							currentUser={currentUser}
 						/>
 						{
 							<AlignmentListing
@@ -744,6 +744,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							setTabButtonFilter={setTabButtonFilter}
 							tabButtonFilter={tabButtonFilter}
+							userDetail={userDetail}
+							currentUser={currentUser}
 						/>
 						{
 							<AlignmentListing
