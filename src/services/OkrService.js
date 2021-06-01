@@ -36,6 +36,7 @@ import {
 	MY_TEAM_OKR_DETAILS_VIEW,
 	PEOPLE_MAP_LIST,
 	ALIGNMENT_TEAM_LIST,
+	ALIGNMENT_DIRECT_REPORTS_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -62,6 +63,7 @@ export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`,
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);
 export const alignmentMapGraphAPI = (data) => getRequest(`${ALIGNMENT_GRAPH_DETAIL}?${data}`, data);
 export const alignmentTeamMapAPI = (data) => getRequest(`${ALIGNMENT_TEAM_LIST}?${data}`, data);
+export const alignmentDirectsReportsMapAPI = (data) => getRequest(`${ALIGNMENT_DIRECT_REPORTS_LIST}?${data}`, data);
 
 // People map
 export const peopleMapAPI = (data) => getRequest(`${PEOPLE_MAP_LIST}?${data}`, data);

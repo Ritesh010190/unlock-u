@@ -77,9 +77,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		if (cycleId !== 0 && tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			let filters = alignmentFilterData.length
 				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
 				: '';
 			filters = filters ? `&${filters}` : '';
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
@@ -173,7 +173,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					})
 				);
 			}
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	/** Delete objective and kr api call */
@@ -499,9 +499,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
-						setGoalStatusId(type, contributor);
-						return contributor;
-				  });
+					setGoalStatusId(type, contributor);
+					return contributor;
+				});
 
 			return item;
 		});
@@ -616,6 +616,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									handleTabChange={handleTabChange}
 									setTabButtonFilter={setTabButtonFilter}
 									tabButtonFilter={tabButtonFilter}
+									userDetail={userDetail}
 									{...props}
 								/>
 							</Fragment>
