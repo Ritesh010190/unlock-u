@@ -6,6 +6,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import TabsFilter from '../../Common/TabFilters';
 import { useSnackbar } from 'notistack';
 import { CancelIcon } from '../../../config/svg/Action';
+import PersonalFeedbackMenu from '../../PersonalFeedback';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const { directReportResult, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
@@ -14,7 +15,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
 
-	useEffect(() => {}, []);
+	useEffect(() => { }, []);
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
@@ -65,31 +66,33 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		<Fragment>
 			{/* Filters */}
 			<Box className='okr-tabpanel-actions'>
-				<Box className='teams-filter'>
-					{filters && filters.length > 0 && (
-						<TabsFilter
-							showAll={allSelected}
-							handleAll={handleAll}
-							filters={filters}
-							handleFilterClick={handleFilterClick}
-						/>
-					)}
-				</Box>
-				<Box className='nudge-message-box'>
-					<Box className='nudge-bar'>
-						<Typography variant='body2'>
-							{`No progress in last 7 days. Take the next few mins to update progress.`}
-						</Typography>
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-					</Box>
+				{filters && filters.length > 0 && (
+					<>
+						<Box className='teams-filter'>
+							<TabsFilter
+								showAll={allSelected}
+								handleAll={handleAll}
+								filters={filters}
+								handleFilterClick={handleFilterClick}
+							/>
+						</Box>
+						<Box className='nudge-message-box'>
+							<Box className='nudge-bar'>
+								<Typography variant='body2'>
+									{`No progress in last 7 days. Take the next few mins to update progress.`}
+								</Typography>
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+							</Box>
 
-					{/* <Box className='nudge-bar'>
+							{/* <Box className='nudge-bar'>
 						<Typography variant='body2'>
-							{`0 items need your attention. Take the next few mins to update progress.`}
+						{`0 items need your attention. Take the next few mins to update progress.`}
 						</Typography>
 						<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 					</Box> */}
-				</Box>
+						</Box>
+					</>
+				)}
 			</Box>
 
 			{/* Cards listing */}

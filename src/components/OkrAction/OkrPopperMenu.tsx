@@ -26,6 +26,7 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
+	console.log(props)
 	const {
 		t,
 		okr,
@@ -129,6 +130,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
+													setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
 												}}
 											>
 												<ListItemIcon>

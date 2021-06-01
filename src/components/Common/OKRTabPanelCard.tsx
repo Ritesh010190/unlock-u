@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, Avatar, Typography, Grow } from '@material-ui/core';
+import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
 import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
@@ -11,7 +11,6 @@ import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t } = props;
 	const directData = data.data ? data.data : data;
-	const [checked, setChecked] = React.useState(false);
 
 	return (
 		<Fragment>
@@ -82,8 +81,10 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='teams-tags'>
 							<Box className='team-tag recruitment-tag'>
 								<Box className='team-tag-text'>
-									{directData?.organizationName && directData?.organizationName.length > 10 ? (
-										<Typography variant='body2'>{directData?.organizationName.substring(0, 10)}...</Typography>
+									{directData?.organizationName && directData?.organizationName.length > 14 ? (
+										<Tooltip title={directData?.organizationName.substring(0, 13)} aria-label="add">
+											<Typography variant='body2'>{directData?.organizationName.substring(0, 13)}</Typography>
+										</Tooltip>
 									) : (
 										<Typography variant='body2'>{directData?.organizationName}</Typography>
 									)}
