@@ -68,7 +68,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	}, [defaultFocus]);
 
 	useEffect(() => {
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			const options = linkObjectiveData;
 			setInitial({
 				...initial,
@@ -90,6 +90,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 			}
 		}
 	}, [globalSearchPage]);
+
+	useEffect(() => {
+		if (showTeamsUsersOnly === true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
+			});
+		}
+	}, [showTeamsUsersOnly]);
 
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setDefaultId(true);
@@ -155,9 +167,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleSearch = async (query: any) => {
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			let filteredLink: any[] = [];
-			if (query?.trim() == '') {
+			if (query?.trim() === '') {
 				filteredLink = linkObjectiveData;
 			} else {
 				query = query?.trim();
@@ -187,7 +199,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const _handleInputChange = (input: any) => {
 		onInputChange(input, ref);
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			const options = linkObjectiveData;
 			setInitial({
 				...initial,
@@ -214,7 +226,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleOnChange = (selected: any) => {
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			linkSelectedOwner(selected[0]);
 			ref.current.clear();
 			setInitial({
@@ -287,7 +299,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					paginate
 					ref={ref}
 					delay={100}
-					minLength={1}
+					minLength={showTeamsUsersOnly ? 0 : 1}
 					maxResults={5}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
