@@ -30,14 +30,23 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const anchorRef = useRef(null);
+	// const anchorRef = useRef(null);
 	// const [selectedFilters, setSelectedFilters] = useState<any>({});
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
 	const [filter, setFilter] = useState<boolean>(false);
 	const [filterApplied, setfilterApplied] = useState<boolean>(false);
 	const [filterObjs, setFilterObjs] = useState<any>([]);
 	const [byTypes, setByTypes] = useState<any>([]);
-	const [combineFilter, setCombineFilter] = useState<any>([]);
+	const [privateOkr, setPrivateOkr] = useState<any>({
+		id: 100,
+		statusName: 'Private',
+		description: 'Private Okr Filter',
+		code: 'Private',
+		color: '',
+		isActive: true,
+		isChecked: false,
+		type: 'private',
+	});
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -85,8 +94,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				setfilterApplied(false);
 			}
 		}
-
-		// addAlignmentFilter([value]);
 	};
 
 	const clearFilter = () => {
@@ -94,35 +101,60 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		let byTypesFilters = [...byTypes];
 		filters.map((item: any) => (item.isChecked = false));
 		byTypesFilters.map((item: any) => (item.isChecked = false));
+		setPrivateOkr({ ...privateOkr, isChecked: false });
 
 		setByTypes(byTypesFilters);
 		setFilterObjs(filters);
 		setfilterApplied(false);
+		addAlignmentFilter([]);
 	};
 
-	const handleCloseChip = (id: number) => {
-		let dataFilters = [...filterObjs];
-		let removedChip = dataFilters.map((item: any) => {
-			if (item.id === id) {
-				item.isChecked = false;
-			}
-			return item;
-		});
-		let findFilter = dataFilters.filter((item: any) => item.isChecked);
-		if (!findFilter.length) {
-			setfilterApplied(false);
+	const handleCloseChip = (filter: any) => {
+		if (filter.type === 'progress') {
+			let copy = [...filterObjs];
+			let removedChip = copy.map((item: any) => {
+				if (item.code === filter.code) {
+					item.isChecked = false;
+				}
+				return item;
+			});
+			setFilterObjs(removedChip);
+		} else if (filter.type === 'type') {
+			let copy = [...byTypes];
+			let removedChip = copy.map((item: any) => {
+				if (item.code === filter.code) {
+					item.isChecked = false;
+				}
+				return item;
+			});
+			setByTypes(removedChip);
+		} else if (filter.type === 'private') {
+			setPrivateOkr({ ...privateOkr, isChecked: false });
 		}
-		setFilterObjs(removedChip);
+
+		if (alignmentFilterData.length === 1) {
+			setfilterApplied(false);
+			addAlignmentFilter([]);
+		}
 	};
 
 	useEffect(() => {
-		const copy = filterObjs.filter((item: any) => item.isChecked);
-		const copyTypes = byTypes.filter((item: any) => item.isChecked);
-		const combined = [...copy, ...copyTypes];
-		addAlignmentFilter(combined);
-		// if (combined.length) {
-		// }
-	}, [filterObjs, byTypes]);
+		const copy = filterObjs
+			.filter((item: any) => item.isChecked)
+			.map((item: any) => {
+				return { ...item, type: 'progress' };
+			});
+		const copyTypes = byTypes
+			.filter((item: any) => item.isChecked)
+			.map((item: any) => {
+				return { ...item, type: 'type' };
+			});
+		const privateCopy = privateOkr.isChecked ? [privateOkr] : [];
+		const combined = [...copy, ...copyTypes, ...privateCopy];
+		if (filterApplied) {
+			addAlignmentFilter(combined);
+		}
+	}, [filterObjs, byTypes, privateOkr]);
 
 	useEffect(() => {
 		let items = JSON.parse(JSON.stringify(listOkrStatusResult));
@@ -146,6 +178,13 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData]);
 
+	const onChangePrivateOkr = (e: any) => {
+		e.preventDefault();
+		setPrivateOkr({ ...privateOkr, isChecked: !privateOkr.isChecked });
+		setfilterApplied(true);
+		setFilter(true);
+	};
+
 	return (
 		<Fragment>
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
@@ -161,7 +200,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 								{item.isChecked && (
 									<ListItem key={index}>
 										<Typography variant='body2'>{item.statusName}</Typography>
-										<Button className='cancel-btn' onClick={() => handleCloseChip(item.id)}>
+										<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
 											<CancelIcon />
 										</Button>
 									</ListItem>
@@ -256,33 +295,23 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 													</ListItem>
 												))}
 										</List>
-										{/* <List>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Assigned'} />
-											</ListItem>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Aligned'} />
-											</ListItem>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Standalone'} />
-											</ListItem>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Individual'} />
-											</ListItem>
-										</List> */}
 									</Box>
 
-									{/* {Show these option only for okr view} */}
-									{/* {tabButtonFilter && tabButtonFilter === 'okrView' && (
+									{/* {Show this option only for okr view} */}
+									{tabButtonFilter && tabButtonFilter === 'okrView' && (
 										<Box className='private-public-filter'>
 											<List>
 												<ListItem>
 													<Typography variant='body2'>View Private OKRs</Typography>
-													<Switch name='checkedB' />
+													<Switch
+														name='checkedB'
+														value={privateOkr.isChecked}
+														onChange={(e) => onChangePrivateOkr(e)}
+													/>
 												</ListItem>
 											</List>
 										</Box>
-									)} */}
+									)}
 								</Fragment>
 							</Paper>
 						</ClickAwayListener>

@@ -98,8 +98,8 @@ export default class DirectReportsMap extends SampleBase {
 	render() {
 		const { directReportResult } = this.props;
 		//const { t } = useTranslation();
-		console.log('directReportResult', directReportResult);
-		console.log('userDetail', this.props.userDetail);
+		// console.log('directReportResult', directReportResult);
+		// console.log('userDetail', this.props.userDetail);
 		let alignmentData = [];
 		if (directReportResult.length <= 0) {
 			return (
