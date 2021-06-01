@@ -55,7 +55,7 @@ import {
 	updatePrevRoute,
 	showLoader,
 	updateGoalType,
-	getUserById
+	getUserById,
 } from '../../action/common';
 import {
 	giveFeedback,

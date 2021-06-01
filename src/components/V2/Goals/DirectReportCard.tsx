@@ -11,7 +11,7 @@ import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawe
 import { getUserDetails } from '../../../config/utils';
 
 export const DirectReportCard: React.FC<any> = (props) => {
-	debugger
+	debugger;
 	const { directReportResult, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);
@@ -20,7 +20,6 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
 	const [feedbackData, setFeedbackData] = useState([]);
 	const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
-
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
@@ -69,7 +68,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 
 	const handleGiveFeedBack = () => {
 		setShowDrawer(!showDrawer);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -115,11 +114,12 @@ export const DirectReportCard: React.FC<any> = (props) => {
 							{...props}
 							data={item}
 							userDetail={userDetail}
-							t={t} />
+							t={t}
+						/>
 					))}
 			</Box>
 
-			{showDrawer &&
+			{showDrawer && (
 				<PersonalFeedbackDrawer
 					{...props}
 					type={'givePersonalFeedback'}
@@ -136,7 +136,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 					showPersonalFeedback={'give'}
 					setFeedbackData={setFeedbackData}
 				/>
-			}
+			)}
 		</Fragment>
 	);
 };
