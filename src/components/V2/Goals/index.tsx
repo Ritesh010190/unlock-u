@@ -109,6 +109,12 @@ export const Goals: React.FC<any> = (props) => {
 		metricName: '',
 		owner: userDetail?.employeeId || Enums.ZERO,
 		teamOkrRequests: [],
+		ownerDesignation: '',
+		ownerEmailId: '',
+		ownerFirstName: '',
+		ownerLastName: '',
+		ownerImagePath: '',
+		ownerEmployeeCode: '',
 	};
 
 	useEffect(() => {
