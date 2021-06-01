@@ -721,12 +721,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 2 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab'>
+							<Box className='relaxed-tab alignment-direct-reports'>
 								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>compact card</Box>
-						) : tabFilter === 'ultracompact' ? (
+							<Box className='compact-tab alignment-direct-reports'>compact card</Box>
+						) : tabFilter === 'ultracompact alignment-direct-reports' ? (
 							<Box className='ultraCompact-tab'>ultracompact card</Box>
 						) : (
 							<></>
