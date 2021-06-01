@@ -330,7 +330,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 											<Typography variant='body2' color='textSecondary'>
 												{option.designation}
 											</Typography>
-											<Box className='teams-chips'>
+											{showTeamsUsersOnly && <Box className='teams-chips'>
 												<Chip
 													className='chip'
 													style={{
@@ -341,6 +341,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													title={option.organisationName}
 												/>
 											</Box>
+											}
 										</Box>
 									</Box>
 								</Box>
