@@ -20,6 +20,7 @@ import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow, LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import ProgressLabel from '../../Common/ProgressLabel';
+import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
@@ -111,15 +112,17 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					</Popper>
 				</Fragment>
 			</Box>
+			*/}
 			<Box className='back-link'>
 				<Link>
 					<LeftArrow />
 				</Link>
 			</Box>
-			<Box className='searched-user-info'>
+			<Box className='search-people-user-info'>
 				<Avatar></Avatar>
 				<Typography variant='h4'>Beatrix Philipp</Typography>
-			</Box> */}
+				<OKRTabPanelCard {...props} data={props.userDetail} userDetail={props.userDetail} />
+			</Box>
 		</Box>
 	);
 };
