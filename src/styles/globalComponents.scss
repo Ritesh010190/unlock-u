@@ -659,6 +659,11 @@
 							margin-right: 0.5em;
 						}
 					}
+				}
+			}
+		}
+	}
+}
 /**Team Filter Buttons**/
 .teams-filter {
 	@include flex;
@@ -678,7 +683,7 @@
 			&.all-teams-btn {
 				background: $backgroundColor1;
 				border: 1.4px solid $color2Light1;
-				&.active {				
+				&.active {
 					@include box-shadow(5px 8px 24px $color3Light3);
 				}
 			}
@@ -711,17 +716,13 @@
 			@include border-radius(30px);
 		}
 	}
-	&.team-filter-no-percentage{
+	&.team-filter-no-percentage {
 		.teams-filter-btns {
-			button{
+			button {
 				&.team-btn {
 					padding: 0 0.9375em 0 0.9375em;
 				}
 			}
 		}
 	}
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 5a21b742bf5726e663d934bb9349452b70655f1f
