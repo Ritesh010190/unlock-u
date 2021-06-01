@@ -1409,3 +1409,26 @@
 		margin-right: 9px;
 	}
 }
+.alignment-direct-reports{
+	.okr-tabpanel-card{
+		.okr-tabpanel-card-top{
+			.okr-tabpanel-card-actions{
+				.kebab-icon{
+					margin-top: -0.375em;
+					margin-right: -0.9375em;
+				}
+				.progressChart{
+					margin-top: -0.25em;
+				}
+			}
+		}
+		.okr-tabpanel-card-bottom{
+			padding-top: 0.5625em;
+			padding-bottom: 0.5625em;
+		}
+		.user-count-txt{
+			margin-right: 0.875em;
+		}
+	}
+	
+}
