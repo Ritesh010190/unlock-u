@@ -33,7 +33,16 @@ function a11yProps(index: number) {
 }
 
 export const AlignmentMapTabs: React.FC<any> = (props) => {
-	const { tabValue, addAlignmentFilter, handleTabChange, tabFilter, setTabFilter, setTabButtonFilter, tabButtonFilter, userDetail } = props;
+	const {
+		tabValue,
+		addAlignmentFilter,
+		handleTabChange,
+		tabFilter,
+		setTabFilter,
+		setTabButtonFilter,
+		tabButtonFilter,
+		userDetail,
+	} = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
