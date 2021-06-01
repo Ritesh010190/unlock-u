@@ -90,40 +90,63 @@
 		}
 	}
 	.progress-card-bottom {
-		@include flex;
-		align-items: center;
-		justify-content: space-between;
-		.okr-counts-text {
+		.user-progress-text {
 			@include flex;
+			justify-content: space-between;
+			align-items: center;
+			height: 2.25em;
 			.MuiTypography-body2 {
 				font-weight: $fontWeightBold;
-				padding-right: 10px;
-				margin-right: 5px;
-				position: relative;
-				&:after {
-					position: absolute;
-					right: 0;
-					top: 50%;
-					transform: translateY(-50%);
-					width: 5px;
-					height: 5px;
-					content: '';
-					background: $color2;
-					@include border-radius(10px);
+				&.progress-not-started {
+					color: $backgroundColor6;
 				}
-				&:last-child {
-					&:after {
-						display: none;
+				&.progress-started {
+					color: $color1;
+					@include flex;
+					align-items: center;
+					cursor: pointer;
+					svg {
+						margin-right: 0.25em;
 					}
 				}
 			}
 		}
-		.user-count-txt {
+		.tabpanel-okr-counts {
 			@include flex;
 			align-items: center;
-			svg {
-				width: 12px;
-				margin-right: 0.2rem;
+			justify-content: space-between;
+			.okr-counts-text {
+				@include flex;
+				.MuiTypography-body2 {
+					font-weight: $fontWeightBold;
+					padding-right: 10px;
+					margin-right: 5px;
+					position: relative;
+					&:after {
+						position: absolute;
+						right: 0;
+						top: 50%;
+						transform: translateY(-50%);
+						width: 5px;
+						height: 5px;
+						content: '';
+						background: $color2;
+						@include border-radius(10px);
+					}
+					&:last-child {
+						&:after {
+							display: none;
+						}
+					}
+				}
+			}
+			.user-count-txt {
+				@include flex;
+				align-items: center;
+				svg {
+					width: 12px;
+					margin-right: 0.2rem;
+				}
 			}
 		}
 	}

@@ -4,6 +4,7 @@ import '../../../styles/dashboard.scss';
 import './style.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
+import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult } = props;
@@ -83,13 +84,21 @@ export const Dashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='progress-card-bottom'>
-					<Box className='okr-counts-text'>
-						<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
-						<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+					<Box className='user-progress-text'>
+						<Typography variant='body2' className='progress-started'>
+							<ProgressUpArrow />
+							2% last 7 Days
+						</Typography>
 					</Box>
-					<Box className='user-count-txt'>
-						<ProfileIcon />
-						<Typography variant='body2'>12</Typography>
+					<Box className='tabpanel-okr-counts'>
+						<Box className='okr-counts-text'>
+							<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
+							<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+						</Box>
+						<Box className='user-count-txt'>
+							<ProfileIcon />
+							<Typography variant='body2'>12</Typography>
+						</Box>
 					</Box>
 				</Box>
 			</Box>
