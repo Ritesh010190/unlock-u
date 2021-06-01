@@ -15,7 +15,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
 
-	useEffect(() => { }, []);
+	useEffect(() => {}, []);
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {

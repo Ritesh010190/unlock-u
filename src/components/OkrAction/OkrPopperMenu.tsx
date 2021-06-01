@@ -26,7 +26,7 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	console.log(props)
+	console.log(props);
 	const {
 		t,
 		okr,
