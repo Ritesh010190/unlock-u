@@ -1930,7 +1930,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					/>
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={2}>
-					<DirectReportCard />
+					<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (

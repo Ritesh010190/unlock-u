@@ -75,6 +75,10 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 
+import {
+	fetchDirectsReportsMap
+} from '../../action/alignment';
+
 const mapStateToProps = (state) => {
 	return {
 		globalSearchPage: state.commonReducer.globalSearchPage,
@@ -113,6 +117,8 @@ const mapStateToProps = (state) => {
 		okrMasterData: state.okrReducer.okrMasterData,
 		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
 		okrType: state.commonReducer.okrType,
+		directReportResult: state.alignReducer.directReportResult,
+		directReportResultStatus: state.alignReducer.directReportResultStatus,
 	};
 };
 
@@ -177,6 +183,7 @@ const mapDispatchToProps = (dispatch) =>
 			getMyTeamOKRDetails,
 			showLoader,
 			updateGoalType,
+			fetchDirectsReportsMap
 		},
 		dispatch
 	);

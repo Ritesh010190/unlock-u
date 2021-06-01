@@ -305,13 +305,13 @@ export const OkrCard: React.FC<any> = (props) => {
 			<Box className='okr-tabpanel-actions'>
 				<Box className='teams-filter'>
 					<Box className='teams-filter-btns'>
-						{/* {teamDetails && teamDetails?.length > 0 && (
+						{teamDetails && teamDetails?.length > 0 && (
 							<OKRButton
 								className={`all-teams-btn ${teamsOKR ? '' : 'active'}`}
 								text='All'
 								handleClick={(event: any) => viewSelectedTeamsOkr(event, {}, 'All')}
 							/>
-						)} */}
+						)}
 						{teamDetails && teamDetails?.length >= 2 ? (
 							[0, 1].map((team: any) => (
 								<OKRButton
@@ -358,7 +358,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	}}
 																	src={team?.teamLogo}
 																>
-																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																	{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
 																</Avatar>
 															</ListItemAvatar>
 															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
