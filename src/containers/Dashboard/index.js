@@ -55,6 +55,7 @@ import {
 	updatePrevRoute,
 	showLoader,
 	updateGoalType,
+	getUserById
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -123,6 +124,7 @@ const mapStateToProps = (state) => {
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
+			getUserById,
 			getObjectiveList,
 			getAlignObjective,
 			fetchFeedback,

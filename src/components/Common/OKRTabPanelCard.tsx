@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
 import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
@@ -11,6 +11,7 @@ import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t } = props;
 	const directData = data.data ? data.data : data;
+	const [feedbackType, setFeedbackType] = useState(1);
 
 	return (
 		<Fragment>
@@ -50,14 +51,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								{...props}
-								// okr={okr}
-								// type={1}
 								directReports={true}
 								t={t}
-								// currentUser={currentUser}
-								// handleDeleteOkr={handleDeleteOkr}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}
+								showGiveFeedback={feedbackType}
 							/>
 						</Box>
 					</Box>

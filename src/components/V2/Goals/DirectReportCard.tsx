@@ -7,15 +7,20 @@ import TabsFilter from '../../Common/TabFilters';
 import { useSnackbar } from 'notistack';
 import { CancelIcon } from '../../../config/svg/Action';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
+import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawer';
+import { getUserDetails } from '../../../config/utils';
 
 export const DirectReportCard: React.FC<any> = (props) => {
+	debugger
 	const { directReportResult, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);
 	const [allSelected, setAllSelected] = useState<boolean>(true);
+	const [showDrawer, setShowDrawer] = useState<boolean>(false);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
+	const [feedbackData, setFeedbackData] = useState([]);
+	const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
 
-	useEffect(() => {}, []);
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
@@ -62,6 +67,10 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setAllSelected(true);
 	};
 
+	const handleGiveFeedBack = () => {
+		setShowDrawer(!showDrawer);
+	}
+
 	return (
 		<Fragment>
 			{/* Filters */}
@@ -100,9 +109,34 @@ export const DirectReportCard: React.FC<any> = (props) => {
 				{organizations &&
 					organizations.length > 0 &&
 					organizations.map((item: any, index: any) => (
-						<OKRTabPanelCard handleAll={handleAll} {...props} data={item} userDetail={userDetail} t={t} />
+						<OKRTabPanelCard
+							handleGiveFeedBack={handleGiveFeedBack}
+							handleAll={handleAll}
+							{...props}
+							data={item}
+							userDetail={userDetail}
+							t={t} />
 					))}
 			</Box>
+
+			{showDrawer &&
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'givePersonalFeedback'}
+					openDrawer={handleGiveFeedBack}
+					setDrawer={{
+						viewPersonalFeedback: false,
+						askPersonalFeedback: false,
+						givePersonalFeedback: true,
+						requestOneOnOne: false,
+					}}
+					loggedInUser={currentUser}
+					open={true}
+					feedbackData={props.feedbackData}
+					showPersonalFeedback={'give'}
+					setFeedbackData={setFeedbackData}
+				/>
+			}
 		</Fragment>
 	);
 };
