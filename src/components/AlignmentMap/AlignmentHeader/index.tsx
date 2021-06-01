@@ -33,26 +33,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList } = props;
 
 	//This is for Testing
-	setLocalStorageItem(
-		'currentUser',
-		JSON.stringify({
-			employeeId: 188,
-			firstName: 'Deepanjali',
-			lastName: 'Chaudhary',
-			designation: 'Senior QA Engineer',
-			imagePath:
-				'https://d1c4w4cknd36sb.cloudfront.net/ProfileImage/a0a3586b-d2c2-4f92-b205-a5add1945a11.JPG?Expires=1925973061&Signature=iIOmZ4JFtUNAOL-vVEm6NA-FuQ02xN-iuzYMa133syMbLd1YfHzwhe7eTG0Vh6c0dlWuLOIy0dqbnrhfD6MD3eLCwkPQQaztU8saMJsiPAccmJYT-ks2sNo39~LsqzZ2ekDz3QM~-tXRWu4yZ07-uYdxei9zrzBff9tLB8091sKp6Ec1fIz2ryPerqLB3~RyVQFR~J7PBY~6tekGrOdew0V4VCRC6g7BNyGX3v8PHKv8armEMISCH2FfEiSL3QaV4qIAfFcaXd1XnD6sfWSgPOeeN0SlGxA6NpnpgKSBhEAlHq2rSdfU~bxH2mvheUL~kY3zFnEjyJEfoABcv6na-g__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
-			organisationId: 410,
-			organizationName: 'OKR QA Team',
-			contributions: 0,
-			objectivesCount: 0,
-			keyResultCount: 0,
-			score: 0.0,
-			progress: 0,
-			teamScore: 0.0,
-			contributorsCount: 1,
-		})
-	);
+	// setLocalStorageItem(
+	// 	'currentUser',
+	// 	JSON.stringify({
+	// 		employeeId: 188,
+	// 		firstName: 'Deepanjali',
+	// 		lastName: 'Chaudhary',
+	// 		designation: 'Senior QA Engineer',
+	// 		imagePath:
+	// 			'https://d1c4w4cknd36sb.cloudfront.net/ProfileImage/a0a3586b-d2c2-4f92-b205-a5add1945a11.JPG?Expires=1925973061&Signature=iIOmZ4JFtUNAOL-vVEm6NA-FuQ02xN-iuzYMa133syMbLd1YfHzwhe7eTG0Vh6c0dlWuLOIy0dqbnrhfD6MD3eLCwkPQQaztU8saMJsiPAccmJYT-ks2sNo39~LsqzZ2ekDz3QM~-tXRWu4yZ07-uYdxei9zrzBff9tLB8091sKp6Ec1fIz2ryPerqLB3~RyVQFR~J7PBY~6tekGrOdew0V4VCRC6g7BNyGX3v8PHKv8armEMISCH2FfEiSL3QaV4qIAfFcaXd1XnD6sfWSgPOeeN0SlGxA6NpnpgKSBhEAlHq2rSdfU~bxH2mvheUL~kY3zFnEjyJEfoABcv6na-g__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
+	// 		organisationId: 410,
+	// 		organizationName: 'OKR QA Team',
+	// 		contributions: 0,
+	// 		objectivesCount: 0,
+	// 		keyResultCount: 0,
+	// 		score: 0.0,
+	// 		progress: 0,
+	// 		teamScore: 0.0,
+	// 		contributorsCount: 1,
+	// 	})
+	// );
 	//=================//
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
@@ -96,15 +96,20 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	}, [alignmentFilterData]);
 
 	const getAlignmentData = () => {
-		if (cycleId !== 0 && tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
+			if (tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+				let filters = alignmentFilterData.length
+					? alignmentFilterData
+							.filter((item: any) => item.isChecked)
+							.map((item: any) => `searchTexts=${item.code}`)
+							.join('&')
+					: '';
+				filters = filters ? `&${filters}` : '';
+				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+				getAlignmentList(data);
+			}
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
+			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			getAlignmentList(data);
 		}
 	};
