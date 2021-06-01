@@ -1902,7 +1902,21 @@
 }
 .teams-listing {
 	display: flex;
+	align-items: center;
 	padding: 0.5em 0 0.5em 0em;
+	.owner-info {
+		@include flex;
+	}
+	.MuiButton-root {
+		margin-left: 3.5em;
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		padding: 0;
+		.icon {
+			padding: 0;
+		}
+	}
 	.contributor-info {
 		.contributor-name {
 			.MuiTypography-root {

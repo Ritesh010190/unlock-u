@@ -11,7 +11,6 @@ import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawe
 import { getUserDetails } from '../../../config/utils';
 
 export const DirectReportCard: React.FC<any> = (props) => {
-	debugger;
 	const { directReportResult, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);

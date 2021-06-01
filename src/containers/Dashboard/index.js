@@ -39,6 +39,7 @@ import {
 	getMyTeamDetails,
 	updateNudgeTeams,
 	getMyTeamOKRDetails,
+	getLinkOwnerData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -184,6 +185,7 @@ const mapDispatchToProps = (dispatch) =>
 			showLoader,
 			updateGoalType,
 			fetchDirectsReportsMap,
+			getLinkOwnerData,
 		},
 		dispatch
 	);
