@@ -5,7 +5,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
-import { getCurrentUserDetails } from '../../../config/utils';
+import { getUserName } from '../../../config/utils';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter, addAlignmentFilter, currentUser } = props;
@@ -74,7 +74,21 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 						</Link>
 					</Box>
 					<Box className='search-people-user-info'>
-						<Avatar></Avatar>
+						{currentUser && currentUser.imagePath ? (
+							<Avatar
+								className='avatar-default'
+								alt={`${currentUser.firstName} ${currentUser.lastName}`}
+								src={currentUser.imagePath}
+							/>
+						) : (
+							<Avatar className='avatar-default'>
+								{getUserName({
+									firstName: currentUser.firstName,
+									lastName: currentUser.lastName,
+									fullName: null,
+								})}
+							</Avatar>
+						)}
 						<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
 						<OKRTabPanelCard {...props} data={currentUser} userDetail={props.userDetail} />
 					</Box>
