@@ -11,7 +11,7 @@ import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawe
 import { getUserDetails } from '../../../config/utils';
 
 export const DirectReportCard: React.FC<any> = (props) => {
-	const { directReportResult, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
+	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);
 	const [allSelected, setAllSelected] = useState<boolean>(true);
@@ -36,13 +36,23 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			});
 			setOrganizations(removeFirstItem);
 			setfilters(newPlaces);
-		} else {
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
-			fetchDirectsReportsMap(data);
 		}
 	}, [directReportResult]);
 
-	const handleFilterClick = (item: any, orgId?: string) => {
+	useEffect(() => {
+		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
+		fetchDirectsReportsMap(data);
+	}, []);
+
+	const handleFilterClick = (item: any, orgId?: string, type?: string) => {
+		if (type === 'all') {
+			let filterdata = [...filters];
+			filterdata.map((item: any) => (item.isActive = false));
+			setAllSelected(true);
+			setOrganizations(copyOriginalData);
+			setfilters(filterdata)
+			return
+		}
 		let filterdata = [...filters];
 		let filteredCardsData = copyOriginalData.filter((list: any) => list.organisationId === item.organisationId);
 		filterdata.map((item: any) => (item.isActive = false));
@@ -57,13 +67,13 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setOrganizations(filteredCardsData);
 	};
 
-	const handleAll = () => {
-		let filterdata = [...filters];
-		filterdata.map((item: any) => (item.isActive = false));
-		setOrganizations(copyOriginalData);
-		setfilters(filterdata);
-		setAllSelected(true);
-	};
+	// const handleAll = () => {
+	// 	let filterdata = [...filters];
+	// 	filterdata.map((item: any) => (item.isActive = false));
+	// 	setOrganizations(copyOriginalData);
+	// 	setfilters(filterdata);
+
+	// };
 
 	const handleGiveFeedBack = () => {
 		setShowDrawer(!showDrawer);
@@ -78,7 +88,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 						<Box className='teams-filter'>
 							<TabsFilter
 								showAll={allSelected}
-								handleAll={handleAll}
+								// handleAll={handleAll}
 								filters={filters}
 								handleFilterClick={handleFilterClick}
 							/>
@@ -109,7 +119,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 					organizations.map((item: any, index: any) => (
 						<OKRTabPanelCard
 							handleGiveFeedBack={handleGiveFeedBack}
-							handleAll={handleAll}
+							// handleAll={handleAll}
 							{...props}
 							data={item}
 							userDetail={userDetail}
