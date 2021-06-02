@@ -1417,9 +1417,11 @@
 	align-items: center;
 	position: relative;
 	cursor: pointer;
-	.MuiAvatar-root{
-		margin-right: 0.5625em;
-	}
+	.display-flex{
+		.MuiAvatar-root{
+			margin-right: 0.5625em;
+		}
+	}	
 	.okr-tabpanel-card{
 		position:absolute;
         top:-1em;
@@ -1428,7 +1430,8 @@
 	}
 	
 }
-.alignment-direct-reports{
+.alignment-direct-reports,
+.search-people-user-info{
 	.okr-tabpanel-card{
 		.okr-tabpanel-card-top{
 			.okr-tabpanel-card-actions{
