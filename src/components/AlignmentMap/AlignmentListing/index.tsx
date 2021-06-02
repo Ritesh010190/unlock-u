@@ -17,6 +17,7 @@ import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 import DirectReportsMap from '../DirectReportsMap';
+import CompactViewDirectReportsMap from '../CompactViewDirectReportsMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -700,7 +701,14 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab alignment-direct-reports'>compact card</Box>
+							<Box className='compact-tab alignment-direct-reports'>
+								<CompactViewDirectReportsMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+								/>
+							</Box>
 						) : tabFilter === 'ultracompact alignment-direct-reports' ? (
 							<Box className='ultraCompact-tab'>ultracompact card</Box>
 						) : (
