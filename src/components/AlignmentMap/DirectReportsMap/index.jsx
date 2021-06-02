@@ -7,9 +7,7 @@ import {
 	Inject,
 	DiagramTools,
 	ComplexHierarchicalTree,
-	ChildArrangement,
 	LineDistribution,
-	ConnectionPointOrigin,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
@@ -18,7 +16,6 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
-import { localBindData } from './localData';
 
 let diagramInstance;
 let template;

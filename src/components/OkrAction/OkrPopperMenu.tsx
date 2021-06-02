@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import {
 	ClickAwayListener,
 	Grow,
@@ -21,7 +21,7 @@ import {
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
 import { setLocalStorageItem } from '../../services/StorageService';
-import { USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 
@@ -154,6 +154,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
+													setLocalStorageItem('currentUser', JSON.stringify(okr));
 												}}
 											>
 												<ListItemIcon>

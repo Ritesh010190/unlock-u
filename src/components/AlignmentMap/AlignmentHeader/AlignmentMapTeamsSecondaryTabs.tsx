@@ -1,20 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
-import { Avatar, Box, ButtonGroup, Link, List, ListItem, Typography } from '@material-ui/core';
-import {
-	AllOkrsIcon,
-	CompactIcon,
-	ExpandIcon,
-	RelaxedIcon,
-	TeamIcon,
-	UltraCompactIcon,
-} from '../../../config/svg/MyGoalSvg';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
-import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
-import { LeftArrow } from '../../../config/svg/ArrowSvg';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
@@ -72,17 +62,6 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter {...props} />
 				</Box>
-				{/* 
-				<Box className='back-link'>
-					<Link>
-						<LeftArrow />
-					</Link>
-				</Box>
-				<Box className='search-people-user-info'>
-					<Avatar></Avatar>
-					<Typography variant='h4'>Beatrix AMTST Philipp</Typography>
-					<OKRTabPanelCard {...props} data={props.userDetail} userDetail={props.userDetail} />
-				</Box> */}
 			</Box>
 			{showNudgeBar ? (
 				<Box className='nudge-message-box'>
