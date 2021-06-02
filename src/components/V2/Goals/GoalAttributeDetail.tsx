@@ -232,15 +232,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
 			});
 			const userData = {
-				"employeeId": loggedInUserDetail.employeeId,
-				"employeeCode": loggedInUserDetail.employeeCode,
-				"firstName": loggedInUserDetail.firstName,
-				"lastName": loggedInUserDetail.lastName,
-				"designation": loggedInUserDetail.designation,
-				"imagePath": loggedInUserDetail.imagePath,
-				"organisationId": loggedInUserDetail.organisationId,
-				"organisationName": loggedInUserDetail.organisationName,
-				"self": true
+				employeeId: loggedInUserDetail.employeeId,
+				employeeCode: loggedInUserDetail.employeeCode,
+				firstName: loggedInUserDetail.firstName,
+				lastName: loggedInUserDetail.lastName,
+				designation: loggedInUserDetail.designation,
+				imagePath: loggedInUserDetail.imagePath,
+				organisationId: loggedInUserDetail.organisationId,
+				organisationName: loggedInUserDetail.organisationName,
+				self: true,
 			};
 			apiRes?.data?.entity?.teamEmployees.unshift(userData);
 			setLinkObjectiveData(apiRes.data.entity.teamEmployees);

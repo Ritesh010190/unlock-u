@@ -327,13 +327,11 @@ export const SearchUsers: React.FC<any> = (props) => {
 											<Typography key={option.employeeId}>
 												<Highlighter search={text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											{option.self && (
-												<Typography variant='body2'>Myself</Typography>
-											)}
+											{option.self && <Typography variant='body2'>Myself</Typography>}
 											<Typography variant='body2' color='textSecondary'>
 												{option.designation}
 											</Typography>
-											{showTeamsUsersOnly && (
+											{showTeamsUsersOnly && option?.self !== true && (
 												<Box className='teams-chips'>
 													<Chip
 														className='chip'
