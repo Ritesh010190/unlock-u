@@ -45,6 +45,11 @@
 			align-items: center;
 		}
 	}
+	&.secondary-tab-direct-report{
+		.alignment-map-filter{
+			margin-left: 0;
+		}
+	}
 	.secondary-filters {
 		@include flex;
 		max-width: 12.5em;
