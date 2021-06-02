@@ -6,6 +6,7 @@ import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { getUserName } from '../../../config/utils';
+import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter, addAlignmentFilter, currentUser } = props;
@@ -69,7 +70,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 			{currentUser ? (
 				<>
 					<Box className='back-link'>
-						<Link>
+						<Link onClick={(e: any) => props.handleTabChange(e, 2)}>
 							<LeftArrow />
 						</Link>
 					</Box>
