@@ -51,6 +51,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								{...props}
+								okr={directData}
 								directReports={true}
 								t={t}
 								poperPlacement={'bottom-start'}
