@@ -335,7 +335,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	}}
 																	src={team?.teamLogo}
 																>
-																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																	{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
 																</Avatar>
 															</ListItemAvatar>
 															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />

@@ -26,7 +26,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 			setOpen={setAddContributorOpen}
 			setAnchorEl={setAddContributorAnchorEl}
 			handlePopperClose={() => {}}
-			useCustomStyle={isCustomStyle}
+			//useCustomStyle={isCustomStyle}
 			popperAnchorOrigin={{ vertical: 'top', horizontal: 'left' }}
 			popperTransformOrigin={{ vertical: 'top', horizontal: 'left' }}
 		>
