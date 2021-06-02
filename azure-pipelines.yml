@@ -11,7 +11,6 @@ pool:
 
 # Set variables
 variables:
-  directory: 
   stage: development
   serviceConnection: unlockokr-ui-dev
   appServiceName: unlockokr-ui-dev
@@ -25,17 +24,17 @@ steps:
 - script: 
     npm install
   displayName: 'npm install'
-  workingDirectory: $(directory)
+  workingDirectory: .
  
 - script: 
     set "REACT_APP_STAGE=$(stage)" && npm run build
   displayName: 'npm build'
-  workingDirectory: $(directory)
+  workingDirectory: .
  
 - task: CopyFiles@2
   displayName: 'Copy files'
   inputs:
-    sourceFolder: '$(directory)/build' 
+    sourceFolder: './build' 
     Contents: '**/*'
     TargetFolder: '$(Build.ArtifactStagingDirectory)'
     cleanTargetFolder: true
