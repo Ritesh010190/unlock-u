@@ -1416,25 +1416,17 @@
 	@include flex;
 	align-items: center;
 	position: relative;
+	cursor: pointer;
 	.MuiAvatar-root{
 		margin-right: 9px;
 	}
 	.okr-tabpanel-card{
-		opacity: 0!important;
 		position:absolute;
         top:-16px;
 		left: 0px; 
-		z-index: -9;
 		@include transition;
-		pointer-events: none;
 	}
-	&:hover{
-		.okr-tabpanel-card{
-			opacity: 1!important;
-			z-index: 999;
-			pointer-events: auto;
-		}
-	}
+	
 }
 .alignment-direct-reports{
 	.okr-tabpanel-card{

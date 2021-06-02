@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, Box, ButtonGroup, Link, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, ButtonGroup, ClickAwayListener, Link, List, ListItem, Typography } from '@material-ui/core';
 import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
@@ -9,7 +9,15 @@ import { getUserName } from '../../../config/utils';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter, addAlignmentFilter, currentUser } = props;
+	const [open, setOpen] = React.useState(false);
 
+	const handleClick = () => {
+		setOpen((prev) => !prev);
+	};
+
+	const handleClickAway = () => {
+		setOpen(false);
+	};
 	return (
 		<Box className='tabs-secondary' id='secondary-tab'>
 			{tabButtonFilter === 'okrView' ? (
@@ -73,25 +81,29 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							<LeftArrow />
 						</Link>
 					</Box>
-					<Box className='search-people-user-info'>
-						{currentUser && currentUser.imagePath ? (
-							<Avatar
-								className='avatar-default'
-								alt={`${currentUser.firstName} ${currentUser.lastName}`}
-								src={currentUser.imagePath}
-							/>
-						) : (
-							<Avatar className='avatar-default'>
-								{getUserName({
-									firstName: currentUser.firstName,
-									lastName: currentUser.lastName,
-									fullName: null,
-								})}
-							</Avatar>
-						)}
-						<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
-						<OKRTabPanelCard {...props} data={currentUser} userDetail={props.userDetail} />
-					</Box>
+					<ClickAwayListener onClickAway={handleClickAway}>
+						<Box className='search-people-user-info'>
+							<Box className='display-flex' onClick={handleClick}>
+								{currentUser && currentUser.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${currentUser.firstName} ${currentUser.lastName}`}
+										src={currentUser.imagePath}
+									/>
+								) : (
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: currentUser.firstName,
+											lastName: currentUser.lastName,
+											fullName: null,
+										})}
+									</Avatar>
+								)}
+								<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
+							</Box>
+							{open ? <OKRTabPanelCard {...props} data={currentUser} userDetail={props.userDetail} /> : null}
+						</Box>
+					</ClickAwayListener>
 				</>
 			) : (
 				<>
