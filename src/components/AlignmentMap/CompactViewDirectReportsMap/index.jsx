@@ -119,7 +119,8 @@ export default class CompactViewDirectReportsMap extends SampleBase {
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					item.employeeId = JSON.stringify(item.employeeId);
+					
+					item.employeeId = isNaN(item.employeeId) ? `'${item.employeeId}'` : item.employeeId;
 					return item;
 				});
 		}
