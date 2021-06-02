@@ -196,12 +196,10 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
-									{
+									/*{
 										type: 'Button',
-										//tooltipText: 'Reset',
 										text: 'ToggleExpand',
-										//prefixIcon: 'e-diagram-icons e-diagram-reset',
-									},
+									},*/
 								]}
 							/>
 						</Box>
