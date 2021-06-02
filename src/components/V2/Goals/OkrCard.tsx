@@ -13,6 +13,7 @@ import {
 	Slider,
 	Avatar,
 	Typography,
+	Tooltip,
 } from '@material-ui/core';
 import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
@@ -322,7 +323,7 @@ export const OkrCard: React.FC<any> = (props) => {
 										<Paper>
 											<ClickAwayListener onClickAway={handleClose}>
 												<MenuList id='menu-list-grow'>
-													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
+													{teamDetails.map((team: any) => (
 														<MenuItem
 															key={team?.teamId}
 															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
@@ -338,7 +339,19 @@ export const OkrCard: React.FC<any> = (props) => {
 																	{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
 																</Avatar>
 															</ListItemAvatar>
-															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+															<ListItemText
+																primary={
+																	<Typography variant='h5'>
+																		{team.teamName && team.teamName.length > 21 ? (
+																			<Tooltip title={team?.teamName} aria-label='Teams'>
+																				<Typography>{team?.teamName.substring(0, 21)}...</Typography>
+																			</Tooltip>
+																		) : (
+																			<Typography>{team.teamName}</Typography>
+																		)}
+																	</Typography>
+																}
+															/>
 
 															<ProgressLabel percentage={team} />
 														</MenuItem>
