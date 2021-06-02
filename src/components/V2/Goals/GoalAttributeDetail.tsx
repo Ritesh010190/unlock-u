@@ -412,9 +412,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															className='teams-listing'
 															onClick={(event) => {
 																setCustomStyle(false);
-																setAddContributorAnchorEl(
-																	addContributorAnchorEl ? null : anchorEl || event.currentTarget
-																);
+																setAddContributorAnchorEl(event.currentTarget);
 																setAddContributorOpen(true);
 																onHandleLinkOwnerClick();
 															}}
@@ -461,9 +459,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															className='teams-listing'
 															onClick={(event) => {
 																setCustomStyle(false);
-																setAddContributorAnchorEl(
-																	addContributorAnchorEl ? null : anchorEl || event.currentTarget
-																);
+																setAddContributorAnchorEl(event.currentTarget);
 																setAddContributorOpen(true);
 																onHandleLinkOwnerClick();
 															}}

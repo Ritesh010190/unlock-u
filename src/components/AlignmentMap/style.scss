@@ -45,6 +45,11 @@
 			align-items: center;
 		}
 	}
+	&.secondary-tab-direct-report{
+		.alignment-map-filter{
+			margin-left: 0;
+		}
+	}
 	.secondary-filters {
 		@include flex;
 		max-width: 12.5em;
@@ -1415,7 +1420,7 @@
 		margin-right: 9px;
 	}
 	.okr-tabpanel-card{
-		opacity: 0;
+		opacity: 0!important;
 		position:absolute;
         top:-16px;
 		left: 0px; 
@@ -1425,7 +1430,7 @@
 	}
 	&:hover{
 		.okr-tabpanel-card{
-			opacity: 1;
+			opacity: 1!important;
 			z-index: 999;
 			pointer-events: auto;
 		}
