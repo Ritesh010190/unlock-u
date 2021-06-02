@@ -493,6 +493,7 @@
 	.button-gray-kr{
 		box-shadow: none!important;
 		background:$color9Light2!important;
+		cursor: text;
 	}
 	.objective-section{
 		padding: 0.3125em 0px 0 0.625em;
@@ -588,6 +589,11 @@
 			@include flex;
 			align-items: center;
 			padding-right: 1.25em;
+			.contributors{
+				.contributors-avatar-group{
+					cursor: pointer;
+				}
+			} 
 		}
 		.cycleProgress {
 			@include flex;
@@ -876,7 +882,7 @@
 		.MuiIconButton-root.connect-icon{
 			top:50%;
 			margin-top:-0.75em;
-			right:-1.75em;
+			right:-1.95em;
 			&.connect-icon-link{
 				right:0px;
                 left:-1.75em; 
