@@ -104,11 +104,15 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
-					viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+					const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+					if (teamData?.teamId !== undefined) {
+						viewSelectedTeamsOkr('', teamData, teamData?.teamName);
+					} else {
+						viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+					}
 				} else {
 					setTeamDetails([]);
 				}
-				props.showLoader(false);
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team OKR for the particular user.', 'error');
@@ -120,9 +124,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
 			props.showLoader(true);
-			// setTeamsOKRDetails(null);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
+					updateTeamData();
 					const { data } = response;
 					setTeamsOKR(teamDetails);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
@@ -138,17 +142,42 @@ export const OkrCard: React.FC<any> = (props) => {
 					}
 					setShowNudgeBar(true);
 					setShowTeamsBar(true);
-					props.showLoader(false);
 					if (saveActionType) {
 						setSaveActionType(null);
 					}
 				})
 				.catch((_error: any) => {
-					showApiMsgs('There is no Okr for the particular Team.', 'error');
 					props.showLoader(false);
+					showApiMsgs('There is no Okr for the particular Team.', 'error');
 				});
 		}
 	};
+
+	const updateTeamData = () => {
+		props.showLoader(true);
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
+			.then((response: any) => {
+				if (
+					response?.data &&
+					response?.data?.status === Enums.STATUS_SUCCESS &&
+					response?.data?.entityList &&
+					response?.data?.entityList.length > 0
+				) {
+					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
+					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
+					const { entityList } = response?.data;
+					setTeamDetails(entityList);
+				} else {
+					setTeamDetails([]);
+				}
+				props.showLoader(false);
+			})
+			.catch((_error: any) => {
+				showApiMsgs('There is no Team OKR for the particular user.', 'error');
+				setTeamDetails([]);
+				props.showLoader(false);
+			});
+	}
 
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -354,7 +383,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
 					<Box className='nudge-message-box'>
-						{teamsOKR && teamsOKR.teamScore < 1 ? (
+						{teamsOKRDetails.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 							<Box className='nudge-bar'>
 								<Typography variant='body2'>
 									{`No progress in last 7 days. Take the next few mins to update progress.`}
