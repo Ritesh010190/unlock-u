@@ -421,7 +421,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												{goalsAttribute && goalsAttribute.owner && goalsAttribute.ownerFirstName ? (
 													<Fragment>
 														<Box
-															className='teams-listing'
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
 															onClick={(event) => {
 																setCustomStyle(false);
 																setAddContributorAnchorEl(event.currentTarget);
@@ -468,7 +470,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												) : (
 													<Fragment>
 														<Box
-															className='teams-listing'
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
 															onClick={(event) => {
 																setCustomStyle(false);
 																setAddContributorAnchorEl(event.currentTarget);

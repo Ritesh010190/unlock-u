@@ -326,8 +326,12 @@ export const SearchUsers: React.FC<any> = (props) => {
 										<Box className='user-info'>
 											<Typography key={option.employeeId}>
 												<Highlighter search={text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+												{option.self && (
+													<Typography component='span' className='myself-txt' variant='body2'>
+														Myself
+													</Typography>
+												)}
 											</Typography>
-											{option.self && <Typography variant='body2'>Myself</Typography>}
 											<Typography variant='body2' color='textSecondary'>
 												{option.designation}
 											</Typography>

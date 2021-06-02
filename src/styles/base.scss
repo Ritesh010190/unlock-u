@@ -6,7 +6,6 @@
 	padding: 0 3% 3em;
 }
 
-
 input.MuiInputBase-input::-webkit-input-placeholder,
 textarea.MuiInputBase-input::-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
@@ -1236,10 +1235,10 @@ body {
 .popper-menu-list {
 	margin-right: 1.65em;
 	z-index: 9990;
-	&.team-list-menu{
+	&.team-list-menu {
 		z-index: 9;
 		min-width: 18.375em;
-		ul li svg{
+		ul li svg {
 			margin-right: 0em;
 		}
 	}
@@ -2052,12 +2051,12 @@ body {
 	border-radius: 0.375em;
 	min-width: 440px;
 	z-index: 99999;
-	&.createdPopover{
+	&.createdPopover {
 		margin-top: -2.8em;
 	}
-	&.teamPopover{
+	&.teamPopover {
 		min-width: 636px;
-	    margin-top: -20px;
+		margin-top: -20px;
 	}
 	ul.contributor-details-list {
 		padding: 0px 0;
@@ -2152,7 +2151,6 @@ body {
 			}
 		}
 	}
-	
 }
 .users-wrapper {
 	.user-head-action {
