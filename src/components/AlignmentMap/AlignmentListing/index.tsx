@@ -51,7 +51,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
-	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -118,20 +117,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			setShowEditLoader({ status: '', id: 0 });
 		}
 	};
-
-	/* useEffect(() => {
-		// reset filters on tab change
-		// if (alignmentFilterData.length) {
-		// 	addAlignmentFilter([]);
-		// } else
-		// console.log('----', tabValue, tabFilter);
-		// if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
-		// 	getPeopleData();
-		// } else if (tabValue === 1 && tabFilter === 'relaxed') {
-		// 	fetchTeamsAlignmentMap();
-		// }
-		// console.log('--++++++', alignmentFilterData, tabValue, tabFilter);
-	}, [tabValue, tabFilter]); */
 
 	useEffect(() => {
 		getPeopleData();
@@ -352,14 +337,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 										setFormSubmit={setFormSubmit}
 										formSubmit={formSubmit}
-										// showAddGoal={showAddGoal}
-										// showAddGoalForm={showAddGoalForm}
 										currentCycleId={currentCycleId}
 										currentCycleEndDate={currentCycleEndDate}
 										fetchOkr={fetchOkr}
 										t={t}
 										currentUser={currentUser}
-										durationCycleDetail={durationCycleDetail}
 										year={year}
 										highlightGoalId={highlightGoalId}
 										setHighlightGoalId={setHighlightGoalId}
