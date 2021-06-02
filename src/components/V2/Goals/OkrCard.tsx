@@ -177,7 +177,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				setTeamDetails([]);
 				props.showLoader(false);
 			});
-	}
+	};
 
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
