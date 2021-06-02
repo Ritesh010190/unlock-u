@@ -1399,13 +1399,13 @@
 }
 /**searched user info**/
 .back-link{
-	margin-right: 15px;
-	margin-left: 15px;
+	margin-right: 0.9375em;
+	//margin-left: 15px;
 	a{
 		@include flex;
 	}
 	svg{
-		width:10px;
+		width:0.625em;
 		path{
 			fill:$color1;
 			stroke: $color1;
@@ -1418,11 +1418,11 @@
 	position: relative;
 	cursor: pointer;
 	.MuiAvatar-root{
-		margin-right: 9px;
+		margin-right: 0.5625em;
 	}
 	.okr-tabpanel-card{
 		position:absolute;
-        top:-16px;
+        top:-1em;
 		left: 0px; 
 		@include transition;
 	}
