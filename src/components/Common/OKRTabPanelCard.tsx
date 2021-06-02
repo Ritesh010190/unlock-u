@@ -80,7 +80,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<Box className='team-tag recruitment-tag'>
 								<Box className='team-tag-text'>
 									{directData?.organizationName && directData?.organizationName.length > 14 ? (
-										<Tooltip title={directData?.organizationName.substring(0, 13)} aria-label='add'>
+										<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
 											<Typography variant='body2'>{directData?.organizationName.substring(0, 13)}</Typography>
 										</Tooltip>
 									) : (
