@@ -1,29 +1,14 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Avatar, Box, ButtonGroup, Link, List, ListItem, Typography } from '@material-ui/core';
-import {
-	AllOkrsIcon,
-	CompactIcon,
-	ExpandIcon,
-	RelaxedIcon,
-	TeamIcon,
-	UltraCompactIcon,
-} from '../../../config/svg/MyGoalSvg';
+import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
+import { getCurrentUserDetails } from '../../../config/utils';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
-	const {
-		tabValue,
-		handleTabChange,
-		setTabFilter,
-		tabFilter,
-		setTabButtonFilter,
-		tabButtonFilter,
-		addAlignmentFilter,
-	} = props;
+	const { setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter, addAlignmentFilter, currentUser } = props;
 
 	return (
 		<Box className='tabs-secondary' id='secondary-tab'>
@@ -80,41 +65,49 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className='active-color'></ListItem>
 				</List>
 			)}
-			<ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
-				<OKRButton
-					key='okrView'
-					className={tabButtonFilter === 'okrView' ? 'active' : ''}
-					text='OKR View'
-					handleClick={() => {
-						setTabButtonFilter('okrView');
-						setTabFilter('relaxed');
-						addAlignmentFilter([]);
-					}}
-				/>
-				<OKRButton
-					key='peopleView'
-					className={tabButtonFilter !== 'okrView' ? 'active' : ''}
-					text='People View'
-					handleClick={() => {
-						setTabButtonFilter('peopleView');
-						setTabFilter('peoplerelaxed');
-						addAlignmentFilter([]);
-					}}
-				/>
-			</ButtonGroup>
-			<Box className='goal-okr-filter alignment-map-filter'>
-				<AlignmentMapFilter {...props} />
-			</Box>
-			<Box className='back-link'>
-				<Link>
-					<LeftArrow />
-				</Link>
-			</Box>
-			<Box className='search-people-user-info'>
-				<Avatar></Avatar>
-				<Typography variant='h4'>Beatrix Philipp</Typography>
-				<OKRTabPanelCard {...props} data={props.currentUser} userDetail={props.userDetail} />
-			</Box>
+
+			{currentUser ? (
+				<>
+					<Box className='back-link'>
+						<Link>
+							<LeftArrow />
+						</Link>
+					</Box>
+					<Box className='search-people-user-info'>
+						<Avatar></Avatar>
+						<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
+						<OKRTabPanelCard {...props} data={currentUser} userDetail={props.userDetail} />
+					</Box>
+				</>
+			) : (
+				<>
+					<ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
+						<OKRButton
+							key='okrView'
+							className={tabButtonFilter === 'okrView' ? 'active' : ''}
+							text='OKR View'
+							handleClick={() => {
+								setTabButtonFilter('okrView');
+								setTabFilter('relaxed');
+								addAlignmentFilter([]);
+							}}
+						/>
+						<OKRButton
+							key='peopleView'
+							className={tabButtonFilter !== 'okrView' ? 'active' : ''}
+							text='People View'
+							handleClick={() => {
+								setTabButtonFilter('peopleView');
+								setTabFilter('peoplerelaxed');
+								addAlignmentFilter([]);
+							}}
+						/>
+					</ButtonGroup>
+					<Box className='goal-okr-filter alignment-map-filter'>
+						<AlignmentMapFilter {...props} />
+					</Box>
+				</>
+			)}
 		</Box>
 	);
 };

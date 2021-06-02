@@ -117,16 +117,16 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 				</Fragment>
 			</Box>
 			*/}
-			<Box className='back-link'>
+			{/* <Box className='back-link'>
 				<Link>
 					<LeftArrow />
 				</Link>
 			</Box>
 			<Box className='search-people-user-info'>
 				<Avatar></Avatar>
-				<Typography variant='h4'>Beatrix Philipp</Typography>
+				<Typography variant='h4'>Beatrix AM Philipp</Typography>
 				<OKRTabPanelCard {...props} data={props.userDetail} userDetail={props.userDetail} />
-			</Box>
+			</Box> */}
 		</Box>
 	);
 };

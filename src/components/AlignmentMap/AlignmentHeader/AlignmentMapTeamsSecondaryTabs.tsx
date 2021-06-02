@@ -72,6 +72,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter {...props} />
 				</Box>
+				{/* 
 				<Box className='back-link'>
 					<Link>
 						<LeftArrow />
@@ -79,9 +80,9 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 				</Box>
 				<Box className='search-people-user-info'>
 					<Avatar></Avatar>
-					<Typography variant='h4'>Beatrix Philipp</Typography>
+					<Typography variant='h4'>Beatrix AMTST Philipp</Typography>
 					<OKRTabPanelCard {...props} data={props.userDetail} userDetail={props.userDetail} />
-				</Box>
+				</Box> */}
 			</Box>
 			{showNudgeBar ? (
 				<Box className='nudge-message-box'>

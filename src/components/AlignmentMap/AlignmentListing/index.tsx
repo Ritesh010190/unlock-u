@@ -33,11 +33,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		listOkrResult,
 		okrMasterData,
 		addUpdateObjective,
-		addAlignmentFilter,
 		alignmentFilterData,
-		showAddGoal,
-		directReportResultStatus,
-		directReportResult,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
