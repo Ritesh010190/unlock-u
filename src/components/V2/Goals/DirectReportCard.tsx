@@ -50,8 +50,8 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			filterdata.map((item: any) => (item.isActive = false));
 			setAllSelected(true);
 			setOrganizations(copyOriginalData);
-			setfilters(filterdata)
-			return
+			setfilters(filterdata);
+			return;
 		}
 		let filterdata = [...filters];
 		let filteredCardsData = copyOriginalData.filter((list: any) => list.organisationId === item.organisationId);
