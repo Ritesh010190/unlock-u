@@ -81,6 +81,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				setfilterApplied(true);
 			} else {
 				setfilterApplied(false);
+				addAlignmentFilter([]);
 			}
 		} else if (type === 'type') {
 			let filters = [...byTypes];
@@ -92,6 +93,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				setfilterApplied(true);
 			} else {
 				setfilterApplied(false);
+				addAlignmentFilter([]);
 			}
 		}
 	};

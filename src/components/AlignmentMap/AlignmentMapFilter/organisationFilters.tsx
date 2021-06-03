@@ -1,0 +1,141 @@
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	Grow,
+	ListItemAvatar,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	Typography,
+} from '@material-ui/core';
+import React, { useState, useEffect } from 'react';
+import { Fragment } from 'react';
+import { OKRButton } from '../../Common/OKRButton';
+import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import uniqBy from 'lodash/uniqBy';
+
+const OrganisationFilters: React.FC<any> = (props) => {
+	const { directReportResult, addOrganisationFilter, organisationFilterData } = props;
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
+	const [organisations, setOrganisations] = useState<any[]>([]);
+
+	useEffect(() => {
+		if (directReportResult && directReportResult.length) {
+			const copy = JSON.parse(JSON.stringify(directReportResult));
+			copy.shift();
+			let filters = copy.map((item: any) => ({
+				organisationId: item.organisationId,
+				organisationName: item.organizationName,
+			}));
+			filters = uniqBy(filters, 'organisationId');
+			setOrganisations(filters);
+		}
+	}, [directReportResult]);
+
+	const handleToggle = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		setOpenTeamMenu(anchorEl ? false : true);
+	};
+
+	const handleMenuClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setAnchorEl(null);
+		setOpenTeamMenu(false);
+	};
+
+	const handleFilterClick = (filterItem: any, isAll = false) => {
+		if (isAll) {
+			addOrganisationFilter([]);
+			return;
+		}
+		const selected = organisations.filter((item: any) => item.organisationId === filterItem.organisationId);
+		addOrganisationFilter(selected);
+	};
+
+	return (
+		<Fragment>
+			<Box className='teams-filter-btns'>
+				{organisations && organisations.length ? (
+					<OKRButton
+						className={`all-teams-btn ${!organisationFilterData.length} ? 'active' : '' `}
+						text='All'
+						handleClick={(e) => handleFilterClick('', true)}
+					/>
+				) : (
+					''
+				)}
+				{organisations.map((item: any, index: number) => (
+					<Fragment key={item.organisationName}>
+						{index < 2 && (
+							<OKRButton
+								className={`team-btn filterBtn ${
+									organisationFilterData.length && organisationFilterData[0].organisationId === item.organisationId
+								} ? 'active' : ''`}
+								text={item.organisationName}
+								handleClick={(e) => handleFilterClick(item)}
+							/>
+						)}
+					</Fragment>
+				))}
+			</Box>
+
+			{organisations && organisations?.length > 2 && (
+				<Fragment>
+					<Box className='teams-filter-dropdown'>
+						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+					</Box>
+					<Popper
+						className='popper-menu-list team-list-menu'
+						open={openTeamMenu}
+						anchorEl={anchorEl}
+						placement='bottom-start'
+						transition
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<Paper>
+									<ClickAwayListener onClickAway={handleMenuClose}>
+										<MenuList id='menu-list-grow'>
+											{organisations.slice(2, organisations.length).map((team: any) => (
+												<MenuItem
+													key={team.organisationName}
+													onClick={(e) => {
+														handleFilterClick(team);
+														handleToggle(e);
+													}}
+												>
+													<ListItemAvatar>
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(),
+																color: getRandomColor(),
+															}}
+															src={team?.imagePath}
+														>
+															{getUserName({ firstName: '', lastName: '', fullName: team.organisationName })}
+														</Avatar>
+													</ListItemAvatar>
+													<ListItemText primary={<Typography variant='h5'>{team.organisationName}</Typography>} />
+												</MenuItem>
+											))}
+										</MenuList>
+									</ClickAwayListener>
+								</Paper>
+							</Grow>
+						)}
+					</Popper>
+				</Fragment>
+			)}
+		</Fragment>
+	);
+};
+
+export default OrganisationFilters;

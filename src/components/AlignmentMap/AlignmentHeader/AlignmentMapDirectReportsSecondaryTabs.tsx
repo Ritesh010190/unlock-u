@@ -21,23 +21,11 @@ import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow, LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
+import OrganisationFilters from '../AlignmentMapFilter/organisationFilters';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter, teamResult } = props;
-	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const handleToggle = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenTeamMenu(anchorEl ? false : true);
-	};
-	const handleClose = (event: any) => {
-		event.preventDefault();
-		event.stopPropagation();
-		setAnchorEl(null);
-		setOpenTeamMenu(false);
-	};
+	const { setTabFilter, tabFilter } = props;
+
 	return (
 		<Box className='tabs-secondary secondary-tab-direct-report' id='secondary-tab'>
 			<List className='secondary-filters'>
@@ -75,6 +63,9 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 			</List>
 			<Box className='goal-okr-filter alignment-map-filter'>
 				<AlignmentMapFilter {...props} />
+			</Box>
+			<Box className='goal-okr-filter alignment-map-filter'>
+				<OrganisationFilters {...props} />
 			</Box>
 			{/*	<Box className='teams-filter team-filter-no-percentage'>
 				<Box className='teams-filter-btns'>
