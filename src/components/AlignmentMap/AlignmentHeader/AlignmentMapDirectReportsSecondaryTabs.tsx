@@ -106,15 +106,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					</Popper>
 				</Fragment>
 			</Box>
-			<Box className='back-link'>
-				<Link>
-					<LeftArrow />
-				</Link>
-			</Box>
-			<Box className='searched-user-info'>
-				<Avatar></Avatar>
-				<Typography variant='h4'>Beatrix Philipp</Typography>
-			</Box> */}
+			*/}
 		</Box>
 	);
 };

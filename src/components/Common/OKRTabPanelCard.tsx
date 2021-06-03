@@ -45,12 +45,17 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={directData?.score} score={directData?.score} />
+								<CircularProgress
+									percentage={directData?.score}
+									colorCode={directData?.teamColorCode}
+									score={directData?.score}
+								/>
 							</Box>
 							{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} /> */}
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								{...props}
+								okr={directData}
 								directReports={true}
 								t={t}
 								poperPlacement={'bottom-start'}
@@ -62,10 +67,14 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					<Box className='okr-tabpanel-card-bottom'>
 						<Box className='user-progress-text'>
 							<Box>
-								<Typography variant='body2' className='progress-started'>
-									<ProgressUpArrow />
-									2% last 7 Days
-								</Typography>
+								{props.tabFilter === 'compact' ? (
+									<></>
+								) : (
+									<Typography variant='body2' className='progress-started'>
+										<ProgressUpArrow />
+										{directData?.progressMessage}
+									</Typography>
+								)}
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
 										<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
@@ -75,28 +84,35 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box className='direct-reports-bottom'>
-						<Box className='teams-tags'>
-							<Box className='team-tag recruitment-tag'>
-								<Box className='team-tag-text'>
-									{directData?.organizationName && directData?.organizationName.length > 14 ? (
-										<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
-											<Typography variant='body2'>{directData?.organizationName.substring(0, 13)}</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='body2'>{directData?.organizationName}</Typography>
-									)}
-								</Box>
-								<Box className='team-progress red'>
-									<Typography variant='body2'>{directData?.progress}%</Typography>
+					{props.tabFilter === 'compact' ? (
+						<></>
+					) : (
+						<Box className='direct-reports-bottom'>
+							<Box className='teams-tags'>
+								<Box className='team-tag recruitment-tag'>
+									<Box className='team-tag-text'>
+										{directData?.organizationName && directData?.organizationName.length > 14 ? (
+											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
+												<Typography variant='body2'>{directData?.organizationName.substring(0, 13)}</Typography>
+											</Tooltip>
+										) : (
+											<Typography variant='body2'>{directData?.organizationName}</Typography>
+										)}
+									</Box>
+									<Box
+										className='team-progress'
+										style={{ background: directData?.teamColorCode ? `#${directData?.teamColorCode}` : '#bdbdbd' }}
+									>
+										<Typography variant='body2'>{directData?.teamScore}%</Typography>
+									</Box>
 								</Box>
 							</Box>
+							<Box className='user-count-txt'>
+								<ProfileIcon />
+								<Typography variant='body2'>{directData?.contributorsCount}</Typography>
+							</Box>
 						</Box>
-						<Box className='user-count-txt'>
-							<ProfileIcon />
-							<Typography variant='body2'>{directData?.contributorsCount}</Typography>
-						</Box>
-					</Box>
+					)}
 				</Box>
 			</Grow>
 		</Fragment>

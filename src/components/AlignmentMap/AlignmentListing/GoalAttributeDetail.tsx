@@ -339,7 +339,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
-							durationCycleDetail={durationCycleDetail}
+							durationCycleDetail={null}
 							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
@@ -367,7 +367,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
-							durationCycleDetail={durationCycleDetail}
+							durationCycleDetail={null}
 							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {

@@ -7,9 +7,7 @@ import {
 	Inject,
 	DiagramTools,
 	ComplexHierarchicalTree,
-	ChildArrangement,
 	LineDistribution,
-	ConnectionPointOrigin,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
@@ -18,7 +16,6 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
-import { localBindData } from './localData';
 
 let diagramInstance;
 let template;
@@ -93,10 +90,9 @@ export default class DirectReportsMap extends SampleBase {
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					// item.employeeId = item.employeeId;
+					// item.employeeId = isNaN(item.employeeId) ? String(item.employeeId) : item.employeeId;
 					return item;
 				});
-			console.log(copy, alignmentData);
 		}
 		return (
 			<Box className='diagram-control-pane'>

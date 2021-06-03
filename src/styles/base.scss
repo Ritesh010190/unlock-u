@@ -2254,3 +2254,8 @@ body {
 		position: absolute !important;
 	}
 }
+/**display flex common class**/
+.display-flex{
+	@include flex;
+	align-items: center;
+}

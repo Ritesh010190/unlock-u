@@ -1,7 +1,7 @@
 import React, { useState, Fragment, useEffect, useRef } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import '../../../styles/globalComponents.scss';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
@@ -32,6 +32,28 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList } = props;
 
+	//This is for Testing
+	// setLocalStorageItem(
+	// 	'currentUser',
+	// 	JSON.stringify({
+	// 		employeeId: 398,
+	// 		firstName: 'Rahul',
+	// 		lastName: 'Papnoi',
+	// 		designation: 'Senior Software Engineer',
+	// 		imagePath:
+	// 			'https://d1c4w4cknd36sb.cloudfront.net/ProfileImage/8b400028-f60b-4f71-9d92-9a206d50d43d.jpg?Expires=1923804330&Signature=DiQ3-bFDeIdG-5S~18m5MfxgkFp~qfBDaACHA~aDaioJ8cGWK7mIyV~axS69~JK~CoBhDHQJ3sf2BOsQUy~EtaM9rumO2qqMwLtZoyNy~v6RmOq8AIin76~8aguQivdI7oHYgsWAQXpFJGMJbeDm~aiElI-FsQaWEyZ0tLEkTLhcbko4uvbNIqWOLPaQegvekKKn90fbrp9AtC4iyTPXocFfRO2RaylBxywfLgG~9U02J-ANDRVu~YecYKfzyoyjSx3tlY3zYu4AhcFE6uzKJVm-ZkBt0r56qfqnY84lFW89ZSgrNdq2RHfDKQyFYAywUGt4pjyPiMJTNNyZw90fvQ__&Key-Pair-Id=APKAIUVT54QRP2NDQEKQ',
+	// 		organisationId: 24,
+	// 		organizationName: 'Infopro Learning',
+	// 		contributions: 0,
+	// 		objectivesCount: 0,
+	// 		keyResultCount: 0,
+	// 		score: 0.0,
+	// 		progress: 0,
+	// 		teamScore: 0.0,
+	// 		contributorsCount: 1,
+	// 	})
+	// );
+	//=================//
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<string>('relaxed');
@@ -74,15 +96,20 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	}, [alignmentFilterData]);
 
 	const getAlignmentData = () => {
-		if (cycleId !== 0 && tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
+			if (tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+				let filters = alignmentFilterData.length
+					? alignmentFilterData
+							.filter((item: any) => item.isChecked)
+							.map((item: any) => `searchTexts=${item.code}`)
+							.join('&')
+					: '';
+				filters = filters ? `&${filters}` : '';
+				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+				getAlignmentList(data);
+			}
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
+			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			getAlignmentList(data);
 		}
 	};
@@ -119,6 +146,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setTabButtonFilter('');
 		setTabValue(newValue);
 		setIsTabChanged(true);
+		removeLocalStorageItem('currentUser');
 	};
 	const scrollListHeader = (e: any) => {
 		let listobjelement = document.getElementById('secondary-tab');
@@ -604,23 +632,21 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			>
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
-						{!currentUser && (
-							<Fragment>
-								<Typography variant='h3' className='page-title'>
-									{t('alignmentMap')}
-								</Typography>
-								<AlignmentMapTabs
-									tabValue={tabValue}
-									setTabFilter={setTabFilter}
-									tabFilter={tabFilter}
-									handleTabChange={handleTabChange}
-									setTabButtonFilter={setTabButtonFilter}
-									tabButtonFilter={tabButtonFilter}
-									userDetail={userDetail}
-									{...props}
-								/>
-							</Fragment>
-						)}
+						<Fragment>
+							<Typography variant='h3' className='page-title'>
+								{t('alignmentMap')}
+							</Typography>
+							<AlignmentMapTabs
+								tabValue={tabValue}
+								setTabFilter={setTabFilter}
+								tabFilter={tabFilter}
+								handleTabChange={handleTabChange}
+								setTabButtonFilter={setTabButtonFilter}
+								tabButtonFilter={tabButtonFilter}
+								userDetail={userDetail}
+								{...props}
+							/>
+						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
@@ -692,6 +718,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							setTabButtonFilter={setTabButtonFilter}
 							tabButtonFilter={tabButtonFilter}
+							userDetail={userDetail}
+							currentUser={currentUser}
 						/>
 						{
 							<AlignmentListing
@@ -716,6 +744,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							setTabButtonFilter={setTabButtonFilter}
 							tabButtonFilter={tabButtonFilter}
+							userDetail={userDetail}
+							currentUser={currentUser}
 						/>
 						{
 							<AlignmentListing
@@ -739,6 +769,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							tabFilter={tabFilter}
 							setTabButtonFilter={setTabButtonFilter}
 							tabButtonFilter={tabButtonFilter}
+							userDetail={userDetail}
 						/>
 						{
 							<AlignmentListing
