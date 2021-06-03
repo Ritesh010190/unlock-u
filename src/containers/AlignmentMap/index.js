@@ -30,6 +30,7 @@ import {
 	updateGoalAndKrName,
 	getKrContributors,
 	updateKrAttributes,
+	resetObjective,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -115,6 +116,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchFeedback,
 			fetchTeamsAlignmentMap,
 			getUserTeamsData,
+			resetObjective,
 			updateGoalAttributes,
 			updateNudgeTeams,
 			addAlignmentFilter,
