@@ -341,7 +341,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
 							</Box>
 							<Popper
-								className='popper-menu-list team-list-menu'
+								className='popper-menu-list team-filter-list-menu'
 								open={openTeamMenu}
 								anchorEl={anchorEl}
 								placement='bottom-start'

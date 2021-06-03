@@ -45,7 +45,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
 							<Box className='progressChart'>
-								<CircularProgress percentage={directData?.score} score={directData?.score} />
+								<CircularProgress
+									percentage={directData?.score}
+									colorCode={directData?.directReportColorCode}
+									score={directData?.score}
+								/>
 							</Box>
 							{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} /> */}
 							<OkrPopperMenu
@@ -66,10 +70,18 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								{props.tabFilter === 'compact' ? (
 									<></>
 								) : (
-									<Typography variant='body2' className='progress-started'>
-										<ProgressUpArrow />
-										2% last 7 Days
-									</Typography>
+									<Fragment>
+										{directData?.lastSevenDaysProgress > 0 ? (
+											<Typography variant='body2' className='progress-started'>
+												<ProgressUpArrow />
+												{directData?.lastSevenDaysProgress}% last 7 Days
+											</Typography>
+										) : (
+											<Typography variant='body2' className='progress-not-started'>
+												0% Progress in last 7 Days
+											</Typography>
+										)}
+									</Fragment>
 								)}
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
@@ -95,8 +107,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 											<Typography variant='body2'>{directData?.organizationName}</Typography>
 										)}
 									</Box>
-									<Box className='team-progress red'>
-										<Typography variant='body2'>{directData?.progress}%</Typography>
+									<Box
+										className='team-progress'
+										style={{ background: directData?.teamColorCode ? `#${directData?.teamColorCode}` : '#bdbdbd' }}
+									>
+										<Typography variant='body2'>{directData?.teamScore}%</Typography>
 									</Box>
 								</Box>
 							</Box>
