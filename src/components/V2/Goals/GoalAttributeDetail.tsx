@@ -295,7 +295,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
-
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
 			resetObjectiveId();
