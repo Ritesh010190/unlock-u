@@ -80,10 +80,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [goalDetail]);
 
 	useEffect(() => {
-		if(selectedTeams && selectedTeams.length>0){
-			selectedTeams && setGoalsAttribute(
-				{ ...goalsAttribute, teamOkrRequests: selectedTeams, teamId:selectedTeams[0].id, teamName: selectedTeams[0].fullname  }
-				);
+		if (selectedTeams && selectedTeams.length > 0) {
+			selectedTeams &&
+				setGoalsAttribute({
+					...goalsAttribute,
+					teamOkrRequests: selectedTeams,
+					teamId: selectedTeams[0].id,
+					teamName: selectedTeams[0].fullname,
+				});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -143,9 +147,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (isReset === false && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
 			setIsReset(true);
-			setModalProps({ open: true, data: item, type: '' })
+			setModalProps({ open: true, data: item, type: '' });
 		} else {
-			assignmentSetter(item)
+			assignmentSetter(item);
 		}
 	};
 
@@ -161,9 +165,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			objectiveDetail.teamOkrRequests = [];
 			objectiveDetail.teamId = 0;
 			objectiveDetail.teamName = '';
-			setGoalsAttribute({ ...goalsAttribute, goalTypeId: item.goalTypeId, teamId:0, teamName: '', teamOkrRequests:[] });
+			setGoalsAttribute({
+				...goalsAttribute,
+				goalTypeId: item.goalTypeId,
+				teamId: 0,
+				teamName: '',
+				teamOkrRequests: [],
+			});
 		}
-	}
+	};
 
 	const callTreeNodes = () => {
 		getUserTeams();
@@ -234,7 +244,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setSelectedTeams(nodes);
 	};
 
-
 	const linkSelectedOwner = (selectedLink: any) => {
 		//setLinkOwnerOpen(false);
 		setGoalsAttribute({
@@ -293,21 +302,35 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			resetObjectiveId();
 		} else {
 			setIsReset(false);
-			setModalProps({ open: false, data: '', type: '' })
+			setModalProps({ open: false, data: '', type: '' });
 		}
 	};
 
 	const resetObjectiveId = async () => {
 		if (modalProps.type !== 'private') {
-			if(goalsAttribute.goalObjectiveId){
-				const apiRes = await props.resetObjective('employeeId=' + goalsAttribute.employeeId + '&goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&goalType=' + modalProps.data.goalTypeId);
+			if (goalsAttribute.goalObjectiveId) {
+				const apiRes = await props.resetObjective(
+					'employeeId=' +
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						modalProps.data.goalTypeId
+				);
 			}
 			assignmentSetter(modalProps.data);
 		} else {
 			setIsSaveDisabled(false);
 			if (modalProps.data) {
-				if(goalsAttribute.goalObjectiveId){
-					const apiRes = await props.resetObjective('employeeId=' + goalsAttribute.employeeId + '&goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&goalType=' + 2);
+				if (goalsAttribute.goalObjectiveId) {
+					const apiRes = await props.resetObjective(
+						'employeeId=' +
+							goalsAttribute.employeeId +
+							'&goalObjectiveId=' +
+							goalsAttribute.goalObjectiveId +
+							'&goalType=' +
+							2
+					);
 				}
 				setCurrentGoalId(2);
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data, goalTypeId: 2 });
@@ -315,18 +338,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
 			} else {
-				if(goalsAttribute.goalObjectiveId){
-					const apiRes = await props.resetObjective('employeeId=' + goalsAttribute.employeeId + '&goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&goalType=' + 1);
+				if (goalsAttribute.goalObjectiveId) {
+					const apiRes = await props.resetObjective(
+						'employeeId=' +
+							goalsAttribute.employeeId +
+							'&goalObjectiveId=' +
+							goalsAttribute.goalObjectiveId +
+							'&goalType=' +
+							1
+					);
 				}
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data });
 			}
 		}
-		setModalProps({ open: false, data: '', type: '' })
-	}
+		setModalProps({ open: false, data: '', type: '' });
+	};
 	const handleIsPrivate = (event: any) => {
 		if (isReset === false) {
 			setIsReset(true);
-			setModalProps({ open: true, data: event.target.checked, type: 'private' })
+			setModalProps({ open: true, data: event.target.checked, type: 'private' });
 		} else {
 			setIsSaveDisabled(false);
 			if (event.target.checked) {
@@ -336,205 +366,206 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
 			} else {
-				setGoalsAttribute({ ...goalsAttribute, isPrivate:  event.target.checked });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 			}
 			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 		}
-	}
+	};
 	return (
- 	 <Fragment>
+		<Fragment>
 			<Box className='okr-drawer-content'>
-			<Box className='okr-drawer-content-inner'>
-				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					<Box className='obj-label-name'>
-						<TextField
-							label={t('objectiveLabel')}
-							placeholder={t('TypeObjectiveName')}
-							InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
-							fullWidth
-							multiline
-							rows={2}
-							InputLabelProps={{
-								shrink: true,
-							}}
-							error={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.error) || ''}
-							helperText={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText) || ''}
-							value={goalsAttribute.objectiveName}
-							onChange={(event: any) => {
-								setIsSaveDisabled(false);
-								setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
-							}}
-						/>
-					</Box>
-					<Box className='desc-action'>
-						<Button className={`button-blue-text ${objDesc ? '' : ''}`} onClick={handleDescChange}>
-							{objDesc ? <DashIcon /> : <AddIconSvg />}
-							{t('objectiveDescLabel')}
-						</Button>
-						{
-							<Typography component='div'>
-								<Grid component='label' container alignItems='center' spacing={1}>
-									<Grid item>{t('publicLabel')}</Grid>
-									<Grid item>
-										<Switch
-											name='checkedB'
-											checked={
-												goalsAttribute.isPrivate === false
-													? goalsAttribute.isPrivate
-													: objectiveDetail.isPrivate
-														? objectiveDetail.isPrivate
-														: goalsAttribute.isPrivate
-											}
-											onChange={(event) => {
-												handleIsPrivate(event);
-											}}
-											disabled={false}
-										/>
-									</Grid>
-									<Grid item>{t('privateLabel')}</Grid>
-								</Grid>
-							</Typography>
-						}
-					</Box>
-					<Collapse in={objDesc}>
-						<Box className='obj-desc'>
-							<OKRCKEditor
-								className={'text-editor'}
-								toolbarClassName={'text-editor-toolbar'}
-								editorClassName={'text-editor-textarea'}
-								placeholder={t('objectiveDescPlaceholder')}
-								description={
-									goalsAttribute.objectiveDescription
-										? goalsAttribute.objectiveDescription
-										: objectiveDetail.objectiveDescription
-								}
-								handleEditorChange={(value: any) => {
+				<Box className='okr-drawer-content-inner'>
+					<form className='okr-attributes-form' noValidate autoComplete='off'>
+						<Box className='obj-label-name'>
+							<TextField
+								label={t('objectiveLabel')}
+								placeholder={t('TypeObjectiveName')}
+								InputProps={{ 'aria-label': t('objectiveLabel'), disableUnderline: true, autoFocus: true }}
+								fullWidth
+								multiline
+								rows={2}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								error={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.error) || ''}
+								helperText={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText) || ''}
+								value={goalsAttribute.objectiveName}
+								onChange={(event: any) => {
 									setIsSaveDisabled(false);
-									setGoalsAttribute({
-										...goalsAttribute,
-										objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
-									});
+									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 							/>
 						</Box>
-					</Collapse>
-					<Box className='assignment-type-div'>
-						{!goalsAttribute.isPrivate && (
-							<Box>
-								{
-									/*!objectiveDetail.isPrivate && (*/
-									<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-										<Box className='kr-field-row assigned-btn'>
-											<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
-											{goalTypes && goalTypes.length ? (
-												<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-													{goalTypes.map((item: any) =>
-														item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
-															''
-														) : (
-															<OKRButton
-																className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
-																	}`}
-																handleClick={(event: any) => {
-																	onHandleAssignmentTypeClick(event, item);
-																}}
-																text={item.name}
-																icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																disabled={false}
-															/>
-														)
-													)}
-												</ButtonGroup>
-											) : (
-												<></>
-											)}
-											{goalsAttribute.goalTypeId === 1 && (selectedTeams == null || selectedTeams.length === 0) ? (
-												<span className='error-span'>Please select a team</span>
-											) : (
-												<></>
-											)}
-										</Box>
-									</Box>
-									/*)*/
-								}
+						<Box className='desc-action'>
+							<Button className={`button-blue-text ${objDesc ? '' : ''}`} onClick={handleDescChange}>
+								{objDesc ? <DashIcon /> : <AddIconSvg />}
+								{t('objectiveDescLabel')}
+							</Button>
+							{
+								<Typography component='div'>
+									<Grid component='label' container alignItems='center' spacing={1}>
+										<Grid item>{t('publicLabel')}</Grid>
+										<Grid item>
+											<Switch
+												name='checkedB'
+												checked={
+													goalsAttribute.isPrivate === false
+														? goalsAttribute.isPrivate
+														: objectiveDetail.isPrivate
+														? objectiveDetail.isPrivate
+														: goalsAttribute.isPrivate
+												}
+												onChange={(event) => {
+													handleIsPrivate(event);
+												}}
+												disabled={false}
+											/>
+										</Grid>
+										<Grid item>{t('privateLabel')}</Grid>
+									</Grid>
+								</Typography>
+							}
+						</Box>
+						<Collapse in={objDesc}>
+							<Box className='obj-desc'>
+								<OKRCKEditor
+									className={'text-editor'}
+									toolbarClassName={'text-editor-toolbar'}
+									editorClassName={'text-editor-textarea'}
+									placeholder={t('objectiveDescPlaceholder')}
+									description={
+										goalsAttribute.objectiveDescription
+											? goalsAttribute.objectiveDescription
+											: objectiveDetail.objectiveDescription
+									}
+									handleEditorChange={(value: any) => {
+										setIsSaveDisabled(false);
+										setGoalsAttribute({
+											...goalsAttribute,
+											objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
+										});
+									}}
+								/>
 							</Box>
-						)}
-						<TeamsOkr
-							{...props}
-							setSelectedTeams={setSelectedTeams}
-							selectedTeams={selectedTeams}
-							selectedValues={selectedValues}
-							setSelectedValues={setSelectedValues}
-							treeNodesData={treeNodesData}
-							searchNode={searchNode}
-							setTreeNodesData={setTreeNodesData}
-							open={showTeamsOkr}
-							setOpen={setShowTeamsOkr}
-							callTreeNodes={callTreeNodes}
-							showChips={showChips}
-							setShowChips={setShowChips}
-							teamsLoading={teamsLoading}
-							setDataUpdated={setDataUpdated}
-							setIsSaveDisabled={setIsSaveDisabled}
-							editEnabled={false}
-							totalCount={totalCount}
-							t={t}
-							setDeletedNodes={setDeletedNodes}
-							chartType={'okr'}
-						></TeamsOkr>
-					</Box>
+						</Collapse>
+						<Box className='assignment-type-div'>
+							{!goalsAttribute.isPrivate && (
+								<Box>
+									{
+										/*!objectiveDetail.isPrivate && (*/
+										<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+											<Box className='kr-field-row assigned-btn'>
+												<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
+												{goalTypes && goalTypes.length ? (
+													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+														{goalTypes.map((item: any) =>
+															item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
+																''
+															) : (
+																<OKRButton
+																	className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+																		item.goalTypeId === currentGoalId ? 'active' : ''
+																	}`}
+																	handleClick={(event: any) => {
+																		onHandleAssignmentTypeClick(event, item);
+																	}}
+																	text={item.name}
+																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+																	disabled={false}
+																/>
+															)
+														)}
+													</ButtonGroup>
+												) : (
+													<></>
+												)}
+												{goalsAttribute.goalTypeId === 1 && (selectedTeams == null || selectedTeams.length === 0) ? (
+													<span className='error-span'>Please select a team</span>
+												) : (
+													<></>
+												)}
+											</Box>
+										</Box>
+										/*)*/
+									}
+								</Box>
+							)}
+							<TeamsOkr
+								{...props}
+								setSelectedTeams={setSelectedTeams}
+								selectedTeams={selectedTeams}
+								selectedValues={selectedValues}
+								setSelectedValues={setSelectedValues}
+								treeNodesData={treeNodesData}
+								searchNode={searchNode}
+								setTreeNodesData={setTreeNodesData}
+								open={showTeamsOkr}
+								setOpen={setShowTeamsOkr}
+								callTreeNodes={callTreeNodes}
+								showChips={showChips}
+								setShowChips={setShowChips}
+								teamsLoading={teamsLoading}
+								setDataUpdated={setDataUpdated}
+								setIsSaveDisabled={setIsSaveDisabled}
+								editEnabled={false}
+								totalCount={totalCount}
+								t={t}
+								setDeletedNodes={setDeletedNodes}
+								chartType={'okr'}
+							></TeamsOkr>
+						</Box>
 
-					<Box>
-						{!goalsAttribute.isPrivate && (
-							<Box>
-								{
-									/*!objectiveDetail.isPrivate && (*/
-									<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-										<Box className='kr-field-row assigned-btn'>
-											<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-											{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
-												<Fragment>
-												<Box
-													className={`teams-listing ${
-														goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
-													}`}
-													onClick={(event) => {
-														setCustomStyle(false);
-														setAddContributorAnchorEl(event.currentTarget);
-														setAddContributorOpen(true);
-														onHandleLinkOwnerClick();
-													}}
-												>
-													<Box className='owner-info'>
-														<ListItemAvatar>
-															<Avatar
-																className='avatar-default'
-																alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-																src={goalsAttribute.ownerImagePath}
-															>
-																{getUserName({
-																	firstName: goalsAttribute.ownerFirstName,
-																	lastName: goalsAttribute.ownerLastName,
-																	fullName: '',
-																})}
-															</Avatar>
-														</ListItemAvatar>
-														<Box className='contributor-info'>
-															<ListItemText
-																className='contributor-name'
-																primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-																secondary={
-																	loggedInUserDetail.employeeId === goalsAttribute.owner ? (
-																		<Typography variant='body2'>Myself</Typography>
-																	) : (
-																		<></>
-																	)
-																}
-															/>
-															<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
-														</Box>
-													</Box>
-													{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
+						<Box>
+							{!goalsAttribute.isPrivate && (
+								<Box>
+									{
+										/*!objectiveDetail.isPrivate && (*/
+										<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+											<Box className='kr-field-row assigned-btn'>
+												<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+												{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
+													<Fragment>
+														<Box
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
+															onClick={(event) => {
+																setCustomStyle(false);
+																setAddContributorAnchorEl(event.currentTarget);
+																setAddContributorOpen(true);
+																onHandleLinkOwnerClick();
+															}}
+														>
+															<Box className='owner-info'>
+																<ListItemAvatar>
+																	<Avatar
+																		className='avatar-default'
+																		alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+																		src={goalsAttribute.ownerImagePath}
+																	>
+																		{getUserName({
+																			firstName: goalsAttribute.ownerFirstName,
+																			lastName: goalsAttribute.ownerLastName,
+																			fullName: '',
+																		})}
+																	</Avatar>
+																</ListItemAvatar>
+																<Box className='contributor-info'>
+																	<ListItemText
+																		className='contributor-name'
+																		primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+																		secondary={
+																			loggedInUserDetail.employeeId === goalsAttribute.owner ? (
+																				<Typography variant='body2'>Myself</Typography>
+																			) : (
+																				<></>
+																			)
+																		}
+																	/>
+																	<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
+																</Box>
+															</Box>
+															{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
 																<OKRButton icon={<DownFilledArrow />}></OKRButton>
 															) : (
 																<></>
@@ -587,83 +618,83 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-									/*)*/
-								}
-							</Box>
-						)}
-					</Box>
-					<Box className='date-settings'>
-						<DatePicker
-							currentCycleEndDate={currentCycleEndDate}
-							durationCycleDetail={durationCycleDetail}
-							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
-							handleDateChange={(date: any) => {
-								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalStartDate(date, true);
-								} else {
-									updateGoalStartDate(date, false);
-								}
-							}}
-							name={''}
-							showLabel={false}
-							minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
-							maxDate={new Date(currentCycleEndDate)}
-							error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
-							helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
-							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => { }}
-							disableToolbar={false}
-							handleEndOfMonthDateSelection={(detail: any) => {
-								setIsSaveDisabled(false);
-								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalStartDate(detail, true);
-								} else {
-									updateGoalStartDate(detail, false);
-								}
-							}}
+										/*)*/
+									}
+								</Box>
+							)}
+						</Box>
+						<Box className='date-settings'>
+							<DatePicker
+								currentCycleEndDate={currentCycleEndDate}
+								durationCycleDetail={durationCycleDetail}
+								value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
+								handleDateChange={(date: any) => {
+									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+										updateGoalStartDate(date, true);
+									} else {
+										updateGoalStartDate(date, false);
+									}
+								}}
+								name={''}
+								showLabel={false}
+								minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
+								maxDate={new Date(currentCycleEndDate)}
+								error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
+								helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
+								format='MMM d, yyyy'
+								handleKeyboardButtonClick={() => {}}
+								disableToolbar={false}
+								handleEndOfMonthDateSelection={(detail: any) => {
+									setIsSaveDisabled(false);
+									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+										updateGoalStartDate(detail, true);
+									} else {
+										updateGoalStartDate(detail, false);
+									}
+								}}
+							/>
+							<DatePicker
+								currentCycleEndDate={currentCycleEndDate}
+								durationCycleDetail={durationCycleDetail}
+								value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
+								handleDateChange={(date: any) => {
+									setIsSaveDisabled(false);
+									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+										updateGoalDueDate(date, true);
+									} else {
+										updateGoalDueDate(date, false);
+									}
+								}}
+								name={''}
+								showLabel={true}
+								minDate={objectiveDetail.startDate}
+								maxDate={currentCycleEndDate}
+								error={''}
+								helperText={''}
+								format='MMM d, yyyy'
+								handleKeyboardButtonClick={() => {}}
+								disableToolbar={false}
+								handleEndOfMonthDateSelection={(detail: any) => {
+									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+										updateGoalDueDate(detail.endOfMonthDate, true);
+									} else {
+										updateGoalDueDate(detail.endOfMonthDate, false);
+									}
+								}}
+							/>
+						</Box>
+					</form>
+					{modalProps && modalProps.open && (
+						<AlertDialog
+							module='organization'
+							message={t('deleteTeamMemberAlertMessage')}
+							handleCloseModal={handleCloseModal}
+							modalOpen={modalProps.open}
 						/>
-						<DatePicker
-							currentCycleEndDate={currentCycleEndDate}
-							durationCycleDetail={durationCycleDetail}
-							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
-							handleDateChange={(date: any) => {
-								setIsSaveDisabled(false);
-								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalDueDate(date, true);
-								} else {
-									updateGoalDueDate(date, false);
-								}
-							}}
-							name={''}
-							showLabel={true}
-							minDate={objectiveDetail.startDate}
-							maxDate={currentCycleEndDate}
-							error={''}
-							helperText={''}
-							format='MMM d, yyyy'
-							handleKeyboardButtonClick={() => { }}
-							disableToolbar={false}
-							handleEndOfMonthDateSelection={(detail: any) => {
-								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalDueDate(detail.endOfMonthDate, true);
-								} else {
-									updateGoalDueDate(detail.endOfMonthDate, false);
-								}
-							}}
-						/>
-					</Box>
-				</form>
-				{(modalProps && modalProps.open) && (
-					<AlertDialog
-						module='organization'
-						message={t('deleteTeamMemberAlertMessage')}
-						handleCloseModal={handleCloseModal}
-						modalOpen={modalProps.open}
-					/>
-				)}
+					)}
+				</Box>
 			</Box>
-		</Box>
-		{showTeamsUsersOnly && (
+			{showTeamsUsersOnly && (
 				<SearchOwnerPopover
 					{...props}
 					addContributorAnchorEl={addContributorAnchorEl}
@@ -683,6 +714,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					linkSelectedOwner={linkSelectedOwner}
 				/>
 			)}
-			</Fragment>
+		</Fragment>
 	);
 };
