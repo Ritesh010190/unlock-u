@@ -61,7 +61,15 @@ export default class CompactViewDirectReportsMap extends SampleBase {
 			return <PeopleRootNode {...this.props} data={data} userDetail={this.props.userDetail} />;
 		}
 
-		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
+		return (
+			<OKRTabPanelCard
+				{...this.props}
+				data={data}
+				userDetail={this.props.userDetail}
+				t={this.props.t}
+				tabFilter={this.props.tabFilter}
+			/>
+		);
 	};
 	rendereComplete() {
 		// diagramInstance.reset();
@@ -119,7 +127,7 @@ export default class CompactViewDirectReportsMap extends SampleBase {
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					item.employeeId = JSON.stringify(item.employeeId);
+					item.employeeId = isNaN(item.employeeId) ? String(item.employeeId) : item.employeeId;
 					return item;
 				});
 		}
