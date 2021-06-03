@@ -7,7 +7,7 @@ export interface CircularProgressProps {
 	percentage: number;
 	dueDate?: String;
 	score?: String;
-	progressColor?: any
+	progressColor?: any;
 }
 
 const CircularProgress: React.SFC<CircularProgressProps> = (props) => {

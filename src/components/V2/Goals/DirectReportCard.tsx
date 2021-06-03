@@ -8,7 +8,7 @@ import { useSnackbar } from 'notistack';
 import { CancelIcon } from '../../../config/svg/Action';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawer';
-import { getUserDetails, progressType } from '../../../config/utils';
+import { getUserDetails } from '../../../config/utils';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
@@ -21,15 +21,16 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
 	const [attentionCount, setAttentionCount] = useState<Number>(0);
 
-
 	useEffect(() => {
 		if (directReportResult && directReportResult.length > 1) {
 			let cloneReports = JSON.parse(JSON.stringify(directReportResult));
 			// removed first item as it is not required for this page
 			let removeFirstItem = cloneReports.slice(1, cloneReports.length);
-			let sortData = removeFirstItem.sort((a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName))
+			let sortData = removeFirstItem.sort(
+				(a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName)
+			);
 			let getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
-			setAttentionCount(getAttentionData.length)
+			setAttentionCount(getAttentionData.length);
 
 			setCopyOriginalData(sortData);
 			let flags: any = {};
@@ -78,8 +79,8 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	};
 
 	const handleAttentionMsg = () => {
-		setAttentionCount(0)
-	}
+		setAttentionCount(0);
+	};
 
 	return (
 		<Fragment>
@@ -88,23 +89,17 @@ export const DirectReportCard: React.FC<any> = (props) => {
 				{filters && filters.length > 0 && (
 					<>
 						<Box className='teams-filter'>
-							<TabsFilter
-								showAll={allSelected}
-								filters={filters}
-								handleFilterClick={handleFilterClick}
-							/>
+							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />
 						</Box>
 
-						{attentionCount && attentionCount > 0 &&
+						{attentionCount && attentionCount > 0 && (
 							<Box className='nudge-message-box'>
 								<Box className='nudge-bar'>
-									<Typography variant='body2'>
-										{`${attentionCount} ${t('NudgeOrTalk')}`}
-									</Typography>
+									<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
 									<OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} />
 								</Box>
 							</Box>
-						}
+						)}
 					</>
 				)}
 			</Box>
