@@ -130,19 +130,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
-													// handleGiveFeedBack();
-												}}
-											>
-												<ListItemIcon>
-													<GiveFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('menuItemGiveFeedback')} />
-											</MenuItem>
-											<MenuItem
-												onClick={() => {
-													setAnchorEl(null);
-													setOpenMenu(false);
-													// redirectViewOkr(props.data.employeeId);
+													redirectViewOkr(okr.employeeId);
 												}}
 											>
 												<ListItemIcon>
@@ -154,7 +142,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
-													setLocalStorageItem('currentUser', JSON.stringify(okr));
 												}}
 											>
 												<ListItemIcon>

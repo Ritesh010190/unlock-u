@@ -20,12 +20,11 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 export interface TabsFilterProps {
 	filters: any;
 	handleFilterClick: any;
-	handleAll: any;
 	showAll: boolean;
 }
 
 const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
-	const { filters, handleFilterClick, handleAll, showAll } = props;
+	const { filters, handleFilterClick, showAll } = props;
 	const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = React.useState<boolean>(false);
 
@@ -46,7 +45,11 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 	return (
 		<Fragment>
 			<Box className='teams-filter-btns'>
-				<OKRButton className={`all-teams-btn ${showAll ? 'active' : ''}`} text='All' handleClick={handleAll} />
+				<OKRButton
+					className={`all-teams-btn ${showAll ? 'active' : ''}`}
+					text='All'
+					handleClick={() => handleFilterClick({}, {}, 'all')}
+				/>
 				{filters.map((item: any, index: number) => (
 					<Fragment>
 						{index < 2 && (
@@ -88,11 +91,11 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 												>
 													<ListItemAvatar>
 														<Avatar
-															style={{
-																backgroundColor: getRandomBackgroundColor(),
-																color: getRandomColor(),
-															}}
-															src={team?.imagePath}
+														// style={{
+														// 	backgroundColor: getRandomBackgroundColor(),
+														// 	color: getRandomColor(),
+														// }}
+														// src={team?.imagePath}
 														>
 															{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
 														</Avatar>
