@@ -678,7 +678,7 @@
 	.teams-filter-btns {
 		button {
 			margin-right: 0.5em;
-			padding: 0.33em 0.875em;
+			padding: 0.33em 1.07em;
 			font-size: $textSize3;
 			font-weight: $fontWeightMed;
 			@include border-radius(0.375em);
@@ -695,7 +695,7 @@
 				}
 			}
 			&.team-btn {
-				padding: 0 0 0 0.9375em;
+				padding: 0 0 0 1.07em;
 				border: 0;
 				color: $color18;
 				background: $backgroundColor21;
@@ -732,36 +732,7 @@
 				&.team-btn {
 					padding: 0 1.07em 0 1.07em;
 				}
-				&.all-teams-btn{
-                   padding-left: 1.07em;
-				   padding-right: 1.07em;
-				}	
 			}
 		}
 	}
-}
-/**team filter list dropdown menu**/
-.team-filter-list-menu{
-		min-width: 14.71em;
-		ul{
-			li{
-				padding:0.61em 0.714em !important;
-				svg{
-					margin-right: 0em;
-				}
-				.MuiTypography-h5{
-                     font-weight: $fontWeightReg;
-				}
-				.MuiListItemAvatar-root{
-					min-width: auto;
-					.MuiAvatar-root{
-						width:24px;
-						height: 24px;
-						margin-right: 0.357em;
-						font-size: $textSize4;
-						font-weight: $fontWeightBold;
-					  }
-				}				
-			}
-		}
 }
