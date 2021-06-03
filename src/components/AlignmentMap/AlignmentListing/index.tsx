@@ -35,10 +35,10 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		okrMasterData,
 		addUpdateObjective,
 		alignmentFilterData,
-		addAlignmentFilter,
-		showAddGoal,
-		directReportResultStatus,
-		directReportResult,
+		// addAlignmentFilter,
+		// showAddGoal,
+		// directReportResultStatus,
+		// directReportResult,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -706,12 +706,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab alignment-direct-reports'>
-								<CompactViewDirectReportsMap
+								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+								{/* <CompactViewDirectReportsMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-								/>
+								/> */}
 							</Box>
 						) : tabFilter === 'ultracompact alignment-direct-reports' ? (
 							<Box className='ultraCompact-tab'>ultracompact card</Box>

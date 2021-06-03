@@ -19,15 +19,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const {
-		t,
-		listOkrStatusResult,
-		addAlignmentFilter,
-		alignmentFilterData,
-		tabButtonFilter,
-		okrMasterData,
-		calledFrom,
-	} = props;
+	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	// const anchorRef = useRef(null);
@@ -37,6 +29,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const [filterApplied, setfilterApplied] = useState<boolean>(false);
 	const [filterObjs, setFilterObjs] = useState<any>([]);
 	const [byTypes, setByTypes] = useState<any>([]);
+	// this is static filter, object schema is same for fitler
 	const [privateOkr, setPrivateOkr] = useState<any>({
 		id: 100,
 		statusName: 'Private',
@@ -71,6 +64,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			setSelectArrayId(newItem);
 		}
 
+		const combined = [...filterObjs, ...byTypes];
+
 		if (type === 'progress') {
 			let filterByProgress = [...filterObjs];
 			filterByProgress[index].isChecked = checked;
@@ -79,9 +74,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			let filtersItems = filterObjs.filter((item: any) => item.isChecked);
 			if (filtersItems.length > 0) {
 				setfilterApplied(true);
-			} else {
-				setfilterApplied(false);
-				addAlignmentFilter([]);
 			}
 		} else if (type === 'type') {
 			let filters = [...byTypes];
@@ -91,10 +83,12 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			let typesItems = byTypes.filter((item: any) => item.isChecked);
 			if (typesItems.length > 0) {
 				setfilterApplied(true);
-			} else {
-				setfilterApplied(false);
-				addAlignmentFilter([]);
 			}
+		}
+		const count = combined.filter((item: any) => item.isChecked).length;
+		if (!count) {
+			setfilterApplied(false);
+			addAlignmentFilter([]);
 		}
 	};
 
@@ -108,7 +102,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		setByTypes(byTypesFilters);
 		setFilterObjs(filters);
 		setfilterApplied(false);
-		addAlignmentFilter([]);
+		if (alignmentFilterData.length) {
+			addAlignmentFilter([]);
+		}
 	};
 
 	const handleCloseChip = (filter: any) => {
@@ -237,8 +233,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Fragment>
 									{/* {Show these option only for okr view} */}
-									{((tabButtonFilter && tabButtonFilter === 'okrView') ||
-										(calledFrom && calledFrom !== 'okrViewPrimaryTab')) && (
+									{viewName && viewName === 'okrView' && (
 										<>
 											<Box className='okr-type-filter'>
 												<Typography variant='body2'>By Type:</Typography>
@@ -267,7 +262,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											</Box>
 										</>
 									)}
-
 									{/* <Box className='okr-type-filter'> */}
 									<Box className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
@@ -298,9 +292,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												))}
 										</List>
 									</Box>
-
 									{/* {Show this option only for okr view} */}
-									{tabButtonFilter && tabButtonFilter === 'okrView' && (
+									{viewName && viewName === 'okrView' && (
 										<Box className='private-public-filter'>
 											<List>
 												<ListItem>

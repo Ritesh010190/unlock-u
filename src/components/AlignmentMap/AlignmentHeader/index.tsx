@@ -648,7 +648,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								{...props}
 							/>
 							<Box className='goal-okr-filter alignment-map-filter'>
-								<AlignmentMapFilter {...props} />
+								<AlignmentMapFilter viewName={tabButtonFilter} {...props} />
 							</Box>
 						</Fragment>
 					</Box>

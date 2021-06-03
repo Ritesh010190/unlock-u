@@ -56,8 +56,13 @@ const OrganisationFilters: React.FC<any> = (props) => {
 			addOrganisationFilter([]);
 			return;
 		}
-		const selected = organisations.filter((item: any) => item.organisationId === filterItem.organisationId);
-		addOrganisationFilter(selected);
+		const copy = [...organisations];
+		const index = organisations.indexOf(filterItem);
+		const selected = organisations[index];
+		copy.splice(index, 1);
+		copy.unshift(selected);
+		setOrganisations(copy);
+		addOrganisationFilter([selected]);
 	};
 
 	return (
@@ -65,24 +70,24 @@ const OrganisationFilters: React.FC<any> = (props) => {
 			<Box className='teams-filter-btns'>
 				{organisations && organisations.length ? (
 					<OKRButton
-						className={`all-teams-btn ${!organisationFilterData.length} ? 'active' : '' `}
+						className={`all-teams-btn ${!organisationFilterData.length ? 'active' : ''} `}
 						text='All'
 						handleClick={(e) => handleFilterClick('', true)}
 					/>
 				) : (
 					''
 				)}
-				{organisations.map((item: any, index: number) => (
+				{organisations.slice(0, 2).map((item: any, index: number) => (
 					<Fragment key={item.organisationName}>
-						{index < 2 && (
-							<OKRButton
-								className={`team-btn filterBtn ${
-									organisationFilterData.length && organisationFilterData[0].organisationId === item.organisationId
-								} ? 'active' : ''`}
-								text={item.organisationName}
-								handleClick={(e) => handleFilterClick(item)}
-							/>
-						)}
+						<OKRButton
+							className={`team-btn filterBtn ${
+								organisationFilterData.length && organisationFilterData[0].organisationId === item.organisationId
+									? 'active'
+									: ''
+							}`}
+							text={item.organisationName}
+							handleClick={(e) => handleFilterClick(item)}
+						/>
 					</Fragment>
 				))}
 			</Box>
@@ -104,7 +109,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 								<Paper>
 									<ClickAwayListener onClickAway={handleMenuClose}>
 										<MenuList id='menu-list-grow'>
-											{organisations.slice(2, organisations.length).map((team: any) => (
+											{organisations.slice(2, organisations.length).map((team: any, index: number) => (
 												<MenuItem
 													key={team.organisationName}
 													onClick={(e) => {
