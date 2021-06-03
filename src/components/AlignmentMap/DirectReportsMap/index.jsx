@@ -260,11 +260,6 @@ function nodeDefaults(obj, diagram) {
 	obj.height = 180;
 	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveType === 1) {
-	// 	obj.offsetY = obj.data.index * 120;
-	// } else {
-	// 	obj.offsetY = obj.data.index * 250;
-	// }
 	obj.pivot = { x: 1, y: 1 };
 	obj.click = () => {};
 	obj.isExpanded = true;
@@ -276,5 +271,12 @@ function connectorDefaults(connector, diagram) {
 	connector.type = 'Orthogonal';
 	connector.constraints = 0;
 	connector.cornerRadius = 0;
+	connector.targetDecorator.height = 10;
+	connector.targetDecorator.width = 10;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 2 };
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
 	return connector;
 }
