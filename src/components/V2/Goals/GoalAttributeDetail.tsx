@@ -517,13 +517,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 						<Box>
 							{!goalsAttribute.isPrivate && (
-								<Box>
+								<Box className='owner-box'>
 									{
 										/*!objectiveDetail.isPrivate && (*/
 										<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 											<Box className='kr-field-row assigned-btn'>
 												<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-												{goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' ? (
+												{goalsAttribute && goalsAttribute.owner && goalsAttribute.ownerFirstName ? (
 													<Fragment>
 														<Box
 															className={`teams-listing ${
