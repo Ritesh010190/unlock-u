@@ -1,14 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
-import { Box, ButtonGroup, List, ListItem, Typography } from '@material-ui/core';
-import {
-	AllOkrsIcon,
-	CompactIcon,
-	ExpandIcon,
-	RelaxedIcon,
-	TeamIcon,
-	UltraCompactIcon,
-} from '../../../config/svg/MyGoalSvg';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
@@ -30,44 +22,46 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 
 	return (
 		<Box className='tabs-secondary secondary-tab-team' id='secondary-tab'>
-			<List className='secondary-filters'>
-				<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
-					<OKRButton
-						icon={<RelaxedIcon />}
-						title={'Relaxed'}
-						handleClick={(e) => {
-							setTabFilter('relaxed');
-							setShowNudgeBar(true);
-						}}
-					></OKRButton>
-				</ListItem>
-				<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
-					<OKRButton
-						icon={<CompactIcon />}
-						title={'Compact'}
-						handleClick={() => {
-							setTabFilter('compact');
-							setShowNudgeBar(true);
-						}}
-					></OKRButton>
-				</ListItem>
-				<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
-					<OKRButton
-						icon={<UltraCompactIcon />}
-						title={'Ultra Compact'}
-						handleClick={() => {
-							setTabFilter('ultracompact');
-							setShowNudgeBar(true);
-						}}
-					></OKRButton>
-				</ListItem>
-				{/*	<ListItem>
+			<Box className='secondary-tab-team-left'>
+				<List className='secondary-filters'>
+					<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
+						<OKRButton
+							icon={<RelaxedIcon />}
+							title={'Relaxed'}
+							handleClick={(e) => {
+								setTabFilter('relaxed');
+								setShowNudgeBar(true);
+							}}
+						></OKRButton>
+					</ListItem>
+					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
+						<OKRButton
+							icon={<CompactIcon />}
+							title={'Compact'}
+							handleClick={() => {
+								setTabFilter('compact');
+								setShowNudgeBar(true);
+							}}
+						></OKRButton>
+					</ListItem>
+					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
+						<OKRButton
+							icon={<UltraCompactIcon />}
+							title={'Ultra Compact'}
+							handleClick={() => {
+								setTabFilter('ultracompact');
+								setShowNudgeBar(true);
+							}}
+						></OKRButton>
+					</ListItem>
+					{/*	<ListItem>
 						<OKRButton icon={<ExpandIcon />} title={'Expand All'}></OKRButton>
 					</ListItem>*/}
-				<ListItem className='active-color'></ListItem>
-			</List>
-			<Box className='goal-okr-filter alignment-map-filter'>
-				<AlignmentMapFilter {...props} />
+					<ListItem className='active-color'></ListItem>
+				</List>
+				<Box className='goal-okr-filter alignment-map-filter'>
+					<AlignmentMapFilter {...props} />
+				</Box>
 			</Box>
 			{showNudgeBar ? (
 				<Box className='nudge-message-box'>

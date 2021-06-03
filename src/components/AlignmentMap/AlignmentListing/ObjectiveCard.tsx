@@ -26,7 +26,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		t,
 		currentUser,
 		data,
-		durationCycleDetail,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
@@ -677,7 +676,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 					{openObjectAttribute && (
 						<GoalAttributes
-							durationCycleDetail={durationCycleDetail}
 							currentCycleEndDate={currentCycleEndDate}
 							open={openObjectAttribute}
 							handleDrawerClose={handleCloseObjectiveAttribute}
