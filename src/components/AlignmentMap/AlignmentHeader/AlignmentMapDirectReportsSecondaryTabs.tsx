@@ -61,10 +61,8 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 			       </ListItem>*/}
 				<ListItem className='active-color'></ListItem>
 			</List>
-			<Box className='goal-okr-filter alignment-map-filter'>
-				<AlignmentMapFilter {...props} />
-			</Box>
-			<Box className='goal-okr-filter alignment-map-filter'>
+
+			<Box className='teams-filter team-filter-no-percentage'>
 				<OrganisationFilters {...props} />
 			</Box>
 			{/*	<Box className='teams-filter team-filter-no-percentage'>

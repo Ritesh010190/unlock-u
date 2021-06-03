@@ -27,6 +27,7 @@ import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackActi
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
+import { AlignmentMapFilter } from '../AlignmentMapFilter';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -646,6 +647,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								userDetail={userDetail}
 								{...props}
 							/>
+							<Box className='goal-okr-filter alignment-map-filter'>
+								<AlignmentMapFilter {...props} />
+							</Box>
 						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>

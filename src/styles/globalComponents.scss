@@ -681,9 +681,9 @@
 			padding: 0.33em 0.875em;
 			font-size: $textSize3;
 			font-weight: $fontWeightMed;
-			@include border-radius(6px);
+			@include border-radius(0.375em);
 			@include transition;
-			min-height: 30px;
+			min-height: 32px;
 			&:hover {
 				@include box-shadow(0px 10px 30px $color3Light3);
 			}
@@ -721,15 +721,47 @@
 			width: 30px;
 			height: 30px;
 			@include border-radius(30px);
+			svg{
+				max-width:1.07em ;
+			}
 		}
 	}
 	&.team-filter-no-percentage {
 		.teams-filter-btns {
 			button {
 				&.team-btn {
-					padding: 0 0.9375em 0 0.9375em;
+					padding: 0 1.07em 0 1.07em;
 				}
+				&.all-teams-btn{
+                   padding-left: 1.07em;
+				   padding-right: 1.07em;
+				}	
 			}
 		}
 	}
+}
+/**team filter list dropdown menu**/
+.team-filter-list-menu{
+		min-width: 14.71em;
+		ul{
+			li{
+				padding:0.61em 0.714em !important;
+				svg{
+					margin-right: 0em;
+				}
+				.MuiTypography-h5{
+                     font-weight: $fontWeightReg;
+				}
+				.MuiListItemAvatar-root{
+					min-width: auto;
+					.MuiAvatar-root{
+						width:24px;
+						height: 24px;
+						margin-right: 0.357em;
+						font-size: $textSize4;
+						font-weight: $fontWeightBold;
+					  }
+				}				
+			}
+		}
 }
