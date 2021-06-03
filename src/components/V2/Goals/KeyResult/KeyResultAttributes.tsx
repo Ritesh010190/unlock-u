@@ -1335,9 +1335,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{!currentUser && (
-												<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
-											)}
+											{!currentUser && <FormLabel component='legend'>Assign Contributor(s)</FormLabel>}
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
