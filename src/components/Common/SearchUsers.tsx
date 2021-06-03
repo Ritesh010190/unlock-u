@@ -1,13 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Box } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Box, Chip } from '@material-ui/core';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import '../../styles/globalSearch.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
+import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 
 export const SearchUsers: React.FC<any> = (props) => {
 	const {
@@ -24,6 +25,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 		multiple,
 		text,
 		onInputChange,
+		linkObjectiveData,
+		showTeamsUsersOnly,
+		linkSelectedOwner,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -64,18 +68,40 @@ export const SearchUsers: React.FC<any> = (props) => {
 	}, [defaultFocus]);
 
 	useEffect(() => {
-		if (ref.current && ref.current.getInput().value !== '') {
-			makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
-				const options = initial.options.concat(resp.options);
-				setInitial({
-					...initial,
-					isLoading: false,
-					options,
-					totalCount: resp.totalCount,
-				});
+		if (showTeamsUsersOnly === true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
 			});
+		} else {
+			if (ref.current && ref.current.getInput().value !== '') {
+				makeAndHandleRequest(ref.current.getInput().value, globalSearchPage).then((resp) => {
+					const options = initial.options.concat(resp.options);
+					setInitial({
+						...initial,
+						isLoading: false,
+						options,
+						totalCount: resp.totalCount,
+					});
+				});
+			}
 		}
 	}, [globalSearchPage]);
+
+	useEffect(() => {
+		if (showTeamsUsersOnly === true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
+			});
+		}
+	}, [showTeamsUsersOnly]);
 
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setDefaultId(true);
@@ -141,18 +167,67 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleSearch = async (query: any) => {
-		const resp = await makeAndHandleRequest(query);
-		setInitial({
-			...initial,
-			isLoading: false,
-			options: resp.options,
-			totalCount: resp.totalCount,
-		});
+		if (showTeamsUsersOnly === true) {
+			let filteredLink: any[] = [];
+			if (query?.trim() === '') {
+				filteredLink = linkObjectiveData;
+			} else {
+				query = query?.trim();
+				linkObjectiveData.forEach((element: any) => {
+					if (element.firstName.toLowerCase().indexOf(query.toLowerCase()) > -1) {
+						filteredLink.push(element);
+					}
+				});
+			}
+			const options = filteredLink;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
+			});
+		} else {
+			const resp = await makeAndHandleRequest(query);
+			setInitial({
+				...initial,
+				isLoading: false,
+				options: resp.options,
+				totalCount: resp.totalCount,
+			});
+		}
 	};
 
 	const _handleInputChange = (input: any) => {
 		onInputChange(input, ref);
-		if (input === '') {
+		if (showTeamsUsersOnly === true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
+			});
+		} else {
+			if (input === '') {
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: '',
+					page: 1,
+					selected: [],
+				});
+				//	setDefaultId(0);
+			}
+			if (globalSearchPage > 1) {
+				updatePage(1);
+			}
+		}
+	};
+
+	const _handleOnChange = (selected: any) => {
+		if (showTeamsUsersOnly === true) {
+			linkSelectedOwner(selected[0]);
 			ref.current.clear();
 			setInitial({
 				isLoading: false,
@@ -161,45 +236,39 @@ export const SearchUsers: React.FC<any> = (props) => {
 				page: 1,
 				selected: [],
 			});
-			//	setDefaultId(0);
-		}
-		if (globalSearchPage > 1) {
-			updatePage(1);
-		}
-	};
-
-	const _handleOnChange = (selected: any) => {
-		updatePage(1);
-
-		if (module === 'myGoal') {
-			if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
-				onSelectedUser(selected, ref);
-			}
-			setInitial({ ...initial, selected });
-			if (module === 'myGoal') {
-				try {
-					ref.current.blur();
-				} catch (err) {}
-				ref.current.clear();
-				setInitial({
-					isLoading: false,
-					options: [],
-					query: null,
-					page: 1,
-					selected: [],
-				});
-			}
 		} else {
-			try {
-				ref.current.clear();
-				setInitial({
-					isLoading: false,
-					options: [],
-					query: null,
-					page: 1,
-					selected: [],
-				});
-			} catch (err) {}
+			updatePage(1);
+
+			if (module === 'myGoal') {
+				if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
+					onSelectedUser(selected, ref);
+				}
+				setInitial({ ...initial, selected });
+				if (module === 'myGoal') {
+					try {
+						ref.current.blur();
+					} catch (err) {}
+					ref.current.clear();
+					setInitial({
+						isLoading: false,
+						options: [],
+						query: null,
+						page: 1,
+						selected: [],
+					});
+				}
+			} else {
+				try {
+					ref.current.clear();
+					setInitial({
+						isLoading: false,
+						options: [],
+						query: null,
+						page: 1,
+						selected: [],
+					});
+				} catch (err) {}
+			}
 		}
 	};
 
@@ -230,13 +299,16 @@ export const SearchUsers: React.FC<any> = (props) => {
 					paginate
 					ref={ref}
 					delay={100}
-					minLength={1}
+					minLength={showTeamsUsersOnly ? 0 : 1}
 					maxResults={5}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
+					linkObjectiveData={linkObjectiveData}
+					showTeamsUsersOnly={showTeamsUsersOnly}
+					linkSelectedOwner={linkSelectedOwner}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
@@ -258,6 +330,19 @@ export const SearchUsers: React.FC<any> = (props) => {
 											<Typography variant='body2' color='textSecondary'>
 												{option.designation}
 											</Typography>
+											{showTeamsUsersOnly && (
+												<Box className='teams-chips'>
+													<Chip
+														className='chip'
+														style={{
+															backgroundColor: getRandomBackgroundColor(),
+															color: getRandomColor(),
+														}}
+														label={option.organisationName}
+														title={option.organisationName}
+													/>
+												</Box>
+											)}
 										</Box>
 									</Box>
 								</Box>

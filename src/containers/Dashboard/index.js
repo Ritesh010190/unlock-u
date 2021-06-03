@@ -39,6 +39,7 @@ import {
 	getMyTeamDetails,
 	updateNudgeTeams,
 	getMyTeamOKRDetails,
+	getLinkOwnerData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -55,6 +56,7 @@ import {
 	updatePrevRoute,
 	showLoader,
 	updateGoalType,
+	getUserById,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -74,6 +76,8 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
+
+import { fetchDirectsReportsMap } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
 	return {
@@ -113,12 +117,15 @@ const mapStateToProps = (state) => {
 		okrMasterData: state.okrReducer.okrMasterData,
 		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
 		okrType: state.commonReducer.okrType,
+		directReportResult: state.alignReducer.directReportResult,
+		directReportResultStatus: state.alignReducer.directReportResultStatus,
 	};
 };
 
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
+			getUserById,
 			getObjectiveList,
 			getAlignObjective,
 			fetchFeedback,
@@ -177,6 +184,8 @@ const mapDispatchToProps = (dispatch) =>
 			getMyTeamOKRDetails,
 			showLoader,
 			updateGoalType,
+			fetchDirectsReportsMap,
+			getLinkOwnerData,
 		},
 		dispatch
 	);

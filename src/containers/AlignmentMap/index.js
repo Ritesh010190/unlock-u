@@ -7,6 +7,7 @@ import {
 	resetAlignment,
 	getPeopleMapList,
 	fetchTeamsAlignmentMap,
+	fetchDirectsReportsMap,
 	addAlignmentFilter,
 } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
@@ -59,6 +60,8 @@ const mapStateToProps = (state) => {
 		teamResult: state.alignReducer.teamResult,
 		peopleResult: state.alignReducer.peopleResult,
 		peopleStatus: state.alignReducer.peopleStatus,
+		directReportResult: state.alignReducer.directReportResult,
+		directReportResultStatus: state.alignReducer.directReportResultStatus,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
@@ -121,7 +124,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateNudgeTeams,
 			addAlignmentFilter,
 			resetOkr,
-
+			fetchDirectsReportsMap,
 			addUpdateObjective, // V2 API for add edit objective
 			updateGoalAndKrName,
 			getKrContributors,

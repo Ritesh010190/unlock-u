@@ -3,6 +3,7 @@ import Popover from '@material-ui/core/Popover';
 import { Box, makeStyles, createStyles } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { CancelIcon } from '../../config/svg/Action';
 const useStyles = makeStyles(() =>
 	createStyles({
 		root: {
@@ -24,6 +25,7 @@ interface OKRPopoverProps {
 	children?: React.ReactNode;
 	useCustomStyle?: Boolean;
 	popperAnchorOrigin?: any;
+	popperTransformOrigin?: any;
 }
 
 export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
@@ -41,6 +43,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 		children,
 		useCustomStyle,
 		popperAnchorOrigin,
+		popperTransformOrigin,
 	} = props;
 
 	const handleClose = (event: any) => {
@@ -56,17 +59,14 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 			onClose={handleClose}
 			className={popperClassName || ''}
 			anchorOrigin={popperAnchorOrigin || { vertical: 'top', horizontal: 'left' }}
-			transformOrigin={{
-				vertical: 'top',
-				horizontal: 'left',
-			}}
+			transformOrigin={popperTransformOrigin || { vertical: 'top', horizontal: 'left' }}
 			classes={{ root: useCustomStyle ? classes.root : '' }}
 		>
 			<Box className={popperInnerClass || ''}>
 				{isButtonVisible ? (
 					<OKRButton className={addButtonClassName || ''} icon={<AddIconSvg />} color='primary' />
 				) : (
-					<></>
+					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 				)}
 				{children}
 			</Box>
