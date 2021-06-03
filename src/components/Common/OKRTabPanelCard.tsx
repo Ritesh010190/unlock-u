@@ -46,8 +46,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='okr-tabpanel-card-actions'>
 							<Box className='progressChart'>
 								<CircularProgress
-									progressColor={directData?.directReportColorCode}
 									percentage={directData?.score}
+									colorCode={directData?.directReportColorCode}
 									score={directData?.score}
 								/>
 							</Box>
@@ -107,8 +107,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 											<Typography variant='body2'>{directData?.organizationName}</Typography>
 										)}
 									</Box>
-									<Box className='team-progress red'>
-										<Typography variant='body2'>{directData?.progress}%</Typography>
+									<Box
+										className='team-progress'
+										style={{ background: directData?.teamColorCode ? `#${directData?.teamColorCode}` : '#bdbdbd' }}
+									>
+										<Typography variant='body2'>{directData?.teamScore}%</Typography>
 									</Box>
 								</Box>
 							</Box>

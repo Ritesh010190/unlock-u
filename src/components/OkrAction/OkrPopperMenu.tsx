@@ -21,7 +21,7 @@ import {
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
 import { setLocalStorageItem } from '../../services/StorageService';
-import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
+import { PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 
@@ -31,7 +31,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		okr,
 		kr,
 		type,
-		handleGiveFeedBack,
 		handleDeleteOkr,
 		handleAcceptDeclineClick,
 		KRType,
@@ -41,8 +40,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		peopleMap = false,
 		alignmentMap = false,
 		poperContainer,
-		listOkrResult,
-		setGoalDetail,
 		goalDetail,
 		keyRes,
 		keyAttribute,
@@ -142,6 +139,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
+													setLocalStorageItem('currentUser', JSON.stringify(okr));
+													props.updatePrevRoute(props.currentRoute);
+													props.history.push(PEOPLEMAPS);
+													props.updateRoute(PEOPLEMAPS);
 												}}
 											>
 												<ListItemIcon>
