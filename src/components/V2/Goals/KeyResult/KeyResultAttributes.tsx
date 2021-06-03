@@ -1032,9 +1032,33 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<ListItemText
 													className='contributor-name'
 													primary={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
-													secondary={<Typography variant='body2'>Myself</Typography>}
+													secondary={<Typography variant='body2'></Typography>}
 												/>
 												<Typography variant='body2'>{keyAttribute.ownerDesignation}</Typography>
+											</Box>
+										</Box>
+									) : objectiveDetail && objectiveDetail.ownerFirstName ? (
+										<Box className=' teams-listing'>
+											<ListItemAvatar>
+												<Avatar
+													className='avatar-default'
+													alt={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
+													src={objectiveDetail.ownerImagePath}
+												>
+													{getUserName({
+														firstName: objectiveDetail.ownerFirstName,
+														lastName: objectiveDetail.ownerLastName,
+														fullName: '',
+													})}
+												</Avatar>
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText
+													className='contributor-name'
+													primary={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
+													secondary={<Typography variant='body2'></Typography>}
+												/>
+												<Typography variant='body2'>{objectiveDetail.ownerDesignation}</Typography>
 											</Box>
 										</Box>
 									) : (
@@ -1300,7 +1324,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								>
 									<Box className='assign-contributor-label'>
 										<Box display='flex' alignItems='center'>
-											{!currentUser ? (
+											{objectiveDetail.ownerFirstName === loggedInUserDetail.firstName ? (
 												<OKRButton
 													className='add-btn2'
 													icon={<AddIconSvg />}
@@ -1311,7 +1335,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+											{objectiveDetail.ownerFirstName === loggedInUserDetail.firstName && (
+												<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+											)}
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
