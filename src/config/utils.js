@@ -167,6 +167,22 @@ export const getOkrProgressDetails = (props) => {
 	return { getPercent, targetNotAchieved, timeLeft, deviation, color, okrProgress };
 };
 
+// get Progress type based on percentage
+
+export const progressType = (percentage) => {
+	let progressType = 'notStarted';
+	if (percentage > 0) {
+		if (percentage >= 20 && percentage <= 30) {
+			progressType = 'lagging';
+		} else if (percentage > 30) {
+			progressType = 'atRisk';
+		} else if (percentage < 20) {
+			progressType = 'onTrack';
+		}
+	}
+	return progressType;
+}
+
 export const createUUID = () =>
 	([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
 		(c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
@@ -428,7 +444,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
