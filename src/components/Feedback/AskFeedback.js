@@ -299,7 +299,7 @@ export default function AskFeedback(props) {
 									: objective.keyDescription}
 
 								{/* This is for Alignment map */}
-								{objective.objectiveType && objective.objectiveType !== 1 ? objective.name : objective.krName}
+								{objective.objectiveType ? objective.name : ''}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>

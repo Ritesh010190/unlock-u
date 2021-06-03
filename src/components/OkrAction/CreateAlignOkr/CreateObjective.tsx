@@ -392,6 +392,23 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.teamOkrRequests,
 							teamId: goalsAttribute.teamId ? goalsAttribute.teamId : objectiveDetail.teamId,
 							teamName: goalsAttribute.teamName ? goalsAttribute.teamName : objectiveDetail.teamName,
+							owner: goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
+							ownerDesignation: goalsAttribute.ownerDesignation
+								? goalsAttribute.ownerDesignation
+								: objectiveDetail.ownerDesignation,
+							ownerEmailId: goalsAttribute.ownerEmailId ? goalsAttribute.ownerEmailId : objectiveDetail.ownerEmailId,
+							ownerFirstName: goalsAttribute.ownerFirstName
+								? goalsAttribute.ownerFirstName
+								: objectiveDetail.ownerFirstName,
+							ownerLastName: goalsAttribute.ownerLastName
+								? goalsAttribute.ownerLastName
+								: objectiveDetail.ownerLastName,
+							ownerImagePath: goalsAttribute.ownerImagePath
+								? goalsAttribute.ownerImagePath
+								: objectiveDetail.ownerImagePath,
+							ownerEmployeeCode: goalsAttribute.ownerEmployeeCode
+								? goalsAttribute.ownerEmployeeCode
+								: objectiveDetail.ownerEmployeeCode,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);

@@ -1,73 +1,113 @@
-import React, { Fragment } from 'react';
-import { Box, Avatar, Typography } from '@material-ui/core';
+import React, { Fragment, useState } from 'react';
+import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
-import { TeamsPopperMenu } from '../V2/Goals/TeamsPopperMenu';
-import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
+import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
+import { OKRButton } from './OKRButton';
+import { getUserName } from '../../config/utils';
+import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { teamsOKRDetails, teamsOKR, userDetail, t, currentUser, handleMenuAction } = props;
+	const { data, t } = props;
+	const directData = data.data ? data.data : data;
+	const [feedbackType, setFeedbackType] = useState(1);
+
 	return (
 		<Fragment>
-			<Box className='okr-tabpanel-card'>
-				<Box className='okr-tabpanel-card-top'>
-					<Box className='user-info-details'>
-						<Avatar></Avatar>
-						<Box className='user-info-text'>
-							<Typography variant='h4'>Beatrix Philipp</Typography>
-							<Typography variant='body2'>Director of National Sales</Typography>
-							<Typography className='contribution-text' variant='body2'>
-								<LinkIcon /> 3 Contributions
-							</Typography>
+			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1000 } : {})}>
+				<Box className='okr-tabpanel-card'>
+					<Box className='okr-tabpanel-card-top'>
+						<Box className='user-info-details'>
+							{directData?.imagePath ? (
+								<Avatar
+									className='avatar-default'
+									alt={`${directData?.firstName} ${directData?.lastName}`}
+									src={directData?.imagePath}
+								/>
+							) : (
+								<Avatar className='avatar-default'>
+									{getUserName({
+										firstName: directData?.firstName,
+										lastName: directData?.lastName,
+										fullName: directData?.fullname,
+									})}
+								</Avatar>
+							)}
+
+							<Box className='user-info-text'>
+								<Typography variant='h4'>{`${directData?.firstName} ${directData?.lastName}`}</Typography>
+								<Typography variant='body2'>{directData?.designation}</Typography>
+								<Typography className='contribution-text' variant='body2'>
+									<LinkIcon /> {directData?.contributions} Contributions
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='okr-tabpanel-card-actions'>
+							<Box className='progressChart'>
+								<CircularProgress percentage={directData?.score} score={directData?.score} />
+							</Box>
+							{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} /> */}
+							<OkrPopperMenu
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								{...props}
+								okr={directData}
+								directReports={true}
+								t={t}
+								poperPlacement={'bottom-start'}
+								poperContainer={false}
+								showGiveFeedback={feedbackType}
+							/>
 						</Box>
 					</Box>
-					<Box className='okr-tabpanel-card-actions'>
-						<Box className='progressChart'>
-							<CircularProgress percentage={80} score='80%' />
-						</Box>
-						<TeamsPopperMenu
-							team={teamsOKRDetails}
-							t={t}
-							currentUser={currentUser}
-							{...props}
-							handleMenuAction={handleMenuAction}
-						/>
-					</Box>
-				</Box>
-				<Box className='okr-tabpanel-card-bottom'>
-					<Box className='user-progress-text'>
-						<Box>
-							<Typography variant='body2' className='progress-started'>
-								<ProgressUpArrow />
-								2% last 7 Days
-							</Typography>
-							<Box className='tabpanel-okr-counts'>
-								<Box className='okr-counts-text'>
-									<Typography variant='body2'>2 Objective(s)</Typography>
-									<Typography variant='body2'>5 Key Result(s)</Typography>
+					<Box className='okr-tabpanel-card-bottom'>
+						<Box className='user-progress-text'>
+							<Box>
+								{props.tabFilter === 'compact' ? (
+									<></>
+								) : (
+									<Typography variant='body2' className='progress-started'>
+										<ProgressUpArrow />
+										2% last 7 Days
+									</Typography>
+								)}
+								<Box className='tabpanel-okr-counts'>
+									<Box className='okr-counts-text'>
+										<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
+										<Typography variant='body2'>{directData?.keyResultCount} Key Result(s)</Typography>
+									</Box>
 								</Box>
 							</Box>
 						</Box>
 					</Box>
-				</Box>
-				<Box className='direct-reports-bottom'>
-					<Box className='teams-tags'>
-						<Box className='team-tag recruitment-tag'>
-							<Box className='team-tag-text'>
-								<Typography variant='body2'>Recruitment</Typography>
+					{props.tabFilter === 'compact' ? (
+						<></>
+					) : (
+						<Box className='direct-reports-bottom'>
+							<Box className='teams-tags'>
+								<Box className='team-tag recruitment-tag'>
+									<Box className='team-tag-text'>
+										{directData?.organizationName && directData?.organizationName.length > 14 ? (
+											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
+												<Typography variant='body2'>{directData?.organizationName.substring(0, 13)}</Typography>
+											</Tooltip>
+										) : (
+											<Typography variant='body2'>{directData?.organizationName}</Typography>
+										)}
+									</Box>
+									<Box className='team-progress red'>
+										<Typography variant='body2'>{directData?.progress}%</Typography>
+									</Box>
+								</Box>
 							</Box>
-							<Box className='team-progress red'>
-								<Typography variant='body2'>20%</Typography>
+							<Box className='user-count-txt'>
+								<ProfileIcon />
+								<Typography variant='body2'>{directData?.contributorsCount}</Typography>
 							</Box>
 						</Box>
-					</Box>
-					<Box className='user-count-txt'>
-						<ProfileIcon />
-						<Typography variant='body2'>5</Typography>
-					</Box>
+					)}
 				</Box>
-			</Box>
+			</Grow>
 		</Fragment>
 	);
 };

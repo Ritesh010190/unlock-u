@@ -88,7 +88,6 @@ export default class RelaxedMap extends SampleBase {
 				showEditLoader={this.props.showEditLoader}
 				showAddGoalForm={this.props.showAddGoalForm}
 				showAddGoal={this.props.showAddGoal}
-				durationCycleDetail={this.props.durationCycleDetail}
 				currentCycleEndDate={this.props.currentCycleEndDate}
 				currentCycleId={this.props.currentCycleId}
 				year={this.props.year}
@@ -197,12 +196,10 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
-									{
+									/*{
 										type: 'Button',
-										//tooltipText: 'Reset',
 										text: 'ToggleExpand',
-										//prefixIcon: 'e-diagram-icons e-diagram-reset',
-									},
+									},*/
 								]}
 							/>
 						</Box>

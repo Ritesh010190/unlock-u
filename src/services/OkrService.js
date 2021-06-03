@@ -37,6 +37,8 @@ import {
 	PEOPLE_MAP_LIST,
 	ALIGNMENT_TEAM_LIST,
 	RESET_OBJECTIVE,
+	GET_LINK_OWNER_DATA,
+	ALIGNMENT_DIRECT_REPORTS_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -63,6 +65,7 @@ export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`,
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);
 export const alignmentMapGraphAPI = (data) => getRequest(`${ALIGNMENT_GRAPH_DETAIL}?${data}`, data);
 export const alignmentTeamMapAPI = (data) => getRequest(`${ALIGNMENT_TEAM_LIST}?${data}`, data);
+export const alignmentDirectsReportsMapAPI = (data) => getRequest(`${ALIGNMENT_DIRECT_REPORTS_LIST}?${data}`, data);
 
 // People map
 export const peopleMapAPI = (data) => getRequest(`${PEOPLE_MAP_LIST}?${data}`, data);
@@ -89,3 +92,4 @@ export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`,
 
 export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
 export const resetObjectiveApi = (data) => putRequest(`${RESET_OBJECTIVE}?${data}`, data);
+export const getLinkOwnerDataApi = (data) => getRequest(`${GET_LINK_OWNER_DATA}?${data}`, data);

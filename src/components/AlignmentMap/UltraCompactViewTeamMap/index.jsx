@@ -284,9 +284,9 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 300;
+	obj.width = 402;
 	obj.height = 41;
-	obj.offsetX = 300;
+	obj.offsetX = 402;
 	obj.offsetY = 66;
 	// if (obj.data && obj.data.objectiveType === 1) {
 	// 	obj.offsetY = obj.data.index * 120;

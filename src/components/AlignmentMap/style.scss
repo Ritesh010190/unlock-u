@@ -40,6 +40,15 @@
 		.alignment-map-filter{
 			margin-left: 0;
 		}
+		.secondary-tab-team-left{
+			@include flex;
+			align-items: center;
+		}
+	}
+	&.secondary-tab-direct-report{
+		.alignment-map-filter{
+			margin-left: 0;
+		}
 	}
 	.secondary-filters {
 		@include flex;
@@ -52,6 +61,9 @@
 			margin-right: 0.5em;
 			position: relative;
 			z-index: 2;
+			&:nth-child(3){
+				margin-right: 0px;
+			}
 			.MuiButton-root {
 				min-width: 2.25em;
 				min-height: 2em;
@@ -225,7 +237,7 @@
 	.ultraCompact-tab{
 		.diagram-control-pane{
 			[id*="_tarDec_groupElement"] {
-				@include transform(translate(-20px , 0px));
+				@include transform(translate(-17px , 0px));
 			}
 		}
 	}
@@ -481,6 +493,7 @@
 	.button-gray-kr{
 		box-shadow: none!important;
 		background:$color9Light2!important;
+		cursor: text;
 	}
 	.objective-section{
 		padding: 0.3125em 0px 0 0.625em;
@@ -576,6 +589,11 @@
 			@include flex;
 			align-items: center;
 			padding-right: 1.25em;
+			.contributors{
+				.contributors-avatar-group{
+					cursor: pointer;
+				}
+			} 
 		}
 		.cycleProgress {
 			@include flex;
@@ -864,7 +882,7 @@
 		.MuiIconButton-root.connect-icon{
 			top:50%;
 			margin-top:-0.75em;
-			right:-1.75em;
+			right:-1.95em;
 			&.connect-icon-link{
 				right:0px;
                 left:-1.75em; 
@@ -1387,4 +1405,80 @@
 .alignment-create-card{
 	padding-left:4%;
 	padding-right: 4%;
+}
+/**searched user info**/
+.back-link{
+	margin-right: 0.9375em;
+	//margin-left: 15px;
+	a{
+		@include flex;
+	}
+	svg{
+		width:0.625em;
+		path{
+			fill:$color1;
+			stroke: $color1;
+		}
+	}
+}
+.search-people-user-info{
+	@include flex;
+	align-items: center;
+	position: relative;
+	cursor: pointer;
+	.display-flex{
+		.MuiAvatar-root{
+			margin-right: 0.5625em;
+		}
+	}	
+	.okr-tabpanel-card{
+		position:absolute;
+        top:-1em;
+		left: 0px; 
+		@include transition;
+	}
+	
+}
+.alignment-direct-reports,
+.search-people-user-info{
+	.okr-tabpanel-card{
+		.okr-tabpanel-card-top{
+			.okr-tabpanel-card-actions{
+				.kebab-icon{
+					margin-top: -0.3125em;
+					margin-right: -0.875em;
+				}
+				.progressChart{
+					margin-top: -0.25em;
+				}
+			}
+		}
+		.okr-tabpanel-card-bottom{
+			padding-top: 0.5625em;
+			padding-bottom: 0.5625em;
+		}
+		.user-count-txt{
+			margin-right: 0.875em;
+		}
+	}
+	
+}
+/**people more button **/
+.MuiButtonBase-root.people-feedback-btn {
+	background: $backgroundColor1;
+	border: 1px solid $color2Light1;
+	border-radius: 50px;
+	font-size: $textSize3;
+	color: $color3;
+	padding: 0.64em 0.64em 0.64em 1.21em;
+	line-height: 18px;
+	min-width: 6.42em;
+	font-weight: normal;
+	&:hover {
+		background: $backgroundColor1;
+	}
+	svg {
+		width: 1.21em;
+		margin-left: 0.714em;
+	}
 }

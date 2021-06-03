@@ -21,7 +21,9 @@ import {
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
 import { setLocalStorageItem } from '../../services/StorageService';
-import { USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
+import { SettingsIcon } from '../../config/svg/MyGoalSvg';
+import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -29,6 +31,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		okr,
 		kr,
 		type,
+		handleGiveFeedBack,
 		handleDeleteOkr,
 		handleAcceptDeclineClick,
 		KRType,
@@ -38,6 +41,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		peopleMap = false,
 		alignmentMap = false,
 		poperContainer,
+		listOkrResult,
+		setGoalDetail,
+		goalDetail,
+		keyRes,
+		keyAttribute,
+		handleKRClick,
+		handleDrawerClose,
+		handleKebabClick,
+		directReports,
 	} = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
@@ -48,12 +60,17 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenMenu(anchorEl ? false : true);
+		if (handleKebabClick) {
+			handleKebabClick(kr, type);
+		}
 	};
 
 	const handleClose = (event: any) => {
@@ -77,7 +94,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Fragment>
+		<Fragment key={props.key}>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			<Popper
 				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}
@@ -105,6 +122,34 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>
+									)}
+
+									{directReports && (
+										<Fragment>
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+													redirectViewOkr(okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<ViewPeopleOkrIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('viewOkr')} />
+											</MenuItem>
+											<MenuItem
+												onClick={() => {
+													setAnchorEl(null);
+													setOpenMenu(false);
+												}}
+											>
+												<ListItemIcon>
+													<ViewPeopleOkrIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('alignmentMap')} />
+											</MenuItem>
+										</Fragment>
 									)}
 
 									{alignmentMap && okr.employeeId && userDetail.employeeId !== okr.employeeId ? (
@@ -166,21 +211,44 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('decline')} />
 												</MenuItem>,
 											]}
+
+											{goalType === 'kr' && !kr?.isLastStatusDraft && (
+												<>
+													<MenuItem
+														key={'req-feedback-okr2'}
+														onClick={() => {
+															setAnchorEl(null);
+															{
+																handleKRClick && handleKRClick(kr, okr);
+															}
+															setOpenMenu(false);
+														}}
+													>
+														<ListItemIcon>
+															<SettingsIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('KrAttributeText')} />
+													</MenuItem>
+												</>
+											)}
+
 											{((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 												(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
-												<MenuItem
-													key={'req-feedback-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
-													}}
-												>
-													<ListItemIcon>
-														<AskFeedbackIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('requestFeedback')} />
-												</MenuItem>
+												<>
+													<MenuItem
+														key={'req-feedback-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<AskFeedbackIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('requestFeedback')} />
+													</MenuItem>
+												</>
 											)}
 											{((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 												<MenuItem
@@ -210,6 +278,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
+
 											<MenuItem
 												key={'delete-all'}
 												onClick={(e: any) => {
@@ -303,7 +372,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>,
 										  ]
-										: !currentUser && !peopleMap && !alignmentMap && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+										: !directReports &&
+										  !currentUser &&
+										  !peopleMap &&
+										  !alignmentMap &&
+										  okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
@@ -370,6 +443,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										  ]
 										: !isLocked &&
 										  !peopleMap &&
+										  !directReports &&
 										  !alignmentMap &&
 										  !currentUser && (
 												<MenuItem
@@ -403,6 +477,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					currentUser={currentUser}
 					alignmentMap={alignmentMap}
 					{...{ ...props, type: feedback.goalType }}
+				/>
+			)}
+
+			{keyRes && (
+				<KeyResultAttributes
+					open={keyRes}
+					keyData={keyData}
+					handleDrawerClose={handleDrawerClose}
+					isKRAttributeUpdated={true}
+					krAttrDateError={krAttrDateError}
+					keyAttribute={keyAttribute}
+					setKRAttrDateError={setKRAttrDateError}
+					goalDetail={goalDetail}
+					{...props}
 				/>
 			)}
 		</Fragment>

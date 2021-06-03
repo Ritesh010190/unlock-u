@@ -947,7 +947,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={hideDefaultButton}
-				isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
+				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
 			>
 				<Box className='okr-drawer-content'>

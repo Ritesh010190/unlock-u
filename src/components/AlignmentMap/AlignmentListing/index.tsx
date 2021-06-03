@@ -16,8 +16,8 @@ import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
-import { createSocket } from 'dgram';
-import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import DirectReportsMap from '../DirectReportsMap';
+import CompactViewDirectReportsMap from '../CompactViewDirectReportsMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -34,9 +34,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		listOkrResult,
 		okrMasterData,
 		addUpdateObjective,
-		addAlignmentFilter,
 		alignmentFilterData,
-		showAddGoal,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -50,7 +48,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
-	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -118,33 +115,25 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	};
 
-	// useEffect(() => {
-	// reset filters on tab change
-	// if (alignmentFilterData.length) {
-	// 	addAlignmentFilter([]);
-	// } else
-	// console.log('----', tabValue, tabFilter);
-	// if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
-	// 	getPeopleData();
-	// } else if (tabValue === 1 && tabFilter === 'relaxed') {
-	// 	fetchTeamsAlignmentMap();
-	// }
-	// }, [tabValue, tabFilter]);
-
 	useEffect(() => {
 		getPeopleData();
 		fetchTeamsAlignmentMap();
+		fetchDirectsReportsMap();
 	}, [alignmentFilterData]);
+
+	const makeFilter = () => {
+		let filters = alignmentFilterData.length
+			? alignmentFilterData
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
+			: '';
+		return (filters = filters ? `&${filters}` : '');
+	};
 
 	const getPeopleData = () => {
 		if (tabValue === 0 && ['peoplerelaxed', 'peoplecompact', 'peopleultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
+			let filters = makeFilter();
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.getPeopleMapList(data);
 		}
@@ -152,17 +141,20 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
+			let filters = makeFilter();
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.fetchTeamsAlignmentMap(data);
 		}
 	};
+
+	const fetchDirectsReportsMap = () => {
+		if (tabValue === 2) {
+			let filters = makeFilter();
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			props.fetchDirectsReportsMap(data);
+		}
+	};
+
 	const fetchOkr = (isLoader: boolean) => {
 		// setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
@@ -317,7 +309,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
-
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -343,14 +334,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 										setFormSubmit={setFormSubmit}
 										formSubmit={formSubmit}
-										// showAddGoal={showAddGoal}
-										// showAddGoalForm={showAddGoalForm}
 										currentCycleId={currentCycleId}
 										currentCycleEndDate={currentCycleEndDate}
 										fetchOkr={fetchOkr}
 										t={t}
 										currentUser={currentUser}
-										durationCycleDetail={durationCycleDetail}
 										year={year}
 										highlightGoalId={highlightGoalId}
 										setHighlightGoalId={setHighlightGoalId}
@@ -709,12 +697,19 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 2 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab'>
-								<OKRTabPanelCard />
+							<Box className='relaxed-tab alignment-direct-reports'>
+								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>compact card</Box>
-						) : tabFilter === 'ultracompact' ? (
+							<Box className='compact-tab alignment-direct-reports'>
+								<CompactViewDirectReportsMap
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+								/>
+							</Box>
+						) : tabFilter === 'ultracompact alignment-direct-reports' ? (
 							<Box className='ultraCompact-tab'>ultracompact card</Box>
 						) : (
 							<></>
