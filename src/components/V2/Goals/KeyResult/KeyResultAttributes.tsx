@@ -1324,7 +1324,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								>
 									<Box className='assign-contributor-label'>
 										<Box display='flex' alignItems='center'>
-											{objectiveDetail.ownerFirstName === loggedInUserDetail.firstName ? (
+											{!currentUser ? (
 												<OKRButton
 													className='add-btn2'
 													icon={<AddIconSvg />}
@@ -1335,7 +1335,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{objectiveDetail.ownerFirstName === loggedInUserDetail.firstName && (
+											{!currentUser && (
 												<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 											)}
 										</Box>
