@@ -231,6 +231,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			apiRes.data.entity.teamEmployees.map((teamItem: any) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
 			});
+			const userData = {
+				employeeId: loggedInUserDetail.employeeId,
+				employeeCode: loggedInUserDetail.employeeCode,
+				firstName: loggedInUserDetail.firstName,
+				lastName: loggedInUserDetail.lastName,
+				designation: loggedInUserDetail.designation,
+				imagePath: loggedInUserDetail.imagePath,
+				organisationId: loggedInUserDetail.organisationId,
+				organisationName: loggedInUserDetail.organisationName,
+				self: true,
+			};
+			apiRes?.data?.entity?.teamEmployees.unshift(userData);
 			setLinkObjectiveData(apiRes.data.entity.teamEmployees);
 			setshowTeamsUsersOnly(true);
 		}
@@ -409,7 +421,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												{goalsAttribute && goalsAttribute.owner && goalsAttribute.ownerFirstName ? (
 													<Fragment>
 														<Box
-															className='teams-listing'
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
 															onClick={(event) => {
 																setCustomStyle(false);
 																setAddContributorAnchorEl(event.currentTarget);
@@ -456,7 +470,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												) : (
 													<Fragment>
 														<Box
-															className='teams-listing'
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
 															onClick={(event) => {
 																setCustomStyle(false);
 																setAddContributorAnchorEl(event.currentTarget);

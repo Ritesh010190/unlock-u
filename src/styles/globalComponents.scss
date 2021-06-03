@@ -660,6 +660,15 @@
 				.search-result {
 					padding: 0.625em 1em;
 					border-bottom: none;
+					.myself-txt {
+						padding: 0 0.625em;
+						background: #e3e5e5;
+						border-radius: 3px;
+						margin-left: 0.325em;
+						letter-spacing: 0.1px;
+						font-size: 10px;
+						display: inline-block;
+					}
 					.teams-chips {
 						margin-top: 0.25em;
 						.chip {

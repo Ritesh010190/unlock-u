@@ -1901,14 +1901,19 @@
 	animation: fade-in 1.1s;
 }
 .teams-listing {
-	display: flex;
+	@include flex;
 	align-items: center;
 	padding: 0.5em 0 0.5em 0em;
 	.owner-info {
+		padding-right: 1em;
 		@include flex;
 	}
+	&.dropdown-active {
+		.owner-info {
+			cursor: pointer;
+		}
+	}
 	.MuiButton-root {
-		margin-left: 3.5em;
 		width: 30px;
 		height: 30px;
 		@include border-radius(100%);
