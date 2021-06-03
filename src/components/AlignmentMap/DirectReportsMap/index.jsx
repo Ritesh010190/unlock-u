@@ -232,5 +232,12 @@ function connectorDefaults(connector, diagram) {
 	connector.type = 'Orthogonal';
 	connector.constraints = 0;
 	connector.cornerRadius = 0;
+	connector.targetDecorator.height = 10;
+	connector.targetDecorator.width = 10;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 2 };
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
 	return connector;
 }

@@ -7,7 +7,7 @@ import MyGoal from '../containers/MyGoal';
 import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
-import People from '../containers/People';
+import PeopleMap from '../containers/PeopleMap';
 import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
@@ -24,12 +24,11 @@ import {
 	ADMIN_ROUTES,
 	INSIGHT,
 	ALIGNMENTMAPS,
+	PEOPLEMAPS,
 	USER_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
-	TEST,
-	TEST2,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -42,8 +41,6 @@ import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
-import Syncfusion from '../components/AlignmentMap/Syncfusion/index';
-import SyncfusionFunc from '../components/AlignmentMap/RelaxedMap';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -297,20 +294,18 @@ export default function AppRoutes(props) {
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 
 			<RenderRoute>
+				<PrivateRoute path='/organization' exact component={Organization} />
+				<PrivateRoute path='/roles' exact component={Roles} />
+				<PrivateRoute path='/users' exact component={Users} />
+
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
-				<PrivateRoute path='/goal-map' exact component={AlignmentMap} />
-				<PrivateRoute path='/people' exact component={People} />
-				<PrivateRoute path='/organization' exact component={Organization} />
-				<PrivateRoute path='/roles' exact component={Roles} />
-				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 				<PrivateRoute path={INSIGHT} exact component={Reports} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
-				<PrivateRoute path={TEST} exact component={Syncfusion} />
-				<PrivateRoute path={TEST2} exact component={SyncfusionFunc} />
+				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
 			</RenderRoute>
 		</Switch>
 	);

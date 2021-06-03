@@ -9,7 +9,14 @@ import {
 	Paper,
 	Popper,
 } from '@material-ui/core';
-import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
+import {
+	KebabIcon,
+	AcceptIcon,
+	DeclineIcon,
+	DeleteIcon,
+	ViewPeopleOkrIcon,
+	NudgeTeamIcon,
+} from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
@@ -20,10 +27,12 @@ import {
 	RequestOneOnOneIcon,
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
-import { setLocalStorageItem } from '../../services/StorageService';
-import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
+import AlertDialog from '../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -31,7 +40,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		okr,
 		kr,
 		type,
-		handleGiveFeedBack,
 		handleDeleteOkr,
 		handleAcceptDeclineClick,
 		KRType,
@@ -41,8 +49,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		peopleMap = false,
 		alignmentMap = false,
 		poperContainer,
-		listOkrResult,
-		setGoalDetail,
 		goalDetail,
 		keyRes,
 		keyAttribute,
@@ -51,12 +57,24 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleKebabClick,
 		directReports,
 	} = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const year = getLocalStorageItem('currentYear') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const selectedYear = getLocalStorageItem('year') || year;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr?.goalObjectiveId || okr?.objectiveId : keyData?.goalKeyId || keyData?.krId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		details: { teamId: 0, teamName: '' },
+		actionType: '',
+	});
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
@@ -93,6 +111,69 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
+
+	const nudgeTeam = (selectedTeamDetails: any, type: string) => {
+		setModalProps({
+			open: true,
+			type: 'nudgeTeam',
+			message: 'Are you sure want to nudge this team?',
+			module: 'nudgeTeam',
+			details: selectedTeamDetails,
+			actionType: type,
+		});
+	};
+
+	const handleCloseModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			const { teamId, teamName } = modalProps?.details;
+			const apiRequest = {
+				teamName: teamName || '',
+				teamId: teamId || 0,
+				cycle: currentCycleId || 0,
+				year: selectedYear || 0,
+			};
+			props
+				.updateNudgeTeams(apiRequest)
+				.then((response: any) => {
+					if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'success');
+						}
+					} else {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'error');
+						}
+					}
+				})
+				.catch((_error: any) => {
+					showApiMsgs(t('internalServerError'), 'error');
+				});
+		}
+		setModalProps({
+			open: false,
+			type: '',
+			message: '',
+			module: '',
+			details: { teamId: 0, teamName: '' },
+			actionType: '',
+		});
+	};
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 2000,
+		});
+	};
+
 	return (
 		<Fragment key={props.key}>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -142,6 +223,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
+													setLocalStorageItem('currentUser', JSON.stringify(okr));
+													props.updatePrevRoute(props.currentRoute);
+													props.history.push(PEOPLEMAPS);
+													props.updateRoute(PEOPLEMAPS);
 												}}
 											>
 												<ListItemIcon>
@@ -149,6 +234,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
+											{/* <MenuItem
+												onClick={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													nudgeTeam(okr, type);
+												}}
+											>
+												<ListItemIcon>
+													<NudgeTeamIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('nudgeTeam')} />
+											</MenuItem> */}
 										</Fragment>
 									)}
 
@@ -491,6 +590,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
 					{...props}
+				/>
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>

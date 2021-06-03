@@ -617,6 +617,35 @@
 			}
 		}
 	}
+	&.okr-tabpanel-compact-card{
+		min-height: 7.375em;
+		justify-content: flex-start;
+		.okr-tabpanel-card-top{
+			padding-bottom: 0px;
+			.user-info-text {
+				.contribution-text{
+					padding-bottom: 0px;
+				}
+			}
+			.okr-tabpanel-card-actions{
+				.progressChart{
+					margin-top:0px;
+					padding-top: 0.8125em;
+				}
+			}
+		}
+		.okr-tabpanel-card-bottom{
+			height: auto;
+			padding-top:0px!important;
+			.user-progress-text{
+				height: auto;
+			}
+			.tabpanel-okr-counts{
+               margin-top:-0.25em;
+			   padding-top: 0px;
+			}
+	    }
+	}
 }
 
 /* Search Owner CSS */
