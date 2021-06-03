@@ -1,5 +1,5 @@
 import React, { useState, Fragment, useEffect, useRef } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import '../../../styles/globalComponents.scss';
@@ -27,6 +27,7 @@ import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackActi
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -633,19 +634,36 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
 						<Fragment>
-							<Typography variant='h3' className='page-title'>
-								{t('alignmentMap')}
-							</Typography>
-							<AlignmentMapTabs
-								tabValue={tabValue}
-								setTabFilter={setTabFilter}
-								tabFilter={tabFilter}
-								handleTabChange={handleTabChange}
-								setTabButtonFilter={setTabButtonFilter}
-								tabButtonFilter={tabButtonFilter}
-								userDetail={userDetail}
-								{...props}
-							/>
+							{currentUser ? (
+								<Fragment>
+									<Box className='back-to-main'>
+										<Typography variant='body2'>
+											<Link className='back-to-main-link' onClick={(e: any) => handleTabChange(e, 2)}>
+												<BackArrow /> {t('back')}
+											</Link>
+										</Typography>
+									</Box>
+									<Typography variant='h3' className='page-title'>
+										{currentUser.firstName}'s {t('alignmentMap')}
+									</Typography>
+								</Fragment>
+							) : (
+								<Fragment>
+									<Typography variant='h3' className='page-title'>
+										{t('alignmentMap')}
+									</Typography>
+									<AlignmentMapTabs
+										tabValue={tabValue}
+										setTabFilter={setTabFilter}
+										tabFilter={tabFilter}
+										handleTabChange={handleTabChange}
+										setTabButtonFilter={setTabButtonFilter}
+										tabButtonFilter={tabButtonFilter}
+										userDetail={userDetail}
+										{...props}
+									/>
+								</Fragment>
+							)}
 						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
