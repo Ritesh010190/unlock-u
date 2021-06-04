@@ -7,7 +7,7 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getCurrentUserDetails, getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserDetails, getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -510,6 +510,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								alignmentMap={true}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}
+								openSettingsDrawer={openSettingsDrawer}
 							/>
 							{/* )} */}
 						</Box>
@@ -535,9 +536,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								)}
 							</Fragment>
 						)}
-						<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-						</Box>
+						{okr.employeeId === userDetail.employeeId ? (
+							<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+								<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+							</Box>
+						) : (
+							''
+						)}
 						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
 								<InfoIcon />
