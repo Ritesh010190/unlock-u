@@ -567,7 +567,10 @@
 		align-items: center;
 		svg {
 			margin-right: 0.2em;
-			width: 12px;
+			width: 1em;
+		}
+		.MuiTypography-body2{
+			font-size: $textSize3;
 		}
 	}
 	.direct-reports-bottom {
@@ -584,6 +587,7 @@
 				.MuiTypography-body2 {
 					padding: 0.2em 0.45em;
 					font-weight: $fontWeightBold;
+					
 				}
 				&.recruitment-tag {
 					background: #fce1ce;
@@ -600,6 +604,8 @@
 				.team-progress {
 					.MuiTypography-body2 {
 						color: $backgroundColor1;
+						min-width: 35px;
+						text-align: center;
 					}
 					&.red {
 						background: $backgroundColor6;
@@ -617,6 +623,7 @@
 .search-owner-popup {
 	.MuiPopover-paper {
 		width: 370px;
+		height: 296px;
 		padding: 0;
 		box-shadow: 0px 10px 30px $color3Light3;
 		@include border-radius(6px);
@@ -653,6 +660,15 @@
 				.search-result {
 					padding: 0.625em 1em;
 					border-bottom: none;
+					.myself-txt {
+						padding: 0 0.625em;
+						background: #e3e5e5;
+						border-radius: 3px;
+						margin-left: 0.325em;
+						letter-spacing: 0.1px;
+						font-size: 10px;
+						display: inline-block;
+					}
 					.teams-chips {
 						margin-top: 0.25em;
 						.chip {

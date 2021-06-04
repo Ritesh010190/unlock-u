@@ -7,9 +7,7 @@ import {
 	Inject,
 	DiagramTools,
 	ComplexHierarchicalTree,
-	ChildArrangement,
 	LineDistribution,
-	ConnectionPointOrigin,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
@@ -18,7 +16,6 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
-import { localBindData } from './localData';
 
 let diagramInstance;
 let template;
@@ -98,8 +95,8 @@ export default class DirectReportsMap extends SampleBase {
 	render() {
 		const { directReportResult } = this.props;
 		//const { t } = useTranslation();
-		console.log('directReportResult', directReportResult);
-		console.log('userDetail', this.props.userDetail);
+		// console.log('directReportResult', directReportResult);
+		// console.log('userDetail', this.props.userDetail);
 		let alignmentData = [];
 		if (directReportResult.length <= 0) {
 			return (
@@ -119,7 +116,7 @@ export default class DirectReportsMap extends SampleBase {
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					item.employeeId = JSON.stringify(item.employeeId);
+					item.employeeId = isNaN(item.employeeId) ? String(item.employeeId) : item.employeeId;
 					return item;
 				});
 		}
@@ -263,11 +260,6 @@ function nodeDefaults(obj, diagram) {
 	obj.height = 180;
 	obj.offsetX = 500;
 	obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveType === 1) {
-	// 	obj.offsetY = obj.data.index * 120;
-	// } else {
-	// 	obj.offsetY = obj.data.index * 250;
-	// }
 	obj.pivot = { x: 1, y: 1 };
 	obj.click = () => {};
 	obj.isExpanded = true;
@@ -279,5 +271,12 @@ function connectorDefaults(connector, diagram) {
 	connector.type = 'Orthogonal';
 	connector.constraints = 0;
 	connector.cornerRadius = 0;
+	connector.targetDecorator.height = 10;
+	connector.targetDecorator.width = 10;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 2 };
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
 	return connector;
 }
