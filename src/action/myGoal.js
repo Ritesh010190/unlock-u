@@ -31,6 +31,7 @@ import {
 	getUserTeamsDataApi,
 	getMyTeamDetailsAPI,
 	updateNudgeTeamsAPI,
+	updateNudgePersonAPI,
 	getMyTeamOKRDetailsAPI,
 	resetObjectiveApi,
 	getLinkOwnerDataApi,
@@ -484,6 +485,12 @@ export const getMyTeamDetails = (data) => {
 export const updateNudgeTeams = (data) => {
 	return () => {
 		return updateNudgeTeamsAPI(data);
+	};
+};
+
+export const updateNudgePerson = (data) => {
+	return () => {
+		return updateNudgePersonAPI(data);
 	};
 };
 
