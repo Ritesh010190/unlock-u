@@ -92,7 +92,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />
 						</Box>
 
-						{attentionCount && attentionCount > 0 && (
+						{attentionCount > 0 && (
 							<Box className='nudge-message-box'>
 								<Box className='nudge-bar'>
 									<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
