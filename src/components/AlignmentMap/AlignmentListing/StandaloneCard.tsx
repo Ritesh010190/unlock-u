@@ -1,11 +1,11 @@
-import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
+import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import '../../../styles/alignmentMap.scss';
 import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { getMonthDate } from '../../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -87,6 +87,20 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='card-toggle'>
 						<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+						{okr?.teamName && okr?.teamName.length > 0 ? (
+							<Box className='teams-chips'>
+								<Chip
+									style={{
+										backgroundColor: getRandomBackgroundColor(),
+										color: getRandomColor(),
+									}}
+									label={okr.teamName}
+									title={okr.teamName}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
 						{/*<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 	                    </Box>*/}
