@@ -15,6 +15,7 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import axios from 'axios';
 
 export default function Login(props) {
 	const { t } = useTranslation();
@@ -37,6 +38,13 @@ export default function Login(props) {
 		props.history.push(HOME);
 	}
 
+	const hitAzureAD = () => {
+		return axios({
+			method: 'GET',
+			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
+			headers: {},
+		});
+	};
 	const handleChange = (prop) => (event) => {
 		setIsFormSubmit(false);
 		const value = event.target.value;
@@ -216,7 +224,7 @@ export default function Login(props) {
 							<div className='forget-pass'>
 								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
 							</div>
-							<Button type='submit' className='btn1 login-btn'>
+							<Button type='button' onClick={hitAzureAD} className='btn1 login-btn'>
 								{t('logIn')}
 							</Button>
 						</form>
