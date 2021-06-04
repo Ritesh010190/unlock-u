@@ -72,7 +72,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		type: '',
 		message: '',
 		module: '',
-		details: { teamId: 0, teamName: '' },
+		details: { employeeId: 0 },
 		actionType: '',
 	});
 
@@ -112,13 +112,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 	};
 
-	const nudgeTeam = (selectedTeamDetails: any, type: string) => {
+	const nudgePerson = (selectedPersonDetails: any, type: string) => {
 		setModalProps({
 			open: true,
 			type: 'nudgeTeam',
-			message: 'Are you sure want to nudge this team?',
+			message: `Are you sure want to nudge to ${selectedPersonDetails.firstName} ${selectedPersonDetails.lastName}?`,
 			module: 'nudgeTeam',
-			details: selectedTeamDetails,
+			details: selectedPersonDetails,
 			actionType: type,
 		});
 	};
@@ -127,15 +127,14 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 1) {
-			const { teamId, teamName } = modalProps?.details;
+			const { employeeId } = modalProps?.details;
 			const apiRequest = {
-				teamName: teamName || '',
-				teamId: teamId || 0,
+				empId: employeeId || 0,
 				cycle: currentCycleId || 0,
 				year: selectedYear || 0,
 			};
 			props
-				.updateNudgeTeams(apiRequest)
+				.updateNudgePerson(apiRequest)
 				.then((response: any) => {
 					if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 						const { messageList } = response?.data;
@@ -162,7 +161,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			type: '',
 			message: '',
 			module: '',
-			details: { teamId: 0, teamName: '' },
+			details: { employeeId: 0 },
 			actionType: '',
 		});
 	};
@@ -234,20 +233,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
-											{/* <MenuItem
+											<MenuItem
 												onClick={(event: any) => {
 													event.preventDefault();
 													event.stopPropagation();
 													setAnchorEl(null);
 													setOpenMenu(false);
-													nudgeTeam(okr, type);
+													nudgePerson(okr, type);
 												}}
 											>
 												<ListItemIcon>
 													<NudgeTeamIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('nudgeTeam')} />
-											</MenuItem> */}
+												<ListItemText primary={t('nudgePerson')} />
+											</MenuItem>
 										</Fragment>
 									)}
 
