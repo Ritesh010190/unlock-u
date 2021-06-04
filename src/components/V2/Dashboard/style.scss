@@ -81,6 +81,26 @@
 			}
 		}
 	}
+	.user-progress-text {
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		.MuiTypography-body2 {
+			font-weight: $fontWeightBold;
+			&.progress-not-started {
+				color: $backgroundColor6;
+			}
+			&.progress-started {
+				color: $color1;
+				@include flex;
+				align-items: center;
+				cursor: pointer;
+				svg {
+					margin-right: 0.25em;
+				}
+			}
+		}
+	}
 	.progress-card-top {
 		.bold-text {
 			font-weight: $fontWeightBold;
@@ -91,25 +111,7 @@
 	}
 	.progress-card-bottom {
 		.user-progress-text {
-			@include flex;
-			justify-content: space-between;
-			align-items: center;
 			height: 2.25em;
-			.MuiTypography-body2 {
-				font-weight: $fontWeightBold;
-				&.progress-not-started {
-					color: $backgroundColor6;
-				}
-				&.progress-started {
-					color: $color1;
-					@include flex;
-					align-items: center;
-					cursor: pointer;
-					svg {
-						margin-right: 0.25em;
-					}
-				}
-			}
 		}
 		.tabpanel-okr-counts {
 			@include flex;

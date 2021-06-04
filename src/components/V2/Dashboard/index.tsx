@@ -1,15 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import './style.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult } = props;
+	const { listOkrResult, contributorDetails, contributorDetailsType, loginUserAvatar, poperContainer } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
 
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -24,6 +27,10 @@ export const Dashboard: React.FC<any> = (props) => {
 		}
 		return colorClass;
 	};
+	const handleProgressOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName } = cardDetails;
 
@@ -31,9 +38,15 @@ export const Dashboard: React.FC<any> = (props) => {
 			<Box className='progress-card'>
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
-						<Typography className='bold-text' variant='h3'>
-							{`${cardData[0].score}%`}
-						</Typography>
+						<Box className='user-progress-text'>
+							<Typography className='bold-text' variant='h3'>
+								{`${cardData[0].score}%`}
+							</Typography>
+							<Typography variant='body2' className='progress-started'>
+								<ProgressUpArrow />
+								2%
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -85,9 +98,9 @@ export const Dashboard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='user-progress-text'>
-						<Typography variant='body2' className='progress-started'>
+						<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 							<ProgressUpArrow />
-							2% last 7 Days
+							2% in last 7 Days
 						</Typography>
 					</Box>
 					<Box className='tabpanel-okr-counts'>
@@ -106,6 +119,18 @@ export const Dashboard: React.FC<any> = (props) => {
 			<ProgressCard cardName={'Lagging'} cardData={lagging} cardClassName={'yellow'} />
 			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardClassName={'red'} />
 			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardClassName={'grey'} />
+			{contributorDetailsType && (
+				<ContributorsListPopover
+					{...props}
+					open={open}
+					setOpen={setOpen}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					contributorDetails={contributorDetails}
+					loginUserAvatar={loginUserAvatar}
+					poperContainer={poperContainer}
+				/>
+			)}
 		</Box>
 	);
 };

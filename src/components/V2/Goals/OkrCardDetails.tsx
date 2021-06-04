@@ -11,6 +11,7 @@ import '../Dashboard/style.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
+import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -33,9 +34,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			<Box className='progress-card'>
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
-						<Typography className='bold-text' variant='h3'>
-							{`${cardData[0].score}%`}
-						</Typography>
+						<Box className='user-progress-text'>
+							<Typography className='bold-text' variant='h3'>
+								{`${cardData[0].score}%`}
+							</Typography>
+							<Typography variant='body2' className='progress-started'>
+								<ProgressUpArrow />
+								2%
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -136,6 +143,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								</Typography>
 							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore > 0 ? (
 								<Typography variant='body2' className='progress-started'>
+									<ProgressUpArrow />
 									{`${teamsOKRDetails?.teamAvgScore || 0}% Progress in last 7 Days`}
 								</Typography>
 							) : (
