@@ -47,7 +47,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<Box className='progressChart'>
 								<CircularProgress
 									percentage={directData?.score}
-									colorCode={directData?.teamColorCode}
+									colorCode={directData?.directReportColorCode}
 									score={directData?.score}
 								/>
 							</Box>
@@ -70,10 +70,18 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								{props.tabFilter === 'compact' ? (
 									<></>
 								) : (
-									<Typography variant='body2' className='progress-started'>
-										<ProgressUpArrow />
-										{directData?.progressMessage}
-									</Typography>
+									<Fragment>
+										{directData?.lastSevenDaysProgress > 0 ? (
+											<Typography variant='body2' className='progress-started'>
+												<ProgressUpArrow />
+												{directData?.lastSevenDaysProgress}% last 7 Days
+											</Typography>
+										) : (
+											<Typography variant='body2' className='progress-not-started'>
+												0% Progress in last 7 Days
+											</Typography>
+										)}
+									</Fragment>
 								)}
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
