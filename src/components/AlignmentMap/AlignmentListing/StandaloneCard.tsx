@@ -12,7 +12,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
-	const { t, handleDeleteOkr, data, currentUser, setOpenDrawer, setModalProps } = props;
+	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;
 	const okr = data.data;
 
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -52,7 +52,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						</IconButton>
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
-								<img src={krFlag} />
+								<img alt='' src={krFlag} />
 							</Box>
 							<Box className='okr-after-edit'>
 								{okr?.name.length > 92 ? (

@@ -103,7 +103,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 						setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
 					/>
 				}
-				moreButton={<></>}
+				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
