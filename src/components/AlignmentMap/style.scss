@@ -1106,7 +1106,7 @@
 					> .MuiAvatar-colorDefault,> .contributor-owner{
 						width:30px;
 						height: 30px;
-						font-size:$textSize2;
+						//font-size:$textSize2;
 					}
 				}
 			}
@@ -1426,7 +1426,11 @@
 				height: 30px;
 			}
 			.user-info-details{
-				align-items: center
+				align-items: center;
+				.MuiAvatar-root{
+					width:30px;
+					height: 30px;
+				}
 			}
 			.okr-tabpanel-card-actions{
 				 @include flex;
@@ -1482,7 +1486,7 @@
 	}
 	
 }
-.alignment-direct-reports,
+.alignment-direct-reports-tab,
 .search-people-user-info{
 	.okr-tabpanel-card{
 		.okr-tabpanel-card-top{

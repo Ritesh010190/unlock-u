@@ -71,7 +71,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_DIRECT_REPORTS_SUCCESS:
 			return {
 				...state,
-				teamStatus: 'success',
+				directReportResultStatus: 'success',
 				directReportResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_DIRECT_REPORTS_FAILED:

@@ -164,14 +164,14 @@ export default class DirectReportsMap extends SampleBase {
 								orientation: 'LeftToRight',
 								// orientation: 'TopToBottom',
 								horizontalSpacing: 200,
-								verticalSpacing: 130,
+								verticalSpacing: this.props.tabFilter === 'ultracompact' ? 20 : 30,
 								//arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
 							}}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram, this.props.userDetail.employeeId);
+								return nodeDefaults(obj, diagram, this.props.userDetail.employeeId, this.props.tabFilter);
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
@@ -191,7 +191,7 @@ export default class DirectReportsMap extends SampleBase {
 }
 
 //sets default value for Node.
-function nodeDefaults(obj, diagram, loggedUserId) {
+function nodeDefaults(obj, diagram, loggedUserId, tabFilter) {
 	//obj.backgroundColor = obj.data.color;
 	obj.style = {
 		fill: 'none',
@@ -219,8 +219,15 @@ function nodeDefaults(obj, diagram, loggedUserId) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = Number(obj.data.employeeId) === Number(loggedUserId) ? 300 : 500;
-	obj.height = 180;
+	obj.width = Number(obj.data.employeeId) === Number(loggedUserId) ? 200 : tabFilter === 'ultracompact' ? 404 : 500;
+	obj.height =
+		Number(obj.data.employeeId) === Number(loggedUserId)
+			? 120
+			: tabFilter === 'compact'
+			? 118
+			: tabFilter === 'ultracompact'
+			? 66
+			: 211;
 	obj.offsetX = 500;
 	// obj.offsetY = obj.data.index * 300;
 	obj.isExpanded = true;

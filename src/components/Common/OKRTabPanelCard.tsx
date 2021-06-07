@@ -16,7 +16,15 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1000 } : {})}>
-				<Box className={`okr-tabpanel-card ${props.tabFilter === 'compact' ? 'okr-tabpanel-compact-card' : ''}`}>
+				<Box
+					className={`okr-tabpanel-card ${
+						props.tabFilter === 'compact'
+							? 'okr-tabpanel-compact-card'
+							: props.tabFilter === 'ultracompact'
+							? 'okr-tabpanel-ultracompact-card'
+							: ''
+					}`}
+				>
 					<Box className='okr-tabpanel-card-top'>
 						<Box className='user-info-details'>
 							{directData?.imagePath ? (
@@ -37,21 +45,35 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 
 							<Box className='user-info-text'>
 								<Typography variant='h4'>{`${directData?.firstName} ${directData?.lastName}`}</Typography>
-								<Typography variant='body2'>{directData?.designation}</Typography>
+								{props.tabFilter !== 'ultracompact' && (
+									<Typography variant='body2'>{directData?.designation}</Typography>
+								)}
 								<Typography className='contribution-text' variant='body2'>
 									<LinkIcon /> {directData?.contributions} Contributions
 								</Typography>
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
-							<Box className='progressChart'>
-								<CircularProgress
-									percentage={directData?.score}
-									colorCode={directData?.directReportColorCode}
-									score={directData?.score}
-								/>
-							</Box>
-							{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} /> */}
+							{props.tabFilter !== 'ultracompact' ? (
+								<Box className='progressChart'>
+									<CircularProgress
+										percentage={directData?.score}
+										colorCode={directData?.directReportColorCode}
+										score={directData?.score}
+									/>
+								</Box>
+							) : (
+								<Box className='progressText'>
+									<Typography
+										variant='body1'
+										style={{
+											color: directData?.directReportColorCode ? `#${directData?.directReportColorCode}` : '#bdbdbd',
+										}}
+									>
+										{directData?.score}%
+									</Typography>
+								</Box>
+							)}
 							<OkrPopperMenu
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								{...props}
@@ -64,35 +86,39 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							/>
 						</Box>
 					</Box>
-					<Box className='okr-tabpanel-card-bottom'>
-						<Box className='user-progress-text'>
-							<Box>
-								{props.tabFilter === 'compact' ? (
-									<></>
-								) : (
-									<Fragment>
-										{directData?.lastSevenDaysProgress > 0 ? (
-											<Typography variant='body2' className='progress-started'>
-												<ProgressUpArrow />
-												{directData?.lastSevenDaysProgress}% last 7 Days
-											</Typography>
-										) : (
-											<Typography variant='body2' className='progress-not-started'>
-												0% Progress in last 7 Days
-											</Typography>
-										)}
-									</Fragment>
-								)}
-								<Box className='tabpanel-okr-counts'>
-									<Box className='okr-counts-text'>
-										<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
-										<Typography variant='body2'>{directData?.keyResultCount} Key Result(s)</Typography>
+					{props.tabFilter !== 'ultracompact' ? (
+						<Box className='okr-tabpanel-card-bottom'>
+							<Box className='user-progress-text'>
+								<Box>
+									{props.tabFilter === 'compact' ? (
+										<></>
+									) : (
+										<Fragment>
+											{directData?.lastSevenDaysProgress > 0 ? (
+												<Typography variant='body2' className='progress-started'>
+													<ProgressUpArrow />
+													{directData?.lastSevenDaysProgress}% last 7 Days
+												</Typography>
+											) : (
+												<Typography variant='body2' className='progress-not-started'>
+													0% Progress in last 7 Days
+												</Typography>
+											)}
+										</Fragment>
+									)}
+									<Box className='tabpanel-okr-counts'>
+										<Box className='okr-counts-text'>
+											<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
+											<Typography variant='body2'>{directData?.keyResultCount} Key Result(s)</Typography>
+										</Box>
 									</Box>
 								</Box>
 							</Box>
 						</Box>
-					</Box>
-					{props.tabFilter === 'compact' ? (
+					) : (
+						<></>
+					)}
+					{props.tabFilter === 'compact' || props.tabFilter === 'ultracompact' ? (
 						<></>
 					) : (
 						<Box className='direct-reports-bottom'>
