@@ -17,7 +17,6 @@ import { useSnackbar } from 'notistack';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 import DirectReportsMap from '../DirectReportsMap';
-import CompactViewDirectReportsMap from '../CompactViewDirectReportsMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -37,8 +36,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		alignmentFilterData,
 		// addAlignmentFilter,
 		// showAddGoal,
-		// directReportResultStatus,
-		// directReportResult,
+		directReportResult,
+		directReportResultStatus,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -313,6 +312,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
+
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -701,21 +701,95 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 2 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab alignment-direct-reports'>
-								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+							<Box className='alignment-direct-reports-tab'>
+								{directReportResultStatus === 'success' && directReportResult && directReportResult.length > 0 ? (
+									<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+								) : directReportResultStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : directReportResultStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab alignment-direct-reports'>
-								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
-								{/* <CompactViewDirectReportsMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-								/> */}
+							<Box className='alignment-direct-reports-tab'>
+								{directReportResultStatus === 'success' && directReportResult && directReportResult.length > 0 ? (
+									<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+								) : directReportResultStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : directReportResultStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
 							</Box>
-						) : tabFilter === 'ultracompact alignment-direct-reports' ? (
-							<Box className='ultraCompact-tab'>ultracompact card</Box>
+						) : tabFilter === 'ultracompact' ? (
+							<Box className='alignment-direct-reports-tab'>
+								{directReportResultStatus === 'success' && directReportResult && directReportResult.length > 0 ? (
+									<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+								) : directReportResultStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>Loading...</Typography>
+										</Box>
+									</Box>
+								) : directReportResultStatus === 'success' ? (
+									<Fragment>
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
 						) : (
 							<></>
 						)}
