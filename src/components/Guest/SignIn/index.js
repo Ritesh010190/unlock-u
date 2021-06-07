@@ -38,11 +38,20 @@ export default function Login(props) {
 		props.history.push(HOME);
 	}
 
+	const testData = {
+		username: 'piyush.kumar@compunneldigital.com',
+		password: 'Mouse@2020',
+		grant_type: 'password',
+		client_id: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
+		scope: 'api://ad2e6351-5e26-46e7-90bc-e449934f43e2/default',
+		client_Secret: 'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
+	};
 	const hitAzureAD = () => {
 		return axios({
-			method: 'GET',
+			method: 'POST',
 			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
 			headers: {},
+			testData,
 		});
 	};
 	const handleChange = (prop) => (event) => {
