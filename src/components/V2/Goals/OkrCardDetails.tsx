@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Link, Slider, Avatar, Typography } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
@@ -12,6 +12,7 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -26,6 +27,14 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		getMyTeamOKR,
 		fetchOkr,
 	} = props;
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const contributorDetails = teamsOKRDetails.contributorsLastSevenDaysProgress;
+
+	const handleProgressOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
 
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName } = cardDetails;
@@ -40,7 +49,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							</Typography>
 							<Typography variant='body2' className='progress-started'>
 								<ProgressUpArrow />
-								2%
+								{`${cardData[0].lastSevenDaysProgress}%`}
 							</Typography>
 						</Box>
 					) : (
@@ -142,9 +151,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 									0% Progress in last 7 Days
 								</Typography>
 							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore > 0 ? (
-								<Typography variant='body2' className='progress-started'>
+								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 									<ProgressUpArrow />
-									{`${teamsOKRDetails?.teamAvgScore || 0}% Progress in last 7 Days`}
+									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
 								</Typography>
 							) : (
 								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
@@ -222,6 +231,18 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
+			)}
+			{open && (
+				<ContributorsListPopover
+					{...props}
+					open={open}
+					setOpen={setOpen}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					contributorDetails={contributorDetails}
+					loginUserAvatar={false}
+					poperContainer={false}
+				/>
 			)}
 		</Fragment>
 	);

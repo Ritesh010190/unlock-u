@@ -34,7 +34,6 @@ export const Dashboard: React.FC<any> = (props) => {
 	const handleProgressOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
-		console.log(listOkrResult);
 	};
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName } = cardDetails;
@@ -49,7 +48,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							</Typography>
 							<Typography variant='body2' className='progress-started'>
 								<ProgressUpArrow />
-								2%
+								{`${cardData[0].lastSevenDaysProgress}%`}
 							</Typography>
 						</Box>
 					) : (
@@ -103,10 +102,18 @@ export const Dashboard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='user-progress-text'>
-						<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
-							<ProgressUpArrow />
-							{listOkrResult.lastSevenDaysProgress}% in last 7 Days
-						</Typography>
+						{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 && listOkrResult?.avgScore === 0 ? (
+							<Typography variant='body2' className='progress-not-started'>
+								0% Progress in last 7 Days
+							</Typography>
+						) : listOkrResult?.keyCount && listOkrResult?.keyCount > 0 && listOkrResult?.avgScore > 0 ? (
+							<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
+								<ProgressUpArrow />
+								{listOkrResult.lastSevenDaysProgress}% in last 7 Days
+							</Typography>
+						) : (
+							<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+						)}
 					</Box>
 					<Box className='tabpanel-okr-counts'>
 						<Box className='okr-counts-text'>
