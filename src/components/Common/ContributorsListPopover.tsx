@@ -61,7 +61,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				{kr.updatedOn ? (
 					<Fragment>
 						<Typography variant='body2' style={{ color }}>
-							{kr.contributorsContribution}%
+							{`${kr.contributorsContribution}%`}
 						</Typography>
 						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
 					</Fragment>

@@ -18,7 +18,7 @@ import {
 import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
-import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { DownFilledArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
@@ -491,6 +491,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											</Typography>
 										) : team?.keyCount && team?.keyCount > 0 && team?.teamScore > 0 ? (
 											<Typography variant='body2' className='progress-started'>
+												<ProgressUpArrow />
 												{`${team?.teamScore || 0}% Progress in last 7 Days`}
 											</Typography>
 										) : (
