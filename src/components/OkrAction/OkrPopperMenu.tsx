@@ -220,9 +220,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>
 											<MenuItem
-												onClick={() => {
+												onClick={(event: any) => {
 													setAnchorEl(null);
 													setOpenMenu(false);
+													event.preventDefault();
+													event.stopPropagation();
 													setLocalStorageItem('currentUser', JSON.stringify(okr));
 													props.updatePrevRoute(props.currentRoute);
 													props.history.push(PEOPLEMAPS);
