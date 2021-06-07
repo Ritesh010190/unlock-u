@@ -57,7 +57,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	 * @param item Object
 	 * @param orgId Number
 	 * @param type String
-	 * @returns 
+	 * @returns
 	 */
 	const handleFilterClick = (item: any, orgId?: string, type?: string) => {
 		if (type === 'all') {
@@ -112,7 +112,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			props.history.push(USER_VIEW);
 			// props.updateRoute(USER_VIEW);
 		}
-	}
+	};
 
 	return (
 		<Fragment>
