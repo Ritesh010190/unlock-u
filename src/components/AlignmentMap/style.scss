@@ -494,6 +494,11 @@
 		}
 		
 	}
+	.alignment-card-top{
+		.okr-after-edit{
+			padding-top: 1px;
+		}
+	}
 	.button-gray-kr{
 		box-shadow: none!important;
 		background:$color9Light2!important;
@@ -511,13 +516,17 @@
 	}
 	.objective-section{
 		padding: 0.3125em 0px 0 0.625em;
+		@include flex;
+	    flex-direction: column;
+	     justify-content: space-between;
+	     
 	}
 	.cardHeader {
 		@include flex;
 		align-items: flex-start;
 		justify-content: space-between;
 		padding: 0 0 0.875em;
-		min-height: 57px;
+		//min-height: 57px;
 		.cardHeader-col1{
 			@include flex;
 			align-items: flex-start;
@@ -740,6 +749,7 @@
 		@include border-radius(6px);
 		border: 1px solid $backgroundColor12;
 		padding: 0.375em 0 0.625em 0.4375em;
+		min-height: 170px;
 	}
 	.cardHeader {
 		.cardTitle{
@@ -827,7 +837,7 @@
 	  min-height: 88px;
 	}
 	.card-toggle{
-		margin:-0.6875em 0 0em 0;
+		margin:0 0 0em 0;
 		.action-message-wrap{
 			.action-message{
 				margin-left: 0;
@@ -835,6 +845,9 @@
 		}
 		.orphen-action-btn{
             left:0;
+		}
+		.card-key-result{
+			margin-top: -35px;
 		}
 	}
 	
@@ -857,7 +870,16 @@
 				}
 			}
 		}
-		
+		.card-key-result{
+			margin-top: -21px;
+		}
+		.cardHeader {
+			.cardHeader-col1 {
+				.cardFlag{
+					margin-right:0.625em;
+				}
+			}
+		}
 	}
 }
 .ultra-compact-view{
@@ -870,7 +892,7 @@
 	}
 	.cardHeader{
 		padding:0;
-		min-height: 25px;
+		//min-height: 25px;
 		position: relative;
 		align-items: center;
 		.cardHeader-col1 {
