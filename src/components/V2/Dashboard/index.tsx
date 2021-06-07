@@ -6,13 +6,17 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
+import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult, contributorDetails, contributorDetailsType, loginUserAvatar, poperContainer } = props;
+	const { listOkrResult } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+
+	const contributorDetails = listOkrResult.contributorsLastSevenDaysProgress;
+	const userDetail = getUserDetails();
 
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -30,6 +34,7 @@ export const Dashboard: React.FC<any> = (props) => {
 	const handleProgressOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
+		console.log(listOkrResult);
 	};
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName } = cardDetails;
@@ -100,7 +105,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					<Box className='user-progress-text'>
 						<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 							<ProgressUpArrow />
-							2% in last 7 Days
+							{listOkrResult.lastSevenDaysProgress}% in last 7 Days
 						</Typography>
 					</Box>
 					<Box className='tabpanel-okr-counts'>
@@ -119,7 +124,7 @@ export const Dashboard: React.FC<any> = (props) => {
 			<ProgressCard cardName={'Lagging'} cardData={lagging} cardClassName={'yellow'} />
 			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardClassName={'red'} />
 			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardClassName={'grey'} />
-			{contributorDetailsType && (
+			{open && (
 				<ContributorsListPopover
 					{...props}
 					open={open}
@@ -127,8 +132,14 @@ export const Dashboard: React.FC<any> = (props) => {
 					anchorEl={anchorEl}
 					setAnchorEl={setAnchorEl}
 					contributorDetails={contributorDetails}
-					loginUserAvatar={loginUserAvatar}
-					poperContainer={poperContainer}
+					loginUserAvatar={
+						contributorDetails && contributorDetails.length
+							? contributorDetails.find((itemKR: any) => itemKR.employeeId === userDetail.employeeId)
+								? contributorDetails.find((itemKR: any) => itemKR.employeeId === userDetail.employeeId)
+								: false
+							: false
+					}
+					poperContainer={false}
 				/>
 			)}
 		</Box>
