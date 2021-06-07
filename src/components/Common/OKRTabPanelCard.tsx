@@ -16,7 +16,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1000 } : {})}>
-				<Box className='okr-tabpanel-card'>
+				<Box className={`okr-tabpanel-card ${props.tabFilter === 'compact' ? 'okr-tabpanel-compact-card' : ''}`}>
 					<Box className='okr-tabpanel-card-top'>
 						<Box className='user-info-details'>
 							{directData?.imagePath ? (

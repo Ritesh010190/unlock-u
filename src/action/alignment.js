@@ -157,6 +157,11 @@ export const addAlignmentFilter = (filter) => ({
 	filter,
 });
 
+export const addOrganisationFilter = (filter) => ({
+	type: actionTypes.ADD_ORGANISATION_FILTER,
+	filter,
+});
+
 //Direct Reports
 const fetchDirectsReportsPending = () => ({
 	type: actionTypes.FETCH_DIRECT_REPORTS_PENDING,

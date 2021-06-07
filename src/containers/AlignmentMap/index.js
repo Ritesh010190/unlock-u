@@ -9,6 +9,7 @@ import {
 	fetchTeamsAlignmentMap,
 	fetchDirectsReportsMap,
 	addAlignmentFilter,
+	addOrganisationFilter,
 } from '../../action/alignment';
 import { searchEmployee } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -26,6 +27,7 @@ import {
 	getUserTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
+	updateNudgePerson,
 	checkAlignStatus,
 	resetOkr,
 	addUpdateObjective,
@@ -78,6 +80,7 @@ const mapStateToProps = (state) => {
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
+		organisationFilterData: state.alignReducer.organisationFilterData,
 	};
 };
 
@@ -124,6 +127,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetObjective,
 			updateGoalAttributes,
 			updateNudgeTeams,
+			updateNudgePerson,
 			addAlignmentFilter,
 			resetOkr,
 			fetchDirectsReportsMap,
@@ -131,6 +135,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateGoalAndKrName,
 			getKrContributors,
 			updateKrAttributes,
+			addOrganisationFilter,
 		},
 		dispatch
 	);
