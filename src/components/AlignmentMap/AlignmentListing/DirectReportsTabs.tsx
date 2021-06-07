@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import DirectReportsMap from '../DirectReportsMap';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AlignmentImage } from '../../../config/svg/AlignmentSvg';
+import AlignmentImage from '../../../images/alignment-bg.svg';
 
 export const DirectReportsTabs: React.FC<any> = (props) => {
 	const { tabValue, userDetail, directReportResultStatus, directReportResult, tabFilter, t } = props;

@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AlignmentImage } from '../../../config/svg/AlignmentSvg';
+import AlignmentImage from '../../../images/alignment-bg.svg';
 import TeamMap from '../TeamMap';
 
 export const TeamTabs: React.FC<any> = (props) => {
