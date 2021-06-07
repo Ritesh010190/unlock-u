@@ -536,12 +536,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								)}
 							</Fragment>
 						)}
-						{okr.employeeId === userDetail.employeeId ? (
+						{okr.employeeId === userDetail.employeeId && (
 							<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
 								<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 							</Box>
-						) : (
-							''
 						)}
 						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
