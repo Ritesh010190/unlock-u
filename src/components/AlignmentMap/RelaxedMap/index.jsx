@@ -34,6 +34,17 @@ export default class RelaxedMap extends SampleBase {
 		template = this.diagramTemplate;
 	}
 
+	rendereComplete() {
+		if (diagramInstance) {
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			window.scrollTo({
+				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
+				behavior: 'smooth',
+			});
+		}
+	}
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
