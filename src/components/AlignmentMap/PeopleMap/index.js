@@ -25,14 +25,7 @@ let template;
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		this.state = {
-			dHeight: '200px',
-		};
 		template = this.diagramTemplate;
-	}
-
-	componentDidMount() {
-		//this.props.getPeopleData();
 	}
 
 	onItemClick(args) {
@@ -78,35 +71,14 @@ export default class PeopleMap extends SampleBase {
 		return <PeopleRootNode {...this.props} data={data} />;
 	};
 	rendereComplete() {
-		// diagramInstance.reset();
-		// diagramInstance.fitToPage();
-	}
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
+		if (diagramInstance) {
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			window.scrollTo({
+				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
+				behavior: 'smooth',
 			});
 		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
 	}
 
 	render() {
@@ -205,16 +177,6 @@ export default class PeopleMap extends SampleBase {
 								verticalSpacing: 130,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
-									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
 							}}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
