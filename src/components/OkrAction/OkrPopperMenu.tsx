@@ -9,7 +9,14 @@ import {
 	Paper,
 	Popper,
 } from '@material-ui/core';
-import { KebabIcon, AcceptIcon, DeclineIcon, DeleteIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
+import {
+	KebabIcon,
+	AcceptIcon,
+	DeclineIcon,
+	DeleteIcon,
+	ViewPeopleOkrIcon,
+	NudgeTeamIcon,
+} from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
@@ -20,10 +27,12 @@ import {
 	RequestOneOnOneIcon,
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
+import AlertDialog from '../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -47,13 +56,26 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleDrawerClose,
 		handleKebabClick,
 		directReports,
+		openSettingsDrawer,
 	} = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const year = getLocalStorageItem('currentYear') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const selectedYear = getLocalStorageItem('year') || year;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr?.goalObjectiveId || okr?.objectiveId : keyData?.goalKeyId || keyData?.krId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		details: { employeeId: 0 },
+		actionType: '',
+	});
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
@@ -90,6 +112,68 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
+
+	const nudgePerson = (selectedPersonDetails: any, type: string) => {
+		setModalProps({
+			open: true,
+			type: 'nudgeTeam',
+			message: `Are you sure want to nudge to ${selectedPersonDetails.firstName} ${selectedPersonDetails.lastName}?`,
+			module: 'nudgeTeam',
+			details: selectedPersonDetails,
+			actionType: type,
+		});
+	};
+
+	const handleCloseModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			const { employeeId } = modalProps?.details;
+			const apiRequest = {
+				empId: employeeId || 0,
+				cycle: currentCycleId || 0,
+				year: selectedYear || 0,
+			};
+			props
+				.updateNudgePerson(apiRequest)
+				.then((response: any) => {
+					if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'success');
+						}
+					} else {
+						const { messageList } = response?.data;
+						if (messageList) {
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							showApiMsgs(messages, 'error');
+						}
+					}
+				})
+				.catch((_error: any) => {
+					showApiMsgs(t('internalServerError'), 'error');
+				});
+		}
+		setModalProps({
+			open: false,
+			type: '',
+			message: '',
+			module: '',
+			details: { employeeId: 0 },
+			actionType: '',
+		});
+	};
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 2000,
+		});
+	};
+
 	return (
 		<Fragment key={props.key}>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -136,9 +220,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>
 											<MenuItem
-												onClick={() => {
+												onClick={(event: any) => {
 													setAnchorEl(null);
 													setOpenMenu(false);
+													event.preventDefault();
+													event.stopPropagation();
 													setLocalStorageItem('currentUser', JSON.stringify(okr));
 													props.updatePrevRoute(props.currentRoute);
 													props.history.push(PEOPLEMAPS);
@@ -149,6 +235,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ViewPeopleOkrIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('alignmentMap')} />
+											</MenuItem>
+											<MenuItem
+												onClick={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													nudgePerson(okr, type);
+												}}
+											>
+												<ListItemIcon>
+													<NudgeTeamIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('nudgePerson')} />
 											</MenuItem>
 										</Fragment>
 									)}
@@ -183,6 +283,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										</>
 									) : alignmentMap && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
 										<>
+											{goalType === 'okr' && (
+												<MenuItem
+													key={'read-feedback-okr'}
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														openSettingsDrawer();
+													}}
+												>
+													<ListItemIcon>
+														<SettingsIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('goalAttributeText')} />
+												</MenuItem>
+											)}
+
 											{(okr?.krStatusId === Enums.KR_STATUS_PENDING ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
 												<MenuItem
@@ -492,6 +608,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
 					{...props}
+				/>
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>

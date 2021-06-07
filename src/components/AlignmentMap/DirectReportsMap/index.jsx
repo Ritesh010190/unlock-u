@@ -22,9 +22,6 @@ let template;
 export default class DirectReportsMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		this.state = {
-			dHeight: '200px',
-		};
 		template = this.diagramTemplate;
 	}
 
@@ -54,49 +51,18 @@ export default class DirectReportsMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
-		if (data.data.employeeId == this.props.userDetail.employeeId) {
+		if (Number(data.data.employeeId) === Number(this.props.userDetail.employeeId)) {
 			return <PeopleRootNode {...this.props} data={data} userDetail={this.props.userDetail} />;
 		}
 
 		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
 	};
-	rendereComplete() {
-		// diagramInstance.reset();
-		// diagramInstance.fitToPage();
-	}
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
-			});
-		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
-	}
 
 	render() {
-		const { directReportResult } = this.props;
+		const { directReportResult, organisationFilterData } = this.props;
 		//const { t } = useTranslation();
 		// console.log('directReportResult', directReportResult);
-		// console.log('userDetail', this.props.userDetail);
+		// console.log('org filter', organisationFilterData);
 		let alignmentData = [];
 		if (directReportResult.length <= 0) {
 			return (
@@ -107,16 +73,24 @@ export default class DirectReportsMap extends SampleBase {
 				</Box>
 			);
 		} else {
+			let copy = JSON.parse(JSON.stringify(directReportResult));
+			if (organisationFilterData.length && directReportResult.length) {
+				copy = copy.filter(
+					(item) =>
+						item.employeeId === this.props.userDetail.employeeId ||
+						item.organisationId === organisationFilterData[0].organisationId
+				);
+			}
 			alignmentData =
-				directReportResult &&
-				directReportResult.length > 0 &&
-				directReportResult.map((item, i) => {
+				copy &&
+				copy.length > 0 &&
+				copy.map((item, i) => {
 					if (item.employeeId === this.props.userDetail.employeeId) {
 						item.parent = '';
 					} else {
 						item.parent = this.props.userDetail.employeeId;
 					}
-					item.employeeId = isNaN(item.employeeId) ? String(item.employeeId) : item.employeeId;
+					// item.employeeId = isNaN(item.employeeId) ? String(item.employeeId) : item.employeeId;
 					return item;
 				});
 		}
@@ -193,21 +167,11 @@ export default class DirectReportsMap extends SampleBase {
 								verticalSpacing: 130,
 								//arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
-									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
 							}}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram);
+								return nodeDefaults(obj, diagram, this.props.userDetail.employeeId);
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
@@ -227,8 +191,7 @@ export default class DirectReportsMap extends SampleBase {
 }
 
 //sets default value for Node.
-//sets default value for Node.
-function nodeDefaults(obj, diagram) {
+function nodeDefaults(obj, diagram, loggedUserId) {
 	//obj.backgroundColor = obj.data.color;
 	obj.style = {
 		fill: 'none',
@@ -256,12 +219,10 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 500;
+	obj.width = Number(obj.data.employeeId) === Number(loggedUserId) ? 300 : 500;
 	obj.height = 180;
 	obj.offsetX = 500;
-	obj.offsetY = obj.data.index * 300;
-	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {};
+	// obj.offsetY = obj.data.index * 300;
 	obj.isExpanded = true;
 	return obj;
 }

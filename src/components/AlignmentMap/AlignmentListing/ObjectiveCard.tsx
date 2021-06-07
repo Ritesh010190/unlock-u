@@ -1,5 +1,5 @@
-import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
-import React, { useState, useEffect } from 'react';
+import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
+import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
@@ -7,7 +7,7 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getCurrentUserDetails, getMonthDate } from '../../../config/utils';
+import { getUserDetails, getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -467,110 +467,131 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
-					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
-							<IconButton className='connect-icon connect-icon-first'>
-								<IndividualSmallIcon />
-							</IconButton>
-						)}
-						{okr?.isSourceExist === true && (
-							<IconButton className='connect-icon connect-icon-arrow'>
-								<RightArrowIcon />
-							</IconButton>
-						)}
-						<Box className='cardHeader-col1'>
-							<Box className='cardFlag'>
-								<img src={OKRFlag} alt={'Okr flag'} />
-							</Box>
-							<Box className='okr-after-edit'>
-								{okr?.name.length > 92 ? (
-									<Tooltip title={okr?.name} arrow>
+					<Box className='alignment-card-top'>
+						<Box className='cardHeader'>
+							{okr?.isContributorExist === true && (
+								<IconButton className='connect-icon connect-icon-first'>
+									<IndividualSmallIcon />
+								</IconButton>
+							)}
+							{okr?.isSourceExist === true && (
+								<IconButton className='connect-icon connect-icon-arrow'>
+									<RightArrowIcon />
+								</IconButton>
+							)}
+							<Box className='cardHeader-col1'>
+								<Box className='cardFlag'>
+									<img src={OKRFlag} alt={'Okr flag'} />
+								</Box>
+								<Box className='okr-after-edit'>
+									{okr?.name.length > 92 ? (
+										<Tooltip title={okr?.name} arrow>
+											<Typography variant='h4' className='cardTitle'>
+												{okr?.name.substring(0, 92)}...
+											</Typography>
+										</Tooltip>
+									) : (
 										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 92)}...
+											{okr?.name}
 										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
+									)}
+								</Box>
+							</Box>
+							<Box className='cardHeader-col2'>
+								{/* {okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
+								<OkrPopperMenu
+									{...props}
+									poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+									okr={okr}
+									type={1}
+									t={t}
+									currentUser={currentUser}
+									handleDeleteOkr={handleDeleteOkr}
+									alignmentMap={true}
+									poperPlacement={'bottom-start'}
+									poperContainer={false}
+									openSettingsDrawer={openSettingsDrawer}
+								/>
+								{/* )} */}
 							</Box>
 						</Box>
-						<Box className='cardHeader-col2'>
-							{/* {okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
-							<OkrPopperMenu
-								{...props}
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								type={1}
-								t={t}
-								currentUser={currentUser}
-								handleDeleteOkr={handleDeleteOkr}
-								alignmentMap={true}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-							/>
-							{/* )} */}
-						</Box>
-					</Box>
-					<Box className='card-toggle'>
-						{okr?.isPrivate === false ? (
-							<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
-						) : (
-							<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
-						)}
-						<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-						</Box>
-						{/*	<Box className='action-message-wrap'>
+						<Box className='card-toggle'>
+							{okr?.teamName && okr?.teamName.length > 0 ? (
+								<Box className='teams-chips'>
+									<Chip
+										style={{
+											backgroundColor: getRandomBackgroundColor(),
+											color: getRandomColor(),
+										}}
+										label={okr.teamName}
+										title={okr.teamName}
+									/>
+									{/* )} */}
+								</Box>
+							) : (
+								<Fragment>
+									{okr?.isPrivate === false ? (
+										<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+									) : (
+										<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+									)}
+								</Fragment>
+							)}
+							{okr.employeeId === userDetail.employeeId && (
+								<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+								</Box>
+							)}
+							{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
 								<InfoIcon />
 								<Typography variant='body2'>Action Required</Typography>
 							</Box>
 	                	</Box>*/}
-					</Box>
-					<Box className='alignedRow'>
-						<Box className='usersAligned'>
-							<UserAvatarGroup
-								{...props}
-								contributorDetails={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
-										: []
-								}
-								addButtonClassName='add-btn'
-								avatarClassName=''
-								isButtonVisible={false}
-								max={3}
-								loginUserAvatar={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-											: okr
-										: okr
-								}
-								currentUser={currentUser}
-								contributorDetailsType={true}
-								isOnHoverVisible={true}
-								poperContainer={false}
-							/>
 						</Box>
-
-						<Box className='cycleProgress'>
-							<Box className='quaterCycle'>
-								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
-									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
-								</Box>
+						<Box className='alignedRow'>
+							<Box className='usersAligned'>
+								<UserAvatarGroup
+									{...props}
+									contributorDetails={
+										okr.okrViewContributors && okr.okrViewContributors.length
+											? okr.okrViewContributors.filter(
+													(items: any) =>
+														(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+														items.userType !== 'Owner'
+											  )
+											: []
+									}
+									addButtonClassName='add-btn'
+									avatarClassName=''
+									isButtonVisible={false}
+									max={3}
+									loginUserAvatar={
+										okr.okrViewContributors && okr.okrViewContributors.length
+											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+												? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+												: okr
+											: okr
+									}
+									currentUser={currentUser}
+									contributorDetailsType={true}
+									isOnHoverVisible={true}
+									poperContainer={false}
+								/>
 							</Box>
 
-							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+							<Box className='cycleProgress'>
+								<Box className='quaterCycle'>
+									<Box className='date-settings alignment-date-settings'>
+										<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
+										<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+									</Box>
+								</Box>
+
+								<Box className='progressChart'>
+									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								</Box>
 							</Box>
 						</Box>
 					</Box>

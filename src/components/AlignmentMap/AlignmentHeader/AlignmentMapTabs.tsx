@@ -36,12 +36,11 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 	const {
 		tabValue,
 		handleTabChange,
-		tabFilter,
 		setTabFilter,
 		setTabButtonFilter,
-		tabButtonFilter,
 		userDetail,
 		addAlignmentFilter,
+		addOrganisationFilter,
 	} = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
@@ -66,18 +65,17 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 			}
-			{userDetail.directReports === true ? (
+			{userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
 					label='Direct Reports'
 					onClick={() => {
 						addAlignmentFilter([]);
+						addOrganisationFilter([]);
 						setTabFilter('relaxed');
 					}}
 					{...a11yProps(2)}
 				/>
-			) : (
-				<></>
 			)}
 		</Tabs>
 	);

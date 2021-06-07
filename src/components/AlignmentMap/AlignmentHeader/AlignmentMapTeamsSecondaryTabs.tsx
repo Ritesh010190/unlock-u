@@ -59,9 +59,9 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					</ListItem>*/}
 					<ListItem className='active-color'></ListItem>
 				</List>
-				<Box className='goal-okr-filter alignment-map-filter'>
+				{/*<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter {...props} />
-				</Box>
+				</Box>*/}
 			</Box>
 			{showNudgeBar ? (
 				<Box className='nudge-message-box'>

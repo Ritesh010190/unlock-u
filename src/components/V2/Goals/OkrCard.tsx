@@ -92,7 +92,6 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const getTeamDetails = () => {
 		props.showLoader(true);
-		localStorage.removeItem('teamId');
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 			.then((response: any) => {
 				if (
@@ -236,6 +235,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		} else if (menuName === 'nudgeTeam') {
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 			setModalProps({
 				open: true,
 				type: 'nudgeTeam',
@@ -365,7 +365,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	}}
 																	src={team?.teamLogo}
 																>
-																	{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
+																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 																</Avatar>
 															</ListItemAvatar>
 															<ListItemText
