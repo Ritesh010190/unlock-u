@@ -33,6 +33,7 @@ import {
 	updateNudgeTeamsAPI,
 	updateNudgePersonAPI,
 	getMyTeamOKRDetailsAPI,
+	resetObjectiveApi,
 	getLinkOwnerDataApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
@@ -499,6 +500,11 @@ export const getMyTeamOKRDetails = (data) => {
 	};
 };
 
+export const resetObjective = (data) => {
+	return () => {
+		return resetObjectiveApi(data);
+	};
+};
 export const getLinkOwnerData = (data) => {
 	return () => {
 		return getLinkOwnerDataApi(data);

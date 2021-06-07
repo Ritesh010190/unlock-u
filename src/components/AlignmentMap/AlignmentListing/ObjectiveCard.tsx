@@ -1,5 +1,5 @@
-import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
-import React, { useState, useEffect } from 'react';
+import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
+import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
@@ -7,7 +7,7 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getCurrentUserDetails, getMonthDate } from '../../../config/utils';
+import { getUserDetails, getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -510,19 +510,39 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								alignmentMap={true}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}
+								openSettingsDrawer={openSettingsDrawer}
 							/>
 							{/* )} */}
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						{okr?.isPrivate === false ? (
-							<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+						{okr?.teamName && okr?.teamName.length > 0 ? (
+							<Box className='teams-chips'>
+								<Chip
+									style={{
+										backgroundColor: getRandomBackgroundColor(),
+										color: getRandomColor(),
+									}}
+									label={okr.teamName}
+									title={okr.teamName}
+								/>
+							</Box>
 						) : (
-							<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+							<Fragment>
+								{okr?.isPrivate === false ? (
+									<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+								) : (
+									<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+								)}
+							</Fragment>
 						)}
-						<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-						</Box>
+						{okr.employeeId === userDetail.employeeId ? (
+							<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+								<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+							</Box>
+						) : (
+							''
+						)}
 						{/*	<Box className='action-message-wrap'>
 							<Box className='action-message'>
 								<InfoIcon />

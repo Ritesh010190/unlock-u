@@ -56,6 +56,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleDrawerClose,
 		handleKebabClick,
 		directReports,
+		openSettingsDrawer,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const year = getLocalStorageItem('currentYear') || null;
@@ -280,6 +281,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										</>
 									) : alignmentMap && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
 										<>
+											{goalType === 'okr' && (
+												<MenuItem
+													key={'read-feedback-okr'}
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														openSettingsDrawer();
+													}}
+												>
+													<ListItemIcon>
+														<SettingsIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('goalAttributeText')} />
+												</MenuItem>
+											)}
+
 											{(okr?.krStatusId === Enums.KR_STATUS_PENDING ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
 												<MenuItem

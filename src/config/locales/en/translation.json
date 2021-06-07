@@ -641,5 +641,6 @@
 	"noTeamFound": "No teams found!",
 	"alignmentMap": "Alignment Map",
 	"selectContrib": "User should have atleast one contributor.",
-	"SearchOwner": "Search Owner"
+	"SearchOwner": "Search Owner",
+	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them."
 }
