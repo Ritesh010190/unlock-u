@@ -14,9 +14,6 @@ import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
-import CompactViewTeamMap from '../CompactViewTeamMap';
-import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
-import DirectReportsMap from '../DirectReportsMap';
 import { DirectReportsTabs } from './DirectReportsTabs';
 import { TeamTabs } from './TeamTabs';
 
