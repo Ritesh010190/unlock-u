@@ -36,10 +36,8 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 	const {
 		tabValue,
 		handleTabChange,
-		tabFilter,
 		setTabFilter,
 		setTabButtonFilter,
-		tabButtonFilter,
 		userDetail,
 		addAlignmentFilter,
 		addOrganisationFilter,
@@ -67,7 +65,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 			}
-			{userDetail.directReports === true ? (
+			{userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
 					label='Direct Reports'
@@ -78,8 +76,6 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					}}
 					{...a11yProps(2)}
 				/>
-			) : (
-				<></>
 			)}
 		</Tabs>
 	);
