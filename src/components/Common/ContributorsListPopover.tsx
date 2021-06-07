@@ -58,12 +58,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		});
 		return (
 			<Box className='contributordetails-right'>
-				{kr.updatedOn ? (
+				{kr.updatedOn || kr.goalProgressTime ? (
 					<Fragment>
 						<Typography variant='body2' style={{ color }}>
 							{kr.contributorsContribution}%
 						</Typography>
-						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+						<Typography variant='body2'>{getTime(kr.updatedOn || kr.goalProgressTime)}</Typography>
 					</Fragment>
 				) : (
 					<></>

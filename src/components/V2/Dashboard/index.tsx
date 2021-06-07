@@ -132,13 +132,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					anchorEl={anchorEl}
 					setAnchorEl={setAnchorEl}
 					contributorDetails={contributorDetails}
-					loginUserAvatar={
-						contributorDetails && contributorDetails.length
-							? contributorDetails.find((itemKR: any) => itemKR.employeeId === userDetail.employeeId)
-								? contributorDetails.find((itemKR: any) => itemKR.employeeId === userDetail.employeeId)
-								: false
-							: false
-					}
+					loginUserAvatar={false}
 					poperContainer={false}
 				/>
 			)}
