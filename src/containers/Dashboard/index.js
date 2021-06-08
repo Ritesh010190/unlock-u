@@ -41,6 +41,7 @@ import {
 	getMyTeamOKRDetails,
 	resetObjective,
 	getLinkOwnerData,
+	updateNudgePerson,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -188,6 +189,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetObjective,
 			fetchDirectsReportsMap,
 			getLinkOwnerData,
+			updateNudgePerson,
 		},
 		dispatch
 	);
