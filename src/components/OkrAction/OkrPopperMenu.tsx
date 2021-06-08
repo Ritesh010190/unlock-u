@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	ClickAwayListener,
 	Grow,
@@ -58,6 +58,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleKebabClick,
 		directReports,
 		openSettingsDrawer,
+		giveFeedbackStatus,
+		askFeedbackStatus,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const year = getLocalStorageItem('currentYear') || null;
@@ -83,6 +85,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
+	useEffect(() => {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
+			handleClose('');
+		}
+	}, [giveFeedbackStatus, askFeedbackStatus]);
+
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -94,8 +102,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	};
 
 	const handleClose = (event: any) => {
-		event.preventDefault();
-		event.stopPropagation();
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
 		setAnchorEl(null);
 		setOpenMenu(false);
 		setDrawer({
