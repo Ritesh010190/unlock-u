@@ -77,6 +77,8 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			}
 		});
 
+		let getAttentionData = filteredCardsData.filter((item: any) => item.progress === 1 || item.progress === 2);
+		setAttentionCount(getAttentionData.length);
 		setfilters(filterdata);
 		setAllSelected(false);
 		setOrganizations(filteredCardsData);
