@@ -122,7 +122,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						{okr?.krStatusId === Enums.KR_STATUS_ACCEPTED && (
 							<List className='card-key-result'>
 								<ListItem>
-									<IndividualSmallIcon /> <Typography variant='body2'>{okr.okrViewContributors.length}</Typography>
+									<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
 								</ListItem>
 							</List>
 						)}

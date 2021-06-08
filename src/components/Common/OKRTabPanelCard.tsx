@@ -18,7 +18,13 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
 					onClick={(e) => isFromOkr && handleCardClick(e, directData)}
-					className={`okr-tabpanel-card ${props.tabFilter === 'compact' ? 'okr-tabpanel-compact-card' : ''}`}
+					className={`okr-tabpanel-card ${
+						props.tabFilter === 'compact'
+							? 'okr-tabpanel-compact-card'
+							: props.tabFilter === 'ultracompact'
+							? 'okr-tabpanel-ultracompact-card'
+							: ''
+					}`}
 				>
 					<Box className='okr-tabpanel-card-top'>
 						<Box className='user-info-details'>

@@ -335,7 +335,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										</>
 									) : alignmentMap && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
 										<>
-											{goalType === 'okr' && (
+											{goalType === 'okr' && okr.objectiveType === 1 && (
 												<MenuItem
 													key={'read-feedback-okr'}
 													onClick={() => {
