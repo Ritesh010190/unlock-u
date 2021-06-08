@@ -68,7 +68,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<Typography variant='body2'>{`${okr.okrViewKeyResults.length || 0} Key Result(s)`}</Typography>
 							</ListItem>
 							<ListItem>
-								<IndividualSmallIcon /> <Typography variant='body2'>{okr.okrViewContributors.length || 0}</Typography>
+								<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
 							</ListItem>
 						</List>
 					</Box>
