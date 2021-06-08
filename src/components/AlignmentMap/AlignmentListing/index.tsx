@@ -14,10 +14,8 @@ import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
-import CompactViewTeamMap from '../CompactViewTeamMap';
-import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
-import DirectReportsMap from '../DirectReportsMap';
-import CompactViewDirectReportsMap from '../CompactViewDirectReportsMap';
+import { DirectReportsTabs } from './DirectReportsTabs';
+import { TeamTabs } from './TeamTabs';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -35,6 +33,10 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		okrMasterData,
 		addUpdateObjective,
 		alignmentFilterData,
+		// addAlignmentFilter,
+		// showAddGoal,
+		directReportResult,
+		directReportResultStatus,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -309,6 +311,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
+
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -492,7 +495,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'peoplecompact' ? (
 							<Box className='people-compact-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-									<CompactViewPeopleMap
+									<PeopleMap
 										{...props}
 										userDetail={userDetail}
 										tabValue={tabValue}
@@ -529,7 +532,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'peopleultracompact' ? (
 							<Box className='people-ultracompact-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-									<UltraCompactViewPeopleMap
+									<PeopleMap
 										{...props}
 										userDetail={userDetail}
 										tabValue={tabValue}
@@ -571,124 +574,45 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<TeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-										currentUser={currentUser}
-									/>
-								) : teamStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : teamStatus === 'success' ? (
-									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
-											</Box>
-										</Box>
-									</Fragment>
-								) : (
-									<></>
-								)}
+								<TeamTabs
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								></TeamTabs>
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
-								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<CompactViewTeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
-								) : teamStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : teamStatus === 'success' ? (
-									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
-											</Box>
-										</Box>
-									</Fragment>
-								) : (
-									<></>
-								)}
+								<TeamTabs
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								></TeamTabs>
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
 							<Box className='ultraCompact-tab'>
-								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<UltraCompactViewTeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
-								) : teamStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : teamStatus === 'success' ? (
-									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
-											</Box>
-										</Box>
-									</Fragment>
-								) : (
-									<></>
-								)}
+								<TeamTabs
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								></TeamTabs>
 							</Box>
 						) : (
 							<></>
@@ -697,20 +621,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 2 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab alignment-direct-reports'>
-								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
-							</Box>
+							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab alignment-direct-reports'>
-								<CompactViewDirectReportsMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-								/>
-							</Box>
-						) : tabFilter === 'ultracompact alignment-direct-reports' ? (
-							<Box className='ultraCompact-tab'>ultracompact card</Box>
+							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+						) : tabFilter === 'ultracompact' ? (
+							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 						) : (
 							<></>
 						)}

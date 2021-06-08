@@ -208,7 +208,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						{...props}
 					/>
 				}
-				moreButton={<></>}
+				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}

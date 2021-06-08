@@ -1,6 +1,13 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
-import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
+import {
+	DragIndicator,
+	DeleteIcon,
+	InfoIcon,
+	AddIconSvg,
+	ContributorIcon,
+	LinkIcon,
+} from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -372,7 +379,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='okr-keys card-toggle'>
-													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													<OKRButton
+														className='button-gray-kr'
+														icon={kr?.importedId ? <LinkIcon /> : ''}
+														text={'Key Result'}
+													/>
 													{kr.teamName && kr.teamName.length > 0 ? (
 														<Box className='teams-chips'>
 															<Chip

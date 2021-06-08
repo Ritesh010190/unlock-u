@@ -76,11 +76,11 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 
 			{currentUser ? (
 				<>
-					<Box className='back-link'>
+					{/*<Box className='back-link'>
 						<Link onClick={(e: any) => props.handleTabChange(e, 2)}>
 							<LeftArrow />
 						</Link>
-					</Box>
+			</Box>*/}
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className='search-people-user-info'>
 							<Box className='display-flex' onClick={handleClick}>
@@ -129,9 +129,6 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							}}
 						/>
 					</ButtonGroup>
-					<Box className='goal-okr-filter alignment-map-filter'>
-						<AlignmentMapFilter {...props} />
-					</Box>
 				</>
 			)}
 		</Box>

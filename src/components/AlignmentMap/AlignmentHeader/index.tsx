@@ -1,5 +1,5 @@
 import React, { useState, Fragment, useEffect, useRef } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import '../../../styles/globalComponents.scss';
@@ -27,6 +27,8 @@ import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackActi
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
+import { AlignmentMapFilter } from '../AlignmentMapFilter';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -80,6 +82,67 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const anchorRef = useRef<HTMLButtonElement>(null);
+	/**
+	 * Start method for Add to Objective
+	 **/
+	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
+	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const { employeeId }: any = getUserDetails();
+	const [saveActionType, setSaveActionType] = useState<any>(null);
+	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
+	const keyDetailObject = {
+		id: createUUID(),
+		goalKeyId: Enums.ZERO,
+		keyDescription: '',
+		keyNotes: '',
+		score: Enums.ZERO,
+		startDate: formatDate(new Date()),
+		dueDate: formatDate(currentCycleEndDate),
+		importedType: Enums.ZERO,
+		importedId: Enums.ZERO,
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		contributors: [],
+		metricId: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		startValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		assignmentTypeId: Enums.TWO,
+		krStatusId: Enums.TWO,
+		goalStatusId: Enums.TWO,
+		isNewKey: true,
+		owner: userDetail?.employeeId || Enums.ZERO,
+	};
+	const goalDetailObject = {
+		goalObjectiveId: Enums.ZERO,
+		employeeId,
+		year,
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: currentCycleId,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(currentCycleEndDate),
+		progress: Enums.ZERO,
+		source: Enums.ZERO,
+		sequence: Enums.ZERO,
+		goalStatusId: Enums.TWO,
+		goalTypeId: Enums.TWO,
+		myGoalsDetails: [],
+		showCurrentTarget: false,
+		metricName: '',
+		owner: userDetail?.employeeId || Enums.ZERO,
+		teamOkrRequests: [],
+	};
 
 	useEffect(() => {
 		return () => {
@@ -93,7 +156,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		getAlignmentData();
-	}, [alignmentFilterData]);
+	}, [alignmentFilterData, saveActionType]);
 
 	const getAlignmentData = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
@@ -376,69 +439,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 	};
 
-	/**
-	 * Start method for Add to Objective
-	 **/
-	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
-	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
-	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
-	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
-	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
-	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
-	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
-	const { employeeId }: any = getUserDetails();
-	const [saveActionType, setSaveActionType] = useState<any>(null);
-	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
-	const keyDetailObject = {
-		id: createUUID(),
-		goalKeyId: Enums.ZERO,
-		keyDescription: '',
-		keyNotes: '',
-		score: Enums.ZERO,
-		startDate: formatDate(new Date()),
-		dueDate: formatDate(currentCycleEndDate),
-		importedType: Enums.ZERO,
-		importedId: Enums.ZERO,
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		contributors: [],
-		metricId: Enums.ZERO,
-		currencyId: Enums.ZERO,
-		startValue: Enums.ZERO,
-		targetValue: Enums.ZERO,
-		assignmentTypeId: Enums.TWO,
-		krStatusId: Enums.TWO,
-		goalStatusId: Enums.TWO,
-		isNewKey: true,
-		owner: userDetail?.employeeId || Enums.ZERO,
-	};
-	const goalDetailObject = {
-		goalObjectiveId: Enums.ZERO,
-		employeeId,
-		year,
-		isPrivate: false,
-		objectiveName: '',
-		objectiveDescription: '',
-		objectiveCycleId: currentCycleId,
-		startDate: formatDate(new Date()),
-		endDate: formatDate(currentCycleEndDate),
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		sequence: Enums.ZERO,
-		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
-		myGoalsDetails: [],
-		showCurrentTarget: false,
-		metricName: '',
-		owner: userDetail?.employeeId || Enums.ZERO,
-		teamOkrRequests: [],
-	};
-
-	// based on save action type calling okrTeamDetails api
+	// based on save action type calling api
 	const addObjectiveCallback = (type: any) => {
 		setSaveActionType(type);
 	};
@@ -633,19 +634,42 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
 						<Fragment>
-							<Typography variant='h3' className='page-title'>
-								{t('alignmentMap')}
-							</Typography>
-							<AlignmentMapTabs
-								tabValue={tabValue}
-								setTabFilter={setTabFilter}
-								tabFilter={tabFilter}
-								handleTabChange={handleTabChange}
-								setTabButtonFilter={setTabButtonFilter}
-								tabButtonFilter={tabButtonFilter}
-								userDetail={userDetail}
-								{...props}
-							/>
+							{currentUser ? (
+								<Fragment>
+									<Box className='back-to-main'>
+										<Typography variant='body2'>
+											<Link className='back-to-main-link' onClick={(e: any) => handleTabChange(e, 2)}>
+												<BackArrow /> {t('back')}
+											</Link>
+										</Typography>
+									</Box>
+									<Typography variant='h3' className='page-title'>
+										{currentUser.firstName}'s {t('alignmentMap')}
+									</Typography>
+									<Box className='goal-okr-filter alignment-map-filter'>
+										<AlignmentMapFilter viewName={tabButtonFilter} {...props} />
+									</Box>
+								</Fragment>
+							) : (
+								<Fragment>
+									<Typography variant='h3' className='page-title'>
+										{t('alignmentMap')}
+									</Typography>
+									<AlignmentMapTabs
+										tabValue={tabValue}
+										setTabFilter={setTabFilter}
+										tabFilter={tabFilter}
+										handleTabChange={handleTabChange}
+										setTabButtonFilter={setTabButtonFilter}
+										tabButtonFilter={tabButtonFilter}
+										userDetail={userDetail}
+										{...props}
+									/>
+									<Box className='goal-okr-filter alignment-map-filter'>
+										<AlignmentMapFilter viewName={tabButtonFilter} {...props} />
+									</Box>
+								</Fragment>
+							)}
 						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>

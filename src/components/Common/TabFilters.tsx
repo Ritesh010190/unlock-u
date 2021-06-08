@@ -51,7 +51,7 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 					handleClick={() => handleFilterClick({}, {}, 'all')}
 				/>
 				{filters.map((item: any, index: number) => (
-					<Fragment>
+					<Fragment key={index}>
 						{index < 2 && (
 							<OKRButton
 								key={index}
@@ -70,7 +70,7 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
-						className='popper-menu-list team-list-menu'
+						className='popper-menu-list team-list-menu '
 						open={openTeamMenu}
 						anchorEl={anchorEl}
 						placement='bottom-start'

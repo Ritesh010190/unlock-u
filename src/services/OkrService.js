@@ -33,9 +33,11 @@ import {
 	GET_USER_TEAMS,
 	MY_TEAM_OKR_VIEW,
 	NUDGE_TEAM,
+	NUDGE_PERSON,
 	MY_TEAM_OKR_DETAILS_VIEW,
 	PEOPLE_MAP_LIST,
 	ALIGNMENT_TEAM_LIST,
+	RESET_OBJECTIVE,
 	GET_LINK_OWNER_DATA,
 	ALIGNMENT_DIRECT_REPORTS_LIST,
 } from '../config/api-url';
@@ -58,6 +60,7 @@ export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data
 export const getGoalsDetailsAPI = (data) => getRequest(`${MY_GOAL_DETAIL}?${data}`, data);
 export const getMyTeamDetailsAPI = (data) => getRequest(`${MY_TEAM_OKR_VIEW}?${data}`, data);
 export const updateNudgeTeamsAPI = (data) => postRequest(`${NUDGE_TEAM}`, data);
+export const updateNudgePersonAPI = (data) => postRequest(`${NUDGE_PERSON}`, data);
 export const getMyTeamOKRDetailsAPI = (data) => getRequest(`${MY_TEAM_OKR_DETAILS_VIEW}?${data}`, data);
 
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
@@ -90,4 +93,5 @@ export const getKrDetailAPI = (data) => getRequest(`${GET_KR_DETAIL}/${data}`, d
 export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`, data);
 
 export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
+export const resetObjectiveApi = (data) => putRequest(`${RESET_OBJECTIVE}?${data}`, data);
 export const getLinkOwnerDataApi = (data) => getRequest(`${GET_LINK_OWNER_DATA}?${data}`, data);

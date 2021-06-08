@@ -110,10 +110,10 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						>
 							<List className='card-key-result'>
 								<ListItem>
-									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
+									<Typography variant='body2'>{`${data?.data.objectiveCount || 0} Objective(s)`}</Typography>
 								</ListItem>
 								<ListItem>
-									<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
+									<Typography variant='body2'>{`${data?.data.keyResultCount || 0} Key Result(s)`}</Typography>
 								</ListItem>
 							</List>
 

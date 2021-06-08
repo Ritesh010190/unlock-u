@@ -16,197 +16,6 @@
 			 
 		 }
 	}
-}
-.tabpanel-inner{
-	padding:1.25em 0 0 0;
-	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
-	min-height: calc(100vh - 224px);
-}
-
-.tabs-secondary {
-	padding: 1em 4% 1em;
-	@include flex;
-	align-items: center;
-	position: -webkit-sticky;
-	position: sticky;
-	top: 9.78em;
-	left: 0;
-	width: 100%;
-	z-index: 9;
-	background: $color12Light1;	
-    &.secondary-tab-team{
-		align-items: center;
-		justify-content: space-between;
-		.alignment-map-filter{
-			margin-left: 0;
-		}
-		.secondary-tab-team-left{
-			@include flex;
-			align-items: center;
-		}
-	}
-	&.secondary-tab-direct-report{
-		.alignment-map-filter{
-			margin-left: 0;
-		}
-	}
-	.secondary-filters {
-		@include flex;
-		max-width: 12.5em;
-		padding: 0px;
-		margin-right: 1.45em;
-
-		.MuiListItem-root {
-			padding: 0px;
-			margin-right: 0.5em;
-			position: relative;
-			z-index: 2;
-			&:nth-child(3){
-				margin-right: 0px;
-			}
-			.MuiButton-root {
-				min-width: 2.25em;
-				min-height: 2em;
-				@include border-radius(6px);
-				.MuiTouchRipple-root {
-					display: none !important;
-				}
-				&:hover {
-					background: transparent;
-				}
-			}
-
-			&.active {
-				.MuiButton-root {
-					svg {
-						rect,
-						path {
-							stroke: $color1;
-						}
-					}
-				}
-			}
-			&:first-child.active ~ .active-color {
-				@include transform(translateX(0px));	
-						
-			}
-			&:nth-child(2).active ~ .active-color {
-				@include transform(translateX(122%));
-			}
-			&:nth-child(3).active ~ .active-color {
-				@include transform(translateX(244%));
-			}
-			&:nth-child(4).active ~ .active-color {
-				@include transform(translateX(370%));
-			}
-			&.active-color {
-				//content: '';
-				position: absolute;
-				display: flex;
-				height: 2em;
-				width: 2.25em;
-				background: $backgroundColor1;
-				@include border-radius(6px);
-				@include box-shadow(0px 0px 10px $backgroundColor15);
-				z-index: 1;
-				@include transition-value(0.25s ease-out);
-			}
-		}
-	}
-	.nudge-message-box{
-		padding-right: 3.875em;
-		.nudge-bar {
-			padding: 0.375em 0.625em;
-			@include flex;
-			align-items: center;
-			background: $color16;
-			border: 1px solid $color15;
-			color: $backgroundColor6;
-			@include border-radius(3px);
-			.MuiTypography-body2 {
-				color: $backgroundColor6;
-			}
-			.cancel-btn {
-				padding: 0;
-				margin-left: 0.25em;
-				.MuiTouchRipple-root {
-					display: none;
-				}
-				svg {
-					width: 0.625em;
-					height: 0.625em;
-					path {
-						fill: $backgroundColor6;
-					}
-				}
-			}
-		}
-	}
-}
-
-.tab-btn-group {
-	.MuiButton-root {
-		@include btn;
-		background-color: $backgroundColor1;
-		border: 1px solid $color2Light1 !important;
-		color: $color3;
-		border-radius: 3em;
-		font-weight: normal;
-		@include transition;
-		min-width: 5.125em;
-		font-size: $textSize3;
-		
-		&:hover {
-			background: $backgroundColor1;
-
-			&.active {
-				background: $color1;
-			}
-		}
-
-		&.active {
-			background-color: $color1;
-			color: $backgroundColor1;
-		}
-
-		&:not(:last-child) {
-			border-top-right-radius: 0;
-			border-bottom-right-radius: 0;
-		}
-
-		&:not(:first-child) {
-			border-top-left-radius: 0;
-			border-bottom-left-radius: 0;
-		}
-	}
-}
-.wrapper.user-wrapper.alignment-maps-wrapper {
-	background: $color12;
-	padding-bottom: 0px;
-	.welcome-content {
-		margin-top: 2em;
-		object {
-			margin-bottom: 0.3125em;
-		}
-	}
-	.content-header{
-		padding-left: 4%;
-		padding-right: 4%;
-	}
-	.main-wrapper{
-		padding-bottom: 0px;
-		max-width: 100%;
-		&::before{
-			content: '';	
-			background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
-			position: absolute;
-			left: 0;
-			top: 10em;
-			width: 100%;
-			height: calc(100% - 10em);
-			display: none;
-		}
-	}
 	.relaxed-tab{
 		.diagram-control-pane{
 				[id*="_tarDec_groupElement"] {
@@ -471,6 +280,201 @@
 		}
 	}
 }
+.tabpanel-inner{
+	padding:1.25em 0 0 0;
+	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
+	min-height: calc(100vh - 224px);
+}
+
+.tabs-secondary {
+	padding: 1em 4% 1em;
+	@include flex;
+	align-items: center;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 9.78em;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+	background: $color12Light1;	
+    &.secondary-tab-team{
+		align-items: center;
+		justify-content: space-between;
+		.alignment-map-filter{
+			margin-left: 0;
+		}
+		.secondary-tab-team-left{
+			@include flex;
+			align-items: center;
+		}
+	}
+	&.secondary-tab-direct-report{
+		.alignment-map-filter{
+			margin-left: 0;
+		}
+	}
+	.secondary-filters {
+		@include flex;
+		max-width: 12.5em;
+		padding: 0px;
+		margin-right: 1.45em;
+
+		.MuiListItem-root {
+			padding: 0px;
+			margin-right: 0.5em;
+			position: relative;
+			z-index: 2;
+			&:nth-child(3){
+				margin-right: 0px;
+			}
+			.MuiButton-root {
+				min-width: 2.25em;
+				min-height: 2em;
+				@include border-radius(6px);
+				.MuiTouchRipple-root {
+					display: none !important;
+				}
+				&:hover {
+					background: transparent;
+				}
+			}
+
+			&.active {
+				.MuiButton-root {
+					svg {
+						rect,
+						path {
+							stroke: $color1;
+						}
+					}
+				}
+			}
+			&:first-child.active ~ .active-color {
+				@include transform(translateX(0px));	
+						
+			}
+			&:nth-child(2).active ~ .active-color {
+				@include transform(translateX(122%));
+			}
+			&:nth-child(3).active ~ .active-color {
+				@include transform(translateX(244%));
+			}
+			&:nth-child(4).active ~ .active-color {
+				@include transform(translateX(370%));
+			}
+			&.active-color {
+				//content: '';
+				position: absolute;
+				display: flex;
+				height: 2em;
+				width: 2.25em;
+				background: $backgroundColor1;
+				@include border-radius(6px);
+				@include box-shadow(0px 0px 10px $backgroundColor15);
+				z-index: 1;
+				@include transition-value(0.25s ease-out);
+			}
+		}
+	}
+	.nudge-message-box{
+		padding-right: 3.875em;
+		.nudge-bar {
+			padding: 0.375em 0.625em;
+			@include flex;
+			align-items: center;
+			background: $color16;
+			border: 1px solid $color15;
+			color: $backgroundColor6;
+			@include border-radius(3px);
+			.MuiTypography-body2 {
+				color: $backgroundColor6;
+			}
+			.cancel-btn {
+				padding: 0;
+				margin-left: 0.25em;
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				svg {
+					width: 0.625em;
+					height: 0.625em;
+					path {
+						fill: $backgroundColor6;
+					}
+				}
+			}
+		}
+	}
+}
+
+.tab-btn-group {
+	.MuiButton-root {
+		@include btn;
+		background-color: $backgroundColor1;
+		border: 1px solid $color2Light1 !important;
+		color: $color3;
+		border-radius: 3em;
+		font-weight: normal;
+		@include transition;
+		min-width: 5.125em;
+		font-size: $textSize3;
+		
+		&:hover {
+			background: $backgroundColor1;
+
+			&.active {
+				background: $color1;
+			}
+		}
+
+		&.active {
+			background-color: $color1;
+			color: $backgroundColor1;
+		}
+
+		&:not(:last-child) {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		&:not(:first-child) {
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+	}
+}
+.wrapper.user-wrapper{
+	&.user-wrapper{
+		&.alignment-maps-wrapper,&.people-maps-wrapper{
+			background: $color12;
+			padding-bottom: 0px;
+			.welcome-content {
+				margin-top: 2em;
+				object {
+					margin-bottom: 0.3125em;
+				}
+			}
+			.content-header{
+				padding-left: 4%;
+				padding-right: 4%;
+			}
+			.main-wrapper{
+				padding-bottom: 0px;
+				max-width: 100%;
+				&::before{
+					content: '';	
+					background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
+					position: absolute;
+					left: 0;
+					top: 10em;
+					width: 100%;
+					height: calc(100% - 10em);
+					display: none;
+				}
+			}
+		}
+	}
+}
 
 .alignment-card {
 	max-width: 31.25em;
@@ -490,20 +494,39 @@
 		}
 		
 	}
+	.alignment-card-top{
+		.okr-after-edit{
+			padding-top: 1px;
+		}
+	}
 	.button-gray-kr{
 		box-shadow: none!important;
 		background:$color9Light2!important;
 		cursor: text;
+		//margin-right: 0.5em;
+	}
+	.teams-chips{
+		margin: 0px;
+		.MuiChip-root{
+			margin:0 0.5em 0 0;
+			&:first-child:last-child,&:last-child{
+				margin-right: 0;
+			}
+		}
 	}
 	.objective-section{
 		padding: 0.3125em 0px 0 0.625em;
+		@include flex;
+	    flex-direction: column;
+	     justify-content: space-between;
+	     
 	}
 	.cardHeader {
 		@include flex;
 		align-items: flex-start;
 		justify-content: space-between;
 		padding: 0 0 0.875em;
-		min-height: 57px;
+		//min-height: 57px;
 		.cardHeader-col1{
 			@include flex;
 			align-items: flex-start;
@@ -726,6 +749,7 @@
 		@include border-radius(6px);
 		border: 1px solid $backgroundColor12;
 		padding: 0.375em 0 0.625em 0.4375em;
+		min-height: 170px;
 	}
 	.cardHeader {
 		.cardTitle{
@@ -736,6 +760,13 @@
 		margin-bottom: 1.0625em;
         padding-left: 0.75em;
 		
+	}
+	.teams-chips{
+		.MuiChip-root{
+			&:first-child{
+				margin-left: 0.5em;
+			}
+		}
 	}
 	.alignedRow{
        padding: 0 1.5em 0 0.75em;
@@ -806,7 +837,7 @@
 	  min-height: 88px;
 	}
 	.card-toggle{
-		margin:-0.6875em 0 0em 0;
+		margin:0 0 0em 0;
 		.action-message-wrap{
 			.action-message{
 				margin-left: 0;
@@ -814,6 +845,9 @@
 		}
 		.orphen-action-btn{
             left:0;
+		}
+		.card-key-result{
+			margin-top: -2.1875em;
 		}
 	}
 	
@@ -836,7 +870,16 @@
 				}
 			}
 		}
-		
+		.card-key-result{
+			margin-top: -1.3125em;
+		}
+		.cardHeader {
+			.cardHeader-col1 {
+				.cardFlag{
+					margin-right:0.625em;
+				}
+			}
+		}
 	}
 }
 .ultra-compact-view{
@@ -849,7 +892,7 @@
 	}
 	.cardHeader{
 		padding:0;
-		min-height: 25px;
+		//min-height: 25px;
 		position: relative;
 		align-items: center;
 		.cardHeader-col1 {
@@ -929,7 +972,7 @@
 			.orphen-action-btn{
 				left: 0px;
 				top: -2px;
-				padding: 3px 0.25em;
+				padding: 2px 0.25em 0px;
 				width:83%;
 				z-index: -9;
 				@include transition;
@@ -1063,7 +1106,7 @@
 					> .MuiAvatar-colorDefault,> .contributor-owner{
 						width:30px;
 						height: 30px;
-						font-size:$textSize2;
+						//font-size:$textSize2;
 					}
 				}
 			}
@@ -1304,8 +1347,6 @@
 	}
 }
 .alignment-teams-card{
-	max-width: 31.25em;
-	min-width: 31.25em;	
 	.MuiIconButton-root{		
 		&.connect-icon {
 			&.connect-icon-first.connect-icon-arrow{
@@ -1366,41 +1407,7 @@
 			}
 		}
 	}
-	&.alignment-teams-ultracompact-card{
-		min-height: 4.125em;
-		min-width: 25.25em;
-		max-width: 25.25em;
-		.MuiIconButton-root{
-			&.connect-icon{
-				top:0.5em;
-			}
-		}
-		.okr-tabpanel-card-top{
-			padding-top: 1.0625em;
-			padding-bottom: 1.0625em;
-			.MuiAvatar-colorDefault{
-				width:30px;
-				height: 30px;
-			}
-			.user-info-details{
-				align-items: center
-			}
-			.okr-tabpanel-card-actions{
-				 @include flex;
-				 align-items: center;
-				 margin: 0;		
-				 .kebab-icon{
-                    margin:0.0625em -0.8125em 0 0.9375em;
-				 }		 
-			}
-			.progressText{
-				.MuiTypography-body1{
-					font-weight: $fontWeightBold;
-					font-size: $textSize3;
-				}
-			} 
-		}
-	}
+	
 }
 .alignment-create-card{
 	padding-left:4%;
@@ -1439,7 +1446,7 @@
 	}
 	
 }
-.alignment-direct-reports,
+.alignment-direct-reports-tab,
 .search-people-user-info{
 	.okr-tabpanel-card{
 		.okr-tabpanel-card-top{
@@ -1459,6 +1466,13 @@
 		}
 		.user-count-txt{
 			margin-right: 0.875em;
+		}
+		&.okr-tabpanel-compact-card{
+            .okr-tabpanel-card-bottom{
+				.user-progress-text{
+					margin-top:0px;
+				}
+			}
 		}
 	}
 	

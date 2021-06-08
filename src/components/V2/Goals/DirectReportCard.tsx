@@ -1,14 +1,12 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import { DirectReportCardDetails } from './DirectReportCardDetails';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { OKRButton } from '../../Common/OKRButton';
 import TabsFilter from '../../Common/TabFilters';
-import { useSnackbar } from 'notistack';
 import { CancelIcon } from '../../../config/svg/Action';
-import PersonalFeedbackMenu from '../../PersonalFeedback';
-import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawer';
 import { getUserDetails } from '../../../config/utils';
+import { USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
@@ -19,31 +17,48 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
 	const [feedbackData, setFeedbackData] = useState([]);
 	const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
+	const [attentionCount, setAttentionCount] = useState<Number>(0);
 
 	useEffect(() => {
-		if (directReportResult && directReportResult.length) {
+		if (directReportResult && directReportResult.length > 1) {
 			let cloneReports = JSON.parse(JSON.stringify(directReportResult));
 			// removed first item as it is not required for this page
 			let removeFirstItem = cloneReports.slice(1, cloneReports.length);
-			setCopyOriginalData(removeFirstItem);
+			let sortData = removeFirstItem.sort(
+				(a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName)
+			);
+			let getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
+			setAttentionCount(getAttentionData.length);
+
+			setCopyOriginalData(sortData);
 			let flags: any = {};
-			let newPlaces = removeFirstItem.filter((item: any) => {
+			let newPlaces = sortData.filter((item: any) => {
 				if (flags[item?.organizationName]) {
 					return false;
 				}
 				flags[item?.organizationName] = true;
 				return true;
 			});
-			setOrganizations(removeFirstItem);
+			setOrganizations(sortData);
 			setfilters(newPlaces);
 		}
 	}, [directReportResult]);
 
+	/**
+	 * fetch Directs Reports one time
+	 */
 	useEffect(() => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
 		fetchDirectsReportsMap(data);
 	}, []);
 
+	/**
+	 * Method for handling filters click
+	 * @param item Object
+	 * @param orgId Number
+	 * @param type String
+	 * @returns
+	 */
 	const handleFilterClick = (item: any, orgId?: string, type?: string) => {
 		if (type === 'all') {
 			let filterdata = [...filters];
@@ -67,16 +82,36 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setOrganizations(filteredCardsData);
 	};
 
-	// const handleAll = () => {
-	// 	let filterdata = [...filters];
-	// 	filterdata.map((item: any) => (item.isActive = false));
-	// 	setOrganizations(copyOriginalData);
-	// 	setfilters(filterdata);
-
-	// };
-
 	const handleGiveFeedBack = () => {
 		setShowDrawer(!showDrawer);
+	};
+
+	/**
+	 * set attention number to user when user click on close button
+	 */
+	const handleAttentionMsg = () => {
+		setAttentionCount(0);
+	};
+
+	/**
+	 * Method to redirect user to people view when click on card
+	 * @param e eventObject
+	 * @param employeeObj Object
+	 */
+	const handleCardClick = async (e: any, employeeObj: any) => {
+		e.stopPropagation();
+		e.preventDefault();
+		const data = 'empId=' + employeeObj.employeeId;
+		const resp = await props.getUserById(data);
+		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+			if (resp.data.entity) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+				setCurrentUser(resp.data.entity);
+			}
+			// props.updatePrevRoute(props.currentRoute);
+			props.history.push(USER_VIEW);
+			// props.updateRoute(USER_VIEW);
+		}
 	};
 
 	return (
@@ -86,49 +121,40 @@ export const DirectReportCard: React.FC<any> = (props) => {
 				{filters && filters.length > 0 && (
 					<>
 						<Box className='teams-filter'>
-							<TabsFilter
-								showAll={allSelected}
-								// handleAll={handleAll}
-								filters={filters}
-								handleFilterClick={handleFilterClick}
-							/>
+							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />
 						</Box>
-						<Box className='nudge-message-box'>
-							<Box className='nudge-bar'>
-								<Typography variant='body2'>
-									{`No progress in last 7 days. Take the next few mins to update progress.`}
-								</Typography>
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-							</Box>
 
-							{/* <Box className='nudge-bar'>
-						<Typography variant='body2'>
-						{`0 items need your attention. Take the next few mins to update progress.`}
-						</Typography>
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-					</Box> */}
-						</Box>
+						{attentionCount > 0 && (
+							<Box className='nudge-message-box'>
+								<Box className='nudge-bar'>
+									<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
+									<OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} />
+								</Box>
+							</Box>
+						)}
 					</>
 				)}
 			</Box>
 
 			{/* Cards listing */}
-			<Box className='okr-card-main'>
+			<Box className='okr-card-main okr-directReport'>
 				{organizations &&
 					organizations.length > 0 &&
 					organizations.map((item: any, index: any) => (
 						<OKRTabPanelCard
+							key={index}
 							handleGiveFeedBack={handleGiveFeedBack}
-							// handleAll={handleAll}
+							isFromOkr={true}
 							{...props}
 							data={item}
 							userDetail={userDetail}
 							t={t}
+							handleCardClick={handleCardClick}
 						/>
 					))}
 			</Box>
 
-			{showDrawer && (
+			{/* {showDrawer && (
 				<PersonalFeedbackDrawer
 					{...props}
 					type={'givePersonalFeedback'}
@@ -145,7 +171,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 					showPersonalFeedback={'give'}
 					setFeedbackData={setFeedbackData}
 				/>
-			)}
+			)} */}
 		</Fragment>
 	);
 };
