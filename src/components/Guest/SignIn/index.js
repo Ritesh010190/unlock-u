@@ -50,7 +50,10 @@ export default function Login(props) {
 		return axios({
 			method: 'POST',
 			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
-			headers: {},
+			headers: {
+				'Access-Control-Allow-Origin': '*',
+				'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept',
+			},
 			testData,
 		});
 	};
