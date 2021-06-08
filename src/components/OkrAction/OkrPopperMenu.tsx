@@ -33,6 +33,7 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 import AlertDialog from '../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import PersonalFeedbackDrawer from '../PersonalFeedback/PersonalFeedbackDrawer';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -97,6 +98,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		event.stopPropagation();
 		setAnchorEl(null);
 		setOpenMenu(false);
+		setDrawer({
+			askPersonalFeedback: false,
+			givePersonalFeedback: false,
+			employeeId: 0,
+		});
 	};
 
 	const redirectViewOkr = async (employeeId: Number) => {
@@ -174,6 +180,40 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		});
 	};
 
+	const [drawer, setDrawer] = useState({
+		askPersonalFeedback: false,
+		givePersonalFeedback: false,
+		employeeId: 0,
+	});
+
+	const openDrawer = (e: any, type: any, employeeId: number) => {
+		handleClose(e);
+		switch (type) {
+			case 'askPersonalFeedback':
+				setDrawer({
+					askPersonalFeedback: true,
+					givePersonalFeedback: false,
+					employeeId: employeeId,
+				});
+				break;
+			case 'givePersonalFeedback':
+				setDrawer({
+					askPersonalFeedback: false,
+					givePersonalFeedback: true,
+					employeeId: employeeId,
+				});
+				break;
+			default:
+				setDrawer({
+					askPersonalFeedback: false,
+					givePersonalFeedback: false,
+					employeeId: employeeId,
+				});
+				handleClose(e);
+				break;
+		}
+	};
+
 	return (
 		<Fragment key={props.key}>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -249,6 +289,18 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<NudgeTeamIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('nudgePerson')} />
+											</MenuItem>
+											<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback', okr.employeeId)}>
+												<ListItemIcon>
+													<AskFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('askFeedbackPF')} />
+											</MenuItem>
+											<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback', okr.employeeId)}>
+												<ListItemIcon>
+													<GiveFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('giveFeedbackPF')} />
 											</MenuItem>
 										</Fragment>
 									)}
@@ -335,8 +387,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														key={'req-feedback-okr2'}
 														onClick={() => {
 															setAnchorEl(null);
-															{
-																handleKRClick && handleKRClick(kr, okr);
+															if (handleKRClick) {
+																handleKRClick(kr, okr);
 															}
 															setOpenMenu(false);
 														}}
@@ -611,6 +663,33 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				/>
 			)}
 
+			{drawer.askPersonalFeedback && (
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'askPersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.askPersonalFeedback}
+					loggedInUser={false}
+					currentUser={{ employeeId: drawer.employeeId }}
+					showPersonalFeedback={false}
+					setFeedbackData={() => {}}
+				/>
+			)}
+			{drawer.givePersonalFeedback && (
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'givePersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.givePersonalFeedback}
+					loggedInUser={false}
+					currentUser={{ employeeId: drawer.employeeId }}
+					feedbackData={false}
+					showPersonalFeedback={false}
+					setFeedbackData={() => {}}
+				/>
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}
