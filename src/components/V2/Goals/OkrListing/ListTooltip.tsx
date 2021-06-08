@@ -65,6 +65,17 @@ export const ListTooltip: React.FC<any> = (props) => {
 				<Fragment>
 					<Typography variant='h4' className='withoutTooltip' ref={divRef}>
 						<Fragment>
+							{objName.length > 92 ? (
+								<Tooltip title={objName} arrow>
+									<Typography variant='h4' className='cardTitle'>
+										{objName.substring(0, 92)}...
+									</Typography>
+								</Tooltip>
+							) : (
+								<Typography variant='h4' className='cardTitle'>
+									{objName}
+								</Typography>
+							)}
 							{objName}
 							{description && (
 								<Tooltip title={'Description'} arrow>
