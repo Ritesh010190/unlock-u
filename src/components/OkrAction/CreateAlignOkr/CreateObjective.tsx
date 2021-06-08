@@ -744,24 +744,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 				autoSaveData={autoSaveData}
 				isAutoSaving={isAutoSaving}
 			/>
-			{openDrawer && (
-				<GoalAttributes
-					durationCycleDetail={durationCycleDetail}
-					currentCycleEndDate={currentCycleEndDate}
-					open={openDrawer}
-					handleDrawerClose={handleDrawerClose}
-					objectiveDetail={objectiveDetail}
-					t={t}
-					{...props}
-					isGoalAttributeUpdated={isGoalAttributeUpdated}
-					goalAttrDateError={goalAttrDateError}
-					setIsSaveDisabled={setIsSaveDisabled}
-					setGoalsAttribute={setGoalsAttribute}
-					goalsAttribute={goalsAttribute}
-					setGaolAttrDateError={setGaolAttrDateError}
-					loader={loader}
-				/>
-			)}
+			{/* {openDrawer && ( */}
+			<GoalAttributes
+				durationCycleDetail={durationCycleDetail}
+				currentCycleEndDate={currentCycleEndDate}
+				open={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				objectiveDetail={objectiveDetail}
+				t={t}
+				{...props}
+				isGoalAttributeUpdated={isGoalAttributeUpdated}
+				goalAttrDateError={goalAttrDateError}
+				setIsSaveDisabled={setIsSaveDisabled}
+				setGoalsAttribute={setGoalsAttribute}
+				goalsAttribute={goalsAttribute}
+				setGaolAttrDateError={setGaolAttrDateError}
+				loader={loader}
+			/>
+			{/* )} */}
 			{showKr && (
 				<CreateKeyResult
 					currentCycleEndDate={currentCycleEndDate}
