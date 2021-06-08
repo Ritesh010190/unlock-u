@@ -638,7 +638,8 @@
 			height: auto;
 			padding-top:0px!important;
 			.user-progress-text{
-				height: auto;
+				height: auto;				
+				margin-top:-0.25em;
 			}
 			.tabpanel-okr-counts{
                margin-top:-0.25em;
@@ -652,6 +653,7 @@
 		min-width: 25.25em!important;
 		.okr-tabpanel-card-top{
            padding:0.6875em 1.25em;
+		   min-height:4.125em;
 		   .user-info-details{
 			   align-items: center;
 			   .MuiAvatar-root{

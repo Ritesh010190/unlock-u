@@ -1347,8 +1347,6 @@
 	}
 }
 .alignment-teams-card{
-	max-width: 31.25em;
-	min-width: 31.25em;	
 	.MuiIconButton-root{		
 		&.connect-icon {
 			&.connect-icon-first.connect-icon-arrow{
@@ -1409,45 +1407,7 @@
 			}
 		}
 	}
-	&.alignment-teams-ultracompact-card{
-		min-height: 4.125em;
-		min-width: 25.25em;
-		max-width: 25.25em;
-		.MuiIconButton-root{
-			&.connect-icon{
-				top:0.5em;
-			}
-		}
-		.okr-tabpanel-card-top{
-			padding-top: 1.0625em;
-			padding-bottom: 1.0625em;
-			.MuiAvatar-colorDefault{
-				width:30px;
-				height: 30px;
-			}
-			.user-info-details{
-				align-items: center;
-				.MuiAvatar-root{
-					width:30px;
-					height: 30px;
-				}
-			}
-			.okr-tabpanel-card-actions{
-				 @include flex;
-				 align-items: center;
-				 margin: 0;		
-				 .kebab-icon{
-                    margin:0.0625em -0.8125em 0 0.9375em;
-				 }		 
-			}
-			.progressText{
-				.MuiTypography-body1{
-					font-weight: $fontWeightBold;
-					font-size: $textSize3;
-				}
-			} 
-		}
-	}
+	
 }
 .alignment-create-card{
 	padding-left:4%;
@@ -1506,6 +1466,13 @@
 		}
 		.user-count-txt{
 			margin-right: 0.875em;
+		}
+		&.okr-tabpanel-compact-card{
+            .okr-tabpanel-card-bottom{
+				.user-progress-text{
+					margin-top:0px;
+				}
+			}
 		}
 	}
 	
