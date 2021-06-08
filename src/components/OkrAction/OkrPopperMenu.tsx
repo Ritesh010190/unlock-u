@@ -116,6 +116,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	};
 
 	const redirectViewOkr = async (employeeId: Number) => {
+		props.resetOkr();
 		const data = 'empId=' + employeeId;
 		const resp = await props.getUserById(data);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
@@ -123,7 +124,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 				setCurrentUser(resp.data.entity);
 			}
-			props.updatePrevRoute(props.currentRoute);
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
@@ -276,7 +276,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													event.preventDefault();
 													event.stopPropagation();
 													setLocalStorageItem('currentUser', JSON.stringify(okr));
-													props.updatePrevRoute(props.currentRoute);
+
 													props.history.push(PEOPLEMAPS);
 													props.updateRoute(PEOPLEMAPS);
 												}}
