@@ -9,14 +9,15 @@ import { getUserName } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, t } = props;
+	const { data, t, handleCardClick, isFromOkr } = props;
 	const directData = data.data ? data.data : data;
 	const [feedbackType, setFeedbackType] = useState(1);
 
 	return (
 		<Fragment>
-			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1000 } : {})}>
+			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
+					onClick={(e) => isFromOkr && handleCardClick(e, directData)}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
 							? 'okr-tabpanel-compact-card'
@@ -80,7 +81,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								okr={directData}
 								directReports={true}
 								t={t}
-								poperPlacement={'bottom-start'}
+								poperPlacement={'bottom-end'}
 								poperContainer={false}
 								showGiveFeedback={feedbackType}
 							/>

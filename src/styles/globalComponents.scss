@@ -402,6 +402,16 @@
 	grid-template-columns: repeat(3, 1fr);
 	grid-column-gap: 1.25em;
 	display: grid;
+	&.okr-directReport {
+		.okr-tabpanel-card {
+			cursor: pointer;
+			// @include transition-value(1s);
+			transition: all 1s ease !important;
+			&:hover {
+				@include box-shadow(0px 10px 30px $color3Light5);
+			}
+		}
+	}
 }
 .okr-tabpanel-card {
 	margin-top: 1.375em;
@@ -569,7 +579,7 @@
 			margin-right: 0.2em;
 			width: 1em;
 		}
-		.MuiTypography-body2{
+		.MuiTypography-body2 {
 			font-size: $textSize3;
 		}
 	}
@@ -587,7 +597,6 @@
 				.MuiTypography-body2 {
 					padding: 0.2em 0.45em;
 					font-weight: $fontWeightBold;
-					
 				}
 				&.recruitment-tag {
 					background: #fce1ce;
@@ -617,35 +626,35 @@
 			}
 		}
 	}
-	&.okr-tabpanel-compact-card{
+	&.okr-tabpanel-compact-card {
 		min-height: 7.375em;
 		justify-content: flex-start;
-		.okr-tabpanel-card-top{
+		.okr-tabpanel-card-top {
 			padding-bottom: 0px;
 			.user-info-text {
-				.contribution-text{
+				.contribution-text {
 					padding-bottom: 0px;
 				}
 			}
-			.okr-tabpanel-card-actions{
-				.progressChart{
-					margin-top:0px;
+			.okr-tabpanel-card-actions {
+				.progressChart {
+					margin-top: 0px;
 					padding-top: 0.8125em;
 				}
 			}
 		}
-		.okr-tabpanel-card-bottom{
+		.okr-tabpanel-card-bottom {
 			height: auto;
-			padding-top:0px!important;
-			.user-progress-text{
-				height: auto;				
+			padding-top: 0px !important;
+			.user-progress-text {
+				height: auto;						
 				margin-top:-0.25em;
 			}
-			.tabpanel-okr-counts{
-               margin-top:-0.25em;
-			   padding-top: 0px;
+			.tabpanel-okr-counts {
+				margin-top: -0.25em;
+				padding-top: 0px;
 			}
-	    }
+		}
 	}
 	&.okr-tabpanel-ultracompact-card{
 		min-height: 4.125em;
@@ -793,8 +802,8 @@
 			width: 30px;
 			height: 30px;
 			@include border-radius(30px);
-			svg{
-				max-width:1.07em ;
+			svg {
+				max-width: 1.07em;
 			}
 		}
 	}

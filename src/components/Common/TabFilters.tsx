@@ -51,7 +51,7 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 					handleClick={() => handleFilterClick({}, {}, 'all')}
 				/>
 				{filters.map((item: any, index: number) => (
-					<Fragment>
+					<Fragment key={index}>
 						{index < 2 && (
 							<OKRButton
 								key={index}

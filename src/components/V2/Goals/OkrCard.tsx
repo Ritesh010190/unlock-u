@@ -18,7 +18,7 @@ import {
 import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
-import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { DownFilledArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
@@ -92,7 +92,6 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const getTeamDetails = () => {
 		props.showLoader(true);
-		localStorage.removeItem('teamId');
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 			.then((response: any) => {
 				if (
@@ -236,6 +235,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		} else if (menuName === 'nudgeTeam') {
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 			setModalProps({
 				open: true,
 				type: 'nudgeTeam',
@@ -365,7 +365,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	}}
 																	src={team?.teamLogo}
 																>
-																	{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
+																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 																</Avatar>
 															</ListItemAvatar>
 															<ListItemText
@@ -491,6 +491,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											</Typography>
 										) : team?.keyCount && team?.keyCount > 0 && team?.teamScore > 0 ? (
 											<Typography variant='body2' className='progress-started'>
+												<ProgressUpArrow />
 												{`${team?.teamScore || 0}% Progress in last 7 Days`}
 											</Typography>
 										) : (
