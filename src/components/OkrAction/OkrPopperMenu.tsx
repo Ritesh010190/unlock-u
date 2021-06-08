@@ -583,7 +583,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
-			{feedback.open && (
+			<>
+				{/* {feedback.open && ( */}
 				<Feedback
 					feedbackOld={true}
 					openFeedbackType={feedback.reqType}
@@ -595,21 +596,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					alignmentMap={alignmentMap}
 					{...{ ...props, type: feedback.goalType }}
 				/>
-			)}
+				{/* )} */}
 
-			{keyRes && (
-				<KeyResultAttributes
-					open={keyRes}
-					keyData={keyData}
-					handleDrawerClose={handleDrawerClose}
-					isKRAttributeUpdated={true}
-					krAttrDateError={krAttrDateError}
-					keyAttribute={keyAttribute}
-					setKRAttrDateError={setKRAttrDateError}
-					goalDetail={goalDetail}
-					{...props}
-				/>
-			)}
+				{keyRes && (
+					<KeyResultAttributes
+						open={keyRes}
+						keyData={keyData}
+						handleDrawerClose={handleDrawerClose}
+						isKRAttributeUpdated={true}
+						krAttrDateError={krAttrDateError}
+						keyAttribute={keyAttribute}
+						setKRAttrDateError={setKRAttrDateError}
+						goalDetail={goalDetail}
+						{...props}
+					/>
+				)}
+			</>
 
 			{modalProps.open && (
 				<AlertDialog
