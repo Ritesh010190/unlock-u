@@ -65,10 +65,10 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 					<Box className='card-toggle'>
 						<List className='card-key-result'>
 							<ListItem>
-								<Typography variant='body2'>{okr.okrViewKeyResults.length} Key Results</Typography>
+								<Typography variant='body2'>{`${okr.okrViewKeyResults.length || 0} Key Result(s)`}</Typography>
 							</ListItem>
 							<ListItem>
-								<IndividualSmallIcon /> <Typography variant='body2'>{okr.okrViewContributors.length}</Typography>
+								<IndividualSmallIcon /> <Typography variant='body2'>{okr.okrViewContributors.length || 0}</Typography>
 							</ListItem>
 						</List>
 					</Box>
