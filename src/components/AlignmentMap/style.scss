@@ -1353,3 +1353,9 @@
 		margin-left: 0.714em;
 	}
 }
+.no-cursor{
+	cursor: text!important;
+	.CircularProgressbar {
+		cursor: default;
+	}
+}
