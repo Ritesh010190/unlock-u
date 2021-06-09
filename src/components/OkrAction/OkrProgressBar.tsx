@@ -871,7 +871,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					{okr?.score || okr?.score === 0 ? (
+					{okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+						<Box>
+							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+						</Box>
+					) : okr?.score || okr?.score === 0 ? (
 						<Box onClick={handleToggle}>
 							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 						</Box>
