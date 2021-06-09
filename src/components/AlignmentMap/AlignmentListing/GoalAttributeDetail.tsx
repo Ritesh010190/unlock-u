@@ -56,6 +56,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
+	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	// const [showChips, setShowChips] = useState<boolean>(false);
 	// const [apiCalled, setApiCalled] = useState<boolean>(false);
 	// const [dataUpdated, setDataUpdated] = useState<boolean>(false);
@@ -298,6 +299,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								treeNodesData={treeNodesData}
 								searchNode={searchNode}
 								setTreeNodesData={setTreeNodesData}
+								open={showTeamsOkr}
+								setOpen={setShowTeamsOkr}
+								editEnabled={false}
 							></TeamsOkr>
 						)}
 					</Box>
