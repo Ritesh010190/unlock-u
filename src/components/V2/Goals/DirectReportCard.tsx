@@ -5,7 +5,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import TabsFilter from '../../Common/TabFilters';
 import { CancelIcon } from '../../../config/svg/Action';
 import { getUserDetails } from '../../../config/utils';
-import { USER_VIEW } from '../../../config/app-url';
+import { HOME, USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const DirectReportCard: React.FC<any> = (props) => {
@@ -77,6 +77,8 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			}
 		});
 
+		let getAttentionData = filteredCardsData.filter((item: any) => item.progress === 1 || item.progress === 2);
+		setAttentionCount(getAttentionData.length);
 		setfilters(filterdata);
 		setAllSelected(false);
 		setOrganizations(filteredCardsData);
@@ -144,6 +146,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 						<OKRTabPanelCard
 							key={index}
 							handleGiveFeedBack={handleGiveFeedBack}
+							panelUsed={HOME}
 							isFromOkr={true}
 							{...props}
 							data={item}

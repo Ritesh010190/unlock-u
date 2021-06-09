@@ -2,9 +2,9 @@ import React, { Fragment } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
 import { getFullName, getUserName } from '../../../config/utils';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
-import { HOME } from '../../../config/app-url';
+import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -14,9 +14,13 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
+		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 		if (props.prevRoute) {
 			props.history.push(props.prevRoute);
 			props.updateRoute(props.prevRoute);
+		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+			props.history.push(ALIGNMENTMAPS);
+			props.updateRoute(ALIGNMENTMAPS);
 		} else {
 			props.history.push(HOME);
 			props.updateRoute(HOME);
