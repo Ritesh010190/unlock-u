@@ -88,6 +88,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
+			props.resetFeedback();
+			setFeedback({ type: 0, open: false });
 			handleClose('');
 		}
 	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
@@ -109,7 +111,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 		setAnchorEl(null);
 		setOpenMenu(false);
-		setFeedback({ type: 0, open: false });
 		setDrawer({
 			askPersonalFeedback: false,
 			givePersonalFeedback: false,
