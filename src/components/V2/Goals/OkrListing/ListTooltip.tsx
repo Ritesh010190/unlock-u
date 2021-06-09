@@ -41,25 +41,25 @@ export const ListTooltip: React.FC<any> = (props) => {
 		<Fragment>
 			{alignmentMapDescription ? (
 				<Fragment>
-					{objName.length > 92 ? (
+					{objName.length > props.characterCount ? (
 						<Tooltip arrow title={objName}>
-							<Typography variant='h4' className='cardTitle' ref={divRef}>
-								{objName.substring(0, 92)}...
-								<Tooltip title={'Description'} arrow>
-									<span className='description-arrow' onClick={handleClick}>
-										D
-									</span>
-								</Tooltip>
+							<Typography variant='h4' className={props.titleClassName} ref={divRef}>
+								{objName.substring(0, props.characterCount)}...
+								{description && (
+									<Tooltip title={'Description'} arrow>
+										<span className='description-arrow' onClick={handleClick}></span>
+									</Tooltip>
+								)}
 							</Typography>
 						</Tooltip>
 					) : (
-						<Typography variant='h4' className='cardTitle' ref={divRef}>
+						<Typography variant='h4' className={props.titleClassName} ref={divRef}>
 							{objName}
-							<Tooltip title={'Description'} arrow>
-								<span className='description-arrow' onClick={handleClick}>
-									D
-								</span>
-							</Tooltip>
+							{description && (
+								<Tooltip title={'Description'} arrow>
+									<span className='description-arrow' onClick={handleClick}></span>
+								</Tooltip>
+							)}
 						</Typography>
 					)}
 					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>

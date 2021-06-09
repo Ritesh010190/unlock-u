@@ -5,6 +5,7 @@ import OKRFlag from '../../../images/okrFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
 
 export interface CompactObjectveCardProps {}
 
@@ -32,17 +33,13 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<img src={OKRFlag} alt='Okr flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 70 ? (
-									<Tooltip arrow title={okr?.name}>
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 70)}...
-										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
+								<ListTooltip
+									objName={okr?.name || ''}
+									description={okr?.objectiveDescription || ''}
+									alignmentMapDescription={true}
+									characterCount={70}
+									titleClassName={'cardTitle'}
+								/>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
