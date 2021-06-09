@@ -83,7 +83,7 @@ export default class DirectReportsMap extends SampleBase {
 			);
 		} else {
 			let copy = JSON.parse(JSON.stringify(directReportResult));
-			if (organisationFilterData.length && directReportResult.length) {
+			if (organisationFilterData && organisationFilterData.length && directReportResult.length) {
 				copy = copy.filter(
 					(item) =>
 						item.employeeId === this.props.userDetail.employeeId ||
