@@ -28,7 +28,7 @@ import {
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 import AlertDialog from '../Common/Dialog';
@@ -115,7 +115,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		});
 	};
 
-	const redirectViewOkr = async (employeeId: Number) => {
+	const redirectViewOkr = async (employeeId: Number, tabName: string) => {
 		props.resetOkr();
 		const data = 'empId=' + employeeId;
 		const resp = await props.getUserById(data);
@@ -124,6 +124,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 				setCurrentUser(resp.data.entity);
 			}
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: ALIGNMENTMAPS,
+					tabToOpen: tabName,
+				})
+			);
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
@@ -245,7 +252,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											onClick={() => {
 												setAnchorEl(null);
 												setOpenMenu(false);
-												redirectViewOkr(okr.employeeId);
+												redirectViewOkr(okr.employeeId, 'peopleView');
 											}}
 										>
 											<ListItemIcon>
@@ -261,7 +268,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
-													redirectViewOkr(okr.employeeId);
+													redirectViewOkr(okr.employeeId, 'directReport');
 												}}
 											>
 												<ListItemIcon>
@@ -277,6 +284,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													event.stopPropagation();
 													setLocalStorageItem('currentUser', JSON.stringify(okr));
 
+													setLocalStorageItem(
+														'backUrl',
+														JSON.stringify({
+															url: ALIGNMENTMAPS,
+															tabToOpen: 'directReport',
+														})
+													);
 													props.history.push(PEOPLEMAPS);
 													props.updateRoute(PEOPLEMAPS);
 												}}
@@ -646,19 +660,19 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				)}
 			</Popper>
 			<>
-				{/* {feedback.open && ( */}
-				<Feedback
-					feedbackOld={true}
-					openFeedbackType={feedback.reqType}
-					objective={feedback.okr}
-					objId={feedback.goalId}
-					setFeedback={setFeedback}
-					userDetail={userDetail}
-					currentUser={currentUser}
-					alignmentMap={alignmentMap}
-					{...{ ...props, type: feedback.goalType }}
-				/>
-				{/* )} */}
+				{feedback.open && (
+					<Feedback
+						feedbackOld={true}
+						openFeedbackType={feedback.reqType}
+						objective={feedback.okr}
+						objId={feedback.goalId}
+						setFeedback={setFeedback}
+						userDetail={userDetail}
+						currentUser={currentUser}
+						alignmentMap={alignmentMap}
+						{...{ ...props, type: feedback.goalType }}
+					/>
+				)}
 
 				{keyRes && (
 					<KeyResultAttributes
