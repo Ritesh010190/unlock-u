@@ -293,6 +293,7 @@ export default function AskFeedback(props) {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
+								{console.log('Give Feedback', objective)}
 								{/* This is for Dashboard Listing */}
 								{objective.assignmentTypeId && objective.assignmentTypeId !== 1
 									? objectiveName
@@ -300,6 +301,9 @@ export default function AskFeedback(props) {
 
 								{/* This is for Alignment map */}
 								{objective.objectiveType ? objective.name : ''}
+
+								{/* This is for redirection */}
+								{!objective.objectiveType && !objective.assignmentTypeId && objective.objectiveName}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>
