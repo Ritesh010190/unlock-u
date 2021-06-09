@@ -130,7 +130,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			setLocalStorageItem(
 				'backUrl',
 				JSON.stringify({
-					url: ALIGNMENTMAPS,
+					url: props.panelUsed || ALIGNMENTMAPS,
 					tabToOpen: tabName,
 				})
 			);
@@ -290,7 +290,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													setLocalStorageItem(
 														'backUrl',
 														JSON.stringify({
-															url: ALIGNMENTMAPS,
+															url: props.panelUsed,
 															tabToOpen: 'directReport',
 														})
 													);

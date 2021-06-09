@@ -16,6 +16,7 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
+import { ALIGNMENTMAPS } from '../../../config/app-url';
 
 let diagramInstance;
 let template;
@@ -55,7 +56,15 @@ export default class DirectReportsMap extends SampleBase {
 			return <PeopleRootNode {...this.props} data={data} userDetail={this.props.userDetail} />;
 		}
 
-		return <OKRTabPanelCard {...this.props} data={data} userDetail={this.props.userDetail} t={this.props.t} />;
+		return (
+			<OKRTabPanelCard
+				{...this.props}
+				panelUsed={ALIGNMENTMAPS}
+				data={data}
+				userDetail={this.props.userDetail}
+				t={this.props.t}
+			/>
+		);
 	};
 
 	render() {

@@ -99,7 +99,9 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								)}
 								<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
 							</Box>
-							{open ? <OKRTabPanelCard {...props} data={currentUser} userDetail={props.userDetail} /> : null}
+							{open ? (
+								<OKRTabPanelCard {...props} data={currentUser} panelUsed={''} userDetail={props.userDetail} />
+							) : null}
 						</Box>
 					</ClickAwayListener>
 				</>
