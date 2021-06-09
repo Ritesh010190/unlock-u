@@ -60,6 +60,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		openSettingsDrawer,
 		giveFeedbackStatus,
 		askFeedbackStatus,
+		feedbackOneOnOneStatus,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const year = getLocalStorageItem('currentYear') || null;
@@ -86,10 +87,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
 			handleClose('');
 		}
-	}, [giveFeedbackStatus, askFeedbackStatus]);
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -108,6 +109,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 		setAnchorEl(null);
 		setOpenMenu(false);
+		setFeedback({ type: 0, open: false });
 		setDrawer({
 			askPersonalFeedback: false,
 			givePersonalFeedback: false,
