@@ -28,7 +28,7 @@ import {
 	ViewFeedback,
 } from '../../config/svg/PersonalFeedbackSvg';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
 import AlertDialog from '../Common/Dialog';
@@ -60,6 +60,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		openSettingsDrawer,
 		giveFeedbackStatus,
 		askFeedbackStatus,
+		feedbackOneOnOneStatus,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const year = getLocalStorageItem('currentYear') || null;
@@ -86,10 +87,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
 			handleClose('');
 		}
-	}, [giveFeedbackStatus, askFeedbackStatus]);
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -108,6 +109,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 		setAnchorEl(null);
 		setOpenMenu(false);
+		setFeedback({ type: 0, open: false });
 		setDrawer({
 			askPersonalFeedback: false,
 			givePersonalFeedback: false,
@@ -115,7 +117,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		});
 	};
 
-	const redirectViewOkr = async (employeeId: Number) => {
+	const redirectViewOkr = async (employeeId: Number, tabName: string) => {
+		props.resetOkr();
 		const data = 'empId=' + employeeId;
 		const resp = await props.getUserById(data);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
@@ -123,7 +126,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 				setCurrentUser(resp.data.entity);
 			}
-			props.updatePrevRoute(props.currentRoute);
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: ALIGNMENTMAPS,
+					tabToOpen: tabName,
+				})
+			);
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
@@ -245,7 +254,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											onClick={() => {
 												setAnchorEl(null);
 												setOpenMenu(false);
-												redirectViewOkr(okr.employeeId);
+												redirectViewOkr(okr.employeeId, 'peopleView');
 											}}
 										>
 											<ListItemIcon>
@@ -261,7 +270,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
-													redirectViewOkr(okr.employeeId);
+													redirectViewOkr(okr.employeeId, 'directReport');
 												}}
 											>
 												<ListItemIcon>
@@ -276,7 +285,14 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													event.preventDefault();
 													event.stopPropagation();
 													setLocalStorageItem('currentUser', JSON.stringify(okr));
-													props.updatePrevRoute(props.currentRoute);
+
+													setLocalStorageItem(
+														'backUrl',
+														JSON.stringify({
+															url: ALIGNMENTMAPS,
+															tabToOpen: 'directReport',
+														})
+													);
 													props.history.push(PEOPLEMAPS);
 													props.updateRoute(PEOPLEMAPS);
 												}}
@@ -645,33 +661,35 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
-			{feedback.open && (
-				<Feedback
-					feedbackOld={true}
-					openFeedbackType={feedback.reqType}
-					objective={feedback.okr}
-					objId={feedback.goalId}
-					setFeedback={setFeedback}
-					userDetail={userDetail}
-					currentUser={currentUser}
-					alignmentMap={alignmentMap}
-					{...{ ...props, type: feedback.goalType }}
-				/>
-			)}
+			<>
+				{feedback.open && (
+					<Feedback
+						feedbackOld={true}
+						openFeedbackType={feedback.reqType}
+						objective={feedback.okr}
+						objId={feedback.goalId}
+						setFeedback={setFeedback}
+						userDetail={userDetail}
+						currentUser={currentUser}
+						alignmentMap={alignmentMap}
+						{...{ ...props, type: feedback.goalType }}
+					/>
+				)}
 
-			{keyRes && (
-				<KeyResultAttributes
-					open={keyRes}
-					keyData={keyData}
-					handleDrawerClose={handleDrawerClose}
-					isKRAttributeUpdated={true}
-					krAttrDateError={krAttrDateError}
-					keyAttribute={keyAttribute}
-					setKRAttrDateError={setKRAttrDateError}
-					goalDetail={goalDetail}
-					{...props}
-				/>
-			)}
+				{keyRes && (
+					<KeyResultAttributes
+						open={keyRes}
+						keyData={keyData}
+						handleDrawerClose={handleDrawerClose}
+						isKRAttributeUpdated={true}
+						krAttrDateError={krAttrDateError}
+						keyAttribute={keyAttribute}
+						setKRAttrDateError={setKRAttrDateError}
+						goalDetail={goalDetail}
+						{...props}
+					/>
+				)}
+			</>
 
 			{drawer.askPersonalFeedback && (
 				<PersonalFeedbackDrawer
