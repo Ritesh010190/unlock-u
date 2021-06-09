@@ -870,9 +870,12 @@
 				}
 			}
 		}
-		.card-key-result{
-			margin-top: -1.3125em;
+		.card-toggle{			
+			.card-key-result,.action-message-wrap{
+				margin-top: -1.3125em;
+			}
 		}
+		
 		.cardHeader {
 			.cardHeader-col1 {
 				.cardFlag{
