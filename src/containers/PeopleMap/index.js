@@ -81,6 +81,8 @@ const mapStateToProps = (state) => {
 
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
 		organisationFilterData: state.alignReducer.organisationFilterData,
+
+		peopleAlignmentMap: true,
 	};
 };
 

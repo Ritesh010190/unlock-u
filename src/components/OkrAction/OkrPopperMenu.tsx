@@ -281,12 +281,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</MenuItem>
 											<MenuItem
 												onClick={(event: any) => {
-													setAnchorEl(null);
-													setOpenMenu(false);
 													event.preventDefault();
 													event.stopPropagation();
-													setLocalStorageItem('currentUser', JSON.stringify(okr));
-
+													setAnchorEl(null);
+													setOpenMenu(false);
 													setLocalStorageItem(
 														'backUrl',
 														JSON.stringify({
@@ -294,6 +292,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															tabToOpen: 'directReport',
 														})
 													);
+													setLocalStorageItem('currentUser', JSON.stringify(okr));
+
 													props.history.push(PEOPLEMAPS);
 													props.updateRoute(PEOPLEMAPS);
 												}}

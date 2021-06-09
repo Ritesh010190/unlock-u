@@ -29,7 +29,7 @@ import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective'
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { ALIGNMENTMAPS } from '../../../config/app-url';
+import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -188,6 +188,22 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setTabValue(newValue);
 		setIsTabChanged(true);
 		removeLocalStorageItem('currentUser');
+	};
+
+	const goBack = () => {
+		removeLocalStorageItem('currentUser');
+		props.resetOkr();
+		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+		if (props.prevRoute) {
+			props.history.push(props.prevRoute);
+			props.updateRoute(props.prevRoute);
+		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+			props.history.push(ALIGNMENTMAPS);
+			props.updateRoute(ALIGNMENTMAPS);
+		} else {
+			props.history.push(HOME);
+			props.updateRoute(HOME);
+		}
 	};
 	const scrollListHeader = (e: any) => {
 		let listobjelement = document.getElementById('secondary-tab');
@@ -590,17 +606,19 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	}, []);
 
 	const backUrlNavigation = () => {
-		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
-		if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-			if (backUrl.tabToOpen && backUrl.tabToOpen === 'peopleView') {
-				setTabValue(0);
-				setTabButtonFilter('peopleView');
-				setTabFilter('peoplerelaxed');
-				addAlignmentFilter([]);
-			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
-				setTabValue(2);
+		if (!props.peopleAlignmentMap) {
+			const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+			if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+				if (backUrl.tabToOpen && backUrl.tabToOpen === 'peopleView') {
+					setTabValue(0);
+					setTabButtonFilter('peopleView');
+					setTabFilter('peoplerelaxed');
+					addAlignmentFilter([]);
+				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+					setTabValue(2);
+				}
+				removeLocalStorageItem('backUrl');
 			}
-			removeLocalStorageItem('backUrl');
 		}
 	};
 	return (
@@ -624,7 +642,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Fragment>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link className='back-to-main-link' onClick={(e: any) => handleTabChange(e, 2)}>
+											<Link className='back-to-main-link' onClick={goBack}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>
