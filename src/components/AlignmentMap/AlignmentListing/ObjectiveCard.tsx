@@ -485,9 +485,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<img src={OKRFlag} alt={'Okr flag'} />
 								</Box>
 								<Box className='okr-after-edit'>
-									<Box className='okr-after-edit'>
-										<ListTooltip objName={okr?.name || ''} description={okr?.objectiveDescription || ''} />
-									</Box>
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+									/>
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>

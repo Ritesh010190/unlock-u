@@ -2,7 +2,7 @@ import React, { useRef, Fragment, useState, useEffect } from 'react';
 import { Box, ClickAwayListener, Popper, Tooltip, Typography } from '@material-ui/core';
 
 export const ListTooltip: React.FC<any> = (props) => {
-	const { objName, description } = props;
+	const { objName, description, alignmentMapDescription = false } = props;
 
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const open = Boolean(anchorEl);
@@ -39,57 +39,79 @@ export const ListTooltip: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{allowTooltip ? (
+			{alignmentMapDescription ? (
 				<Fragment>
-					<Tooltip title={objName} arrow>
-						<Typography variant='h4' className='withTooltip' ref={divRef}>
+					{objName.length > 92 ? (
+						<Tooltip arrow title={objName}>
+							<Typography variant='h4' className='cardTitle' ref={divRef}>
+								{objName.substring(0, 92)}...
+								<Tooltip title={'Description'} arrow>
+									<span className='description-arrow' onClick={handleClick}>
+										D
+									</span>
+								</Tooltip>
+							</Typography>
+						</Tooltip>
+					) : (
+						<Typography variant='h4' className='cardTitle' ref={divRef}>
 							{objName}
-						</Typography>
-					</Tooltip>
-					{description && (
-						<Fragment>
 							<Tooltip title={'Description'} arrow>
-								<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
-									arrow
+								<span className='description-arrow' onClick={handleClick}>
+									D
 								</span>
 							</Tooltip>
-							<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-								<ClickAwayListener onClickAway={handleClose}>
-									<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
-								</ClickAwayListener>
-							</Popper>
-						</Fragment>
+						</Typography>
 					)}
+					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
+						</ClickAwayListener>
+					</Popper>
 				</Fragment>
 			) : (
 				<Fragment>
-					<Typography variant='h4' className='withoutTooltip' ref={divRef}>
+					{allowTooltip ? (
 						<Fragment>
-							{objName.length > 92 ? (
-								<Tooltip title={objName} arrow>
-									<Typography variant='h4' className='cardTitle'>
-										{objName.substring(0, 92)}...
-									</Typography>
-								</Tooltip>
-							) : (
-								<Typography variant='h4' className='cardTitle'>
+							<Tooltip title={objName} arrow>
+								<Typography variant='h4' className='withTooltip' ref={divRef}>
 									{objName}
 								</Typography>
-							)}
-							{objName}
+							</Tooltip>
 							{description && (
-								<Tooltip title={'Description'} arrow>
-									<span ref={divToolRef} className='des-without-tooltip'></span>
-								</Tooltip>
+								<Fragment>
+									<Tooltip title={'Description'} arrow>
+										<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
+											arrow
+										</span>
+									</Tooltip>
+									<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+										<ClickAwayListener onClickAway={handleClose}>
+											<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
+										</ClickAwayListener>
+									</Popper>
+								</Fragment>
 							)}
 						</Fragment>
-					</Typography>
-					{description && (
-						<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-							<ClickAwayListener onClickAway={handleClose}>
-								<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
-							</ClickAwayListener>
-						</Popper>
+					) : (
+						<Fragment>
+							<Typography variant='h4' className='withoutTooltip' ref={divRef}>
+								<Fragment>
+									{objName}
+									{description && (
+										<Tooltip title={'Description'} arrow>
+											<span ref={divToolRef} className='des-without-tooltip'></span>
+										</Tooltip>
+									)}
+								</Fragment>
+							</Typography>
+							{description && (
+								<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+									<ClickAwayListener onClickAway={handleClose}>
+										<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
+									</ClickAwayListener>
+								</Popper>
+							)}
+						</Fragment>
 					)}
 				</Fragment>
 			)}
