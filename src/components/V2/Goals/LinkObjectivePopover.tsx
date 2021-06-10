@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar } from '@material-ui/core';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import {
@@ -9,7 +9,7 @@ import {
 	LinkTeamIcon,
 } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
-import { throttle } from 'lodash';
+import _ from 'lodash';
 import { Enums } from '../../../config/enums';
 
 export const LinkObjectivePopover: React.FC<any> = (props) => {
@@ -49,7 +49,6 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
 			setIsLinkObjectiveInitiated(true);
 			fetchUserObjectiveList(null);
-			scrollTo();
 		}
 	}, [linkObjectiveOpen]);
 
@@ -124,8 +123,11 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 			selected: null,
 		});
 	};
-
-	const handleInputThrottled = throttle(_handleSearch, 700);
+	const delayedQuery = useCallback(_.debounce(q => _handleSearch(q), 500), []);
+	const handleInputThrottled = (value: any) => {
+		setsearchValue(value);
+		delayedQuery(value);
+	}
 
 	return (
 		<Box id='objective-link'>
@@ -136,7 +138,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 							<Box className='link_objective_main'>
 								{hideList && initial.selected !== null ? (
 									<Fragment>
-										<Box className='search-result'>
+										<Box className='search-result selected-user-link'>
 											<Box className='search-user-img'>
 												{initial.selected.imagePath ? (
 													<Avatar src={initial.selected.imagePath} />
@@ -192,7 +194,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 										</div>
 									</Box>
 								)}
-								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`}>
+								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users` } id='custom-scroll'>
 									{initial.options.map((option: any) => {
 										return (
 											<Fragment>

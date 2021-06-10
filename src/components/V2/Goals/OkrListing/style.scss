@@ -2221,9 +2221,6 @@ p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography
 .MuiTreeItem-root.Mui-selected:focus > .MuiTreeItem-content .MuiTreeItem-label {
 	background-color: unset !important;
 }
-.link-objective-label {
-	color: #39a3fa;
-}
 
 // .obj-progress {
 // 	.MuiLinearProgress-root {
@@ -2471,27 +2468,6 @@ span.text-name {
 
 .MuiChip-root.selected-t1.no-width-class {
 	max-width: unset;
-}
-.linking-objective {
-	padding-bottom: 1em;
-	padding-top: 0.5em;
-	cursor: pointer;
-	.link-objective-label{
-		font-size: 16px;
-	}
-	svg {
-		margin-right: 0.2em;
-		vertical-align: middle;
-	}
-	
-}
-.link_objective_desc{
-	font-size: 14px;
-	font-style: italic;
-	font-weight: 500;
-	color: #292929;
-	opacity: 50%;
-	cursor: default;
 }
 
 .okr-card-main {
@@ -2803,6 +2779,8 @@ span.text-name {
 			background-color: #fff;
 			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 			border-radius: 6px;
+			max-height:306px;
+			overflow:auto;
 			.search-result:hover {
 				background-color:#EFEFEF;
 			}
@@ -2810,10 +2788,12 @@ span.text-name {
 		}
 		.linking-objective-content{
 			position: absolute;
-			background-color: #fff;;
-			top: 3.5em;
+			background-color: #fff;
+			min-height: 306px;
+			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 			width: 100%;
 			z-index: -1;
+			top:3.5em;
 			.blur-list{
 				opacity:0.7;
 			}
@@ -2880,33 +2860,6 @@ span.text-name {
 	}
 		
 	}
-	.linking-objective {
-		ul li{
-			cursor: pointer;
-			.objective-chips{
-				font-size:10px;
-				font-weight:700;
-				margin-top: 1em;
-				span{
-					margin-right: 1em;
-					padding: 0.5em 1em 0.5em 1em;
-					border-radius: 3px;
-				}
-				.quarter-chip{
-					background: #E3E5E5;
-					color:#626262;
-				}
-				.performance-chip{
-					background: #FDE1CD;
-					color:#E1630B;
-				}
-				.management-chip{
-					background: #E5EABE;
-					color:#798902;
-				}
-			}
-		}
-	}
 	.link-objective-scroll{
 		margin-bottom:9em;
 	}
@@ -2915,13 +2868,21 @@ span.text-name {
 		cursor: pointer;
 	}
 	.search-user-img {
-		margin: 0.6em 1em;
+		margin: 0.5em 1em 0.4em 1em;
 		display: flex;
 	}
 	.search-user-info {
 		display: flex;
 		flex: 1;
 		align-items: center;
+	}
+	.selected-user-link{
+		border-bottom: 1.4px solid #EFEFEF;
+	}
+	.search-user-close-icon{
+		margin-top: 1.3em;
+        margin-right: 1em;
+
 	}
 	.info-details {
 		display:flex;
@@ -2962,4 +2923,31 @@ span.text-name {
 			}
 		}
 	}
+}
+.link-objective-scroll{
+	margin-bottom:9em;
+}
+.link-objective-label {
+	color:$color1;
+}
+.linking-objective {
+	padding-bottom: 1em;
+	padding-top: 0.5em;
+	cursor: pointer;
+	.link-objective-label{
+		font-size: 16px;
+	}
+	svg {
+		margin-right: 0.2em;
+		vertical-align: middle;
+	}
+	
+}
+.link_objective_desc{
+	font-size: 14px;
+	font-style: italic;
+	font-weight: 500;
+	color: #292929;
+	opacity: 50%;
+	cursor: default;
 }
