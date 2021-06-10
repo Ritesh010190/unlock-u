@@ -36,7 +36,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 					<Box className='decline-img-section'>
 						<AnimatedIcon className='' width='358' type='image/svg+xml' alt='Decline' imagePath={DeclineImage} />
 					</Box>
-					{sourceContributor && (
+					{sourceContributor && sourceContributor?.krAssignerMessage && (
 						<Box className='message-trail'>
 							<Typography className='message-trail-label'>Message</Typography>
 							<List className='message-trail-first-label' component='ul'>
