@@ -42,6 +42,7 @@ import {
 	resetObjective,
 	getLinkOwnerData,
 	updateNudgePerson,
+	getLinkObjectiveData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -190,6 +191,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchDirectsReportsMap,
 			getLinkOwnerData,
 			updateNudgePerson,
+			getLinkObjectiveData,
 		},
 		dispatch
 	);

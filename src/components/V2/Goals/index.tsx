@@ -115,6 +115,8 @@ export const Goals: React.FC<any> = (props) => {
 		ownerLastName: '',
 		ownerImagePath: '',
 		ownerEmployeeCode: '',
+		linkedObjective: null,
+		linkedObjectiveId: 0,
 	};
 
 	useEffect(() => {
