@@ -1803,6 +1803,9 @@
 .okr-tabs {
 	margin-right: 1em;
 	min-height: 60px;
+	.Mui-disabled{
+		opacity:1;
+	}
 	.MuiTab-root {
 		min-width: auto;
 		min-height: 60px;
@@ -2472,10 +2475,23 @@ span.text-name {
 .linking-objective {
 	padding-bottom: 1em;
 	padding-top: 0.5em;
+	cursor: pointer;
+	.link-objective-label{
+		font-size: 16px;
+	}
 	svg {
 		margin-right: 0.2em;
 		vertical-align: middle;
 	}
+	
+}
+.link_objective_desc{
+	font-size: 14px;
+	font-style: italic;
+	font-weight: 500;
+	color: #292929;
+	opacity: 50%;
+	cursor: default;
 }
 
 .okr-card-main {
@@ -2739,5 +2755,211 @@ span.text-name {
 .assignee-data {
 	.keyResultAttributeAvatar {
 		padding-left: 0.6em;
+	}
+}
+
+
+.pos-rel {
+	position: relative;
+}
+.pos-abs {
+	position: absolute;
+}
+.top0{
+	top:0;
+}
+
+.contributor-details-popover.link-objective-popover{
+	margin:0px;
+	padding:0px;
+	min-width:636px;
+	max-height:400px;
+	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+	border-radius: 6px;
+	.link_objective_main{
+		position: relative;
+		.search-link-objective{
+			border-bottom: 2px solid #EFEFEF;
+			.no-border {
+				border: none !important;
+				width:98%;
+				padding:0em;
+				margin:0em;
+				height:54px;
+				.search-icon{
+				height:58px;
+				}
+				input{
+					width:90%;
+					padding-top:10px;
+				}
+				span svg{
+					cursor:pointer;
+				}
+			}
+		}
+		.link-objective-search-users{
+			width: 100%;
+			background-color: #fff;
+			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			border-radius: 6px;
+			.search-result:hover {
+				background-color:#EFEFEF;
+			}
+			
+		}
+		.linking-objective-content{
+			position: absolute;
+			background-color: #fff;;
+			top: 3.5em;
+			width: 100%;
+			z-index: -1;
+			.blur-list{
+				opacity:0.7;
+			}
+		.link-objective-tabs{
+			height:40px;
+			background: rgba(229, 240, 255, .5);
+			border-bottom:1.4px solid #EFEFEF;
+			font-size: 14px;
+			font-weight:400;
+			color:#292929;
+			.okr-tabs .MuiTab-root{
+				min-height:40px;
+			}
+			.okr-tabs .MuiTab-root:last-child{
+				color:#39A3FA;
+			}
+		}
+		.link_objective_data{
+			font-size: 16px;
+			font-weight:500;
+			max-height: 17em;
+			overflow: auto;
+			.no-teams{ img{
+				max-width: 38%;
+				margin-top: 1em;
+				min-width: 38%;
+			}
+			.no-record-message{
+				margin-top:3em;
+			}
+		}
+			ul li{
+				border-bottom:1.4px solid #EFEFEF;
+				padding: 1em 0.8em 1em 1.5em;
+				cursor: pointer;
+				.objective-chips{
+					font-weight:700;
+					margin-top: 0.625em;
+					span{
+						margin-right: 0.518em;
+						padding: 0.3em 0.5em 0.3em 0.5em;
+						border-radius: 3px;
+						font-size:10px;
+					}
+					.quarter-chip{
+						background: #E3E5E5;
+						color:#626262;
+					}
+					.performance-chip{
+						background: #FDE1CD;
+						color:#E1630B;
+					}
+					.management-chip{
+						background: #E5EABE;
+						color:#798902;
+					}
+				}
+			
+			}
+			.objective-ul li:hover,.objective-ul li.active{
+				background: #E5F0FF;
+			}
+		}
+	}
+		
+	}
+	.linking-objective {
+		ul li{
+			cursor: pointer;
+			.objective-chips{
+				font-size:10px;
+				font-weight:700;
+				margin-top: 1em;
+				span{
+					margin-right: 1em;
+					padding: 0.5em 1em 0.5em 1em;
+					border-radius: 3px;
+				}
+				.quarter-chip{
+					background: #E3E5E5;
+					color:#626262;
+				}
+				.performance-chip{
+					background: #FDE1CD;
+					color:#E1630B;
+				}
+				.management-chip{
+					background: #E5EABE;
+					color:#798902;
+				}
+			}
+		}
+	}
+	.link-objective-scroll{
+		margin-bottom:9em;
+	}
+	.search-result {
+		display: flex;
+		cursor: pointer;
+	}
+	.search-user-img {
+		margin: 0.6em 1em;
+		display: flex;
+	}
+	.search-user-info {
+		display: flex;
+		flex: 1;
+		align-items: center;
+	}
+	.info-details {
+		display:flex;
+	}
+	.myself-txt {
+		padding: 0 0.625em;
+		background: #e3e5e5;
+		border-radius: 3px;
+		margin-left: 0.325em;
+		letter-spacing: 0.1px;
+		font-size: 10px;
+		display: inline-block;
+	}
+}
+.linking-objective {
+	ul li{
+		cursor: pointer;
+		.objective-chips{
+			font-size:10px;
+			font-weight:700;
+			margin-top: 1em;
+			span{
+				margin-right: 1em;
+				padding: 0.5em 1em 0.5em 1em;
+				border-radius: 3px;
+			}
+			.quarter-chip{
+				background: #E3E5E5;
+				color:#626262;
+			}
+			.performance-chip{
+				background: #FDE1CD;
+				color:#E1630B;
+			}
+			.management-chip{
+				background: #E5EABE;
+				color:#798902;
+			}
+		}
 	}
 }
