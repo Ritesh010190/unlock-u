@@ -259,22 +259,25 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			: true;
 	};
 
-	useEffect(() => {
+	/* useEffect(() => {
 		setShowKr(false);
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
-
+		
+		console.log('updated goal details', goalDetail, openObjectAttribute, actionType)
 		if (showAttributeDrawer && actionType === 'editGoal') {
-			setGoalsAttribute(okr);
-			setOpenDrawer(true);
-		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
-			setObjectiveDetail(okr);
-			setShowKr(true);
-		}
+			// setGoalsAttribute(okr);
+			// setOpenDrawer(true);
+			setOpenObjectAttribute(true);
+		} 
+		// else if (openObjectAttribute && (actionType === 'editKr' || actionType === 'addNewKr')) {
+		// 	setObjectiveDetail(okr);
+		// 	setShowKr(true);
+		// }
 
 		return () => {
 			setShowKr(false);
 		};
-	}, [goalDetail]);
+	}, [goalDetail]); */
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		setShowKr(false);
@@ -296,18 +299,19 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			} else {
 				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
-						setLoader(true);
+						setKrLoader(true);
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-							setLoader(false);
+							setKrLoader(false);
 							setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
 							// setOpenDrawer(false);
 							setOpenObjectAttribute(false);
 							setGoalsAttribute({});
-							setGoalDetail({});
+							// setGoalDetail({});
+							setdataUpdated({});
 							fetchOkr();
 							props.getAlignmentData();
 						}
@@ -342,7 +346,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
-						setOpenDrawer(false);
+						setOpenObjectAttribute(false);
 						setGoalsAttribute({});
 					}
 				}
@@ -446,10 +450,28 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const openSettingsDrawer = async () => {
-		const okrDtl = await props.getOkrDetail(okr.objectiveId);
-		setGoalsAttribute(okrDtl.data.entity);
+	const openSettingsDrawer = async (okrObj: any) => {
+		let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		let getKR = currentORK[0].myGoalsDetails;
+		let obj = {
+			kr: getKR,
+			okr: currentORK[0],
+			actionType: 'editGoal',
+			goalDetail: {},
+			showAttributeDrawer: true,
+		};
+		getKR[0] = {
+			...getKR[0],
+			contributors: getKR[0].contributors.filter(
+				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+			),
+		};
+		// console.log(getKR, currentORK)
+		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
+		setdataUpdated(obj);
+		// setGoalDetail(obj);
 	};
 
 	const handleCloseModal = async (event: any, type: Number) => {
@@ -507,6 +529,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									poperPlacement={'bottom-start'}
 									poperContainer={false}
 									openSettingsDrawer={openSettingsDrawer}
+									dataUpdated={dataUpdated}
+									setdataUpdated={setdataUpdated}
+									goalDetail={goalDetail}
+									setGoalDetail={setGoalDetail}
 								/>
 								{/* )} */}
 							</Box>
@@ -534,7 +560,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Fragment>
 							)}
 							{okr.employeeId === userDetail.employeeId && (
-								<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 								</Box>
 							)}
@@ -696,6 +722,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						loader={krLoader}
 						goalAttrDateError={goalAttrDateError}
 						setGaolAttrDateError={setGaolAttrDateError}
+						setdataUpdated={setdataUpdated}
+						goalDetail={dataUpdated}
+						setGoalDetail={setdataUpdated}
 					/>
 					{/* )} */}
 				</Box>
