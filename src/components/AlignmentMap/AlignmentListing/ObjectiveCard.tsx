@@ -18,6 +18,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface RelaxedCardProps {}
 
@@ -481,17 +482,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<img src={OKRFlag} alt={'Okr flag'} />
 								</Box>
 								<Box className='okr-after-edit'>
-									{okr?.name.length > 92 ? (
-										<Tooltip title={okr?.name} arrow>
-											<Typography variant='h4' className='cardTitle'>
-												{okr?.name.substring(0, 92)}...
-											</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name}
-										</Typography>
-									)}
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={92}
+										titleClassName={'cardTitle'}
+										currentUser={currentUser}
+									/>
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>
@@ -598,17 +596,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								)}
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
-									{kr?.krName.length > 40 ? (
-										<Tooltip arrow placement='top' title={kr?.krName}>
-											<Typography variant='h4' className='kr-details'>
-												{kr?.krName.substring(0, 40)}...
-											</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='h4' className='kr-details'>
-											{kr?.krName}
-										</Typography>
-									)}
+									<ListTooltip
+										objName={kr?.krName || ''}
+										description={kr?.krDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={40}
+										titleClassName={'kr-details'}
+										currentUser={currentUser}
+									/>
 								</Box>
 								<Box className='kr-item-col2'>
 									<OkrProgressBar

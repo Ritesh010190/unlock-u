@@ -25,7 +25,7 @@ import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
-import { ListTooltip } from './ListTooltip';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const ObjectiveList: React.FC<any> = (props) => {

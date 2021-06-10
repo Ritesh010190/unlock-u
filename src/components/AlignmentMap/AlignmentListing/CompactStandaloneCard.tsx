@@ -6,6 +6,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface CompactStandaloneCardProps {}
 
@@ -53,17 +54,13 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} alt='Kr Flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 70 ? (
-									<Tooltip arrow title={okr?.name}>
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 70)}...
-										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
+								<ListTooltip
+									objName={okr?.name || ''}
+									description={okr?.objectiveDescription || ''}
+									alignmentMapDescription={true}
+									characterCount={76}
+									titleClassName={'cardTitle'}
+								/>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

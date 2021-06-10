@@ -10,6 +10,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;
@@ -56,17 +57,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									<img alt='' src={krFlag} />
 								</Box>
 								<Box className='okr-after-edit'>
-									{okr?.name.length > 92 ? (
-										<Tooltip arrow title={okr?.name}>
-											<Typography variant='h4' className='cardTitle'>
-												{okr?.name.substring(0, 92)}...
-											</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name}
-										</Typography>
-									)}
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={92}
+										titleClassName={'cardTitle'}
+									/>
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>
