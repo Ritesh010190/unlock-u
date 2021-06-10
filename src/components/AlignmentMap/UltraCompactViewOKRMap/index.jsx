@@ -11,7 +11,7 @@ import {
 	LineDistribution,
 	ConnectionPointOrigin,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';

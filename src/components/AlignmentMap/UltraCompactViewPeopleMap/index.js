@@ -10,7 +10,6 @@ import {
 	LineDistribution,
 	ConnectionPointOrigin,
 	DiagramTools,
-	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from '../RelaxedMap/sample-base';

@@ -293,7 +293,6 @@ export default function AskFeedback(props) {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
-								{console.log('Give Feedback', objective)}
 								{/* This is for Dashboard Listing */}
 								{objective.assignmentTypeId && objective.assignmentTypeId !== 1
 									? objectiveName

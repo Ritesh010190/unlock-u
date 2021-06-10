@@ -4,18 +4,15 @@ import { getUserDetails, getCurrentUserDetails, createUUID, formatDate } from '.
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
-import CompactViewPeopleMap from '../CompactViewPeopleMap';
 import { Enums } from '../../../config/enums';
-import TeamMap from '../TeamMap';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
-import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
 import { DirectReportsTabs } from './DirectReportsTabs';
-import { TeamTabs } from './TeamTabs';
+import TeamTabs from './TeamTabs';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -24,8 +21,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		handleDeleteOkr,
 		alignResult,
 		alignStatus,
-		teamResult,
-		teamStatus,
 		peopleResult,
 		peopleStatus,
 		isDashboard,
@@ -33,10 +28,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		okrMasterData,
 		addUpdateObjective,
 		alignmentFilterData,
-		// addAlignmentFilter,
-		// showAddGoal,
-		directReportResult,
-		directReportResultStatus,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
