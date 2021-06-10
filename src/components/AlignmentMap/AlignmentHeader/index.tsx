@@ -23,16 +23,17 @@ import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
-import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList } = props;
+	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<string>('relaxed');
@@ -187,6 +188,22 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setTabValue(newValue);
 		setIsTabChanged(true);
 		removeLocalStorageItem('currentUser');
+	};
+
+	const goBack = () => {
+		removeLocalStorageItem('currentUser');
+		props.resetOkr();
+		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+		if (props.prevRoute) {
+			props.history.push(props.prevRoute);
+			props.updateRoute(props.prevRoute);
+		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+			props.history.push(ALIGNMENTMAPS);
+			props.updateRoute(ALIGNMENTMAPS);
+		} else {
+			props.history.push(HOME);
+			props.updateRoute(HOME);
+		}
 	};
 	const scrollListHeader = (e: any) => {
 		let listobjelement = document.getElementById('secondary-tab');
@@ -432,16 +449,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-	};
 
 	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = props.okrMasterData;
@@ -594,6 +601,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		});
 	};
 
+	useEffect(() => {
+		backUrlNavigation();
+	}, []);
+
+	const backUrlNavigation = () => {
+		if (!props.peopleAlignmentMap) {
+			const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+			if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+				if (backUrl.tabToOpen && backUrl.tabToOpen === 'peopleView') {
+					setTabValue(0);
+					setTabButtonFilter('peopleView');
+					setTabFilter('peoplerelaxed');
+					addAlignmentFilter([]);
+				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+					setTabValue(2);
+				}
+				removeLocalStorageItem('backUrl');
+			}
+		}
+	};
 	return (
 		<Fragment>
 			<Box
@@ -615,7 +642,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Fragment>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link className='back-to-main-link' onClick={(e: any) => handleTabChange(e, 2)}>
+											<Link className='back-to-main-link' onClick={goBack}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>

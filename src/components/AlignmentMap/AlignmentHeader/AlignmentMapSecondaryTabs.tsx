@@ -1,10 +1,8 @@
 import React from 'react';
-import { Avatar, Box, ButtonGroup, ClickAwayListener, Link, List, ListItem, Typography } from '@material-ui/core';
-import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
+import { Avatar, Box, ButtonGroup, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
-import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { getUserName } from '../../../config/utils';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
@@ -101,7 +99,9 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								)}
 								<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
 							</Box>
-							{open ? <OKRTabPanelCard {...props} data={currentUser} userDetail={props.userDetail} /> : null}
+							{open ? (
+								<OKRTabPanelCard {...props} data={currentUser} panelUsed={''} userDetail={props.userDetail} />
+							) : null}
 						</Box>
 					</ClickAwayListener>
 				</>

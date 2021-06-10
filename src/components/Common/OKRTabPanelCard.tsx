@@ -75,16 +75,20 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							)}
-							<OkrPopperMenu
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								{...props}
-								okr={directData}
-								directReports={true}
-								t={t}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-								showGiveFeedback={feedbackType}
-							/>
+
+							{props.panelUsed && (
+								<OkrPopperMenu
+									poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+									{...props}
+									okr={directData}
+									directReports={true}
+									panelUsed={props.panelUsed}
+									t={t}
+									poperPlacement={'bottom-start'}
+									poperContainer={false}
+									showGiveFeedback={feedbackType}
+								/>
+							)}
 						</Box>
 					</Box>
 					{props.tabFilter !== 'ultracompact' ? (
