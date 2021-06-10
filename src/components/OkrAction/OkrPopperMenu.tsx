@@ -370,7 +370,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
-															openSettingsDrawer();
+															openSettingsDrawer(okr);
 														}}
 													>
 														<ListItemIcon>
