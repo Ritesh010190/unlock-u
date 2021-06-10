@@ -22,7 +22,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 			<OKRButton
 				className='settings-btn'
 				icon={<SettingsIcon />}
-				title={`${keyData.type === 2 ? 'Objective Attributes' : 'Key Result Attributes'} `}
+				title={'Attributes'}
 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
