@@ -123,11 +123,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 			selected: null,
 		});
 	};
-	const delayedQuery = useCallback(_.debounce(q => _handleSearch(q), 500), []);
+	const delayedQuery = useCallback(
+		_.debounce((q) => _handleSearch(q), 500),
+		[]
+	);
 	const handleInputThrottled = (value: any) => {
 		setsearchValue(value);
 		delayedQuery(value);
-	}
+	};
 
 	return (
 		<Box id='objective-link'>
@@ -194,7 +197,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 										</div>
 									</Box>
 								)}
-								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users` } id='custom-scroll'>
+								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`} id='custom-scroll'>
 									{initial.options.map((option: any) => {
 										return (
 											<Fragment>
