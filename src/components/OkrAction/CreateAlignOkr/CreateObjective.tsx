@@ -281,7 +281,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
 			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId);
 
-
 		if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
 			isUpdated =
 				goalsAttribute.goalTypeId !== 1 ||

@@ -315,7 +315,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
-					open = {!hideList}
+					open={!hideList}
 					renderMenuItemChildren={(option: any, props: any) => {
 						if (option.length === 0) {
 							return null;

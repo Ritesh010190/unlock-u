@@ -72,11 +72,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [showTeamsUsersOnly, setshowTeamsUsersOnly] = useState<boolean>(false);
 	const [isReset, setIsReset] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>(null);
-	
+
 	const [linkObjectiveOpen, setLinkObjectiveOpen] = useState<boolean>(false);
 	const [linkedObjectiveData, setLinkedObjectiveData] = useState<any[]>([]);
 	const [linkObjectiveLoading, setlinkObjectiveLoading] = useState<boolean>(false);
-	
+
 	const [linkObjectiveUserAnchorEl, setLinkObjectiveUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
@@ -398,14 +398,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 	const fetchUserObjectiveList = async (userData: any) => {
 		setlinkObjectiveLoading(true);
-		const apiRes = await props.getLinkObjectiveData('?searchEmployeeId='+userData.employeeId+'&searchEmployeeCycleId='+userData.cycleId);
-			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-				setLinkedObjectiveData(apiRes.data.entityList);
-			}
+		const apiRes = await props.getLinkObjectiveData(
+			'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + userData.cycleId
+		);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setLinkedObjectiveData(apiRes.data.entityList);
+		}
 		setlinkObjectiveLoading(false);
 		setLinkObjectiveOpen(true);
 		scrollTo();
-	} 
+	};
 	const linkSelected = (selectedLink: any) => {
 		setGoalsAttribute({
 			...goalsAttribute,
@@ -736,63 +738,63 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 						<Box className='link-objective pos-rel'>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
-							<Box className='kr-field-row assigned-btn'>
-								<Box className='link-objective-label' onClick={onHandleLinkObjectiveClick}>
-									<LinkingIcon />
-									{t('linkObjeativeTitle')}
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+								<Box className='kr-field-row assigned-btn'>
+									<Box className='link-objective-label' onClick={onHandleLinkObjectiveClick}>
+										<LinkingIcon />
+										{t('linkObjeativeTitle')}
+									</Box>
+									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
+										<ul className='objective-ul'>
+											<li className={`objective-li `}>
+												<Typography className='objective-label'>
+													{goalsAttribute.linkedObjective.objectiveName}
+												</Typography>
+												<Typography className='objective-chips'>
+													{goalsAttribute.linkedObjective.dueCycle != '' && (
+														<span className='objective-chip quarter-chip'>
+															{' '}
+															{goalsAttribute.linkedObjective.dueCycle}
+														</span>
+													)}
+													{goalsAttribute.linkedObjective.teamName != '' && (
+														<span className='objective-chip performance-chip'>
+															{' '}
+															{goalsAttribute.linkedObjective.teamName}
+														</span>
+													)}
+													{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
+												</Typography>
+											</li>
+										</ul>
+									) : (
+										<FormLabel component='legend' className='link_objective_desc'>
+											{t('linkObjeativeDescription')}
+										</FormLabel>
+									)}
 								</Box>
-								{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
-									<ul className='objective-ul'>
-										<li className={`objective-li `}>
-											<Typography className='objective-label'>
-												{goalsAttribute.linkedObjective.objectiveName}
-											</Typography>
-											<Typography className='objective-chips'>
-												{goalsAttribute.linkedObjective.dueCycle != '' && (
-													<span className='objective-chip quarter-chip'>
-														{' '}
-														{goalsAttribute.linkedObjective.dueCycle}
-													</span>
-												)}
-												{goalsAttribute.linkedObjective.teamName != '' && (
-													<span className='objective-chip performance-chip'>
-														{' '}
-														{goalsAttribute.linkedObjective.teamName}
-													</span>
-												)}
-												{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
-											</Typography>
-										</li>
-									</ul>
-								) : (
-									<FormLabel component='legend' className='link_objective_desc'>
-										{t('linkObjeativeDescription')}
-									</FormLabel>
-								)}
 							</Box>
+							<LinkObjectivePopover
+								{...props}
+								popperAddClassName={'link-objective-popover'}
+								linkObjectiveOpen={linkObjectiveOpen}
+								linkObjectiveData={linkedObjectiveData}
+								setLinkObjectiveOpen={setLinkObjectiveOpen}
+								linkSelected={linkSelected}
+								selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
+								t={t}
+								linkObjectiveLoading={linkObjectiveLoading}
+								linkObjectiveUserOpen={linkObjectiveUserOpen}
+								setLinkObjectiveUserOpen={setLinkObjectiveUserOpen}
+								linkObjectiveUserAnchorEl={linkObjectiveUserAnchorEl}
+								setLinkObjectiveUserAnchorEl={setLinkObjectiveUserAnchorEl}
+								fetchUserObjectiveList={fetchUserObjectiveList}
+								scrollTo={scrollTo}
+								loggedInUserDetail={loggedInUserDetail}
+								isLinkObjectiveInitiated={isLinkObjectiveInitiated}
+								setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
+							></LinkObjectivePopover>
 						</Box>
-						<LinkObjectivePopover
-							{...props}
-							popperAddClassName={'link-objective-popover'}
-							linkObjectiveOpen={linkObjectiveOpen}
-							linkObjectiveData={linkedObjectiveData}
-							setLinkObjectiveOpen={setLinkObjectiveOpen}
-							linkSelected={linkSelected}
-							selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
-							t={t}
-							linkObjectiveLoading={linkObjectiveLoading}
-							linkObjectiveUserOpen={linkObjectiveUserOpen}
-							setLinkObjectiveUserOpen={setLinkObjectiveUserOpen}
-							linkObjectiveUserAnchorEl={linkObjectiveUserAnchorEl}
-							setLinkObjectiveUserAnchorEl={setLinkObjectiveUserAnchorEl}
-							fetchUserObjectiveList={fetchUserObjectiveList}
-							scrollTo={scrollTo}
-							loggedInUserDetail={loggedInUserDetail}
-							isLinkObjectiveInitiated={isLinkObjectiveInitiated}
-							setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
-						></LinkObjectivePopover>
-					</Box>
 					</form>
 					{modalProps && modalProps.open && (
 						<AlertDialog

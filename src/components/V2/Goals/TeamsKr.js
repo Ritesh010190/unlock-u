@@ -458,7 +458,7 @@ export default class TeamsOkr extends Component {
 									}
 								>
 									<ClickAwayListener onClickAway={this.handleClose}>
-										<Box className='contributors contibutor-score teams-data'  id='custom-scroll'>
+										<Box className='contributors contibutor-score teams-data' id='custom-scroll'>
 											<Box className='tree-view-popover contributor-details-popover'>
 												<div className='search-btn'>
 													<div className='search-icon'>

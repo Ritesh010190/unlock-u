@@ -42,7 +42,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 				placeHolderText={searchPlaceHolderText}
 				customClass={customClass ? customClass : ''}
 				hideList={hideList ? hideList : false}
-				setHideList = {setHideList}
+				setHideList={setHideList}
 			/>
 		</OKRPopover>
 	);

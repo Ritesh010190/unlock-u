@@ -40,7 +40,7 @@ import {
 	RESET_OBJECTIVE,
 	GET_LINK_OWNER_DATA,
 	ALIGNMENT_DIRECT_REPORTS_LIST,
-	GET_LINK_OBJECTIVE_DATA
+	GET_LINK_OBJECTIVE_DATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
