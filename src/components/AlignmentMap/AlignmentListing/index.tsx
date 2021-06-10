@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import { useSnackbar } from 'notistack';
 import { DirectReportsTabs } from './DirectReportsTabs';
-import TeamTabs from './TeamTabs';
+import { TeamTabs } from './TeamTabs';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
