@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	FormLabel,
@@ -28,7 +28,6 @@ import { Enums } from '../../../config/enums';
 import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
-// import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import TeamsOkr from '../../V2/Goals/TeamsOkr';
 
@@ -36,7 +35,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
 		okrMasterData,
-		durationCycleDetail,
 		currentCycleEndDate,
 		objectiveDetail,
 		goalAttrDateError,
@@ -58,9 +56,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
-	// const [showChips, setShowChips] = useState<boolean>(false);
-	// const [apiCalled, setApiCalled] = useState<boolean>(false);
-	// const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {

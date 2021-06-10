@@ -7,7 +7,7 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getUserDetails, getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -32,11 +32,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		goalDetailObject,
 		keyDetailObject,
 		setModalProps,
-		modalProps,
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
-		// keyData,
 		listOkrResult,
 	} = props;
 	const okr = data.data;
@@ -50,7 +48,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	});
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
-	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
@@ -569,12 +566,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 								</Box>
 							)}
-							{/*	<Box className='action-message-wrap'>
-							<Box className='action-message'>
-								<InfoIcon />
-								<Typography variant='body2'>Action Required</Typography>
-							</Box>
-	                	</Box>*/}
 						</Box>
 						<Box className='alignedRow'>
 							<Box className='usersAligned'>

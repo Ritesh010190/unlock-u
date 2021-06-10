@@ -7,7 +7,7 @@ import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import AlertDialog from '../../Common/Dialog';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PeopleHeader } from './PeopleHeader';
-import { PersonalFeedbackAction } from './PersonalFeedbackAction';
+import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {

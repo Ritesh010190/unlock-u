@@ -23,7 +23,7 @@ import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
-import { PersonalFeedbackAction } from '../../V2/PageHeader/PersonalFeedbackAction';
+import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';

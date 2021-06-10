@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useRef, useEffect } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Popper,
 	Grow,
@@ -19,11 +19,9 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData } = props;
+	const { listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	// const anchorRef = useRef(null);
-	// const [selectedFilters, setSelectedFilters] = useState<any>({});
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
 	const [filter, setFilter] = useState<boolean>(false);
 	const [filterApplied, setfilterApplied] = useState<boolean>(false);
