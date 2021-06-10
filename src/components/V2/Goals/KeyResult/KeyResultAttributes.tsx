@@ -956,7 +956,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='kr-label-name'>
 								<TextField
 									label={t('keyResultTab')}
-									value={keyAttribute.keyDescription}
+									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
 									}}

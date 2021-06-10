@@ -23,7 +23,7 @@ const TeamOkrUltraCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) 
 	});
 	return (
 		<React.Fragment>
-			<Box className='okr-tabpanel-card alignment-teams-card alignment-teams-ultracompact-card'>
+			<Box className='okr-tabpanel-card okr-tabpanel-ultracompact-card'>
 				<Box className='okr-tabpanel-card-top'>
 					{teamOkr?.isSourceExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow connect-icon-first'>

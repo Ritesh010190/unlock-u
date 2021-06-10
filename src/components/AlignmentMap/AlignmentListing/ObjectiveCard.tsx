@@ -695,23 +695,23 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 						))}
 
-					{openObjectAttribute && (
-						<GoalAttributes
-							currentCycleEndDate={currentCycleEndDate}
-							open={openObjectAttribute}
-							handleDrawerClose={handleCloseObjectiveAttribute}
-							objectiveDetail={objectiveDetail}
-							t={t}
-							{...props}
-							isGoalAttributeUpdated={isGoalAttributeUpdated}
-							setIsSaveDisabled={setIsSaveDisabled}
-							setGoalsAttribute={setGoalsAttribute}
-							goalsAttribute={goalsAttribute}
-							loader={krLoader}
-							goalAttrDateError={goalAttrDateError}
-							setGaolAttrDateError={setGaolAttrDateError}
-						/>
-					)}
+					{/* {openObjectAttribute && ( */}
+					<GoalAttributes
+						currentCycleEndDate={currentCycleEndDate}
+						open={openObjectAttribute}
+						handleDrawerClose={handleCloseObjectiveAttribute}
+						objectiveDetail={objectiveDetail}
+						t={t}
+						{...props}
+						isGoalAttributeUpdated={isGoalAttributeUpdated}
+						setIsSaveDisabled={setIsSaveDisabled}
+						setGoalsAttribute={setGoalsAttribute}
+						goalsAttribute={goalsAttribute}
+						loader={krLoader}
+						goalAttrDateError={goalAttrDateError}
+						setGaolAttrDateError={setGaolAttrDateError}
+					/>
+					{/* )} */}
 				</Box>
 			</Box>
 
