@@ -896,13 +896,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : okr.employeeId !== userDetail.employeeId ? (
 						<Box>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
-								{okr?.krScore} 891%
+								{okr?.krScore}%
 							</Typography>
 						</Box>
 					) : (
 						<Box onClick={handleToggle}>
 							<Typography className='kr-percentage' style={{ color: color }}>
-								{okr?.krScore} 897%
+								{okr?.krScore}%
 							</Typography>
 						</Box>
 					)}
