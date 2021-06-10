@@ -100,7 +100,14 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
+						{data?.data.actionLevel < 0 ? (
+							<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
+						) : data?.data.actionLevel > 0 ? (
+							<Typography variant='body2'>{`You & ${data?.data.firstName}`} are connected through</Typography>
+						) : (
+							<></>
+						)}
+
 						<Box
 							className='alignment-okrlist-hover'
 							aria-owns={open ? 'mouse-over-popover' : undefined}
