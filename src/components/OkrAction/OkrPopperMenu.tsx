@@ -366,7 +366,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												okr.objectiveType === 1 &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && (
 													<MenuItem
-														key={'read-feedback-okr'}
+														key={'key-result-attribute'}
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -379,7 +379,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('goalAttributeText')} />
 													</MenuItem>
 												)}
-
 											{(okr?.krStatusId === Enums.KR_STATUS_PENDING ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
 												<MenuItem
@@ -409,8 +408,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('decline')} />
 												</MenuItem>,
 											]}
-
-											{goalType === 'kr' && !kr?.isLastStatusDraft && (
+											{goalType === 'kr' && !kr?.isLastStatusDraft && keyData?.krStatusId !== Enums.KR_STATUS_PENDING && (
 												<>
 													<MenuItem
 														key={'req-feedback-okr2'}
@@ -429,7 +427,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</MenuItem>
 												</>
 											)}
-
 											{((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 												(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && (
@@ -475,7 +472,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
-
 											{keyData?.krStatusId !== Enums.KR_STATUS_PENDING && (
 												<MenuItem
 													key={'delete-all'}

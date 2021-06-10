@@ -10,14 +10,12 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
-	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from '../RelaxedMap/sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import { localBindData } from './peopleviewData';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
 import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';

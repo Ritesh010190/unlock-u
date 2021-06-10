@@ -300,6 +300,9 @@ export default function AskFeedback(props) {
 
 								{/* This is for Alignment map */}
 								{objective.objectiveType ? objective.name : ''}
+
+								{/* This is for redirection */}
+								{!objective.objectiveType && !objective.assignmentTypeId && objective.objectiveName}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>

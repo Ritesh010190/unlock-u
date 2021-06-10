@@ -872,12 +872,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
 					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box>
+						<Box className='no-cursor'>
 							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 						</Box>
 					) : okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
 						<Box>
-							<Typography className='kr-percentage' style={{ color: color }}>
+							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
 							</Typography>
 						</Box>
@@ -887,7 +887,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 					) : okr.employeeId !== userDetail.employeeId ? (
 						<Box>
-							<Typography className='kr-percentage' style={{ color: color }}>
+							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
 							</Typography>
 						</Box>

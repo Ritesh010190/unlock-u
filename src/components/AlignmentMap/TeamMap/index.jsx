@@ -17,7 +17,6 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
-import { localBindData } from './teamsData';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
