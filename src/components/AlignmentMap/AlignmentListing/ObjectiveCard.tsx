@@ -18,7 +18,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
-import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface RelaxedCardProps {}
 
@@ -488,6 +488,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										alignmentMapDescription={true}
 										characterCount={92}
 										titleClassName={'cardTitle'}
+										currentUser={currentUser}
 									/>
 								</Box>
 							</Box>
@@ -601,6 +602,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										alignmentMapDescription={true}
 										characterCount={40}
 										titleClassName={'kr-details'}
+										currentUser={currentUser}
 									/>
 								</Box>
 								<Box className='kr-item-col2'>

@@ -2,7 +2,7 @@ import React, { useRef, Fragment, useState, useEffect } from 'react';
 import { Box, ClickAwayListener, Popper, Tooltip, Typography } from '@material-ui/core';
 
 export const ListTooltip: React.FC<any> = (props) => {
-	const { objName, description, alignmentMapDescription = false } = props;
+	const { objName, description, alignmentMapDescription = false, currentUser } = props;
 
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const open = Boolean(anchorEl);
@@ -62,7 +62,12 @@ export const ListTooltip: React.FC<any> = (props) => {
 							)}
 						</Typography>
 					)}
-					<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+					<Popper
+						className='okr-description-popup alignmentmap-description-popup'
+						open={open}
+						anchorEl={anchorEl}
+						placement='bottom-start'
+					>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
 						</ClickAwayListener>

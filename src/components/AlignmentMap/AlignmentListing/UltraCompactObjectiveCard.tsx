@@ -5,7 +5,7 @@ import OKRFlag from '../../../images/okrFlag.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getOkrProgressDetails } from '../../../config/utils';
-import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface UltraCompactObjectiveCardProps {}
 
@@ -41,7 +41,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 									objName={okr?.name || ''}
 									description={okr?.objectiveDescription || ''}
 									alignmentMapDescription={true}
-									characterCount={17}
+									characterCount={16}
 									titleClassName={'cardTitle'}
 								/>
 							</Box>

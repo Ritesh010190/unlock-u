@@ -530,7 +530,7 @@
 		.cardHeader-col1{
 			@include flex;
 			align-items: flex-start;
-			padding-right: 1.625em;
+			padding-right: 1.3em;
 			.cardFlag {
 				min-width: 1.3125em;
 				margin-right: 0.625em;
@@ -1357,5 +1357,10 @@
 	cursor: text!important;
 	.CircularProgressbar {
 		cursor: default;
+	}
+}
+.alignmentmap-description-popup{
+	&::before,&::after{
+		display: none;
 	}
 }

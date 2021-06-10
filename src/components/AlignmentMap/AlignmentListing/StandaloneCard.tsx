@@ -10,7 +10,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;

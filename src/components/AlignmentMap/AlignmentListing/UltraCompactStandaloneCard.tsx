@@ -6,7 +6,7 @@ import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getOkrProgressDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface UltraCompactStandaloneCardProps {}
 
@@ -68,7 +68,7 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 									objName={okr?.name || ''}
 									description={okr?.objectiveDescription || ''}
 									alignmentMapDescription={true}
-									characterCount={20}
+									characterCount={18}
 									titleClassName={'cardTitle'}
 								/>
 							</Box>

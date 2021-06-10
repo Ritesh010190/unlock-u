@@ -6,7 +6,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface CompactStandaloneCardProps {}
 
@@ -58,7 +58,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									objName={okr?.name || ''}
 									description={okr?.objectiveDescription || ''}
 									alignmentMapDescription={true}
-									characterCount={70}
+									characterCount={76}
 									titleClassName={'cardTitle'}
 								/>
 							</Box>

@@ -5,7 +5,7 @@ import OKRFlag from '../../../images/okrFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { ListTooltip } from '../../V2/Goals/OkrListing/ListTooltip';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface CompactObjectveCardProps {}
 
@@ -37,7 +37,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 									objName={okr?.name || ''}
 									description={okr?.objectiveDescription || ''}
 									alignmentMapDescription={true}
-									characterCount={70}
+									characterCount={76}
 									titleClassName={'cardTitle'}
 								/>
 							</Box>
