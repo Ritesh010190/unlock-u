@@ -15,7 +15,13 @@ import {
 	withStyles,
 } from '@material-ui/core';
 import './../V2/Goals/OkrListing/style.scss';
-import { getCurrencyIcon, getOkrProgressDetails, getQuarterStartEnd, getTime } from '../../config/utils';
+import {
+	getCurrencyIcon,
+	getOkrProgressDetails,
+	getQuarterStartEnd,
+	getTime,
+	getUserDetails,
+} from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
@@ -24,6 +30,7 @@ import CircularProgress from './CircularProgress';
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData, createKr } = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
+	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
 		value: okr.score || okr.krScore,
 		dueDate: okr.dueDate || okr.krDueDate,
@@ -864,9 +871,25 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					{okr?.score || okr?.score === 0 ? (
+					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+						<Box className='no-cursor'>
+							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+						</Box>
+					) : okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+						<Box>
+							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
+								{okr?.krScore}%
+							</Typography>
+						</Box>
+					) : okr?.score || okr?.score === 0 ? (
 						<Box onClick={handleToggle}>
 							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+						</Box>
+					) : okr.employeeId !== userDetail.employeeId ? (
+						<Box>
+							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
+								{okr?.krScore}%
+							</Typography>
 						</Box>
 					) : (
 						<Box onClick={handleToggle}>

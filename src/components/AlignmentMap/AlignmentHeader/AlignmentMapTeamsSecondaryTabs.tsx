@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
-import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
+import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
-import { AlignmentMapFilter } from '../AlignmentMapFilter';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
@@ -54,16 +53,10 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 							}}
 						></OKRButton>
 					</ListItem>
-					{/*	<ListItem>
-						<OKRButton icon={<ExpandIcon />} title={'Expand All'}></OKRButton>
-					</ListItem>*/}
 					<ListItem className='active-color'></ListItem>
 				</List>
-				{/*<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter {...props} />
-				</Box>*/}
 			</Box>
-			{showNudgeBar ? (
+			{showNudgeBar && (
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>
 						<Typography variant='body2'>
@@ -72,8 +65,6 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
 					</Box>
 				</Box>
-			) : (
-				''
 			)}
 		</Box>
 	);
