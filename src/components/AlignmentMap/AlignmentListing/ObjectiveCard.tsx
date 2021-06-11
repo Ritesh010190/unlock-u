@@ -508,7 +508,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={92}
+										characterCount={90}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
 									/>
@@ -624,9 +624,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<img src={krFlag} alt='kr flag' />
 									<ListTooltip
 										objName={kr?.krName || ''}
-										description={kr?.krDescription || ''}
+										description={kr?.keyNotes || ''}
 										alignmentMapDescription={true}
-										characterCount={40}
+										characterCount={37}
 										titleClassName={'kr-details'}
 										currentUser={currentUser}
 									/>
