@@ -16,7 +16,7 @@ import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';
 import Contributors from './Contributors';
 import { getMonthDate, createUUID } from '../../config/utils';
-import AssignContributor from './AssignContributor';
+import AssignContributor from '../OkrAction/AssignContributor';
 import DatePicker from '../Common/DatePicker';
 import { useTranslation } from 'react-i18next';
 

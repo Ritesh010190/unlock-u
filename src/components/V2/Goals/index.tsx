@@ -14,10 +14,9 @@ import {
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
-import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
-import CommonAlign from '../../MyGoal/CommonAlign';
+import CommonAlign from '../../OkrAction/CommonAlign';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
