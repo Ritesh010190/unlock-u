@@ -508,7 +508,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={92}
+										characterCount={90}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
 									/>
