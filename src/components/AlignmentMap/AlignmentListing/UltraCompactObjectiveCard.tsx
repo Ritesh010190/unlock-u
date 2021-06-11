@@ -41,7 +41,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 									objName={okr?.name || ''}
 									description={okr?.objectiveDescription || ''}
 									alignmentMapDescription={true}
-									characterCount={16}
+									characterCount={18}
 									titleClassName={'cardTitle'}
 								/>
 							</Box>
