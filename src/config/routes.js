@@ -22,7 +22,6 @@ import {
 	HOME,
 	USER_ROUTES,
 	ADMIN_ROUTES,
-	INSIGHT,
 	ALIGNMENTMAPS,
 	PEOPLEMAPS,
 	USER_VIEW,
@@ -32,7 +31,6 @@ import {
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
-import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
@@ -303,7 +301,6 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
-				<PrivateRoute path={INSIGHT} exact component={Reports} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
 			</RenderRoute>
