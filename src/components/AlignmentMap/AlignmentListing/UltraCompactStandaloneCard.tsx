@@ -66,7 +66,7 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='okr-after-edit'>
 								<ListTooltip
 									objName={okr?.name || ''}
-									description={okr?.objectiveDescription || ''}
+									description={okr?.keyNotes || ''}
 									alignmentMapDescription={true}
 									characterCount={18}
 									titleClassName={'cardTitle'}
