@@ -28,8 +28,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 		linkObjectiveData,
 		showTeamsUsersOnly,
 		linkSelectedOwner,
-		hideList,
-		setHideList,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -200,7 +198,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleInputChange = (input: any) => {
-		setHideList(false);
 		onInputChange(input, ref);
 		if (showTeamsUsersOnly === true) {
 			const options = linkObjectiveData;
@@ -315,7 +312,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
-					open={!hideList}
 					renderMenuItemChildren={(option: any, props: any) => {
 						if (option.length === 0) {
 							return null;
