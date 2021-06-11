@@ -9,7 +9,7 @@ import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
-import { ListTooltip } from './ListTooltip';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {

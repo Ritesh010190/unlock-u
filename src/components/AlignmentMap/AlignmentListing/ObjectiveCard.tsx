@@ -18,6 +18,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface RelaxedCardProps {}
 
@@ -258,22 +259,25 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			: true;
 	};
 
-	useEffect(() => {
+	/* useEffect(() => {
 		setShowKr(false);
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
-
+		
+		console.log('updated goal details', goalDetail, openObjectAttribute, actionType)
 		if (showAttributeDrawer && actionType === 'editGoal') {
-			setGoalsAttribute(okr);
-			setOpenDrawer(true);
-		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
-			setObjectiveDetail(okr);
-			setShowKr(true);
-		}
+			// setGoalsAttribute(okr);
+			// setOpenDrawer(true);
+			setOpenObjectAttribute(true);
+		} 
+		// else if (openObjectAttribute && (actionType === 'editKr' || actionType === 'addNewKr')) {
+		// 	setObjectiveDetail(okr);
+		// 	setShowKr(true);
+		// }
 
 		return () => {
 			setShowKr(false);
 		};
-	}, [goalDetail]);
+	}, [goalDetail]); */
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		setShowKr(false);
@@ -295,18 +299,19 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			} else {
 				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
-						setLoader(true);
+						setKrLoader(true);
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-							setLoader(false);
+							setKrLoader(false);
 							setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
 							// setOpenDrawer(false);
 							setOpenObjectAttribute(false);
 							setGoalsAttribute({});
-							setGoalDetail({});
+							// setGoalDetail({});
+							setdataUpdated({});
 							fetchOkr();
 							props.getAlignmentData();
 						}
@@ -341,7 +346,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
-						setOpenDrawer(false);
+						setOpenObjectAttribute(false);
 						setGoalsAttribute({});
 					}
 				}
@@ -445,10 +450,28 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const openSettingsDrawer = async () => {
-		const okrDtl = await props.getOkrDetail(okr.objectiveId);
-		setGoalsAttribute(okrDtl.data.entity);
+	const openSettingsDrawer = async (okrObj: any) => {
+		let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		let getKR = currentORK[0].myGoalsDetails;
+		let obj = {
+			kr: getKR,
+			okr: currentORK[0],
+			actionType: 'editGoal',
+			goalDetail: {},
+			showAttributeDrawer: true,
+		};
+		getKR[0] = {
+			...getKR[0],
+			contributors: getKR[0].contributors.filter(
+				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+			),
+		};
+		// console.log(getKR, currentORK)
+		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
+		setdataUpdated(obj);
+		// setGoalDetail(obj);
 	};
 
 	const handleCloseModal = async (event: any, type: Number) => {
@@ -481,17 +504,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<img src={OKRFlag} alt={'Okr flag'} />
 								</Box>
 								<Box className='okr-after-edit'>
-									{okr?.name.length > 92 ? (
-										<Tooltip title={okr?.name} arrow>
-											<Typography variant='h4' className='cardTitle'>
-												{okr?.name.substring(0, 92)}...
-											</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name}
-										</Typography>
-									)}
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={92}
+										titleClassName={'cardTitle'}
+										currentUser={currentUser}
+									/>
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>
@@ -509,6 +529,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									poperPlacement={'bottom-start'}
 									poperContainer={false}
 									openSettingsDrawer={openSettingsDrawer}
+									dataUpdated={dataUpdated}
+									setdataUpdated={setdataUpdated}
+									goalDetail={goalDetail}
+									setGoalDetail={setGoalDetail}
 								/>
 								{/* )} */}
 							</Box>
@@ -536,7 +560,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Fragment>
 							)}
 							{okr.employeeId === userDetail.employeeId && (
-								<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
+								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 								</Box>
 							)}
@@ -598,17 +622,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								)}
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
-									{kr?.krName.length > 40 ? (
-										<Tooltip arrow placement='top' title={kr?.krName}>
-											<Typography variant='h4' className='kr-details'>
-												{kr?.krName.substring(0, 40)}...
-											</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='h4' className='kr-details'>
-											{kr?.krName}
-										</Typography>
-									)}
+									<ListTooltip
+										objName={kr?.krName || ''}
+										description={kr?.krDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={40}
+										titleClassName={'kr-details'}
+										currentUser={currentUser}
+									/>
 								</Box>
 								<Box className='kr-item-col2'>
 									<OkrProgressBar
@@ -701,6 +722,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						loader={krLoader}
 						goalAttrDateError={goalAttrDateError}
 						setGaolAttrDateError={setGaolAttrDateError}
+						setdataUpdated={setdataUpdated}
+						goalDetail={dataUpdated}
+						setGoalDetail={setdataUpdated}
 					/>
 					{/* )} */}
 				</Box>

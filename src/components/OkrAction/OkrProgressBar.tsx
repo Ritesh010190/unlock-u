@@ -882,9 +882,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					) : okr?.score || okr?.score === 0 ? (
-						<Box onClick={handleToggle}>
-							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
-						</Box>
+						<>
+							{okr.employeeId !== userDetail.employeeId ? (
+								<Box>
+									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								</Box>
+							) : (
+								<Box onClick={handleToggle}>
+									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								</Box>
+							)}
+						</>
 					) : okr.employeeId !== userDetail.employeeId ? (
 						<Box>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
