@@ -233,8 +233,6 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 									{initial.selected === null && (
 										<Box className={` ${!hideList ? 'blur-list' : ''} link-objective-tabs`}>
 											<Tabs className='okr-tabs' aria-label='OKR Tabs'>
-												<Tab icon={<LinkOrgIcon />} value={0} label='Organisation' disabled />
-												<Tab icon={<LinkDepartmentIcon />} value={1} label='My Department' disabled />
 												<Tab icon={<LinkTeamIcon />} value={2} label='My Team' />
 											</Tabs>
 										</Box>

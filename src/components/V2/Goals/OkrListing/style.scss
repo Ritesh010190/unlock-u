@@ -2903,9 +2903,9 @@ span.text-name {
 		font-style: italic;
 		font-weight: 500;
 		color: #292929;
-		opacity: 50%;
+		opacity: 0.5;
 		cursor: default;
-		display:contents;
+		padding-left: 1.2em;
 	}
 	ul li{
 		cursor: pointer;
