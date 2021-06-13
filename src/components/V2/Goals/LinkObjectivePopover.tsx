@@ -1,0 +1,292 @@
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
+import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar } from '@material-ui/core';
+import noRecordFound from '../../../images/search-placeholder.svg';
+import {
+	SearchIcon,
+	LinkDeleteIcon,
+	LinkOrgIcon,
+	LinkDepartmentIcon,
+	LinkTeamIcon,
+} from '../../../config/svg/CommonSvg';
+import { getUserName } from '../../../config/utils';
+import _ from 'lodash';
+import { Enums } from '../../../config/enums';
+
+export const LinkObjectivePopover: React.FC<any> = (props) => {
+	const {
+		linkObjectiveOpen,
+		setLinkObjectiveOpen,
+		linkSelected,
+		selectedLink,
+		t,
+		searchEmployee,
+		scrollTo,
+		loggedInUserDetail,
+		setIsLinkObjectiveInitiated,
+		isLinkObjectiveInitiated,
+	} = props;
+	const [filteredList, setfilteredList] = useState<any[]>([]);
+	const [searchValue, setsearchValue] = useState<string>('');
+	const [hideList, setHideList] = useState<boolean>(true);
+	const [initial, setInitial] = useState<any>({
+		isLoading: false,
+		options: [],
+		query: '',
+		page: 1,
+		selected: null,
+		totalCount: 0,
+	});
+	const [linkObjectiveLoading, setlinkObjectiveLoading] = useState<boolean>(false);
+	useEffect(() => {
+		if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
+			setIsLinkObjectiveInitiated(true);
+			fetchUserObjectiveList(null);
+			scrollTo();
+		}
+	}, [isLinkObjectiveInitiated]);
+
+	useEffect(() => {
+		if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
+			setIsLinkObjectiveInitiated(true);
+			fetchUserObjectiveList(null);
+		}
+	}, [linkObjectiveOpen]);
+
+	const handleClose = (event: any) => {
+		setLinkObjectiveOpen(false);
+	};
+
+	const onSelectedUser = (selected: any) => {
+		if (selected && selected.employeeId) {
+			fetchUserObjectiveList(selected);
+			setHideList(true);
+			setInitial({
+				...initial,
+				isLoading: false,
+				options: [],
+				totalCount: 0,
+				selected: selected,
+			});
+		}
+	};
+
+	const fetchUserObjectiveList = async (userData: any) => {
+		setlinkObjectiveLoading(true);
+		let apiRes;
+		if (userData) {
+			apiRes = await props.getLinkObjectiveData(
+				'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + userData.cycleId
+			);
+		} else {
+			apiRes = await props.getLinkObjectiveData('');
+		}
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setfilteredList(apiRes.data.entityList);
+		}
+		setlinkObjectiveLoading(false);
+		setLinkObjectiveOpen(true);
+		scrollTo();
+	};
+
+	const makeAndHandleRequest = async (query: any, page = 1) => {
+		setInitial({ ...initial, isLoading: true, selected: null });
+		const resp = await searchEmployee(query, page, 6);
+		const { entityList, paggingInfo } = resp.data;
+		let list = entityList;
+		if (list) {
+			const options = list;
+			return { options, totalCount: paggingInfo.totalRecords };
+		} else {
+			return { options: [], totalCount: 0 };
+		}
+	};
+
+	const _handleSearch = async (query: any) => {
+		setsearchValue(query);
+		const resp = await makeAndHandleRequest(query);
+		setInitial({
+			...initial,
+			isLoading: false,
+			options: resp.options,
+			totalCount: resp.totalCount,
+			selected: null,
+		});
+		setHideList(false);
+	};
+	const clearSearch = () => {
+		setsearchValue('');
+		setInitial({
+			...initial,
+			isLoading: false,
+			options: [],
+			totalCount: 0,
+			selected: null,
+		});
+	};
+	const delayedQuery = useCallback(
+		_.debounce((q) => _handleSearch(q), 500),
+		[]
+	);
+	const handleInputThrottled = (value: any) => {
+		setsearchValue(value);
+		delayedQuery(value);
+	};
+
+	return (
+		<Box id='objective-link'>
+			<Box className={` ${linkObjectiveOpen ? 'link-objective-scroll' : ''}`}>
+				{linkObjectiveOpen ? (
+					<Box className='contributor-details-popover link-objective-popover pos-abs top0'>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className='link_objective_main'>
+								{hideList && initial.selected !== null ? (
+									<Fragment>
+										<Box className='search-result selected-user-link'>
+											<Box className='search-user-img'>
+												{initial.selected.imagePath ? (
+													<Avatar src={initial.selected.imagePath} />
+												) : (
+													<Avatar>{getUserName(initial.selected)}</Avatar>
+												)}
+											</Box>
+											<Box className='search-user-info'>
+												<Box className='user-info'>
+													<Typography key={initial.selected.employeeId}>
+														<Box>{`${initial.selected.firstName} ${initial.selected.lastName}`}</Box>
+														{initial.selected.employeeId === loggedInUserDetail.employeeId && (
+															<Typography component='span' className='myself-txt' variant='body2'>
+																Myself
+															</Typography>
+														)}
+													</Typography>
+													<Typography variant='body2' color='textSecondary'>
+														{initial.selected.designation}
+													</Typography>
+												</Box>
+											</Box>
+											<Box
+												className='search-user-close-icon'
+												onClick={(e) => {
+													clearSearch();
+													setfilteredList([]);
+													linkSelected(null);
+													fetchUserObjectiveList(null);
+													setHideList(true);
+												}}
+											>
+												<LinkDeleteIcon />
+											</Box>
+										</Box>
+									</Fragment>
+								) : (
+									<Box className='search-link-objective'>
+										<div className='search-btn no-border'>
+											<div className='search-icon'>
+												<SearchIcon />
+											</div>
+											<InputBase
+												placeholder={'Search Employee'}
+												className='search-area objective-search no-border'
+												autoFocus={true}
+												onChange={(e) => handleInputThrottled(e.target.value)}
+												value={searchValue}
+											/>
+											<span onClick={(e) => handleInputThrottled('')}>
+												<LinkDeleteIcon />
+											</span>
+										</div>
+									</Box>
+								)}
+								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`} id='custom-scroll'>
+									{initial.options.map((option: any) => {
+										return (
+											<Fragment>
+												<Box onClick={(e) => onSelectedUser(option)} className='search-result'>
+													<Box className='search-user-img'>
+														{option.imagePath ? (
+															<Avatar src={option.imagePath} />
+														) : (
+															<Avatar>{getUserName(option)}</Avatar>
+														)}
+													</Box>
+													<Box className='search-user-info'>
+														<Box className='user-info'>
+															<Typography key={option.employeeId} className='info-details'>
+																<Box>{`${option.firstName} ${option.lastName}`}</Box>
+																{option.employeeId === loggedInUserDetail.employeeId && (
+																	<Typography component='span' className='myself-txt' variant='body2'>
+																		Myself
+																	</Typography>
+																)}
+															</Typography>
+															<Typography variant='body2' color='textSecondary'>
+																{option.designation}
+															</Typography>
+														</Box>
+													</Box>
+												</Box>
+											</Fragment>
+										);
+									})}
+								</Box>
+								<Box className='linking-objective-content'>
+									{initial.selected === null && (
+										<Box className={` ${!hideList ? 'blur-list' : ''} link-objective-tabs`}>
+											<Tabs className='okr-tabs' aria-label='OKR Tabs'>
+												<Tab icon={<LinkOrgIcon />} value={0} label='Organisation' disabled />
+												<Tab icon={<LinkDepartmentIcon />} value={1} label='My Department' disabled />
+												<Tab icon={<LinkTeamIcon />} value={2} label='My Team' />
+											</Tabs>
+										</Box>
+									)}
+									<Box className={` ${!hideList ? 'blur-list' : ''} link_objective_data`} id='custom-scroll'>
+										{filteredList.length > 0 && !linkObjectiveLoading ? (
+											<ul className='objective-ul'>
+												{filteredList.map((item: any) => (
+													<li
+														className={`objective-li ${item.objectiveId === selectedLink ? 'active' : ''}`}
+														onClick={() => {
+															linkSelected(item);
+															setLinkObjectiveOpen(false);
+														}}
+													>
+														<Typography className='objective-label'>{item.objectiveName}</Typography>
+														<Typography className='objective-chips'>
+															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
+															{item.teamName && (
+																<span className='objective-chip performance-chip'> {item.teamName}</span>
+															)}
+															{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
+														</Typography>
+													</li>
+												))}
+											</ul>
+										) : linkObjectiveLoading ? (
+											<div className='teams-loader'>
+												<span>Loading...</span>
+											</div>
+										) : (
+											<div className='no-teams'>
+												<Box display='flex' justifyContent='left'>
+													<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+													<Box className='no-record-message' textAlign='center'>
+														<Typography variant='h3' component='h3'>
+															{t('noobjectivefound')}
+														</Typography>
+														{/* <Typography>{t('globalSearchNoRecord')}</Typography> */}
+													</Box>
+												</Box>
+											</div>
+										)}
+									</Box>
+								</Box>
+							</Box>
+						</ClickAwayListener>
+					</Box>
+				) : (
+					<span></span>
+				)}
+			</Box>
+		</Box>
+	);
+};

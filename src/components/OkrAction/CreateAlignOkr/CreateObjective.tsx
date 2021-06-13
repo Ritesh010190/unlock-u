@@ -278,7 +278,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
 			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
 			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
-			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate;
+			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
+			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId);
 
 		if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
 			isUpdated =
@@ -409,6 +410,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 							ownerEmployeeCode: goalsAttribute.ownerEmployeeCode
 								? goalsAttribute.ownerEmployeeCode
 								: objectiveDetail.ownerEmployeeCode,
+							linkedObjectiveId: goalsAttribute.linkedObjectiveId
+								? goalsAttribute.linkedObjectiveId
+								: objectiveDetail.linkedObjectiveId,
+							linkedObjective: goalsAttribute.linkedObjective
+								? goalsAttribute.linkedObjective
+								: objectiveDetail.linkedObjective,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);

@@ -965,3 +965,27 @@
 		 }
 	} 
 }
+/**Description arrow**/
+.description-arrow {
+	background: url(../images/arrow-125.svg) no-repeat center 3px;
+	cursor: pointer;
+	font-size: 0px;
+	width: 15px;
+	height: 15px;
+	display: inline-block;
+	margin-left: 5px;
+	svg {
+		transform: rotate(-145deg);
+		path {
+			fill: $color1;
+		}
+	}
+	.MuiTouchRipple-root {
+		display: none;
+	}
+	&.description-arrow-tooltip {
+		position: absolute;
+		right: 0px;
+		bottom: 9px;
+	}
+}

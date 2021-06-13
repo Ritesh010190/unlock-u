@@ -2,8 +2,8 @@ import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Button, FormControl, TextField, Typography } from '@material-ui/core';
-import AssignContributor from '../MyGoal/AssignContributor';
-import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import AssignContributor from '../OkrAction/AssignContributor';
+import { formatDate, getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 const RequestOneOnOne = (props) => {

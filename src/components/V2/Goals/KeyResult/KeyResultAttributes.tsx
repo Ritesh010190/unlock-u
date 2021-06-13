@@ -454,7 +454,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAddContributorOpen(true);
 		} else {
 			setShowTeamsOkr(true);
-			callTreeNodes();
+			callTreeNodes(event);
 		}
 	};
 	const onSelectedUser = async (selected: any) => {
@@ -658,7 +658,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsListEnabled((prev) => !prev);
 				setShowTeamsOkr(true);
 				setTreeNodesData(null);
-				callTreeNodes();
+				callTreeNodes(event);
 			}
 		}
 	};
@@ -730,11 +730,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKrDesc((prev) => !prev);
 	};
 
-	const callTreeNodes = () => {
-		getUserTeams();
+	const callTreeNodes = (event: any) => {
+		getUserTeams(event);
 	};
 
-	const getUserTeams = async () => {
+	const getUserTeams = async (event: any) => {
+		scrollTo(event);
 		if (completeOrgData.length === 0) {
 			const apiRes = await props.getUserTeamsData('?goalType=2');
 			setTreeNodesData(null);
@@ -742,10 +743,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setTeamsLoading(false);
 				setTeamDetails(apiRes?.data?.entityList || []);
 				prepareTeamData(apiRes?.data?.entityList || []);
+				scrollTo(event);
 			}
 		} else {
 			prepareTeamData(teamDetails);
 			setTeamsLoading(false);
+			scrollTo(event);
 		}
 	};
 
@@ -935,6 +938,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
+
+	const scrollTo = (e: any) => {
+		setTimeout(function () {
+			let element = document.getElementById('custom-scroll');
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
+	};
 
 	return (
 		<Fragment>
@@ -1382,7 +1394,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setTreeNodesData={setTreeNodesData}
 										open={showTeamsOkr}
 										setOpen={setShowTeamsOkr}
-										callTreeNodes={callTreeNodes}
 										teamsLoading={teamsLoading}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}

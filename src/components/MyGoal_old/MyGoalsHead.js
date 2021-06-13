@@ -15,11 +15,10 @@ import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../
 import { AddIconSvg, LockIcon } from '../../config/svg/CommonSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
-import CommonAlign from './CommonAlign';
+import CommonAlign from '../OkrAction/CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import { isModulePermission, isCurrentCycle } from '../../config/utils';
-import AlignmentHead from '../AlignmentMap_Old/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
@@ -212,9 +211,7 @@ export default function MyGoalHead(props) {
 							filterList={props.filterList}
 						/>
 					) : alignmentMap ? (
-						<Fragment>
-							<AlignmentHead alignResult={listOkrResult} {...props} currentUser={currentUser} />
-						</Fragment>
+						<></>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}

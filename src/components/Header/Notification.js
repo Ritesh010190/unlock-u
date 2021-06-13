@@ -14,6 +14,7 @@ import {
 	ListItem,
 	Avatar,
 	Button,
+	Collapse,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
@@ -103,7 +104,12 @@ export default function Notification(props) {
 
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('deleteNotification'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+				transitionDuration: { enter: 500, exit: 500 },
+				TransitionComponent: Collapse,
+			});
 			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);

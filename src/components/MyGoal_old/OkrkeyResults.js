@@ -4,7 +4,7 @@ import { Typography, FormControl } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import DatePicker from '../Common/DatePicker';
-import AssignContributor from './AssignContributor';
+import AssignContributor from '../OkrAction/AssignContributor';
 import KeyList from './keyList';
 import { useTranslation } from 'react-i18next';
 

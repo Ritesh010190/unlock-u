@@ -642,5 +642,6 @@
 	"alignmentMap": "Alignment Map",
 	"selectContrib": "User should have atleast one contributor.",
 	"SearchOwner": "Search Owner",
-	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them."
+	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them.",
+	"noobjectivefound": "OOps... No record found!"
 }

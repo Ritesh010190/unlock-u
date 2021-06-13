@@ -5,6 +5,7 @@ import OKRFlag from '../../../images/okrFlag.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getOkrProgressDetails } from '../../../config/utils';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface UltraCompactObjectiveCardProps {}
 
@@ -36,17 +37,13 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 								<img src={OKRFlag} alt='Okr flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 17 ? (
-									<Tooltip arrow title={okr?.name}>
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 17)}...
-										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
+								<ListTooltip
+									objName={okr?.name || ''}
+									description={okr?.objectiveDescription || ''}
+									alignmentMapDescription={true}
+									characterCount={18}
+									titleClassName={'cardTitle'}
+								/>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
