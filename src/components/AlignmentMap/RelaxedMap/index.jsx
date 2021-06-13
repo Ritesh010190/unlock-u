@@ -272,36 +272,23 @@ function nodeDefaults(obj, diagram) {
 		color: 'white',
 		borderCorner: 30,
 	};
-	obj.expandIcon = {
-		height: 24,
-		width: 24,
-		shape: '',
-		fill: 'white',
-		fillOpacity: 0.1,
-		offset: { x: 0.16, y: 1.01 },
-		borderColor: '#39a3fa',
-	};
-	obj.expandIcon.verticalAlignment = 'Center';
-	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.16, y: 1.01 };
-	obj.collapseIcon.verticalAlignment = 'Center';
-	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.height = 24;
-	obj.collapseIcon.width = 24;
-	obj.collapseIcon.shape = '';
-	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-	obj.collapseIcon.fill = 'white';
-	obj.collapseIcon.borderColor = '#39a3fa';
 	obj.width = 520;
 	obj.height = diagramOkrHelper.GetOkrHeight(obj);
 	obj.offsetX = -window.innerWidth / 2;
 	obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
-	// obj.offsetY = obj.data.index * 300;
-	// if (obj.data && obj.data.objectiveType === 1) {
-	// 	obj.offsetY = obj.data.index * 120;
-	// } else {
-	// 	obj.offsetY = obj.data.index * 250;
-	// }
+
+	obj.expandIcon = {
+		height: 24,
+		width: 24,
+		shape: '',
+		offset: { x: 0.16, y: 1.01 },
+	};
+	obj.collapseIcon = {
+		height: 24,
+		width: 24,
+		shape: '',
+		offset: { x: 0.16, y: 1.01 },
+	};
 	obj.isExpanded = true;
 	return obj;
 }

@@ -1,3 +1,4 @@
+import { PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { DiagramTemplateHelper } from './diagram-template-helper';
 export class DiagramOkrHelper {
 	diagramIns;
@@ -7,19 +8,19 @@ export class DiagramOkrHelper {
 	krHeight = 34;
 	margin = { left: 10, top: 10, right: 10, bottom: 10 };
 	krSpace = 5;
-
+	//#region - Parent Connector Port Creation
 	getLeftPort(node) {
 		let leftMidPort = {
 			style: {
-				strokeColor: '#366F8C',
-				fill: '#366F8C',
+				strokeColor: 'none',
+				fill: 'none',
 			},
 			shape: 'Square',
 			id: node.id + '-left-port',
-			visibility: 2,
+			visibility: PortVisibility.Hidden,
 			offset: {
 				x: 0,
-				y: 0.13,
+				y: 0.15,
 			},
 		};
 		return leftMidPort;
@@ -27,19 +28,20 @@ export class DiagramOkrHelper {
 	getRightPort(node) {
 		let rightMidPort = {
 			style: {
-				strokeColor: '#366F8C',
-				fill: '#366F8C',
+				strokeColor: 'none',
+				fill: 'none',
 			},
 			shape: 'Square',
 			id: node.id + '-right-port',
-			visibility: 2,
+			visibility: PortVisibility.Hidden,
 			offset: {
 				x: 1,
-				y: 0.13,
+				y: 0.15,
 			},
 		};
 		return rightMidPort;
 	}
+	//#endregion
 	construtor(diagramTemplateHelper) {
 		this.diagramTemplateHelper = diagramTemplateHelper;
 	}
@@ -51,7 +53,9 @@ export class DiagramOkrHelper {
 	//#region Okr Templated Nodes Creation
 	GetOkrHeight(node) {
 		let height = this.firstRowHeight;
-		if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
+		if (node.data && node.data.objectiveType === 2) {
+			height -= 20;
+		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
 		}
@@ -86,8 +90,9 @@ export class DiagramOkrHelper {
 			pivot: { x: 0, y: 0 },
 			excludeFromLayout: true,
 		};
+		//node.type = 'group';
+		//this.diagramIns.addChild(node, okrFirstRow);
 		this.diagramIns.add(okrFirstRow);
-
 		node.children = [okrFirstRow.id];
 	}
 	CreateKrResultItems(node, okrData) {
@@ -106,6 +111,7 @@ export class DiagramOkrHelper {
 					pivot: { x: 0, y: 0 },
 					excludeFromLayout: true,
 				};
+				//this.diagramIns.addChild(node, okrKrItemRow);
 				this.diagramIns.add(okrKrItemRow);
 				node.children.push(okrKrItemRow.id);
 			}
@@ -121,7 +127,7 @@ export class DiagramOkrHelper {
 		}
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			let startX = node.offsetX + margin.left;
-			let startY = okrFirstRow.offsetY + 190;
+			let startY = node.offsetY + margin.top + 190;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let krId = okrData.okrViewKeyResults[i].krId;
 				let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
@@ -133,5 +139,5 @@ export class DiagramOkrHelper {
 			}
 		}
 	}
-	//#endregio
+	//#endregion
 }

@@ -1,4 +1,4 @@
-import { AnnotationConstraints } from '@syncfusion/ej2-react-diagrams';
+import { AnnotationConstraints, PortVisibility } from '@syncfusion/ej2-react-diagrams';
 let nodeSelectedStyle = {
 	strokeColor: 'rgba(57,158,247,255)',
 	fill: 'white',
@@ -45,6 +45,7 @@ export class DiagramSelectionHelper {
 	diagramIns;
 	allKrHelperLink = [];
 	allKrHelperNodes = [];
+	reachedMyOkr = false;
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
 	}
@@ -59,10 +60,27 @@ export class DiagramSelectionHelper {
 		this.RemoveAllSelection();
 		let krItemNode = this.GetKrResultItem(args);
 		if (krItemNode && krItemNode.data && krItemNode.data.kr) {
-			let okr = krItemNode.data.okr;
-			let kr = krItemNode.data.kr;
-			this.SelectKrResult(kr, okr);
+			let rootKrNode = this.GetRootKrNode(krItemNode, krItemNode.data.kr);
+			if (rootKrNode && rootKrNode.data && rootKrNode.data.kr) {
+				let okr = rootKrNode.data.okr;
+				let kr = rootKrNode.data.kr;
+				this.SelectKrResult(kr, okr);
+			}
 		}
+	}
+	GetRootKrNode(krItemNode, krData) {
+		let parentNode = krItemNode;
+		let isParentKrFound = true;
+		while (isParentKrFound) {
+			let parentKrNode = this.GetNode('okrKrItem_' + krData.parentId);
+			if (parentKrNode && parentKrNode.data && parentKrNode.data.kr) {
+				parentNode = parentKrNode;
+				krData = parentNode.data.kr;
+			} else {
+				isParentKrFound = false;
+			}
+		}
+		return parentNode;
 	}
 	IsNullOrUndefined(obj) {
 		return obj == null || obj === undefined;
@@ -80,130 +98,194 @@ export class DiagramSelectionHelper {
 		}
 		this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
 	}
+	GetOrCreateHelperLink(srcHelperNode, targetHelperNode) {
+		let linkId = srcHelperNode.id + '_' + targetHelperNode.id + '_link_helper';
+		let link = this.GetConnector(linkId);
+		if (!link || !link.id) {
+			link = {
+				sourceID: srcHelperNode.id,
+				targetID: targetHelperNode.id,
+				sourcePortID: srcHelperNode.id + '-right-mid-port',
+				targetPortID: targetHelperNode.id + '-left-mid-port',
+				id: srcHelperNode.id + '_' + targetHelperNode.id + '_link_helper',
+				sourceDecorator: { shape: 'None' },
+				targetDecorator: { shape: 'None' },
+				type: 'Bezier',
+			};
+			link.style = {
+				strokeColor: connectorSelectedStyle.strokeColor,
+				strokeWidth: connectorSelectedStyle.strokeWidth,
+			};
+			this.diagramIns.add(link);
+			this.allKrHelperLink.push(link);
+		}
+		return link;
+	}
 	CreateConnections(krData, okrData) {
 		let srcKrId = krData.krId;
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetNode('okrKrItem_' + srcKrId);
-		let srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, '$30k');
+		let srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
+
 		for (let i = 0; i < targetElementIds.length; i++) {
 			let targetKrNode = this.GetNode('okrKrItem_' + targetElementIds[i]);
+			let targetKrData = targetKrNode.data.kr;
 			let targetHelperNode = this.GetOrCreateHelperNode(
 				'okrKrItem_' + targetElementIds[i],
 				'target',
 				targetKrNode,
-				'$16k'
+				targetKrData
 			);
-			let linkId = srcHelperNode.id + '_' + targetHelperNode.id + '_link_helper';
-			let link = this.GetConnector(linkId);
-			if (!link || !link.id) {
-				link = {
-					sourceID: srcHelperNode.id,
-					targetID: targetHelperNode.id,
-					sourcePortID: srcHelperNode.id + '-right-mid-port',
-					targetPortID: targetHelperNode.id + '-left-mid-port',
-					id: srcHelperNode.id + '_' + targetHelperNode.id + '_link_helper',
-					sourceDecorator: { shape: 'None' },
-					targetDecorator: { shape: 'None' },
-					type: 'Bezier',
-				};
-				link.style = {
-					strokeColor: connectorSelectedStyle.strokeColor,
-					strokeWidth: connectorSelectedStyle.strokeWidth,
-				};
-				this.diagramIns.add(link);
-				this.allKrHelperLink.push(link);
-			}
+			let link = this.GetOrCreateHelperLink(srcHelperNode, targetHelperNode);
 			link.visible = true;
+			let isMyOkr =
+				targetKrNode.data.okr &&
+				!this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
+				targetKrNode.data.okr.isMyOkr;
+			if (!this.reachedMyOkr && isMyOkr) {
+				this.reachedMyOkr = true;
+			}
+			if (targetKrData && targetKrData.childOkrs) {
+				this.AddClass(targetKrData.childOkrs, 'selected');
+				this.CreateConnections(targetKrData, targetKrNode.data.okr);
+			}
 		}
 	}
+	CreateSourceHelperNode(nodeId, krNode, krData) {
+		let helperNode = {
+			id: nodeId,
+			width: 50,
+			height: 15,
+			style: {
+				strokeColor: nodeSelectedStyle.strokeColor,
+				fill: nodeSelectedStyle.strokeColor,
+				strokeWidth: 1,
+			},
+			annotations: [
+				{
+					constraints: AnnotationConstraints.ReadOnly,
+					style: {
+						color: 'white',
+						opacity: 1,
+					},
+				},
+			],
+			pivot: { x: 0, y: 0 },
+			ports: [
+				{
+					style: {
+						strokeColor: '#366F8C',
+						fill: '#366F8C',
+					},
+					shape: 'Square',
+					id: nodeId + '-right-mid-port',
+					visibility: PortVisibility.Hidden,
+					offset: {
+						x: 1,
+						y: 0.5,
+					},
+				},
+			],
+		};
+		helperNode.offsetX = krNode.offsetX + krNode.width;
+		helperNode.offsetY = krNode.offsetY + krNode.height / 2 - helperNode.height / 2;
+		if (!this.IsNullOrUndefined(krData.outValue)) {
+			helperNode.annotations[0].content = krData.outValue;
+		}
+		this.diagramIns.add(helperNode);
+		this.allKrHelperNodes.push(helperNode);
+		return helperNode;
+	}
+	CreateTargetHelperNode(nodeId, krNode, krData) {
+		let helperNode = {
+			id: nodeId,
+			width: 50,
+			height: 15,
+			pivot: { x: 0, y: 0 },
+			shape: {
+				type: 'Path',
+				data: 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z',
+			},
+			style: {
+				strokeColor: nodeSelectedStyle.strokeColor,
+				fill: 'white',
+				strokeWidth: 1,
+			},
+			annotations: [
+				{
+					constraints: AnnotationConstraints.ReadOnly,
+					style: {
+						color: nodeSelectedStyle.strokeColor,
+					},
+				},
+			],
+			ports: [
+				{
+					style: {
+						strokeColor: '#366F8C',
+						fill: '#366F8C',
+					},
+					shape: 'Square',
+					id: nodeId + '-left-mid-port',
+					visibility: PortVisibility.Hidden,
+					offset: {
+						x: 0,
+						y: 0.5,
+					},
+				},
+			],
+		};
+		if (!this.reachedMyOkr) {
+			helperNode.shape = { type: 'Basic', shape: 'Ellipse' };
+			helperNode.width = helperNode.height = 24;
+			let helperIconNode = {
+				id: helperNode.id + '_icon',
+				excludeFromLayout: true,
+			};
+			helperNode.offsetX = krNode.offsetX - helperNode.width - 5;
+			helperNode.offsetY = krNode.offsetY + krNode.height / 2 - helperNode.height / 2;
 
-	GetOrCreateHelperNode(krId, type, krNode, text) {
+			helperIconNode.width = helperIconNode.height = 11;
+			helperIconNode.shape = {
+				type: 'Path',
+				data:
+					'M6.71854 6.18852L4.52411 3.9941C4.35506 3.82488 4.08076 3.82488 3.91168 3.9941C3.74249 4.16315 3.74249 4.43745 3.91168 4.60652L6.10611 6.80094C6.19072 6.88555 6.30144 6.92784 6.41233 6.92784C6.52321 6.92784 6.63393 6.88555 6.71854 6.80094C6.88773 6.63187 6.88773 6.35757 6.71854 6.18852Z M9.30956 5.10748L8.50042 4.2982C8.33967 4.13758 8.07932 4.13758 7.91856 4.2982C7.75779 4.45895 7.75779 4.71958 7.91856 4.8802L8.72769 5.68948C9.58252 6.54444 9.5817 7.94559 8.72769 8.81111C7.873 9.6658 6.47184 9.66512 5.60605 8.81111L4.79676 8.00198C4.63614 7.84123 4.37552 7.84123 4.21475 8.00198C4.05398 8.16275 4.05398 8.42321 4.21475 8.58385L5.02595 9.39504C5.61947 9.9806 6.39611 10.2736 7.1711 10.2736C7.94773 10.2736 8.72301 9.97936 9.31158 9.39106C10.4841 8.20251 10.4833 6.28108 9.30956 5.10748Z M6.41524 2.2132L5.60405 1.40185C4.41579 0.229494 2.49423 0.230447 1.31857 1.40583C0.146083 2.59424 0.147035 4.51566 1.32063 5.68925L2.12992 6.49854C2.21017 6.57892 2.3155 6.6191 2.42085 6.6191C2.52605 6.6191 2.6314 6.57892 2.71178 6.4984C2.87253 6.33779 2.87253 6.07717 2.71178 5.91654L1.9025 5.10725C1.04768 4.25243 1.04849 2.85128 1.9025 1.98576C2.75745 1.13107 4.1586 1.13191 5.02413 1.98576L5.83341 2.79504C5.99418 2.95581 6.25451 2.95581 6.41528 2.79504C6.57601 2.63443 6.57601 2.37381 6.41524 2.2132Z',
+			};
+			helperIconNode.style = {
+				strokeColor: nodeSelectedStyle.strokeColor,
+				fill: 'white',
+				strokeWidth: 1,
+			};
+			helperIconNode.offsetX = helperNode.offsetX + helperNode.width / 2;
+			helperIconNode.offsetY = helperNode.offsetY + helperNode.height / 2;
+			this.diagramIns.add(helperIconNode);
+			this.allKrHelperNodes.push(helperIconNode);
+		} else {
+			helperNode.offsetX = krNode.offsetX - helperNode.width;
+			helperNode.offsetY = krNode.offsetY + krNode.height / 2 - helperNode.height / 2;
+			if (!this.IsNullOrUndefined(krData.inValue)) {
+				helperNode.annotations[0].content = krData.inValue;
+			}
+		}
+		this.diagramIns.add(helperNode);
+		this.allKrHelperNodes.push(helperNode);
+		return helperNode;
+	}
+	GetOrCreateHelperNode(krId, type, krNode, krData) {
 		let nodeId = type === 'source' ? krId + '_srcNode_link_helper' : krId + '_targetNode_link_helper';
 		let helperNode = this.diagramIns.getNodeObject(nodeId);
 		if (!helperNode || !helperNode.id) {
-			helperNode = {
-				id: nodeId,
-				width: 50,
-				height: 15,
-
-				style: {
-					strokeColor: nodeSelectedStyle.strokeColor,
-					fill: nodeSelectedStyle.strokeColor,
-					strokeWidth: 1,
-				},
-				annotations: [
-					{
-						constraints: AnnotationConstraints.ReadOnly,
-						content: text,
-						style: {
-							color: 'white',
-							opacity: 1,
-						},
-					},
-				],
-				pivot: { x: 0, y: 0 },
-				ports: [
-					{
-						style: {
-							strokeColor: '#366F8C',
-							fill: '#366F8C',
-						},
-						shape: 'Square',
-						id: helperNode.id + '-right-mid-port',
-						visibility: 2,
-						offset: {
-							x: 1,
-							y: 0.5,
-						},
-					},
-				],
-			};
-			helperNode.offsetY = krNode.offsetY + krNode.height / 2 - helperNode.height / 2;
-			if (type === 'target') {
-				helperNode.shape = {
-					type: 'Path',
-					data: 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z',
-				};
-				helperNode.style = {
-					strokeColor: nodeSelectedStyle.strokeColor,
-					fill: 'white',
-					strokeWidth: 1,
-				};
-				helperNode.annotations = [
-					{
-						constraints: AnnotationConstraints.ReadOnly,
-						content: text,
-						style: {
-							color: nodeSelectedStyle.strokeColor,
-						},
-					},
-				];
-				helperNode.ports = [
-					{
-						style: {
-							strokeColor: '#366F8C',
-							fill: '#366F8C',
-						},
-						shape: 'Square',
-						id: helperNode.id + '-left-mid-port',
-						visibility: 2,
-						offset: {
-							x: 0,
-							y: 0.5,
-						},
-					},
-				];
-				helperNode.offsetX = krNode.offsetX - helperNode.width;
+			if (type === 'source') {
+				helperNode = this.CreateSourceHelperNode(nodeId, krNode, krData);
 			} else {
-				helperNode.offsetX = krNode.offsetX + krNode.width;
+				helperNode = this.CreateTargetHelperNode(nodeId, krNode, krData);
 			}
-			this.diagramIns.add(helperNode);
-			this.allKrHelperNodes.push(helperNode);
 		}
 		helperNode.visible = true;
 		return helperNode;
 	}
 	RemoveAllSelection() {
+		this.reachedMyOkr = false;
 		this.RemoveClass('.kr-item', 'selected');
 		for (let i = 0; i < this.allKrHelperNodes.length; i++) {
 			this.diagramIns.remove(this.allKrHelperNodes[i]);

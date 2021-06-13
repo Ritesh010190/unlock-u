@@ -18,6 +18,7 @@ import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import AlertDialog from '../../../Common/Dialog';
+import StandaloneCard from '../../AlignmentListing/StandaloneCard';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -99,11 +100,23 @@ export class DiagramTemplateHelper {
 	public getTemplate(node: any) {
 		let okr = node.data;
 
-		let nodeTemplate = <div>test</div>;
-		if (node.id.indexOf('okrFirstRow') >= 0) {
+		let nodeTemplate = null;
+		if (node.data && node.data.objectiveType === 2) {
+			nodeTemplate = (
+				<StandaloneCard
+					{...this.props}
+					data={node}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
+				/>
+			);
+		} else if (node.id.indexOf('okrFirstRow') >= 0) {
 			nodeTemplate = getFirstRowTemplate(node.data, this);
-		}
-		if (node.id.indexOf('okrKrItem') >= 0) {
+		} else if (node.id.indexOf('okrKrItem') >= 0) {
 			nodeTemplate = getKrItemTemplate(node.data, this);
 		}
 		return nodeTemplate;
@@ -525,11 +538,11 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 		<Box>
 			<Box className='alignment-kr kr-list'>
 				<Box className='kr-item' id={`kr_${kr?.krId}`} key={`kr_${kr?.krId}`}>
-					{okr?.parent !== '' && (
+					{/* {okr?.parent !== '' && (
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
 						</IconButton>
-					)}
+					)} */}
 					<Box className='kr-item-col1'>
 						<img src={krFlag} alt='kr flag' />
 						{kr?.krName.length > 40 ? (
