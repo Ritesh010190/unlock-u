@@ -1683,7 +1683,9 @@
 		width: 495px;
 		height: 85px;
 		@include custom-scrollbar;
-
+        strong{
+			font-weight: $fontWeightBold;
+		}
 		a {
 			color: $color1;
 			text-decoration: underline;
