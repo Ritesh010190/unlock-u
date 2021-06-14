@@ -137,12 +137,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												)
 											}
 										/>
-										{loginUserAvatar.designation.length > 5 ? (
+										{loginUserAvatar?.designation && loginUserAvatar?.designation.length > 5 ? (
 											<Tooltip title={loginUserAvatar.designation} arrow>
 												<Typography variant='body2'>{loginUserAvatar.designation.substring(0, 5) + '...'}</Typography>
 											</Tooltip>
 										) : (
-											<Typography variant='body2'>{loginUserAvatar.designation}</Typography>
+											<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
 										)}
 										{/* {loginUserAvatar.designation ? loginUserAvatar.designation : ''} */}
 									</Box>
@@ -182,7 +182,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														primary={`${item.firstName} ${item.lastName}`}
 														secondary={`${item.employeeId === loggedInUserDetail.employeeId ? 'Owner' : ''}`}
 													/>
-													<Typography variant='body2'>{item.designation ? item.designation : ''}</Typography>
+													{item?.designation && item?.designation.length > 25 ? (
+														<Tooltip title={item.designation} arrow>
+															<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='body2'>{item?.designation}</Typography>
+													)}
+													{/* <Typography variant='body2'>{item.designation ? item.designation : ''}</Typography> */}
 												</Box>
 											</Box>
 											{getScoreDetails(item)}
