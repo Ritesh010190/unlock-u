@@ -344,6 +344,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										currentUser={currentUser}
 										handleDeleteOkr={handleDeleteOkr}
 										{...props}
+										isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 									/>
 								)}
 							</ListItem>
