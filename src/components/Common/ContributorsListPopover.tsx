@@ -8,6 +8,7 @@ import {
 	MenuItem,
 	MenuList,
 	Popper,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
@@ -136,9 +137,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												)
 											}
 										/>
-										<Typography variant='body2'>
-											{loginUserAvatar.designation ? loginUserAvatar.designation : ''}
-										</Typography>
+										{loginUserAvatar.designation.length > 5 ? (
+											<Tooltip title={loginUserAvatar.designation} arrow>
+												<Typography variant='body2'>{loginUserAvatar.designation.substring(0, 5) + '...'}</Typography>
+											</Tooltip>
+										) : (
+											<Typography variant='body2'>{loginUserAvatar.designation}</Typography>
+										)}
+										{/* {loginUserAvatar.designation ? loginUserAvatar.designation : ''} */}
 									</Box>
 								</Box>
 								{getScoreDetails(loginUserAvatar)}
