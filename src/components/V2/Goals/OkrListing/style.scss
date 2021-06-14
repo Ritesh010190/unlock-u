@@ -2750,12 +2750,11 @@ span.text-name {
 	padding:0px;
 	min-width:636px;
 	max-height:400px;
-	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 	border-radius: 6px;
 	.link_objective_main{
 		position: relative;
 		.search-link-objective{
-			border-bottom: 2px solid #EFEFEF;
+			border-bottom: 1px solid #EFEFEF;
 			.no-border {
 				border: none !important;
 				width:98%;
@@ -2875,6 +2874,13 @@ span.text-name {
 		display: flex;
 		flex: 1;
 		align-items: center;
+		p:first-child{
+			font-weight:500;
+			color:#292929;
+		}
+		p{
+			color:#626262;
+		}
 	}
 	.selected-user-link{
 		border-bottom: 1.4px solid #EFEFEF;
@@ -2888,13 +2894,16 @@ span.text-name {
 		display:flex;
 	}
 	.myself-txt {
-		padding: 0 0.625em;
 		background: #e3e5e5;
 		border-radius: 3px;
 		margin-left: 0.325em;
 		letter-spacing: 0.1px;
 		font-size: 10px;
 		display: inline-block;
+		line-height: 19px;
+		padding: 0 0.6em;
+		height: 1.7em;
+		margin-top: 0.2em;
 	}
 }
 .linking-objective {
@@ -2949,6 +2958,7 @@ span.text-name {
 	svg {
 		margin-right: 0.2em;
 		vertical-align: middle;
+		margin-top:-3px;
 	}
 	
 }

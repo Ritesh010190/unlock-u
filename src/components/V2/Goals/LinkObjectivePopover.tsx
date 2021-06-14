@@ -4,7 +4,7 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import {
 	SearchIcon,
 	LinkDeleteIcon,
-	LinkOrgIcon,
+	VirtualLinkCrossIcon,
 	LinkDepartmentIcon,
 	LinkTeamIcon,
 } from '../../../config/svg/CommonSvg';
@@ -191,7 +191,10 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												onChange={(e) => handleInputThrottled(e.target.value)}
 												value={searchValue}
 											/>
-											<span onClick={(e) => handleInputThrottled('')}>
+											<span onClick={(e) => {
+												clearSearch();
+												setHideList(true);
+											}}>
 												<LinkDeleteIcon />
 											</span>
 										</div>

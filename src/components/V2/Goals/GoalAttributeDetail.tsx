@@ -20,6 +20,7 @@ import {
 	DashIcon,
 	IndividualIcon,
 	TeamIcon,
+	VirtualLinkCrossIcon,
 	ObjectiveIcon,
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
@@ -770,6 +771,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									) : (
 										<FormLabel component='legend' className='link_objective_desc'>
 											{t('linkObjeativeDescription')}
+											
 										</FormLabel>
 									)}
 								</Box>
