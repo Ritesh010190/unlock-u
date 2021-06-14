@@ -337,15 +337,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
 										okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-									<OkrPopperMenu
-										okr={okr}
-										type={1}
-										t={t}
-										currentUser={currentUser}
-										handleDeleteOkr={handleDeleteOkr}
-										{...props}
-									/>
-								)}
+										<OkrPopperMenu
+											okr={okr}
+											type={1}
+											t={t}
+											currentUser={currentUser}
+											handleDeleteOkr={handleDeleteOkr}
+											{...props}
+										/>
+									)}
 							</ListItem>
 						</List>
 					</Box>
@@ -473,14 +473,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
-																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-															  )
+																(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+															)
 															: []
 													}
 													addButtonClassName='add-btn'
 													avatarClassName=''
 													isButtonVisible={
-														!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false
+														!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED && userDetail?.employeeId === okr?.owner ? true : false
 													}
 													max={3}
 													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -534,6 +534,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													showEditLoader={showEditLoader}
 													currentUser={currentUser}
 													okrMasterData={okrMasterData}
+													teamsOkr={props.teamsOkr}
 												/>
 												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<OkrPopperMenu
