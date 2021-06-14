@@ -89,7 +89,7 @@ export default class CompactViewOKRMap extends SampleBase {
 			/>
 		);
 	};
-	
+
 	render() {
 		const { alignResult } = this.props;
 		//const { t } = useTranslation();
