@@ -381,6 +381,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										handleDeleteOkr={handleDeleteOkr}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -419,6 +421,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										handleDeleteOkr={handleDeleteOkr}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
