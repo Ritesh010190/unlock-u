@@ -38,8 +38,8 @@ export const TeamTabs: React.FC<any> = (props) => {
 								alt='WelcomeImage'
 								imagePath={AlignmentImage}
 							/>
-							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+							<Typography>{t('teamNoDataMsg2')}</Typography>
 						</Box>
 					</Box>
 				</Fragment>
