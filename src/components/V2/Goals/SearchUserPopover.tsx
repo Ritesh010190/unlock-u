@@ -14,17 +14,13 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		popperAddClassName,
 		popperAnchorOrigin,
 		searchPlaceHolderText,
-		isButtonVisible,
-		customClass,
-		hideList,
-		setHideList,
 	} = props;
 	return (
 		<OKRPopover
 			popperClassName={`search-contributor-popup ${popperAddClassName}`}
 			popperInnerClass={'search-contributor-inner'}
 			addButtonClassName='add-btn3'
-			isButtonVisible={isButtonVisible !== undefined ? isButtonVisible : true}
+			isButtonVisible={true}
 			anchorEl={addContributorAnchorEl}
 			open={addContributorOpen}
 			setOpen={setAddContributorOpen}
@@ -40,9 +36,6 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 				defaultFocus={true}
 				onInputChange={handleSearchUserInputChange}
 				placeHolderText={searchPlaceHolderText}
-				customClass={customClass ? customClass : ''}
-				hideList={hideList ? hideList : false}
-				setHideList={setHideList}
 			/>
 		</OKRPopover>
 	);

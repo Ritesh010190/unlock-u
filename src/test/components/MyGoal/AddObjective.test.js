@@ -2,7 +2,7 @@ import React from 'react';
 import { mount } from 'enzyme';
 import { Typography } from '@material-ui/core';
 import { SnackbarProvider } from 'notistack';
-import { AddObjective } from '../../../components/MyGoal/AddObjective';
+import { AddObjective } from '../../../components/MyGoal_old/AddObjective';
 
 describe('<AddObjective />', () => {
 	const props = { addKey: {}, addGoalsStatus: '', editGoalsStatus: '', objective: {}, open: true };

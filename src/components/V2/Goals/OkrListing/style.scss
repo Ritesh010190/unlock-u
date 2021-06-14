@@ -2898,6 +2898,15 @@ span.text-name {
 	}
 }
 .linking-objective {
+	.link_objective_desc{
+		font-size: 14px;
+		font-style: italic;
+		font-weight: 500;
+		color: #292929;
+		opacity: 50%;
+		cursor: default;
+		display:contents;
+	}
 	ul li{
 		cursor: pointer;
 		.objective-chips{
@@ -2942,12 +2951,4 @@ span.text-name {
 		vertical-align: middle;
 	}
 	
-}
-.link_objective_desc{
-	font-size: 14px;
-	font-style: italic;
-	font-weight: 500;
-	color: #292929;
-	opacity: 50%;
-	cursor: default;
 }
