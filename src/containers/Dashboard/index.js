@@ -76,7 +76,7 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 
-import { fetchDirectsReportsMap } from '../../action/alignment';
+import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
 	return {
@@ -188,6 +188,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLinkOwnerData,
 			updateNudgePerson,
 			getLinkObjectiveData,
+			resetAlignment
 		},
 		dispatch
 	);

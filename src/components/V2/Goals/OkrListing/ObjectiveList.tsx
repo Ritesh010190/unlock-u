@@ -398,7 +398,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{currentUser && (
+													{currentUser || kr.isCollaborator && (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
@@ -480,7 +480,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													addButtonClassName='add-btn'
 													avatarClassName=''
 													isButtonVisible={
-														!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED && userDetail?.employeeId === okr?.owner ? true : false
+														!isLocked &&
+															!showArchiveList &&
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+															userDetail?.employeeId === okr?.owner
+															? true
+															: false
 													}
 													max={3}
 													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -557,6 +562,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														handleDeleteOkr={handleDeleteOkr}
 														{...props}
 														currentUser={currentUser}
+														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 													/>
 												)}
 											</ListItem>
