@@ -188,7 +188,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLinkOwnerData,
 			updateNudgePerson,
 			getLinkObjectiveData,
-			resetAlignment
+			resetAlignment,
 		},
 		dispatch
 	);

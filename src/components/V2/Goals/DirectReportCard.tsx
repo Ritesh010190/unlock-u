@@ -50,7 +50,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	useEffect(() => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
 		fetchDirectsReportsMap(data);
-		removeLocalStorageItem('backUrl')
+		removeLocalStorageItem('backUrl');
 	}, []);
 
 	/**
