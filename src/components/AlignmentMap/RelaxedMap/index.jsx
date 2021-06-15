@@ -119,37 +119,6 @@ export default class RelaxedMap extends SampleBase {
 			/>
 		);
 	};
-	// rendereComplete() {
-	// 	// diagramInstance.reset();
-	// 	// diagramInstance.fitToPage();
-	// }
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
-			});
-		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
-	}
 
 	render() {
 		const { alignResult } = this.props;
