@@ -425,20 +425,20 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							)}
 						</Box>
 					)}
-					{openDrawer && (
-						<KeyResultAttributes
-							open={openDrawer}
-							handleDrawerClose={handleDrawerClose}
-							isKRAttributeUpdated={isKRAttributeUpdated}
-							setIsUpdated={setIsUpdated}
-							krAttrDateError={krAttrDateError}
-							setKeyAttribute={setKeyAttribute}
-							keyAttribute={keyAttribute}
-							setKRAttrDateError={setKRAttrDateError}
-							loader={krLoader}
-							{...props}
-						/>
-					)}
+					{/* {openDrawer && ( */}
+					<KeyResultAttributes
+						open={openDrawer}
+						handleDrawerClose={handleDrawerClose}
+						isKRAttributeUpdated={isKRAttributeUpdated}
+						setIsUpdated={setIsUpdated}
+						krAttrDateError={krAttrDateError}
+						setKeyAttribute={setKeyAttribute}
+						keyAttribute={keyAttribute}
+						setKRAttrDateError={setKRAttrDateError}
+						loader={krLoader}
+						{...props}
+					/>
+					{/* )} */}
 					{modalProps.open && (
 						<AlertDialog
 							module={modalProps.module ? modalProps.module : 'user'}
