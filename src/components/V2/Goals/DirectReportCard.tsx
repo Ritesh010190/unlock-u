@@ -6,7 +6,7 @@ import TabsFilter from '../../Common/TabFilters';
 import { CancelIcon } from '../../../config/svg/Action';
 import { getUserDetails } from '../../../config/utils';
 import { HOME, USER_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
@@ -50,6 +50,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	useEffect(() => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
 		fetchDirectsReportsMap(data);
+		removeLocalStorageItem('backUrl');
 	}, []);
 
 	/**
@@ -103,16 +104,23 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const handleCardClick = async (e: any, employeeObj: any) => {
 		e.stopPropagation();
 		e.preventDefault();
-		const data = 'empId=' + employeeObj.employeeId;
-		const resp = await props.getUserById(data);
+		props.resetOkr();
+		const dataObj = 'empId=' + employeeObj.employeeId;
+		const resp = await props.getUserById(dataObj);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 			if (resp.data.entity) {
 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 				setCurrentUser(resp.data.entity);
 			}
-			// props.updatePrevRoute(props.currentRoute);
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: HOME,
+					tabToOpen: 'directReport',
+				})
+			);
 			props.history.push(USER_VIEW);
-			// props.updateRoute(USER_VIEW);
+			props.updateRoute(USER_VIEW);
 		}
 	};
 
