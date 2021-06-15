@@ -1441,6 +1441,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
+		removeLocalStorageItem('teamId');
+		setOpenTeamDetails(null);
 		setTabValue(newValue);
 		setIsTabChanged(true);
 		if (newValue === 0) {
