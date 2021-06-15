@@ -191,10 +191,12 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												onChange={(e) => handleInputThrottled(e.target.value)}
 												value={searchValue}
 											/>
-											<span onClick={(e) => {
-												clearSearch();
-												setHideList(true);
-											}}>
+											<span
+												onClick={(e) => {
+													clearSearch();
+													setHideList(true);
+												}}
+											>
 												<LinkDeleteIcon />
 											</span>
 										</div>
