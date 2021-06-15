@@ -276,20 +276,6 @@ function nodeDefaults(obj, diagram) {
 	obj.height = diagramOkrHelper.GetOkrHeight(obj);
 	obj.offsetX = -window.innerWidth / 2;
 	obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
-
-	obj.expandIcon = {
-		height: 24,
-		width: 24,
-		shape: '',
-		offset: { x: 0.16, y: 1.01 },
-	};
-	obj.collapseIcon = {
-		height: 24,
-		width: 24,
-		shape: '',
-		offset: { x: 0.16, y: 1.01 },
-	};
-	obj.isExpanded = true;
 	return obj;
 }
 //sets default value for Connector.

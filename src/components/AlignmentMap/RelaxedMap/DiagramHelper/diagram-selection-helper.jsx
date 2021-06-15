@@ -50,7 +50,7 @@ export class DiagramSelectionHelper {
 		this.diagramIns = diagramInstance;
 	}
 	GetKrResultItem(args) {
-		if (args && args.actualObject && args.actualObject && args.actualObject.id.indexOf('okrKrItem_') >= 0) {
+		if (args && args.actualObject && args.actualObject.id.indexOf('okrKrItem_') >= 0) {
 			return args.actualObject;
 		}
 		return null;
@@ -58,16 +58,56 @@ export class DiagramSelectionHelper {
 	OnClickDiagram(args, diagramInstance) {
 		this.SetHelpers(diagramInstance);
 		this.RemoveAllSelection();
-		let krItemNode = this.GetKrResultItem(args);
-		if (krItemNode && krItemNode.data && krItemNode.data.kr) {
-			let rootKrNode = this.GetRootKrNode(krItemNode, krItemNode.data.kr);
-			if (rootKrNode && rootKrNode.data && rootKrNode.data.kr) {
-				let okr = rootKrNode.data.okr;
-				let kr = rootKrNode.data.kr;
-				this.SelectKrResult(kr, okr);
+		if (args && args.actualObject) {
+			if (args.actualObject.id.indexOf("_contributorIcon") >= 0) {
+				this.ToggleExpand(args.actualObject)
+			} else {
+				let krItemNode = this.GetKrResultItem(args);
+				if (krItemNode && krItemNode.data && krItemNode.data.kr) {
+					let rootKrNode = this.GetRootKrNode(krItemNode, krItemNode.data.kr);
+					if (rootKrNode && rootKrNode.data && rootKrNode.data.kr) {
+						let okr = rootKrNode.data.okr;
+						let kr = rootKrNode.data.kr;
+						this.SelectKrResult(rootKrNode, kr, okr);
+						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
+					}
+				}
 			}
 		}
 	}
+	ToggleExpand(expNode) {
+		if (expNode && expNode.data) {
+			var parentNodeId = expNode.id.substring(0, expNode.id.indexOf('_'));
+			var parentNode = this.diagramIns.nodes.find((n) => n.id === parentNodeId);
+			if (!parentNode) return;
+			expNode.data.isExpanded = (expNode.data.isExpanded == null || expNode.data.isExpanded == undefined) ? true : expNode.data.isExpanded;
+			//expNode.data = expNode.data.isExpanded ? expNode.data : { isExpanded: true };
+			this.ToggleNodeVisibility(expNode, parentNode, true, !expNode.data.isExpanded);
+		}
+	}
+	ToggleNodeVisibility(expNode, node, isStartNode, toggleVisibility) {
+		var outedges = node.outEdges;
+		for (var i = 0; outedges && i < outedges.length; i++) {
+			this.ToggleOutEdges(expNode, outedges[i], toggleVisibility);
+		}
+		if (!isStartNode) {
+			node.visible = toggleVisibility;
+			expNode.data.isExpanded = toggleVisibility;
+			var gpId = node.id + '_groupElement';
+			var gpEle = document.getElementById(gpId);
+			if (gpEle) {
+				gpEle.style.display = toggleVisibility ? '' : 'none';
+			}
+		}
+	}
+	ToggleOutEdges(expNode, cId, toggleVisibility) {
+		var con = this.diagramIns.connectors.find((c) => c.id === cId);
+		var targetNode = this.diagramIns.nodes.find((n) => n.id === con.targetID);
+		this.ToggleNodeVisibility(expNode, targetNode, false, toggleVisibility);
+		con.visible = toggleVisibility;
+	}
+
+
 	GetRootKrNode(krItemNode, krData) {
 		let parentNode = krItemNode;
 		let isParentKrFound = true;
@@ -87,16 +127,6 @@ export class DiagramSelectionHelper {
 	}
 	IsSelectionHelper(obj) {
 		return obj && obj.id.indexOf('_link_helper') >= 0;
-	}
-	SelectKrResult(krData, okrData) {
-		let element = document.getElementById('kr_' + krData.krId);
-		element.style.border = '2px solid ' + nodeSelectedStyle.strokeColor;
-		element.classList.add('selected');
-		if (krData && krData.childOkrs) {
-			this.AddClass(krData.childOkrs, 'selected');
-			this.CreateConnections(krData, okrData);
-		}
-		this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
 	}
 	GetOrCreateHelperLink(srcHelperNode, targetHelperNode) {
 		let linkId = srcHelperNode.id + '_' + targetHelperNode.id + '_link_helper';
@@ -121,33 +151,48 @@ export class DiagramSelectionHelper {
 		}
 		return link;
 	}
+	CanHighlight(krNode) {
+		if (krNode.data && krNode.data.parentNode) {
+			return this.diagramIns.getNodeObject(krNode.data.parentNode.id).visible;
+		}
+		return false;
+	}
+	SetNodeProperty(node, name, value) {
+		let curNode = this.diagramIns.nodes.find(n => n.id == node.id);
+		if (curNode) {
+			curNode[name] = value;
+		}
+		node[name] = value;
+	}
 	CreateConnections(krData, okrData) {
 		let srcKrId = krData.krId;
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetNode('okrKrItem_' + srcKrId);
-		let srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
-
-		for (let i = 0; i < targetElementIds.length; i++) {
-			let targetKrNode = this.GetNode('okrKrItem_' + targetElementIds[i]);
-			let targetKrData = targetKrNode.data.kr;
-			let targetHelperNode = this.GetOrCreateHelperNode(
-				'okrKrItem_' + targetElementIds[i],
-				'target',
-				targetKrNode,
-				targetKrData
-			);
-			let link = this.GetOrCreateHelperLink(srcHelperNode, targetHelperNode);
-			link.visible = true;
-			let isMyOkr =
-				targetKrNode.data.okr &&
-				!this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
-				targetKrNode.data.okr.isMyOkr;
-			if (!this.reachedMyOkr && isMyOkr) {
-				this.reachedMyOkr = true;
-			}
-			if (targetKrData && targetKrData.childOkrs) {
-				this.AddClass(targetKrData.childOkrs, 'selected');
-				this.CreateConnections(targetKrData, targetKrNode.data.okr);
+		if (this.CanHighlight(srcKrNode)) {
+			let srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
+			for (let i = 0; i < targetElementIds.length; i++) {
+				let targetKrNode = this.GetNode('okrKrItem_' + targetElementIds[i]);
+				if (this.CanHighlight(targetKrNode)) {
+					let targetKrData = targetKrNode.data.kr;
+					let isMyOkr = targetKrNode.data.okr && !this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
+						targetKrNode.data.okr.isMyOkr;
+					if (!this.reachedMyOkr && isMyOkr) {
+						this.reachedMyOkr = true;
+					}
+					if (targetKrData && targetKrData.childOkrs) {
+						this.SelectKrResult(targetKrNode, targetKrData, targetKrNode.data.okr);
+					}
+					let targetHelperNode = this.GetOrCreateHelperNode(
+						'okrKrItem_' + targetElementIds[i],
+						'target',
+						targetKrNode,
+						targetKrData
+					);
+					this.SetNodeProperty(srcHelperNode, "visible", true);
+					this.SetNodeProperty(targetHelperNode, "visible", true);
+					let link = this.GetOrCreateHelperLink(srcHelperNode, targetHelperNode);
+					link.visible = true;
+				}
 			}
 		}
 	}
@@ -186,6 +231,7 @@ export class DiagramSelectionHelper {
 					},
 				},
 			],
+			visible: false
 		};
 		helperNode.offsetX = krNode.offsetX + krNode.width;
 		helperNode.offsetY = krNode.offsetY + krNode.height / 2 - helperNode.height / 2;
@@ -202,6 +248,7 @@ export class DiagramSelectionHelper {
 			width: 50,
 			height: 15,
 			pivot: { x: 0, y: 0 },
+			visible: false,
 			shape: {
 				type: 'Path',
 				data: 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z',
@@ -281,7 +328,7 @@ export class DiagramSelectionHelper {
 				helperNode = this.CreateTargetHelperNode(nodeId, krNode, krData);
 			}
 		}
-		helperNode.visible = true;
+		helperNode.visible = false;
 		return helperNode;
 	}
 	RemoveAllSelection() {
@@ -320,18 +367,29 @@ export class DiagramSelectionHelper {
 		let connModel = this.diagramIns.connectors.find((c) => c.id === connectorId);
 		return connModel;
 	}
+
+	SelectKrResult(krNode, krData, okrData) {
+		if (krNode.visible) {
+			this.AddClassToElement('kr_' + krData.krId)
+			if (krData && krData.childOkrs) {
+				let ins = this;
+				krData.childOkrs.forEach((childId) => {
+					ins.AddClassToElement('kr_' + childId);
+				});
+				this.CreateConnections(krData, okrData);
+			}
+		}
+	}
 	RemoveClass(selector, className) {
 		document.querySelectorAll(selector).forEach((element) => {
 			element.classList.remove(className);
 			element.style.border = '1px solid #cde4ef';
 		});
 	}
-	AddClass(krChilds, className) {
-		krChilds.forEach((childId) => {
-			let element = document.getElementById('kr_' + childId);
-			element.classList.add(className);
-			element.style.border = '2px solid ' + nodeSelectedStyle.strokeColor;
-		});
+	AddClassToElement(elementId) {
+		let element = document.getElementById(elementId);
+		//element.classList.add(className);
+		element.style.border = '2px solid ' + nodeSelectedStyle.strokeColor;
 	}
 	//#endregion
 }

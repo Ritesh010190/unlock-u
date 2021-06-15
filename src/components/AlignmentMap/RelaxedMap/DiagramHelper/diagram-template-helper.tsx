@@ -52,6 +52,34 @@ export class DiagramTemplateHelper {
 		this.userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.year = getLocalStorageItem('currentYear');
 	}
+	public getTemplate(node: any) {
+		let okr = node.data;
+
+		let nodeTemplate = null;
+		if (node.id.indexOf('okrFirstRow') >= 0) {
+			nodeTemplate = getFirstRowTemplate(node.data, this);
+		} else if (node.id.indexOf('okrKrItem') >= 0) {
+			nodeTemplate = getKrItemTemplate(node.data, this);
+		} else if (node.id.indexOf('_contributorIcon') >= 0) {
+			nodeTemplate = getContributorIconTemplate(node.data);
+		} else if (node.id.indexOf('_sourceIcon') >= 0) {
+			nodeTemplate = getSourceIconTemplate(node.data);
+		} else if (node.data && node.data.objectiveType === 2) {
+			nodeTemplate = (
+				<StandaloneCard
+					{...this.props}
+					data={node}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
+				/>
+			);
+		}
+		return nodeTemplate;
+	}
 	setIsSaveDisabled(value: boolean) {
 		this.isSaveDisabled = value;
 	}
@@ -96,30 +124,6 @@ export class DiagramTemplateHelper {
 	}
 	setGaolAttrDateError(value: any) {
 		this.goalAttrDateError = value;
-	}
-	public getTemplate(node: any) {
-		let okr = node.data;
-
-		let nodeTemplate = null;
-		if (node.data && node.data.objectiveType === 2) {
-			nodeTemplate = (
-				<StandaloneCard
-					{...this.props}
-					data={node}
-					userDetail={this.props.userDetail}
-					handleDeleteOkr={this.props.handleDeleteOkr}
-					setOpenDrawer={this.props.setOpenDrawer}
-					setModalProps={this.props.setModalProps}
-					updateProgress={this.props.updateProgress}
-					showEditLoader={this.props.showEditLoader}
-				/>
-			);
-		} else if (node.id.indexOf('okrFirstRow') >= 0) {
-			nodeTemplate = getFirstRowTemplate(node.data, this);
-		} else if (node.id.indexOf('okrKrItem') >= 0) {
-			nodeTemplate = getKrItemTemplate(node.data, this);
-		}
-		return nodeTemplate;
 	}
 	handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		let t = this.props.t;
@@ -374,8 +378,8 @@ export class DiagramTemplateHelper {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-			? true
-			: true;
+				? true
+				: true;
 	};
 	validGoalAttributeAlignmentForm = (formAlignData: any) => {
 		let t = this.props.t;
@@ -450,8 +454,8 @@ export class DiagramTemplateHelper {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-									? objectiveDetail.isPrivate
-									: goalsAttribute.isPrivate,
+										? objectiveDetail.isPrivate
+										: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -564,7 +568,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							type={'krAlignmentMap'}
 							t={t}
 							updateProgress={props.updateProgress}
-							showEditLoader={() => {}}
+							showEditLoader={() => { }}
 							currentUser={currentUser}
 							okrMasterData={props.okrMasterData}
 						/>
@@ -661,6 +665,28 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 		</Box>
 	);
 }
+function getContributorIconTemplate(okr: any) {
+	return (
+		<Box>
+			{okr?.isContributorExist === true && (
+				<IconButton className='connect-icon connect-icon-first'>
+					<IndividualSmallIcon />
+				</IconButton>
+			)}
+		</Box >
+	)
+}
+function getSourceIconTemplate(okr: any) {
+	return (
+		<Box>
+			{okr?.isSourceExist === true && (
+				<IconButton className='connect-icon connect-icon-arrow'>
+					<RightArrowIcon />
+				</IconButton>
+			)}
+		</Box>
+	)
+}
 function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 	let context = relaxMapContext.diagramTemplateHelperContext;
 	context.okr = okr;
@@ -673,16 +699,16 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 		<Box className='alignment-card relaxed-card'>
 			<Box className='objective-section'>
 				<Box className='cardHeader'>
-					{okr?.isContributorExist === true && (
+					{/* {okr?.isContributorExist === true && (
 						<IconButton className='connect-icon connect-icon-first'>
 							<IndividualSmallIcon />
 						</IconButton>
-					)}
-					{okr?.isSourceExist === true && (
+					)} */}
+					{/* {okr?.isSourceExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow'>
 							<RightArrowIcon />
 						</IconButton>
-					)}
+					)} */}
 					<Box className='cardHeader-col1'>
 						<Box className='cardFlag'>
 							<img src={OKRFlag} alt={'Okr flag'} />
@@ -736,10 +762,10 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 							contributorDetails={
 								okr.okrViewContributors && okr.okrViewContributors.length
 									? okr.okrViewContributors.filter(
-											(items: any) =>
-												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-												items.userType !== 'Owner'
-									  )
+										(items: any) =>
+											(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+											items.userType !== 'Owner'
+									)
 									: []
 							}
 							addButtonClassName='add-btn'
