@@ -54,7 +54,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 
 	const handleClose = (event: any) => {
 		setLinkObjectiveOpen(false);
-		if(initial.selected === null && searchValue !== '') {
+		if (initial.selected === null && searchValue !== '') {
 			setInitial({
 				...initial,
 				isLoading: false,
@@ -115,7 +115,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const _handleSearch = async (query: any) => {
 		setsearchValue(query);
 		const resp = await makeAndHandleRequest(query);
-		resp.options = resp.options.filter((user:any) => user.employeeId !== loggedInUserDetail.employeeId);
+		resp.options = resp.options.filter((user: any) => user.employeeId !== loggedInUserDetail.employeeId);
 		setInitial({
 			...initial,
 			isLoading: false,
@@ -204,13 +204,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 								) : (
 									<Box className='search-link-objective'>
 										<div className='search-btn no-border'>
-											<div className='search-icon'>
-											 {searchValue !== ''
-											 	?
-												 <SearchBlueIcon /> :
-												<SearchIcon />
-											 }
-											</div>
+											<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
 											<InputBase
 												placeholder={'Search employee'}
 												className='search-area objective-search no-border'
@@ -230,39 +224,39 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 									</Box>
 								)}
 								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`} id='custom-scroll'>
-									{
-										initial.options.length > 0 ?
-											initial.options.map((option: any) => {
-												return (
-													<Fragment>
-														<Box onClick={(e) => onSelectedUser(option)} className='search-result'>
-															<Box className='search-user-img'>
-																{option.imagePath ? (
-																	<Avatar src={option.imagePath} />
-																) : (
-																	<Avatar>{getUserName(option)}</Avatar>
-																)}
-															</Box>
-															<Box className='search-user-info'>
-																<Box className='user-info'>
-																	<Typography key={option.employeeId} className='info-details'>
-																		<Box>{`${option.firstName} ${option.lastName}`}</Box>
-																	</Typography>
-																	<Typography variant='body2' color='textSecondary'>
-																		{option.designation}
-																	</Typography>
-																</Box>
+									{initial.options.length > 0 ? (
+										initial.options.map((option: any) => {
+											return (
+												<Fragment>
+													<Box onClick={(e) => onSelectedUser(option)} className='search-result'>
+														<Box className='search-user-img'>
+															{option.imagePath ? (
+																<Avatar src={option.imagePath} />
+															) : (
+																<Avatar>{getUserName(option)}</Avatar>
+															)}
+														</Box>
+														<Box className='search-user-info'>
+															<Box className='user-info'>
+																<Typography key={option.employeeId} className='info-details'>
+																	<Box>{`${option.firstName} ${option.lastName}`}</Box>
+																</Typography>
+																<Typography variant='body2' color='textSecondary'>
+																	{option.designation}
+																</Typography>
 															</Box>
 														</Box>
-													</Fragment>
-												);
-											})
-										: searchValue != '' ?
-											<Box className={` no-records-users`}>
-												<NoRecordFound />
-											</Box>
-										: ''
-									}
+													</Box>
+												</Fragment>
+											);
+										})
+									) : searchValue != '' ? (
+										<Box className={` no-records-users`}>
+											<NoRecordFound />
+										</Box>
+									) : (
+										''
+									)}
 								</Box>
 								<Box className='linking-objective-content'>
 									{initial.selected === null && (
@@ -285,9 +279,17 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 													>
 														<Typography className='objective-label'>{item.objectiveName}</Typography>
 														<Typography className='objective-chips'>
-															{item.dueCycle && <span className='objective-chip quarter-chip' title={item.dueCycle}> {item.dueCycle}</span>}
+															{item.dueCycle && (
+																<span className='objective-chip quarter-chip' title={item.dueCycle}>
+																	{' '}
+																	{item.dueCycle}
+																</span>
+															)}
 															{item.teamName && (
-																<span className='objective-chip performance-chip' title={item.teamName}> {item.teamName}</span>
+																<span className='objective-chip performance-chip' title={item.teamName}>
+																	{' '}
+																	{item.teamName}
+																</span>
 															)}
 															{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
 														</Typography>
