@@ -3,6 +3,7 @@ import { Drawer, Button, Box, Typography } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from './Loader';
+import { DrawerTransitionSetting } from '../../config/utils';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -55,7 +56,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
-			transitionDuration={transitionDuration || {}}
+			transitionDuration={DrawerTransitionSetting}
 		>
 			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />

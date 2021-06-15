@@ -615,7 +615,7 @@ body {
 }
 .MuiAutocomplete-popper,
 .MuiTooltip-popper {
-	z-index: 9999 !important;
+	z-index: 99999 !important;
 }
 /*Global Header CSS*/
 @mixin global-header {
@@ -1248,6 +1248,7 @@ body {
 	/**team filter list dropdown menu**/
 	&.team-filter-list-menu {
 		min-width: 14.71em;
+		width: 15.71em;
 		ul {
 			li {
 				padding: 0.61em 0.714em !important;

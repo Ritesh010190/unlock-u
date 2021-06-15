@@ -643,5 +643,7 @@
 	"selectContrib": "User should have atleast one contributor.",
 	"SearchOwner": "Search Owner",
 	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them.",
-	"noobjectivefound": "OOps... No record found!"
+	"noobjectivefound": "OOps... No record found!",
+	"teamNoDataMsg1":"You have not aligned with the team yet.",
+	"teamNoDataMsg2":" Contact support team."
 }

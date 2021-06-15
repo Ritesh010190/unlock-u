@@ -1103,7 +1103,7 @@
 				display: none;
 			}
 			li {
-				padding: 0.4em 0.75em 0.4em 1em;
+				padding: 0.3em 0.75em 0.3em 0.875em;
 				background: $backgroundColor1;
 				width: auto;
 				border-radius: 40px;
@@ -1532,42 +1532,11 @@
 	@include flex;
 	justify-content: space-between;
 	.teams-filter {
-		@include flex;
-		align-items: center;
 		.teams-filter-btns {
 			button {
-				margin-right: 0.5em;
-				padding: 0.33em 0.875em;
-				font-size: $textSize3;
-				font-weight: $fontWeightMed;
-				@include border-radius(6px);
-				@include transition;
-				&:hover {
-					box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
-				}
-				&.all-teams-btn {
-					background: $backgroundColor1;
-					border: 1.4px solid $color2Light1;
-					&.active {
-						box-shadow: 5px 8px 24px rgba(98, 98, 98, 0.3);
-					}
-				}
 				&.team-btn {
-					padding: 0 0 0 15px;
-					border: 0;
-					color: #798819;
-					background: #e8e9a1;
 					&.filterBtn {
-						padding: 0 15px 0 15px;
-					}
-					&.active {
-						@include box-shadow(0px 10px 30px rgba(41, 41, 41, 0.2));
-					}
-					.percentage {
-						padding: 6px;
-						@include border-radius(0 5px 5px 0);
-						color: #fff;
-						margin-left: 10px;
+						padding: 0 1em;
 					}
 					&:last-child {
 						color: #df6321;

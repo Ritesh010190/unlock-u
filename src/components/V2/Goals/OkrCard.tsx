@@ -373,7 +373,7 @@ export const OkrCard: React.FC<any> = (props) => {
 																	<Typography variant='h5'>
 																		{team.teamName && team.teamName.length > 21 ? (
 																			<Tooltip title={team?.teamName} aria-label='Teams'>
-																				<Typography>{team?.teamName.substring(0, 21)}...</Typography>
+																				<Typography>{team?.teamName.substring(0, 17)}...</Typography>
 																			</Tooltip>
 																		) : (
 																			<Typography>{team.teamName}</Typography>

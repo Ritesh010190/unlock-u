@@ -1024,6 +1024,41 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
+			) : props.teamsOkr ? (
+				<Fragment>
+					{userDetail.employeeId === okr.owner ? (
+						<Fragment>
+							{getActionableProgressScore()}
+							<Popper
+								className='popper-progress-bar'
+								open={openProgressDetail}
+								anchorEl={anchorEl}
+								placement='bottom'
+								transition
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
+					) : (
+						<Box className='kr-progress'>
+							<Typography>{okr.score}%</Typography>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								valueLabelDisplay='off'
+								marks={false}
+								step={10}
+								disabled
+							/>
+							{<Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+						</Box>
+					)}
+				</Fragment>
 			) : (
 				<Fragment>
 					{getActionableProgressScore()}
