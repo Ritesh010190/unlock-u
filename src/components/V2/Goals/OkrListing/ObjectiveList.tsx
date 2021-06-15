@@ -337,16 +337,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
 										okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-									<OkrPopperMenu
-										okr={okr}
-										type={1}
-										t={t}
-										currentUser={currentUser}
-										handleDeleteOkr={handleDeleteOkr}
-										{...props}
-										isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-									/>
-								)}
+										<OkrPopperMenu
+											okr={okr}
+											type={1}
+											t={t}
+											currentUser={currentUser}
+											handleDeleteOkr={handleDeleteOkr}
+											{...props}
+											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+										/>
+									)}
 							</ListItem>
 						</List>
 					</Box>
@@ -399,18 +399,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{currentUser ||
-														(kr.isCollaborator && (
-															<Fragment>
-																<OKRButton
-																	className='button-gray-border'
-																	icon={<ContributorIcon />}
-																	title={t('becomeAContributor')}
-																	text={t('becomeAContributor')}
-																	handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
-																/>
+													{(currentUser || kr.isCollaborator) && (
+														<Fragment>
+															<OKRButton
+																className='button-gray-border'
+																icon={<ContributorIcon />}
+																title={t('becomeAContributor')}
+																text={t('becomeAContributor')}
+																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
+															/>
 
-																{/*	<Box className='people-action-message-wrap'>
+															{/*	<Box className='people-action-message-wrap'>
 																<Box className='action-message'>
 																	<InfoIcon />
 																	<Typography variant='body2'>Awaiting response from User</Typography>
@@ -425,8 +424,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	</Typography>
 																</Box>
 													</Box>*/}
-															</Fragment>
-														))}
+														</Fragment>
+													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
@@ -475,17 +474,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
-																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-															  )
+																(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+															)
 															: []
 													}
 													addButtonClassName='add-btn'
 													avatarClassName=''
 													isButtonVisible={
 														!isLocked &&
-														!showArchiveList &&
-														kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-														userDetail?.employeeId === okr?.owner
+															!showArchiveList &&
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+															userDetail?.employeeId === okr?.owner
 															? true
 															: false
 													}
