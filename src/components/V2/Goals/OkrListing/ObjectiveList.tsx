@@ -399,18 +399,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{currentUser ||
-														(kr.isCollaborator && (
-															<Fragment>
-																<OKRButton
-																	className='button-gray-border'
-																	icon={<ContributorIcon />}
-																	title={t('becomeAContributor')}
-																	text={t('becomeAContributor')}
-																	handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
-																/>
+													{(currentUser || kr.isCollaborator) && (
+														<Fragment>
+															<OKRButton
+																className='button-gray-border'
+																icon={<ContributorIcon />}
+																title={t('becomeAContributor')}
+																text={t('becomeAContributor')}
+																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
+															/>
 
-																{/*	<Box className='people-action-message-wrap'>
+															{/*	<Box className='people-action-message-wrap'>
 																<Box className='action-message'>
 																	<InfoIcon />
 																	<Typography variant='body2'>Awaiting response from User</Typography>
@@ -425,8 +424,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	</Typography>
 																</Box>
 													</Box>*/}
-															</Fragment>
-														))}
+														</Fragment>
+													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>

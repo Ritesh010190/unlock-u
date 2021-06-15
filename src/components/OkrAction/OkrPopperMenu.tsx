@@ -36,8 +36,6 @@ import { useSnackbar } from 'notistack';
 import PersonalFeedbackDrawer from '../PersonalFeedback/PersonalFeedbackDrawer';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	console.log(props.isDeleteBtnVisible);
-	console.log(props.isLocked);
 	const {
 		t,
 		okr,
