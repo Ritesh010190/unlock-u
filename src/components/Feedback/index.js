@@ -426,99 +426,99 @@ export default function Feedback(props) {
 				/>
 			)}
 			{/* {openAskFeedback && ( */}
-				<Drawer
-					className='okr-drawer'
-					anchor='right'
-					open={openAskFeedback}
-					onEscapeKeyDown={handleDrawerConfirmation}
-					onBackdropClick={handleDrawerConfirmation}
-					transitionDuration={DrawerTransitionSetting}
-				>
-					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
-						<RightArrowIcon />
-					</IconButton>
-					<AskFeedback
-						isAskFeedback={true}
-						requestOneOnOne={false}
-						{...props}
-						handleFeedbackClose={handleFeedbackClose}
-						handleDrawerConfirmation={handleDrawerConfirmation}
-						feedbackRequestId={props.feedbackRequestId}
-						setFormDataUpdated={setFormDataUpdated}
-					/>
-				</Drawer>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openAskFeedback}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+				transitionDuration={DrawerTransitionSetting}
+			>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+					<RightArrowIcon />
+				</IconButton>
+				<AskFeedback
+					isAskFeedback={true}
+					requestOneOnOne={false}
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+					handleDrawerConfirmation={handleDrawerConfirmation}
+					feedbackRequestId={props.feedbackRequestId}
+					setFormDataUpdated={setFormDataUpdated}
+				/>
+			</Drawer>
 			{/* )} */}
 			{/* {openGiveFeedback && ( */}
-				<Drawer
-					className='okr-drawer'
-					anchor='right'
-					open={openGiveFeedback}
-					onEscapeKeyDown={handleDrawerConfirmation}
-					onBackdropClick={handleDrawerConfirmation}
-					transitionDuration={DrawerTransitionSetting}
-				>
-					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
-						<RightArrowIcon />
-					</IconButton>
-					<AskFeedback
-						isAskFeedback={false}
-						requestOneOnOne={false}
-						{...props}
-						handleFeedbackClose={handleFeedbackClose}
-						handleDrawerConfirmation={handleDrawerConfirmation}
-						notificationBy={notificationBy}
-						currentUser={props.currentUser}
-						feedbackRequestId={props.feedbackRequestId}
-						setFormDataUpdated={setFormDataUpdated}
-						alignmentMap={props.alignmentMap}
-					/>
-				</Drawer>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openGiveFeedback}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+				transitionDuration={DrawerTransitionSetting}
+			>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+					<RightArrowIcon />
+				</IconButton>
+				<AskFeedback
+					isAskFeedback={false}
+					requestOneOnOne={false}
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+					handleDrawerConfirmation={handleDrawerConfirmation}
+					notificationBy={notificationBy}
+					currentUser={props.currentUser}
+					feedbackRequestId={props.feedbackRequestId}
+					setFormDataUpdated={setFormDataUpdated}
+					alignmentMap={props.alignmentMap}
+				/>
+			</Drawer>
 			{/* )} */}
 			{/* {openRequestOneOnOne && ( */}
-				<Drawer
-					className='okr-drawer'
-					anchor='right'
-					open={openRequestOneOnOne}
-					onEscapeKeyDown={handleDrawerConfirmation}
-					onBackdropClick={handleDrawerConfirmation}
-					transitionDuration={DrawerTransitionSetting}
-				>
-					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
-						<RightArrowIcon />
-					</IconButton>
-					<AskFeedback
-						isAskFeedback={false}
-						requestOneOnOne={true}
-						{...props}
-						handleFeedbackClose={handleFeedbackClose}
-						handleRequestOnToOne={handleRequestOnToOne}
-						handleDrawerConfirmation={handleDrawerConfirmation}
-						feedbackRequestId={props.feedbackRequestId}
-						setFormDataUpdated={setFormDataUpdated}
-					/>
-				</Drawer>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openRequestOneOnOne}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+				transitionDuration={DrawerTransitionSetting}
+			>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+					<RightArrowIcon />
+				</IconButton>
+				<AskFeedback
+					isAskFeedback={false}
+					requestOneOnOne={true}
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+					handleRequestOnToOne={handleRequestOnToOne}
+					handleDrawerConfirmation={handleDrawerConfirmation}
+					feedbackRequestId={props.feedbackRequestId}
+					setFormDataUpdated={setFormDataUpdated}
+				/>
+			</Drawer>
 			{/* )} */}
 			{/* {openViewFeedback && ( */}
-				<Drawer
-					className='okr-drawer'
-					anchor='right'
-					open={openViewFeedback}
-					onEscapeKeyDown={handleDrawerConfirmation}
-					onBackdropClick={handleDrawerConfirmation}
-					transitionDuration={DrawerTransitionSetting}
-				>
-					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
-						<RightArrowIcon />
-					</IconButton>
-					<ViewFeedback
-						{...props}
-						handleFeedbackClose={handleFeedbackClose}
-						handleRequestOnToOne={handleRequestOnToOne}
-						handleDrawerConfirmation={handleDrawerConfirmation}
-						feedbackDetailId={props.feedbackDetailId}
-						setFormDataUpdated={setFormDataUpdated}
-					/>
-				</Drawer>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openViewFeedback}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+				transitionDuration={DrawerTransitionSetting}
+			>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+					<RightArrowIcon />
+				</IconButton>
+				<ViewFeedback
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+					handleRequestOnToOne={handleRequestOnToOne}
+					handleDrawerConfirmation={handleDrawerConfirmation}
+					feedbackDetailId={props.feedbackDetailId}
+					setFormDataUpdated={setFormDataUpdated}
+				/>
+			</Drawer>
 			{/* )} */}
 
 			{modalOpen && (
