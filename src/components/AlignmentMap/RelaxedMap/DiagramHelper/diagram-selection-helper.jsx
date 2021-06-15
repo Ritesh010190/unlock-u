@@ -13,7 +13,7 @@ let parentConnectorDefaultStyle = {
 	strokeColor: '#5B708B',
 	strokeWidth: 3,
 	opacity: 1,
-	targetDecorator: {
+	decorator: {
 		fill: '#5B708B',
 		strokeColor: '#5B708B',
 		opacity: 1,
@@ -23,7 +23,7 @@ let parentConnectorHiddenStyle = {
 	strokeColor: '#C8C8C8',
 	strokeWidth: 3,
 	opacity: 0.5,
-	targetDecorator: {
+	decorator: {
 		fill: '#C8C8C8',
 		strokeColor: '#C8C8C8',
 		opacity: 0.5,
@@ -45,9 +45,30 @@ export class DiagramSelectionHelper {
 	diagramIns;
 	allKrHelperLink = [];
 	allKrHelperNodes = [];
-	reachedMyOkr = false;
+	reachedMyOkr = true;
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
+	}
+	DoReverseConnection(diagramInstance) {
+		let ins = this;
+		diagramInstance.connectors.forEach((c) => {
+			if (!this.IsSelectionHelper(c)) {
+				let sourceNode = diagramInstance.nodes.find((n) => n.id === c.sourceID);
+				let targetNode = diagramInstance.nodes.find((n) => n.id === c.targetID);
+				if (sourceNode && targetNode) {
+					c.sourcePortID = sourceNode.ports[1].id;
+					c.targetPortID = targetNode.ports[0].id;
+					if (sourceNode.data && sourceNode.data.isParentOkr) {
+						c.sourceDecorator.shape = "Arrow";
+						c.sourceDecorator.style.strokeColor = parentConnectorDefaultStyle.decorator.strokeColor;
+						c.sourceDecorator.style.fill = parentConnectorDefaultStyle.decorator.fill;
+						c.targetDecorator.shape = "none";
+					}
+				}
+				c.visible = true;
+				diagramInstance.dataBind();
+			}
+		});
 	}
 	GetKrResultItem(args) {
 		if (args && args.actualObject && args.actualObject.id.indexOf('okrKrItem_') >= 0) {
@@ -174,14 +195,15 @@ export class DiagramSelectionHelper {
 				let targetKrNode = this.GetNode('okrKrItem_' + targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					let targetKrData = targetKrNode.data.kr;
-					let isMyOkr = targetKrNode.data.okr && !this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
-						targetKrNode.data.okr.isMyOkr;
-					if (!this.reachedMyOkr && isMyOkr) {
-						this.reachedMyOkr = true;
-					}
+					
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode, targetKrData, targetKrNode.data.okr);
 					}
+					// let isMyOkr = targetKrNode.data.okr && !this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
+					// 	targetKrNode.data.okr.isMyOkr;
+					// if (!this.reachedMyOkr && isMyOkr) {
+					// 	this.reachedMyOkr = true;
+					// }
 					let targetHelperNode = this.GetOrCreateHelperNode(
 						'okrKrItem_' + targetElementIds[i],
 						'target',
@@ -190,6 +212,7 @@ export class DiagramSelectionHelper {
 					);
 					this.SetNodeProperty(srcHelperNode, "visible", true);
 					this.SetNodeProperty(targetHelperNode, "visible", true);
+					
 					let link = this.GetOrCreateHelperLink(srcHelperNode, targetHelperNode);
 					link.visible = true;
 				}
@@ -332,7 +355,7 @@ export class DiagramSelectionHelper {
 		return helperNode;
 	}
 	RemoveAllSelection() {
-		this.reachedMyOkr = false;
+		// this.reachedMyOkr = false;
 		this.RemoveClass('.kr-item', 'selected');
 		for (let i = 0; i < this.allKrHelperNodes.length; i++) {
 			this.diagramIns.remove(this.allKrHelperNodes[i]);
@@ -351,9 +374,14 @@ export class DiagramSelectionHelper {
 				c.style.strokeColor = style.strokeColor;
 				c.style.opacity = style.opacity;
 				if (c.targetDecorator) {
-					c.targetDecorator.style.strokeColor = style.targetDecorator.strokeColor;
-					c.targetDecorator.style.fill = style.targetDecorator.fill;
-					c.targetDecorator.style.opacity = style.targetDecorator.opacity;
+					c.targetDecorator.style.strokeColor = style.decorator.strokeColor;
+					c.targetDecorator.style.fill = style.decorator.fill;
+					c.targetDecorator.style.opacity = style.decorator.opacity;
+				}
+				if (c.sourceDecorator) {
+					c.sourceDecorator.style.strokeColor = style.decorator.strokeColor;
+					c.sourceDecorator.style.fill = style.decorator.fill;
+					c.sourceDecorator.style.opacity = style.decorator.opacity;
 				}
 			}
 		});

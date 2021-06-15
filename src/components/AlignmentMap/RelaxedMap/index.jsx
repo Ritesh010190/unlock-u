@@ -122,7 +122,7 @@ export default class RelaxedMap extends SampleBase {
 					}
 					return item;
 				});
-				DiagramJsonHelper.UpdateChildOkrs(alignmentData);
+				DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 			}
 
 			diagramBox = (
@@ -178,8 +178,7 @@ export default class RelaxedMap extends SampleBase {
 									parentId: 'parent',
 									dataSource: new DataManager(alignmentData),
 									doBinding: (nodeModel, data, diagram) => {
-										//nodeModel.visible = false;
-									},
+									}
 								}}
 								//tool={DiagramTools.ZoomPan}
 								layout={{
@@ -222,20 +221,8 @@ export default class RelaxedMap extends SampleBase {
 								click={(args) => {
 									diagramSelectionHelper.OnClickDiagram(args, diagramInstance);
 								}}
-								created={() => {
-									let ins = this;
-									diagramInstance.connectors.forEach((c) => {
-										if (!diagramSelectionHelper.IsSelectionHelper(c)) {
-											let sourceNode = diagramInstance.nodes.find((n) => n.id === c.sourceID);
-											let targetNode = diagramInstance.nodes.find((n) => n.id === c.targetID);
-											if (sourceNode && targetNode) {
-												c.sourcePortID = sourceNode.ports[1].id;
-												c.targetPortID = targetNode.ports[0].id;
-											}
-											c.visible = true;
-											diagramInstance.dataBind();
-										}
-									});
+								created={() => {									
+									diagramSelectionHelper.DoReverseConnection(diagramInstance);
 									diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramTemplateHelper);
 									diagramLayoutHelper.DockToTop(diagramInstance, diagramOkrHelper);
 
@@ -246,8 +233,6 @@ export default class RelaxedMap extends SampleBase {
 										}
 										diagramInstance.dataBind();
 									});
-
-									// return expandAll(true);
 								}}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />

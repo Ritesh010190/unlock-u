@@ -3,14 +3,14 @@ export class DiagramJsonHelper {
 	static jsonData;
 	static allKrNodes = [];
 	static allKrLink = [];
-	constructor() {}
+	constructor() { }
 	static SetDiagramIns(diagramIns) {
 		this.diagramIns = diagramIns;
 	}
 	static SetData(jsonData) {
 		this.jsonData = jsonData;
 	}
-	static UpdateChildOkrs(jsonData) {
+	static UpdateHelperProperties(jsonData) {
 		this.SetData(jsonData);
 		for (let i = 0; i < this.jsonData.length; i++) {
 			let data = this.jsonData[i];
@@ -30,6 +30,24 @@ export class DiagramJsonHelper {
 						result.krClassNames = '';
 					}
 				}
+			}
+		}
+		let myOkrList = this.jsonData.filter((j) => {
+			return j.isMyOkr;
+		});
+		let ins = this;
+		if (myOkrList) {
+			myOkrList.forEach((d) => {
+				ins.UpdatMyOkrParents(d);
+			});
+		}
+	}
+	static UpdatMyOkrParents(myOkrJson) {
+		if (myOkrJson) {
+			for (let i = 0; i < myOkrJson.parent.length; i++) {
+				let parentJson = this.jsonData.find(j => j.objectiveUniqueId == myOkrJson.parent[i]);
+				parentJson["isParentOkr"] = true;
+				this.UpdatMyOkrParents(parentJson);
 			}
 		}
 	}
