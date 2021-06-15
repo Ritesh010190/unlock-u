@@ -137,9 +137,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												)
 											}
 										/>
-										{loginUserAvatar?.designation && loginUserAvatar?.designation.length > 5 ? (
+										{loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 											<Tooltip title={loginUserAvatar.designation} arrow>
-												<Typography variant='body2'>{loginUserAvatar.designation.substring(0, 5) + '...'}</Typography>
+												<Typography variant='body2'>{loginUserAvatar.designation.substring(0, 25) + '...'}</Typography>
 											</Tooltip>
 										) : (
 											<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>

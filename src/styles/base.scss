@@ -615,7 +615,7 @@ body {
 }
 .MuiAutocomplete-popper,
 .MuiTooltip-popper {
-	z-index: 9999 !important;
+	z-index: 99999 !important;
 }
 /*Global Header CSS*/
 @mixin global-header {
