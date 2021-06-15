@@ -8,8 +8,11 @@ export class DiagramOkrHelper {
 	krHeight = 34;
 	margin = { left: 10, top: 10, right: 10, bottom: 10 };
 	krSpace = 5;
+	portPosition = 36;
 	//#region - Parent Connector Port Creation
 	getLeftPort(node) {
+		let py = (this.portPosition * 100) / node.height;
+
 		let leftMidPort = {
 			style: {
 				strokeColor: 'none',
@@ -20,12 +23,13 @@ export class DiagramOkrHelper {
 			visibility: PortVisibility.Hidden,
 			offset: {
 				x: 0,
-				y: 0.15,
+				y: py / 100,
 			},
 		};
 		return leftMidPort;
 	}
 	getRightPort(node) {
+		let py = (this.portPosition * 100) / node.height;
 		let rightMidPort = {
 			style: {
 				strokeColor: 'none',
@@ -36,7 +40,7 @@ export class DiagramOkrHelper {
 			visibility: PortVisibility.Hidden,
 			offset: {
 				x: 1,
-				y: 0.15,
+				y: py / 100,
 			},
 		};
 		return rightMidPort;
@@ -80,7 +84,7 @@ export class DiagramOkrHelper {
 		let margin = this.margin;
 		let okrFirstRow = {
 			id: node.id + '_okrFirstRow',
-			height: node.height - margin.bottom,
+			height: this.firstRowHeight,
 			width: node.width - margin.right,
 			data: okrData,
 			template: this.diagramTemplateHelper.getTemplate,
