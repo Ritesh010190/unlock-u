@@ -36,6 +36,8 @@ import { useSnackbar } from 'notistack';
 import PersonalFeedbackDrawer from '../PersonalFeedback/PersonalFeedbackDrawer';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
+	console.log(props.isDeleteBtnVisible);
+	console.log(props.isLocked);
 	const {
 		t,
 		okr,
@@ -371,7 +373,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
-															openSettingsDrawer(okr);
+															openSettingsDrawer();
 														}}
 													>
 														<ListItemIcon>
@@ -620,7 +622,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestOnetoOne')} />
 													</MenuItem>
 												),
-												!isLocked && (
+												!isLocked && !props.isDeleteBtnVisible && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
