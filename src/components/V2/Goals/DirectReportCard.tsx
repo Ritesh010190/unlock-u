@@ -164,25 +164,6 @@ export const DirectReportCard: React.FC<any> = (props) => {
 						/>
 					))}
 			</Box>
-
-			{/* {showDrawer && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'givePersonalFeedback'}
-					openDrawer={handleGiveFeedBack}
-					setDrawer={{
-						viewPersonalFeedback: false,
-						askPersonalFeedback: false,
-						givePersonalFeedback: true,
-						requestOneOnOne: false,
-					}}
-					loggedInUser={currentUser}
-					open={true}
-					feedbackData={props.feedbackData}
-					showPersonalFeedback={'give'}
-					setFeedbackData={setFeedbackData}
-				/>
-			)} */}
 		</Fragment>
 	);
 };

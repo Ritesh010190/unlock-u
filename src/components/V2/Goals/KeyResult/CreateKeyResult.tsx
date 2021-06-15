@@ -425,7 +425,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							)}
 						</Box>
 					)}
-					{openDrawer && (
+					{/* {openDrawer && ( */}
 						<KeyResultAttributes
 							open={openDrawer}
 							handleDrawerClose={handleDrawerClose}
@@ -438,7 +438,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							loader={krLoader}
 							{...props}
 						/>
-					)}
+					{/* )} */}
 					{modalProps.open && (
 						<AlertDialog
 							module={modalProps.module ? modalProps.module : 'user'}

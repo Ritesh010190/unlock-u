@@ -18,7 +18,7 @@ import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
-import { isModulePermission, isPermission } from '../../config/utils';
+import { isModulePermission, isPermission, DrawerTransitionSetting } from '../../config/utils';
 import '../../styles/feedback.scss';
 import { useSnackbar } from 'notistack';
 
@@ -425,13 +425,14 @@ export default function Feedback(props) {
 					{...props}
 				/>
 			)}
-			{openAskFeedback && (
+			{/* {openAskFeedback && ( */}
 				<Drawer
 					className='okr-drawer'
 					anchor='right'
 					open={openAskFeedback}
 					onEscapeKeyDown={handleDrawerConfirmation}
 					onBackdropClick={handleDrawerConfirmation}
+					transitionDuration={DrawerTransitionSetting}
 				>
 					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 						<RightArrowIcon />
@@ -446,14 +447,15 @@ export default function Feedback(props) {
 						setFormDataUpdated={setFormDataUpdated}
 					/>
 				</Drawer>
-			)}
-			{openGiveFeedback && (
+			{/* )} */}
+			{/* {openGiveFeedback && ( */}
 				<Drawer
 					className='okr-drawer'
 					anchor='right'
 					open={openGiveFeedback}
 					onEscapeKeyDown={handleDrawerConfirmation}
 					onBackdropClick={handleDrawerConfirmation}
+					transitionDuration={DrawerTransitionSetting}
 				>
 					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 						<RightArrowIcon />
@@ -471,14 +473,15 @@ export default function Feedback(props) {
 						alignmentMap={props.alignmentMap}
 					/>
 				</Drawer>
-			)}
-			{openRequestOneOnOne && (
+			{/* )} */}
+			{/* {openRequestOneOnOne && ( */}
 				<Drawer
 					className='okr-drawer'
 					anchor='right'
 					open={openRequestOneOnOne}
 					onEscapeKeyDown={handleDrawerConfirmation}
 					onBackdropClick={handleDrawerConfirmation}
+					transitionDuration={DrawerTransitionSetting}
 				>
 					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 						<RightArrowIcon />
@@ -494,14 +497,15 @@ export default function Feedback(props) {
 						setFormDataUpdated={setFormDataUpdated}
 					/>
 				</Drawer>
-			)}
-			{openViewFeedback && (
+			{/* )} */}
+			{/* {openViewFeedback && ( */}
 				<Drawer
 					className='okr-drawer'
 					anchor='right'
 					open={openViewFeedback}
 					onEscapeKeyDown={handleDrawerConfirmation}
 					onBackdropClick={handleDrawerConfirmation}
+					transitionDuration={DrawerTransitionSetting}
 				>
 					<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 						<RightArrowIcon />
@@ -515,7 +519,7 @@ export default function Feedback(props) {
 						setFormDataUpdated={setFormDataUpdated}
 					/>
 				</Drawer>
-			)}
+			{/* )} */}
 
 			{modalOpen && (
 				<AlertDialog

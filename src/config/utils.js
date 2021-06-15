@@ -577,3 +577,6 @@ export const minTwoDigits = (n) => {
 	}
 	return (n < 10 ? '0' : '') + n;
 };
+
+//Common drawer animation setting
+export const DrawerTransitionSetting = { enter: 500, exit: 500 };
