@@ -753,13 +753,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												</Typography>
 												<Typography className='objective-chips'>
 													{goalsAttribute.linkedObjective.dueCycle != '' && (
-														<span className='objective-chip quarter-chip'>
+														<span className='objective-chip quarter-chip' title={goalsAttribute.linkedObjective.dueCycle}>
 															{' '}
 															{goalsAttribute.linkedObjective.dueCycle}
 														</span>
 													)}
 													{goalsAttribute.linkedObjective.teamName != '' && (
-														<span className='objective-chip performance-chip'>
+														<span className='objective-chip performance-chip' title={goalsAttribute.linkedObjective.teamName}>
 															{' '}
 															{goalsAttribute.linkedObjective.teamName}
 														</span>
@@ -771,6 +771,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									) : (
 										<FormLabel component='legend' className='link_objective_desc'>
 											{t('linkObjeativeDescription')}
+											
 										</FormLabel>
 									)}
 								</Box>
