@@ -158,7 +158,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			});
 		const privateCopy = privateOkr.isChecked ? [privateOkr] : [];
 		const combined = [...copy, ...copyTypes, ...privateCopy];
-		console.log('combined', combined);
+		//console.log('combined', combined);
 		if (filterApplied) {
 			addAlignmentFilter(combined);
 		}
