@@ -25,4 +25,3 @@ export const globalSearchAPIWithTeam = (searchStr, page, pageSize) => {
 		return globalSearchAPIWithTeamAPI(searchStr, page, pageSize);
 	};
 };
-

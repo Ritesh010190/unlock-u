@@ -112,7 +112,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 			query = ref.current.getInput().value;
 		}
 		let resp;
-		if(isTeamSearch) {
+		if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6);
 		} else {
 			resp = await searchEmployee(query, page, 6);
@@ -296,16 +296,16 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const getLabelKey = (option: any) => {
-		return option.searchType === 1 ?
-		`${option.firstName} ${option.lastName}` :
-		`${option.organisationName}`;
-	}
+		return option.searchType === 1 ? `${option.firstName} ${option.lastName}` : `${option.organisationName}`;
+	};
 
 	const getSecondaryText = (option: any) => {
-		return option.searchType === 2 ?
-					option.firstName ? `${t('leaderLable')} - ${option.firstName} ${option.lastName}` : '' :
-					`${option.designation}`;
-	}
+		return option.searchType === 2
+			? option.firstName
+				? `${t('leaderLable')} - ${option.firstName} ${option.lastName}`
+				: ''
+			: `${option.designation}`;
+	};
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
@@ -344,11 +344,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 									<Box className='search-user-info'>
 										<Box className='user-info'>
 											<Typography key={option.employeeId}>
-												<Highlighter search={text}>
-												{ 
-													getLabelKey(option)
-												}
-												</Highlighter>
+												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
 														Myself
