@@ -16,7 +16,7 @@ import {
 	DeleteIcon,
 	ViewPeopleOkrIcon,
 	NudgeTeamIcon,
-	AlignmentMapIcon
+	AlignmentMapIcon,
 } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
