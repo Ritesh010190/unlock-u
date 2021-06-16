@@ -68,7 +68,7 @@ export class DiagramSelectionHelper {
 					}
 				}
 				c.visible = true;
-				diagramInstance.dataBind();
+				//diagramInstance.dataBind();
 			}
 		});
 	}
@@ -387,7 +387,7 @@ export class DiagramSelectionHelper {
 				}
 			}
 		});
-		this.diagramIns.dataBind();
+		//this.diagramIns.dataBind();
 	}
 	GetNode(nodeId) {
 		let nodeModel = this.diagramIns.nodes.find((n) => n.id === nodeId);

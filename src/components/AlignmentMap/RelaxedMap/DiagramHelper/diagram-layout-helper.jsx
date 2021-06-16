@@ -52,6 +52,38 @@ export class DiagramLayoutHelper {
 		return layoutNodes;
 	}
 	MoveToTop() {
+		let nodes = this.GetLayoutNodes().sort(function (n1, n2) {
+			return n2.offsetX - n1.offsetX;
+		});
+		let updatedNodes = [];
+		nodes.forEach((item, index, array) => {
+			let lowYChildNode = this.GetLowestYNode(item['outEdges']);
+			if (lowYChildNode) {
+				let y = this.GetAvailableY(updatedNodes, item, item.offsetX, lowYChildNode.offsetY);
+				if (y) {
+					item.offsetY = y;
+					diagramOkrHelper.UpdateChildOffsets(item);
+					updatedNodes.push(item);
+				}
+			}
+		});
+	}
+	GetAvailableY(updatedNodes, node, x, y) {
+		let samePosNode = this.GetSameLocationNode(updatedNodes, x, y);
+		if (samePosNode) {
+			y = this.GetAvailableY(updatedNodes, node, x, y + samePosNode.height + 130);
+		}
+		return y;
+	}
+
+	GetSameLocationNode(updatedNodes, x, y) {
+		let node = updatedNodes.find(n => n.offsetX === x && n.offsetY === y);
+		if (node !== null && node !== undefined && node.id !== null && node.id !== undefined) {
+			return node;
+		}
+		return null;
+	}
+	MoveToTop_bkp() {
 		let levelOffsetX = this.GetAllLevelsXValues();
 		for (let i = 0; i < levelOffsetX.length; i++) {
 			let nodes = this.GetSameLevelNodes(levelOffsetX[i]);

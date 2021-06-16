@@ -112,7 +112,7 @@ export class DiagramOkrHelper {
 			height: this.firstRowHeight,
 			width: node.width - margin.right,
 			data: okrData,
-			template: this.diagramTemplateHelper.getTemplate,
+			//template: this.diagramTemplateHelper.getTemplate,
 			shape: {
 				type: 'HTML',
 			},
@@ -132,7 +132,7 @@ export class DiagramOkrHelper {
 			style: {
 				fill: "none"
 			},
-			template: this.diagramTemplateHelper.getTemplate,
+			//template: this.diagramTemplateHelper.getTemplate,
 			shape: {
 				type: 'HTML'
 			},
@@ -150,7 +150,7 @@ export class DiagramOkrHelper {
 				fill: "none"
 			},
 			//margin: { left: node.width, top: 0, right: 0, bottom: 0 },
-			template: this.diagramTemplateHelper.getTemplate,
+			//template: this.diagramTemplateHelper.getTemplate,
 			shape: {
 				type: 'HTML',
 			},
@@ -175,7 +175,7 @@ export class DiagramOkrHelper {
 					height: this.krHeight,
 					width: node.width - margin.left - margin.right,
 					data: { parentNode: node, okr: okrData, kr: okrData.okrViewKeyResults[i] },
-					template: this.diagramTemplateHelper.getTemplate,
+					//template: this.diagramTemplateHelper.getTemplate,
 					shape: {
 						type: 'HTML',
 					},
