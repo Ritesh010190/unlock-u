@@ -10,6 +10,36 @@ export class DiagramLayoutHelper {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
 	}
+	//#region -- Focus Okr Secion
+	FocusMyOkrs(diagramInstance) {
+		let myOkrData = diagramInstance.nodes.filter((j) => {
+			return j.data && j.data.isMyOkr
+		});
+		if (myOkrData && myOkrData.length > 0) {
+			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
+			let totalWidth = (myOkrData[0].width * 3) + (2 * layoutHSpace) + 50 // layout spacing is 400;
+			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
+
+			let currentZoom = diagramInstance.scrollSettings.currentZoom;
+			let zoomDiff = currentZoom - intialZoom;
+			let zoomDiffPercentage = zoomDiff / intialZoom;
+			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
+			diagramInstance.zoomTo(zoomOutOptions);
+			let scrollx = ((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2) +
+				(myOkrData[0].width / 2) * intialZoom);
+			//scrollx= scrollx * intialzoom;
+			let scrollSettings = {
+				//Sets scroll status
+				horizontalOffset: -(scrollx),
+				verticalOffset: -5000
+			}
+			diagramInstance.scrollSettings = scrollSettings;
+			diagramInstance.dataBind();
+		}
+	}
+	//#endregion
+
+	//#region -- Dock To Top Section
 	DockToTop(diagramInstance, diagramOkrHelperIns) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelperIns);
 		this.MoveToTop();
@@ -95,4 +125,5 @@ export class DiagramLayoutHelper {
 		}
 		return false;
 	}
+	//#endregion
 }

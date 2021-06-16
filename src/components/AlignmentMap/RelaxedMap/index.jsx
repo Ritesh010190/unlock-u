@@ -11,6 +11,7 @@ import {
 	LineDistribution,
 	ConnectionPointOrigin,
 	NodeConstraints,
+	DiagramConstraints,
 	ConnectorConstraints,
 	AnnotationConstraints,
 } from '@syncfusion/ej2-react-diagrams';
@@ -170,7 +171,7 @@ export default class RelaxedMap extends SampleBase {
 								id='diagram'
 								ref={(diagram) => (diagramInstance = diagram)}
 								width={'100%'}
-								height={'1500px'}
+								height={'calc(100vh - 265px)'}
 								nodeTemplate={diagramTemplateHelper.getTemplate.bind(this)}
 								snapSettings={{ constraints: SnapConstraints.None }}
 								dataSourceSettings={{
@@ -221,7 +222,7 @@ export default class RelaxedMap extends SampleBase {
 								click={(args) => {
 									diagramSelectionHelper.OnClickDiagram(args, diagramInstance);
 								}}
-								created={() => {									
+								created={() => {
 									diagramSelectionHelper.DoReverseConnection(diagramInstance);
 									diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramTemplateHelper);
 									diagramLayoutHelper.DockToTop(diagramInstance, diagramOkrHelper);
@@ -233,6 +234,8 @@ export default class RelaxedMap extends SampleBase {
 										}
 										diagramInstance.dataBind();
 									});
+									
+									diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 								}}
 							>
 								<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
@@ -313,7 +316,7 @@ function expandAll(isOnLoad = false) {
 	if (diagramInstance) {
 		setTimeout(
 			() => {
-				for (var i = 0; i < diagramInstance.nodes.length; i++) {
+				for (let i = 0; i < diagramInstance.nodes.length; i++) {
 					diagramInstance.nodes[i].isExpanded = isOnLoad ? false : !diagramInstance.nodes[i].isExpanded;
 				}
 				diagramInstance.dataBind();
