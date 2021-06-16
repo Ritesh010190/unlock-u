@@ -458,7 +458,7 @@ export default class TeamsOkr extends Component {
 									}
 								>
 									<ClickAwayListener onClickAway={this.handleClose}>
-										<Box className='contributors contibutor-score teams-data'>
+										<Box className='contributors contibutor-score teams-data' id='custom-scroll'>
 											<Box className='tree-view-popover contributor-details-popover'>
 												<div className='search-btn'>
 													<div className='search-icon'>
@@ -473,7 +473,7 @@ export default class TeamsOkr extends Component {
 												</div>
 												{this.props.treeNodesData != null && this.props.treeNodesData.length > 0 ? (
 													<Box>
-														<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
+														<div className='k-widget k-treeview contributor-details-list teams-list'>
 															<TreeViewComponent
 																ref={(treeview) => {
 																	this.treeObj = treeview;

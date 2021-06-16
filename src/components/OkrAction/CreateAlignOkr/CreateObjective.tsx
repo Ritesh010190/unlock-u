@@ -278,7 +278,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
 			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
 			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
-			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate;
+			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
+			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId);
 
 		if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
 			isUpdated =
@@ -390,6 +391,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 							teamOkrRequests: goalsAttribute.teamOkrRequests
 								? goalsAttribute.teamOkrRequests
 								: objectiveDetail.teamOkrRequests,
+							teamId: goalsAttribute.teamId ? goalsAttribute.teamId : objectiveDetail.teamId,
+							teamName: goalsAttribute.teamName ? goalsAttribute.teamName : objectiveDetail.teamName,
 							owner: goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
 							ownerDesignation: goalsAttribute.ownerDesignation
 								? goalsAttribute.ownerDesignation
@@ -407,6 +410,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 							ownerEmployeeCode: goalsAttribute.ownerEmployeeCode
 								? goalsAttribute.ownerEmployeeCode
 								: objectiveDetail.ownerEmployeeCode,
+							linkedObjectiveId: goalsAttribute.linkedObjectiveId
+								? goalsAttribute.linkedObjectiveId
+								: objectiveDetail.linkedObjectiveId,
+							linkedObjective: goalsAttribute.linkedObjective
+								? goalsAttribute.linkedObjective
+								: objectiveDetail.linkedObjective,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
@@ -742,24 +751,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 				autoSaveData={autoSaveData}
 				isAutoSaving={isAutoSaving}
 			/>
-			{openDrawer && (
-				<GoalAttributes
-					durationCycleDetail={durationCycleDetail}
-					currentCycleEndDate={currentCycleEndDate}
-					open={openDrawer}
-					handleDrawerClose={handleDrawerClose}
-					objectiveDetail={objectiveDetail}
-					t={t}
-					{...props}
-					isGoalAttributeUpdated={isGoalAttributeUpdated}
-					goalAttrDateError={goalAttrDateError}
-					setIsSaveDisabled={setIsSaveDisabled}
-					setGoalsAttribute={setGoalsAttribute}
-					goalsAttribute={goalsAttribute}
-					setGaolAttrDateError={setGaolAttrDateError}
-					loader={loader}
-				/>
-			)}
+			{/* {openDrawer && ( */}
+			<GoalAttributes
+				durationCycleDetail={durationCycleDetail}
+				currentCycleEndDate={currentCycleEndDate}
+				open={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				objectiveDetail={objectiveDetail}
+				t={t}
+				{...props}
+				isGoalAttributeUpdated={isGoalAttributeUpdated}
+				goalAttrDateError={goalAttrDateError}
+				setIsSaveDisabled={setIsSaveDisabled}
+				setGoalsAttribute={setGoalsAttribute}
+				goalsAttribute={goalsAttribute}
+				setGaolAttrDateError={setGaolAttrDateError}
+				loader={loader}
+			/>
+			{/* )} */}
 			{showKr && (
 				<CreateKeyResult
 					currentCycleEndDate={currentCycleEndDate}

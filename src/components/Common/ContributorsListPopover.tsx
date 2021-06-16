@@ -8,6 +8,7 @@ import {
 	MenuItem,
 	MenuList,
 	Popper,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
@@ -61,12 +62,17 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				{kr.updatedOn ? (
 					<Fragment>
 						<Typography variant='body2' style={{ color }}>
-							{kr.contributorsContribution}%
+							{`${kr.contributorsContribution}%`}
 						</Typography>
 						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
 					</Fragment>
 				) : (
-					<></>
+					<Fragment>
+						<Typography variant='body2' style={{ color }}>
+							{`${kr.contributorsContribution}%`}
+						</Typography>
+						<Typography variant='body2'>Not Started</Typography>
+					</Fragment>
 				)}
 			</Box>
 		);
@@ -122,7 +128,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											className='contributor-name'
 											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
 											secondary={
-												loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
+												Boolean(loginUserAvatar.userType) || loginUserAvatar?.userType === '' ? (
+													loginUserAvatar.userType
+												) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
 													'Owner'
 												) : (
 													<Fragment>
@@ -131,9 +139,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												)
 											}
 										/>
-										<Typography variant='body2'>
-											{loginUserAvatar.designation ? loginUserAvatar.designation : ''}
-										</Typography>
+										{loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
+											<Tooltip title={loginUserAvatar.designation} arrow>
+												<Typography variant='body2'>{loginUserAvatar.designation.substring(0, 25) + '...'}</Typography>
+											</Tooltip>
+										) : (
+											<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
+										)}
+										{/* {loginUserAvatar.designation ? loginUserAvatar.designation : ''} */}
 									</Box>
 								</Box>
 								{getScoreDetails(loginUserAvatar)}
@@ -169,9 +182,22 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<ListItemText
 														className='contributor-name'
 														primary={`${item.firstName} ${item.lastName}`}
-														secondary={`${item.employeeId === loggedInUserDetail.employeeId ? 'Owner' : ''}`}
+														secondary={`${
+															Boolean(item?.userType) || item?.userType === ''
+																? item.userType
+																: item.employeeId === loggedInUserDetail.employeeId
+																? 'Owner'
+																: ''
+														}`}
 													/>
-													<Typography variant='body2'>{item.designation ? item.designation : ''}</Typography>
+													{item?.designation && item?.designation.length > 25 ? (
+														<Tooltip title={item.designation} arrow>
+															<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='body2'>{item?.designation}</Typography>
+													)}
+													{/* <Typography variant='body2'>{item.designation ? item.designation : ''}</Typography> */}
 												</Box>
 											</Box>
 											{getScoreDetails(item)}

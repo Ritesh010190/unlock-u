@@ -1,6 +1,13 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
-import { DragIndicator, DeleteIcon, InfoIcon, AddIconSvg, ContributorIcon } from '../../../../config/svg/CommonSvg';
+import {
+	DragIndicator,
+	DeleteIcon,
+	InfoIcon,
+	AddIconSvg,
+	ContributorIcon,
+	LinkIcon,
+} from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
@@ -18,7 +25,7 @@ import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
-import { ListTooltip } from './ListTooltip';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const ObjectiveList: React.FC<any> = (props) => {
@@ -337,6 +344,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										currentUser={currentUser}
 										handleDeleteOkr={handleDeleteOkr}
 										{...props}
+										isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 									/>
 								)}
 							</ListItem>
@@ -372,7 +380,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='okr-keys card-toggle'>
-													<OKRButton className='button-gray-kr ' text={'Key Result'} />
+													<OKRButton
+														className='button-gray-kr'
+														icon={kr?.importedId ? <LinkIcon /> : ''}
+														text={'Key Result'}
+													/>
 													{kr.teamName && kr.teamName.length > 0 ? (
 														<Box className='teams-chips'>
 															<Chip
@@ -387,7 +399,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{currentUser && (
+													{(currentUser || kr.isCollaborator) && (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
@@ -469,7 +481,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													addButtonClassName='add-btn'
 													avatarClassName=''
 													isButtonVisible={
-														!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false
+														!isLocked &&
+														!showArchiveList &&
+														kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+														userDetail?.employeeId === okr?.owner
+															? true
+															: false
 													}
 													max={3}
 													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -523,6 +540,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													showEditLoader={showEditLoader}
 													currentUser={currentUser}
 													okrMasterData={okrMasterData}
+													teamsOkr={props.teamsOkr}
 												/>
 												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 													<OkrPopperMenu
@@ -545,6 +563,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														handleDeleteOkr={handleDeleteOkr}
 														{...props}
 														currentUser={currentUser}
+														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 													/>
 												)}
 											</ListItem>

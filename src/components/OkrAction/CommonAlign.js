@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { AlignObjective } from './AlignObjective';
-import { ImportObjective } from './ImportObjective';
+import { AlignObjective } from '../MyGoal_old/AlignObjective';
+import { ImportObjective } from '../MyGoal_old/ImportObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { formatDate } from '../../config/utils';
 import { Enums } from '../../config/enums';

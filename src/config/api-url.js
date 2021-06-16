@@ -82,6 +82,7 @@ export const UPDATE_KR_PROGRESS_VALUE = `${OkrManagement}/MyGoals/UpdateKrValue`
 export const BECOME_CONTRIBUTOR = `${OkrManagement}/MyGoals/BecomeContributor`;
 export const GET_KR_DETAIL = `${OkrManagement}/MyGoals/GoalKeyDetail`;
 export const GET_OKR_DETAIL = `${OkrManagement}/MyGoals/GoalObjectiveDetail`;
+export const RESET_OBJECTIVE = `${OkrManagement}/MyGoals/ResetOkr`;
 export const GET_LINK_OWNER_DATA = `${UserManagement}/Organisation/TeamDetailsById`;
 
 /** ---------- dashboard --------------- */
@@ -89,6 +90,7 @@ export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 export const MY_GOAL_DETAIL = `${OkrManagement}/Dashboard/GetGoalDetail`;
 export const MY_TEAM_OKR_VIEW = `${OkrManagement}/Dashboard/TeamOkrView`;
 export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
+export const NUDGE_PERSON = `${OkrManagement}/Dashboard/NudgeDirectReporting`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
 
 /** ---------- alignment --------------- */
@@ -137,3 +139,4 @@ export const PERSONAL_FEEDBACK_CANCEL_REQUEST = `${FEEDBACK_BASE_URL}/Personaliz
 export const PERSONAL_FEEDBACK_VIEW = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedback`;
 export const PERSONAL_FEEDBACK_DETAIL = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackResponse`;
 export const PERSONAL_FEEDBACK_ACCEPT_REJECT = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/ApproveRejectRequest`;
+export const GET_LINK_OBJECTIVE_DATA = `${OkrManagement}/MyGoals/LinkObjectiveDetail`;

@@ -20,7 +20,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		handleDrawerClose,
 		okrMasterData,
 		t,
-		durationCycleDetail,
 		currentCycleEndDate,
 		objectiveDetail,
 		isGoalAttributeUpdated,
@@ -196,7 +195,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					<GoalAttributeDetail
 						okrMasterData={okrMasterData}
 						t={t}
-						durationCycleDetail={durationCycleDetail}
 						currentCycleEndDate={currentCycleEndDate}
 						objectiveDetail={objectiveDetail}
 						goalAttrDateError={goalAttrDateError}
@@ -210,7 +208,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						{...props}
 					/>
 				}
-				moreButton={<></>}
+				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}

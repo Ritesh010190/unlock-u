@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { Fragment } from 'react';
 import {
 	LayoutAnimation,
 	DataBinding,
@@ -16,10 +16,13 @@ import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
-import { localBindData } from './teamsData';
+import TeamOkrCard from '../AlignmentListing/TeamOkrCard';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
+import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
+import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
 
 let diagramInstance;
 let template;
@@ -61,32 +64,94 @@ export default class TeamMap extends SampleBase {
 		if (data && data.data.objectiveId !== 0) {
 			if (data.data && data.data.objectiveType === 2) {
 				return (
-					<StandaloneCard
-						{...this.props}
-						data={data}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-					/>
+					<Fragment>
+						{this.props.tabFilter === 'relaxed' ? (
+							<StandaloneCard
+								{...this.props}
+								data={data}
+								userDetail={this.props.userDetail}
+								handleDeleteOkr={this.props.handleDeleteOkr}
+								setOpenDrawer={this.props.setOpenDrawer}
+								setModalProps={this.props.setModalProps}
+								updateProgress={this.props.updateProgress}
+								showEditLoader={this.props.showEditLoader}
+							/>
+						) : this.props.tabFilter === 'compact' ? (
+							<CompactStandaloneCard
+								{...this.props}
+								data={data}
+								userDetail={this.props.userDetail}
+								handleDeleteOkr={this.props.handleDeleteOkr}
+								setOpenDrawer={this.props.setOpenDrawer}
+								setModalProps={this.props.setModalProps}
+								updateProgress={this.props.updateProgress}
+								showEditLoader={this.props.showEditLoader}
+							/>
+						) : this.props.tabFilter === 'ultracompact' ? (
+							<UltraCompactStandaloneCard
+								{...this.props}
+								data={data}
+								userDetail={this.props.userDetail}
+								handleDeleteOkr={this.props.handleDeleteOkr}
+								setOpenDrawer={this.props.setOpenDrawer}
+								setModalProps={this.props.setModalProps}
+								updateProgress={this.props.updateProgress}
+								showEditLoader={this.props.showEditLoader}
+							/>
+						) : (
+							<></>
+						)}
+					</Fragment>
 				);
 			} else if (data.data && data.data.objectiveType === 1) {
 				return (
-					<ObjectiveCard
-						{...this.props}
-						data={data}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-					/>
+					<Fragment>
+						{this.props.tabFilter === 'relaxed' ? (
+							<ObjectiveCard
+								{...this.props}
+								data={data}
+								userDetail={this.props.userDetail}
+								handleDeleteOkr={this.props.handleDeleteOkr}
+								setModalProps={this.props.setModalProps}
+								updateProgress={this.props.updateProgress}
+								showEditLoader={this.props.showEditLoader}
+							/>
+						) : this.props.tabFilter === 'compact' ? (
+							<CompactObjectveCard
+								{...this.props}
+								data={data}
+								userDetail={this.props.userDetail}
+								handleDeleteOkr={this.props.handleDeleteOkr}
+								setModalProps={this.props.setModalProps}
+								updateProgress={this.props.updateProgress}
+								showEditLoader={this.props.showEditLoader}
+							/>
+						) : this.props.tabFilter === 'ultracompact' ? (
+							<UltraCompactObjectiveCard
+								{...this.props}
+								data={data}
+								userDetail={this.props.userDetail}
+								handleDeleteOkr={this.props.handleDeleteOkr}
+								setModalProps={this.props.setModalProps}
+								updateProgress={this.props.updateProgress}
+								showEditLoader={this.props.showEditLoader}
+							/>
+						) : (
+							<></>
+						)}
+					</Fragment>
 				);
 			}
 		}
-		return <TeamOkrRelaxedCard {...this.props} data={data} currentUser={this.props.currentUser} />;
+		return (
+			<TeamOkrCard
+				{...this.props}
+				data={data}
+				currentUser={this.props.currentUser}
+				userDetail={this.props.userDetail}
+				t={this.props.t}
+			/>
+		);
 	};
 
 	rendereComplete() {
@@ -130,9 +195,6 @@ export default class TeamMap extends SampleBase {
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
@@ -218,7 +280,8 @@ export default class TeamMap extends SampleBase {
 								orientation: 'LeftToRight',
 								// orientation: 'TopToBottom',
 								horizontalSpacing: 200,
-								verticalSpacing: 130,
+								verticalSpacing:
+									this.props.tabFilter === 'compact' ? 30 : this.props.tabFilter === 'ultracompact' ? 58 : 130,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
 								getLayoutInfo: (node, options) => {
@@ -235,7 +298,7 @@ export default class TeamMap extends SampleBase {
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram);
+								return nodeDefaults(obj, diagram, this.props.tabFilter);
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
@@ -255,7 +318,7 @@ export default class TeamMap extends SampleBase {
 }
 
 //sets default value for Node.
-function nodeDefaults(obj, diagram) {
+function nodeDefaults(obj, diagram, tabFilter) {
 	//obj.backgroundColor = obj.data.color;
 	obj.style = {
 		fill: 'none',
@@ -269,12 +332,18 @@ function nodeDefaults(obj, diagram) {
 		shape: '',
 		fill: 'white',
 		fillOpacity: 0.1,
-		offset: { x: 0.16, y: 1.01 },
+		offset: {
+			x: tabFilter === 'compact' ? 0.26 : tabFilter === 'ultracompact' ? 0.5 : 0.16,
+			y: tabFilter === 'ultracompact' ? 1.012 : 1.01,
+		},
 		borderColor: '#39a3fa',
 	};
 	obj.expandIcon.verticalAlignment = 'Center';
 	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.16, y: 1.01 };
+	obj.collapseIcon.offset = {
+		x: tabFilter === 'compact' ? 0.26 : tabFilter === 'ultracompact' ? 0.5 : 0.16,
+		y: tabFilter === 'ultracompact' ? 1.012 : 1.01,
+	};
 	obj.collapseIcon.verticalAlignment = 'Center';
 	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
 	obj.collapseIcon.height = 24;
@@ -283,8 +352,10 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 500;
-	obj.height = 180;
+	//obj.width = 500;
+	obj.width = tabFilter === 'ultracompact' ? 404 : 500;
+	//obj.height = 180;
+	obj.height = tabFilter === 'compact' ? 110 : tabFilter === 'ultracompact' ? 41 : 180;
 	obj.offsetX = 800;
 	obj.offsetY = 100;
 	// if (obj.data && obj.data.objectiveType === 1) {

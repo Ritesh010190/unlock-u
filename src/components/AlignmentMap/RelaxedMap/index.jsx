@@ -115,7 +115,7 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				);
 			} else {
-				alignmentData = okrJsonData; //alignResult;
+				alignmentData = alignResult;
 				alignmentData.forEach((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {

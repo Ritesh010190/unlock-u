@@ -152,8 +152,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
-		backUrlNavigation();
-	}, []);
+		if (props.listOkrResult && props.listOkrResult.myGoalOkrResponses) {
+			backUrlNavigation();
+		}
+	}, [props.listOkrResult]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -168,6 +170,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				}
 				removeLocalStorageItem('backUrl');
 			}
+		}
+		if (backUrl.tabToOpen === 'directReport') {
+			setLoader(true);
+			setTabValue(2);
 		}
 	};
 
@@ -1435,12 +1441,16 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
+		removeLocalStorageItem('teamId');
+		setOpenTeamDetails(null);
 		setTabValue(newValue);
 		setIsTabChanged(true);
 		if (newValue === 0) {
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
 			props.updateGoalType('team');
+		} else if (newValue === 2) {
+			props.resetAlignment();
 		}
 	};
 
@@ -1596,7 +1606,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									{/* <Typography variant='h3' className='home-title'>
 								{showArchiveList ? t('archive') : t('myGoals')}
 								</Typography> */}
-									<OkrListingTabs handleTabChange={handleTabChange} tabValue={tabValue} />
+									<OkrListingTabs handleTabChange={handleTabChange} tabValue={tabValue} userDetail={userDetail} />
 									{!showAddGoal && (
 										<Box className='goal-okr-filter'>
 											{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
@@ -1930,7 +1940,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					/>
 				</OkrTabPanel>
 				<OkrTabPanel value={tabValue} index={2}>
-					<DirectReportCard />
+					<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
 				</OkrTabPanel>
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (

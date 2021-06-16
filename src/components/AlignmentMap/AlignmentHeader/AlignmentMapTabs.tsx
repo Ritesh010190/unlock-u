@@ -4,7 +4,7 @@ import { Box, Tab, Tabs } from '@material-ui/core';
 import { AllOkrsIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
-	const { children, value, index, addAlignmentFilter, ...other } = props;
+	const { children, value, index, ...other } = props;
 
 	return (
 		<Box
@@ -35,13 +35,12 @@ function a11yProps(index: number) {
 export const AlignmentMapTabs: React.FC<any> = (props) => {
 	const {
 		tabValue,
-		addAlignmentFilter,
 		handleTabChange,
-		tabFilter,
 		setTabFilter,
 		setTabButtonFilter,
-		tabButtonFilter,
 		userDetail,
+		addAlignmentFilter,
+		addOrganisationFilter,
 	} = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
@@ -49,22 +48,34 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				icon={<AllOkrsIcon />}
 				label='All'
 				onClick={() => {
+					addAlignmentFilter([]);
 					setTabButtonFilter('okrView');
 					setTabFilter('relaxed');
-					addAlignmentFilter([]);
 				}}
 				{...a11yProps(0)}
 			/>
-			{<Tab icon={<TeamIcon />} label='Team OKRs' onClick={() => setTabFilter('relaxed')} {...a11yProps(1)} />}
-			{userDetail.directReports === true ? (
+			{
+				<Tab
+					icon={<TeamIcon />}
+					label='Team OKRs'
+					onClick={() => {
+						addAlignmentFilter([]);
+						setTabFilter('relaxed');
+					}}
+					{...a11yProps(1)}
+				/>
+			}
+			{userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
 					label='Direct Reports'
-					onClick={() => setTabFilter('relaxed')}
+					onClick={() => {
+						addAlignmentFilter([]);
+						addOrganisationFilter([]);
+						setTabFilter('relaxed');
+					}}
 					{...a11yProps(2)}
 				/>
-			) : (
-				<></>
 			)}
 		</Tabs>
 	);

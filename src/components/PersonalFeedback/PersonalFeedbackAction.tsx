@@ -12,17 +12,11 @@ import {
 	ClickAwayListener,
 	ListItemText,
 } from '@material-ui/core';
-import {
-	GiveFeedbackIcon,
-	AskFeedbackIcon,
-	RequestOneOnOneIcon,
-	OkrIcon,
-} from '../../../config/svg/PersonalFeedbackSvg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
-import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
-import PersonalFeedbackDrawer from '../../PersonalFeedback/PersonalFeedbackDrawer';
-import AlertDialog from '../../Common/Dialog';
-import { HOME } from '../../../config/app-url';
+import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from './../../config/svg/PersonalFeedbackSvg';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { DownFilledArrow } from '../../config/svg/ArrowSvg';
+import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
+import AlertDialog from '../Common/Dialog';
 
 export const PersonalFeedbackAction: React.FC<any> = (props) => {
 	const {
@@ -146,14 +140,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 	const resetPersonalFeedbackData = () => {
 		Boolean(showPersonalFeedback) && resetPFData();
 	};
-	/** update current route */
-	const updateCurrentRoute = (e: any, route: any) => {
-		resetOkr();
-		removeLocalStorageItem('currentUser');
-		e.preventDefault();
-		updateRoute(route);
-		props.history.push(route);
-	};
 	return (
 		<Fragment>
 			{!feedbackRedirection && (
@@ -193,12 +179,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('1to1FeedbackPF')} />
 											</MenuItem>
-											{/*<MenuItem onClick={(e: any) => updateCurrentRoute(e, HOME)}>
-												<ListItemIcon>
-													<OkrIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('goals')} />
-						                     </MenuItem>*/}
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>

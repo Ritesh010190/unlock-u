@@ -1,14 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import './style.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
+import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
+import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const contributorDetails = listOkrResult.contributorsLastSevenDaysProgress;
+	const userDetail = getUserDetails();
 
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -23,6 +31,10 @@ export const Dashboard: React.FC<any> = (props) => {
 		}
 		return colorClass;
 	};
+	const handleProgressOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName } = cardDetails;
 
@@ -30,9 +42,15 @@ export const Dashboard: React.FC<any> = (props) => {
 			<Box className='progress-card'>
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
-						<Typography className='bold-text' variant='h3'>
-							{`${cardData[0].score}%`}
-						</Typography>
+						<Box className='user-progress-text'>
+							<Typography className='bold-text' variant='h3'>
+								{`${cardData[0].score}%`}
+							</Typography>
+							<Typography variant='body2' className='progress-started'>
+								<ProgressUpArrow />
+								{`${cardData[0].lastSevenDaysProgress}%`}
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -83,13 +101,29 @@ export const Dashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='progress-card-bottom'>
-					<Box className='okr-counts-text'>
-						<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
-						<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+					<Box className='user-progress-text'>
+						{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 && listOkrResult?.avgScore === 0 ? (
+							<Typography variant='body2' className='progress-not-started'>
+								0% Progress in last 7 Days
+							</Typography>
+						) : listOkrResult?.keyCount && listOkrResult?.keyCount > 0 && listOkrResult?.avgScore > 0 ? (
+							<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
+								<ProgressUpArrow />
+								{listOkrResult.lastSevenDaysProgress}% in last 7 Days
+							</Typography>
+						) : (
+							<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+						)}
 					</Box>
-					<Box className='user-count-txt'>
-						<ProfileIcon />
-						<Typography variant='body2'>12</Typography>
+					<Box className='tabpanel-okr-counts'>
+						<Box className='okr-counts-text'>
+							<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
+							<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+						</Box>
+						<Box className='user-count-txt'>
+							<ProfileIcon />
+							<Typography variant='body2'>{listOkrResult?.contributorsCount || 0}</Typography>
+						</Box>
 					</Box>
 				</Box>
 			</Box>
@@ -97,6 +131,18 @@ export const Dashboard: React.FC<any> = (props) => {
 			<ProgressCard cardName={'Lagging'} cardData={lagging} cardClassName={'yellow'} />
 			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardClassName={'red'} />
 			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardClassName={'grey'} />
+			{open && (
+				<ContributorsListPopover
+					{...props}
+					open={open}
+					setOpen={setOpen}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					contributorDetails={contributorDetails}
+					loginUserAvatar={false}
+					poperContainer={false}
+				/>
+			)}
 		</Box>
 	);
 };
