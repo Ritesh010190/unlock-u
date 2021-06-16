@@ -19,6 +19,7 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import AlertDialog from '../../../Common/Dialog';
 import StandaloneCard from '../../AlignmentListing/StandaloneCard';
+import { DiagramJsonHelper } from './diagram-json-helper';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -128,7 +129,7 @@ export class DiagramTemplateHelper {
 	handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		let t = this.props.t;
 		if (okr.objectiveId > 0) {
-			Promise.allSettled([this.props.getOkrDetail(okr.objectiveId), this.props.getKrDetail(kr.krId)]).then(
+			Promise.allSettled([this.props.getOkrDetail(okr.objectiveId), this.props.getKrDetail(kr[DiagramJsonHelper.bindProps.krId])]).then(
 				(response: any) => {
 					if (response) {
 						let getOKRDetail =
@@ -162,7 +163,7 @@ export class DiagramTemplateHelper {
 	handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(this.props.listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
+		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj[DiagramJsonHelper.bindProps.krId]);
 		let obj = {
 			kr: getKR[0],
 			okr: currentORK[0],
@@ -541,7 +542,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 	return (
 		<Box>
 			<Box className='alignment-kr kr-list'>
-				<Box className='kr-item' id={`kr_${kr?.krId}`} key={`kr_${kr?.krId}`}>
+				<Box className='kr-item' id={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`} key={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`}>
 					{/* {okr?.parent !== '' && (
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
@@ -605,7 +606,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							/>
 						) : (
 							<OkrPopperMenu
-								key={kr?.krId}
+								// key={kr[DiagramJsonHelper.bindProps.krId]}
 								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}

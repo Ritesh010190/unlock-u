@@ -175,8 +175,8 @@ export default class RelaxedMap extends SampleBase {
 								nodeTemplate={diagramTemplateHelper.getTemplate.bind(this)}
 								snapSettings={{ constraints: SnapConstraints.None }}
 								dataSourceSettings={{
-									id: 'objectiveUniqueId',
-									parentId: 'parent',
+									id: DiagramJsonHelper.bindProps.okrId,
+									parentId: DiagramJsonHelper.bindProps.okrParent,
 									dataSource: new DataManager(alignmentData),
 									doBinding: (nodeModel, data, diagram) => {
 									}
@@ -234,7 +234,7 @@ export default class RelaxedMap extends SampleBase {
 										}
 										diagramInstance.dataBind();
 									});
-									
+
 									diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 								}}
 							>

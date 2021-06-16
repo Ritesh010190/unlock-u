@@ -37,7 +37,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 910,
+				"inValue": "$20k", "outValue": "$15k", "krId":910, "krUniqueId": '910',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -101,7 +101,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 1100,
+				"inValue": "$20k", "outValue": "$15k", "krId":1100, "krUniqueId": '1100',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -165,7 +165,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 1200,
+				"inValue": "$20k", "outValue": "$15k", "krId":1200, "krUniqueId": '1200',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -230,7 +230,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 2100,
+				"inValue": "$20k", "outValue": "$15k", "krId":2100, "krUniqueId": '2100',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -251,7 +251,7 @@ let okrJsonData: any = [
 			},
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 2101,
+				"inValue": "$20k", "outValue": "$15k", "krId":2101, "krUniqueId": '2101',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -315,7 +315,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 2200,
+				"inValue": "$20k", "outValue": "$15k", "krId":2200, "krUniqueId": '2200',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -379,7 +379,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 3100,
+				"inValue": "$20k", "outValue": "$15k", "krId":3100, "krUniqueId": '3100',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -443,7 +443,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 3101,
+				"inValue": "$20k", "outValue": "$15k", "krId":3101, "krUniqueId": '3101',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,
@@ -595,7 +595,7 @@ let okrJsonData: any = [
 		"okrViewKeyResults": [
 			{
 				"employeeId": 1499,
-				"inValue": "$20k", "outValue": "$15k", "krId": 4100,
+				"inValue": "$20k", "outValue": "$15k", "krId":4100, "krUniqueId": '4100',
 				"krName": "Test KR",
 				"krScore": 0,
 				"krCurrentValue": 0,

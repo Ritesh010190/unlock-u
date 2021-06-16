@@ -17,7 +17,8 @@ export class DiagramLayoutHelper {
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
-			let totalWidth = (myOkrData[0].width * 3) + (2 * layoutHSpace) + 50 // layout spacing is 400;
+			let extraLeftRightSpace = 50;
+			let totalWidth = (myOkrData[0].width * 3) + (2 * layoutHSpace) + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;

@@ -1,4 +1,5 @@
 import { AnnotationConstraints, PortVisibility } from '@syncfusion/ej2-react-diagrams';
+import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
 	strokeColor: 'rgba(57,158,247,255)',
 	fill: 'white',
@@ -45,7 +46,8 @@ export class DiagramSelectionHelper {
 	diagramIns;
 	allKrHelperLink = [];
 	allKrHelperNodes = [];
-	reachedMyOkr = true;
+	reachedMyOkr = true;	
+	bindProps = DiagramJsonHelper.bindProps;
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
 	}
@@ -133,7 +135,7 @@ export class DiagramSelectionHelper {
 		let parentNode = krItemNode;
 		let isParentKrFound = true;
 		while (isParentKrFound) {
-			let parentKrNode = this.GetNode('okrKrItem_' + krData.parentId);
+			let parentKrNode = this.GetNode('okrKrItem_' + krData[this.bindProps.krParent]);
 			if (parentKrNode && parentKrNode.data && parentKrNode.data.kr) {
 				parentNode = parentKrNode;
 				krData = parentNode.data.kr;
@@ -186,7 +188,7 @@ export class DiagramSelectionHelper {
 		node[name] = value;
 	}
 	CreateConnections(krData, okrData) {
-		let srcKrId = krData.krId;
+		let srcKrId = krData[this.bindProps.krId];
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetNode('okrKrItem_' + srcKrId);
 		if (this.CanHighlight(srcKrNode)) {
@@ -398,7 +400,7 @@ export class DiagramSelectionHelper {
 
 	SelectKrResult(krNode, krData, okrData) {
 		if (krNode.visible) {
-			this.AddClassToElement('kr_' + krData.krId)
+			this.AddClassToElement('kr_' + krData[this.bindProps.krId])
 			if (krData && krData.childOkrs) {
 				let ins = this;
 				krData.childOkrs.forEach((childId) => {

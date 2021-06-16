@@ -1,4 +1,5 @@
 import { PortVisibility } from '@syncfusion/ej2-react-diagrams';
+import { DiagramJsonHelper } from './diagram-json-helper';
 import { DiagramTemplateHelper } from './diagram-template-helper';
 export class DiagramOkrHelper {
 	diagramIns;
@@ -14,6 +15,7 @@ export class DiagramOkrHelper {
 		width: 24, height: 24,
 		margin: { left: 0, top: 15, right: 10, bottom: 10 }
 	}
+	bindProps = DiagramJsonHelper.bindProps;
 	getPortPoints(node, type) {
 		let okr = node.data;
 		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
@@ -169,7 +171,7 @@ export class DiagramOkrHelper {
 		if (okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let okrKrItemRow = {
-					id: 'okrKrItem_' + okrData.okrViewKeyResults[i].krId,
+					id: 'okrKrItem_' + okrData.okrViewKeyResults[i][this.bindProps.krId],
 					height: this.krHeight,
 					width: node.width - margin.left - margin.right,
 					data: { parentNode: node, okr: okrData, kr: okrData.okrViewKeyResults[i] },
@@ -198,7 +200,7 @@ export class DiagramOkrHelper {
 			let startX = node.offsetX + margin.left;
 			let startY = node.offsetY + margin.top + 190;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-				let krId = okrData.okrViewKeyResults[i].krId;
+				let krId = okrData.okrViewKeyResults[i][this.bindProps.krId];
 				let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
 				if (okrKrItemRow) {
 					okrKrItemRow.offsetX = startX;
