@@ -1,4 +1,4 @@
-import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
+import { Box, Chip, IconButton, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';

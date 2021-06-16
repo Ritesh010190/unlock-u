@@ -16,15 +16,13 @@ import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import TeamOkrRelaxedCard from '../AlignmentListing/TeamOkrRelaxedCard';
+import TeamOkrCard from '../AlignmentListing/TeamOkrCard';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
 import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
-import TeamOkrCompactCard from '../AlignmentListing/TeamOkrCompactCard';
-import TeamOkrUltraCompactCard from '../AlignmentListing/TeamOkrUltraCompactCard';
 
 let diagramInstance;
 let template;
@@ -146,35 +144,13 @@ export default class TeamMap extends SampleBase {
 			}
 		}
 		return (
-			<Fragment>
-				{this.props.tabFilter === 'relaxed' ? (
-					<TeamOkrRelaxedCard
-						{...this.props}
-						data={data}
-						currentUser={this.props.currentUser}
-						userDetail={this.props.userDetail}
-						t={this.props.t}
-					/>
-				) : this.props.tabFilter === 'compact' ? (
-					<TeamOkrCompactCard
-						{...this.props}
-						data={data}
-						currentUser={this.props.currentUser}
-						userDetail={this.props.userDetail}
-						t={this.props.t}
-					/>
-				) : this.props.tabFilter === 'ultracompact' ? (
-					<TeamOkrUltraCompactCard
-						{...this.props}
-						data={data}
-						currentUser={this.props.currentUser}
-						userDetail={this.props.userDetail}
-						t={this.props.t}
-					/>
-				) : (
-					<></>
-				)}
-			</Fragment>
+			<TeamOkrCard
+				{...this.props}
+				data={data}
+				currentUser={this.props.currentUser}
+				userDetail={this.props.userDetail}
+				t={this.props.t}
+			/>
 		);
 	};
 
