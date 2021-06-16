@@ -485,7 +485,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-card relaxed-card'>
+			<Box className='alignment-card relaxed-card alignmentmap-card-wrap'>
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>

@@ -45,8 +45,8 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 			<Box
 				className={
 					okr?.krStatusId === Enums.KR_STATUS_PENDING
-						? 'alignment-card ultra-compact-view ultra-view-orphan orphan-btn-active'
-						: 'alignment-card ultra-compact-view ultra-view-orphan'
+						? 'alignment-card ultra-compact-view ultra-view-orphan alignmentmap-card-wrap orphan-btn-active'
+						: 'alignment-card ultra-compact-view ultra-view-orphan alignmentmap-card-wrap'
 				}
 			>
 				<Box className='objective-section'>

@@ -198,7 +198,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-card ultra-compact-view'>
+			<Box className='alignment-card ultra-compact-view alignmentmap-card-wrap'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
 						{okr?.isContributorExist === true && (
