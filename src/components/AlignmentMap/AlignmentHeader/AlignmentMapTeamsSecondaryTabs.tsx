@@ -18,7 +18,6 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 				: 0;
 		return (filterData && filterData.length) || 0;
 	};
-
 	return (
 		<Box className='tabs-secondary secondary-tab-team' id='secondary-tab'>
 			<Box className='secondary-tab-team-left'>
@@ -56,7 +55,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className='active-color'></ListItem>
 				</List>
 			</Box>
-			{showNudgeBar && (
+			{showNudgeBar && teamResult?.length > 0 && (
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>
 						<Typography variant='body2'>
