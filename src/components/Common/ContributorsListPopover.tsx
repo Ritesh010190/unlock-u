@@ -128,7 +128,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											className='contributor-name'
 											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
 											secondary={
-												loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
+												Boolean(loginUserAvatar.userType) || loginUserAvatar?.userType === '' ? (
+													loginUserAvatar.userType
+												) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
 													'Owner'
 												) : (
 													<Fragment>
@@ -180,7 +182,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<ListItemText
 														className='contributor-name'
 														primary={`${item.firstName} ${item.lastName}`}
-														secondary={`${item.employeeId === loggedInUserDetail.employeeId ? 'Owner' : ''}`}
+														secondary={`${
+															Boolean(item?.userType) || item?.userType === ''
+																? item.userType
+																: item.employeeId === loggedInUserDetail.employeeId
+																? 'Owner'
+																: ''
+														}`}
 													/>
 													{item?.designation && item?.designation.length > 25 ? (
 														<Tooltip title={item.designation} arrow>

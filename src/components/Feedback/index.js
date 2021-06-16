@@ -293,13 +293,11 @@ export default function Feedback(props) {
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
 		setOpenRequestOneOnOne(false);
-		// resetFeedback();
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
 			} catch (err) {}
 		}
-		props.setFeedback({});
 		//=== on close right section
 		//=== reset feedback data
 	};

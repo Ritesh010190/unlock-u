@@ -88,11 +88,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
-			props.resetFeedback();
-			setFeedback({ type: 0, open: false });
-			handleClose('');
-		}
+		// if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
+		// 	console.log('===91=====', giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus);
+		// 	setFeedback({ type: 0, open: false });
+		// 	handleClose('');
+		// 	props.resetFeedback();
+		// }
 	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleToggle = (e: any) => {
@@ -335,6 +336,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										okr.employeeId &&
 										userDetail.employeeId !== okr.employeeId && [
 											<MenuItem
+												key='menuItemGiveFeedback'
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
@@ -372,7 +374,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
-															openSettingsDrawer();
+															openSettingsDrawer(okr);
 														}}
 													>
 														<ListItemIcon>
@@ -662,35 +664,35 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
-			<>
-				{feedback.open && (
-					<Feedback
-						feedbackOld={true}
-						openFeedbackType={feedback.reqType}
-						objective={feedback.okr}
-						objId={feedback.goalId}
-						setFeedback={setFeedback}
-						userDetail={userDetail}
-						currentUser={currentUser}
-						alignmentMap={alignmentMap}
-						{...{ ...props, type: feedback.goalType }}
-					/>
-				)}
 
-				{keyRes && (
-					<KeyResultAttributes
-						open={keyRes}
-						keyData={keyData}
-						handleDrawerClose={handleDrawerClose}
-						isKRAttributeUpdated={true}
-						krAttrDateError={krAttrDateError}
-						keyAttribute={keyAttribute}
-						setKRAttrDateError={setKRAttrDateError}
-						goalDetail={goalDetail}
-						{...props}
-					/>
-				)}
-			</>
+			{console.log('ddddddddd', feedback)}
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={feedback.okr}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={userDetail}
+					currentUser={currentUser}
+					alignmentMap={alignmentMap}
+					{...{ ...props, type: feedback.goalType }}
+				/>
+			)}
+
+			{keyRes && (
+				<KeyResultAttributes
+					open={keyRes}
+					keyData={keyData}
+					handleDrawerClose={handleDrawerClose}
+					isKRAttributeUpdated={true}
+					krAttrDateError={krAttrDateError}
+					keyAttribute={keyAttribute}
+					setKRAttrDateError={setKRAttrDateError}
+					goalDetail={goalDetail}
+					{...props}
+				/>
+			)}
 
 			{/* {drawer.askPersonalFeedback && ( */}
 			<PersonalFeedbackDrawer

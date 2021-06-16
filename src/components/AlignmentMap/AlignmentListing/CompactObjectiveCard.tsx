@@ -217,7 +217,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 									objName={okr?.name || ''}
 									description={okr?.objectiveDescription || ''}
 									alignmentMapDescription={true}
-									characterCount={76}
+									characterCount={68}
 									titleClassName={'cardTitle'}
 								/>
 							</Box>

@@ -4,8 +4,8 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import {
 	SearchIcon,
 	LinkDeleteIcon,
-	LinkOrgIcon,
-	LinkDepartmentIcon,
+	VirtualLinkCrossIcon,
+	SearchBlueIcon,
 	LinkTeamIcon,
 } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
@@ -54,6 +54,17 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 
 	const handleClose = (event: any) => {
 		setLinkObjectiveOpen(false);
+		if (initial.selected === null && searchValue !== '') {
+			setInitial({
+				...initial,
+				isLoading: false,
+				options: [],
+				totalCount: 0,
+				selected: null,
+			});
+			setHideList(true);
+			setsearchValue('');
+		}
 	};
 
 	const onSelectedUser = (selected: any) => {
@@ -104,6 +115,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const _handleSearch = async (query: any) => {
 		setsearchValue(query);
 		const resp = await makeAndHandleRequest(query);
+		resp.options = resp.options.filter((user: any) => user.employeeId !== loggedInUserDetail.employeeId);
 		setInitial({
 			...initial,
 			isLoading: false,
@@ -131,6 +143,22 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		setsearchValue(value);
 		delayedQuery(value);
 	};
+	const NoRecordFound = (detail: any) => {
+		const { text } = detail;
+
+		return (
+			<div className='no-teams'>
+				<Box display='flex' justifyContent='left'>
+					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					<Box className='no-record-message' textAlign='center'>
+						<Typography variant='h2' component='h2'>
+							{t('noobjectivefound')}
+						</Typography>
+					</Box>
+				</Box>
+			</div>
+		);
+	};
 
 	return (
 		<Box id='objective-link'>
@@ -153,11 +181,6 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												<Box className='user-info'>
 													<Typography key={initial.selected.employeeId}>
 														<Box>{`${initial.selected.firstName} ${initial.selected.lastName}`}</Box>
-														{initial.selected.employeeId === loggedInUserDetail.employeeId && (
-															<Typography component='span' className='myself-txt' variant='body2'>
-																Myself
-															</Typography>
-														)}
 													</Typography>
 													<Typography variant='body2' color='textSecondary'>
 														{initial.selected.designation}
@@ -181,60 +204,64 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 								) : (
 									<Box className='search-link-objective'>
 										<div className='search-btn no-border'>
-											<div className='search-icon'>
-												<SearchIcon />
-											</div>
+											<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
 											<InputBase
-												placeholder={'Search Employee'}
+												placeholder={'Search employee'}
 												className='search-area objective-search no-border'
 												autoFocus={true}
 												onChange={(e) => handleInputThrottled(e.target.value)}
 												value={searchValue}
 											/>
-											<span onClick={(e) => handleInputThrottled('')}>
+											<span
+												onClick={(e) => {
+													clearSearch();
+													setHideList(true);
+												}}
+											>
 												<LinkDeleteIcon />
 											</span>
 										</div>
 									</Box>
 								)}
 								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`} id='custom-scroll'>
-									{initial.options.map((option: any) => {
-										return (
-											<Fragment>
-												<Box onClick={(e) => onSelectedUser(option)} className='search-result'>
-													<Box className='search-user-img'>
-														{option.imagePath ? (
-															<Avatar src={option.imagePath} />
-														) : (
-															<Avatar>{getUserName(option)}</Avatar>
-														)}
-													</Box>
-													<Box className='search-user-info'>
-														<Box className='user-info'>
-															<Typography key={option.employeeId} className='info-details'>
-																<Box>{`${option.firstName} ${option.lastName}`}</Box>
-																{option.employeeId === loggedInUserDetail.employeeId && (
-																	<Typography component='span' className='myself-txt' variant='body2'>
-																		Myself
-																	</Typography>
-																)}
-															</Typography>
-															<Typography variant='body2' color='textSecondary'>
-																{option.designation}
-															</Typography>
+									{initial.options.length > 0 ? (
+										initial.options.map((option: any) => {
+											return (
+												<Fragment>
+													<Box onClick={(e) => onSelectedUser(option)} className='search-result'>
+														<Box className='search-user-img'>
+															{option.imagePath ? (
+																<Avatar src={option.imagePath} />
+															) : (
+																<Avatar>{getUserName(option)}</Avatar>
+															)}
+														</Box>
+														<Box className='search-user-info'>
+															<Box className='user-info'>
+																<Typography key={option.employeeId} className='info-details'>
+																	<Box>{`${option.firstName} ${option.lastName}`}</Box>
+																</Typography>
+																<Typography variant='body2' color='textSecondary'>
+																	{option.designation}
+																</Typography>
+															</Box>
 														</Box>
 													</Box>
-												</Box>
-											</Fragment>
-										);
-									})}
+												</Fragment>
+											);
+										})
+									) : searchValue != '' ? (
+										<Box className={` no-records-users`}>
+											<NoRecordFound />
+										</Box>
+									) : (
+										''
+									)}
 								</Box>
 								<Box className='linking-objective-content'>
 									{initial.selected === null && (
 										<Box className={` ${!hideList ? 'blur-list' : ''} link-objective-tabs`}>
 											<Tabs className='okr-tabs' aria-label='OKR Tabs'>
-												<Tab icon={<LinkOrgIcon />} value={0} label='Organisation' disabled />
-												<Tab icon={<LinkDepartmentIcon />} value={1} label='My Department' disabled />
 												<Tab icon={<LinkTeamIcon />} value={2} label='My Team' />
 											</Tabs>
 										</Box>
@@ -252,9 +279,17 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 													>
 														<Typography className='objective-label'>{item.objectiveName}</Typography>
 														<Typography className='objective-chips'>
-															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
+															{item.dueCycle && (
+																<span className='objective-chip quarter-chip' title={item.dueCycle}>
+																	{' '}
+																	{item.dueCycle}
+																</span>
+															)}
 															{item.teamName && (
-																<span className='objective-chip performance-chip'> {item.teamName}</span>
+																<span className='objective-chip performance-chip' title={item.teamName}>
+																	{' '}
+																	{item.teamName}
+																</span>
 															)}
 															{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
 														</Typography>
@@ -266,17 +301,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												<span>Loading...</span>
 											</div>
 										) : (
-											<div className='no-teams'>
-												<Box display='flex' justifyContent='left'>
-													<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-													<Box className='no-record-message' textAlign='center'>
-														<Typography variant='h3' component='h3'>
-															{t('noobjectivefound')}
-														</Typography>
-														{/* <Typography>{t('globalSearchNoRecord')}</Typography> */}
-													</Box>
-												</Box>
-											</div>
+											<NoRecordFound />
 										)}
 									</Box>
 								</Box>

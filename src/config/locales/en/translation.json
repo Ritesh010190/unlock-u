@@ -591,7 +591,7 @@
 	"OKRAssignmentType": "Who would you want to assign to?",
 	"OKROwnerDetails": "Who is the owner?",
 	"linkObjeativeTitle": "Link this Objective to another Objective",
-	"linkObjeativeDescription": "Link to an Objective that this Objective will support. These can be Organisational or Team Objectives.",
+	"linkObjeativeDescription": "Link to an Objective that this Objective will support. These can be Team Objectives.",
 	"standalone": "Standalone",
 	"withParentObjective": "With Parent Objective",
 	"goalAttributeText": "Objective Attributes",
