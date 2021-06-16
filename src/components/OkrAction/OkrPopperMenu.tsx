@@ -16,6 +16,7 @@ import {
 	DeleteIcon,
 	ViewPeopleOkrIcon,
 	NudgeTeamIcon,
+	AlignmentMapIcon,
 } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
@@ -299,7 +300,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemIcon>
-												<ViewPeopleOkrIcon />
+												<AlignmentMapIcon />
 											</ListItemIcon>
 											<ListItemText primary={t('alignmentMap')} />
 										</MenuItem>,
