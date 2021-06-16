@@ -115,7 +115,8 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				);
 			} else {
-				alignmentData = okrJsonData; //alignResult;
+				// alignmentData = okrJsonData;
+				alignmentData = alignResult;
 				alignmentData.forEach((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
@@ -269,8 +270,8 @@ function nodeDefaults(obj, diagram) {
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
 	connector.targetDecorator.shape = 'Arrow';
-	connector.type = 'Orthogonal'; // "Bezier";
-	// connector.type = "Bezier";
+	// connector.type = 'Orthogonal'; // "Bezier";
+	connector.type = "Bezier";
 	connector.cornerRadius = 100;
 	connector.targetDecorator.height = 10;
 	connector.targetDecorator.width = 10;
