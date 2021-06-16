@@ -39,6 +39,17 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		type: 'private',
 	});
 
+	// useEffect(() => {
+	// 	console.log('init', privateOkr);
+	// 	if (alignmentFilterData.length) {
+	// 		const privateFilter = alignmentFilterData.filter((item: any) => item.code === 'Private');
+	// 		console.log('init', alignmentFilterData, privateFilter)
+	// 		if (privateFilter.length) {
+	// 			setPrivateOkr(privateFilter[0]);
+	// 		}
+	// 	}
+	// }, []);
+
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
@@ -147,6 +158,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			});
 		const privateCopy = privateOkr.isChecked ? [privateOkr] : [];
 		const combined = [...copy, ...copyTypes, ...privateCopy];
+		//console.log('combined', combined);
 		if (filterApplied) {
 			addAlignmentFilter(combined);
 		}
@@ -176,6 +188,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	const onChangePrivateOkr = (e: any) => {
 		e.preventDefault();
+		console.log('private clicked');
 		setPrivateOkr({ ...privateOkr, isChecked: !privateOkr.isChecked });
 		setfilterApplied(true);
 		setFilter(true);
@@ -298,7 +311,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 													<Typography variant='body2'>View Private OKRs</Typography>
 													<Switch
 														name='checkedB'
-														value={privateOkr.isChecked}
+														checked={privateOkr.isChecked}
 														onChange={(e) => onChangePrivateOkr(e)}
 													/>
 												</ListItem>
