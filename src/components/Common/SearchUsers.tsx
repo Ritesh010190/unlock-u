@@ -28,6 +28,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 		linkObjectiveData,
 		showTeamsUsersOnly,
 		linkSelectedOwner,
+		isTeamSearch,
+		globalSearchAPIWithTeam,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -109,7 +111,12 @@ export const SearchUsers: React.FC<any> = (props) => {
 		if (!query) {
 			query = ref.current.getInput().value;
 		}
-		const resp = await searchEmployee(query, page, 6);
+		let resp;
+		if(isTeamSearch) {
+			resp = await globalSearchAPIWithTeam(query, page, 6);
+		} else {
+			resp = await searchEmployee(query, page, 6);
+		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (module === 'myGoal') {
@@ -288,6 +295,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 		} catch (err) {}
 	};
 
+	const getLabelKey = (option: any) => {
+		return option.searchType === 1 ?
+		`${option.firstName} ${option.lastName}` :
+		`${option.organisationName}`;
+	}
+
+	const getSecondaryText = (option: any) => {
+		return option.searchType === 2 ?
+					option.firstName ? `${t('leaderLable')} - ${option.firstName} ${option.lastName}` : '' :
+					`${option.designation}`;
+	}
+
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box>
@@ -311,7 +330,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					linkSelectedOwner={linkSelectedOwner}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
-					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
+					labelKey={(option: any) => getLabelKey(option)}
 					renderMenuItemChildren={(option: any, props: any) => {
 						if (option.length === 0) {
 							return null;
@@ -325,7 +344,11 @@ export const SearchUsers: React.FC<any> = (props) => {
 									<Box className='search-user-info'>
 										<Box className='user-info'>
 											<Typography key={option.employeeId}>
-												<Highlighter search={text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+												<Highlighter search={text}>
+												{ 
+													getLabelKey(option)
+												}
+												</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
 														Myself
@@ -333,7 +356,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 												)}
 											</Typography>
 											<Typography variant='body2' color='textSecondary'>
-												{option.designation}
+												{getSecondaryText(option)}
 											</Typography>
 											{showTeamsUsersOnly && option?.self !== true && (
 												<Box className='teams-chips'>
