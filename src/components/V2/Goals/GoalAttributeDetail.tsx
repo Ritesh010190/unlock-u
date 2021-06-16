@@ -20,6 +20,7 @@ import {
 	DashIcon,
 	IndividualIcon,
 	TeamIcon,
+	VirtualLinkCrossIcon,
 	ObjectiveIcon,
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
@@ -752,13 +753,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												</Typography>
 												<Typography className='objective-chips'>
 													{goalsAttribute.linkedObjective.dueCycle != '' && (
-														<span className='objective-chip quarter-chip'>
+														<span
+															className='objective-chip quarter-chip'
+															title={goalsAttribute.linkedObjective.dueCycle}
+														>
 															{' '}
 															{goalsAttribute.linkedObjective.dueCycle}
 														</span>
 													)}
 													{goalsAttribute.linkedObjective.teamName != '' && (
-														<span className='objective-chip performance-chip'>
+														<span
+															className='objective-chip performance-chip'
+															title={goalsAttribute.linkedObjective.teamName}
+														>
 															{' '}
 															{goalsAttribute.linkedObjective.teamName}
 														</span>

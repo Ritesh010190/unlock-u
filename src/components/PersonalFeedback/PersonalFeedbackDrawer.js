@@ -8,6 +8,7 @@ import RequestPersonalFeedback from './RequestPersonalFeedback';
 import GivePersonalFeedback from './GivePersonalFeedback';
 import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
+import { DrawerTransitionSetting } from '../../config/utils';
 
 const PersonalFeedbackDrawer = (props) => {
 	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData } = props;
@@ -76,6 +77,7 @@ const PersonalFeedbackDrawer = (props) => {
 				open={props.open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
+				transitionDuration={DrawerTransitionSetting}
 			>
 				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
 					<RightArrowIcon />

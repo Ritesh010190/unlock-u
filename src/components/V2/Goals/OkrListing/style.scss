@@ -2752,24 +2752,33 @@ span.text-name {
 	padding:0px;
 	min-width:636px;
 	max-height:400px;
-	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 	border-radius: 6px;
 	.link_objective_main{
 		position: relative;
+		background-color: #fff;
+		.disp-none{
+			display:none;
+		}
 		.search-link-objective{
-			border-bottom: 2px solid #EFEFEF;
+			border-bottom: 1px solid #EFEFEF;
 			.no-border {
 				border: none !important;
 				width:98%;
 				padding:0em;
 				margin:0em;
 				height:54px;
+				border-radius:0px;
 				.search-icon{
 				height:58px;
 				}
 				input{
 					width:90%;
 					padding-top:10px;
+					
+				}
+				input::placeholder{
+					font-weight:500;
+					font-size:14px;
 				}
 				span svg{
 					cursor:pointer;
@@ -2786,7 +2795,19 @@ span.text-name {
 			.search-result:hover {
 				background-color:#EFEFEF;
 			}
-			
+			.no-records-users{
+				height:306px;
+			  .no-teams{
+				padding-top: 3em;
+				  img{
+					max-width: 44%;
+				  }
+				  .no-record-message{
+					padding-top: 3em;
+				  }
+			  }
+
+			}
 		}
 		.linking-objective-content{
 			position: absolute;
@@ -2818,8 +2839,11 @@ span.text-name {
 			font-weight:500;
 			max-height: 17em;
 			overflow: auto;
-			.no-teams{ img{
-				max-width: 38%;
+			.no-teams
+			{
+				padding-bottom:0em;
+			 img{
+				max-width: 44%;
 				margin-top: 1em;
 				min-width: 38%;
 			}
@@ -2829,16 +2853,21 @@ span.text-name {
 		}
 			ul li{
 				border-bottom:1.4px solid #EFEFEF;
-				padding: 1em 0.8em 1em 1.5em;
+				padding: 0.9em 0.8em 0.9em 1.5em;
 				cursor: pointer;
 				.objective-chips{
 					font-weight:700;
 					margin-top: 0.625em;
 					span{
 						margin-right: 0.518em;
-						padding: 0.3em 0.5em 0.3em 0.5em;
 						border-radius: 3px;
-						font-size:10px;
+						font-size: 10px;
+						display: inline-block;
+						max-width: 117px;
+						overflow: hidden;
+						white-space: nowrap;
+						text-overflow: ellipsis;
+						padding: 0em 0.6em;
 					}
 					.quarter-chip{
 						background: #E3E5E5;
@@ -2854,6 +2883,9 @@ span.text-name {
 					}
 				}
 			
+			}
+			.objective-ul li p:first-child{
+				font-weight: 500;
 			}
 			.objective-ul li:hover,.objective-ul li.active{
 				background: #E5F0FF;
@@ -2877,6 +2909,13 @@ span.text-name {
 		display: flex;
 		flex: 1;
 		align-items: center;
+		p:first-child{
+			font-weight:500;
+			color:#292929;
+		}
+		p{
+			color:#626262;
+		}
 	}
 	.selected-user-link{
 		border-bottom: 1.4px solid #EFEFEF;
@@ -2890,13 +2929,16 @@ span.text-name {
 		display:flex;
 	}
 	.myself-txt {
-		padding: 0 0.625em;
 		background: #e3e5e5;
 		border-radius: 3px;
 		margin-left: 0.325em;
 		letter-spacing: 0.1px;
 		font-size: 10px;
 		display: inline-block;
+		line-height: 19px;
+		padding: 0 0.6em;
+		height: 1.7em;
+		margin-top: 0.2em;
 	}
 }
 .linking-objective {
@@ -2905,9 +2947,9 @@ span.text-name {
 		font-style: italic;
 		font-weight: 500;
 		color: #292929;
-		opacity: 50%;
+		opacity: 0.5;
 		cursor: default;
-		display:contents;
+		padding-left: 1.2em;
 	}
 	ul li{
 		cursor: pointer;
@@ -2916,9 +2958,15 @@ span.text-name {
 			font-weight:700;
 			margin-top: 1em;
 			span{
-				margin-right: 1em;
-				padding: 0.5em 1em 0.5em 1em;
+				margin-right: 0.518em;
 				border-radius: 3px;
+				font-size: 10px;
+				display: inline-block;
+				max-width: 117px;
+				overflow: hidden;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				padding: 0em 0.6em;
 			}
 			.quarter-chip{
 				background: #E3E5E5;
@@ -2951,6 +2999,7 @@ span.text-name {
 	svg {
 		margin-right: 0.2em;
 		vertical-align: middle;
+		margin-top:-3px;
 	}
 	
 }

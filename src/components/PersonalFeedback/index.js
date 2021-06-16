@@ -205,56 +205,56 @@ const PersonalFeedbackMenu = (props) => {
 					</Popper>
 				</Fragment>
 			)}
-			{drawer.viewPersonalFeedback && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'viewPersonalFeedback'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.viewPersonalFeedback}
-					feedbackData={props.feedbackData}
-					showPersonalFeedback={showPersonalFeedback}
-					setFeedbackData={setFeedbackData}
-				/>
-			)}
-			{drawer.askPersonalFeedback && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'askPersonalFeedback'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.askPersonalFeedback}
-					loggedInUser={loggedInUser}
-					currentUser={currentUser}
-					showPersonalFeedback={showPersonalFeedback}
-					setFeedbackData={setFeedbackData}
-				/>
-			)}
-			{drawer.givePersonalFeedback && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'givePersonalFeedback'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.givePersonalFeedback}
-					currentUser={currentUser}
-					feedbackData={props.feedbackData}
-					showPersonalFeedback={showPersonalFeedback}
-					setFeedbackData={setFeedbackData}
-				/>
-			)}
-			{drawer.requestOneOnOne && !Boolean(currentUser) && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'requestOneOnOne'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.requestOneOnOne}
-					currentUser={currentUser}
-					showPersonalFeedback={showPersonalFeedback}
-					setFeedbackData={setFeedbackData}
-				/>
-			)}
+			{/* {drawer.viewPersonalFeedback && ( */}
+			<PersonalFeedbackDrawer
+				{...props}
+				type={'viewPersonalFeedback'}
+				openDrawer={openDrawer}
+				setDrawer={setDrawer}
+				open={drawer.viewPersonalFeedback}
+				feedbackData={props.feedbackData}
+				showPersonalFeedback={showPersonalFeedback}
+				setFeedbackData={setFeedbackData}
+			/>
+			{/* )} */}
+			{/* {drawer.askPersonalFeedback && ( */}
+			<PersonalFeedbackDrawer
+				{...props}
+				type={'askPersonalFeedback'}
+				openDrawer={openDrawer}
+				setDrawer={setDrawer}
+				open={drawer.askPersonalFeedback}
+				loggedInUser={loggedInUser}
+				currentUser={currentUser}
+				showPersonalFeedback={showPersonalFeedback}
+				setFeedbackData={setFeedbackData}
+			/>
+			{/* )} */}
+			{/* {drawer.givePersonalFeedback && ( */}
+			<PersonalFeedbackDrawer
+				{...props}
+				type={'givePersonalFeedback'}
+				openDrawer={openDrawer}
+				setDrawer={setDrawer}
+				open={drawer.givePersonalFeedback}
+				currentUser={currentUser}
+				feedbackData={props.feedbackData}
+				showPersonalFeedback={showPersonalFeedback}
+				setFeedbackData={setFeedbackData}
+			/>
+			{/* )} */}
+			{/* {drawer.requestOneOnOne && !Boolean(currentUser) && ( */}
+			<PersonalFeedbackDrawer
+				{...props}
+				type={'requestOneOnOne'}
+				openDrawer={openDrawer}
+				setDrawer={setDrawer}
+				open={drawer.requestOneOnOne}
+				currentUser={currentUser}
+				showPersonalFeedback={showPersonalFeedback}
+				setFeedbackData={setFeedbackData}
+			/>
+			{/* )} */}
 			{Boolean(currentUser) && currentUser.employeeId && drawer.requestOneOnOne && modalOpen && (
 				<AlertDialog
 					module='oneToOne'
