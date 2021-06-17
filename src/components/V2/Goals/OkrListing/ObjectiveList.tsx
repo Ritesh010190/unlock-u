@@ -337,16 +337,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									(okr.myGoalsDetails &&
 										okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-										<OkrPopperMenu
-											okr={okr}
-											type={1}
-											t={t}
-											currentUser={currentUser}
-											handleDeleteOkr={handleDeleteOkr}
-											{...props}
-											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-										/>
-									)}
+									<OkrPopperMenu
+										okr={okr}
+										type={1}
+										t={t}
+										currentUser={currentUser}
+										handleDeleteOkr={handleDeleteOkr}
+										{...props}
+										isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+									/>
+								)}
 							</ListItem>
 						</List>
 					</Box>
@@ -469,14 +469,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
-												{props.teamsOkr ?
+												{props.teamsOkr ? (
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length
 																? kr.contributors.filter(
-																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																)
+																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+																  )
 																: []
 														}
 														addButtonClassName='add-btn'
@@ -498,22 +498,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-													/> :
+													/>
+												) : (
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length
 																? kr.contributors.filter(
-																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																)
+																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+																  )
 																: []
 														}
 														addButtonClassName='add-btn'
 														avatarClassName=''
 														isButtonVisible={
-															!isLocked &&
-															!showArchiveList &&
-															kr.krStatusId === Enums.KR_STATUS_ACCEPTED
+															!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -527,7 +526,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														currentUser={currentUser}
 														contributorDetailsType={true}
 													/>
-												}
+												)}
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
