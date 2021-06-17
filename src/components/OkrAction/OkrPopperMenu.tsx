@@ -692,7 +692,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			)}
 
 			{/* {drawer.askPersonalFeedback && ( */}
-			<PersonalFeedbackDrawer
+			{/* <PersonalFeedbackDrawer
 				{...props}
 				type={'askPersonalFeedback'}
 				openDrawer={openDrawer}
@@ -702,22 +702,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				currentUser={{ employeeId: drawer.employeeId }}
 				showPersonalFeedback={false}
 				setFeedbackData={() => {}}
-			/>
+			/> */}
 			{/* )} */}
-			{/* {drawer.givePersonalFeedback && ( */}
-			<PersonalFeedbackDrawer
-				{...props}
-				type={'givePersonalFeedback'}
-				openDrawer={openDrawer}
-				setDrawer={setDrawer}
-				open={drawer.givePersonalFeedback}
-				loggedInUser={false}
-				currentUser={{ employeeId: drawer.employeeId }}
-				feedbackData={false}
-				showPersonalFeedback={false}
-				setFeedbackData={() => {}}
-			/>
-			{/* )} */}
+
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}
