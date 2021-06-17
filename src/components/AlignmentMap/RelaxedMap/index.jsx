@@ -26,7 +26,6 @@ import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramTemplateHelper } from './DiagramHelper/diagram-template-helper';
 import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-
 import okrJsonData from './DiagramHelper/okr_data';
 let diagramInstance;
 let diagramLayoutHelper;
@@ -97,11 +96,21 @@ export default class RelaxedMap extends SampleBase {
 		let height = '500px';
 		this.setState({ dHeight: height });
 	}
+	componentWillUnmount() {
+		document.getElementById('relax-map-parent').removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
+	}
+	componentDidMount() {
+		let ins = this;
+		document.getElementById('relax-map-parent').addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+	}
+	handleDiagramAreaMouseMove(e) {
+		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
+	}
 	createDiagram(jsonData) {
 		//alert('relaxmap');
 		return (
 			<DiagramComponent
-				id= "relax-diagram"
+				id="relax-diagram"
 				ref={(diagram) => (diagramInstance = diagram)}
 				width={'100%'}
 				height={'calc(100vh - 265px)'}
@@ -239,7 +248,7 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				</Box>
 				<Box className='control-section'>
-					<Box className='content-wrapper'>
+					<Box id="relax-map-parent" className='content-wrapper'>
 						{this.createDiagram(alignmentData)}
 					</Box>
 				</Box>
@@ -256,9 +265,11 @@ function nodeDefaults(obj, diagram) {
 		fill: 'white',
 		strokeColor: '#9CD3FF',
 		strokeWidth: 1,
-		color: 'white',
-		borderCorner: 30,
+		color: 'white'
 	};
+	obj.shape = {
+		cornerRadius: 10
+	}
 	obj.width = 520;
 	obj.height = diagramOkrHelper.GetOkrHeight(obj);
 	obj.offsetX = -window.innerWidth / 2;
