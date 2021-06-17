@@ -320,13 +320,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (action === 1) {
 			resetObjectiveId();
 		} else {
+			if(modalProps.type === 'private') {
+				objectiveDetail.isPrivate = !modalProps.data;
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
+			}
 			setIsReset(false);
 			setModalProps({ open: false, data: '', type: '' });
 		}
 	};
 
 	const resetObjectiveId = async () => {
-		if (modalProps.type !== 'private') {
+		if (modalProps.type !== 'private' && modalProps.type !== 'teams') {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
@@ -338,6 +342,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				);
 			}
 			assignmentSetter(modalProps.data);
+		} else if (modalProps.type === 'teams') {
+			if (goalsAttribute.goalObjectiveId) {
+				const apiRes = await props.resetObjective(
+					'employeeId=' +
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						goalsAttribute.goalTypeId
+				);
+			}
+			setSelectedTeams(modalProps.data);
 		} else {
 			setIsSaveDisabled(false);
 			if (modalProps.data) {
@@ -352,10 +368,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					);
 				}
 				setCurrentGoalId(2);
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data, goalTypeId: 2 });
+				setGoalsAttribute({ 
+					...goalsAttribute, 
+					isPrivate: modalProps.data, 
+					goalTypeId: 2,
+					teamId: 0,
+					teamName: '',
+					teamOkrRequests: [] 
+				});
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
 			} else {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
@@ -373,10 +398,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setModalProps({ open: false, data: '', type: '' });
 	};
 	const handleIsPrivate = (event: any) => {
-		if (isReset === false) {
+		console.log(event);
+		if (isReset === false && (objectiveDetail.isSaveClicked === true ||  goalDetail.actionType === 'editGoal')) {
+			console.log('AA');
 			setIsReset(true);
 			setModalProps({ open: true, data: event.target.checked, type: 'private' });
 		} else {
+			console.log('BB');
 			setIsSaveDisabled(false);
 			if (event.target.checked) {
 				setCurrentGoalId(2);
@@ -426,6 +454,43 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}, 200);
 	};
 
+	const checkTeamUpdated = (teams:any) => {
+		let x = Object.assign({}, objectiveDetail)
+		let y = Object.assign({}, goalsAttribute)
+		if(teams && teams.length > 0) {
+			console.log(teams,goalsAttribute.goalObjectiveId, objectiveDetail.goalObjectiveId, goalsAttribute.teamOkrRequests, objectiveDetail.teamOkrRequests);
+			if(goalsAttribute.goalObjectiveId && goalsAttribute.goalObjectiveId !== 0) {
+				if(goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
+					if(goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
+						if (isReset === false) {
+							setIsReset(true);
+							setModalProps({ open: true, data: teams, type: 'teams' });
+						} else {
+							setSelectedTeams(teams);
+						}
+					}
+				} else {
+					setSelectedTeams(teams);
+				}
+			} else {
+				console.log(teams, x, y );
+				if(goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
+					if(goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
+						if (isReset === false) {
+							setIsReset(true);
+							setModalProps({ open: true, data: teams, type: 'teams' });
+						} else {
+							setSelectedTeams(teams);
+						}
+					}
+				} else {
+					setSelectedTeams(teams);
+				}
+			}
+		} else {
+			setSelectedTeams(teams);
+		}
+	}
 	return (
 		<Fragment>
 			<Box className='okr-drawer-content'>
@@ -459,7 +524,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
-										<Grid item>{t('publicLabel')}</Grid>
+										<Grid item>{t('publicLabel')}
+												{
+													goalsAttribute.isPrivate === false
+														? 'false' : 'true'
+												}
+												{
+													
+													objectiveDetail.isPrivate === false ? 'false' : 'true'
+												}
+												</Grid>
+
 										<Grid item>
 											<Switch
 												name='checkedB'
@@ -547,7 +622,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							)}
 							<TeamsOkr
 								{...props}
-								setSelectedTeams={setSelectedTeams}
+								setSelectedTeams={checkTeamUpdated}
 								selectedTeams={selectedTeams}
 								selectedValues={selectedValues}
 								setSelectedValues={setSelectedValues}

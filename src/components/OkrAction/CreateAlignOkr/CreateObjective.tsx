@@ -366,6 +366,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					}
 				} else {
 					if (validGoalAttributeForm(goalsAttribute)) {
+						objectiveDetail.isSaveClicked = true;
 						if (goalsAttribute.teamOkrRequests?.length > 0) {
 							objectiveDetail.goalTypeId = 1;
 						}
