@@ -664,8 +664,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
-
-			{console.log('ddddddddd', feedback)}
 			{feedback.open && (
 				<Feedback
 					feedbackOld={true}
@@ -679,7 +677,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
-
 			{keyRes && (
 				<KeyResultAttributes
 					open={keyRes}
