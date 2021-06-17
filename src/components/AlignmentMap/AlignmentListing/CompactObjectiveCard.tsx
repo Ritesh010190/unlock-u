@@ -194,7 +194,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-card compact-view alignmentmap-card-wrap'>
+			<Box className='alignment-card compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
 						{okr?.isContributorExist === true && (

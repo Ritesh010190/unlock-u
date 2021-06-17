@@ -40,7 +40,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	};
 	return (
 		<React.Fragment>
-			<Box className='alignment-card orphan-card alignmentmap-card-wrap'>
+			<Box className='alignment-card orphan-card '>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>

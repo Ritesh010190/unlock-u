@@ -154,12 +154,10 @@ export default class RelaxedMap extends SampleBase {
 											text: 'Reset',
 											//prefixIcon: 'e-diagram-icons e-diagram-reset',
 										},
-										{
+										/*{
 											type: 'Button',
-											//tooltipText: 'Reset',
 											text: 'ToggleExpand',
-											//prefixIcon: 'e-diagram-icons e-diagram-reset',
-										},
+										},*/
 									]}
 								/>
 							</Box>
@@ -178,8 +176,7 @@ export default class RelaxedMap extends SampleBase {
 									id: DiagramJsonHelper.bindProps.okrId,
 									parentId: DiagramJsonHelper.bindProps.okrParent,
 									dataSource: new DataManager(alignmentData),
-									doBinding: (nodeModel, data, diagram) => {
-									}
+									doBinding: (nodeModel, data, diagram) => {},
 								}}
 								//tool={DiagramTools.ZoomPan}
 								layout={{

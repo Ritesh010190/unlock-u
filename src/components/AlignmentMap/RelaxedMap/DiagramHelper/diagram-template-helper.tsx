@@ -20,6 +20,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import AlertDialog from '../../../Common/Dialog';
 import StandaloneCard from '../../AlignmentListing/StandaloneCard';
 import { DiagramJsonHelper } from './diagram-json-helper';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -129,41 +130,44 @@ export class DiagramTemplateHelper {
 	handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		let t = this.props.t;
 		if (okr.objectiveId > 0) {
-			Promise.allSettled([this.props.getOkrDetail(okr.objectiveId), this.props.getKrDetail(kr[DiagramJsonHelper.bindProps.krId])]).then(
-				(response: any) => {
-					if (response) {
-						let getOKRDetail =
-							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
-						let getKRDetail =
-							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-						if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-							if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
-								this.props.setOpenDrawer({
-									open: true,
-									okr: getOKRDetail.data.entity,
-									kr: getKRDetail.data.entity,
-									type: type,
-									KRType: 'WithParent',
-								});
-							} else {
-								this.props.setModalProps({
-									open: true,
-									type: 'AcceptKR',
-									message: t('actionAlreadyTaken'),
-									module: 'user',
-									isCancel: true,
-								});
-							}
+			Promise.allSettled([
+				this.props.getOkrDetail(okr.objectiveId),
+				this.props.getKrDetail(kr[DiagramJsonHelper.bindProps.krId]),
+			]).then((response: any) => {
+				if (response) {
+					let getOKRDetail =
+						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+					let getKRDetail =
+						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+							this.props.setOpenDrawer({
+								open: true,
+								okr: getOKRDetail.data.entity,
+								kr: getKRDetail.data.entity,
+								type: type,
+								KRType: 'WithParent',
+							});
+						} else {
+							this.props.setModalProps({
+								open: true,
+								type: 'AcceptKR',
+								message: t('actionAlreadyTaken'),
+								module: 'user',
+								isCancel: true,
+							});
 						}
 					}
 				}
-			);
+			});
 		}
 	};
 	handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(this.props.listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj[DiagramJsonHelper.bindProps.krId]);
+		let getKR = currentORK[0].myGoalsDetails.filter(
+			(kr: any) => kr.goalKeyId === krObj[DiagramJsonHelper.bindProps.krId]
+		);
 		let obj = {
 			kr: getKR[0],
 			okr: currentORK[0],
@@ -379,8 +383,8 @@ export class DiagramTemplateHelper {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-				? true
-				: true;
+			? true
+			: true;
 	};
 	validGoalAttributeAlignmentForm = (formAlignData: any) => {
 		let t = this.props.t;
@@ -455,8 +459,8 @@ export class DiagramTemplateHelper {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-										? objectiveDetail.isPrivate
-										: goalsAttribute.isPrivate,
+									? objectiveDetail.isPrivate
+									: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -542,7 +546,11 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 	return (
 		<Box>
 			<Box className='alignment-kr kr-list'>
-				<Box className='kr-item' id={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`} key={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`}>
+				<Box
+					className='kr-item'
+					id={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`}
+					key={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`}
+				>
 					{/* {okr?.parent !== '' && (
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
@@ -569,7 +577,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							type={'krAlignmentMap'}
 							t={t}
 							updateProgress={props.updateProgress}
-							showEditLoader={() => { }}
+							showEditLoader={() => {}}
 							currentUser={currentUser}
 							okrMasterData={props.okrMasterData}
 						/>
@@ -670,23 +678,23 @@ function getContributorIconTemplate(okr: any) {
 	return (
 		<Box>
 			{okr?.isContributorExist === true && (
-				<IconButton className='connect-icon connect-icon-first'>
+				<IconButton className='connect-icon connect-icon-first connect-icon-syncfusion'>
 					<IndividualSmallIcon />
 				</IconButton>
 			)}
-		</Box >
-	)
+		</Box>
+	);
 }
 function getSourceIconTemplate(okr: any) {
 	return (
 		<Box>
 			{okr?.isSourceExist === true && (
-				<IconButton className='connect-icon connect-icon-arrow'>
+				<IconButton className='connect-icon connect-icon-arrow connect-icon-syncfusion'>
 					<RightArrowIcon />
 				</IconButton>
 			)}
 		</Box>
-	)
+	);
 }
 function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 	let context = relaxMapContext.diagramTemplateHelperContext;
@@ -697,7 +705,7 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 	let handleDeleteOkr = props.handleDeleteOkr;
 	let openSettingsDrawer = context.openSettingsDrawer;
 	return (
-		<Box className='alignment-card relaxed-card'>
+		<Box className='alignment-card relaxed-card alignmentmap-card-wrap'>
 			<Box className='objective-section'>
 				<Box className='cardHeader'>
 					{/* {okr?.isContributorExist === true && (
@@ -715,17 +723,14 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 							<img src={OKRFlag} alt={'Okr flag'} />
 						</Box>
 						<Box className='okr-after-edit'>
-							{okr?.name.length > 92 ? (
-								<Tooltip title={okr?.name} arrow>
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name.substring(0, 92)}...
-									</Typography>
-								</Tooltip>
-							) : (
-								<Typography variant='h4' className='cardTitle'>
-									{okr?.name}
-								</Typography>
-							)}
+							<ListTooltip
+								objName={okr?.name || ''}
+								description={okr?.objectiveDescription || ''}
+								alignmentMapDescription={true}
+								characterCount={86}
+								titleClassName={'cardTitle'}
+								currentUser={currentUser}
+							/>
 						</Box>
 					</Box>
 					<Box className='cardHeader-col2'>
@@ -763,10 +768,10 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 							contributorDetails={
 								okr.okrViewContributors && okr.okrViewContributors.length
 									? okr.okrViewContributors.filter(
-										(items: any) =>
-											(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-											items.userType !== 'Owner'
-									)
+											(items: any) =>
+												(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+												items.userType !== 'Owner'
+									  )
 									: []
 							}
 							addButtonClassName='add-btn'

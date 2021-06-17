@@ -38,7 +38,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 	};
 	return (
 		<React.Fragment>
-			<Box className='alignment-card compact-view compact-view-orphan alignmentmap-card-wrap'>
+			<Box className='alignment-card compact-view compact-view-orphan'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
 						{okr?.isContributorExist === true && (
