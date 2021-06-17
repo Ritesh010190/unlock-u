@@ -70,7 +70,7 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
-						className='popper-menu-list team-list-menu '
+						className='popper-menu-list team-list-menu directReportMenu'
 						open={openTeamMenu}
 						anchorEl={anchorEl}
 						placement='bottom-start'

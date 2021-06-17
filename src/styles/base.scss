@@ -1238,11 +1238,21 @@ body {
 .popper-menu-list {
 	margin-right: 1.65em;
 	z-index: 9990;
+	&.directReportMenu {
+		z-index: 9;
+		min-width: 14.625em;
+		ul li svg {
+			margin-right: 0em;
+		}
+	}
 	&.team-list-menu {
 		z-index: 9;
 		min-width: 18.375em;
 		ul li svg {
 			margin-right: 0em;
+		}
+		&.directReportMenu {
+			min-width: 14.625em;
 		}
 	}
 	/**team filter list dropdown menu**/
