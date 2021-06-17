@@ -325,7 +325,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
+						<Typography>{okr.krScore}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
@@ -652,7 +652,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Paper>
 				<Box className='progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
-						{t('wantsContribution', { name: okr.firstName ? okr.firstName + ' ' + okr.lastName : '' })}
+						{t('wantsContribution', { name: okr.ownerFirstName ? okr.ownerFirstName + ' ' + okr.ownerLastName : '' })}
 					</Typography>
 					{okr.metricId === 1 ? (
 						//=== Percentage
@@ -1009,6 +1009,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							step={10}
 							disabled
 						/>
+						{getKrSettingValue()}
 					</Box>
 					<Popper
 						style={{ pointerEvents: 'none' }}

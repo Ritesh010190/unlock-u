@@ -122,7 +122,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						</Box>
 						<Box className='user-count-txt'>
 							<ProfileIcon />
-							<Typography variant='body2'>12</Typography>
+							<Typography variant='body2'>{listOkrResult?.contributorsCount || 0}</Typography>
 						</Box>
 					</Box>
 				</Box>

@@ -1,4 +1,4 @@
-import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
+import { Box, Chip, IconButton, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
@@ -508,7 +508,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={90}
+										characterCount={86}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
 									/>
@@ -675,7 +675,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										/>
 									) : (
 										<OkrPopperMenu
-											key={kr?.krId}
 											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
