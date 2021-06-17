@@ -469,7 +469,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
-												{props.teamOkr ?
+												{props.teamsOkr ?
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
@@ -483,9 +483,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														avatarClassName=''
 														isButtonVisible={
 															!isLocked &&
-																!showArchiveList &&
-																kr.krStatusId === Enums.KR_STATUS_ACCEPTED
-																&& props.teamOkr ? (userDetail?.employeeId === okr?.owner ? true : false) : false
+															!showArchiveList &&
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+															userDetail?.employeeId === okr?.owner
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
