@@ -675,7 +675,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										/>
 									) : (
 										<OkrPopperMenu
-											key={kr?.krId}
 											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
