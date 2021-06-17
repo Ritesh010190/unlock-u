@@ -1,6 +1,6 @@
 import React from 'react';
-import { Avatar, Box, ButtonGroup, ClickAwayListener, Link, List, ListItem, Typography } from '@material-ui/core';
-import { CompactIcon, ExpandIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
+import { Avatar, Box, ButtonGroup, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { getUserName } from '../../../config/utils';

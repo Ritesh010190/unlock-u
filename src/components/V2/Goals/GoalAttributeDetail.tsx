@@ -20,6 +20,7 @@ import {
 	DashIcon,
 	IndividualIcon,
 	TeamIcon,
+	VirtualLinkCrossIcon,
 	ObjectiveIcon,
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
@@ -33,6 +34,7 @@ import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
+import { LinkObjectivePopover } from './LinkObjectivePopover';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -72,6 +74,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [isReset, setIsReset] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>(null);
 
+	const [linkObjectiveOpen, setLinkObjectiveOpen] = useState<boolean>(false);
+	const [linkedObjectiveData, setLinkedObjectiveData] = useState<any[]>([]);
+	const [linkObjectiveLoading, setlinkObjectiveLoading] = useState<boolean>(false);
+
+	const [linkObjectiveUserAnchorEl, setLinkObjectiveUserAnchorEl] = useState<HTMLElement | null>(null);
+	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
+	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
+
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
 			setSelectedTeams([{ id: goalDetail.okr.teamId, fullname: goalDetail.okr.teamName }]);
@@ -96,6 +106,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (objectiveDetail.teamOkrRequests?.length > 0) {
 			goalsAttribute.goalTypeId = 1;
 		}
+		if (
+			objectiveDetail.linkedObjective &&
+			objectiveDetail.linkedObjective.objectiveId &&
+			!goalsAttribute.linkedObjective
+		) {
+			goalsAttribute.linkedObjective = objectiveDetail.linkedObjective;
+			goalsAttribute.linkedObjectiveId = objectiveDetail.linkedObjectiveId;
+		}
+
 		if (objectiveDetail.owner && !goalsAttribute.owner) {
 			goalsAttribute.owner = objectiveDetail.owner;
 			goalsAttribute.ownerDesignation = objectiveDetail.ownerDesignation;
@@ -265,7 +284,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
 		const apiRes = await props.getLinkOwnerData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-			apiRes.data.entity.teamEmployees.map((teamItem: any) => {
+			apiRes?.data?.entity?.teamEmployees.map((teamItem: any) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
 			});
 			const userData = {
@@ -371,6 +390,42 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
 		}
 	};
+
+	const onHandleLinkObjectiveClick = async (event: any) => {
+		setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : anchorEl || event.currentTarget);
+		setLinkObjectiveUserOpen(true);
+		scrollTo();
+		setLinkObjectiveOpen(true);
+	};
+	const fetchUserObjectiveList = async (userData: any) => {
+		setlinkObjectiveLoading(true);
+		const apiRes = await props.getLinkObjectiveData(
+			'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + userData.cycleId
+		);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setLinkedObjectiveData(apiRes.data.entityList);
+		}
+		setlinkObjectiveLoading(false);
+		setLinkObjectiveOpen(true);
+		scrollTo();
+	};
+	const linkSelected = (selectedLink: any) => {
+		setGoalsAttribute({
+			...goalsAttribute,
+			linkedObjective: selectedLink,
+			linkedObjectiveId: selectedLink?.objectiveId,
+		});
+	};
+
+	const scrollTo = () => {
+		setTimeout(function () {
+			let element = document.getElementById('objective-link');
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 200);
+	};
+
 	return (
 		<Fragment>
 			<Box className='okr-drawer-content'>
@@ -682,6 +737,70 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}
 								}}
 							/>
+						</Box>
+						<Box className='link-objective pos-rel'>
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+								<Box className='kr-field-row assigned-btn'>
+									<Box className='link-objective-label' onClick={onHandleLinkObjectiveClick}>
+										<LinkingIcon />
+										{t('linkObjeativeTitle')}
+									</Box>
+									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
+										<ul className='objective-ul'>
+											<li className={`objective-li `}>
+												<Typography className='objective-label'>
+													{goalsAttribute.linkedObjective.objectiveName}
+												</Typography>
+												<Typography className='objective-chips'>
+													{goalsAttribute.linkedObjective.dueCycle != '' && (
+														<span
+															className='objective-chip quarter-chip'
+															title={goalsAttribute.linkedObjective.dueCycle}
+														>
+															{' '}
+															{goalsAttribute.linkedObjective.dueCycle}
+														</span>
+													)}
+													{goalsAttribute.linkedObjective.teamName != '' && (
+														<span
+															className='objective-chip performance-chip'
+															title={goalsAttribute.linkedObjective.teamName}
+														>
+															{' '}
+															{goalsAttribute.linkedObjective.teamName}
+														</span>
+													)}
+													{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
+												</Typography>
+											</li>
+										</ul>
+									) : (
+										<FormLabel component='legend' className='link_objective_desc'>
+											{t('linkObjeativeDescription')}
+										</FormLabel>
+									)}
+								</Box>
+							</Box>
+							<LinkObjectivePopover
+								{...props}
+								popperAddClassName={'link-objective-popover'}
+								linkObjectiveOpen={linkObjectiveOpen}
+								linkObjectiveData={linkedObjectiveData}
+								setLinkObjectiveOpen={setLinkObjectiveOpen}
+								linkSelected={linkSelected}
+								selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
+								t={t}
+								linkObjectiveLoading={linkObjectiveLoading}
+								linkObjectiveUserOpen={linkObjectiveUserOpen}
+								setLinkObjectiveUserOpen={setLinkObjectiveUserOpen}
+								linkObjectiveUserAnchorEl={linkObjectiveUserAnchorEl}
+								setLinkObjectiveUserAnchorEl={setLinkObjectiveUserAnchorEl}
+								fetchUserObjectiveList={fetchUserObjectiveList}
+								scrollTo={scrollTo}
+								loggedInUserDetail={loggedInUserDetail}
+								isLinkObjectiveInitiated={isLinkObjectiveInitiated}
+								setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
+							></LinkObjectivePopover>
 						</Box>
 					</form>
 					{modalProps && modalProps.open && (

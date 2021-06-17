@@ -647,8 +647,8 @@
 			height: auto;
 			padding-top: 0px !important;
 			.user-progress-text {
-				height: auto;						
-				margin-top:-0.25em;
+				height: auto;
+				margin-top: -0.25em;
 			}
 			.tabpanel-okr-counts {
 				margin-top: -0.25em;
@@ -656,34 +656,34 @@
 			}
 		}
 	}
-	&.okr-tabpanel-ultracompact-card{
+	&.okr-tabpanel-ultracompact-card {
 		min-height: 4.125em;
-		max-width: 25.25em!important;
-		min-width: 25.25em!important;
-		.okr-tabpanel-card-top{
-           padding:0.6875em 1.25em;
-		   min-height:4.125em;
-		   .user-info-details{
-			   align-items: center;
-			   .MuiAvatar-root{
-				   width:30px;
-				   height: 30px;
-			   }			   
-		   }
-		   .okr-tabpanel-card-actions{		   
-			   align-items: center;
-			   .kebab-icon{
-				margin-top:0!important;
-				margin-right: -0.7em!important;
-			   }
-		   }
-		   .user-info-text .contribution-text{
-			   padding-bottom: 0;
-		   }
+		max-width: 25.25em !important;
+		min-width: 25.25em !important;
+		.okr-tabpanel-card-top {
+			padding: 0.6875em 1.25em;
+			min-height: 4.125em;
+			.user-info-details {
+				align-items: center;
+				.MuiAvatar-root {
+					width: 30px;
+					height: 30px;
+				}
+			}
+			.okr-tabpanel-card-actions {
+				align-items: center;
+				.kebab-icon {
+					margin-top: 0 !important;
+					margin-right: -0.7em !important;
+				}
+			}
+			.user-info-text .contribution-text {
+				padding-bottom: 0;
+			}
 		}
-		.progressText{
+		.progressText {
 			padding-right: 0.625em;
-			.MuiTypography-body1{
+			.MuiTypography-body1 {
 				font-size: $textSize3;
 				font-weight: $fontWeightBold;
 			}
@@ -784,7 +784,7 @@
 					@include box-shadow(0px 10px 30px $color3Light3);
 				}
 				.percentage {
-					padding: 6px;
+					padding: 7px;
 					@include border-radius(0 5px 5px 0);
 					color: $backgroundColor1;
 					margin-left: 10px;
@@ -819,131 +819,130 @@
 }
 
 /**OKR Popover(list of OKR & KR)**/
-.okr-popover-dropdown{
+.okr-popover-dropdown {
 	background: $backgroundColor1;
 	box-shadow: 0px 0px 30px $color3Light4;
 	border-radius: 0.375em;
 	min-width: 480px;
 	max-width: 480px;
-	z-index: 9999;	
-	.okr-popover-dropdown-inner{
+	z-index: 9999;
+	.okr-popover-dropdown-inner {
 		max-height: 350px;
-	    overflow-y: auto;
+		overflow-y: auto;
 		@include custom-scrollbar;
 	}
-	ul.okr-popover-okr-list{
+	ul.okr-popover-okr-list {
 		padding: 0px 0;
 		width: 100%;
-		> li{
+		> li {
 			display: block;
-			border-bottom:1px solid $color5;
-			padding:10px;
+			border-bottom: 1px solid $color5;
+			padding: 10px;
 			margin-bottom: 0px;
-			&:last-child{
+			&:last-child {
 				margin-bottom: 0px;
 				border-bottom: 0px;
 			}
-			.okr-popover-okr{
+			.okr-popover-okr {
+				@include flex;
+				justify-content: space-between;
+				padding: 0 0.625em 0.625em;
+				cursor: pointer;
+				.okr-popover-okr-left {
+					width: 78%;
 					@include flex;
-					justify-content: space-between;
-					padding: 0 0.625em 0.625em;
-					cursor: pointer;
-					.okr-popover-okr-left{
-						width:78%;
-						@include flex;
-						align-items: flex-start;
-                         padding-top: 0.571em;
-						.okr-title{				
-				        	margin-left: 0.625em;
-							margin-bottom: 0.3125em;
-							width:100%;
-							.MuiTypography-h4{	
-								overflow: hidden;
-								white-space: normal;	
-								font-size: $textSize3;	
-								line-height: 1.42em;
-							}
-						}	
-										
+					align-items: flex-start;
+					padding-top: 0.571em;
+					.okr-title {
+						margin-left: 0.625em;
+						margin-bottom: 0.3125em;
+						width: 100%;
+						.MuiTypography-h4 {
+							overflow: hidden;
+							white-space: normal;
+							font-size: $textSize3;
+							line-height: 1.42em;
+						}
 					}
-					.okr-popover-okr-right{
-						text-align: right;
-						.progressChart {   
-							 max-width: 58px;
-							.CircularProgressbar{
-								.CircularProgressbar-text{
-									font-size: 20px!important;
-									font-weight:bold;
-									font-family:$fontFamily ;
-								}
+				}
+				.okr-popover-okr-right {
+					text-align: right;
+					.progressChart {
+						max-width: 58px;
+						.CircularProgressbar {
+							.CircularProgressbar-text {
+								font-size: 20px !important;
+								font-weight: bold;
+								font-family: $fontFamily;
 							}
 						}
 					}
+				}
 			}
-			&:hover{
+			&:hover {
 				background: none;
 			}
-			.MuiTouchRipple-root{
-				display: none
+			.MuiTouchRipple-root {
+				display: none;
 			}
 		}
 	}
-	ul.okr-popover-kr-list{
-		padding:0;
-		width:100%;
-		li{
+	ul.okr-popover-kr-list {
+		padding: 0;
+		width: 100%;
+		li {
 			@include flex;
 			justify-content: space-between;
 			padding: 3px 0.625em;
 			cursor: pointer;
-			background: $backgroundColor9!important;
-            border: 1px solid $backgroundColor12;
+			background: $backgroundColor9 !important;
+			border: 1px solid $backgroundColor12;
 			@include border-radius(6px);
 			margin-bottom: 0.3125em;
-			&:last-child{
+			&:last-child {
 				margin-bottom: 0px;
 			}
-			.okr-popover-okr-left{
-				width:78%;
-				@include flex;				
-				.okr-title{
+			.okr-popover-okr-left {
+				width: 78%;
+				@include flex;
+				.okr-title {
 					margin-left: 0.625em;
 					margin-bottom: 0;
-					width:100%;
-					.MuiTypography-h4{		
-				        overflow: hidden;
-				       // text-overflow: ellipsis;
+					width: 100%;
+					.MuiTypography-h4 {
+						overflow: hidden;
+						// text-overflow: ellipsis;
 						font-weight: normal;
-						font-size: $textSize3;			
+						font-size: $textSize3;
 					}
 				}
 			}
-			.okr-popover-okr-right{
-              text-align: right;
-			  .kr-score{
-				font-size: $textSize3;
-				min-width: 51px;
-				background: #f8f9fa;
-				border: 1px solid #e1e1e2;
-				box-sizing: border-box;
-				@include border-radius(6px);
-				color: $backgroundColor7;
-				font-weight: $fontWeightBold;
-				padding: 0;
-				margin: 0;
-				text-align: center;
-				height: 2em;
-				line-height:2em;
-			  }
+			.okr-popover-okr-right {
+				text-align: right;
+				.kr-score {
+					font-size: $textSize3;
+					min-width: 51px;
+					background: #f8f9fa;
+					border: 1px solid #e1e1e2;
+					box-sizing: border-box;
+					@include border-radius(6px);
+					color: $backgroundColor7;
+					font-weight: $fontWeightBold;
+					padding: 0;
+					margin: 0;
+					text-align: center;
+					height: 2em;
+					line-height: 2em;
+				}
 			}
 		}
 	}
-    .standalone-krlist{
-	padding: 1em 0.625em 1em;
-    border-top: 1px solid $color10;
-    position: relative;
-    margin-top: 1.28em;
-		 .standalone-head{
+	.standalone-krlist {
+		padding: 1em 0.625em 1em;
+		border-top: 1px solid $color10;
+		position: relative;
+		margin-top: 1.28em;
+		.standalone-head {
 			position: absolute;
 			top: -9px;
 			font-size: 10px;
@@ -951,17 +950,40 @@
 			//opacity: 0.5;
 			padding-right: 0.5em;
 			padding-left: 0.5em;
-			left:0.5em;
-			background:$backgroundColor1;
-			
-		 }
-		 ul.okr-popover-kr-list{
-			 li{
-				 margin-bottom: 0.6em;
-				 &:last-child{
-					 margin-bottom: 0;
-				 }
-			 }
-		 }
-	} 
+			left: 0.5em;
+			background: $backgroundColor1;
+		}
+		ul.okr-popover-kr-list {
+			li {
+				margin-bottom: 0.6em;
+				&:last-child {
+					margin-bottom: 0;
+				}
+			}
+		}
+	}
+}
+/**Description arrow**/
+.description-arrow {
+	background: url(../images/arrow-125.svg) no-repeat center 3px;
+	cursor: pointer;
+	font-size: 0px;
+	width: 15px;
+	height: 15px;
+	display: inline-block;
+	margin-left: 5px;
+	svg {
+		transform: rotate(-145deg);
+		path {
+			fill: $color1;
+		}
+	}
+	.MuiTouchRipple-root {
+		display: none;
+	}
+	&.description-arrow-tooltip {
+		position: absolute;
+		right: 0px;
+		bottom: 9px;
+	}
 }

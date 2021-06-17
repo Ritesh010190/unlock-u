@@ -1030,6 +1030,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 															isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 															showArchiveList={showArchiveList}
 															ObjectiveList={ObjectiveList}
+															teamsOkr={true}
 															{...props}
 														/>
 													)}

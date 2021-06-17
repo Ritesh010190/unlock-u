@@ -6,6 +6,7 @@ import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getOkrProgressDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface UltraCompactStandaloneCardProps {}
 
@@ -45,7 +46,7 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 				className={
 					okr?.krStatusId === Enums.KR_STATUS_PENDING
 						? 'alignment-card ultra-compact-view ultra-view-orphan orphan-btn-active'
-						: 'alignment-card ultra-compact-view ultra-view-orphan'
+						: 'alignment-card ultra-compact-view ultra-view-orphan '
 				}
 			>
 				<Box className='objective-section'>
@@ -63,17 +64,13 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} alt='Kr Flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 20 ? (
-									<Tooltip arrow title={okr?.name}>
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 20)}...
-										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
+								<ListTooltip
+									objName={okr?.name || ''}
+									description={okr?.keyNotes || ''}
+									alignmentMapDescription={true}
+									characterCount={18}
+									titleClassName={'cardTitle'}
+								/>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

@@ -1,13 +1,12 @@
-import { Box, Button, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Box, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { KebabIcon, IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
-import CircularProgress from '../../OkrAction/CircularProgress';
-import settingIcon from '../../../images/settingIcon.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface CompactStandaloneCardProps {}
 
@@ -55,17 +54,13 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								<img src={krFlag} alt='Kr Flag' />
 							</Box>
 							<Box className='okr-after-edit'>
-								{okr?.name.length > 70 ? (
-									<Tooltip arrow title={okr?.name}>
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 70)}...
-										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
+								<ListTooltip
+									objName={okr?.name || ''}
+									description={okr?.keyNotes || ''}
+									alignmentMapDescription={true}
+									characterCount={76}
+									titleClassName={'cardTitle'}
+								/>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

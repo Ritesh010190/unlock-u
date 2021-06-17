@@ -15,7 +15,6 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		popperAnchorOrigin,
 		searchPlaceHolderText,
 	} = props;
-
 	return (
 		<OKRPopover
 			popperClassName={`search-contributor-popup ${popperAddClassName}`}

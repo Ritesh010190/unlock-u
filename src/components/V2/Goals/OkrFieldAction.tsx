@@ -4,7 +4,6 @@ import { EditIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
-import AutoSaveIcon from '../../../images/save.gif';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
 	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader } = props;
@@ -22,7 +21,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 			<OKRButton
 				className='settings-btn'
 				icon={<SettingsIcon />}
-				title={'Attributes'}
+				title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (

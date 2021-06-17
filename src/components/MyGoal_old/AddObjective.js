@@ -26,8 +26,8 @@ import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getFullName } from '../../config/utils';
-import KeyList from '../MyGoal/keyList';
-import AssignContributor from './AssignContributor';
+import KeyList from './keyList';
+import AssignContributor from '../OkrAction/AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
 

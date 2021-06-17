@@ -152,8 +152,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
-		backUrlNavigation();
-	}, []);
+		if (props.listOkrResult && props.listOkrResult.myGoalOkrResponses) {
+			backUrlNavigation();
+		}
+	}, [props.listOkrResult]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -168,6 +170,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				}
 				removeLocalStorageItem('backUrl');
 			}
+		}
+		if (backUrl.tabToOpen === 'directReport') {
+			setLoader(true);
+			setTabValue(2);
 		}
 	};
 
@@ -1435,12 +1441,16 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
+		removeLocalStorageItem('teamId');
+		setOpenTeamDetails(null);
 		setTabValue(newValue);
 		setIsTabChanged(true);
 		if (newValue === 0) {
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
 			props.updateGoalType('team');
+		} else if (newValue === 2) {
+			props.resetAlignment();
 		}
 	};
 

@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	FormLabel,
@@ -12,6 +12,7 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Avatar,
+	TextareaAutosize,
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
@@ -27,7 +28,6 @@ import { Enums } from '../../../config/enums';
 import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
-// import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import TeamsOkr from '../../V2/Goals/TeamsOkr';
 
@@ -35,7 +35,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
 		okrMasterData,
-		durationCycleDetail,
 		currentCycleEndDate,
 		objectiveDetail,
 		goalAttrDateError,
@@ -57,9 +56,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
-	// const [showChips, setShowChips] = useState<boolean>(false);
-	// const [apiCalled, setApiCalled] = useState<boolean>(false);
-	// const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
@@ -347,7 +343,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalStartDate(date, false);
+									updateGoalStartDate(date, true);
 								} else {
 									updateGoalStartDate(date, false);
 								}
@@ -363,7 +359,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalStartDate(detail, false);
+									updateGoalStartDate(detail, true);
 								} else {
 									updateGoalStartDate(detail, false);
 								}
@@ -375,7 +371,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-									updateGoalDueDate(date, false);
+									updateGoalDueDate(date, true);
 								} else {
 									updateGoalDueDate(date, false);
 								}

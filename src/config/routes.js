@@ -22,17 +22,18 @@ import {
 	HOME,
 	USER_ROUTES,
 	ADMIN_ROUTES,
-	INSIGHT,
 	ALIGNMENTMAPS,
 	PEOPLEMAPS,
+	MY_GOAL,
 	USER_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
+	USERS,
+	ROLES,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
-import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
@@ -294,16 +295,15 @@ export default function AppRoutes(props) {
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 
 			<RenderRoute>
-				<PrivateRoute path='/organization' exact component={Organization} />
-				<PrivateRoute path='/roles' exact component={Roles} />
-				<PrivateRoute path='/users' exact component={Users} />
+				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
+				<PrivateRoute path={`/${ROLES}`} exact component={Roles} />
+				<PrivateRoute path={`/${USERS}`} exact component={Users} />
 
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
-				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
-				<PrivateRoute path='/my-goal' exact component={MyGoal} />
-				<PrivateRoute path='/people-view' exact component={MyGoal} />
-				<PrivateRoute path={INSIGHT} exact component={Reports} />
+				<PrivateRoute path={HOME} exact component={Dashboard} />
+				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
+				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
 			</RenderRoute>

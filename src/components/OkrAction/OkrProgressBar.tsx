@@ -325,7 +325,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
+						<Typography>{okr.krScore}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
@@ -652,7 +652,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Paper>
 				<Box className='progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
-						{t('wantsContribution', { name: okr.firstName ? okr.firstName + ' ' + okr.lastName : '' })}
+						{t('wantsContribution', { name: okr.ownerFirstName ? okr.ownerFirstName + ' ' + okr.ownerLastName : '' })}
 					</Typography>
 					{okr.metricId === 1 ? (
 						//=== Percentage
@@ -871,17 +871,31 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					{okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box>
+					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+						<Box className='no-cursor'>
 							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+						</Box>
+					) : okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
+						<Box>
+							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
+								{okr?.krScore}%
+							</Typography>
 						</Box>
 					) : okr?.score || okr?.score === 0 ? (
-						<Box onClick={handleToggle}>
-							<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
-						</Box>
+						<>
+							{okr.employeeId !== userDetail.employeeId ? (
+								<Box>
+									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								</Box>
+							) : (
+								<Box onClick={handleToggle}>
+									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								</Box>
+							)}
+						</>
 					) : okr.employeeId !== userDetail.employeeId ? (
 						<Box>
-							<Typography className='kr-percentage' style={{ color: color }}>
+							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
 							</Typography>
 						</Box>
@@ -995,6 +1009,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							step={10}
 							disabled
 						/>
+						{getKrSettingValue()}
 					</Box>
 					<Popper
 						style={{ pointerEvents: 'none' }}
@@ -1009,6 +1024,41 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Grow>
 						)}
 					</Popper>
+				</Fragment>
+			) : props.teamsOkr ? (
+				<Fragment>
+					{userDetail.employeeId === okr.owner ? (
+						<Fragment>
+							{getActionableProgressScore()}
+							<Popper
+								className='popper-progress-bar'
+								open={openProgressDetail}
+								anchorEl={anchorEl}
+								placement='bottom'
+								transition
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
+					) : (
+						<Box className='kr-progress'>
+							<Typography>{okr.score}%</Typography>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								valueLabelDisplay='off'
+								marks={false}
+								step={10}
+								disabled
+							/>
+							{<Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+						</Box>
+					)}
 				</Fragment>
 			) : (
 				<Fragment>
