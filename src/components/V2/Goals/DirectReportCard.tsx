@@ -49,7 +49,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	 */
 	useEffect(() => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
-		fetchDirectsReportsMap(data);
+		fetchDirectsReportsMap && fetchDirectsReportsMap(data);
 		removeLocalStorageItem('backUrl');
 	}, []);
 
@@ -104,7 +104,8 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const handleCardClick = async (e: any, employeeObj: any) => {
 		e.stopPropagation();
 		e.preventDefault();
-		props.resetOkr();
+		// props.resetOkr();
+		window.scroll(0, 150);
 		const dataObj = 'empId=' + employeeObj.employeeId;
 		const resp = await props.getUserById(dataObj);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {

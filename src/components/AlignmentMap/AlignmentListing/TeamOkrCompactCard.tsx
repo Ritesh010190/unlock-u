@@ -5,6 +5,8 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { TeamsPopperMenu } from '../../OkrAction/TeamsPropperMenu';
+import { ALIGNMENTMAPS, USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export interface TeamOkrCompactCardProps {
 	isOnHoverTrue?: Boolean;
@@ -14,6 +16,25 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 	const { data, currentUser } = props;
 	const teamOkr = data.data;
 
+	const redirectViewOkr = async (employeeId: NumberConstructor) => {
+		props.resetOkr();
+		const data = 'empId=' + employeeId;
+		const resp = await props.getUserById(data);
+		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+			if (resp.data.entity) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+			}
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: ALIGNMENTMAPS,
+					tabToOpen: 'TEAMSOKR',
+				})
+			);
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 	return (
 		<React.Fragment>
 			<Box className='okr-tabpanel-card alignment-teams-card alignment-teams-compact-card'>
@@ -42,7 +63,14 @@ const TeamOkrCompactCard: React.FC<TeamOkrCompactCardProps> = (props: any) => {
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
 							<Typography variant='body2'>
 								{`Leader - `}
-								<Link href='#'>
+								<Link
+									href='#'
+									onClick={(event: any) => {
+										event.preventDefault();
+										event.stopPropagation();
+										redirectViewOkr(teamOkr?.leaderDetails?.employeeId);
+									}}
+								>
 									{getFullName({
 										firstName: teamOkr?.leaderDetails?.firstName,
 										lastName: teamOkr?.leaderDetails?.lastName,
