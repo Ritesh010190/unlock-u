@@ -58,7 +58,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className='active-color'></ListItem>
 				</List>
 			</Box>
-			{showNudgeBar && teamResult?.length > 0 && (
+			{showNudgeBar && (
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>
 						<Typography variant='body2'>

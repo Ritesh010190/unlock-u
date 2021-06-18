@@ -11,6 +11,8 @@ import {
 } from '../../../config/utils';
 import { TeamsPopperMenu } from '../../OkrAction/TeamsPropperMenu';
 import CircularProgress from '../../OkrAction/CircularProgress';
+import { ALIGNMENTMAPS, USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export interface TeamOkrCardProps {
 	isOnHoverTrue?: Boolean;
@@ -36,6 +38,27 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 		value: teamOkr?.teamScore,
 		dueDate: teamOkr?.dueDate,
 	});
+
+	const redirectViewOkr = async (employeeId: NumberConstructor) => {
+		props.resetOkr();
+		const data = 'empId=' + employeeId;
+		const resp = await props.getUserById(data);
+		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+			if (resp.data.entity) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+			}
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: ALIGNMENTMAPS,
+					tabToOpen: 'TEAMSOKR',
+				})
+			);
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
+
 	return (
 		<React.Fragment>
 			<Box
@@ -73,7 +96,14 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 							{props.tabFilter !== 'ultracompact' && (
 								<Typography variant='body2'>
 									{`Leader - `}
-									<Link href='#'>
+									<Link
+										href='#'
+										onClick={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											redirectViewOkr(teamOkr?.leaderDetails?.employeeId);
+										}}
+									>
 										{getFullName({
 											firstName: teamOkr?.leaderDetails?.firstName,
 											lastName: teamOkr?.leaderDetails?.lastName,
