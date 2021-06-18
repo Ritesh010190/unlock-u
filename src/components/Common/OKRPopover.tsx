@@ -22,6 +22,7 @@ interface OKRPopoverProps {
 	setAnchorEl?: any;
 	handlePopperClose?: (event: any) => void;
 	isButtonVisible?: Boolean;
+	isCancelButton?:Boolean;
 	children?: React.ReactNode;
 	useCustomStyle?: Boolean;
 	popperAnchorOrigin?: any;
@@ -40,6 +41,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 		setAnchorEl,
 		handlePopperClose,
 		isButtonVisible,
+		isCancelButton,
 		children,
 		useCustomStyle,
 		popperAnchorOrigin,
@@ -66,7 +68,12 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 				{isButtonVisible ? (
 					<OKRButton className={addButtonClassName || ''} icon={<AddIconSvg />} color='primary' />
 				) : (
+					<></>
+				)}
+				{isCancelButton ? (
 					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+				): (
+					<></>
 				)}
 				{children}
 			</Box>

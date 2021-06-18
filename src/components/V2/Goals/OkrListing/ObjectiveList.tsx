@@ -446,37 +446,64 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
-												<UserAvatarGroup
-													{...props}
-													contributorDetails={
-														kr.contributors && kr.contributors.length
-															? kr.contributors.filter(
-																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-															  )
-															: []
-													}
-													addButtonClassName='add-btn'
-													avatarClassName=''
-													isButtonVisible={
-														!isLocked &&
-														!showArchiveList &&
-														kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-														userDetail?.employeeId === okr?.owner
-															? true
-															: false
-													}
-													max={3}
-													handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
-													loginUserAvatar={
-														kr.contributors && kr.contributors.length
-															? kr.contributors.find((itemKR: any) => itemKR.isSource)
+												{props.teamsOkr ? (
+													<UserAvatarGroup
+														{...props}
+														contributorDetails={
+															kr.contributors && kr.contributors.length
+																? kr.contributors.filter(
+																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+																  )
+																: []
+														}
+														addButtonClassName='add-btn'
+														avatarClassName=''
+														isButtonVisible={
+															!isLocked &&
+															!showArchiveList &&
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+															userDetail?.employeeId === okr?.owner
+														}
+														max={3}
+														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
+														loginUserAvatar={
+															kr.contributors && kr.contributors.length
 																? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																	? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																	: okr
 																: okr
-															: okr
-													}
-													currentUser={currentUser}
-													contributorDetailsType={true}
-												/>
+														}
+														currentUser={currentUser}
+														contributorDetailsType={true}
+													/>
+												) : (
+													<UserAvatarGroup
+														{...props}
+														contributorDetails={
+															kr.contributors && kr.contributors.length
+																? kr.contributors.filter(
+																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+																  )
+																: []
+														}
+														addButtonClassName='add-btn'
+														avatarClassName=''
+														isButtonVisible={
+															!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED
+														}
+														max={3}
+														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
+														loginUserAvatar={
+															kr.contributors && kr.contributors.length
+																? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																	? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																	: okr
+																: okr
+														}
+														currentUser={currentUser}
+														contributorDetailsType={true}
+													/>
+												)}
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
