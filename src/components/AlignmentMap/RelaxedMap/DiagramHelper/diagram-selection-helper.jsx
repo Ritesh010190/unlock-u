@@ -46,11 +46,49 @@ export class DiagramSelectionHelper {
 	diagramIns;
 	allKrHelperLink = [];
 	allKrHelperNodes = [];
-	reachedMyOkr = true;	
+	reachedMyOkr = true;
 	bindProps = DiagramJsonHelper.bindProps;
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
 	}
+	//#region - Node Shadow Effect
+	ToggleNodeShadow(e, diagramInstance) {
+		let isClearAllShadow = true;
+		if (e.target) {
+			let target = e.target;
+			let gElement;
+			let okrNodeId;
+			let nodeTemplateElement = target.closest(".foreign-object");
+			if (nodeTemplateElement) {
+				okrNodeId = nodeTemplateElement.id.substring(0, nodeTemplateElement.id.indexOf("_"));
+				if (okrNodeId === "okrKrItem") {
+					let strId = nodeTemplateElement.id.substring(okrNodeId.length + 1)
+					strId = strId.substring(0, strId.indexOf("_"));
+					let krNode = this.GetNode(okrNodeId + "_" + strId, diagramInstance);
+					if (krNode && krNode.data)
+						okrNodeId = krNode.data.parentNode.id;
+				}
+				gElement = document.getElementById(okrNodeId + "_groupElement");
+			}
+			if (!gElement) {
+				okrNodeId = target.id.substring(0, target.id.indexOf("_"));
+				gElement = document.getElementById(okrNodeId + "_groupElement");
+			}
+			if (gElement) {
+				//[id*='_groupElement']
+				isClearAllShadow = false;
+				gElement.classList.add("svg-hover-shadow");
+			}
+		}
+		if (isClearAllShadow) {
+			document.querySelectorAll(".svg-hover-shadow").forEach(element => {
+				element.classList.remove("svg-hover-shadow");
+			});
+		}
+	}
+	//#endregion
+
+	//#region - Reverse Connection
 	DoReverseConnection(diagramInstance) {
 		let ins = this;
 		diagramInstance.connectors.forEach((c) => {
@@ -68,10 +106,13 @@ export class DiagramSelectionHelper {
 					}
 				}
 				c.visible = true;
-				diagramInstance.dataBind();
+				//diagramInstance.dataBind();
 			}
 		});
 	}
+	//#endregion
+
+	//#region  - Kr result item selection
 	GetKrResultItem(args) {
 		if (args && args.actualObject && args.actualObject.id.indexOf('okrKrItem_') >= 0) {
 			return args.actualObject;
@@ -135,6 +176,7 @@ export class DiagramSelectionHelper {
 		let parentNode = krItemNode;
 		let isParentKrFound = true;
 		while (isParentKrFound) {
+			let nodeId = parentNode.data.parentNode.id;
 			let parentKrNode = this.GetNode('okrKrItem_' + krData[this.bindProps.krParent]);
 			if (parentKrNode && parentKrNode.data && parentKrNode.data.kr) {
 				parentNode = parentKrNode;
@@ -187,7 +229,7 @@ export class DiagramSelectionHelper {
 		}
 		node[name] = value;
 	}
-	CreateConnections(krData, okrData) {
+	CreateConnections(krNode, krData, okrData) {
 		let srcKrId = krData[this.bindProps.krId];
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetNode('okrKrItem_' + srcKrId);
@@ -197,7 +239,7 @@ export class DiagramSelectionHelper {
 				let targetKrNode = this.GetNode('okrKrItem_' + targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					let targetKrData = targetKrNode.data.kr;
-					
+
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode, targetKrData, targetKrNode.data.okr);
 					}
@@ -214,7 +256,7 @@ export class DiagramSelectionHelper {
 					);
 					this.SetNodeProperty(srcHelperNode, "visible", true);
 					this.SetNodeProperty(targetHelperNode, "visible", true);
-					
+
 					let link = this.GetOrCreateHelperLink(srcHelperNode, targetHelperNode);
 					link.visible = true;
 				}
@@ -387,10 +429,14 @@ export class DiagramSelectionHelper {
 				}
 			}
 		});
-		this.diagramIns.dataBind();
+		//this.diagramIns.dataBind();
 	}
-	GetNode(nodeId) {
-		let nodeModel = this.diagramIns.nodes.find((n) => n.id === nodeId);
+	GetNode(nodeId, diagramInstance) {
+		let nodeModel;
+		let diaIns = diagramInstance ? diagramInstance : this.diagramIns;
+		if (diaIns) {
+			nodeModel = diaIns.nodes.find((n) => n.id === nodeId);
+		}
 		return nodeModel;
 	}
 	GetConnector(connectorId) {
@@ -406,7 +452,7 @@ export class DiagramSelectionHelper {
 				krData.childOkrs.forEach((childId) => {
 					ins.AddClassToElement('kr_' + childId);
 				});
-				this.CreateConnections(krData, okrData);
+				this.CreateConnections(krNode, krData, okrData);
 			}
 		}
 	}

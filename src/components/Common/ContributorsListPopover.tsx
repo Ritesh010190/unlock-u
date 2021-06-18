@@ -66,14 +66,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</Typography>
 						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
 					</Fragment>
-				) : (
+				) : kr.contributorsContribution ? (
 					<Fragment>
 						<Typography variant='body2' style={{ color }}>
 							{`${kr.contributorsContribution}%`}
 						</Typography>
 						<Typography variant='body2'>Not Started</Typography>
 					</Fragment>
-				)}
+				) : null}
 			</Box>
 		);
 	};
@@ -157,7 +157,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								(item: ContributorDetailsProps) =>
 									item &&
 									item.employeeId && (
-										<MenuItem>
+										<MenuItem key={`cd${item.employeeId}`}>
 											<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
 												<ListItemAvatar
 													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
