@@ -20,6 +20,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import AlertDialog from '../../../Common/Dialog';
 import StandaloneCard from '../../AlignmentListing/StandaloneCard';
 import { DiagramJsonHelper } from './diagram-json-helper';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -722,17 +723,14 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 							<img src={OKRFlag} alt={'Okr flag'} />
 						</Box>
 						<Box className='okr-after-edit'>
-							{okr?.name.length > 92 ? (
-								<Tooltip title={okr?.name} arrow>
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name.substring(0, 92)}...
-									</Typography>
-								</Tooltip>
-							) : (
-								<Typography variant='h4' className='cardTitle'>
-									{okr?.name}
-								</Typography>
-							)}
+							<ListTooltip
+								objName={okr?.name || ''}
+								description={okr?.objectiveDescription || ''}
+								alignmentMapDescription={true}
+								characterCount={86}
+								titleClassName={'cardTitle'}
+								currentUser={currentUser}
+							/>
 						</Box>
 					</Box>
 					<Box className='cardHeader-col2'>
