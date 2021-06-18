@@ -728,6 +728,8 @@
 			background-color: transparent;
 			box-shadow: none;
 			border-top: none;
+			// position:static!important;
+			// transform: unset!important;
 			a {
 				.search-result {
 					padding: 0.625em 1em;
