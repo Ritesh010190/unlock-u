@@ -265,6 +265,30 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>,
+										<MenuItem
+											onClick={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												setAnchorEl(null);
+												setOpenMenu(false);
+												setLocalStorageItem(
+													'backUrl',
+													JSON.stringify({
+														url: ALIGNMENTMAPS,
+														tabToOpen: 'peopleView',
+													})
+												);
+												setLocalStorageItem('currentUser', JSON.stringify(okr));
+
+												props.history.push(PEOPLEMAPS);
+												props.updateRoute(PEOPLEMAPS);
+											}}
+										>
+											<ListItemIcon>
+												<AlignmentMapIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('alignmentMap')} />
+										</MenuItem>,
 									]}
 
 									{directReports && [
