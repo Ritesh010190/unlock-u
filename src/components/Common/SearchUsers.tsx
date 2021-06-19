@@ -120,7 +120,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (module === 'myGoal') {
-			list = entityList && entityList.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			list = entityList && entityList.filter((item: any) => ( item.searchType === 2 || item.employeeId !== userDetail.employeeId));
 		}
 		if (list) {
 			const options = list;
@@ -131,11 +131,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const getUserName = (data: any) => {
-		const { firstName, lastName } = data;
-		if (firstName && lastName) {
-			return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+		if(data.searchType === 1) {
+			const { firstName, lastName } = data;
+			if (firstName && lastName) {
+				return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+			}
+			return firstName ? firstName.slice(2) : '';
+		} else {
+			return data.organisationName ? data.organisationName.substring(0, 2) : '';
 		}
-		return firstName ? firstName.slice(2) : '';
 	};
 
 	const NoRecordFound = (detail: any) => {
@@ -247,7 +251,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 			updatePage(1);
 
 			if (module === 'myGoal') {
-				if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
+				if (!selected.find((item: any) => (item.searchType === 1 && item.employeeId === userDetail.employeeId))) {
 					onSelectedUser(selected, ref);
 				}
 				setInitial({ ...initial, selected });
