@@ -28,7 +28,7 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm, isTeamSearch, currentCycleId, getMyTeamDetails  } = props;
+	const { showAddGoalForm, isTeamSearch, currentCycleId, getMyTeamDetails } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -59,7 +59,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const checkForTeam = async (selected: any) => {
-		let teamList:any = await getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`);
+		let teamList: any = await getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`);
 		let crSrTeam: any = null;
 		if (
 			teamList?.data &&
@@ -68,12 +68,12 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			teamList?.data?.entityList.length > 0
 		) {
 			teamList?.data?.entityList.forEach((teamD: any) => {
-				if(teamD.teamId == selected[0].organisationId) {
-					crSrTeam =  teamD;
+				if (teamD.teamId == selected[0].organisationId) {
+					crSrTeam = teamD;
 				}
 			});
 		}
-		if(crSrTeam === null){
+		if (crSrTeam === null) {
 			enqueueSnackbar('There is no team okr available', { variant: 'error', autoHideDuration: 5000 });
 			setAddContributorOpen(false);
 		} else {
@@ -83,11 +83,11 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			props.history.push(HOME);
 			props.updateRoute(HOME);
 		}
-	}
+	};
 
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
-			if(selected[0].searchType && selected[0].searchType === 2){
+			if (selected[0].searchType && selected[0].searchType === 2) {
 				setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
 				setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
 				props.resetOkr();

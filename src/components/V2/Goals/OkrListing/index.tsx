@@ -148,7 +148,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		addClassWelcome();
 
 		const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeam') || '{}');
-		if(currentSearchedTeam && Object.keys(currentSearchedTeam).length>0) {
+		if (currentSearchedTeam && Object.keys(currentSearchedTeam).length > 0) {
 			setTabValue(1);
 			setSaveActionType(1);
 			setLocalStorageItem('currentSearchedTeam', '{}');
@@ -1632,7 +1632,13 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									<CreateAlignOkr {...props} isTeamSearch={true} showAddGoalForm={showAddGoalForm} currentCycleId={currentCycleId} year={year}/>
+									<CreateAlignOkr
+										{...props}
+										isTeamSearch={true}
+										showAddGoalForm={showAddGoalForm}
+										currentCycleId={currentCycleId}
+										year={year}
+									/>
 								</Box>
 							</Fragment>
 						) : (

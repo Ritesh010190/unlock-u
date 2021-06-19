@@ -281,7 +281,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleLinkOwnerClick = async () => {
 		setshowTeamsUsersOnly(false);
 		let tId =
-			goalDetail?.okr?.teamId == undefined || goalDetail?.okr?.teamId == 0 ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
+			goalDetail?.okr?.teamId == undefined || goalDetail?.okr?.teamId == 0
+				? goalsAttribute?.teamOkrRequests[0]?.teamId
+				: goalDetail?.okr?.teamId;
 		const apiRes = await props.getLinkOwnerData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			apiRes?.data?.entity?.teamEmployees.map((teamItem: any) => {
