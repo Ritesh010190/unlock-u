@@ -508,7 +508,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={90}
+										characterCount={86}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
 									/>
@@ -675,7 +675,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										/>
 									) : (
 										<OkrPopperMenu
-											key={kr?.krId}
 											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}

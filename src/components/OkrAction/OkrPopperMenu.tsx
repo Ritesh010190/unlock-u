@@ -664,8 +664,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
-
-			{console.log('ddddddddd', feedback)}
 			{feedback.open && (
 				<Feedback
 					feedbackOld={true}
@@ -679,7 +677,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
-
 			{keyRes && (
 				<KeyResultAttributes
 					open={keyRes}
@@ -707,20 +704,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setFeedbackData={() => {}}
 			/>
 			{/* )} */}
-			{/* {drawer.givePersonalFeedback && ( */}
-			<PersonalFeedbackDrawer
-				{...props}
-				type={'givePersonalFeedback'}
-				openDrawer={openDrawer}
-				setDrawer={setDrawer}
-				open={drawer.givePersonalFeedback}
-				loggedInUser={false}
-				currentUser={{ employeeId: drawer.employeeId }}
-				feedbackData={false}
-				showPersonalFeedback={false}
-				setFeedbackData={() => {}}
-			/>
-			{/* )} */}
+
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}

@@ -584,7 +584,7 @@ export default function Notification(props) {
 								)}
 								{props?.listNotificationResult?.getSystem && props?.listNotificationResult?.getSystem?.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
-										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
+										<ListItem key={`notification${item.id}`} className={item.isRead === false ? 'unread-message' : ''}>
 											<Avatar>
 												<NotificationAlertIcon />
 											</Avatar>
