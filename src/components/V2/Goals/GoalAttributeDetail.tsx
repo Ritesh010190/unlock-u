@@ -452,8 +452,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const checkTeamUpdated = (teams: any) => {
-		let x = Object.assign({}, objectiveDetail);
-		let y = Object.assign({}, goalsAttribute);
 		if (teams && teams.length > 0) {
 			if (goalsAttribute.goalObjectiveId && goalsAttribute.goalObjectiveId !== 0) {
 				if (goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
