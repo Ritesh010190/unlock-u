@@ -311,7 +311,12 @@ export const OkrCard: React.FC<any> = (props) => {
 					  )
 					: 0;
 		}
-		return (filterData && filterData.length) || 0;
+
+		const getCount = (filterData && filterData.length) || 0;
+		if (getCount === 0) {
+			setShowNudgeBar(false);
+		}
+		return getCount;
 	};
 
 	return (
