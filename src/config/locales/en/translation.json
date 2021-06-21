@@ -645,5 +645,6 @@
 	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them.",
 	"noobjectivefound": "OOps... No record found!",
 	"teamNoDataMsg1":"You have not aligned with the team yet.",
-	"teamNoDataMsg2":" Contact support team."
+	"teamNoDataMsg2": "Contact support team.",
+	"askFeedBackTeams": "It would be really appreciated if you could share your constructive feedback on this Team. Thank you in advance!"
 }
