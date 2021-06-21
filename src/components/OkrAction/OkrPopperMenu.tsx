@@ -265,6 +265,30 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>,
+										<MenuItem
+											onClick={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												setAnchorEl(null);
+												setOpenMenu(false);
+												setLocalStorageItem(
+													'backUrl',
+													JSON.stringify({
+														url: ALIGNMENTMAPS,
+														tabToOpen: 'peopleView',
+													})
+												);
+												setLocalStorageItem('currentUser', JSON.stringify(okr));
+
+												props.history.push(PEOPLEMAPS);
+												props.updateRoute(PEOPLEMAPS);
+											}}
+										>
+											<ListItemIcon>
+												<AlignmentMapIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('alignmentMap')} />
+										</MenuItem>,
 									]}
 
 									{directReports && [
@@ -691,19 +715,33 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{/* {drawer.askPersonalFeedback && ( */}
-			<PersonalFeedbackDrawer
-				{...props}
-				type={'askPersonalFeedback'}
-				openDrawer={openDrawer}
-				setDrawer={setDrawer}
-				open={drawer.askPersonalFeedback}
-				loggedInUser={false}
-				currentUser={{ employeeId: drawer.employeeId }}
-				showPersonalFeedback={false}
-				setFeedbackData={() => {}}
-			/>
-			{/* )} */}
+			{drawer.askPersonalFeedback && (
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'askPersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.askPersonalFeedback}
+					loggedInUser={false}
+					currentUser={{ employeeId: drawer.employeeId }}
+					showPersonalFeedback={false}
+					setFeedbackData={() => {}}
+				/>
+			)}
+
+			{drawer.givePersonalFeedback && (
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'givePersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.givePersonalFeedback}
+					loggedInUser={false}
+					currentUser={{ employeeId: drawer.employeeId }}
+					showPersonalFeedback={false}
+					setFeedbackData={() => {}}
+				/>
+			)}
 
 			{modalProps.open && (
 				<AlertDialog
