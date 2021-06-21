@@ -48,7 +48,11 @@ export class DiagramSelectionHelper {
 	allKrHelperLink = [];
 	allKrHelperNodes = [];
 	reachedMyOkr = true;
+	helperNodeModel;
 	bindProps = DiagramJsonHelper.bindProps;
+	constructor() {
+		this.helperNodeModel = { width: 60, height: 20 }
+	}
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
 	}
@@ -288,8 +292,8 @@ export class DiagramSelectionHelper {
 		let parentNode = this.GetNode(parentNodeId);
 		let helperNode = {
 			id: nodeId,
-			width: 50,
-			height: 15,
+			width: this.helperNodeModel.width,
+			height: this.helperNodeModel.height,
 			style: {
 				strokeColor: nodeSelectedStyle.strokeColor,
 				fill: nodeSelectedStyle.strokeColor,
@@ -300,7 +304,7 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: 'white',
-						opacity: 1,
+						opacity: 1
 					},
 				},
 			],
@@ -322,9 +326,10 @@ export class DiagramSelectionHelper {
 			],
 			visible: false
 		};
+		let strokeWidth = 1;
 		let topPt = this.getTopPt(parentNode);
 		helperNode.offsetX = topPt.x + parentNode.width + 15;
-		helperNode.offsetY = topPt.y + krNode.margin.top + krNode.height / 2;
+		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
 		if (!this.IsNullOrUndefined(krData.outValue)) {
 			helperNode.annotations[0].content = krData.outValue;
 		}
@@ -338,8 +343,8 @@ export class DiagramSelectionHelper {
 	CreateTargetHelperNode(nodeId, krNode, krData) {
 		let helperNode = {
 			id: nodeId,
-			width: 50,
-			height: 15,
+			width: this.helperNodeModel.width,
+			height: this.helperNodeModel.height,
 			// pivot: { x: 0, y: 0 },
 			visible: false,
 			shape: {
@@ -356,7 +361,9 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
+						// textAlign: 'Right'
 					},
+					horizontalAlignment: 'Left'
 				},
 			],
 			ports: [
@@ -405,9 +412,9 @@ export class DiagramSelectionHelper {
 		// } else 
 		// {
 		let topPt = this.getTopPt(parentNode);
-
+		let strokeWidth = 1;
 		helperNode.offsetX = topPt.x + krNode.margin.left - helperNode.width / 2;
-		helperNode.offsetY = topPt.y + krNode.margin.top + krNode.height / 2;
+		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
 		if (!this.IsNullOrUndefined(krData.inValue)) {
 			helperNode.annotations[0].content = krData.inValue;
 		}
@@ -492,12 +499,14 @@ export class DiagramSelectionHelper {
 		document.querySelectorAll(selector).forEach((element) => {
 			element.classList.remove(className);
 			element.style.border = '1px solid #cde4ef';
+			element.style['box-shadow'] = 'none';
 		});
 	}
 	AddClassToElement(elementId) {
 		let element = document.getElementById(elementId);
 		//element.classList.add(className);
 		element.style.border = '2px solid ' + nodeSelectedStyle.strokeColor;
+		element.style['box-shadow'] = '0px 10px 30px rgba(41, 41, 41, 0.2)';
 	}
 	//#endregion
 }

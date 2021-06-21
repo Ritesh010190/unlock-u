@@ -13,7 +13,7 @@ export class DiagramOkrHelper {
 	bindProps;
 	constructor() {
 		this.firstRowHeight = 165;
-		this.krHeight = 34;
+		this.krHeight = 36;
 		this.margin = { left: 10, top: 10, right: 10, bottom: 10 };
 		this.krSpace = 5;
 		this.portY = 36;
