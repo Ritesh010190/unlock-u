@@ -3,18 +3,27 @@ import { DiagramJsonHelper } from './diagram-json-helper';
 export class DiagramOkrHelper {
 	diagramIns;
 	diagramTemplateHelper;
-	canvas;
-	firstRowHeight = 165;
-	krHeight = 34;
-	margin = { left: 10, top: 10, right: 10, bottom: 10 };
-	krSpace = 5;
-	portY = 36;
-	port = { width: 24, height: 24, y: 36 }
-	iconInfo = {
-		width: 24, height: 24,
-		margin: { left: 0, top: 15, right: 10, bottom: 10 }
+	firstRowHeight;
+	krHeight;
+	margin;
+	krSpace;
+	portY;
+	iconInfo;
+	port;
+	bindProps;
+	constructor() {
+		this.firstRowHeight = 165;
+		this.krHeight = 34;
+		this.margin = { left: 10, top: 10, right: 10, bottom: 10 };
+		this.krSpace = 5;
+		this.portY = 36;
+		this.iconInfo = {
+			width: 24, height: 24,
+			margin: { left: 0, top: 6, right: 10, bottom: 10 }
+		}
+		this.port = { width: 24, height: 24, y: 22 + this.iconInfo.margin.top }
+		this.bindProps = DiagramJsonHelper.bindProps;
 	}
-	bindProps = DiagramJsonHelper.bindProps;
 	getPortPoints(node, type) {
 		let okr = node.data;
 		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
