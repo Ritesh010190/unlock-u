@@ -305,7 +305,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 		return option.searchType === 1 ? `${option.firstName} ${option.lastName}` : `${option.organisationName}`;
 	};
 
-
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box>
@@ -350,19 +349,21 @@ export const SearchUsers: React.FC<any> = (props) => {
 													</Typography>
 												)}
 											</Typography>
-											<Typography variant='body2' color='textSecondary' >
-												{
-													option.searchType === 2
-													? option.firstName
-														? <span>
-															 {t('leaderLable')}&nbsp;-&nbsp;
-															 <span className='organization-leader-name'> 
-																 {option.firstName} {option.lastName}
+											<Typography variant='body2' color='textSecondary'>
+												{option.searchType === 2 ? (
+													option.firstName ? (
+														<span>
+															{t('leaderLable')}&nbsp;-&nbsp;
+															<span className='organization-leader-name'>
+																{option.firstName} {option.lastName}
 															</span>
 														</span>
-														: ''
-													: `${option.designation}`
-												}
+													) : (
+														''
+													)
+												) : (
+													`${option.designation}`
+												)}
 											</Typography>
 											{showTeamsUsersOnly && option?.self !== true && (
 												<Box className='teams-chips'>
