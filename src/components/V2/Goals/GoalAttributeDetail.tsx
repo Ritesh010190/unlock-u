@@ -413,14 +413,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setIsSaveDisabled(false);
 			if (event.target.checked) {
 				setCurrentGoalId(2);
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2 });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests:[] });
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
 			} else {
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests:[] });
 			}
-			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests:[] });
 		}
 	};
 
@@ -525,9 +525,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
-										<Grid item>
-											{t('publicLabel')}
-										</Grid>
+										<Grid item>{t('publicLabel')}</Grid>
 
 										<Grid item>
 											<Switch
