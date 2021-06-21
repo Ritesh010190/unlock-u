@@ -30,7 +30,7 @@ export class DiagramLayoutHelper {
 
 	PositionNodes(diagramInstance, currentNode, startX, startY, maxHeight, isParentArrangement) {
 		currentNode.offsetX = startX;
-		currentNode.offsetY = startY;
+		currentNode.offsetY = startY - (maxHeight / 2 - currentNode.height / 2);
 		currentNode.updateChange();
 		let parentnodes = [];
 		if (isParentArrangement)
