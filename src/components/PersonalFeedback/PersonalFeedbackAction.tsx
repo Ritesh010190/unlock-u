@@ -13,21 +13,13 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from './../../config/svg/PersonalFeedbackSvg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 
 export const PersonalFeedbackAction: React.FC<any> = (props) => {
-	const {
-		loggedInUser,
-		feedbackRedirection,
-		showPersonalFeedback,
-		resetPFData,
-		setFeedbackData,
-		resetOkr,
-		updateRoute,
-	} = props;
+	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const currentUser = getLocalStorageItem('currentUser')

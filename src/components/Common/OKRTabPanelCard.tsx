@@ -1,17 +1,15 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
-import { KebabIcon, LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
+import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
-import { OKRButton } from './OKRButton';
 import { getUserName } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t, handleCardClick, isFromOkr } = props;
 	const directData = data.data ? data.data : data;
-	const [feedbackType, setFeedbackType] = useState(1);
 
 	return (
 		<Fragment>
@@ -86,7 +84,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									t={t}
 									poperPlacement={'bottom-start'}
 									poperContainer={false}
-									showGiveFeedback={feedbackType}
+									showGiveFeedback={1}
 								/>
 							)}
 						</Box>
