@@ -413,14 +413,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setIsSaveDisabled(false);
 			if (event.target.checked) {
 				setCurrentGoalId(2);
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests:[] });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests: [] });
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
 			} else {
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests:[] });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
 			}
-			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests:[] });
+			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
 		}
 	};
 
