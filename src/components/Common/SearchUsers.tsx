@@ -305,13 +305,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 		return option.searchType === 1 ? `${option.firstName} ${option.lastName}` : `${option.organisationName}`;
 	};
 
-	const getSecondaryText = (option: any) => {
-		return option.searchType === 2
-			? option.firstName
-				? `${t('leaderLable')} - ${option.firstName} ${option.lastName}`
-				: ''
-			: `${option.designation}`;
-	};
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
@@ -357,8 +350,19 @@ export const SearchUsers: React.FC<any> = (props) => {
 													</Typography>
 												)}
 											</Typography>
-											<Typography variant='body2' color='textSecondary'>
-												{getSecondaryText(option)}
+											<Typography variant='body2' color='textSecondary' >
+												{
+													option.searchType === 2
+													? option.firstName
+														? <span>
+															 {t('leaderLable')}&nbsp;-&nbsp;
+															 <span className='organization-leader-name'> 
+																 {option.firstName} {option.lastName}
+															</span>
+														</span>
+														: ''
+													: `${option.designation}`
+												}
 											</Typography>
 											{showTeamsUsersOnly && option?.self !== true && (
 												<Box className='teams-chips'>
