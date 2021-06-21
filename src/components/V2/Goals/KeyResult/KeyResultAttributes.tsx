@@ -821,10 +821,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isParent: true,
 				secondaryText: orgData.parentName,
 				imagePath: orgData.imagePath,
-				isChecked:
+				isChecked: false,
+				/*isChecked:
 					selValParent.indexOf(orgData.organisationId) !== -1 ||
 					(parentCounter[orgData.organisationId] &&
-						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),*/
 				hasForm:
 					selValParent.indexOf(orgData.organisationId) !== -1 ||
 					(parentCounter[orgData.organisationId] &&
@@ -854,7 +855,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					(parentCounter[orgData.organisationId] &&
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
 				) {
-					parentExists = true;
+					//parentExists = true;
 				}
 				let childObj = {
 					id: orgData.organisationId + '_' + childData.employeeId,
