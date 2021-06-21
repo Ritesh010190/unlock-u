@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
@@ -6,16 +6,45 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { getUserName } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
+import { HOME, USER_VIEW } from '../../config/app-url';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, t, handleCardClick, isFromOkr } = props;
+	const { data, t, panelUsed } = props;
 	const directData = data.data ? data.data : data;
 
+	/**
+	 * Method to redirect user to people view when click on card
+	 * @param e eventObject
+	 * @param employeeObj Object
+	 */
+	const handleCardClick = async (e: any, employeeId: Number) => {
+		e.stopPropagation();
+		e.preventDefault();
+		window.scroll(0, 150);
+		const dataObj = 'empId=' + employeeId;
+		const resp = await props.getUserById(dataObj);
+		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+			if (resp.data.entity) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+			}
+			setLocalStorageItem(
+				'backUrl',
+				JSON.stringify({
+					url: panelUsed || HOME,
+					tabToOpen: 'directReport',
+				})
+			);
+			props.resetOkr();
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 	return (
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
-					onClick={(e) => isFromOkr && handleCardClick(e, directData)}
+					onClick={(e) => handleCardClick(e, directData.employeeId)}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
 							? 'okr-tabpanel-compact-card'
