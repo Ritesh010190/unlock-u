@@ -320,6 +320,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
+			setModalProps({ ...modalProps, open: false });
 			resetObjectiveId();
 		} else {
 			if (modalProps.type === 'private') {
@@ -395,6 +396,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					);
 				}
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data });
+				setShowChips(false);
+				setSelectedTeams([]);
+				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
 			}
 		}
 		setModalProps({ open: false, data: '', type: '' });
@@ -521,8 +527,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>
 											{t('publicLabel')}
-											{goalsAttribute.isPrivate === false ? 'false' : 'true'}
-											{objectiveDetail.isPrivate === false ? 'false' : 'true'}
 										</Grid>
 
 										<Grid item>
