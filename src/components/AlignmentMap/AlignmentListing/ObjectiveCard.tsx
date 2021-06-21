@@ -489,7 +489,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
-							{okr?.isContributorExist === true && (
+							{/* {okr?.isContributorExist === true && (
 								<IconButton className='connect-icon connect-icon-first'>
 									<IndividualSmallIcon />
 								</IconButton>
@@ -498,7 +498,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<IconButton className='connect-icon connect-icon-arrow'>
 									<RightArrowIcon />
 								</IconButton>
-							)}
+							)} */}
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
@@ -611,7 +611,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='kr-list'>
+				<Box className='hidden-kr-list'>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>

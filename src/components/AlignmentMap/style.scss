@@ -480,12 +480,15 @@
 
 .alignment-card {
 	max-width: 31.25em;
+	// border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 0px 5px $color3Light4);
 	background-color: $backgroundColor1;
 	// padding: 0.625em;
 	position: relative;
 	min-width: 31.25em;
 	&:hover {
-		//    @include box-shadow(0px 10px 30px $color3Light3);
+		@include box-shadow(0px 10px 30px $color3Light3);
 		.card-toggle {
 			.okr-field-actions {
 				opacity: 1;
@@ -501,7 +504,7 @@
 		box-shadow: none !important;
 		background: $color9Light2 !important;
 		cursor: text;
-		//margin-right: 0.5em;
+		margin-right: 0.5em;
 	}
 	.teams-chips {
 		margin: 0px;
@@ -626,73 +629,94 @@
 		}
 	}
 }
-
-.diagram-control-pane #relax-diagram {
-	[id*="_diagramLayer_svg"] {
-		g > g > g[id*="_content_groupElement"] {
-			-webkit-filter: drop-shadow(0px 0px 5px $color3Light4);
-			filter: drop-shadow(0px 0px 5px $color3Light4);
-		}
-	}
-}
-.diagram-control-pane #relax-diagram .svg-hover-shadow {
-	-webkit-filter: drop-shadow(0px 10px 30px $color3Light3);
-	filter: drop-shadow(0px 10px 30px $color3Light3);
-}
-.alignment-kr.kr-list {
-	@include flex;
-	flex-direction: column;
-	// margin-top: 1em;
-	.kr-item {
-		margin-top: 5px;
-		background: $backgroundColor9;
-		border: 1px solid $backgroundColor12;
-		@include border-radius(6px);
-		// padding: 3px 0px 3px 8px;
-		@include flex;
-		align-items: center;
-		justify-content: space-between;
-		position: relative;
-		.connect-icon.connect-icon-link {
-			left: -2.0625em;
-			top: 50%;
-			margin-top: -12px;
-		}
-		.kr-item-col1 {
-			@include flex;
-			align-items: flex-start;
-			padding-right: 1.25em;
-			.kr-details {
-				overflow: hidden;
-				padding-left: 0.4375em;
-				font-weight: normal;
+.alignment-kr-card {
+	max-width: 31.25em;
+	border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 0px 5px $color3Light4);
+	background-color: $backgroundColor1;
+	// padding: 0.625em;
+	position: relative;
+	min-width: 31.25em;
+	&:hover {
+		@include box-shadow(0px 10px 30px $color3Light3);
+		.card-toggle {
+			.okr-field-actions {
+				opacity: 1;
 			}
 		}
-		.kr-item-col2 {
+	}
+	.kr-list {
+		@include flex;
+		flex-direction: column;
+		// margin-top: 1em;
+		.kr-item {
+			// margin-top: 5px;
+			background: $backgroundColor9;
+			border: 1px solid $backgroundColor12;
+			@include border-radius(6px);
+			// padding: 3px 0px 3px 8px;
 			@include flex;
 			align-items: center;
-			.kr-percentage {
-				min-width: 3.1875em;
-				background: #f8f9fa;
-				border: 1px solid #e1e1e2;
-				box-sizing: border-box;
-				@include border-radius(6px);
-				color: $backgroundColor7;
-				font-weight: $fontWeightBold;
-				padding: 0.125em 0.4375em;
-				margin: 0 0.3125em;
-				text-align: center;
-				cursor: pointer;
+			justify-content: space-between;
+			position: relative;
+			.connect-icon.connect-icon-link {
+				left: -2.0625em;
+				top: 50%;
+				margin-top: -12px;
 			}
-			.kebab-icon {
-				padding: 0;
-				width: 20px;
-				height: 20px;
-				margin: 0px;
+			.kr-item-col1 {
+				@include flex;
+				align-items: flex-start;
+				padding-right: 1.25em;
+				.kr-details {
+					overflow: hidden;
+					padding-left: 0.4375em;
+					font-weight: normal;
+				}
+			}
+			.kr-item-col2 {
+				@include flex;
+				align-items: center;
+				.kr-percentage {
+					min-width: 3.1875em;
+					background: #f8f9fa;
+					border: 1px solid #e1e1e2;
+					box-sizing: border-box;
+					@include border-radius(6px);
+					color: $backgroundColor7;
+					font-weight: $fontWeightBold;
+					padding: 0.125em 0.4375em;
+					margin: 0 0.3125em;
+					text-align: center;
+					cursor: pointer;
+				}
+				.kebab-icon {
+					padding: 0;
+					width: 20px;
+					height: 20px;
+					margin: 0px;
+				}
 			}
 		}
 	}
 }
+.hidden-kr-list {
+	display: none;
+}
+// .diagram-control-pane #relax-diagram {
+// 	[id*="_diagramLayer_svg"] {
+// 		g > g > g[id*="_content_groupElement"] {
+// 			-webkit-filter: drop-shadow(0px 0px 5px $color3Light4);
+// 			filter: drop-shadow(0px 0px 5px $color3Light4);
+// 		}
+// 	}
+// }
+// .diagram-control-pane #relax-diagram .svg-hover-shadow {
+// 	-webkit-filter: drop-shadow(0px 10px 30px $color3Light3);
+// 	filter: drop-shadow(0px 10px 30px $color3Light3);
+// }
+
 .MuiIconButton-root.connect-icon {
 	position: absolute;
 	// top: 1em;
@@ -716,8 +740,8 @@
 		}
 	}
 	&.connect-icon-arrow {
-		right: auto;
-		left: -1.375em;
+		// right: auto;
+		// left: -1.375em;
 		svg {
 			width: 11px;
 			@include transform(rotate(180deg));

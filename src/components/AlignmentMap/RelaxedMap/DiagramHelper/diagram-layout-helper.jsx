@@ -10,6 +10,73 @@ export class DiagramLayoutHelper {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
 	}
+	//#region - Custom Own Layout
+	DoCustomOkrLayout(diagramInstance, diagramOkrHelper) {
+		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
+		let myOkrData = diagramInstance.nodes.filter((j) => {
+			return j.data && j.data.isMyOkr
+		});
+		let startY = 0;
+		for (let i = 0; i < myOkrData.length; i++) {
+			startY = startY ? startY : myOkrData[i].offsetY;
+			this.PositionNodes(diagramInstance, myOkrData[i], myOkrData[i].offsetX, startY, myOkrData[i].height, true);
+			this.PositionNodes(diagramInstance, myOkrData[i], myOkrData[i].offsetX, startY, myOkrData[i].height, false);
+			let nodes = diagramInstance.nodes.sort(function (n1, n2) {
+				return (n2.offsetY + n2.height) - (n1.offsetY + n1.height);
+			});
+			startY = nodes[0].offsetY + nodes[0].height + 100;
+		}
+	}
+
+	PositionNodes(diagramInstance, currentNode, startX, startY, maxHeight, isParentArrangement) {
+		currentNode.offsetX = startX;
+		currentNode.offsetY = startY;
+		currentNode.updateChange();
+		let parentnodes = [];
+		if (isParentArrangement)
+			parentnodes = this.GetParentNodes(diagramInstance, currentNode);
+		else
+			parentnodes = this.GetChildNodes(diagramInstance, currentNode);
+		startY = this.RenderChildNodes(diagramInstance, parentnodes, startX, startY, maxHeight, isParentArrangement);
+		return startY;
+	}
+
+	RenderChildNodes(diagramInstance, parentnodes, startX, startY, maxheight, isparentarrangement) {
+		for (let i = 0; i < parentnodes.length; i++) {
+			let sX = isparentarrangement ? (startX - parentnodes[i].width - 200) : (startX + parentnodes[i].width + 200);
+			startY = this.PositionNodes(diagramInstance, parentnodes[i], sX, startY, this.GetMaxHeight(maxheight, parentnodes[i]), isparentarrangement);
+			if (parentnodes.length - 1 > i) {
+				startY = startY + parentnodes[i].height + 100;
+			}
+		}
+		return startY;
+	}
+
+	GetMaxHeight(maxheight, node) {
+		return maxheight > node.height ? maxheight : node.height;
+	}
+
+	GetParentNodes(diagramInstance, currentnode) {
+		var ns = [];
+		var ps = currentnode.data.parent;
+		for (let i = 0; i < ps.length; i++) {
+			var node = diagramInstance.nodes.find((n) => n.data && n.data.objectiveUniqueId === ps[i].toString());
+			ns.push(node);
+		}
+		return ns;
+	}
+
+	GetChildNodes(diagramInstance, currentnode) {
+		var ns = [];
+		var oedges = currentnode.outEdges;
+		for (let i = 0; i < oedges.length; i++) {
+			var con = diagramInstance.connectors.find((n) => n.id === oedges[i]);
+			var node = diagramInstance.nodes.find((n) => n.id === con.targetID);
+			ns.push(node);
+		}
+		return ns;
+	}
+	//#endregion
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance) {
 		let myOkrData = diagramInstance.nodes.filter((j) => {

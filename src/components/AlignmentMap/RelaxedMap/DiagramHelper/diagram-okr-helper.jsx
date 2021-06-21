@@ -1,11 +1,10 @@
 import { PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { DiagramJsonHelper } from './diagram-json-helper';
-import { DiagramTemplateHelper } from './diagram-template-helper';
 export class DiagramOkrHelper {
 	diagramIns;
 	diagramTemplateHelper;
 	canvas;
-	firstRowHeight = 200;
+	firstRowHeight = 165;
 	krHeight = 34;
 	margin = { left: 10, top: 10, right: 10, bottom: 10 };
 	krSpace = 5;
@@ -71,19 +70,17 @@ export class DiagramOkrHelper {
 		return rightMidPort;
 	}
 	//#endregion
-	construtor(diagramTemplateHelper) {
-		this.diagramTemplateHelper = diagramTemplateHelper;
+	construtor() {
 	}
-	SetHelpers(diagramInstance, diagramTemplateHelper) {
+	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
-		this.diagramTemplateHelper = diagramTemplateHelper;
 	}
 
 	//#region Okr Templated Nodes Creation
 	GetOkrHeight(node) {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
-			height -= 20;
+			height = height + 20;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
@@ -91,134 +88,149 @@ export class DiagramOkrHelper {
 		height += this.margin.bottom;
 		return height;
 	}
-	CreateOkrNodes(diagramInstance, diagramTemplateHelper) {
-		this.SetHelpers(diagramInstance, diagramTemplateHelper);
+	CreateOkrNodes(diagramInstance) {
+		this.SetHelpers(diagramInstance);
 		let ins = this;
 		let nodes = this.diagramIns.nodes;
 		let len = nodes.length;
 		for (let i = 0; i < len; i++) {
-			ins.CreateOkrNode(nodes[i], nodes[i].data, diagramInstance);
+			ins.CreateOkrNode(nodes[i], diagramInstance);
 		}
 	}
-	CreateOkrNode(node, data) {
-		this.CreateFirstRow(node, data);
-		this.CreateKrResultItems(node, data);
+	CreateOkrNode(node, diagramIns) {
+		this.CreateOkrTopItem(node, diagramIns);
+		this.CreateKrResultItems(node, diagramIns);
 		this.UpdateChildOffsets(node);
 	}
-	CreateFirstRow(node, okrData) {
+	CreateOkrTopItem(nodeModel, diagramIns) {
 		let margin = this.margin;
-		let okrFirstRow = {
-			id: node.id + '_okrFirstRow',
+		let data = nodeModel.data;
+		//nodeModel.children = [];
+		let okrTopItem = {
+			id: "okrItem_" + data[DiagramJsonHelper.bindProps.okrId],
+			data: data,
 			height: this.firstRowHeight,
-			width: node.width - margin.right,
-			data: okrData,
-			//template: this.diagramTemplateHelper.getTemplate,
+			width: nodeModel.width - margin.right,
 			shape: {
 				type: 'HTML',
 			},
-			pivot: { x: 0, y: 0 },
+			style: {
+				fill: 'green'
+			},
+			// pivot: { x: 0, y: 0 },
+			margin: { left: margin.left, top: margin.top, right: 0, bottom: 0 },
 			excludeFromLayout: true,
-		};
-		//node.type = 'group';
-		//this.diagramIns.addChild(node, okrFirstRow);
+			// constraints: NodeConstraints.Default & ~NodeConstraints.Select
+		}
 
-		this.AddChildren(node, okrFirstRow);
-		let data = { "isExpanded": "true" };
-		let contributorIconNode = {
-			id: node.id + '_contributorIcon',
+		this.AddChildren(nodeModel, okrTopItem, diagramIns);
+
+		let contributorIcon = {
+			id: nodeModel.id + '_contributorIcon',
 			height: this.iconInfo.width,
 			width: this.iconInfo.height,
-			data: okrData,
+			data: { isContributorExist: true, okr: data },
 			style: {
-				fill: "none"
+				fill: "orange"
 			},
-			//template: this.diagramTemplateHelper.getTemplate,
 			shape: {
 				type: 'HTML'
 			},
-			pivot: { x: 0, y: 0 },
+			//pivot: { x: 0, y: 0 },
+			//margin: { left: margin.left + nodeModel.width + this.iconInfo.width, top: margin.top + this.iconInfo.margin.top, right: 0, bottom: 0 },
 			excludeFromLayout: true
 		}
-		this.AddChildren(node, contributorIconNode);
-
-		let sourceIconNode = {
-			id: node.id + '_sourceIcon',
-			height: this.iconInfo.width,
-			width: this.iconInfo.height,
-			data: okrData,
-			style: {
-				fill: "none"
-			},
-			//margin: { left: node.width, top: 0, right: 0, bottom: 0 },
-			//template: this.diagramTemplateHelper.getTemplate,
-			shape: {
-				type: 'HTML',
-			},
-			pivot: { x: 0, y: 0 },
-			excludeFromLayout: true
+		diagramIns.add(contributorIcon);
+		if (data.isSourceExist) {
+			let sourceIcon = {
+				id: nodeModel.id + '_sourceIcon',
+				height: this.iconInfo.width,
+				width: this.iconInfo.height,
+				data: { isSourceExist: true, okr: data },
+				style: {
+					strokeColor: "blue"
+				},
+				shape: {
+					type: 'HTML'
+				},
+				excludeFromLayout: true
+			}
+			diagramIns.add(sourceIcon);
 		}
-		this.AddChildren(node, sourceIconNode);
 	}
-	AddChildren(parentNode, child) {
-		this.diagramIns.add(child);
-		if (!parentNode.children) {
-			parentNode.children = [];
-		}
-		parentNode.children.push(child.id);
+	AddChildren(parentNode, child, diagramIns) {
+		//diagramIns.add(child);
+		// if (!parentNode.children) {
+		// 	parentNode.children = [];
+		// }
+		// parentNode.children.push(child.id);
+		diagramIns.addChild(parentNode, child);
 	}
-	CreateKrResultItems(node, okrData) {
+	CreateKrResultItems(nodeModel, diagramIns) {
 		let margin = this.margin;
-		if (okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+		let okrData = nodeModel.data;
+
+		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+			let startY = this.firstRowHeight;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-				let okrKrItemRow = {
-					id: 'okrKrItem_' + okrData.okrViewKeyResults[i][this.bindProps.krId],
+				let kr = okrData.okrViewKeyResults[i];
+				let krId = kr[DiagramJsonHelper.bindProps.krId];
+				let krWidth = nodeModel.width - 10;
+				okrData["krItemId"] = krId; //for template
+				okrData["diagramParentNodeId"] = nodeModel.id;
+				// okrData["kr"] = kr;
+				let krItem = {
+					id: "krResItem_" + krId,
+					data: okrData,
 					height: this.krHeight,
-					width: node.width - margin.left - margin.right,
-					data: { parentNode: node, okr: okrData, kr: okrData.okrViewKeyResults[i] },
-					//template: this.diagramTemplateHelper.getTemplate,
+					width: krWidth,
 					shape: {
 						type: 'HTML',
 					},
-					pivot: { x: 0, y: 0 },
+					style: {
+						fill: 'pink'
+					},
+					// pivot: { x: 0, y: 0 },
+					margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
 					excludeFromLayout: true,
-				};
-				//this.diagramIns.addChild(node, okrKrItemRow);
-				this.diagramIns.add(okrKrItemRow);
-				node.children.push(okrKrItemRow.id);
+					// constraints: NodeConstraints.Default & ~NodeConstraints.Select
+				}
+				this.AddChildren(nodeModel, krItem, diagramIns);
+				startY += krItem.height + this.krSpace;
 			}
 		}
 	}
 	UpdateChildOffsets(node) {
 		let margin = this.margin;
-		let okrFirstRow = this.diagramIns.nodes.find((n) => n.id === node.id + '_okrFirstRow');
-		let okrData = node.data;
-		if (okrFirstRow) {
-			okrFirstRow.offsetX = node.offsetX + margin.left;
-			okrFirstRow.offsetY = node.offsetY + margin.top;
-		}
-		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			let startX = node.offsetX + margin.left;
-			let startY = node.offsetY + margin.top + 190;
-			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-				let krId = okrData.okrViewKeyResults[i][this.bindProps.krId];
-				let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
-				if (okrKrItemRow) {
-					okrKrItemRow.offsetX = startX;
-					okrKrItemRow.offsetY = startY;
-					startY += okrKrItemRow.height + this.krSpace;
-				}
-			}
-		}
+		// 	let okrFirstRow = this.diagramIns.nodes.find((n) => n.id === node.id + '_okrFirstRow');
+		// 	let okrData = node.data;
+		// 	if (okrFirstRow) {
+		// 		okrFirstRow.offsetX = node.offsetX + margin.left;
+		// 		okrFirstRow.offsetY = node.offsetY + margin.top;
+		// 	}
+		// 	if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+		// 		let startX = node.offsetX + margin.left;
+		// 		let startY = node.offsetY + margin.top + 190;
+		// 		for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
+		// 			let krId = okrData.okrViewKeyResults[i][this.bindProps.krId];
+		// 			let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
+		// 			if (okrKrItemRow) {
+		// 				okrKrItemRow.offsetX = startX;
+		// 				okrKrItemRow.offsetY = startY;
+		// 				startY += okrKrItemRow.height + this.krSpace;
+		// 			}
+		// 		}
+		// 	}
 		let contributorIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_contributorIcon');
 		if (contributorIcon) {
-			contributorIcon.offsetX = node.offsetX + node.width - margin.right;
-			contributorIcon.offsetY = node.offsetY + margin.top + this.iconInfo.margin.top;
+			contributorIcon.offsetX = node.offsetX + node.width / 2;
+			contributorIcon.offsetY = node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 		}
 		let sourceIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_sourceIcon');
 		if (sourceIcon) {
-			sourceIcon.offsetX = node.offsetX + margin.left;
-			sourceIcon.offsetY = node.offsetY + margin.top + this.iconInfo.margin.top;
+			sourceIcon.offsetX = node.offsetX - node.width / 2;
+			sourceIcon.offsetY = node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 		}
 	}
-	//#endregion
+	#endregion
 }
