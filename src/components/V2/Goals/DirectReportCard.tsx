@@ -49,8 +49,10 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	 */
 	useEffect(() => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
-		fetchDirectsReportsMap && fetchDirectsReportsMap(data);
-		removeLocalStorageItem('backUrl');
+		if (fetchDirectsReportsMap) {
+			fetchDirectsReportsMap(data);
+			removeLocalStorageItem('backUrl');
+		}
 	}, []);
 
 	/**
@@ -96,35 +98,6 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setAttentionCount(0);
 	};
 
-	/**
-	 * Method to redirect user to people view when click on card
-	 * @param e eventObject
-	 * @param employeeObj Object
-	 */
-	const handleCardClick = async (e: any, employeeObj: any) => {
-		e.stopPropagation();
-		e.preventDefault();
-		// props.resetOkr();
-		window.scroll(0, 150);
-		const dataObj = 'empId=' + employeeObj.employeeId;
-		const resp = await props.getUserById(dataObj);
-		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-			if (resp.data.entity) {
-				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-				setCurrentUser(resp.data.entity);
-			}
-			setLocalStorageItem(
-				'backUrl',
-				JSON.stringify({
-					url: HOME,
-					tabToOpen: 'directReport',
-				})
-			);
-			props.history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
-		}
-	};
-
 	return (
 		<Fragment>
 			{/* Filters */}
@@ -153,15 +126,12 @@ export const DirectReportCard: React.FC<any> = (props) => {
 					organizations.length > 0 &&
 					organizations.map((item: any, index: any) => (
 						<OKRTabPanelCard
-							key={index}
 							handleGiveFeedBack={handleGiveFeedBack}
 							panelUsed={HOME}
-							isFromOkr={true}
 							{...props}
 							data={item}
 							userDetail={userDetail}
 							t={t}
-							handleCardClick={handleCardClick}
 						/>
 					))}
 			</Box>
