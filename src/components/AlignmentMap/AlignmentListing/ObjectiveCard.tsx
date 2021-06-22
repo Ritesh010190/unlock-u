@@ -37,6 +37,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		setGoalDetail,
 		fetchOkr,
 		listOkrResult,
+		isLocked,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -533,6 +534,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									setdataUpdated={setdataUpdated}
 									goalDetail={goalDetail}
 									setGoalDetail={setGoalDetail}
+									isLocked={isLocked}
 								/>
 								{/* )} */}
 							</Box>
@@ -559,7 +561,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 								</Fragment>
 							)}
-							{okr.employeeId === userDetail.employeeId && (
+							{!isLocked && okr.employeeId === userDetail.employeeId && (
 								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 								</Box>
@@ -672,6 +674,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											handleKebabClick={handleKebabClick}
 											loader={krLoader}
 											showKr={showKr}
+											isLocked={isLocked}
 										/>
 									) : (
 										<OkrPopperMenu
@@ -700,6 +703,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											keyData={dataUpdated.kr}
 											loader={krLoader}
 											handleKebabClick={handleKebabClick}
+											isLocked={isLocked}
 										/>
 									)}
 								</Box>
