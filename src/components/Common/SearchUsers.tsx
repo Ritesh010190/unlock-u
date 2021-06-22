@@ -253,7 +253,11 @@ export const SearchUsers: React.FC<any> = (props) => {
 			updatePage(1);
 
 			if (module === 'myGoal') {
-				if (!selected.find((item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId)) {
+				if (
+					!selected.find(
+						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
+					)
+				) {
 					onSelectedUser(selected, ref);
 				}
 				setInitial({ ...initial, selected });
@@ -302,7 +306,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const getLabelKey = (option: any) => {
-		return option.searchType === 2 ?  `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
+		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
 
 	return (

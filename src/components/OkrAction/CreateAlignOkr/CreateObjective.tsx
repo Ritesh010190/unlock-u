@@ -290,7 +290,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					!isTeamArraySame());
 		}
 		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
-			isUpdated = true;
+			//isUpdated = true;
 		}
 		return !isUpdated;
 	};
