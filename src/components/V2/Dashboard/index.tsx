@@ -46,10 +46,14 @@ export const Dashboard: React.FC<any> = (props) => {
 							<Typography className='bold-text' variant='h3'>
 								{`${cardData[0].score}%`}
 							</Typography>
-							<Typography variant='body2' className='progress-started'>
-								<ProgressUpArrow />
-								{`${cardData[0].lastSevenDaysProgress}%`}
-							</Typography>
+							{cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
+								<Typography variant='body2' className='progress-started'>
+									<ProgressUpArrow />
+									{`${cardData[0].lastSevenDaysProgress}%`}
+								</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 					) : (
 						<></>
@@ -106,7 +110,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							listOkrResult?.lastSevenDaysProgress > 0 ? (
 								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 									<ProgressUpArrow />
-									{listOkrResult.lastSevenDaysProgress}% in last 7 Days
+									{listOkrResult.lastSevenDaysProgress}% Progress in last 7 Days
 								</Typography>
 							) : (
 								<Typography variant='body2' className='progress-not-started'>
