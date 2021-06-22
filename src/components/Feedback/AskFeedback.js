@@ -38,7 +38,7 @@ export default function AskFeedback(props) {
 		giveFeedbackStatus,
 		feedbackOneOnOneStatus,
 		feedbackRequestId,
-		isTeamsFeedback
+		isTeamsFeedback,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId, okrViewKeyResults } = objective || {
@@ -68,20 +68,33 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (isAskFeedback) {
 			if (isTeamsFeedback) {
-				let owner = [{ employeeId: objective.leaderEmployeeId, firstName: objective.firstName, lastName: objective.lastName, imagePath: objective.imagePath }];
+				let owner = [
+					{
+						employeeId: objective.leaderEmployeeId,
+						firstName: objective.firstName,
+						lastName: objective.lastName,
+						imagePath: objective.imagePath,
+					},
+				];
 				let isTeamOkr = userDetail.employeeId !== objective.leaderEmployeeId && objective.teamId > 0;
 
 				setFormData({
 					...formData,
-					message:
-						type === 'teamsOkrCard' ? t('askFeedBackTeams') : '',
+					message: type === 'teamsOkrCard' ? t('askFeedBackTeams') : '',
 					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
 					submit: isTeamOkr ? true : false, // set submit true if teamsokr
-					employeeIds: isTeamOkr ? [objective.owner] : [] // set employeeIds array if teamsokr
+					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
 				});
 			} else {
-				//Default user dispplay if teams okr 
-				let owner = [{ employeeId: objective.owner, firstName: objective.ownerFirstName, lastName: objective.ownerLastName, imagePath: objective.ownerImagePath }];
+				//Default user dispplay if teams okr
+				let owner = [
+					{
+						employeeId: objective.owner,
+						firstName: objective.ownerFirstName,
+						lastName: objective.ownerLastName,
+						imagePath: objective.ownerImagePath,
+					},
+				];
 				let isTeamOkr = userDetail.employeeId !== objective.owner && objective.teamId > 0;
 
 				setFormData({
@@ -94,7 +107,7 @@ export default function AskFeedback(props) {
 							: t('askFeedbackKr'),
 					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
 					submit: isTeamOkr ? true : false, // set submit true if teamsokr
-					employeeIds: isTeamOkr ? [objective.owner] : [] // set employeeIds array if teamsokr
+					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
 				});
 			}
 		} else if (requestOneOnOne) {
@@ -113,7 +126,7 @@ export default function AskFeedback(props) {
 				message: t('askFeedBackTeams'),
 			});
 		}
-	}, [type])
+	}, [type]);
 
 	useEffect(() => {
 		if (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') {
@@ -162,7 +175,8 @@ export default function AskFeedback(props) {
 	};
 
 	const feedbackRequest = (e) => {
-		const feedbackOnTypeId = type === 'okr' ? REQUEST_TYPE_OKR : type === 'teamsOkrCard' ? REQUEST_TYPE_TEAMS : REQUEST_TYPE_KR;
+		const feedbackOnTypeId =
+			type === 'okr' ? REQUEST_TYPE_OKR : type === 'teamsOkrCard' ? REQUEST_TYPE_TEAMS : REQUEST_TYPE_KR;
 		const userDetail = getUserDetails();
 		if (userDetail) {
 			if (isAskFeedback) {
@@ -178,8 +192,9 @@ export default function AskFeedback(props) {
 						feedbackOnId = getSelectedKR();
 					}
 
-					let feedbackAsk = {}
-					if (isTeamsFeedback) { // condition if user access it from teams card in Teams dashboard
+					let feedbackAsk = {};
+					if (isTeamsFeedback) {
+						// condition if user access it from teams card in Teams dashboard
 						feedbackOnId = objective.teamId;
 						feedbackAsk = {
 							raisedTypeId: RAISED_TYPE_ID,
@@ -234,16 +249,31 @@ export default function AskFeedback(props) {
 					feedbackOnId = objective.feedbackOnId;
 					raisedForId = notificationBy;
 				}
-				const giveFeedback = {
-					feedbackDetailId: 0,
-					raisedTypeId: 1,
-					raisedForId,
-					feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
-					feedbackOnTypeId: feedTypeId,
-					feedbackOnId,
-					sharedRemark: formData.message,
-					status: 3,
-				};
+				let giveFeedback = {}
+				if (objective.teamId > 0) {
+					giveFeedback = {
+						feedbackDetailId: 0,
+						feedbackOnId,
+						raisedTypeId: 1,
+						raisedForId,
+						feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
+						feedbackOnTypeId: feedTypeId,
+						sharedRemark: formData.message,
+						status: 3,
+						teamId: objective.teamId
+					};
+				} else {
+					giveFeedback = {
+						feedbackDetailId: 0,
+						raisedTypeId: 1,
+						raisedForId,
+						feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
+						feedbackOnTypeId: feedTypeId,
+						feedbackOnId,
+						sharedRemark: formData.message,
+						status: 3,
+					};
+				}
 				props.giveFeedback(giveFeedback);
 			} else if (props.alignmentMap) {
 				let feedTypeId = feedbackOnTypeId;
@@ -277,13 +307,13 @@ export default function AskFeedback(props) {
 				const giveFeedback = {
 					feedbackDetailId: 0,
 					feedbackOnId: objective.teamId,
-					feedbackOnTypeId: 4,
+					feedbackOnTypeId: REQUEST_TYPE_TEAMS, //feedbackOnTypeId 4 for teams only
 					feedbackRequestId: 0,
 					raisedForId: objective.teamId,
-					raisedTypeId: 2,
+					raisedTypeId: RAISED_TYPE_ID, //raisedTypeId 3 for teams give feedback
 					sharedRemark: formData.message,
 					status: 3,
-					teamId: objective.teamId
+					teamId: objective.teamId,
 				};
 				props.giveFeedback(giveFeedback);
 			}
@@ -365,7 +395,7 @@ export default function AskFeedback(props) {
 								{!objective.objectiveType && !objective.assignmentTypeId && objective.objectiveName}
 
 								{/* This is for Teams */}
-								{objective && objective.teamName}
+								{isTeamsFeedback && objective && objective.teamName}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>
