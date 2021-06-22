@@ -127,10 +127,10 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									) : (
 										<Fragment>
 											{directData?.keyResultCount && directData?.keyResultCount > 0 ? (
-												directData?.lastSevenDaysProgress > 0 && directData?.teamScore > 0 ? (
+												directData?.lastSevenDaysProgress > 0 ? (
 													<Typography variant='body2' className='progress-started'>
 														<ProgressUpArrow />
-														{directData?.teamScore}% last 7 Days
+														{directData?.lastSevenDaysProgress}% last 7 Days
 													</Typography>
 												) : (
 													<Typography variant='body2' className='progress-not-started'>

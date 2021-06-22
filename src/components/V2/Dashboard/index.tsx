@@ -103,7 +103,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-bottom'>
 					<Box className='user-progress-text'>
 						{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
-							listOkrResult?.lastSevenDaysProgress > 0 && listOkrResult?.avgScore > 0 ? (
+							listOkrResult?.lastSevenDaysProgress > 0 ? (
 								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 									<ProgressUpArrow />
 									{listOkrResult.lastSevenDaysProgress}% in last 7 Days
