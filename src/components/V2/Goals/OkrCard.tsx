@@ -26,6 +26,7 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from '../../Common/ProgressLabel';
+import { useSnackbar } from 'notistack';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -58,6 +59,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
+	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -84,12 +86,32 @@ export const OkrCard: React.FC<any> = (props) => {
 	// based on saveActionType teamokrdetail reloaded
 	// [todo] add check of type e.g. teams tab / all tab
 	useEffect(() => {
-		const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		let teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		let crSrTeam: any = getSelectedTeam(teamDetails || []);
+		if (crSrTeam !== null) {
+			teamData = crSrTeam;
+		}
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
 		}
 	}, [saveActionType]);
 
+	const getSelectedTeam = (data: any) => {
+		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
+		let crSrTeam: any = null;
+		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId != '') {
+			setLocalStorageItem('currentSearchedTeamId', '');
+			data.forEach((teamD: any) => {
+				if (teamD.teamId == currentSearchedTeamId) {
+					crSrTeam = teamD;
+				}
+			});
+			if (crSrTeam === null) {
+				enqueueSnackbar('There is no team okr available', { variant: 'error', autoHideDuration: 5000 });
+			}
+		}
+		return crSrTeam;
+	};
 	const getTeamDetails = () => {
 		props.showLoader(true);
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
@@ -100,15 +122,20 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
+					let crSrTeam: any = getSelectedTeam(response?.data?.entityList || []);
 					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
 					const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
-					if (teamData?.teamId !== undefined) {
-						viewSelectedTeamsOkr('', teamData, teamData?.teamName);
+					if (crSrTeam !== null) {
+						viewSelectedTeamsOkr('', crSrTeam, crSrTeam?.teamName);
 					} else {
-						viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+						if (teamData?.teamId !== undefined) {
+							viewSelectedTeamsOkr('', teamData, teamData?.teamName);
+						} else {
+							viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+						}
 					}
 				} else {
 					setTeamDetails([]);
