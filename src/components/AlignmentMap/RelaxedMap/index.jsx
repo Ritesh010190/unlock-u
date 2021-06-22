@@ -104,6 +104,7 @@ export default class RelaxedMap extends SampleBase {
 						setModalProps={this.props.setModalProps}
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
 					/>
 				);
 			}
@@ -150,7 +151,6 @@ export default class RelaxedMap extends SampleBase {
 					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
-				//return (<div>test - {node.data.krItemId}</div>)
 			}
 			if (node.id.indexOf("okrItem") >= 0) {
 				return (
@@ -178,6 +178,7 @@ export default class RelaxedMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
+						isLocked={this.props.isLocked}
 					// showApiMsgs={showApiMsgs}
 					// isTabChanged={isTabChanged}
 					// setIsTabChanged={setIsTabChanged}
@@ -394,7 +395,7 @@ function onAfterDiagramCreated() {
 
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);		
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 
 		for (let i = 0; i < diagramInstance.nodes.length; i++) {

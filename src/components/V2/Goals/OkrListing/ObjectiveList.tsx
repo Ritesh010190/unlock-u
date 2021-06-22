@@ -385,22 +385,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																text={t('becomeAContributor')}
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
-
-															{/*	<Box className='people-action-message-wrap'>
-																<Box className='action-message'>
-																	<InfoIcon />
-																	<Typography variant='body2'>Awaiting response from User</Typography>
-																</Box>
-																<Box className='action-message'>
-																	<CircleCheckIcon />
-																	<Typography variant='body2'>Aligned as Contributor</Typography>
-																</Box>
-																<Box className='action-message'>
-																	<Typography variant='body2' className='declined-text'>
-																		Declined
-																	</Typography>
-																</Box>
-													</Box>*/}
 														</Fragment>
 													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -489,7 +473,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														addButtonClassName='add-btn'
 														avatarClassName=''
 														isButtonVisible={
-															!isLocked && !showArchiveList && kr.krStatusId === Enums.KR_STATUS_ACCEPTED
+															!isLocked &&
+															!showArchiveList &&
+															!okr.isPrivate &&
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -507,30 +494,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
-													<Box className='calender-date'>
-														{getMonthDate(kr.dueDate)}
-														{/* commented for now */}
-														{/* <DatePicker
-														currentCycleEndDate={currentCycleEndDate}
-														value={getMonthDate(kr.dueDate)}
-														handleDateChange={(date: any) => handleDateChange(date, okr, 'kr')}
-														name={''}
-														showLabel={false}
-														minDate={new Date()}
-														maxDate={new Date(currentCycleEndDate)}
-														error={''}
-														helperText={''}
-														format='MMM d'
-														open={openCalender}
-														handleKeyboardButtonClick={handleKeyboardButtonClick}
-														disableToolbar={false}
-														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={(detail: any) =>
-															handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'kr')
-														}
-														module='goal'
-													/> */}
-													</Box>
+													<Box className='calender-date'>{getMonthDate(kr.dueDate)}</Box>
 													<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
 											</ListItem>
