@@ -24,7 +24,7 @@ import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
 import { getFullName, getUserDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { LockIcon } from '../../../../config/svg/CommonSvg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
 import './style.scss';
@@ -146,6 +146,13 @@ export const OkrListing: React.FC<any> = (props) => {
 
 		window.addEventListener('scroll', scrollList);
 		addClassWelcome();
+
+		const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeam') || '{}');
+		if (currentSearchedTeam && Object.keys(currentSearchedTeam).length > 0) {
+			setTabValue(1);
+			setSaveActionType(1);
+			setLocalStorageItem('currentSearchedTeam', '{}');
+		}
 		return () => {
 			window.removeEventListener('scroll', scrollList);
 		};
@@ -934,6 +941,230 @@ export const OkrListing: React.FC<any> = (props) => {
 		setBecomeAContributor(false);
 	};
 
+	const getListing = () => {
+		return (
+			<>
+				{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+					<Fragment>
+						{!currentUser && <Dashboard {...props} />}
+						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
+						<DragDropContext onDragEnd={onDragEnd}>
+							<Droppable droppableId='list'>
+								{(provided: any) => (
+									<div ref={provided.innerRef} {...provided.droppableProps}>
+										<Box className='my-obj-listing'>
+											{showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0 ? (
+												myArchiveGoalList.map((okr: any, index: number) => (
+													<Draggable
+														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
+														draggableId={`draggable_${okr.goalObjectiveId}`}
+														index={index}
+														isDragDisabled={currentUser ? true : false}
+													>
+														{(provided: any, snapshot: any) => (
+															<Fragment>
+																{okr.assignmentTypeId === 1 ? (
+																	<StandaloneKrList
+																		provided={provided}
+																		showActionButton={showActionButton}
+																		getItemStyle={getItemStyle}
+																		snapshot={snapshot}
+																		okr={okr}
+																		handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																		handleDateChange={handleDateChange}
+																		handleKeyboardButtonClick={handleKeyboardButtonClick}
+																		openCalender={openCalender}
+																		updateTextValue={updateTextValue}
+																		openDrawer={openDrawer}
+																		setOpenDrawer={setOpenDrawer}
+																		showEditLoader={showEditLoader}
+																		t={t}
+																		updateProgress={updateProgress}
+																		handleAddUserClick={handleAddUserClick}
+																		handleBecomeAContributorClick={handleBecomeAContributorClick}
+																		{...props}
+																		showAddToObjective={showAddToObjective}
+																		handleDeleteOkr={handleDeleteOkr}
+																		showGoalAndKrAttribute={showGoalAndKrAttribute}
+																		handleListAction={handleListAction}
+																		updateName={updateName}
+																		handleClickInputAway={handleClickInputAway}
+																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																		currentUser={currentUser}
+																	/>
+																) : (
+																	<ObjectiveList
+																		provided={provided}
+																		showActionButton={showActionButton}
+																		getItemStyle={getItemStyle}
+																		snapshot={snapshot}
+																		okr={okr}
+																		handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																		handleDateChange={handleDateChange}
+																		handleKeyboardButtonClick={handleKeyboardButtonClick}
+																		openCalender={openCalender}
+																		updateTextValue={updateTextValue}
+																		handleClickInputAway={handleClickInputAway}
+																		handleListAction={handleListAction}
+																		updateName={updateName}
+																		showGoalAndKrAttribute={showGoalAndKrAttribute}
+																		showEditLoader={showEditLoader}
+																		t={t}
+																		updateProgress={updateProgress}
+																		handleAddUserClick={handleAddUserClick}
+																		handleBecomeAContributorClick={handleBecomeAContributorClick}
+																		maxObjectiveId={props.maxObjectiveId}
+																		highlightGoalId={props.highlightGoalId}
+																		setHighlightGoalId={setHighlightGoalId}
+																		addNewKeyResult={addNewKeyResult}
+																		saveChanges={saveChanges}
+																		handleDeleteOkr={handleDeleteOkr}
+																		openDrawer={openDrawer}
+																		setOpenDrawer={setOpenDrawer}
+																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																		showArchiveList={showArchiveList}
+																		ObjectiveList={ObjectiveList}
+																		{...props}
+																	/>
+																)}
+															</Fragment>
+														)}
+													</Draggable>
+												))
+											) : (
+												<Fragment>{showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+											)}
+											{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
+												myGoalList.map((okr: any, index: number) => (
+													<Draggable
+														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
+														draggableId={`draggable_${okr.goalObjectiveId}`}
+														index={index}
+														isDragDisabled={currentUser ? true : false}
+													>
+														{(provided: any, snapshot: any) => (
+															<Fragment>
+																{okr.assignmentTypeId === 1 ? (
+																	<StandaloneKrList
+																		provided={provided}
+																		showActionButton={showActionButton}
+																		getItemStyle={getItemStyle}
+																		snapshot={snapshot}
+																		okr={okr}
+																		handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																		handleDateChange={handleDateChange}
+																		handleKeyboardButtonClick={handleKeyboardButtonClick}
+																		openCalender={openCalender}
+																		updateTextValue={updateTextValue}
+																		openDrawer={openDrawer}
+																		setOpenDrawer={setOpenDrawer}
+																		showEditLoader={showEditLoader}
+																		t={t}
+																		updateProgress={updateProgress}
+																		handleAddUserClick={handleAddUserClick}
+																		handleBecomeAContributorClick={handleBecomeAContributorClick}
+																		{...props}
+																		showAddToObjective={showAddToObjective}
+																		handleDeleteOkr={handleDeleteOkr}
+																		showGoalAndKrAttribute={showGoalAndKrAttribute}
+																		handleListAction={handleListAction}
+																		updateName={updateName}
+																		handleClickInputAway={handleClickInputAway}
+																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																		currentUser={currentUser}
+																	/>
+																) : (
+																	<ObjectiveList
+																		provided={provided}
+																		showActionButton={showActionButton}
+																		getItemStyle={getItemStyle}
+																		snapshot={snapshot}
+																		okr={okr}
+																		handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																		handleDateChange={handleDateChange}
+																		handleKeyboardButtonClick={handleKeyboardButtonClick}
+																		openCalender={openCalender}
+																		updateTextValue={updateTextValue}
+																		handleClickInputAway={handleClickInputAway}
+																		handleListAction={handleListAction}
+																		updateName={updateName}
+																		showGoalAndKrAttribute={showGoalAndKrAttribute}
+																		showEditLoader={showEditLoader}
+																		t={t}
+																		updateProgress={updateProgress}
+																		handleAddUserClick={handleAddUserClick}
+																		handleBecomeAContributorClick={handleBecomeAContributorClick}
+																		maxObjectiveId={props.maxObjectiveId}
+																		highlightGoalId={props.highlightGoalId}
+																		addNewKeyResult={addNewKeyResult}
+																		saveChanges={saveChanges}
+																		handleDeleteOkr={handleDeleteOkr}
+																		openDrawer={openDrawer}
+																		setOpenDrawer={setOpenDrawer}
+																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																		keyDetailObject={keyDetailObject}
+																		setObjectiveModalProps={setObjectiveModalProps}
+																		goalDetail={goalDetail}
+																		setGoalDetail={setGoalDetail}
+																		showApiMsgs={showApiMsgs}
+																		currentUser={currentUser}
+																		{...props}
+																	/>
+																)}
+															</Fragment>
+														)}
+													</Draggable>
+												))
+											) : (
+												<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+											)}
+										</Box>
+									</div>
+								)}
+							</Droppable>
+						</DragDropContext>
+					</Fragment>
+				) : props.listOkrSuccess === 'success' ? (
+					<Box className='welcome-content' id='welcome-id'>
+						{showAddGoal ? (
+							<Fragment>
+								<OkrListingHead showAddGoal={showAddGoal} />
+								<NoListFound t={t} showSkeleton={true} />
+							</Fragment>
+						) : currentUser ? (
+							<Box textAlign='center'>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
+								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+							</Box>
+						) : (
+							<Box textAlign='center'>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
+								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+								<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							</Box>
+						)}
+					</Box>
+				) : (
+					<></>
+				)}
+			</>
+		);
+	};
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
@@ -1625,7 +1856,13 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
+									<CreateAlignOkr
+										{...props}
+										isTeamSearch={true}
+										showAddGoalForm={showAddGoalForm}
+										currentCycleId={currentCycleId}
+										year={year}
+									/>
 								</Box>
 							</Fragment>
 						) : (
@@ -1647,7 +1884,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-									<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
+									<CreateAlignOkr {...props} isTeamSearch={true} showAddGoalForm={showAddGoalForm} />
 								</Box>
 							</Box>
 						)}
@@ -1708,240 +1945,29 @@ export const OkrListing: React.FC<any> = (props) => {
 				</Fragment>
 			)}
 			<Box className='okr-tab-panel'>
-				<OkrTabPanel value={tabValue} index={0}>
-					{props.listOkrResult &&
-					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
-						<Fragment>
-							{!currentUser && <Dashboard {...props} />}
-							{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
-							<DragDropContext onDragEnd={onDragEnd}>
-								<Droppable droppableId='list'>
-									{(provided: any) => (
-										<div ref={provided.innerRef} {...provided.droppableProps}>
-											<Box className='my-obj-listing'>
-												{showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0 ? (
-													myArchiveGoalList.map((okr: any, index: number) => (
-														<Draggable
-															key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
-															draggableId={`draggable_${okr.goalObjectiveId}`}
-															index={index}
-															isDragDisabled={currentUser ? true : false}
-														>
-															{(provided: any, snapshot: any) => (
-																<Fragment>
-																	{okr.assignmentTypeId === 1 ? (
-																		<StandaloneKrList
-																			provided={provided}
-																			showActionButton={showActionButton}
-																			getItemStyle={getItemStyle}
-																			snapshot={snapshot}
-																			okr={okr}
-																			handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																			handleDateChange={handleDateChange}
-																			handleKeyboardButtonClick={handleKeyboardButtonClick}
-																			openCalender={openCalender}
-																			updateTextValue={updateTextValue}
-																			openDrawer={openDrawer}
-																			setOpenDrawer={setOpenDrawer}
-																			showEditLoader={showEditLoader}
-																			t={t}
-																			updateProgress={updateProgress}
-																			handleAddUserClick={handleAddUserClick}
-																			handleBecomeAContributorClick={handleBecomeAContributorClick}
-																			{...props}
-																			showAddToObjective={showAddToObjective}
-																			handleDeleteOkr={handleDeleteOkr}
-																			showGoalAndKrAttribute={showGoalAndKrAttribute}
-																			handleListAction={handleListAction}
-																			updateName={updateName}
-																			handleClickInputAway={handleClickInputAway}
-																			isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-																			currentUser={currentUser}
-																		/>
-																	) : (
-																		<ObjectiveList
-																			provided={provided}
-																			showActionButton={showActionButton}
-																			getItemStyle={getItemStyle}
-																			snapshot={snapshot}
-																			okr={okr}
-																			handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																			handleDateChange={handleDateChange}
-																			handleKeyboardButtonClick={handleKeyboardButtonClick}
-																			openCalender={openCalender}
-																			updateTextValue={updateTextValue}
-																			handleClickInputAway={handleClickInputAway}
-																			handleListAction={handleListAction}
-																			updateName={updateName}
-																			showGoalAndKrAttribute={showGoalAndKrAttribute}
-																			showEditLoader={showEditLoader}
-																			t={t}
-																			updateProgress={updateProgress}
-																			handleAddUserClick={handleAddUserClick}
-																			handleBecomeAContributorClick={handleBecomeAContributorClick}
-																			maxObjectiveId={props.maxObjectiveId}
-																			highlightGoalId={props.highlightGoalId}
-																			setHighlightGoalId={setHighlightGoalId}
-																			addNewKeyResult={addNewKeyResult}
-																			saveChanges={saveChanges}
-																			handleDeleteOkr={handleDeleteOkr}
-																			openDrawer={openDrawer}
-																			setOpenDrawer={setOpenDrawer}
-																			isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-																			showArchiveList={showArchiveList}
-																			ObjectiveList={ObjectiveList}
-																			{...props}
-																		/>
-																	)}
-																</Fragment>
-															)}
-														</Draggable>
-													))
-												) : (
-													<Fragment>{showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
-												)}
-												{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
-													myGoalList.map((okr: any, index: number) => (
-														<Draggable
-															key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
-															draggableId={`draggable_${okr.goalObjectiveId}`}
-															index={index}
-															isDragDisabled={currentUser ? true : false}
-														>
-															{(provided: any, snapshot: any) => (
-																<Fragment>
-																	{okr.assignmentTypeId === 1 ? (
-																		<StandaloneKrList
-																			provided={provided}
-																			showActionButton={showActionButton}
-																			getItemStyle={getItemStyle}
-																			snapshot={snapshot}
-																			okr={okr}
-																			handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																			handleDateChange={handleDateChange}
-																			handleKeyboardButtonClick={handleKeyboardButtonClick}
-																			openCalender={openCalender}
-																			updateTextValue={updateTextValue}
-																			openDrawer={openDrawer}
-																			setOpenDrawer={setOpenDrawer}
-																			showEditLoader={showEditLoader}
-																			t={t}
-																			updateProgress={updateProgress}
-																			handleAddUserClick={handleAddUserClick}
-																			handleBecomeAContributorClick={handleBecomeAContributorClick}
-																			{...props}
-																			showAddToObjective={showAddToObjective}
-																			handleDeleteOkr={handleDeleteOkr}
-																			showGoalAndKrAttribute={showGoalAndKrAttribute}
-																			handleListAction={handleListAction}
-																			updateName={updateName}
-																			handleClickInputAway={handleClickInputAway}
-																			isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-																			currentUser={currentUser}
-																		/>
-																	) : (
-																		<ObjectiveList
-																			provided={provided}
-																			showActionButton={showActionButton}
-																			getItemStyle={getItemStyle}
-																			snapshot={snapshot}
-																			okr={okr}
-																			handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																			handleDateChange={handleDateChange}
-																			handleKeyboardButtonClick={handleKeyboardButtonClick}
-																			openCalender={openCalender}
-																			updateTextValue={updateTextValue}
-																			handleClickInputAway={handleClickInputAway}
-																			handleListAction={handleListAction}
-																			updateName={updateName}
-																			showGoalAndKrAttribute={showGoalAndKrAttribute}
-																			showEditLoader={showEditLoader}
-																			t={t}
-																			updateProgress={updateProgress}
-																			handleAddUserClick={handleAddUserClick}
-																			handleBecomeAContributorClick={handleBecomeAContributorClick}
-																			maxObjectiveId={props.maxObjectiveId}
-																			highlightGoalId={props.highlightGoalId}
-																			addNewKeyResult={addNewKeyResult}
-																			saveChanges={saveChanges}
-																			handleDeleteOkr={handleDeleteOkr}
-																			openDrawer={openDrawer}
-																			setOpenDrawer={setOpenDrawer}
-																			isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-																			keyDetailObject={keyDetailObject}
-																			setObjectiveModalProps={setObjectiveModalProps}
-																			goalDetail={goalDetail}
-																			setGoalDetail={setGoalDetail}
-																			showApiMsgs={showApiMsgs}
-																			currentUser={currentUser}
-																			{...props}
-																		/>
-																	)}
-																</Fragment>
-															)}
-														</Draggable>
-													))
-												) : (
-													<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
-												)}
-											</Box>
-										</div>
-									)}
-								</Droppable>
-							</DragDropContext>
-						</Fragment>
-					) : props.listOkrSuccess === 'success' ? (
-						<Box className='welcome-content' id='welcome-id'>
-							{showAddGoal ? (
-								<Fragment>
-									<OkrListingHead showAddGoal={showAddGoal} />
-									<NoListFound t={t} showSkeleton={true} />
-								</Fragment>
-							) : currentUser ? (
-								<Box textAlign='center'>
-									<AnimatedIcon
-										className=''
-										width='516'
-										type='image/svg+xml'
-										alt='WelcomeImage'
-										imagePath={WelcomeImage}
-									/>
-									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-									<Typography>{t('usersGoalNoDataMsg2')}</Typography>
-								</Box>
-							) : (
-								<Box textAlign='center'>
-									<AnimatedIcon
-										className=''
-										width='516'
-										type='image/svg+xml'
-										alt='WelcomeImage'
-										imagePath={WelcomeImage}
-									/>
-									<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-									<Typography>{t('myGoalNoDataMsg2')}</Typography>
-								</Box>
-							)}
-						</Box>
-					) : (
-						<></>
-					)}
-				</OkrTabPanel>
-				<OkrTabPanel value={tabValue} index={1}>
-					<OkrCard
-						{...props}
-						userDetail={userDetail}
-						showApiMsgs={showApiMsgs}
-						fetchOkr={fetchOkr}
-						openTeamDetails={openTeamDetails}
-						saveActionType={saveActionType}
-						setSaveActionType={setSaveActionType}
-					/>
-				</OkrTabPanel>
-				<OkrTabPanel value={tabValue} index={2}>
-					<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
-				</OkrTabPanel>
+				{currentUser ? (
+					getListing()
+				) : (
+					<>
+						<OkrTabPanel value={tabValue} index={0}>
+							{getListing()}
+						</OkrTabPanel>
+						<OkrTabPanel value={tabValue} index={1}>
+							<OkrCard
+								{...props}
+								userDetail={userDetail}
+								showApiMsgs={showApiMsgs}
+								fetchOkr={fetchOkr}
+								openTeamDetails={openTeamDetails}
+								saveActionType={saveActionType}
+								setSaveActionType={setSaveActionType}
+							/>
+						</OkrTabPanel>
+						<OkrTabPanel value={tabValue} index={2}>
+							<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
+						</OkrTabPanel>
+					</>
+				)}
 			</Box>
 			{openDrawer.open && openDrawer.type === 'accept' && (
 				<KrAcceptAttributes

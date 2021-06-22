@@ -2887,7 +2887,10 @@ span.text-name {
 			.objective-ul li p:first-child{
 				font-weight: 500;
 			}
-			.objective-ul li:hover,.objective-ul li.active{
+			.objective-ul li:hover{
+				background: #EFEFEF;
+			}
+			.objective-ul li.active{
 				background: #E5F0FF;
 			}
 		}
@@ -3003,3 +3006,13 @@ span.text-name {
 	}
 	
 }
+.search-result{
+	.search-user-info{
+		p{
+			span.organization-leader-name{
+				color:$color1;
+			}
+		}
+	}
+}
+

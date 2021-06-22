@@ -1,5 +1,5 @@
-import { Box, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import React, { useState, useEffect } from 'react';
+import { Box, IconButton, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
 import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -23,7 +23,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		keyDetailObject,
 		setModalProps,
 		goalDetail,
-		// setGoalDetail,
 		fetchOkr,
 		listOkrResult,
 		currentCycleEndDate,
@@ -43,7 +42,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
-	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -86,7 +84,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		// setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
-			setSnackbarProps({});
 			const datesDifferenceInDays = moment(
 				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())
 			).isAfter(
@@ -106,7 +103,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
-							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							// setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
