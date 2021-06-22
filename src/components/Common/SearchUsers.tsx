@@ -133,14 +133,14 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const getUserName = (data: any) => {
-		if (data.searchType === 1) {
+		if (data.searchType === 2) {
+			return data.organisationName ? data.organisationName.substring(0, 2) : '';
+		} else {
 			const { firstName, lastName } = data;
 			if (firstName && lastName) {
 				return `${firstName.charAt(0)}${lastName.charAt(0)}`;
 			}
 			return firstName ? firstName.slice(2) : '';
-		} else {
-			return data.organisationName ? data.organisationName.substring(0, 2) : '';
 		}
 	};
 
@@ -253,7 +253,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 			updatePage(1);
 
 			if (module === 'myGoal') {
-				if (!selected.find((item: any) => item.searchType === 1 && item.employeeId === userDetail.employeeId)) {
+				if (!selected.find((item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId)) {
 					onSelectedUser(selected, ref);
 				}
 				setInitial({ ...initial, selected });
@@ -302,7 +302,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const getLabelKey = (option: any) => {
-		return option.searchType === 1 ? `${option.firstName} ${option.lastName}` : `${option.organisationName}`;
+		return option.searchType === 2 ?  `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
 
 	return (
