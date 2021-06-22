@@ -596,7 +596,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								></TeamTabs>
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>
+							<Box className='ultraCompact-tab team-ultraCompact-tab'>
 								<TeamTabs
 									{...props}
 									userDetail={userDetail}
