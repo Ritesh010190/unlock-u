@@ -815,7 +815,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
 										<ul className='objective-ul assigned-link'>
 											<li className={`objective-li `}>
-												<Box className="left-content">
+												<Box className='left-content'>
 													<Typography className='objective-label'>
 														{goalsAttribute.linkedObjective.objectiveName}
 													</Typography>
@@ -841,8 +841,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
 													</Typography>
 												</Box>
-												<Box className="right-content">
-													<span className='virtualdeleteicon' onClick={(e) => {linkSelected(null)}}>
+												<Box className='right-content'>
+													<span
+														className='virtualdeleteicon'
+														onClick={(e) => {
+															linkSelected(null);
+														}}
+													>
 														<VirtualDeleteIcon />
 													</span>
 												</Box>
