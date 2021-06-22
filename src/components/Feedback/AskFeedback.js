@@ -249,7 +249,7 @@ export default function AskFeedback(props) {
 					feedbackOnId = objective.feedbackOnId;
 					raisedForId = notificationBy;
 				}
-				let giveFeedback = {}
+				let giveFeedback = {};
 				if (objective.teamId > 0) {
 					giveFeedback = {
 						feedbackDetailId: 0,
@@ -260,7 +260,7 @@ export default function AskFeedback(props) {
 						feedbackOnTypeId: feedTypeId,
 						sharedRemark: formData.message,
 						status: 3,
-						teamId: objective.teamId
+						teamId: objective.teamId,
 					};
 				} else {
 					giveFeedback = {
@@ -528,8 +528,9 @@ export default function AskFeedback(props) {
 																)}
 															</ListItemAvatar>
 															<ListItemText
-																primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${objective.askByLastName ? objective.askByLastName : ''
-																	}`}
+																primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${
+																	objective.askByLastName ? objective.askByLastName : ''
+																}`}
 																secondary={
 																	<Fragment>
 																		<Typography component='small' variant='body2'>
@@ -639,20 +640,20 @@ export default function AskFeedback(props) {
 						</div>
 						{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0
 							? objective.feedbackProvideDetails.map((feedback) => (
-								<div className='feedback-comments-area view-feedback-area'>
-									<div className='feedback-comments'>
-										<div className='comments-zoom-out'>
-											<Box display='flex' justifyContent='space-between'>
-												<Typography variant='body2'>
-													Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
-												</Typography>
-												<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
-											</Box>
-											<Typography>{feedback.sharedRemark}</Typography>
+									<div className='feedback-comments-area view-feedback-area'>
+										<div className='feedback-comments'>
+											<div className='comments-zoom-out'>
+												<Box display='flex' justifyContent='space-between'>
+													<Typography variant='body2'>
+														Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
+													</Typography>
+													<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
+												</Box>
+												<Typography>{feedback.sharedRemark}</Typography>
+											</div>
 										</div>
 									</div>
-								</div>
-							))
+							  ))
 							: ''}
 					</div>
 				</div>
