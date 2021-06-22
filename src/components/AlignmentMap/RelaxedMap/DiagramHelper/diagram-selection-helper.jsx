@@ -45,6 +45,8 @@ let krResIdPrefix = "krResItem";
 export class DiagramSelectionHelper {
 	//#region Node Selection
 	diagramIns;
+	diagramOkrHelper;
+	diagramLayoutHelper;
 	allKrHelperLink = [];
 	allKrHelperNodes = [];
 	reachedMyOkr = true;
@@ -53,8 +55,10 @@ export class DiagramSelectionHelper {
 	constructor() {
 		this.helperNodeModel = { width: 60, height: 20 }
 	}
-	SetHelpers(diagramInstance) {
+	SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper) {
 		this.diagramIns = diagramInstance;
+		this.diagramOkrHelper = diagramOkrHelper;
+		this.diagramLayoutHelper = diagramLayoutHelper;
 	}
 	//#region - Node Shadow Effect
 	ToggleNodeShadow(e, diagramInstance) {
@@ -132,10 +136,9 @@ export class DiagramSelectionHelper {
 		}
 		return null;
 	}
-	OnClickDiagram(args, diagramInstance, e) {
-		this.SetHelpers(diagramInstance);
+	OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper) {
+		this.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 		this.RemoveAllSelection();
-		//let actualObject = 
 		if (args && args.actualObject) {
 			if (args.actualObject.id.indexOf("_contributorIcon") >= 0) {
 				this.OnOkrIconClick(args.actualObject, "contributor");
@@ -157,7 +160,9 @@ export class DiagramSelectionHelper {
 	OnOkrIconClick(node, iconType) {
 		switch (iconType) {
 			case "source": break;
-			case "contributor": break;
+			case "contributor":
+				this.ToggleExpand(node);
+				break;
 		}
 		console.log(iconType + " clicked!");
 
@@ -167,30 +172,32 @@ export class DiagramSelectionHelper {
 			var parentNodeId = expNode.id.substring(0, expNode.id.indexOf('_'));
 			var parentNode = this.diagramIns.nodes.find((n) => n.id === parentNodeId);
 			if (!parentNode) return;
-			expNode.data.isExpanded = (expNode.data.isExpanded == null || expNode.data.isExpanded == undefined) ? true : expNode.data.isExpanded;
-			//expNode.data = expNode.data.isExpanded ? expNode.data : { isExpanded: true };
-			this.ToggleNodeVisibility(expNode, parentNode, true, !expNode.data.isExpanded);
+			this.ToggleNodeVisibility(parentNode, true, !expNode.data.isExpanded);
+			expNode.data.isExpanded = !expNode.data.isExpanded;
 		}
 	}
-	ToggleNodeVisibility(expNode, node, isStartNode, toggleVisibility) {
-		var outedges = node.outEdges;
-		for (var i = 0; outedges && i < outedges.length; i++) {
-			this.ToggleOutEdges(expNode, outedges[i], toggleVisibility);
+	GetContributorIconNode(nodeId) {
+		return this.diagramIns.nodes.find((n) => n.id === nodeId + "_contributorIcon");
+	}
+	ToggleNodeVisibility(node, isStartNode, toggleVisibility) {
+		let outedges = node.outEdges;
+		for (let i = 0; outedges && i < outedges.length; i++) {
+			this.ToggleOutEdges(outedges[i], toggleVisibility);
 		}
 		if (!isStartNode) {
 			node.visible = toggleVisibility;
-			expNode.data.isExpanded = toggleVisibility;
-			var gpId = node.id + '_groupElement';
-			var gpEle = document.getElementById(gpId);
+			let gpId = node.id + '_groupElement';
+			let gpEle = document.getElementById(gpId);
 			if (gpEle) {
 				gpEle.style.display = toggleVisibility ? '' : 'none';
 			}
 		}
 	}
-	ToggleOutEdges(expNode, cId, toggleVisibility) {
-		var con = this.diagramIns.connectors.find((c) => c.id === cId);
-		var targetNode = this.diagramIns.nodes.find((n) => n.id === con.targetID);
-		this.ToggleNodeVisibility(expNode, targetNode, false, toggleVisibility);
+	ToggleOutEdges(cId, toggleVisibility) {
+		let con = this.diagramIns.connectors.find((c) => c.id === cId);
+		let targetNode = this.diagramIns.nodes.find((n) => n.id === con.targetID);
+		let targetContributorNode = this.GetContributorIconNode(targetNode.id);
+		this.ToggleNodeVisibility(targetNode, false, toggleVisibility);
 		con.visible = toggleVisibility;
 	}
 
@@ -326,7 +333,7 @@ export class DiagramSelectionHelper {
 			],
 			visible: false
 		};
-		let strokeWidth = 1;
+		let strokeWidth = 2;
 		let topPt = this.getTopPt(parentNode);
 		helperNode.offsetX = topPt.x + parentNode.width + 15;
 		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
@@ -412,7 +419,7 @@ export class DiagramSelectionHelper {
 		// } else 
 		// {
 		let topPt = this.getTopPt(parentNode);
-		let strokeWidth = 1;
+		let strokeWidth = 2;
 		helperNode.offsetX = topPt.x + krNode.margin.left - helperNode.width / 2;
 		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
 		if (!this.IsNullOrUndefined(krData.inValue)) {

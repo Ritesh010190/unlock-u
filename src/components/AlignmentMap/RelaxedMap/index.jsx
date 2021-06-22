@@ -107,7 +107,17 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
-			else if (node.data.krItemId && node.id.indexOf("krResItem") >= 0) {
+			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist) {
+				return (<IconButton className='connect-icon connect-icon-first'>
+					<IndividualSmallIcon />
+				</IconButton>)
+			}
+			if (node.id.indexOf("sourceIcon") >= 0 && node.data.isSourceExist) {
+				return (<IconButton className='connect-icon connect-icon-arrow'>
+					<RightArrowIcon />
+				</IconButton>);
+			}
+			if (node.data.krItemId && node.id.indexOf("krResItem") >= 0) {
 				return (
 					<KrResultItemCard
 						{...this.props}
@@ -142,7 +152,7 @@ export default class RelaxedMap extends SampleBase {
 				);
 				//return (<div>test - {node.data.krItemId}</div>)
 			}
-			else if (node.id.indexOf("okrItem") >= 0) {
+			if (node.id.indexOf("okrItem") >= 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -175,21 +185,12 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist) {
-				return (<IconButton className='connect-icon connect-icon-first'>
-					<IndividualSmallIcon />
-				</IconButton>)
-			}
-			if (node.id.indexOf("sourceIcon") >= 0 && node.data.isSourceExist) {
-				return (<IconButton className='connect-icon connect-icon-arrow'>
-					<RightArrowIcon />
-				</IconButton>);
-			}
 		}
 		return ("");
 	};
 
 	render() {
+		const { alignResult } = this.props;
 		if (diagramTimer) {
 			console.log("timer cleared");
 			clearTimeout(diagramTimer);
@@ -197,9 +198,7 @@ export default class RelaxedMap extends SampleBase {
 		diagramTimer = setTimeout(() => {
 			console.log("timer called");
 			onAfterDiagramCreated();
-		}, 100);
-		const { alignResult } = this.props;
-		//const { t } = useTranslation();
+		}, 0.025);
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -212,8 +211,8 @@ export default class RelaxedMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult;
-			//alignmentData = okrJsonData;
+			//alignmentData = alignResult;
+			alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -271,8 +270,9 @@ export default class RelaxedMap extends SampleBase {
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
-							height={'1500px'}
-							//snapSettings={{ constraints: SnapConstraints.None }}
+							//height={'1500px'}
+							height={'calc(100vh - 265px)'}
+							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
@@ -282,8 +282,8 @@ export default class RelaxedMap extends SampleBase {
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-
-									return nodeDefaults(nodeModel, diagram);
+									console.log("doBinding called");
+									nodeDefaults(nodeModel, diagram);
 								},
 							}}
 							layout={{
@@ -318,7 +318,7 @@ export default class RelaxedMap extends SampleBase {
 								return connectorDefaults(connector, diagram);
 							}}
 							click={(args) => {
-								diagramSelectionHelper.OnClickDiagram(args, diagramInstance);
+								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
@@ -334,19 +334,23 @@ export default class RelaxedMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	//obj.backgroundColor = obj.data.color;
-	obj.style = {
-		fill: 'white',
-		strokeColor: 'none',
-		color: 'white'
-	};
-	obj.shape = {
-		cornerRadius: 10
+	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
+		//obj.visible = false;
+		obj.style = {
+			fill: 'none',
+			strokeColor: 'none',
+			color: 'white'
+		};
+		obj.shape = {
+			cornerRadius: 10,
+			// type: 'HTML'
+		}
+		//obj.pivot = { x: 0, y: 0 }
+		obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
+		obj.width = 520;
+		obj.height = diagramOkrHelper.GetOkrHeight(obj);
+		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
-	//obj.pivot = { x: 0, y: 0 }
-	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
-	obj.width = 520;
-	obj.height = diagramOkrHelper.GetOkrHeight(obj);
-	obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	return obj;
 }
 //sets default value for Connector.
@@ -355,6 +359,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
 		// connector.type = "Bezier";
+		connector.visible = false;
 		connector.cornerRadius = 100;
 		connector.targetDecorator.height = 10;
 		connector.targetDecorator.width = 10;
@@ -376,7 +381,6 @@ function expandAll(isOnLoad = false) {
 				for (let i = 0; i < diagramInstance.nodes.length; i++) {
 					diagramInstance.nodes[i].isExpanded = isOnLoad ? false : !diagramInstance.nodes[i].isExpanded;
 				}
-				//diagramInstance.dataBind();
 			},
 			isOnLoad ? 1000 : 100
 		);
@@ -385,14 +389,24 @@ function expandAll(isOnLoad = false) {
 }
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
+		diagramInstance.layout = null;
 		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
-		diagramInstance.nodes.forEach(n => {
-			diagramOkrHelper.UpdateChildOffsets(n);
-		});
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);		
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+
+		for (let i = 0; i < diagramInstance.nodes.length; i++) {
+			let n = diagramInstance.nodes[i];
+			n.style.fill = 'white';
+			diagramOkrHelper.UpdateChildOffsets(n);
+		}
+		diagramInstance.connectors.forEach((c) => {
+			c.visible = true;
+		});
+
 		diagramInstance.dataBind();
+		console.log("Dynamic creation done");
 	}
 }

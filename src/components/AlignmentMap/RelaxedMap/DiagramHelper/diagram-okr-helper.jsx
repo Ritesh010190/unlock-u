@@ -91,6 +91,7 @@ export class DiagramOkrHelper {
 		if (node.data && node.data.objectiveType === 2) {
 			height = height + 20;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
+			height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
 		}
@@ -109,7 +110,7 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node, diagramIns) {
 		this.CreateOkrTopItem(node, diagramIns);
 		this.CreateKrResultItems(node, diagramIns);
-		this.UpdateChildOffsets(node);
+		//this.UpdateChildOffsets(node);
 	}
 	CreateOkrTopItem(nodeModel, diagramIns) {
 		let margin = this.margin;
@@ -138,7 +139,7 @@ export class DiagramOkrHelper {
 			id: nodeModel.id + '_contributorIcon',
 			height: this.iconInfo.width,
 			width: this.iconInfo.height,
-			data: { isContributorExist: true, okr: data },
+			data: { isContributorExist: true, okr: data, isExpanded: true },
 			style: {
 				fill: "orange"
 			},
@@ -175,12 +176,20 @@ export class DiagramOkrHelper {
 		// parentNode.children.push(child.id);
 		diagramIns.addChild(parentNode, child);
 	}
+	getTextWidth(text, font) {
+		const canvas = document.createElement('canvas');
+		const context = canvas.getContext('2d');
+		font = '16px "DM Sans",sans-serif';
+		context.font = font || getComputedStyle(document.body).font;
+
+		return context.measureText(text).width;
+	}
 	CreateKrResultItems(nodeModel, diagramIns) {
 		let margin = this.margin;
 		let okrData = nodeModel.data;
-
+		let firstRowHeight = this.firstRowHeight + Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			let startY = this.firstRowHeight;
+			let startY = firstRowHeight;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
 				let krId = kr[DiagramJsonHelper.bindProps.krId];
@@ -210,35 +219,37 @@ export class DiagramOkrHelper {
 		}
 	}
 	UpdateChildOffsets(node) {
-		let margin = this.margin;
-		// 	let okrFirstRow = this.diagramIns.nodes.find((n) => n.id === node.id + '_okrFirstRow');
-		// 	let okrData = node.data;
-		// 	if (okrFirstRow) {
-		// 		okrFirstRow.offsetX = node.offsetX + margin.left;
-		// 		okrFirstRow.offsetY = node.offsetY + margin.top;
-		// 	}
-		// 	if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-		// 		let startX = node.offsetX + margin.left;
-		// 		let startY = node.offsetY + margin.top + 190;
-		// 		for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-		// 			let krId = okrData.okrViewKeyResults[i][this.bindProps.krId];
-		// 			let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
-		// 			if (okrKrItemRow) {
-		// 				okrKrItemRow.offsetX = startX;
-		// 				okrKrItemRow.offsetY = startY;
-		// 				startY += okrKrItemRow.height + this.krSpace;
-		// 			}
-		// 		}
-		// 	}
-		let contributorIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_contributorIcon');
-		if (contributorIcon) {
-			contributorIcon.offsetX = node.offsetX + node.width / 2;
-			contributorIcon.offsetY = node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
-		}
-		let sourceIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_sourceIcon');
-		if (sourceIcon) {
-			sourceIcon.offsetX = node.offsetX - node.width / 2;
-			sourceIcon.offsetY = node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+		if (this.diagramIns) {
+			let margin = this.margin;
+			// 	let okrFirstRow = this.diagramIns.nodes.find((n) => n.id === node.id + '_okrFirstRow');
+			// 	let okrData = node.data;
+			// 	if (okrFirstRow) {
+			// 		okrFirstRow.offsetX = node.offsetX + margin.left;
+			// 		okrFirstRow.offsetY = node.offsetY + margin.top;
+			// 	}
+			// 	if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+			// 		let startX = node.offsetX + margin.left;
+			// 		let startY = node.offsetY + margin.top + 190;
+			// 		for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
+			// 			let krId = okrData.okrViewKeyResults[i][this.bindProps.krId];
+			// 			let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
+			// 			if (okrKrItemRow) {
+			// 				okrKrItemRow.offsetX = startX;
+			// 				okrKrItemRow.offsetY = startY;
+			// 				startY += okrKrItemRow.height + this.krSpace;
+			// 			}
+			// 		}
+			// 	}
+			let contributorIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_contributorIcon');
+			if (contributorIcon) {
+				contributorIcon.offsetX = node.offsetX + node.width / 2;
+				contributorIcon.offsetY = node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			}
+			let sourceIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_sourceIcon');
+			if (sourceIcon) {
+				sourceIcon.offsetX = node.offsetX - node.width / 2;
+				sourceIcon.offsetY = node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			}
 		}
 	}
 	#endregion
