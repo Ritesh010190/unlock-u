@@ -21,7 +21,7 @@ import {
 	IndividualIcon,
 	TeamIcon,
 	VirtualLinkCrossIcon,
-	ObjectiveIcon,
+	VirtualDeleteIcon,
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
@@ -446,7 +446,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGoalsAttribute({
 			...goalsAttribute,
 			linkedObjective: selectedLink,
-			linkedObjectiveId: selectedLink?.objectiveId,
+			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : '',
 		});
 	};
 
@@ -813,32 +813,39 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										{t('linkObjeativeTitle')}
 									</Box>
 									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
-										<ul className='objective-ul'>
+										<ul className='objective-ul assigned-link'>
 											<li className={`objective-li `}>
-												<Typography className='objective-label'>
-													{goalsAttribute.linkedObjective.objectiveName}
-												</Typography>
-												<Typography className='objective-chips'>
-													{goalsAttribute.linkedObjective.dueCycle != '' && (
-														<span
-															className='objective-chip quarter-chip'
-															title={goalsAttribute.linkedObjective.dueCycle}
-														>
-															{' '}
-															{goalsAttribute.linkedObjective.dueCycle}
-														</span>
-													)}
-													{goalsAttribute.linkedObjective.teamName != '' && (
-														<span
-															className='objective-chip performance-chip'
-															title={goalsAttribute.linkedObjective.teamName}
-														>
-															{' '}
-															{goalsAttribute.linkedObjective.teamName}
-														</span>
-													)}
-													{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
-												</Typography>
+												<Box className="left-content">
+													<Typography className='objective-label'>
+														{goalsAttribute.linkedObjective.objectiveName}
+													</Typography>
+													<Typography className='objective-chips'>
+														{goalsAttribute.linkedObjective.dueCycle != '' && (
+															<span
+																className='objective-chip quarter-chip'
+																title={goalsAttribute.linkedObjective.dueCycle}
+															>
+																{' '}
+																{goalsAttribute.linkedObjective.dueCycle}
+															</span>
+														)}
+														{goalsAttribute.linkedObjective.teamName != '' && (
+															<span
+																className='objective-chip performance-chip'
+																title={goalsAttribute.linkedObjective.teamName}
+															>
+																{' '}
+																{goalsAttribute.linkedObjective.teamName}
+															</span>
+														)}
+														{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
+													</Typography>
+												</Box>
+												<Box className="right-content">
+													<span className='virtualdeleteicon' onClick={(e) => {linkSelected(null)}}>
+														<VirtualDeleteIcon />
+													</span>
+												</Box>
 											</li>
 										</ul>
 									) : (
