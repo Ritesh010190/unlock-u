@@ -384,7 +384,7 @@ export const OkrCard: React.FC<any> = (props) => {
 										<Paper>
 											<ClickAwayListener onClickAway={handleClose}>
 												<MenuList id='menu-list-grow'>
-													{teamDetails.map((team: any) => (
+													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
 														<MenuItem
 															key={team?.teamId}
 															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
