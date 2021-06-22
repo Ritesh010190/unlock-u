@@ -179,6 +179,19 @@ export class DiagramSelectionHelper {
 	GetContributorIconNode(nodeId) {
 		return this.diagramIns.nodes.find((n) => n.id === nodeId + "_contributorIcon");
 	}
+	GetSourceIconNode(nodeId) {
+		return this.diagramIns.nodes.find((n) => n.id === nodeId + "_sourceIcon");
+	}
+	ToggleNodeHelpers(node, toggleVisibility) {
+		let contributorNode = this.GetContributorIconNode(node.id);
+		if (contributorNode) {
+			contributorNode.visible = toggleVisibility
+		}
+		let sourceIcon = this.GetSourceIconNode(node.id);
+		if (sourceIcon) {
+			sourceIcon.visible = toggleVisibility
+		}
+	}
 	ToggleNodeVisibility(node, isStartNode, toggleVisibility) {
 		let outedges = node.outEdges;
 		for (let i = 0; outedges && i < outedges.length; i++) {
@@ -186,6 +199,7 @@ export class DiagramSelectionHelper {
 		}
 		if (!isStartNode) {
 			node.visible = toggleVisibility;
+			this.ToggleNodeHelpers(node, toggleVisibility);
 			let gpId = node.id + '_groupElement';
 			let gpEle = document.getElementById(gpId);
 			if (gpEle) {
@@ -196,7 +210,6 @@ export class DiagramSelectionHelper {
 	ToggleOutEdges(cId, toggleVisibility) {
 		let con = this.diagramIns.connectors.find((c) => c.id === cId);
 		let targetNode = this.diagramIns.nodes.find((n) => n.id === con.targetID);
-		let targetContributorNode = this.GetContributorIconNode(targetNode.id);
 		this.ToggleNodeVisibility(targetNode, false, toggleVisibility);
 		con.visible = toggleVisibility;
 	}
