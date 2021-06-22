@@ -144,6 +144,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								t={t}
 								currentUser={currentUser}
 								{...props}
+								isTeamsDashboard={true}
 								handleMenuAction={handleMenuAction}
 							/>
 						</Box>
