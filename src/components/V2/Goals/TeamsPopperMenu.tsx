@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	ClickAwayListener,
 	Grow,
@@ -16,7 +16,7 @@ import { getUserDetails } from '../../../config/utils';
 import { AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
-	const { t, isLocked, currentUser, handleMenuAction, team, type } = props;
+	const { t, isLocked, currentUser, handleMenuAction, team, type, isTeamsDashboard } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
@@ -38,9 +38,9 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 		setOpenMenu(false);
 	};
 
-	const handleGiveFeedBack = () => {
-		setGiveFeedback({ open: true, reqType: 1 });
-	};
+	const resetFeedback = () => { 
+		setFeedback({});
+	}
 
 	return (
 		<Fragment>
@@ -60,6 +60,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 									{!currentUser &&
 										type === 'teams' && [
 											<MenuItem
+												key={'view-okr'}
 												onClick={(event: any) => {
 													event.preventDefault();
 													event.stopPropagation();
@@ -76,52 +77,57 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 										]}
 									{!isLocked && !currentUser && team?.keyCount && team?.keyCount > 0
 										? [
-												<MenuItem
-													onClick={(event: any) => {
-														event.preventDefault();
-														event.stopPropagation();
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleMenuAction('nudgeTeam', team, type);
-													}}
-												>
-													<ListItemIcon>
-														<NudgeTeamIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('nudgeTeam')} />
-												</MenuItem>,
-												<MenuItem
-													key={'req-feedback-okr'}
-													onClick={(event) => {
-														event.preventDefault();
-														event.stopPropagation();
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 1 });
-													}}
-												>
-													<ListItemIcon>
-														<AskFeedbackIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('requestFeedback')} />
-												</MenuItem>,
-												<MenuItem
-													key={'giveFeedBack-teams'}
-													onClick={(event) => {
-														event.preventDefault();
-														event.stopPropagation();
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleGiveFeedBack();
-													}}
-												>
-													<ListItemIcon>
-														<GiveFeedbackIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('giveFeedback')} />
-												</MenuItem>,
-										  ]
+											<MenuItem
+												key={'nudge-team'}
+												onClick={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleMenuAction('nudgeTeam', team, type);
+												}}
+											>
+												<ListItemIcon>
+													<NudgeTeamIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('nudgeTeam')} />
+											</MenuItem>
+										]
 										: []}
+									{!isLocked && !currentUser && isTeamsDashboard &&
+										[
+											<MenuItem
+												key={'req-feedback-okr'}
+												onClick={(event) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, openGiveFeedback: false, reqType: 1 });
+												}}
+											>
+												<ListItemIcon>
+													<AskFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestFeedback')} />
+											</MenuItem>,
+											<MenuItem
+												key={'giveFeedBack-teams'}
+												onClick={(event) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ openGiveFeedback: true, open: false, reqType: 1 });
+												}}
+											>
+												<ListItemIcon>
+													<GiveFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('giveFeedback')} />
+											</MenuItem>,
+										]
+									}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -135,26 +141,28 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					objective={team}
 					isTeamsFeedback={true}
 					objId={feedback.goalId}
-					setFeedback={setFeedback}
+					// setFeedback={setFeedback}
 					userDetail={userDetail}
 					type={'teamsOkrCard'}
 					currentUser={currentUser}
+					resetNotificationData={resetFeedback}
 					{...props}
 				/>
 			)}
 
-			{giveFeedback.open && (
+			{feedback.openGiveFeedback && (
 				<Feedback
 					feedbackOld={true}
-					openFeedbackType={giveFeedback.reqType}
+					openFeedbackType={feedback.reqType}
 					objective={team}
 					isTeamsFeedback={true}
-					objId={giveFeedback.goalId}
+					objId={feedback.goalId}
 					isAskFeedback={false}
-					setGiveFeedback={setGiveFeedback}
+					// setFeedback={setFeedback}
 					userDetail={userDetail}
 					type={'teamsOkrCardGiveFeedBack'}
 					teamsGiveFeedBack={true}
+					resetNotificationData={resetFeedback}
 					{...props}
 				/>
 			)}

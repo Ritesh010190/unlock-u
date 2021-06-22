@@ -197,7 +197,7 @@ export default function AskFeedback(props) {
 						// condition if user access it from teams card in Teams dashboard
 						feedbackOnId = objective.teamId;
 						feedbackAsk = {
-							raisedTypeId: RAISED_TYPE_ID,
+							raisedTypeId: RAISED_TYPE_ID, //raisedTypeId 3 for teams give feedback
 							raisedForId: formData.employeeIds,
 							feedbackById: userDetail.employeeId,
 							feedbackOnTypeId,
@@ -254,7 +254,7 @@ export default function AskFeedback(props) {
 					giveFeedback = {
 						feedbackDetailId: 0,
 						feedbackOnId,
-						raisedTypeId: 1,
+						raisedTypeId: RAISED_TYPE_ID, //raisedTypeId 2 for teams give feedback
 						raisedForId,
 						feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
 						feedbackOnTypeId: feedTypeId,
@@ -310,7 +310,7 @@ export default function AskFeedback(props) {
 					feedbackOnTypeId: REQUEST_TYPE_TEAMS, //feedbackOnTypeId 4 for teams only
 					feedbackRequestId: 0,
 					raisedForId: objective.teamId,
-					raisedTypeId: RAISED_TYPE_ID, //raisedTypeId 3 for teams give feedback
+					raisedTypeId: RAISED_TYPE_ID, //raisedTypeId 2 for teams give feedback
 					sharedRemark: formData.message,
 					status: 3,
 					teamId: objective.teamId,
