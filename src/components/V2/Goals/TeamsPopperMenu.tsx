@@ -38,9 +38,9 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 		setOpenMenu(false);
 	};
 
-	const resetFeedback = () => { 
+	const resetFeedback = () => {
 		setFeedback({});
-	}
+	};
 
 	return (
 		<Fragment>
@@ -77,25 +77,26 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 										]}
 									{!isLocked && !currentUser && team?.keyCount && team?.keyCount > 0
 										? [
-											<MenuItem
-												key={'nudge-team'}
-												onClick={(event: any) => {
-													event.preventDefault();
-													event.stopPropagation();
-													setAnchorEl(null);
-													setOpenMenu(false);
-													handleMenuAction('nudgeTeam', team, type);
-												}}
-											>
-												<ListItemIcon>
-													<NudgeTeamIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('nudgeTeam')} />
-											</MenuItem>
-										]
+												<MenuItem
+													key={'nudge-team'}
+													onClick={(event: any) => {
+														event.preventDefault();
+														event.stopPropagation();
+														setAnchorEl(null);
+														setOpenMenu(false);
+														handleMenuAction('nudgeTeam', team, type);
+													}}
+												>
+													<ListItemIcon>
+														<NudgeTeamIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('nudgeTeam')} />
+												</MenuItem>,
+										  ]
 										: []}
-									{!isLocked && !currentUser && isTeamsDashboard &&
-										[
+									{!isLocked &&
+										!currentUser &&
+										isTeamsDashboard && [
 											<MenuItem
 												key={'req-feedback-okr'}
 												onClick={(event) => {
@@ -126,8 +127,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('giveFeedback')} />
 											</MenuItem>,
-										]
-									}
+										]}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
