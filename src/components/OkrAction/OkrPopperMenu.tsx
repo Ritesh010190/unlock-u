@@ -390,7 +390,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									{alignmentMap &&
 										okr.employeeId &&
 										userDetail.employeeId === okr.employeeId && [
-											goalType === 'okr' &&
+											!isLocked &&
+												goalType === 'okr' &&
 												okr.objectiveType === 1 &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
@@ -438,6 +439,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											],
 
 											goalType === 'kr' &&
+												!isLocked &&
 												!kr?.isLastStatusDraft &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
