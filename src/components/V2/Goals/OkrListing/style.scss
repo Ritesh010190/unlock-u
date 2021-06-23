@@ -2887,7 +2887,10 @@ span.text-name {
 			.objective-ul li p:first-child{
 				font-weight: 500;
 			}
-			.objective-ul li:hover,.objective-ul li.active{
+			.objective-ul li:hover{
+				background: #EFEFEF;
+			}
+			.objective-ul li.active{
 				background: #E5F0FF;
 			}
 		}
@@ -2951,12 +2954,22 @@ span.text-name {
 		cursor: default;
 		padding-left: 1.2em;
 	}
-	ul li{
+	ul.objective-ul{
+		width:90%;
+		 li{
 		cursor: pointer;
+		p{
+			font-weight:500;
+		}
+		span.virtualdeleteicon{
+			float:right;
+			display:none;
+		}
 		.objective-chips{
 			font-size:10px;
 			font-weight:700;
 			margin-top: 1em;
+			float:left;
 			span{
 				margin-right: 0.518em;
 				border-radius: 3px;
@@ -2979,6 +2992,30 @@ span.text-name {
 			.management-chip{
 				background: #E5EABE;
 				color:#798902;
+			}
+		}
+	}
+	}
+	
+	.assigned-link {
+		.left-content {
+			width:85%;
+			display: inline-block;
+			.objective-chips {
+				width: 100%;
+			}
+		}
+		.right-content {
+			width:15%;
+			display: inline-block;
+		}
+		.virtualdeleteicon {
+			float: unset;
+		}
+		&:hover{ 
+			.virtualdeleteicon {
+				display: block;
+				position: absolute;
 			}
 		}
 	}
