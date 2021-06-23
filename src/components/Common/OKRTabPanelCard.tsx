@@ -77,7 +77,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									<Typography variant='body2'>{directData?.designation}</Typography>
 								)}
 								<Typography className='contribution-text' variant='body2'>
-									<LinkIcon /> {directData?.contributions} Contributions
+									<LinkIcon /> {directData?.contributions} Contribution(s)
 								</Typography>
 							</Box>
 						</Box>
@@ -157,7 +157,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<Box className='teams-tags'>
 								<Box className='team-tag recruitment-tag'>
 									<Box className='team-tag-text'>
-										{directData?.organizationName && directData?.organizationName.length > 14 ? (
+										{directData?.organizationName && directData?.organizationName.length > 10 ? (
 											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
 												<Typography variant='body2'>{directData?.organizationName.substring(0, 10)}...</Typography>
 											</Tooltip>
