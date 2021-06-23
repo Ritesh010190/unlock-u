@@ -70,12 +70,12 @@ export class DiagramSelectionHelper {
 			let nodeTemplateElement = target.closest(".foreign-object");
 			if (nodeTemplateElement) {
 				okrNodeId = nodeTemplateElement.id.substring(0, nodeTemplateElement.id.indexOf("_"));
-				if (okrNodeId === "okrKrItem") {
+				if (okrNodeId === "krResItem" || okrNodeId === "okrItem") {
 					let strId = nodeTemplateElement.id.substring(okrNodeId.length + 1)
 					strId = strId.substring(0, strId.indexOf("_"));
 					let krNode = this.GetNode(okrNodeId + "_" + strId, diagramInstance);
 					if (krNode && krNode.data)
-						okrNodeId = krNode.data.parentNode.id;
+						okrNodeId = krNode.data.diagramParentNodeId;
 				}
 				gElement = document.getElementById(okrNodeId + "_groupElement");
 			}
@@ -381,7 +381,7 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						// textAlign: 'Right'
+						//textAlign: 'Right'
 					},
 					horizontalAlignment: 'Left'
 				},

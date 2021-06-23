@@ -73,14 +73,14 @@ export default class RelaxedMap extends SampleBase {
 		}
 	}
 	componentWillUnmount() {
-		//document.getElementById('relax-map-parent').removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
+		let diagramContainer = document.getElementById('diagram-container');
+		// if (diagramContainer)
+		// 	diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
 	}
 	componentDidMount() {
-		let ins = this;
-		// document.getElementById("relax-diagram").addEventListener('click', function () {
-		// 	alert('hi');
-		// });
-		//document.getElementById('relax-map-parent').addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+		let diagramContainer = document.getElementById('diagram-container');
+		// if (diagramContainer)
+		// 	diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
 	}
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
@@ -193,7 +193,7 @@ export default class RelaxedMap extends SampleBase {
 	render() {
 		const { alignResult } = this.props;
 		if (diagramTimer) {
-			clearTimeout(diagramTimer);			
+			clearTimeout(diagramTimer);
 			console.log("onAfterDiagramCreated cleared");
 		}
 		diagramTimer = setTimeout(() => {
@@ -266,7 +266,7 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				</Box>
 				<Box className='control-section'>
-					<Box className='content-wrapper'>
+					<Box id='diagram-container' className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
@@ -401,6 +401,8 @@ function onAfterDiagramCreated() {
 		for (let i = 0; i < diagramInstance.nodes.length; i++) {
 			let n = diagramInstance.nodes[i];
 			n.style.fill = 'white';
+			n.style.strokeWidth = 1;
+			n.style.strokeColor = '#9CD3FF';
 			diagramOkrHelper.UpdateChildOffsets(n);
 		}
 		diagramInstance.connectors.forEach((c) => {
