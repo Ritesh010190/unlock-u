@@ -884,7 +884,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : okr?.score || okr?.score === 0 ? (
 						<>
 							{okr.employeeId !== userDetail.employeeId ? (
-								<Box>
+								<Box className='no-cursor'>
 									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 								</Box>
 							) : (
