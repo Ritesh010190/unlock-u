@@ -2121,7 +2121,7 @@
 	display: flex;
 	align-items: center;
 }
-p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
+.contributor-details-list.k-treeview p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
 	padding: 0 0.625em 0 0.625em;
 	color: #626262;
 	background: rgba(98, 98, 98, 0.1);
@@ -3045,6 +3045,7 @@ span.text-name {
 		p{
 			span.organization-leader-name{
 				color:$color1;
+				text-decoration: underline;
 			}
 		}
 	}
