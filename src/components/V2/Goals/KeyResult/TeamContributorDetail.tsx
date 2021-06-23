@@ -237,7 +237,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							value={krContributorDetail?.krAssignerMessage}
 							onChange={(event: any) => {
 								const { value } = event.target;
-								selectedContributorDetails.krAssignerMessage =  value;
+								selectedContributorDetails.krAssignerMessage = value;
 								setKRContributorDetail({ ...krContributorDetail, krAssignerMessage: value });
 								type === 1 &&
 									setKRContributorDetailDashboard({

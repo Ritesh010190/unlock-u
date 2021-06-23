@@ -577,8 +577,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
-			if(selectedContributorDetails && selectedContributorDetails.krAssignerMessage && selectedContributorDetails.krAssignerMessage != ''){
-				setSelectedContributorDetails({...selectedContributorDetails, krAssignerMessage:contributorDetail.krAssignerMessage})
+			if (
+				selectedContributorDetails &&
+				selectedContributorDetails.krAssignerMessage &&
+				selectedContributorDetails.krAssignerMessage != ''
+			) {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					krAssignerMessage: contributorDetail.krAssignerMessage,
+				});
 			}
 			let idVal = selectedTeam.id;
 			if (!selectedTeam.isParent) {
