@@ -384,7 +384,7 @@ export const OkrCard: React.FC<any> = (props) => {
 										<Paper>
 											<ClickAwayListener onClickAway={handleClose}>
 												<MenuList id='menu-list-grow'>
-													{teamDetails.map((team: any) => (
+													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
 														<MenuItem
 															key={team?.teamId}
 															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
@@ -517,15 +517,17 @@ export const OkrCard: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-tabpanel-card-bottom'>
 									<Box className='user-progress-text'>
-										{team?.keyCount && team?.keyCount > 0 && team?.teamScore === 0 ? (
-											<Typography variant='body2' className='progress-not-started'>
-												0% Progress in last 7 Days
-											</Typography>
-										) : team?.keyCount && team?.keyCount > 0 && team?.teamScore > 0 ? (
-											<Typography variant='body2' className='progress-started'>
-												<ProgressUpArrow />
-												{`${team?.teamScore || 0}% Progress in last 7 Days`}
-											</Typography>
+										{team?.keyCount && team?.keyCount > 0 ? (
+											team?.lastSevenDaysProgress > 0 ? (
+												<Typography variant='body2' className='progress-started'>
+													<ProgressUpArrow />
+													{`${team?.teamScore || 0}% Progress in last 7 Days`}
+												</Typography>
+											) : (
+												<Typography variant='body2' className='progress-not-started'>
+													0% Progress in last 7 Days
+												</Typography>
+											)
 										) : (
 											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 										)}
