@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import DirectReportsMap from '../DirectReportsMap';
+// import DirectReportsMap from '../DirectReportsMap';
+import DirectReportsMap from '../DirectReportsMap/index2';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 
