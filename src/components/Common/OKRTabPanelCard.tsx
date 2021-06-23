@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import '../../styles/globalComponents.scss';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
@@ -8,11 +8,14 @@ import { getUserName } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 import { HOME, USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
+import { ContributorsListPopover } from './ContributorsListPopover';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed } = props;
 	const directData = data.data ? data.data : data;
-
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const contributorDetails = directData.contributorsLastSevenDaysProgress;
 	/**
 	 * Method to redirect user to people view when click on card
 	 * @param e eventObject
@@ -39,6 +42,12 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}
+	};
+	const handleProgressOpen = (event: any) => {
+		event.stopPropagation();
+		event.preventDefault();
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
 	};
 	return (
 		<Fragment>
@@ -77,7 +86,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									<Typography variant='body2'>{directData?.designation}</Typography>
 								)}
 								<Typography className='contribution-text' variant='body2'>
-									<LinkIcon /> {directData?.contributions} Contribution(s)
+									<LinkIcon /> {directData?.contributions} Contributions
 								</Typography>
 							</Box>
 						</Box>
@@ -128,7 +137,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 										<Fragment>
 											{directData?.keyResultCount && directData?.keyResultCount > 0 ? (
 												directData?.lastSevenDaysProgress > 0 ? (
-													<Typography variant='body2' className='progress-started'>
+													<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 														<ProgressUpArrow />
 														{directData?.lastSevenDaysProgress}% Progress in last 7 Days
 													</Typography>
@@ -150,6 +159,18 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
+							{open && (
+								<ContributorsListPopover
+									{...props}
+									open={open}
+									setOpen={setOpen}
+									anchorEl={anchorEl}
+									setAnchorEl={setAnchorEl}
+									contributorDetails={contributorDetails}
+									loginUserAvatar={false}
+									poperContainer={false}
+								/>
+							)}
 						</Box>
 					) : (
 						<></>
@@ -161,7 +182,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							<Box className='teams-tags'>
 								<Box className='team-tag recruitment-tag'>
 									<Box className='team-tag-text'>
-										{directData?.organizationName && directData?.organizationName.length > 10 ? (
+										{directData?.organizationName && directData?.organizationName.length > 14 ? (
 											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
 												<Typography variant='body2'>{directData?.organizationName.substring(0, 10)}...</Typography>
 											</Tooltip>
