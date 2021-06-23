@@ -16,6 +16,9 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 			teamResult && teamResult.length > 0
 				? teamResult.filter((item: any) => item.progress === Enums.ONE || item.progress === Enums.TWO)
 				: 0;
+		if (filterData && filterData.length === 0) {
+			setShowNudgeBar(false);
+		}
 		return (filterData && filterData.length) || 0;
 	};
 	return (
@@ -55,7 +58,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className='active-color'></ListItem>
 				</List>
 			</Box>
-			{showNudgeBar && teamResult?.length > 0 && (
+			{showNudgeBar && (
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>
 						<Typography variant='body2'>
