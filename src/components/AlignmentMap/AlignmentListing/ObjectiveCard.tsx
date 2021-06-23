@@ -516,27 +516,27 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>
-								{/* {okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
-								<OkrPopperMenu
-									{...props}
-									poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-									okr={okr}
-									type={1}
-									t={t}
-									currentUser={currentUser}
-									handleDeleteOkr={handleDeleteOkr}
-									alignmentMap={true}
-									poperPlacement={'bottom-start'}
-									poperContainer={false}
-									openSettingsDrawer={openSettingsDrawer}
-									dataUpdated={dataUpdated}
-									setdataUpdated={setdataUpdated}
-									goalDetail={goalDetail}
-									setGoalDetail={setGoalDetail}
-									isLocked={isLocked}
-								/>
-								{/* )} */}
+								{okr.okrViewKeyResults &&
+									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+										<OkrPopperMenu
+											{...props}
+											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+											okr={okr}
+											type={1}
+											t={t}
+											currentUser={currentUser}
+											handleDeleteOkr={handleDeleteOkr}
+											alignmentMap={true}
+											poperPlacement={'bottom-start'}
+											poperContainer={false}
+											openSettingsDrawer={openSettingsDrawer}
+											dataUpdated={dataUpdated}
+											setdataUpdated={setdataUpdated}
+											goalDetail={goalDetail}
+											setGoalDetail={setGoalDetail}
+											isLocked={isLocked}
+										/>
+									)}
 							</Box>
 						</Box>
 						<Box className='card-toggle'>
