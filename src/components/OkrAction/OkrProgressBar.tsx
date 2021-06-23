@@ -325,7 +325,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.krScore}%</Typography>
+						<Typography>{okr.krScore || okr.score}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
