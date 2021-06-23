@@ -446,7 +446,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGoalsAttribute({
 			...goalsAttribute,
 			linkedObjective: selectedLink,
-			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : '',
+			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : 0,
 		});
 	};
 

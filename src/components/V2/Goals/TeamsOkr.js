@@ -76,7 +76,17 @@ export default class TeamsOkr extends Component {
 	};
 	nodeClicked = (args) => {
 		let nodeDetails = this.treeObj.getNode(args.node);
-		if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
+		let selectedNode = [];
+		nodeDetails.teamId = nodeDetails.id;
+		nodeDetails.fullname = nodeDetails.text;
+		nodeDetails.goalObjectiveId = 0;
+		nodeDetails.teamEmployees = [];
+		selectedNode.push(nodeDetails);
+		this.props.setSelectedTeams(selectedNode);
+		this.props.setShowChips(true);
+		this.handleClose();
+		this.props.setSelectedValues(selectedNode);
+		/*if (args.event.target.classList.contains('e-frame') || args.event.target.classList.contains('e-icons')) {
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' || nodeDetails.isChecked === true ? true : false);
 		} else {
 			this.nodeChecked(nodeDetails, nodeDetails.isChecked === 'true' ? false : true);
@@ -85,7 +95,7 @@ export default class TeamsOkr extends Component {
 			} else {
 				this.treeObj.checkedNodes = [nodeDetails.id];
 			}
-		}
+		}*/
 	};
 	nodeChecked = (data, isChecked) => {
 		//this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
@@ -237,7 +247,7 @@ export default class TeamsOkr extends Component {
 												/>
 											</div>
 
-											<div className='teams-okr-btns'>
+											<div className='teams-okr-btns disp-none'>
 												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
 													Cancel
 												</Button>

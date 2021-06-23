@@ -26,7 +26,6 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from '../../Common/ProgressLabel';
-import { useSnackbar } from 'notistack';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -59,7 +58,6 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
-	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -101,13 +99,21 @@ export const OkrCard: React.FC<any> = (props) => {
 		let crSrTeam: any = null;
 		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId != '') {
 			setLocalStorageItem('currentSearchedTeamId', '');
+			const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeamData') || '{}');
+			setLocalStorageItem('currentSearchedTeamData', '{}');
 			data.forEach((teamD: any) => {
 				if (teamD.teamId == currentSearchedTeamId) {
 					crSrTeam = teamD;
 				}
 			});
 			if (crSrTeam === null) {
-				enqueueSnackbar('There is no team okr available', { variant: 'error', autoHideDuration: 5000 });
+				let selectedTeamDetail = Object.assign({}, currentSearchedTeam);
+				selectedTeamDetail.teamName = currentSearchedTeam.organisationName;
+				selectedTeamDetail.teamId = currentSearchedTeam.organisationId;
+				selectedTeamDetail.teamLogo = currentSearchedTeam.imagePath;
+				selectedTeamDetail.leaderName = `${currentSearchedTeam.firstName} ${currentSearchedTeam.lastName}`;
+				//setTeamsOKR(teamDetails);
+				return selectedTeamDetail;
 			}
 		}
 		return crSrTeam;

@@ -577,6 +577,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
+			if (
+				selectedContributorDetails &&
+				selectedContributorDetails.krAssignerMessage &&
+				selectedContributorDetails.krAssignerMessage != ''
+			) {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					krAssignerMessage: contributorDetail.krAssignerMessage,
+				});
+			}
 			let idVal = selectedTeam.id;
 			if (!selectedTeam.isParent) {
 				idVal = selectedTeam.id.split('_')[1];
@@ -774,6 +784,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					selValParent.push(data.id ? data.id : data.teamId);
 				});
 			}
+		} else {
+			selectedContributorDetails.krAssignerMessage = contributor[0].krAssignerMessage;
 		}
 
 		contributor.forEach((contributor: any) => {
