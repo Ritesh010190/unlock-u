@@ -41,7 +41,7 @@ let nodes = [
 		id: 'start',
 		offsetX: 60,
 		offsetY: 100,
-		shape: { type: 'Flow', shape: 'Terminator' },
+		shape: { type: 'Flow', shape: 'Process' },
 		style: { fill: '#D5535D' },
 		ports: [{ id: 'port1', offset: { x: 0.5, y: 0 }, visibility: PortVisibility.Hidden }],
 		annotations: [
@@ -49,6 +49,10 @@ let nodes = [
 				content: 'Start',
 			},
 		],
+		// shape: {
+		// 	type: 'HTML',
+		// 	content: '<div style="background:#6BA5D7;height:100%;width:100%;"><button type="button" style="width:100px"> Button</button></div>'
+		// }
 	},
 	{
 		id: 'process',
@@ -140,8 +144,7 @@ let nodes = [
 		],
 	},
 
-
-    {
+	{
 		id: 'third',
 		offsetX: 60,
 		offsetY: 80,
@@ -153,7 +156,7 @@ let nodes = [
 			},
 		],
 	},
-    {
+	{
 		id: 'fourth',
 		offsetX: 60,
 		offsetY: 80,
@@ -165,7 +168,7 @@ let nodes = [
 			},
 		],
 	},
-    {
+	{
 		id: 'fifth',
 		offsetX: 60,
 		offsetY: 80,
@@ -234,7 +237,8 @@ let connectors = [
 	// 	targetPortID: 'port1',
 	// },
 ];
-
+let connectors2 = [];
+/* 
 let connectors2 = nodes.map((item, i) => {
 	return {
 		id: 'Connector' + (i + 1),
@@ -255,13 +259,57 @@ nodes.forEach((item, i) => {
 
 	item.offsetX = x;
 	item.offsetY = y;
+	item.shape = {
+		type: 'HTML',
+		content: renderNode(item),
+	};
 	// item.pnode = 'parent';
-});
+}); */
 
-console.log('connectros2', connectors2, nodes);
+// console.log('connectros2', connectors2, nodes);
+
+function renderNode() {
+	// console.log('node', node);
+	return <div> html content </div>;
+}
 
 let diagramInstance;
 export default class DirectReportsMap extends SampleBase {
+	constructor(props) {
+		super(props);
+		this.alignNodes();
+		this.createConnections();
+	}
+	
+	createConnections() {
+		connectors2 = nodes.map((item, i) => {
+			return {
+				id: 'Connector' + (i + 1),
+				sourceID: item.id,
+				targetID: 'parent',
+			};
+		});
+	}
+	alignNodes() {
+		let x = 200;
+		let y = 100;
+		nodes.forEach((item, i) => {
+			if (i > 0 && i % 4 !== 0) {
+				y += 100;
+			} else if (i > 0 && i % 4 === 0) {
+				x += 200;
+				y = 100;
+			}
+
+			item.offsetX = x;
+			item.offsetY = y;
+			item.shape = {
+				type: 'HTML',
+				content: renderNode.bind(this),
+			};
+			// item.pnode = 'parent';
+		});
+	}
 	rendereComplete() {
 		diagramInstance.fitToPage({ mode: 'Width' });
 	}
@@ -269,7 +317,7 @@ export default class DirectReportsMap extends SampleBase {
 		nodes.unshift({
 			id: 'parent',
 			offsetX: 10,
-			offsetY: 250,
+			offsetY: 260,
 			shape: { type: 'Flow', shape: 'Terminator' },
 			style: { fill: '#D5535D' },
 			// ports: [{ id: 'port1', offset: { x: 0.5, y: 0 }, visibility: PortVisibility.Hidden }],
@@ -289,8 +337,9 @@ export default class DirectReportsMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							height={'499px'}
+							nodeTemplate={getTemplate.bind(this)}
 							snapSettings={{ constraints: SnapConstraints.None }}
-							constraints={DiagramConstraints.Default | DiagramConstraints.LineRouting}
+							constraints={DiagramConstraints.LineRouting}
 							nodes={nodes}
 							connectors={connectors2}
 							getConnectorDefaults={getConnectorDefaults}
@@ -310,7 +359,6 @@ function getNodeDefaults(node) {
 	// 	node.height = 70;
 	// }
 	node.width = 120;
-    node.type = 'html';
 	node.style = { strokeColor: 'transparent' };
 	return node;
 }
@@ -320,5 +368,33 @@ function getConnectorDefaults(connector) {
 	connector.targetDecorator = { style: { fill: '#707070 ', strokeColor: '#707070 ' } };
 	return connector;
 }
-
+function getTemplate(node) {
+	console.log('node', node);
+	return <div> Hi </div>;
+	// let okr = node.data;
+	// let nodeTemplate = null;
+	// if (node.id.indexOf('okrFirstRow') >= 0) {
+	// 	nodeTemplate = getFirstRowTemplate(node.data, this);
+	// } else if (node.id.indexOf('okrKrItem') >= 0) {
+	// 	nodeTemplate = getKrItemTemplate(node.data, this);
+	// } else if (node.id.indexOf('_contributorIcon') >= 0) {
+	// 	nodeTemplate = getContributorIconTemplate(node.data);
+	// } else if (node.id.indexOf('_sourceIcon') >= 0) {
+	// 	nodeTemplate = getSourceIconTemplate(node.data);
+	// } else if (node.data && node.data.objectiveType === 2) {
+	// 	nodeTemplate = (
+	// 		<StandaloneCard
+	// 			{...this.props}
+	// 			data={node}
+	// 			userDetail={this.props.userDetail}
+	// 			handleDeleteOkr={this.props.handleDeleteOkr}
+	// 			setOpenDrawer={this.props.setOpenDrawer}
+	// 			setModalProps={this.props.setModalProps}
+	// 			updateProgress={this.props.updateProgress}
+	// 			showEditLoader={this.props.showEditLoader}
+	// 		/>
+	// 	);
+	// }
+	// return nodeTemplate;
+}
 // render(<LineRoutingSample />, document.getElementById('sample'));
