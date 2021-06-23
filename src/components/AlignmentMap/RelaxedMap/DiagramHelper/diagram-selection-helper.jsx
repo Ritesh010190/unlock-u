@@ -351,7 +351,7 @@ export class DiagramSelectionHelper {
 		helperNode.offsetX = topPt.x + parentNode.width + 15;
 		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
 		if (!this.IsNullOrUndefined(krData.outValue)) {
-			helperNode.annotations[0].content = krData.outValue;
+			helperNode.annotations[0].content = krData.outValue.toString();;
 		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
@@ -436,7 +436,7 @@ export class DiagramSelectionHelper {
 		helperNode.offsetX = topPt.x + krNode.margin.left - helperNode.width / 2;
 		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
 		if (!this.IsNullOrUndefined(krData.inValue)) {
-			helperNode.annotations[0].content = krData.inValue;
+			helperNode.annotations[0].content = krData.inValue.toString();;
 		}
 		//}
 		this.diagramIns.add(helperNode);

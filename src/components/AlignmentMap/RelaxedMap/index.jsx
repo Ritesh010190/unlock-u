@@ -193,13 +193,13 @@ export default class RelaxedMap extends SampleBase {
 	render() {
 		const { alignResult } = this.props;
 		if (diagramTimer) {
-			console.log("timer cleared");
-			clearTimeout(diagramTimer);
+			clearTimeout(diagramTimer);			
+			console.log("onAfterDiagramCreated cleared");
 		}
 		diagramTimer = setTimeout(() => {
-			console.log("timer called");
+			console.log("onAfterDiagramCreated started");
 			onAfterDiagramCreated();
-		}, 0.025);
+		}, 100);
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
