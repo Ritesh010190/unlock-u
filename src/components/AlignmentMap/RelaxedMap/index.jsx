@@ -227,7 +227,7 @@ export default class RelaxedMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane'>
+			<Box className='diagram-control-pane okr-view-relaxed'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>

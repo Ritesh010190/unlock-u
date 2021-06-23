@@ -568,7 +568,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 1 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab'>
+							<Box className='relaxed-tab team-relaxed-tab'>
 								<TeamTabs
 									{...props}
 									userDetail={userDetail}
