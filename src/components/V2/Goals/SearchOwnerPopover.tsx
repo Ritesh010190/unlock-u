@@ -21,12 +21,13 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		<OKRPopover
 			popperClassName={'search-owner-popup'}
 			isButtonVisible={false}
+			isCancelButton={true}
 			anchorEl={addContributorAnchorEl}
 			open={addContributorOpen}
 			setOpen={setAddContributorOpen}
 			setAnchorEl={setAddContributorAnchorEl}
 			handlePopperClose={() => {}}
-			useCustomStyle={isCustomStyle}
+			//useCustomStyle={isCustomStyle}
 			popperAnchorOrigin={{ vertical: 'top', horizontal: 'left' }}
 			popperTransformOrigin={{ vertical: 'top', horizontal: 'left' }}
 		>

@@ -31,11 +31,6 @@ import {
 	getMyTeamOKRDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-// import MyGoal from '../../components/MyGoal';
-import { version2Flag } from '../../config/constant';
-/** Version V1 Components Links start here */
-import MyGoal from '../../components/MyGoal';
-/** Version V2 Components Links start here */
 import { Goals } from '../../components/V2/Goals';
 import { searchEmployee } from '../../action/search';
 import {
@@ -164,4 +159,4 @@ const mapDispatchToProps = (dispatch) =>
 		dispatch
 	);
 
-export default withRouter(connect(mapStateToProps, mapDispatchToProps)(version2Flag ? Goals : MyGoal));
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Goals));

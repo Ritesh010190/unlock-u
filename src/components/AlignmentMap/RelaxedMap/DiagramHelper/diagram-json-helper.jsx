@@ -24,16 +24,14 @@ export class DiagramJsonHelper {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
 					let result = data.okrViewKeyResults[j];
 					if (result[this.bindProps.krParent]) {
-						let parentOkr = this.GetOkrResultDataById(result[this.bindProps.krParent].toString());
-						if (parentOkr) {
-							if (!parentOkr.childOkrs) {
-								parentOkr.childOkrs = [];
+						let parentKrData = this.GetKrDataById(result[this.bindProps.krParent].toString());
+						if (parentKrData) {
+							if (!parentKrData.childOkrs) {
+								parentKrData.childOkrs = [];
 							}
-							parentOkr.childOkrs.push(result[this.bindProps.krId]);
+							if (!parentKrData.childOkrs.find(c => c === result[this.bindProps.krId]))
+								parentKrData.childOkrs.push(result[this.bindProps.krId]);
 						}
-					}
-					if (!result.krClassNames) {
-						result.krClassNames = '';
 					}
 				}
 			}
@@ -57,7 +55,7 @@ export class DiagramJsonHelper {
 			}
 		}
 	}
-	static GetOkrResultDataById(krId) {
+	static GetKrDataById(krId) {
 		let jsonData = this.jsonData;
 		let okrResult;
 		let okr;

@@ -4,7 +4,7 @@ let okrJsonData: any = [
 		"owner": 1499,
 		"objectiveType": 1,
 		"objectiveId": 900,
-		"name": "Parent OKR",
+		"name": "Parent OKR 1",
 		"teamId": 393,
 		"teamName": "",
 		"startDate": "2021-05-27T00:00:00",
@@ -66,7 +66,7 @@ let okrJsonData: any = [
 		"owner": 1499,
 		"objectiveType": 1,
 		"objectiveId": 1000,
-		"name": "Parent OKR",
+		"name": "Parent OKR 2",
 		"teamId": 393,
 		"teamName": "",
 		"startDate": "2021-05-27T00:00:00",
@@ -130,7 +130,7 @@ let okrJsonData: any = [
 		"owner": 1499,
 		"objectiveType": 1,
 		"objectiveId": 1001,
-		"name": "Parent OKR",
+		"name": "Parent OKR 3",
 		"teamId": 393,
 		"teamName": "",
 		"startDate": "2021-05-27T00:00:00",
@@ -194,7 +194,7 @@ let okrJsonData: any = [
 		"owner": 1499,
 		"objectiveType": 1,
 		"objectiveId": 2000,
-		"name": "MY OKR",
+		"name": "MY OKR - Testing - Testing - Testing - Testing - Testing - Testing - Testing - Testing ",
 		"teamId": 393,
 		"teamName": "",
 		"startDate": "2021-05-27T00:00:00",
@@ -231,7 +231,7 @@ let okrJsonData: any = [
 			{
 				"employeeId": 1499,
 				"inValue": "$20k", "outValue": "$15k", "krId":2100, "krUniqueId": '2100',
-				"krName": "Test KR",
+				"krName": "Test KR 1",
 				"krScore": 0,
 				"krCurrentValue": 0,
 				"krProgress": 1,
@@ -252,7 +252,7 @@ let okrJsonData: any = [
 			{
 				"employeeId": 1499,
 				"inValue": "$20k", "outValue": "$15k", "krId":2101, "krUniqueId": '2101',
-				"krName": "Test KR",
+				"krName": "Test KR 2",
 				"krScore": 0,
 				"krCurrentValue": 0,
 				"krProgress": 1,
@@ -302,7 +302,7 @@ let okrJsonData: any = [
 		"parentId": 0,
 		"objectiveUniqueId": "2001",
 		"parent": [
-			1000
+			// 1000
 		],
 		"index": 0,
 		"isAnyFeedback": false,

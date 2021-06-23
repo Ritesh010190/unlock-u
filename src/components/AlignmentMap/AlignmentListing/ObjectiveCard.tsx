@@ -1,5 +1,5 @@
-import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
-import React, { useState, useEffect } from 'react';
+import { Box, Chip, IconButton, Typography } from '@material-ui/core';
+import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
@@ -7,7 +7,7 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getCurrentUserDetails, getMonthDate } from '../../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -18,6 +18,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import { ListTooltip } from '../../OkrAction/ListTooltip';
 
 export interface RelaxedCardProps {}
 
@@ -26,19 +27,17 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		t,
 		currentUser,
 		data,
-		durationCycleDetail,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
 		goalDetailObject,
 		keyDetailObject,
 		setModalProps,
-		modalProps,
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
-		// keyData,
 		listOkrResult,
+		isLocked,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -51,7 +50,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	});
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
-	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
@@ -262,22 +260,25 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			: true;
 	};
 
-	useEffect(() => {
+	/* useEffect(() => {
 		setShowKr(false);
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
-
+		
+		console.log('updated goal details', goalDetail, openObjectAttribute, actionType)
 		if (showAttributeDrawer && actionType === 'editGoal') {
-			setGoalsAttribute(okr);
-			setOpenDrawer(true);
-		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
-			setObjectiveDetail(okr);
-			setShowKr(true);
-		}
+			// setGoalsAttribute(okr);
+			// setOpenDrawer(true);
+			setOpenObjectAttribute(true);
+		} 
+		// else if (openObjectAttribute && (actionType === 'editKr' || actionType === 'addNewKr')) {
+		// 	setObjectiveDetail(okr);
+		// 	setShowKr(true);
+		// }
 
 		return () => {
 			setShowKr(false);
 		};
-	}, [goalDetail]);
+	}, [goalDetail]); */
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		setShowKr(false);
@@ -299,18 +300,19 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			} else {
 				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
-						setLoader(true);
+						setKrLoader(true);
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-							setLoader(false);
+							setKrLoader(false);
 							setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
 							// setOpenDrawer(false);
 							setOpenObjectAttribute(false);
 							setGoalsAttribute({});
-							setGoalDetail({});
+							// setGoalDetail({});
+							setdataUpdated({});
 							fetchOkr();
 							props.getAlignmentData();
 						}
@@ -345,7 +347,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
-						setOpenDrawer(false);
+						setOpenObjectAttribute(false);
 						setGoalsAttribute({});
 					}
 				}
@@ -449,10 +451,28 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const openSettingsDrawer = async () => {
-		const okrDtl = await props.getOkrDetail(okr.objectiveId);
-		setGoalsAttribute(okrDtl.data.entity);
+	const openSettingsDrawer = async (okrObj: any) => {
+		let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		let getKR = currentORK[0].myGoalsDetails;
+		let obj = {
+			kr: getKR,
+			okr: currentORK[0],
+			actionType: 'editGoal',
+			goalDetail: {},
+			showAttributeDrawer: true,
+		};
+		getKR[0] = {
+			...getKR[0],
+			contributors: getKR[0].contributors.filter(
+				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+			),
+		};
+		// console.log(getKR, currentORK)
+		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
+		setdataUpdated(obj);
+		// setGoalDetail(obj);
 	};
 
 	const handleCloseModal = async (event: any, type: Number) => {
@@ -468,115 +488,132 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
 				<Box className='objective-section'>
-					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
-							<IconButton className='connect-icon connect-icon-first'>
-								<IndividualSmallIcon />
-							</IconButton>
-						)}
-						{okr?.isSourceExist === true && (
-							<IconButton className='connect-icon connect-icon-arrow'>
-								<RightArrowIcon />
-							</IconButton>
-						)}
-						<Box className='cardHeader-col1'>
-							<Box className='cardFlag'>
-								<img src={OKRFlag} alt={'Okr flag'} />
-							</Box>
-							<Box className='okr-after-edit'>
-								{okr?.name.length > 92 ? (
-									<Tooltip title={okr?.name} arrow>
-										<Typography variant='h4' className='cardTitle'>
-											{okr?.name.substring(0, 92)}...
-										</Typography>
-									</Tooltip>
-								) : (
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name}
-									</Typography>
-								)}
-							</Box>
-						</Box>
-						<Box className='cardHeader-col2'>
-							{/* {okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
-							<OkrPopperMenu
-								{...props}
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								type={1}
-								t={t}
-								currentUser={currentUser}
-								handleDeleteOkr={handleDeleteOkr}
-								alignmentMap={true}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-							/>
-							{/* )} */}
-						</Box>
-					</Box>
-					<Box className='card-toggle'>
-						{okr?.isPrivate === false ? (
-							<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
-						) : (
-							<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
-						)}
-						<Box className='okr-field-actions' onClick={() => openSettingsDrawer()}>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-						</Box>
-						{/*	<Box className='action-message-wrap'>
-							<Box className='action-message'>
-								<InfoIcon />
-								<Typography variant='body2'>Action Required</Typography>
-							</Box>
-	                	</Box>*/}
-					</Box>
-					<Box className='alignedRow'>
-						<Box className='usersAligned'>
-							<UserAvatarGroup
-								{...props}
-								contributorDetails={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
-										: []
-								}
-								addButtonClassName='add-btn'
-								avatarClassName=''
-								isButtonVisible={false}
-								max={3}
-								loginUserAvatar={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-											: okr
-										: okr
-								}
-								currentUser={currentUser}
-								contributorDetailsType={true}
-								isOnHoverVisible={true}
-								poperContainer={false}
-							/>
-						</Box>
-
-						<Box className='cycleProgress'>
-							<Box className='quaterCycle'>
-								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
-									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+					<Box className='alignment-card-top'>
+						<Box className='cardHeader'>
+							{/* {okr?.isContributorExist === true && (
+								<IconButton className='connect-icon connect-icon-first'>
+									<IndividualSmallIcon />
+								</IconButton>
+							)}
+							{okr?.isSourceExist === true && (
+								<IconButton className='connect-icon connect-icon-arrow'>
+									<RightArrowIcon />
+								</IconButton>
+							)} */}
+							<Box className='cardHeader-col1'>
+								<Box className='cardFlag'>
+									<img src={OKRFlag} alt={'Okr flag'} />
+								</Box>
+								<Box className='okr-after-edit'>
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={86}
+										titleClassName={'cardTitle'}
+										currentUser={currentUser}
+									/>
 								</Box>
 							</Box>
+							<Box className='cardHeader-col2'>
+								{/* {okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
+								<OkrPopperMenu
+									{...props}
+									poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+									okr={okr}
+									type={1}
+									t={t}
+									currentUser={currentUser}
+									handleDeleteOkr={handleDeleteOkr}
+									alignmentMap={true}
+									poperPlacement={'bottom-start'}
+									poperContainer={false}
+									openSettingsDrawer={openSettingsDrawer}
+									dataUpdated={dataUpdated}
+									setdataUpdated={setdataUpdated}
+									goalDetail={goalDetail}
+									setGoalDetail={setGoalDetail}
+									isLocked={isLocked}
+								/>
+								{/* )} */}
+							</Box>
+						</Box>
+						<Box className='card-toggle'>
+							{okr?.teamName && okr?.teamName.length > 0 ? (
+								<Box className='teams-chips'>
+									<Chip
+										style={{
+											backgroundColor: getRandomBackgroundColor(),
+											color: getRandomColor(),
+										}}
+										label={okr.teamName}
+										title={okr.teamName}
+									/>
+									{/* )} */}
+								</Box>
+							) : (
+								<Fragment>
+									{okr?.isPrivate === false ? (
+										<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+									) : (
+										<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+									)}
+								</Fragment>
+							)}
+							{!isLocked && okr.employeeId === userDetail.employeeId && (
+								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
+									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+								</Box>
+							)}
+						</Box>
+						<Box className='alignedRow'>
+							<Box className='usersAligned'>
+								<UserAvatarGroup
+									{...props}
+									contributorDetails={
+										okr.okrViewContributors && okr.okrViewContributors.length
+											? okr.okrViewContributors.filter(
+													(items: any) =>
+														(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+														items.userType !== 'Owner'
+											  )
+											: []
+									}
+									addButtonClassName='add-btn'
+									avatarClassName=''
+									isButtonVisible={false}
+									max={3}
+									loginUserAvatar={
+										okr.okrViewContributors && okr.okrViewContributors.length
+											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+												? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
+												: okr
+											: okr
+									}
+									currentUser={currentUser}
+									contributorDetailsType={true}
+									isOnHoverVisible={true}
+									poperContainer={false}
+								/>
+							</Box>
 
-							<Box className='progressChart'>
-								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+							<Box className='cycleProgress'>
+								<Box className='quaterCycle'>
+									<Box className='date-settings alignment-date-settings'>
+										<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
+										<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+									</Box>
+								</Box>
+
+								<Box className='progressChart'>
+									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+								</Box>
 							</Box>
 						</Box>
 					</Box>
 				</Box>
-				<Box className='kr-list'>
+				<Box className='hidden-kr-list'>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>
@@ -587,17 +624,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								)}
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
-									{kr?.krName.length > 40 ? (
-										<Tooltip arrow placement='top' title={kr?.krName}>
-											<Typography variant='h4' className='kr-details'>
-												{kr?.krName.substring(0, 40)}...
-											</Typography>
-										</Tooltip>
-									) : (
-										<Typography variant='h4' className='kr-details'>
-											{kr?.krName}
-										</Typography>
-									)}
+									<ListTooltip
+										objName={kr?.krName || ''}
+										description={kr?.keyNotes || ''}
+										alignmentMapDescription={true}
+										characterCount={37}
+										titleClassName={'kr-details'}
+										currentUser={currentUser}
+									/>
 								</Box>
 								<Box className='kr-item-col2'>
 									<OkrProgressBar
@@ -640,10 +674,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											handleKebabClick={handleKebabClick}
 											loader={krLoader}
 											showKr={showKr}
+											isLocked={isLocked}
 										/>
 									) : (
 										<OkrPopperMenu
-											key={kr?.krId}
 											{...props}
 											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 											okr={okr}
@@ -669,30 +703,33 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											keyData={dataUpdated.kr}
 											loader={krLoader}
 											handleKebabClick={handleKebabClick}
+											isLocked={isLocked}
 										/>
 									)}
 								</Box>
 							</Box>
 						))}
 
-					{openObjectAttribute && (
-						<GoalAttributes
-							durationCycleDetail={durationCycleDetail}
-							currentCycleEndDate={currentCycleEndDate}
-							open={openObjectAttribute}
-							handleDrawerClose={handleCloseObjectiveAttribute}
-							objectiveDetail={objectiveDetail}
-							t={t}
-							{...props}
-							isGoalAttributeUpdated={isGoalAttributeUpdated}
-							setIsSaveDisabled={setIsSaveDisabled}
-							setGoalsAttribute={setGoalsAttribute}
-							goalsAttribute={goalsAttribute}
-							loader={krLoader}
-							goalAttrDateError={goalAttrDateError}
-							setGaolAttrDateError={setGaolAttrDateError}
-						/>
-					)}
+					{/* {openObjectAttribute && ( */}
+					<GoalAttributes
+						currentCycleEndDate={currentCycleEndDate}
+						open={openObjectAttribute}
+						handleDrawerClose={handleCloseObjectiveAttribute}
+						objectiveDetail={objectiveDetail}
+						t={t}
+						{...props}
+						isGoalAttributeUpdated={isGoalAttributeUpdated}
+						setIsSaveDisabled={setIsSaveDisabled}
+						setGoalsAttribute={setGoalsAttribute}
+						goalsAttribute={goalsAttribute}
+						loader={krLoader}
+						goalAttrDateError={goalAttrDateError}
+						setGaolAttrDateError={setGaolAttrDateError}
+						setdataUpdated={setdataUpdated}
+						goalDetail={dataUpdated}
+						setGoalDetail={setdataUpdated}
+					/>
+					{/* )} */}
 				</Box>
 			</Box>
 

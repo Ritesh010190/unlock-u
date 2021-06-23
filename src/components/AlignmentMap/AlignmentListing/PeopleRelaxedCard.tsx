@@ -1,11 +1,9 @@
-import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { IndividualSmallIcon, KebabIcon } from '../../../config/svg/CommonSvg';
+import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
+import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OKRButton } from '../../Common/OKRButton';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { Enums } from '../../../config/enums';
 import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 
@@ -14,7 +12,7 @@ export interface PeopleRelaxedCardProps {
 }
 
 const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
-	const { currentUser, data, handleDeleteOkr, t } = props;
+	const { currentUser, data, t } = props;
 	const okr = data.data;
 	const [anchorEl, setAnchorEl] = React.useState<any>(null);
 	const [open, setOpen] = React.useState<boolean>(false);
@@ -27,11 +25,7 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
-	const [expanded, setExpanded] = React.useState('panel1');
 
-	const handleChange = (panel: any) => (event: any, newExpanded: any) => {
-		setExpanded(newExpanded ? panel : false);
-	};
 	return (
 		<React.Fragment>
 			<Box className='people-view-card people-relax-view'>
@@ -100,7 +94,14 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
+						{data?.data.actionLevel < 0 ? (
+							<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
+						) : data?.data.actionLevel > 0 ? (
+							<Typography variant='body2'>{`You & ${data?.data.firstName}`} are connected through</Typography>
+						) : (
+							<></>
+						)}
+
 						<Box
 							className='alignment-okrlist-hover'
 							aria-owns={open ? 'mouse-over-popover' : undefined}
@@ -110,10 +111,10 @@ const PeopleRelaxedCard: React.FC<PeopleRelaxedCardProps> = (props: any) => {
 						>
 							<List className='card-key-result'>
 								<ListItem>
-									<Typography variant='body2'>{data?.data.objectiveCount} Objective</Typography>
+									<Typography variant='body2'>{`${data?.data.objectiveCount || 0} Objective(s)`}</Typography>
 								</ListItem>
 								<ListItem>
-									<Typography variant='body2'>{data?.data.keyResultCount} Key Result</Typography>
+									<Typography variant='body2'>{`${data?.data.keyResultCount || 0} Key Result(s)`}</Typography>
 								</ListItem>
 							</List>
 

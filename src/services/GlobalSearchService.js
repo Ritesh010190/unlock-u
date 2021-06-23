@@ -1,5 +1,8 @@
 import { getRequest } from '../config/auth';
-import { GLOBAL_SEARCH } from '../config/api-url';
+import { GLOBAL_SEARCH, GLOBAL_SEARCH_WITH_TEAM } from '../config/api-url';
 
 export const globalSearchAPI = (data, page, pageSize) =>
 	getRequest(`${GLOBAL_SEARCH}?finder=${data}&page=${page}&pagesize=${pageSize}`, data);
+
+export const globalSearchAPIWithTeamAPI = (data, page, pageSize) =>
+	getRequest(`${GLOBAL_SEARCH_WITH_TEAM}?finder=${data}&page=${page}&pagesize=${pageSize}`, data);

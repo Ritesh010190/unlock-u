@@ -15,5 +15,4 @@ export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
 export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api';
 
 /** alignment */
-// export const AlignmentMap = 'https://okrservice-dev-alignmentmap.compunnel.com/api';
 export const AlignmentMap = 'https://okrservice-dev.compunnel.com/api';

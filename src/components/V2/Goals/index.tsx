@@ -14,10 +14,9 @@ import {
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
-import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
-import CommonAlign from '../../MyGoal/CommonAlign';
+import CommonAlign from '../../OkrAction/CommonAlign';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
@@ -115,6 +114,8 @@ export const Goals: React.FC<any> = (props) => {
 		ownerLastName: '',
 		ownerImagePath: '',
 		ownerEmployeeCode: '',
+		linkedObjective: null,
+		linkedObjectiveId: 0,
 	};
 
 	useEffect(() => {
@@ -375,7 +376,7 @@ export const Goals: React.FC<any> = (props) => {
 	const filterGoalList = () => {
 		const filteredArray = originalGoalList.filter((item: any) => {
 			const scoreArray = filterCondition.score;
-			const checkedProgress = scoreArray.filter((it: any) => it.checked);
+			const checkedProgress = scoreArray?.filter((it: any) => it.checked);
 			if (checkedProgress.length > 0) {
 				const scoreObject = checkedProgress.find((scoreItem: any) => item.okrProgress === scoreItem.code);
 				if (typeof scoreObject === 'undefined') {
@@ -383,7 +384,7 @@ export const Goals: React.FC<any> = (props) => {
 				}
 			}
 			const privateArray = filterCondition.type;
-			const checkedType = privateArray.filter((it: any) => it.checked);
+			const checkedType = privateArray?.filter((it: any) => it.checked);
 			if (checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
 					if (privateItem.objectiveId === 1) {

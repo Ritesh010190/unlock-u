@@ -9,7 +9,7 @@ import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
-import { ListTooltip } from './ListTooltip';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -188,34 +188,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
-								<Box className='calender-date'>
-									{getMonthDate(okr.dueDate)}
-									{/* commented for now */}
-									{/* {okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? (
-										<DatePicker
-											currentCycleEndDate={currentCycleEndDate}
-											value={okr.dueDate}
-											handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date(okr.dueDate)}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={(detail: any) =>
-												handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
-											}
-											module='goal'
-										/>
-									) : (
-										getMonthDate(okr.dueDate)
-									)} */}
-								</Box>
+								<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
 								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>

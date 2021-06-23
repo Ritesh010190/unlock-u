@@ -1,28 +1,22 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { Box, ButtonGroup, List, ListItem } from '@material-ui/core';
-import {
-	AllOkrsIcon,
-	CompactIcon,
-	ExpandIcon,
-	RelaxedIcon,
-	TeamIcon,
-	UltraCompactIcon,
-} from '../../../config/svg/MyGoalSvg';
+import { Avatar, Box, ButtonGroup, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { AlignmentMapFilter } from '../AlignmentMapFilter';
+import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import { getUserName } from '../../../config/utils';
+import { ALIGNMENTMAPS } from '../../../config/app-url';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
-	const {
-		tabValue,
-		handleTabChange,
-		setTabFilter,
-		tabFilter,
-		setTabButtonFilter,
-		tabButtonFilter,
-		addAlignmentFilter,
-	} = props;
+	const { setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter, addAlignmentFilter, currentUser } = props;
+	const [open, setOpen] = React.useState(false);
 
+	const handleClick = () => {
+		setOpen((prev) => !prev);
+	};
+
+	const handleClickAway = () => {
+		setOpen(false);
+	};
 	return (
 		<Box className='tabs-secondary' id='secondary-tab'>
 			{tabButtonFilter === 'okrView' ? (
@@ -78,31 +72,71 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className='active-color'></ListItem>
 				</List>
 			)}
-			<ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
-				<OKRButton
-					key='okrView'
-					className={tabButtonFilter === 'okrView' ? 'active' : ''}
-					text='OKR View'
-					handleClick={() => {
-						setTabButtonFilter('okrView');
-						setTabFilter('relaxed');
-						addAlignmentFilter([]);
-					}}
-				/>
-				<OKRButton
-					key='peopleView'
-					className={tabButtonFilter !== 'okrView' ? 'active' : ''}
-					text='People View'
-					handleClick={() => {
-						setTabButtonFilter('peopleView');
-						setTabFilter('peoplerelaxed');
-						addAlignmentFilter([]);
-					}}
-				/>
-			</ButtonGroup>
-			<Box className='goal-okr-filter alignment-map-filter'>
-				<AlignmentMapFilter {...props} />
-			</Box>
+
+			{currentUser ? (
+				<>
+					{/*<Box className='back-link'>
+						<Link onClick={(e: any) => props.handleTabChange(e, 2)}>
+							<LeftArrow />
+						</Link>
+			</Box>*/}
+					<ClickAwayListener onClickAway={handleClickAway}>
+						<Box className='search-people-user-info'>
+							<Box className='display-flex' onClick={handleClick}>
+								{currentUser && currentUser.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${currentUser.firstName} ${currentUser.lastName}`}
+										src={currentUser.imagePath}
+									/>
+								) : (
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: currentUser.firstName,
+											lastName: currentUser.lastName,
+											fullName: null,
+										})}
+									</Avatar>
+								)}
+								<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
+							</Box>
+							{open ? (
+								<OKRTabPanelCard
+									{...props}
+									data={currentUser}
+									panelUsed={ALIGNMENTMAPS}
+									userDetail={props.userDetail}
+								/>
+							) : null}
+						</Box>
+					</ClickAwayListener>
+				</>
+			) : (
+				<>
+					<ButtonGroup className='tab-btn-group' disableElevation variant='contained' color='primary'>
+						<OKRButton
+							key='okrView'
+							className={tabButtonFilter === 'okrView' ? 'active' : ''}
+							text='OKR View'
+							handleClick={() => {
+								setTabButtonFilter('okrView');
+								setTabFilter('relaxed');
+								addAlignmentFilter([]);
+							}}
+						/>
+						<OKRButton
+							key='peopleView'
+							className={tabButtonFilter !== 'okrView' ? 'active' : ''}
+							text='People View'
+							handleClick={() => {
+								setTabButtonFilter('peopleView');
+								setTabFilter('peoplerelaxed');
+								addAlignmentFilter([]);
+							}}
+						/>
+					</ButtonGroup>
+				</>
+			)}
 		</Box>
 	);
 };
