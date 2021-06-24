@@ -393,6 +393,18 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('giveFeedbackPF')} />
 										</MenuItem>,
+										<MenuItem
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'requestOneOnOne', okr.employeeId);
+											}}
+										>
+											<ListItemIcon>
+												<RequestOneOnOneIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('requestOnetoOne')} />
+										</MenuItem>,
 									]}
 
 									{alignmentMap &&
