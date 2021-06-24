@@ -18,7 +18,6 @@ import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { useSnackbar } from 'notistack';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -43,7 +42,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const { enqueueSnackbar } = useSnackbar();
 
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
@@ -58,38 +56,12 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		}
 	};
 
-	const checkForTeam = async (selected: any) => {
-		let teamList: any = await getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`);
-		let crSrTeam: any = null;
-		if (
-			teamList?.data &&
-			teamList?.data?.status === Enums.STATUS_SUCCESS &&
-			teamList?.data?.entityList &&
-			teamList?.data?.entityList.length > 0
-		) {
-			teamList?.data?.entityList.forEach((teamD: any) => {
-				if (teamD.teamId == selected[0].organisationId) {
-					crSrTeam = teamD;
-				}
-			});
-		}
-		if (crSrTeam === null) {
-			enqueueSnackbar('There is no team okr available', { variant: 'error', autoHideDuration: 5000 });
-			setAddContributorOpen(false);
-		} else {
-			setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
-			setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
-			props.resetOkr();
-			props.history.push(HOME);
-			props.updateRoute(HOME);
-		}
-	};
-
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			if (selected[0].searchType && selected[0].searchType === 2) {
 				setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
 				setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
+				setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
 				props.resetOkr();
 				props.history.push(HOME);
 				props.updateRoute(HOME);
