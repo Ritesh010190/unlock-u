@@ -8,8 +8,15 @@ import {
 	PortVisibility,
 	SnapConstraints,
 	DiagramConstraints,
+	DiagramTools,
 } from '@syncfusion/ej2-react-diagrams';
+import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { SampleBase } from './sample-base';
+import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
+import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
+import { ALIGNMENTMAPS } from '../../../config/app-url';
+import { Box, Typography } from '@material-ui/core';
+
 let SAMPLE_CSS = `.image-pattern-style {
   background-color: white;
   background-size: contain;
@@ -36,6 +43,140 @@ let SAMPLE_CSS = `.image-pattern-style {
   color: rgba(0, 0, 0, .7)
 }
 }`;
+let dynamicNodes1 = [
+	{
+		//   "id": "a1221",
+		employeeId: 1221,
+		firstName: 'Satish',
+		lastName: 'Purohit',
+		designation: 'Senior Software Engineer',
+		imagePath: '',
+		organisationId: 409,
+		organizationName: null,
+		contributions: 0,
+		objectivesCount: 0,
+		keyResultCount: 0,
+		score: 0,
+		progress: 0,
+		directReportColorCode: null,
+		teamScore: 0,
+		teamProgress: 0,
+		teamColorCode: null,
+		contributorsCount: 0,
+		lastSevenDaysProgress: 0,
+		directReportsContributors: null,
+		directReportsObjectives: null,
+		contributorsLastSevenDaysProgress: null,
+	},
+	{
+		//   "id": "b404",
+		employeeId: 404,
+		firstName: 'Rajan',
+		lastName: 'Gupta',
+		designation: 'Developer',
+		imagePath: null,
+		organisationId: 24,
+		organizationName: 'Infopro Learning Inc.',
+		contributions: 0,
+		objectivesCount: 0,
+		keyResultCount: 0,
+		score: 0,
+		progress: 1,
+		directReportColorCode: 'BDBDBD',
+		teamScore: 0,
+		teamProgress: 1,
+		teamColorCode: 'BDBDBD',
+		contributorsCount: 0,
+		lastSevenDaysProgress: 0,
+		directReportsContributors: null,
+		directReportsObjectives: [],
+		contributorsLastSevenDaysProgress: [
+			{
+				employeeId: 1221,
+				organisationId: 409,
+				firstName: 'Satish',
+				lastName: 'Purohit',
+				imagePath: '',
+				designation: 'Senior Software Engineer',
+				contributorsContribution: 15,
+				updatedOn: '2021-06-17T17:04:42.787',
+				dueDate: '2021-06-30T04:58:00',
+			},
+		],
+	},
+	{
+		//   "id": "c675",
+		employeeId: 675,
+		firstName: 'Anup',
+		lastName: 'Singh',
+		designation: 'Team Lead - Multimedia Design',
+		imagePath: null,
+		organisationId: 24,
+		organizationName: 'Infopro Learning Inc.',
+		contributions: 0,
+		objectivesCount: 0,
+		keyResultCount: 0,
+		score: 0,
+		progress: 1,
+		directReportColorCode: 'BDBDBD',
+		teamScore: 0,
+		teamProgress: 1,
+		teamColorCode: 'BDBDBD',
+		contributorsCount: 0,
+		lastSevenDaysProgress: 0,
+		directReportsContributors: null,
+		directReportsObjectives: [],
+		contributorsLastSevenDaysProgress: [
+			{
+				employeeId: 1221,
+				organisationId: 409,
+				firstName: 'Satish',
+				lastName: 'Purohit',
+				imagePath: '',
+				designation: 'Senior Software Engineer',
+				contributorsContribution: 15,
+				updatedOn: '2021-06-17T17:04:42.787',
+				dueDate: '2021-06-30T04:58:00',
+			},
+		],
+	},
+	{
+		//   "id": "d1193",
+		employeeId: 1193,
+		firstName: 'Amarjeet',
+		lastName: 'Yadav',
+		designation: 'Senior Creative Designer',
+		imagePath: null,
+		organisationId: 24,
+		organizationName: 'Infopro Learning Inc.',
+		contributions: 0,
+		objectivesCount: 0,
+		keyResultCount: 0,
+		score: 0,
+		progress: 1,
+		directReportColorCode: 'BDBDBD',
+		teamScore: 0,
+		teamProgress: 1,
+		teamColorCode: 'BDBDBD',
+		contributorsCount: 0,
+		lastSevenDaysProgress: 0,
+		directReportsContributors: null,
+		directReportsObjectives: [],
+		contributorsLastSevenDaysProgress: [
+			{
+				employeeId: 1221,
+				organisationId: 409,
+				firstName: 'Satish',
+				lastName: 'Purohit',
+				imagePath: '',
+				designation: 'Senior Software Engineer',
+				contributorsContribution: 15,
+				updatedOn: '2021-06-17T17:04:42.787',
+				dueDate: '2021-06-30T04:58:00',
+			},
+		],
+	},
+];
 let nodes = [
 	{
 		id: 'start',
@@ -103,6 +244,7 @@ let nodes = [
 			},
 		],
 	},
+
 	{
 		id: 'end',
 		offsetX: 260,
@@ -238,163 +380,219 @@ let connectors = [
 	// },
 ];
 let connectors2 = [];
-/* 
-let connectors2 = nodes.map((item, i) => {
-	return {
-		id: 'Connector' + (i + 1),
-		sourceID: item.id,
-		targetID: 'parent',
-	};
-});
-
-let x = 200;
-let y = 100;
-nodes.forEach((item, i) => {
-	if (i > 0 && i % 4 !== 0) {
-		y += 100;
-	} else if (i > 0 && i % 4 === 0) {
-		x += 200;
-		y = 100;
-	}
-
-	item.offsetX = x;
-	item.offsetY = y;
-	item.shape = {
-		type: 'HTML',
-		content: renderNode(item),
-	};
-	// item.pnode = 'parent';
-}); */
-
-// console.log('connectros2', connectors2, nodes);
-
-function renderNode() {
-	// console.log('node', node);
-	return <div> html content </div>;
-}
 
 let diagramInstance;
+let template;
+let dynamicNodes;
 export default class DirectReportsMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		this.alignNodes();
-		this.createConnections();
-	}
-	
-	createConnections() {
-		connectors2 = nodes.map((item, i) => {
-			return {
-				id: 'Connector' + (i + 1),
-				sourceID: item.id,
-				targetID: 'parent',
-			};
+		// this.alignNodes(nodes);
+		// this.createConnections(nodes);
+		template = this.diagramTemplate;
+		dynamicNodes = JSON.parse(JSON.stringify(props.directReportResult));
+		let parentNode = dynamicNodes.splice(0, 1);
+		this.alignNodes(dynamicNodes);
+		this.createConnections(dynamicNodes);
+		dynamicNodes.unshift({
+			...parentNode[0],
+			id: 'parent',
+			offsetX: 350,
+			offsetY: 650,
+			shape: { type: 'HTML' },
+			data: parentNode[0],
 		});
+		// console.log('constructor', connectors2, dynamicNodes);
 	}
-	alignNodes() {
+
+	onItemClick(args) {
+		console.log(diagramInstance, args);
+		switch (args.item.text) {
+			case 'Zoom In':
+				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
+				diagramInstance.zoomTo(zoomin);
+				break;
+			case 'Zoom Out':
+				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
+				diagramInstance.zoomTo(zoomout);
+				break;
+			case 'Reset':
+				diagramInstance.fitToPage({ mode: 'Width' });
+				// diagramInstance.reset();
+				// diagramInstance.fitToPage();
+				break;
+			default:
+				break;
+		}
+	}
+
+	diagramTemplate(node) {
+		// console.log('node-----', this.props, node.data);
+
+		if (Number(node.data.employeeId) === Number(this.props.userDetail.employeeId)) {
+			return <PeopleRootNode {...this.props} data={node} userDetail={this.props.userDetail} />;
+		}
+
+		return (
+			<OKRTabPanelCard
+				{...this.props}
+				panelUsed={ALIGNMENTMAPS}
+				data={node}
+				userDetail={this.props.userDetail}
+				t={this.props.t}
+			/>
+		);
+		/* return (
+			<div style={{ width: '150px', height: '80px', backgroundColor: '#fff', border: 'solid 1px #ccc' }}>
+				name: 
+				{node.data.firstName}
+			</div>
+		); */
+	}
+
+	/* componentDidMount() {
+		console.log('componentDidMount');
+		// dynamicNodes = JSON.parse(JSON.stringify(this.props.directReportResult));
+		// let parentNode = dynamicNodes.splice(0, 1);
+		// this.alignNodes(dynamicNodes);
+		// this.createConnections(dynamicNodes);
+		// dynamicNodes.unshift({ ...parentNode[0], id: 'parent', offsetX: 100, offsetY: 260 });
+		// console.log('constructor', connectors2, dynamicNodes);
+	} */
+
+	createConnections(allNodes) {
+		connectors2 = allNodes
+			// .filter((item, i) => i > 0)
+			.map((item, i) => {
+				return {
+					id: 'Connector' + (i + 1),
+					sourceID: item.id,
+					// sourceID: item.employeeId.toString(),
+					targetID: 'parent',
+				};
+			});
+	}
+
+	alignNodes(allNodes) {
 		let x = 200;
 		let y = 100;
-		nodes.forEach((item, i) => {
-			if (i > 0 && i % 4 !== 0) {
-				y += 100;
-			} else if (i > 0 && i % 4 === 0) {
-				x += 200;
-				y = 100;
+		allNodes.forEach((item, i) => {
+			item.data = JSON.parse(JSON.stringify(item));
+			if (i % 4 !== 0) {
+				y += 240;
+			} else if (i % 4 === 0) {
+				x += 530;
+				y = 240;
 			}
 
 			item.offsetX = x;
 			item.offsetY = y;
 			item.shape = {
 				type: 'HTML',
-				content: renderNode.bind(this),
+				// content: renderNode(item),
 			};
-			// item.pnode = 'parent';
+			item.id = `id_${item.employeeId}`;
 		});
 	}
+
 	rendereComplete() {
 		diagramInstance.fitToPage({ mode: 'Width' });
 	}
+
 	render() {
-		nodes.unshift({
-			id: 'parent',
-			offsetX: 10,
-			offsetY: 260,
-			shape: { type: 'Flow', shape: 'Terminator' },
-			style: { fill: '#D5535D' },
-			// ports: [{ id: 'port1', offset: { x: 0.5, y: 0 }, visibility: PortVisibility.Hidden }],
-			annotations: [
-				{
-					content: 'Parent',
-				},
-			],
-		});
-		return (
-			<div className='control-pane'>
-				<style>{SAMPLE_CSS}</style>
-				<div className='control-section'>
-					<div className='content-wrapper' style={{ width: '100%' }}>
-						<DiagramComponent
-							id='diagram'
-							ref={(diagram) => (diagramInstance = diagram)}
-							width={'100%'}
-							height={'499px'}
-							nodeTemplate={getTemplate.bind(this)}
-							snapSettings={{ constraints: SnapConstraints.None }}
-							constraints={DiagramConstraints.LineRouting}
-							nodes={nodes}
-							connectors={connectors2}
-							getConnectorDefaults={getConnectorDefaults}
-							getNodeDefaults={getNodeDefaults}
-						>
-							<Inject services={[LineRouting]} />
-						</DiagramComponent>
+		console.log('dynamicNodes', connectors2, nodes, dynamicNodes);
+		let filteredData = JSON.parse(JSON.stringify(dynamicNodes));
+		if (!connectors2.length && !dynamicNodes.length) {
+			return <div>loading...</div>;
+		} else {
+			if (this.props.organisationFilterData && this.props.organisationFilterData.length) {
+				filteredData = dynamicNodes.filter(
+					(item) =>
+						item.employeeId === this.props.userDetail.employeeId ||
+						item.organisationId === this.props.organisationFilterData[0].organisationId
+				);
+			}
+			return (
+				<Box className='diagram-control-pane'>
+					<Box className='control-panel'>
+						<Box className='control-section'>
+							<Box className='content-wrapper'>
+								<ToolbarComponent
+									id='toolbar_diagram'
+									clicked={this.onItemClick}
+									items={[
+										{
+											type: 'Button',
+											//tooltipText: 'ZoomIn',
+											text: 'Zoom In',
+											//prefixIcon: 'e-diagram-icons e-diagram-zoomin',
+										},
+										{
+											type: 'Button',
+											//tooltipText: 'ZoomOut',
+											text: 'Zoom Out',
+											//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+										},
+										{
+											type: 'Button',
+											//tooltipText: 'Reset',
+											text: 'Reset',
+											//prefixIcon: 'e-diagram-icons e-diagram-reset',
+										},
+									]}
+								/>
+							</Box>
+						</Box>
+					</Box>
+					<div className='control-pane'>
+						<style>{SAMPLE_CSS}</style>
+						<div className='control-section'>
+							<div className='content-wrapper' style={{ width: '100%' }}>
+								<DiagramComponent
+									id='diagram'
+									ref={(diagram) => (diagramInstance = diagram)}
+									width={'100%'}
+									// height={'calc(100vh - 265px)'}
+									height={'1500px'}
+									tool={DiagramTools.ZoomPan}
+									nodeTemplate={template.bind(this)}
+									snapSettings={{ constraints: SnapConstraints.None }}
+									constraints={DiagramConstraints.Default | DiagramConstraints.LineRouting}
+									// nodes={nodes}
+									nodes={filteredData}
+									connectors={connectors2}
+									getConnectorDefaults={getConnectorDefaults}
+									getNodeDefaults={getNodeDefaults}
+								>
+									<Inject services={[LineRouting]} />
+								</DiagramComponent>
+							</div>
+						</div>
 					</div>
-				</div>
-			</div>
-		);
+				</Box>
+			);
+		}
 	}
 }
+
 function getNodeDefaults(node) {
-	node.height = 50;
-	// if (node.id === 'decision') {
-	// 	node.height = 70;
-	// }
-	node.width = 120;
+	node.height = 120;
+	node.width = 200;
+	if (node.id === 'parent') {
+		node.width = 120;
+		node.height = 120;
+	}
 	node.style = { strokeColor: 'transparent' };
 	return node;
 }
+
 function getConnectorDefaults(connector) {
 	connector.type = 'Orthogonal';
-	connector.style = { strokeColor: '#707070 ', strokeWidth: 1.25 };
-	connector.targetDecorator = { style: { fill: '#707070 ', strokeColor: '#707070 ' } };
+	// connector.cornerRadius = 5;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 1.25 };
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
 	return connector;
 }
-function getTemplate(node) {
-	console.log('node', node);
-	return <div> Hi </div>;
-	// let okr = node.data;
-	// let nodeTemplate = null;
-	// if (node.id.indexOf('okrFirstRow') >= 0) {
-	// 	nodeTemplate = getFirstRowTemplate(node.data, this);
-	// } else if (node.id.indexOf('okrKrItem') >= 0) {
-	// 	nodeTemplate = getKrItemTemplate(node.data, this);
-	// } else if (node.id.indexOf('_contributorIcon') >= 0) {
-	// 	nodeTemplate = getContributorIconTemplate(node.data);
-	// } else if (node.id.indexOf('_sourceIcon') >= 0) {
-	// 	nodeTemplate = getSourceIconTemplate(node.data);
-	// } else if (node.data && node.data.objectiveType === 2) {
-	// 	nodeTemplate = (
-	// 		<StandaloneCard
-	// 			{...this.props}
-	// 			data={node}
-	// 			userDetail={this.props.userDetail}
-	// 			handleDeleteOkr={this.props.handleDeleteOkr}
-	// 			setOpenDrawer={this.props.setOpenDrawer}
-	// 			setModalProps={this.props.setModalProps}
-	// 			updateProgress={this.props.updateProgress}
-	// 			showEditLoader={this.props.showEditLoader}
-	// 		/>
-	// 	);
-	// }
-	// return nodeTemplate;
-}
-// render(<LineRoutingSample />, document.getElementById('sample'));
