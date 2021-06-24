@@ -129,7 +129,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalTypeId === 1) {
 				if (!apiCalled) {
 					if (
-						!dataUpdated && objectiveDetail.teamOkrRequests.length > 0 &&
+						!dataUpdated &&
+						objectiveDetail.teamOkrRequests.length > 0 &&
 						(!goalsAttribute.teamOkrRequests || goalsAttribute.teamOkrRequests.length === 0)
 					) {
 						let selected: any = [];
@@ -140,7 +141,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						if (selected.length > 0) {
 							setShowChips(true);
 						}
-					} else if(goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length !== 0 && objectiveDetail.teamOkrRequests.length != 0){
+					} else if (
+						goalsAttribute.teamOkrRequests &&
+						goalsAttribute.teamOkrRequests.length !== 0 &&
+						objectiveDetail.teamOkrRequests.length != 0
+					) {
 						if (goalsAttribute.teamOkrRequests.length > 0) {
 							let selected: any = [];
 							goalsAttribute.teamOkrRequests.forEach((element: any) => {

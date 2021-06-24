@@ -289,10 +289,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalsAttribute.teamOkrRequests.length !== 0 &&
 					!isTeamArraySame());
 		} else if (
-			goalsAttribute.goalTypeId == 1 && 
-			objectiveDetail.goalTypeId == 1 && 
-			goalsAttribute.teamOkrRequests !== undefined && 
-			objectiveDetail.teamOkrRequests !== undefined) {
+			goalsAttribute.goalTypeId == 1 &&
+			objectiveDetail.goalTypeId == 1 &&
+			goalsAttribute.teamOkrRequests !== undefined &&
+			objectiveDetail.teamOkrRequests !== undefined
+		) {
 			isUpdated = !isTeamArraySame();
 		}
 		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
