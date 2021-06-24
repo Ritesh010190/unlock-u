@@ -116,6 +116,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setDrawer({
 			askPersonalFeedback: false,
 			givePersonalFeedback: false,
+			requestOneOnOne: false,
 			employeeId: 0,
 		});
 	};
@@ -205,6 +206,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [drawer, setDrawer] = useState({
 		askPersonalFeedback: false,
 		givePersonalFeedback: false,
+		requestOneOnOne: false,
 		employeeId: 0,
 	});
 
@@ -215,6 +217,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setDrawer({
 					askPersonalFeedback: true,
 					givePersonalFeedback: false,
+					requestOneOnOne: false,
 					employeeId: employeeId,
 				});
 				break;
@@ -222,6 +225,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setDrawer({
 					askPersonalFeedback: false,
 					givePersonalFeedback: true,
+					requestOneOnOne: false,
+					employeeId: employeeId,
+				});
+				break;
+			case 'requestOneOnOne':
+				setDrawer({
+					askPersonalFeedback: false,
+					givePersonalFeedback: false,
+					requestOneOnOne: true,
 					employeeId: employeeId,
 				});
 				break;
@@ -229,6 +241,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setDrawer({
 					askPersonalFeedback: false,
 					givePersonalFeedback: false,
+					requestOneOnOne: false,
 					employeeId: employeeId,
 				});
 				handleClose(e);
@@ -289,11 +302,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('alignmentMap')} />
 										</MenuItem>,
+										<MenuItem
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'requestOneOnOne', okr.employeeId);
+											}}
+										>
+											<ListItemIcon>
+												<RequestOneOnOneIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('requestOnetoOne')} />
+										</MenuItem>,
 									]}
 
 									{directReports && [
 										<MenuItem
-											onClick={() => {
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
 												setAnchorEl(null);
 												setOpenMenu(false);
 												redirectViewOkr(okr.employeeId, 'directReport');
@@ -305,9 +332,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>,
 										<MenuItem
-											onClick={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
 												setAnchorEl(null);
 												setOpenMenu(false);
 												setLocalStorageItem(
@@ -329,9 +356,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											<ListItemText primary={t('alignmentMap')} />
 										</MenuItem>,
 										<MenuItem
-											onClick={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
 												setAnchorEl(null);
 												setOpenMenu(false);
 												nudgePerson(okr, type);
@@ -342,13 +369,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('nudgePerson')} />
 										</MenuItem>,
-										<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback', okr.employeeId)}>
+										<MenuItem
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'askPersonalFeedback', okr.employeeId);
+											}}
+										>
 											<ListItemIcon>
 												<AskFeedbackIcon />
 											</ListItemIcon>
 											<ListItemText primary={t('askFeedbackPF')} />
 										</MenuItem>,
-										<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback', okr.employeeId)}>
+										<MenuItem
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'givePersonalFeedback', okr.employeeId);
+											}}
+										>
 											<ListItemIcon>
 												<GiveFeedbackIcon />
 											</ListItemIcon>
@@ -755,6 +794,19 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					open={drawer.givePersonalFeedback}
 					loggedInUser={false}
 					currentUser={{ employeeId: drawer.employeeId }}
+					showPersonalFeedback={false}
+					setFeedbackData={() => {}}
+				/>
+			)}
+
+			{drawer.requestOneOnOne && !Boolean(currentUser) && (
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'requestOneOnOne'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.requestOneOnOne}
+					currentUser={currentUser}
 					showPersonalFeedback={false}
 					setFeedbackData={() => {}}
 				/>
