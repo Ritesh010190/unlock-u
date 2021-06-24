@@ -86,7 +86,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									<Typography variant='body2'>{directData?.designation}</Typography>
 								)}
 								<Typography className='contribution-text' variant='body2'>
-									<LinkIcon /> {directData?.contributions} Contributions
+									<LinkIcon /> {directData?.contributions} Contribution(s)
 								</Typography>
 							</Box>
 						</Box>
