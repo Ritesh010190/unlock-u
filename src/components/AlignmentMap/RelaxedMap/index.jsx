@@ -333,9 +333,9 @@ export default class RelaxedMap extends SampleBase {
 }
 
 //sets default value for Node.
-function nodeDefaults(obj, diagram) {
-	//obj.backgroundColor = obj.data.color;
-	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
+function nodeDefaults(obj, diagram) {	
+	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
+	if (!diagramSelectionHelper.IsSelectionHelper(obj) && !obj.excludeFromLayout) {
 		//obj.visible = false;
 		obj.style = {
 			fill: 'none',
@@ -346,8 +346,6 @@ function nodeDefaults(obj, diagram) {
 			cornerRadius: 10,
 			// type: 'HTML'
 		}
-		//obj.pivot = { x: 0, y: 0 }
-		obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 		obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];

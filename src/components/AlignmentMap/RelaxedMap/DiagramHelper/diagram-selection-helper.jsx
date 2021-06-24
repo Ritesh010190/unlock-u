@@ -346,7 +346,7 @@ export class DiagramSelectionHelper {
 			],
 			visible: false
 		};
-		let strokeWidth = 2;
+		let strokeWidth = 0;
 		let topPt = this.getTopPt(parentNode);
 		helperNode.offsetX = topPt.x + parentNode.width + 15;
 		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
@@ -381,7 +381,7 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						//textAlign: 'Right'
+						textAlign: 'Right'
 					},
 					horizontalAlignment: 'Left'
 				},
@@ -432,9 +432,9 @@ export class DiagramSelectionHelper {
 		// } else 
 		// {
 		let topPt = this.getTopPt(parentNode);
-		let strokeWidth = 2;
+		let krspace = 0;
 		helperNode.offsetX = topPt.x + krNode.margin.left - helperNode.width / 2;
-		helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
+		helperNode.offsetY = topPt.y - krspace + krNode.margin.top + krNode.height / 2;
 		if (!this.IsNullOrUndefined(krData.inValue)) {
 			helperNode.annotations[0].content = krData.inValue.toString();;
 		}
