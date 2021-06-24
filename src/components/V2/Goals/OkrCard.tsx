@@ -182,13 +182,13 @@ export const OkrCard: React.FC<any> = (props) => {
 					if (saveActionType) {
 						setSaveActionType(null);
 					}
-					if(teamDetails.teamFound) {
-						if(teamDetails.teamFound === 'yes') {
+					if (teamDetails.teamFound) {
+						if (teamDetails.teamFound === 'yes') {
 							enqueueSnackbar(t('alreadyAlignedToTeam'), {
 								variant: 'success',
 								autoHideDuration: 5000,
 							});
-						} else if(teamDetails.teamFound === 'no') {
+						} else if (teamDetails.teamFound === 'no') {
 							enqueueSnackbar(t('notAlignedToTeam'), {
 								variant: 'error',
 								autoHideDuration: 5000,

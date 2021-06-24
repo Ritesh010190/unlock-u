@@ -495,7 +495,12 @@ export const Goals: React.FC<any> = (props) => {
 		});
 		const filterData = updatedGoalDetail.filter((elem: any) => !elem.isNewKey);
 
-		let data = { ...objectiveDetail, objectiveName: objectiveDetail?.objectiveName.trim(), myGoalsDetails: filterData, isSavedAsDraft :  type === 3 ? true : false};
+		let data = {
+			...objectiveDetail,
+			objectiveName: objectiveDetail?.objectiveName.trim(),
+			myGoalsDetails: filterData,
+			isSavedAsDraft: type === 3 ? true : false,
+		};
 		/** set default data to save goals */
 		setDefaultData(data, okrMasterData, type);
 
