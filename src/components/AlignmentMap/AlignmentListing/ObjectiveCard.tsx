@@ -561,11 +561,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 								</Fragment>
 							)}
-							{!isLocked && okr.employeeId === userDetail.employeeId && (
-								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-								</Box>
-							)}
+							{!isLocked &&
+								okr.employeeId === userDetail.employeeId &&
+								okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
+										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+									</Box>
+								)}
 						</Box>
 						<Box className='alignedRow'>
 							<Box className='usersAligned'>
