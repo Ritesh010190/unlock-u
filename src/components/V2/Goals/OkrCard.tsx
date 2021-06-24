@@ -26,6 +26,7 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from '../../Common/ProgressLabel';
+import { useSnackbar } from 'notistack';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -58,6 +59,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
+	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -112,8 +114,10 @@ export const OkrCard: React.FC<any> = (props) => {
 				selectedTeamDetail.teamId = currentSearchedTeam.organisationId;
 				selectedTeamDetail.teamLogo = currentSearchedTeam.imagePath;
 				selectedTeamDetail.leaderName = `${currentSearchedTeam.firstName} ${currentSearchedTeam.lastName}`;
-				//setTeamsOKR(teamDetails);
+				selectedTeamDetail.teamFound = 'no';
 				return selectedTeamDetail;
+			} else {
+				crSrTeam.teamFound = 'yes';
 			}
 		}
 		return crSrTeam;
@@ -177,6 +181,20 @@ export const OkrCard: React.FC<any> = (props) => {
 					setShowTeamsBar(true);
 					if (saveActionType) {
 						setSaveActionType(null);
+					}
+					if(teamDetails.teamFound) {
+						if(teamDetails.teamFound === 'yes') {
+							enqueueSnackbar(t('alreadyAlignedToTeam'), {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+						} else if(teamDetails.teamFound === 'no') {
+							enqueueSnackbar(t('notAlignedToTeam'), {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+						delete teamDetails.teamFound;
 					}
 				})
 				.catch((_error: any) => {
