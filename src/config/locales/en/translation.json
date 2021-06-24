@@ -307,7 +307,7 @@
 	"assignContributor": "Assign Contributor(s)",
 	"contributorsLabel": "Contributor(s)",
 	"createGoalLabel": "Create a new Objective",
-	"contributeToColleague": "Contribute to a colleague's Objective",
+	"contributeToColleague": "Contribute to a Team or Colleague",
 	"importGoalLabel": "Import an Objective from a previous cycle",
 	"goalsDetails": "Objective's Detail",
 	"selectObjective": "Select at least one Objective",
@@ -619,6 +619,7 @@
 	"goalDueDateUpdate": "As the edited Objective due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
+	"SearchTeamColleague": "Search Team or Colleague",
 	"becomeAContributor": "Become a Contributor",
 	"more": "More",
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
@@ -645,5 +646,6 @@
 	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them.",
 	"noobjectivefound": "OOps... No record found!",
 	"teamNoDataMsg1":"You have not aligned with the team yet.",
-	"teamNoDataMsg2":" Contact support team."
+	"teamNoDataMsg2": "Contact support team.",
+	"askFeedBackTeams": "It would be really appreciated if you could share your constructive feedback on this Team. Thank you in advance!"
 }

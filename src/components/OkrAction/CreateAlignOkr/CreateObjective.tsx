@@ -288,14 +288,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalsAttribute.teamOkrRequests !== null &&
 					goalsAttribute.teamOkrRequests.length !== 0 &&
 					!isTeamArraySame());
-		} else {
-			if (goalsAttribute.goalTypeId == 1) {
-				isUpdated =
-					goalsAttribute.teamOkrRequests !== undefined &&
-					goalsAttribute.teamOkrRequests !== null &&
-					goalsAttribute.teamOkrRequests.length !== 0 &&
-					!isTeamArraySame();
-			}
+		}
+		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
+			//isUpdated = true;
 		}
 		return !isUpdated;
 	};
@@ -366,6 +361,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					}
 				} else {
 					if (validGoalAttributeForm(goalsAttribute)) {
+						objectiveDetail.isSaveClicked = true;
 						if (goalsAttribute.teamOkrRequests?.length > 0) {
 							objectiveDetail.goalTypeId = 1;
 						}
@@ -623,7 +619,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			apiRequest = updatedRequest;
 			isNew = false;
 		}
-
 		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
@@ -663,15 +658,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const debouncedSave = useCallback(
 		debounce(async (autoSaveNew: any) => {
-			if (autoSaveNew?.goalTypeId !== Enums.ONE) {
-				await handleSaveObjective({}, 4, autoSaveNew);
-			} else {
-				if (!autoSaveNew?.isTyped) {
-					const { myGoalsDetails } = autoSaveNew;
-					const formData = myGoalsDetails && myGoalsDetails.length && myGoalsDetails.find((item: any) => item?.isTyped);
-					addNewKR(formData, autoSaveNew);
-				}
-			}
+			await handleSaveObjective({}, 4, autoSaveNew);
 		}, 1200),
 		[]
 	);

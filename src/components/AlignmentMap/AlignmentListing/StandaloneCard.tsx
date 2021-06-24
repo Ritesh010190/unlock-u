@@ -132,8 +132,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								contributorDetails={
 									okr.okrViewContributors && okr.okrViewContributors.length
 										? okr.okrViewContributors.filter(
-												(item: any) =>
-													(item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource) || item.userType !== 'Owner'
+												(item: any) => okr.krStatusId === Enums.KR_STATUS_ACCEPTED && item.userType !== 'Owner'
 										  )
 										: []
 								}
@@ -144,8 +143,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								max={3}
 								loginUserAvatar={
 									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.find((item: any) => item.isSource || item.userType === 'Owner')
-											? okr.okrViewContributors.find((item: any) => item.isSource || item.userType === 'Owner')
+										? okr.okrViewContributors.find((item: any) => item.userType === 'Owner')
+											? okr.okrViewContributors.find((item: any) => item.userType === 'Owner')
 											: okr
 										: okr
 								}

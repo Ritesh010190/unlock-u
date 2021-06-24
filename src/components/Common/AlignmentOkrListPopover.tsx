@@ -1,6 +1,6 @@
-import React, { FC, Fragment, useEffect, useRef, useState } from 'react';
+import React, { FC, Fragment } from 'react';
 import { Box, ClickAwayListener, MenuItem, MenuList, Popper, Tooltip, Typography } from '@material-ui/core';
-import { getMonthDate, getOkrProgressDetails } from '../../config/utils';
+import { getOkrProgressDetails } from '../../config/utils';
 import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
 import CircularProgress from '../OkrAction/CircularProgress';
@@ -17,7 +17,7 @@ interface ContributorDetailsProps {
 }
 
 export const AlignmentOkrListPopover: FC<any> = (props) => {
-	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser, data } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, data } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);

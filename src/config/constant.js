@@ -2,6 +2,8 @@ export const APP_ID = 3;
 export const REQUEST_TYPE_OKR = 1;
 export const REQUEST_TYPE_KR = 2;
 export const REQUEST_TYPE_FEEDBACK = 3;
+export const REQUEST_TYPE_TEAMS = 4;
+export const RAISED_TYPE_ID = 2;
 export const GoalModel = {
 	objectiveId: 0,
 	goalObjectiveId: 0,

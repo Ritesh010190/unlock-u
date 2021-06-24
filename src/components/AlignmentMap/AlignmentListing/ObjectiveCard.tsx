@@ -37,6 +37,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		setGoalDetail,
 		fetchOkr,
 		listOkrResult,
+		isLocked,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -489,7 +490,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
-							{okr?.isContributorExist === true && (
+							{/* {okr?.isContributorExist === true && (
 								<IconButton className='connect-icon connect-icon-first'>
 									<IndividualSmallIcon />
 								</IconButton>
@@ -498,7 +499,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<IconButton className='connect-icon connect-icon-arrow'>
 									<RightArrowIcon />
 								</IconButton>
-							)}
+							)} */}
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
@@ -515,26 +516,27 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>
-								{/* {okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && ( */}
-								<OkrPopperMenu
-									{...props}
-									poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-									okr={okr}
-									type={1}
-									t={t}
-									currentUser={currentUser}
-									handleDeleteOkr={handleDeleteOkr}
-									alignmentMap={true}
-									poperPlacement={'bottom-start'}
-									poperContainer={false}
-									openSettingsDrawer={openSettingsDrawer}
-									dataUpdated={dataUpdated}
-									setdataUpdated={setdataUpdated}
-									goalDetail={goalDetail}
-									setGoalDetail={setGoalDetail}
-								/>
-								{/* )} */}
+								{okr.okrViewKeyResults &&
+									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+										<OkrPopperMenu
+											{...props}
+											poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+											okr={okr}
+											type={1}
+											t={t}
+											currentUser={currentUser}
+											handleDeleteOkr={handleDeleteOkr}
+											alignmentMap={true}
+											poperPlacement={'bottom-start'}
+											poperContainer={false}
+											openSettingsDrawer={openSettingsDrawer}
+											dataUpdated={dataUpdated}
+											setdataUpdated={setdataUpdated}
+											goalDetail={goalDetail}
+											setGoalDetail={setGoalDetail}
+											isLocked={isLocked}
+										/>
+									)}
 							</Box>
 						</Box>
 						<Box className='card-toggle'>
@@ -559,7 +561,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 								</Fragment>
 							)}
-							{okr.employeeId === userDetail.employeeId && (
+							{!isLocked && okr.employeeId === userDetail.employeeId && (
 								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 								</Box>
@@ -611,7 +613,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='kr-list'>
+				<Box className='hidden-kr-list'>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>
@@ -672,6 +674,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											handleKebabClick={handleKebabClick}
 											loader={krLoader}
 											showKr={showKr}
+											isLocked={isLocked}
 										/>
 									) : (
 										<OkrPopperMenu
@@ -700,6 +703,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											keyData={dataUpdated.kr}
 											loader={krLoader}
 											handleKebabClick={handleKebabClick}
+											isLocked={isLocked}
 										/>
 									)}
 								</Box>

@@ -180,6 +180,7 @@ export default function Feedback(props) {
 
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 	const {
+		setFeedback,
 		openAddKeyResult,
 		resetFeedback,
 		askFeedbackStatus,
@@ -293,6 +294,7 @@ export default function Feedback(props) {
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
 		setOpenRequestOneOnOne(false);
+		setFeedback({ type: 0, open: false });
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();

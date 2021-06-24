@@ -21,7 +21,7 @@ import {
 	IndividualIcon,
 	TeamIcon,
 	VirtualLinkCrossIcon,
-	ObjectiveIcon,
+	VirtualDeleteIcon,
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
@@ -281,7 +281,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleLinkOwnerClick = async () => {
 		setshowTeamsUsersOnly(false);
 		let tId =
-			goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
+			goalDetail?.okr?.teamId == undefined || goalDetail?.okr?.teamId == 0
+				? goalsAttribute?.teamOkrRequests[0]?.teamId
+				: goalDetail?.okr?.teamId;
 		const apiRes = await props.getLinkOwnerData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			apiRes?.data?.entity?.teamEmployees.map((teamItem: any) => {
@@ -318,15 +320,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
+			setModalProps({ ...modalProps, open: false });
 			resetObjectiveId();
 		} else {
+			if (modalProps.type === 'private') {
+				objectiveDetail.isPrivate = !modalProps.data;
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
+			}
 			setIsReset(false);
 			setModalProps({ open: false, data: '', type: '' });
 		}
 	};
 
 	const resetObjectiveId = async () => {
-		if (modalProps.type !== 'private') {
+		if (modalProps.type !== 'private' && modalProps.type !== 'teams') {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
@@ -338,6 +345,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				);
 			}
 			assignmentSetter(modalProps.data);
+		} else if (modalProps.type === 'teams') {
+			if (goalsAttribute.goalObjectiveId) {
+				const apiRes = await props.resetObjective(
+					'employeeId=' +
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						goalsAttribute.goalTypeId
+				);
+			}
+			setSelectedTeams(modalProps.data);
 		} else {
 			setIsSaveDisabled(false);
 			if (modalProps.data) {
@@ -352,10 +371,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					);
 				}
 				setCurrentGoalId(2);
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data, goalTypeId: 2 });
+				setGoalsAttribute({
+					...goalsAttribute,
+					isPrivate: modalProps.data,
+					goalTypeId: 2,
+					teamId: 0,
+					teamName: '',
+					teamOkrRequests: [],
+				});
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
 			} else {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
@@ -368,26 +396,31 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					);
 				}
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data });
+				setShowChips(false);
+				setSelectedTeams([]);
+				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
 			}
 		}
 		setModalProps({ open: false, data: '', type: '' });
 	};
 	const handleIsPrivate = (event: any) => {
-		if (isReset === false) {
+		if (isReset === false && (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')) {
 			setIsReset(true);
 			setModalProps({ open: true, data: event.target.checked, type: 'private' });
 		} else {
 			setIsSaveDisabled(false);
 			if (event.target.checked) {
 				setCurrentGoalId(2);
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2 });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests: [] });
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
 			} else {
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
 			}
-			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
 		}
 	};
 
@@ -413,7 +446,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGoalsAttribute({
 			...goalsAttribute,
 			linkedObjective: selectedLink,
-			linkedObjectiveId: selectedLink?.objectiveId,
+			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : '',
 		});
 	};
 
@@ -426,6 +459,39 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}, 200);
 	};
 
+	const checkTeamUpdated = (teams: any) => {
+		if (teams && teams.length > 0) {
+			if (goalsAttribute.goalObjectiveId && goalsAttribute.goalObjectiveId !== 0) {
+				if (goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
+					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
+						if (isReset === false) {
+							setIsReset(true);
+							setModalProps({ open: true, data: teams, type: 'teams' });
+						} else {
+							setSelectedTeams(teams);
+						}
+					}
+				} else {
+					setSelectedTeams(teams);
+				}
+			} else {
+				if (goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
+					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
+						if (isReset === false) {
+							setIsReset(true);
+							setModalProps({ open: true, data: teams, type: 'teams' });
+						} else {
+							setSelectedTeams(teams);
+						}
+					}
+				} else {
+					setSelectedTeams(teams);
+				}
+			}
+		} else {
+			setSelectedTeams(teams);
+		}
+	};
 	return (
 		<Fragment>
 			<Box className='okr-drawer-content'>
@@ -460,6 +526,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
+
 										<Grid item>
 											<Switch
 												name='checkedB'
@@ -547,7 +614,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							)}
 							<TeamsOkr
 								{...props}
-								setSelectedTeams={setSelectedTeams}
+								setSelectedTeams={checkTeamUpdated}
 								selectedTeams={selectedTeams}
 								selectedValues={selectedValues}
 								setSelectedValues={setSelectedValues}
@@ -746,32 +813,44 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										{t('linkObjeativeTitle')}
 									</Box>
 									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
-										<ul className='objective-ul'>
+										<ul className='objective-ul assigned-link'>
 											<li className={`objective-li `}>
-												<Typography className='objective-label'>
-													{goalsAttribute.linkedObjective.objectiveName}
-												</Typography>
-												<Typography className='objective-chips'>
-													{goalsAttribute.linkedObjective.dueCycle != '' && (
-														<span
-															className='objective-chip quarter-chip'
-															title={goalsAttribute.linkedObjective.dueCycle}
-														>
-															{' '}
-															{goalsAttribute.linkedObjective.dueCycle}
-														</span>
-													)}
-													{goalsAttribute.linkedObjective.teamName != '' && (
-														<span
-															className='objective-chip performance-chip'
-															title={goalsAttribute.linkedObjective.teamName}
-														>
-															{' '}
-															{goalsAttribute.linkedObjective.teamName}
-														</span>
-													)}
-													{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
-												</Typography>
+												<Box className='left-content'>
+													<Typography className='objective-label'>
+														{goalsAttribute.linkedObjective.objectiveName}
+													</Typography>
+													<Typography className='objective-chips'>
+														{goalsAttribute.linkedObjective.dueCycle != '' && (
+															<span
+																className='objective-chip quarter-chip'
+																title={goalsAttribute.linkedObjective.dueCycle}
+															>
+																{' '}
+																{goalsAttribute.linkedObjective.dueCycle}
+															</span>
+														)}
+														{goalsAttribute.linkedObjective.teamName != '' && (
+															<span
+																className='objective-chip performance-chip'
+																title={goalsAttribute.linkedObjective.teamName}
+															>
+																{' '}
+																{goalsAttribute.linkedObjective.teamName}
+															</span>
+														)}
+														{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
+													</Typography>
+												</Box>
+												<Box className='right-content'>
+													<span
+														className='virtualdeleteicon'
+														onClick={(e) => {
+															linkSelected(null);
+														}}
+													>
+														<VirtualDeleteIcon />
+													</span>
+												</Box>
 											</li>
 										</ul>
 									) : (

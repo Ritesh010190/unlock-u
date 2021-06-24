@@ -17,9 +17,7 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
-import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
-import PeopleCompactCard from '../AlignmentListing/PeopleCompactCard';
-import PeopleUltraCompactCard from '../AlignmentListing/PeopleUltraCompactCard';
+import PeopleCard from '../AlignmentListing/PeopleCard';
 
 let diagramInstance;
 let template;
@@ -30,7 +28,7 @@ export default class PeopleMap extends SampleBase {
 		template = this.diagramTemplate;
 		this.state = {
 			hSpace: 200,
-			vSpace: 130,
+			vSpace: 30,
 		};
 	}
 
@@ -62,42 +60,18 @@ export default class PeopleMap extends SampleBase {
 		}
 
 		if (data && data.data.actionLevel !== 0) {
-			if (this.props.tabFilter === 'peoplerelaxed') {
-				return (
-					<PeopleRelaxedCard
-						{...this.props}
-						data={data}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-					/>
-				);
-			} else if (this.props.tabFilter === 'peoplecompact') {
-				return (
-					<PeopleCompactCard
-						data={data}
-						{...this.props}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-					/>
-				);
-			} else {
-				return (
-					<PeopleUltraCompactCard
-						data={data}
-						{...this.props}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-					/>
-				);
-			}
+			return (
+				<PeopleCard
+					{...this.props}
+					data={data}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					setOpenDrawer={this.props.setOpenDrawer}
+					setModalProps={this.props.setModalProps}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
+				/>
+			);
 		}
 		return <PeopleRootNode {...this.props} data={data} />;
 	};
