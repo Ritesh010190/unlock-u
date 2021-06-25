@@ -1,11 +1,24 @@
-import React from 'react';
-import { Box, List, ListItem } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import OrganisationFilters from '../AlignmentMapFilter/organisationFilters';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter } = props;
+	const { setTabFilter, tabFilter, directReportResult } = props;
+	console.log(props);
+	const [getCount, setGetCount] = useState<any>(0);
+
+	useEffect(() => {
+		const filterData = directReportResult.filter((item: any) => item.progress === 1 || item.progress === 2);
+		console.log('filterData', filterData);
+		console.log('directReportResult', directReportResult);
+		if (filterData && filterData.length === 0) {
+			setGetCount(false);
+		}
+		setGetCount((filterData && filterData.length) || 0);
+	}, [directReportResult]);
 
 	return (
 		<Box className='tabs-secondary secondary-tab-direct-report' id='secondary-tab'>
@@ -42,6 +55,16 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 			<Box className='teams-filter team-filter-no-percentage'>
 				<OrganisationFilters {...props} />
 			</Box>
+			{getCount > 0 && (
+				<Box className='nudge-message-box'>
+					<Box className='nudge-bar'>
+						<Typography variant='body2'>
+							{getCount} items need your attention. Take the next few mins to update progress.
+						</Typography>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setGetCount(0)} />
+					</Box>
+				</Box>
+			)}
 		</Box>
 	);
 };
