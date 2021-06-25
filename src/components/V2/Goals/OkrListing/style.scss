@@ -3001,15 +3001,15 @@ span.text-name {
 
 	.assigned-link {
 		.left-content {
-			width: 85%;
-			display: inline-block;
+			width:85%;
+			float:left;
 			.objective-chips {
 				width: 100%;
 			}
 		}
 		.right-content {
-			width: 15%;
-			display: inline-block;
+			width:10%;
+			float:left;
 		}
 		.virtualdeleteicon {
 			float: unset;

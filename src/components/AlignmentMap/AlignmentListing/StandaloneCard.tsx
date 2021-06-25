@@ -7,7 +7,6 @@ import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
@@ -38,6 +37,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			}
 		}
 	};
+
 	return (
 		<React.Fragment>
 			<Box className='alignment-card orphan-card'>

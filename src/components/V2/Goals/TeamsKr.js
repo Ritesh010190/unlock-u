@@ -465,7 +465,7 @@ export default class TeamsOkr extends Component {
 														<SearchIcon />
 													</div>
 													<InputBase
-														placeholder={'Search Team(s) and Individual(s)'}
+														placeholder={this.props.t('searchTeamMember')}
 														className='search-area'
 														autoFocus={true}
 														onChange={(e) => this.handleInputThrottled(e.target.value)}

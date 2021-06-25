@@ -318,8 +318,14 @@
 		}
 	}
 	&.secondary-tab-direct-report {
+		align-items: center;
+		justify-content: space-between;
 		.alignment-map-filter {
 			margin-left: 0;
+		}
+		.secondary-tab-team-left {
+			@include flex;
+			align-items: center;
 		}
 	}
 	.secondary-filters {
@@ -762,7 +768,7 @@
 		}
 	}
 	.card-toggle {
-		margin-bottom: 1em;
+		margin-bottom: 1.0625em;
 		padding-left: 0.75em;
 	}
 	.teams-chips {

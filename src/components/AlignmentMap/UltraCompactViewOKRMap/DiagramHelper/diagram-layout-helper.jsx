@@ -28,7 +28,7 @@ export class DiagramLayoutHelper {
 			let nodes = diagramInstance.nodes.sort(function (n1, n2) {
 				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 			});
-			startY = nodes[0].offsetY + nodes[0].height / 2 + 10;
+			startY = nodes[0].offsetY + nodes[0].height / 2 + 15;
 		}
 	}
 
@@ -44,7 +44,7 @@ export class DiagramLayoutHelper {
 
 	RenderChildNodes(diagramInstance, parentnodes, startX, startY, maxheight, isparentarrangement) {
 		for (let i = 0; i < parentnodes.length; i++) {
-			let sX = isparentarrangement ? startX - parentnodes[i].width - 200 : startX + parentnodes[i].width + 200;
+			let sX = isparentarrangement ? startX - parentnodes[i].width - 120 : startX + parentnodes[i].width + 120;
 			startY = this.PositionNodes(
 				diagramInstance,
 				parentnodes[i],
@@ -54,7 +54,7 @@ export class DiagramLayoutHelper {
 				isparentarrangement
 			);
 			if (parentnodes.length - 1 > i) {
-				startY = startY + parentnodes[i].height + 30;
+				startY = startY + parentnodes[i].height + 15;
 			}
 		}
 		return startY;
