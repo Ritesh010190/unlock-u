@@ -51,6 +51,7 @@ export class DiagramSelectionHelper {
 	allKrHelperNodes = [];
 	reachedMyOkr = true;
 	helperNodeModel;
+	laterVisibleObj = [];
 	bindProps = DiagramJsonHelper.bindProps;
 	constructor() {
 		this.helperNodeModel = { width: 60, height: 20 }
@@ -167,13 +168,44 @@ export class DiagramSelectionHelper {
 		console.log(iconType + " clicked!");
 
 	}
-	ToggleExpand(expNode) {
+	ToggleExpand(expNode, type) {
 		if (expNode && expNode.data) {
 			var parentNodeId = expNode.id.substring(0, expNode.id.indexOf('_'));
 			var parentNode = this.diagramIns.nodes.find((n) => n.id === parentNodeId);
-			if (!parentNode) return;
+			if (!parentNode || !parentNode.outEdges || parentNode.outEdges.length == 0) return;
 			this.ToggleNodeVisibility(parentNode, true, !expNode.data.isExpanded);
 			expNode.data.isExpanded = !expNode.data.isExpanded;
+			this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper);
+
+			let ins = this;
+			if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
+				setTimeout(() => {
+					while (ins.laterVisibleObj.length > 0) {
+						ins.SetObjVisibility(ins.diagramIns, ins.laterVisibleObj.pop(), true);
+					}
+				}, 10);
+			}
+		}
+	}
+	SetObjVisibility(diagramIns, node, visibility) {
+		if (node.children && node.children.length > 0) {
+			for (let i = 0; i < node.children.length; i++) {
+				let cNode = diagramIns.nodes.find(n => n.id === node.children[i]);
+				if (cNode) {
+					cNode.data.visible = visibility;
+					this.SetObjVisibility(diagramIns, cNode, visibility);
+				}
+			}
+		}
+		let gpId = node.id + '_groupElement';
+		let gpEle = document.getElementById(gpId);
+		if (gpEle) {
+			gpEle.style.display = visibility ? '' : 'none';
+		}
+		let htmlId = node.id + '_html_element';
+		let htmlEle = document.getElementById(htmlId);
+		if (htmlEle) {
+			htmlEle.style.display = visibility ? '' : 'none';
 		}
 	}
 	GetContributorIconNode(nodeId) {
@@ -185,11 +217,41 @@ export class DiagramSelectionHelper {
 	ToggleNodeHelpers(node, toggleVisibility) {
 		let contributorNode = this.GetContributorIconNode(node.id);
 		if (contributorNode) {
-			contributorNode.visible = toggleVisibility
+			//contributorNode.visible = toggleVisibility;
+			this.SetNodeVisibility(contributorNode, toggleVisibility);
 		}
 		let sourceIcon = this.GetSourceIconNode(node.id);
 		if (sourceIcon) {
-			sourceIcon.visible = toggleVisibility
+			//sourceIcon.visible = toggleVisibility;
+			this.SetNodeVisibility(sourceIcon, toggleVisibility);
+		}
+	}
+	SetNodeVisibility(node, visibility) {
+		//node.visible = visibility;
+		if (node.data)
+			node.data.visible = visibility;
+		if (!visibility) {//only hide will work here
+			if (node.children && node.children.length > 0) {
+				for (let i = 0; i < node.children.length; i++) {
+					let cNode = this.diagramIns.nodes.find(n => n.id === node.children[i]);
+					if (cNode) {
+						this.SetNodeVisibility(cNode, visibility);
+					}
+				}
+			}
+			let gpId = node.id + '_groupElement';
+			let gpEle = document.getElementById(gpId);
+			if (gpEle) {
+				gpEle.style.display = visibility ? '' : 'none';
+			}
+			let htmlId = node.id + '_html_element';
+			let htmlEle = document.getElementById(htmlId);
+			if (htmlEle) {
+				htmlEle.style.display = visibility ? '' : 'none';
+			}
+		}
+		else {
+			this.laterVisibleObj.push(node);
 		}
 	}
 	ToggleNodeVisibility(node, isStartNode, toggleVisibility) {
@@ -198,20 +260,16 @@ export class DiagramSelectionHelper {
 			this.ToggleOutEdges(outedges[i], toggleVisibility);
 		}
 		if (!isStartNode) {
-			node.visible = toggleVisibility;
+			this.SetNodeVisibility(node, toggleVisibility);
 			this.ToggleNodeHelpers(node, toggleVisibility);
-			let gpId = node.id + '_groupElement';
-			let gpEle = document.getElementById(gpId);
-			if (gpEle) {
-				gpEle.style.display = toggleVisibility ? '' : 'none';
-			}
 		}
 	}
 	ToggleOutEdges(cId, toggleVisibility) {
 		let con = this.diagramIns.connectors.find((c) => c.id === cId);
 		let targetNode = this.diagramIns.nodes.find((n) => n.id === con.targetID);
 		this.ToggleNodeVisibility(targetNode, false, toggleVisibility);
-		con.visible = toggleVisibility;
+		//con.visible = toggleVisibility;
+		this.SetNodeVisibility(con, toggleVisibility);
 	}
 
 

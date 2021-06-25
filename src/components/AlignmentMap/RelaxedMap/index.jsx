@@ -283,7 +283,6 @@ export default class RelaxedMap extends SampleBase {
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									console.log("doBinding called");
 									nodeDefaults(nodeModel, diagram);
 								},
 							}}
@@ -401,7 +400,6 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 			n.style.strokeWidth = 1;
 			n.style.strokeColor = '#9CD3FF';
-			diagramOkrHelper.UpdateChildOffsets(n);
 		}
 		diagramInstance.connectors.forEach((c) => {
 			c.visible = true;
