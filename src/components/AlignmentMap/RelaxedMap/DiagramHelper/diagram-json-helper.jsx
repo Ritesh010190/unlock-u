@@ -21,6 +21,7 @@ export class DiagramJsonHelper {
 		for (let i = 0; i < this.jsonData.length; i++) {
 			let data = this.jsonData[i];
 			data["visible"] = true;
+			data["isExpanded"] = true;
 			if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
 					let result = data.okrViewKeyResults[j];
