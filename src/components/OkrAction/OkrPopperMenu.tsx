@@ -440,7 +440,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
-				props.fetchOkr();
 			}
 		}
 	};
@@ -463,55 +462,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setOpenAddContributorDrawer(false);
 				setKRAttrDateError(defaultKRDateError);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
-				props.fetchOkr();
 			}
 		}
-	};
-
-	const validateAddContributorForm = (formData: any) => {
-		if (formData.assignmentTypeId === Enums.TWO) {
-			if (!formData.objectiveName) {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			} else if (formData.objectiveName.trim() === '') {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			}
-		}
-		if (!formData.keyResult) {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		} else if (formData.keyResult.trim() === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
-		}
-		return true;
 	};
 
 	return (
@@ -705,6 +657,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<MenuItem
 													key={'become-a-contributor'}
 													onClick={(e) => {
+														setAnchorEl(null);
+														setOpenMenu(false);
 														handleBecomeAContributor(kr, okr);
 													}}
 												>
