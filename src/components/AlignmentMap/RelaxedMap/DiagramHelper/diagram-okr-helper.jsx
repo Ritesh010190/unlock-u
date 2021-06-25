@@ -12,7 +12,7 @@ export class DiagramOkrHelper {
 	port;
 	bindProps;
 	constructor() {
-		this.firstRowHeight = 165;
+		this.firstRowHeight = 178;
 		this.krHeight = 36;
 		this.margin = { left: 10, top: 10, right: 10, bottom: 10 };
 		this.krSpace = 5;
@@ -89,7 +89,7 @@ export class DiagramOkrHelper {
 	GetOkrHeight(node) {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
-			height += 14;
+			height += 2;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
@@ -119,7 +119,7 @@ export class DiagramOkrHelper {
 			id: "okrItem_" + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,
 			height: this.firstRowHeight,
-			width: nodeModel.width - margin.right,
+			width: nodeModel.width - margin.right * 2,
 			shape: {
 				type: 'HTML',
 			},

@@ -340,13 +340,13 @@ function nodeDefaults(obj, diagram) {
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
-			color: 'white'
+			color: 'white',
 		};
 		obj.shape = {
-			cornerRadius: 10,
+			cornerRadius: 6,
 			// type: 'HTML'
-		}
-		obj.width = 520;
+		};
+		obj.width = 500;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
