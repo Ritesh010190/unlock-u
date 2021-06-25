@@ -19,22 +19,22 @@ export class DiagramOkrHelper {
 		this.portY = 36;
 		this.iconInfo = {
 			width: 24, height: 24,
-			margin: { left: 0, top: 6, right: 10, bottom: 10 }
+			margin: { left: 6, top: 6, right: 15, bottom: 10 }
 		}
-		this.port = { width: 24, height: 24, y: 22 + this.iconInfo.margin.top }
+		this.port = { width: 24, height: 24, x: this.iconInfo.margin.left, y: 22 + this.iconInfo.margin.top }
 		this.bindProps = DiagramJsonHelper.bindProps;
 	}
 	getPortPoints(node, type) {
-		let okr = node.data;
+		let data = node.data;
 		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
 		if (type === "right") {
-			pts.x = 1;
-			if (okr && okr.isContributorExist) {
-				pts.x += ((this.port.width / 2 * 100) / node.width) / 100;
+			pts.x += 1;
+			if (data && data.isContributorExist && !data.isParentOkr) {
+				pts.x += (((this.port.x + this.port.width / 2) * 100) / node.width) / 100;
 			}
 		} else if (type == "left") {
-			if (okr && okr.isSourceExist) {
-				pts.x -= ((this.port.width / 2 * 100) / node.width) / 100;
+			if (data && data.isSourceExist) {
+				pts.x = -(pts.x + (((this.port.x + this.port.width / 2) * 100) / node.width) / 100);
 			}
 		}
 		return pts;
@@ -89,7 +89,7 @@ export class DiagramOkrHelper {
 	GetOkrHeight(node) {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
-			height = height + 20;
+			height += 14;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
@@ -115,7 +115,6 @@ export class DiagramOkrHelper {
 	CreateOkrTopItem(nodeModel, diagramIns) {
 		let margin = this.margin;
 		let data = nodeModel.data;
-		//nodeModel.children = [];
 		let okrTopItem = {
 			id: "okrItem_" + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,
@@ -125,40 +124,39 @@ export class DiagramOkrHelper {
 				type: 'HTML',
 			},
 			style: {
-				fill: 'green'
+				strokeColor: 'green'
 			},
-			// pivot: { x: 0, y: 0 },
 			margin: { left: margin.left, top: margin.top, right: 0, bottom: 0 },
-			excludeFromLayout: true,
-			// constraints: NodeConstraints.Default & ~NodeConstraints.Select
+			excludeFromLayout: true
 		}
 
 		this.AddChildren(nodeModel, okrTopItem, diagramIns);
-
-		let contributorIcon = {
-			id: nodeModel.id + '_contributorIcon',
-			height: this.iconInfo.width,
-			width: this.iconInfo.height,
-			data: { isContributorExist: true, okr: data, isExpanded: true },
-			style: {
-				fill: "orange"
-			},
-			shape: {
-				type: 'HTML'
-			},
-			//pivot: { x: 0, y: 0 },
-			//margin: { left: margin.left + nodeModel.width + this.iconInfo.width, top: margin.top + this.iconInfo.margin.top, right: 0, bottom: 0 },
-			excludeFromLayout: true
+		if (data.isContributorExist) {
+			let contributorIcon = {
+				id: nodeModel.id + '_contributorIcon',
+				height: this.iconInfo.width,
+				width: this.iconInfo.height,
+				data: { isContributorExist: data.isContributorExist, isParentOkr: data.isParentOkr },
+				style: {
+					strokeColor: "none",
+					fill: "none"
+				},
+				shape: {
+					type: 'HTML'
+				},
+				excludeFromLayout: true
+			}
+			diagramIns.add(contributorIcon);
 		}
-		diagramIns.add(contributorIcon);
 		if (data.isSourceExist) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { isSourceExist: true, okr: data },
+				data: { isSourceExist: true, isParentOkr: data.isParentOkr },
 				style: {
-					strokeColor: "blue"
+					strokeColor: "none",
+					fill: "none"
 				},
 				shape: {
 					type: 'HTML'
@@ -169,11 +167,6 @@ export class DiagramOkrHelper {
 		}
 	}
 	AddChildren(parentNode, child, diagramIns) {
-		//diagramIns.add(child);
-		// if (!parentNode.children) {
-		// 	parentNode.children = [];
-		// }
-		// parentNode.children.push(child.id);
 		diagramIns.addChild(parentNode, child);
 	}
 	getTextWidth(text, font) {
@@ -194,9 +187,8 @@ export class DiagramOkrHelper {
 				let kr = okrData.okrViewKeyResults[i];
 				let krId = kr[DiagramJsonHelper.bindProps.krId];
 				let krWidth = nodeModel.width - 10;
-				okrData["krItemId"] = krId; //for template
+				okrData["krItemId"] = krId; //for kr result card template
 				okrData["diagramParentNodeId"] = nodeModel.id;
-				// okrData["kr"] = kr;
 				let krItem = {
 					id: "krResItem_" + krId,
 					data: okrData,
@@ -208,10 +200,8 @@ export class DiagramOkrHelper {
 					style: {
 						fill: 'pink'
 					},
-					// pivot: { x: 0, y: 0 },
 					margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
-					excludeFromLayout: true,
-					// constraints: NodeConstraints.Default & ~NodeConstraints.Select
+					excludeFromLayout: true
 				}
 				this.AddChildren(nodeModel, krItem, diagramIns);
 				startY += krItem.height + this.krSpace;
@@ -221,33 +211,14 @@ export class DiagramOkrHelper {
 	UpdateChildOffsets(node) {
 		if (this.diagramIns) {
 			let margin = this.margin;
-			// 	let okrFirstRow = this.diagramIns.nodes.find((n) => n.id === node.id + '_okrFirstRow');
-			// 	let okrData = node.data;
-			// 	if (okrFirstRow) {
-			// 		okrFirstRow.offsetX = node.offsetX + margin.left;
-			// 		okrFirstRow.offsetY = node.offsetY + margin.top;
-			// 	}
-			// 	if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			// 		let startX = node.offsetX + margin.left;
-			// 		let startY = node.offsetY + margin.top + 190;
-			// 		for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-			// 			let krId = okrData.okrViewKeyResults[i][this.bindProps.krId];
-			// 			let okrKrItemRow = this.diagramIns.nodes.find((n) => n.id === 'okrKrItem_' + krId);
-			// 			if (okrKrItemRow) {
-			// 				okrKrItemRow.offsetX = startX;
-			// 				okrKrItemRow.offsetY = startY;
-			// 				startY += okrKrItemRow.height + this.krSpace;
-			// 			}
-			// 		}
-			// 	}
 			let contributorIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_contributorIcon');
 			if (contributorIcon) {
-				contributorIcon.offsetX = node.offsetX + node.width / 2;
+				contributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
 				contributorIcon.offsetY = node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			}
 			let sourceIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_sourceIcon');
 			if (sourceIcon) {
-				sourceIcon.offsetX = node.offsetX - node.width / 2;
+				sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
 				sourceIcon.offsetY = node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			}
 		}
