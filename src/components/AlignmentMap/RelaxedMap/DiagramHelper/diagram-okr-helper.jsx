@@ -25,15 +25,15 @@ export class DiagramOkrHelper {
 		this.bindProps = DiagramJsonHelper.bindProps;
 	}
 	getPortPoints(node, type) {
-		let okr = node.data;
+		let data = node.data;
 		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
 		if (type === "right") {
 			pts.x += 1;
-			if (okr && okr.isContributorExist) {
+			if (data && data.isContributorExist && !data.isParentOkr) {
 				pts.x += (((this.port.x + this.port.width / 2) * 100) / node.width) / 100;
 			}
 		} else if (type == "left") {
-			if (okr && okr.isSourceExist) {
+			if (data && data.isSourceExist) {
 				pts.x = -(pts.x + (((this.port.x + this.port.width / 2) * 100) / node.width) / 100);
 			}
 		}
@@ -131,28 +131,29 @@ export class DiagramOkrHelper {
 		}
 
 		this.AddChildren(nodeModel, okrTopItem, diagramIns);
-
-		let contributorIcon = {
-			id: nodeModel.id + '_contributorIcon',
-			height: this.iconInfo.width,
-			width: this.iconInfo.height,
-			data: { isContributorExist: true, okr: data, isExpanded: true },
-			style: {
-				strokeColor: "none",
-				fill: "none"
-			},
-			shape: {
-				type: 'HTML'
-			},
-			excludeFromLayout: true
+		if (data.isContributorExist) {
+			let contributorIcon = {
+				id: nodeModel.id + '_contributorIcon',
+				height: this.iconInfo.width,
+				width: this.iconInfo.height,
+				data: { isContributorExist: data.isContributorExist, isParentOkr: data.isParentOkr },
+				style: {
+					strokeColor: "none",
+					fill: "none"
+				},
+				shape: {
+					type: 'HTML'
+				},
+				excludeFromLayout: true
+			}
+			diagramIns.add(contributorIcon);
 		}
-		diagramIns.add(contributorIcon);
 		if (data.isSourceExist) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { isSourceExist: true, okr: data },
+				data: { isSourceExist: true, isParentOkr: data.isParentOkr },
 				style: {
 					strokeColor: "none",
 					fill: "none"

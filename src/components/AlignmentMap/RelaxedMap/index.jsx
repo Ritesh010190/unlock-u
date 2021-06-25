@@ -94,25 +94,10 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// }
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={node}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-					/>
-				);
-			}
-			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist) {
+			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (<IconButton className='connect-icon connect-icon-first'>
 					<IndividualSmallIcon />
-				</IconButton>)
+				</IconButton>);
 			}
 			if (node.id.indexOf("sourceIcon") >= 0 && node.data.isSourceExist) {
 				return (<IconButton className='connect-icon connect-icon-arrow'>
@@ -184,6 +169,21 @@ export default class RelaxedMap extends SampleBase {
 					// isTabChanged={isTabChanged}
 					// setIsTabChanged={setIsTabChanged}
 					// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+			if (node.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
 					/>
 				);
 			}
@@ -333,7 +333,7 @@ export default class RelaxedMap extends SampleBase {
 }
 
 //sets default value for Node.
-function nodeDefaults(obj, diagram) {	
+function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(obj) && !obj.excludeFromLayout) {
 		//obj.visible = false;
