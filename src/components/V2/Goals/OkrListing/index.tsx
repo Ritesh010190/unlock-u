@@ -1693,7 +1693,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
-			{addContributorOpen ? (
+			{addContributorOpen && (
 				<SearchUserPopover
 					{...props}
 					addContributorAnchorEl={addContributorAnchorEl}
@@ -1704,10 +1704,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
 				/>
-			) : (
-				<></>
 			)}
-			{openAddContributorDrawer ? (
+
+			{openAddContributorDrawer && (
 				<OKRDrawer
 					drawerClassName={'okr-right-panel add-contributor-panel'}
 					open={openAddContributorDrawer}
@@ -1780,8 +1779,6 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 					</Fragment>
 				</OKRDrawer>
-			) : (
-				<></>
 			)}
 			{!currentUser &&
 				props.listOkrResult &&
