@@ -162,7 +162,7 @@ export default class CompactViewOKRMap extends SampleBase {
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
 				return (
-				 <CompactObjectveCard
+					<CompactObjectveCard
 						{...this.props}
 						data={node}
 						userDetail={this.props.userDetail}
@@ -187,7 +187,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
-				/>
+					/>
 				);
 			}
 		}
