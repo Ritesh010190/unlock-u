@@ -11,6 +11,7 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
+	ConnectorConstraints,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -287,7 +288,6 @@ export default class RelaxedMap extends SampleBase {
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									console.log('doBinding called');
 									nodeDefaults(nodeModel, diagram);
 								},
 							}}
@@ -358,6 +358,7 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
@@ -405,7 +406,6 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 			n.style.strokeWidth = 1;
 			n.style.strokeColor = '#9CD3FF';
-			diagramOkrHelper.UpdateChildOffsets(n);
 		}
 		diagramInstance.connectors.forEach((c) => {
 			c.visible = true;

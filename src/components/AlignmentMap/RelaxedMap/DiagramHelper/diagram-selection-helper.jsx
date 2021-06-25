@@ -51,6 +51,7 @@ export class DiagramSelectionHelper {
 	allKrHelperNodes = [];
 	reachedMyOkr = true;
 	helperNodeModel;
+	laterVisibleObj = [];
 	bindProps = DiagramJsonHelper.bindProps;
 	constructor() {
 		this.helperNodeModel = { width: 60, height: 20 };
@@ -156,22 +157,60 @@ export class DiagramSelectionHelper {
 		}
 	}
 	OnOkrIconClick(node, iconType) {
-		switch (iconType) {
-			case 'source':
-				break;
-			case 'contributor':
-				this.ToggleExpand(node);
-				break;
-		}
-		console.log(iconType + ' clicked!');
+		this.ToggleExpand(node, iconType);
+		console.log(iconType + " clicked!");
+
 	}
-	ToggleExpand(expNode) {
-		if (expNode && expNode.data) {
-			var parentNodeId = expNode.id.substring(0, expNode.id.indexOf('_'));
-			var parentNode = this.diagramIns.nodes.find((n) => n.id === parentNodeId);
-			if (!parentNode) return;
-			this.ToggleNodeVisibility(parentNode, true, !expNode.data.isExpanded);
-			expNode.data.isExpanded = !expNode.data.isExpanded;
+	RefreshLayout() {
+		this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper);
+		let ins = this;
+		if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
+			setTimeout(() => {
+				while (ins.laterVisibleObj.length > 0) {
+					ins.SetObjVisibility(ins.diagramIns, ins.laterVisibleObj.pop(), true);
+				}
+			}, 20);
+		}
+	}
+	ToggleExpand(iconNode, type) {
+		if (iconNode && iconNode.data) {
+			var actualNodeId = iconNode.id.substring(0, iconNode.id.indexOf('_'));
+			var actualNode = this.diagramIns.nodes.find((n) => n.id === actualNodeId);
+
+			if (!actualNode || !actualNode.data) return;
+			if (type === "contributor" && !actualNode.data.isParentOkr && actualNode.outEdges && actualNode.outEdges.length > 0) {
+				this.ToggleNodeVisibility(actualNode, true, !actualNode.data.isExpanded, false);
+				actualNode.data.isExpanded = !actualNode.data.isExpanded;
+				this.RefreshLayout();
+				return;
+			}
+			if (type === "source" && (actualNode.data.isParentOkr || actualNode.data.isMyOkr) && actualNode.inEdges && actualNode.inEdges.length > 0) {
+				this.ToggleNodeVisibility(actualNode, true, !actualNode.data.isExpanded, true);
+				actualNode.data.isExpanded = !actualNode.data.isExpanded;
+				this.RefreshLayout();
+				return;
+			}
+		}
+	}
+	SetObjVisibility(diagramIns, node, visibility) {
+		if (node.children && node.children.length > 0) {
+			for (let i = 0; i < node.children.length; i++) {
+				let cNode = diagramIns.nodes.find(n => n.id === node.children[i]);
+				if (cNode) {
+					cNode.data.visible = visibility;
+					this.SetObjVisibility(diagramIns, cNode, visibility);
+				}
+			}
+		}
+		let gpId = node.id + '_groupElement';
+		let gpEle = document.getElementById(gpId);
+		if (gpEle) {
+			gpEle.style.display = visibility ? '' : 'none';
+		}
+		let htmlId = node.id + '_html_element';
+		let htmlEle = document.getElementById(htmlId);
+		if (htmlEle) {
+			htmlEle.style.display = visibility ? '' : 'none';
 		}
 	}
 	GetContributorIconNode(nodeId) {
@@ -183,33 +222,67 @@ export class DiagramSelectionHelper {
 	ToggleNodeHelpers(node, toggleVisibility) {
 		let contributorNode = this.GetContributorIconNode(node.id);
 		if (contributorNode) {
-			contributorNode.visible = toggleVisibility;
+			//contributorNode.visible = toggleVisibility;
+			this.SetNodeVisibility(contributorNode, toggleVisibility);
 		}
 		let sourceIcon = this.GetSourceIconNode(node.id);
 		if (sourceIcon) {
-			sourceIcon.visible = toggleVisibility;
+			//sourceIcon.visible = toggleVisibility;
+			this.SetNodeVisibility(sourceIcon, toggleVisibility);
 		}
 	}
-	ToggleNodeVisibility(node, isStartNode, toggleVisibility) {
-		let outedges = node.outEdges;
-		for (let i = 0; outedges && i < outedges.length; i++) {
-			this.ToggleOutEdges(outedges[i], toggleVisibility);
-		}
-		if (!isStartNode) {
-			node.visible = toggleVisibility;
-			this.ToggleNodeHelpers(node, toggleVisibility);
+	SetNodeVisibility(node, visibility) {
+		//node.visible = visibility;
+		if (node.data)
+			node.data.visible = visibility;
+		if (!visibility) {//only hide will work here
+			if (node.children && node.children.length > 0) {
+				for (let i = 0; i < node.children.length; i++) {
+					let cNode = this.diagramIns.nodes.find(n => n.id === node.children[i]);
+					if (cNode) {
+						this.SetNodeVisibility(cNode, visibility);
+					}
+				}
+			}
 			let gpId = node.id + '_groupElement';
 			let gpEle = document.getElementById(gpId);
 			if (gpEle) {
-				gpEle.style.display = toggleVisibility ? '' : 'none';
+				gpEle.style.display = visibility ? '' : 'none';
+			}
+			let htmlId = node.id + '_html_element';
+			let htmlEle = document.getElementById(htmlId);
+			if (htmlEle) {
+				htmlEle.style.display = visibility ? '' : 'none';
 			}
 		}
+		else {
+			this.laterVisibleObj.push(node);
+		}
 	}
-	ToggleOutEdges(cId, toggleVisibility) {
+	ToggleNodeVisibility(node, isStartNode, toggleVisibility, isParent) {
+		let skipEdges = false;
+		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
+			skipEdges = true;
+		}
+		if (!skipEdges) {
+			let edgePropName = isParent ? "inEdges" : "outEdges";
+			let edges = node[edgePropName];
+			for (let i = 0; edges && i < edges.length; i++) {
+				this.ToggleEdges(edges[i], toggleVisibility, isParent);
+			}
+		}
+		if (!isStartNode) {
+			this.SetNodeVisibility(node, toggleVisibility);
+			this.ToggleNodeHelpers(node, toggleVisibility);
+		}
+	}
+	ToggleEdges(cId, toggleVisibility, isParent) {
+		let edgeNodePropName = isParent ? "sourceID" : "targetID";
 		let con = this.diagramIns.connectors.find((c) => c.id === cId);
-		let targetNode = this.diagramIns.nodes.find((n) => n.id === con.targetID);
-		this.ToggleNodeVisibility(targetNode, false, toggleVisibility);
-		con.visible = toggleVisibility;
+		let connectedNode = this.diagramIns.nodes.find((n) => n.id === con[edgeNodePropName]);
+		this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent);
+		//con.visible = toggleVisibility;
+		this.SetNodeVisibility(con, toggleVisibility);
 	}
 
 	GetRootKrNode(krItemNode) {
@@ -256,11 +329,12 @@ export class DiagramSelectionHelper {
 		return link;
 	}
 	CanHighlight(krNode) {
-		// if (krNode.data && krNode.data.parentNode) {
-		// 	return this.diagramIns.getNodeObject(krNode.data.parentNode.id).visible;
-		// }
-		// return false;
-		return true;
+		if (krNode.data && krNode.data.diagramParentNodeId) {
+			let parentNodeId = krNode.data.diagramParentNodeId;
+			let parentNode = this.GetNode(parentNodeId);
+			return parentNode.data.visible;
+		}
+		return false;
 	}
 	SetNodeProperty(node, name, value) {
 		let curNode = this.diagramIns.nodes.find((n) => n.id == node.id);
