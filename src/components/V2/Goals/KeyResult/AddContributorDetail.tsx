@@ -61,21 +61,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (type === 3) {
 			fetchOkrForCurrentUser();
-			// if (okr.objectiveId > 0) {
-			// 	Promise.allSettled([props.getOkrDetail(okr.objectiveId), props.getKrDetail(kr.krId)]).then((response: any) => {
-			// 		if (response) {
-			// 			let getOKRDetail =
-			// 				Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
-			// 			let getKRDetail =
-			// 				Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-			// 			if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-			// 				if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
-			// 				} else {
-			// 				}
-			// 			}
-			// 		}
-			// 	});
-			// }
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);

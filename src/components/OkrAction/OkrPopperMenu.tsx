@@ -284,7 +284,26 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
-	const handleBecomeAContributor = async (event: any, krDetails: any, okrDetails: any) => {
+
+	const handleBecomeAContributor = (kr: any, okr: any) => {
+		if (okr.objectiveId > 0) {
+			Promise.allSettled([props.getOkrDetail(okr.objectiveId), props.getKrDetail(kr.krId)]).then((response: any) => {
+				if (response) {
+					let getOKRDetail =
+						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+					let getKRDetail =
+						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+						} else {
+							_handleBecomeAContributor(getKRDetail.data.entity, getOKRDetail.data.entity);
+						}
+					}
+				}
+			});
+		}
+	};
+	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 
 		const { objectiveName } = okrDetails;
@@ -682,19 +701,19 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
-											// goalType === 'kr' && (
-											// 	<MenuItem
-											// 		key={'become-a-contributor'}
-											// 		onClick={(e) => {
-											// 			handleBecomeAContributor(e, kr, okr);
-											// 		}}
-											// 	>
-											// 		<ListItemIcon>
-											// 			<RequestOneOnOneIcon />
-											// 		</ListItemIcon>
-											// 		<ListItemText primary={t('becomeAContributor')} />
-											// 	</MenuItem>
-											// ),
+											goalType === 'kr' && (
+												<MenuItem
+													key={'become-a-contributor'}
+													onClick={(e) => {
+														handleBecomeAContributor(kr, okr);
+													}}
+												>
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('becomeAContributor')} />
+												</MenuItem>
+											),
 										]}
 
 									{alignmentMap &&
