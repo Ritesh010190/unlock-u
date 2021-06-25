@@ -647,5 +647,7 @@
 	"noobjectivefound": "OOps... No record found!",
 	"teamNoDataMsg1":"You have not aligned with the team yet.",
 	"teamNoDataMsg2": "Contact support team.",
-	"askFeedBackTeams": "It would be really appreciated if you could share your constructive feedback on this Team. Thank you in advance!"
+	"askFeedBackTeams": "It would be really appreciated if you could share your constructive feedback on this Team. Thank you in advance!",
+	"alreadyAlignedToTeam": "You are already aligned with this team",
+	"notAlignedToTeam": "No Team OKR(s) aligned with this team"
 }
