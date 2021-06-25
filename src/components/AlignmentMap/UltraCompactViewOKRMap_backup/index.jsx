@@ -1,0 +1,273 @@
+import * as React from 'react';
+import {
+	LayoutAnimation,
+	DataBinding,
+	DiagramComponent,
+	SnapConstraints,
+	Inject,
+	DiagramTools,
+	ComplexHierarchicalTree,
+	ChildArrangement,
+	LineDistribution,
+	ConnectionPointOrigin,
+} from '@syncfusion/ej2-react-diagrams';
+import { Box, Typography } from '@material-ui/core';
+import { SampleBase } from './sample-base';
+import { DataManager } from '@syncfusion/ej2-data';
+import { MenuComponent } from '@syncfusion/ej2-react-navigations';
+import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
+import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
+
+let diagramInstance;
+let template;
+export default class UltraCompactViewOKRMap extends SampleBase {
+	constructor(props) {
+		super(props);
+		this.state = {
+			dHeight: '200px',
+		};
+		template = this.diagramTemplate;
+	}
+	onItemClick(args) {
+		switch (args.item.text) {
+			case 'Zoom In':
+				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
+				diagramInstance.zoomTo(zoomin);
+				break;
+			case 'Zoom Out':
+				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
+				diagramInstance.zoomTo(zoomout);
+				break;
+			case 'Reset':
+				diagramInstance.reset();
+				diagramInstance.fitToPage();
+				break;
+			default:
+				break;
+		}
+	}
+
+	rendereComplete() {
+		if (diagramInstance) {
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			window.scrollTo({
+				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 100,
+				behavior: 'smooth',
+			});
+		}
+	}
+
+	diagramTemplate = (data) => {
+		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
+		if (cardobject.length > 0) {
+			cardobject.forEach(function (value, index) {
+				value.style.zIndex = cardobject.length - index;
+			});
+		}
+		if (data.data && data.data.objectiveType === 2) {
+			return (
+				<UltraCompactStandaloneCard
+					{...this.props}
+					data={data}
+					userDetail={this.props.userDetail}
+					handleDeleteOkr={this.props.handleDeleteOkr}
+					updateProgress={this.props.updateProgress}
+					showEditLoader={this.props.showEditLoader}
+				/>
+			);
+		}
+		return (
+			<UltraCompactObjectiveCard
+				data={data}
+				{...this.props}
+				userDetail={this.props.userDetail}
+				handleDeleteOkr={this.props.handleDeleteOkr}
+				updateProgress={this.props.updateProgress}
+				showEditLoader={this.props.showEditLoader}
+			/>
+		);
+	};
+
+	render() {
+		const { alignResult } = this.props;
+		//const { t } = useTranslation();
+		let alignmentData = [];
+		if (alignResult.length <= 0) {
+			return (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography>Loading...</Typography>
+					</Box>
+				</Box>
+			);
+		} else {
+			alignmentData =
+				alignResult &&
+				alignResult.length > 0 &&
+				alignResult.map((item, i) => {
+					//item.index = i + 1;
+					if (item.parent.length === 0) {
+						item.parent = '';
+					}
+					return item;
+				});
+		}
+
+		return (
+			<Box className='diagram-control-pane'>
+				<MenuComponent items={this.menuItems} />
+				<Box className='control-panel'>
+					<Box className='control-section'>
+						<Box className='content-wrapper'>
+							<ToolbarComponent
+								id='toolbar_diagram'
+								clicked={this.onItemClick}
+								items={[
+									{
+										type: 'Button',
+										text: 'Zoom In',
+									},
+									{
+										type: 'Button',
+										text: 'Zoom Out',
+									},
+									{
+										type: 'Button',
+										text: 'Reset',
+									},
+								]}
+							/>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='control-section'>
+					<Box className='content-wrapper'>
+						<DiagramComponent
+							id='diagram'
+							ref={(diagram) => (diagramInstance = diagram)}
+							width={'100%'}
+							height={'700px'}
+							snapSettings={{ constraints: SnapConstraints.None }}
+							nodeTemplate={template}
+							dataSourceSettings={{
+								id: 'objectiveUniqueId',
+								parentId: 'parent',
+								//dataSource: new DataManager(localBindData),
+								dataSource: new DataManager(alignmentData),
+								doBinding: (nodeModel, data, diagram) => {
+									nodeModel.nodeTemplate = template.bind(data);
+									nodeModel.template = template;
+									nodeModel.style = { boder: '1px solid #000000' };
+									nodeModel.shape = {
+										type: 'HTML',
+									};
+								},
+							}}
+							//Disables all interactions except zoom/pan
+							tool={DiagramTools.ZoomPan}
+							//Configures automatic layout
+							layout={{
+								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+								enableAnimation: true,
+								type: 'ComplexHierarchicalTree',
+								// type: 'HierarchicalTree',
+								orientation: 'LeftToRight',
+								// orientation: 'TopToBottom',
+								horizontalSpacing: 100,
+								verticalSpacing: 15,
+								arrangement: ChildArrangement.Linear,
+								// arrangement: ChildArrangement.NonLinear,
+								// getLayoutInfo: (node, options) => {
+								// 	/* tslint:disable:no-string-literal */
+								// 	if (node.data['TextToShow'] === 'General Manager') {
+								// 		options.assistants.push(options.children[0]);
+								// 		options.children.splice(0, 1);
+								// 	}
+								// 	if (!options.hasSubTree) {
+								// 		options.type = 'Right';
+								// 	}
+								// },
+							}}
+							//Defines the default node and connector properties
+							getNodeDefaults={(obj, diagram) => {
+								/* tslint:disable:no-string-literal */
+								return nodeDefaults(obj, diagram);
+							}}
+							getConnectorDefaults={(connector, diagram) => {
+								return connectorDefaults(connector, diagram);
+							}}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
+						>
+							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+						</DiagramComponent>
+					</Box>
+				</Box>
+			</Box>
+		);
+	}
+}
+
+//sets default value for Node.
+function nodeDefaults(obj, diagram) {
+	//obj.backgroundColor = obj.data.color;
+	obj.style = {
+		fill: 'none',
+		strokeColor: 'none',
+		color: 'white',
+		borderCorner: '30',
+	};
+	obj.expandIcon = {
+		height: 24,
+		width: 24,
+		shape: '',
+		fill: 'white',
+		fillOpacity: 0.1,
+		offset: { x: 0.5, y: 1.012 },
+		borderColor: '#39a3fa',
+	};
+	obj.expandIcon.verticalAlignment = 'Center';
+	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+	obj.collapseIcon.offset = { x: 0.5, y: 1.012 };
+	obj.collapseIcon.verticalAlignment = 'Center';
+	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+	obj.collapseIcon.height = 24;
+	obj.collapseIcon.width = 24;
+	obj.collapseIcon.shape = '';
+	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
+	obj.collapseIcon.fill = 'white';
+	obj.collapseIcon.borderColor = '#39a3fa';
+	obj.width = 300;
+	obj.height = 41;
+	obj.offsetX = 300;
+	obj.offsetY = obj.data.index * 100;
+	// if (obj.data && obj.data.objectiveType === 1) {
+	// 	obj.offsetY = obj.data.index * 120;
+	// } else {
+	// 	obj.offsetY = obj.data.index * 250;
+	// }
+	obj.pivot = { x: 1, y: 1 };
+	obj.click = () => {};
+	obj.isExpanded = true;
+	return obj;
+}
+//sets default value for Connector.
+function connectorDefaults(connector, diagram) {
+	connector.targetDecorator.shape = 'Arrow';
+	connector.type = 'Orthogonal'; // "Bezier";
+	// connector.type = "Bezier";
+	connector.cornerRadius = 100;
+	connector.targetDecorator.height = 10;
+	connector.targetDecorator.width = 10;
+	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
+	connector.targetDecorator.style = {
+		fill: '#5B708B',
+		strokeColor: '#5B708B',
+	};
+
+	return connector;
+}

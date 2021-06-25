@@ -897,7 +897,7 @@
 	padding: 0.4375em 0.5625em;
 	min-height: 40px;
 	.objective-section {
-		padding: 0px;
+		padding: 0;
 	}
 	.cardHeader {
 		padding: 0;
@@ -1399,12 +1399,27 @@
 		&:hover {
 			box-shadow: none;
 		}
-		.objective-section {
-			min-height: 161px;
+		&.relaxed-card {
+			.objective-section {
+				min-height: 161px;
+			}
 		}
 		&.orphan-card {
 			.objective-section {
 				min-height: 171px;
+			}
+		}
+		&.ultra-compact-view {
+			min-width: 18.1875em;
+			min-height: 32px;
+			.objective-section {
+				padding: 3px 6px;
+				min-height: 29px;
+			}
+			&.ultra-view-orphan {
+				.objective-section {
+					padding: 0.125em;
+				}
 			}
 		}
 	}
