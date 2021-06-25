@@ -6,7 +6,7 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { getUserName } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
-import { HOME, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 
@@ -54,7 +54,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
-					// onClick={(e) => handleCardClick(e, directData.employeeId)}
+					onClick={(e) => {
+						if (props.panelUsed !== ALIGNMENTMAPS) {
+							handleCardClick(e, directData.employeeId);
+						}
+					}}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
 							? 'okr-tabpanel-compact-card'
