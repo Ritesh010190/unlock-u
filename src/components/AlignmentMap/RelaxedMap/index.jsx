@@ -358,7 +358,7 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
-	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";

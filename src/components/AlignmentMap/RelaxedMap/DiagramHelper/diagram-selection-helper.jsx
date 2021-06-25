@@ -158,8 +158,7 @@ export class DiagramSelectionHelper {
 	}
 	OnOkrIconClick(node, iconType) {
 		this.ToggleExpand(node, iconType);
-		console.log(iconType + " clicked!");
-
+		console.log(iconType + ' clicked!');
 	}
 	RefreshLayout() {
 		this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper);
@@ -178,13 +177,23 @@ export class DiagramSelectionHelper {
 			var actualNode = this.diagramIns.nodes.find((n) => n.id === actualNodeId);
 
 			if (!actualNode || !actualNode.data) return;
-			if (type === "contributor" && !actualNode.data.isParentOkr && actualNode.outEdges && actualNode.outEdges.length > 0) {
+			if (
+				type === 'contributor' &&
+				!actualNode.data.isParentOkr &&
+				actualNode.outEdges &&
+				actualNode.outEdges.length > 0
+			) {
 				this.ToggleNodeVisibility(actualNode, true, !actualNode.data.isExpanded, false);
 				actualNode.data.isExpanded = !actualNode.data.isExpanded;
 				this.RefreshLayout();
 				return;
 			}
-			if (type === "source" && (actualNode.data.isParentOkr || actualNode.data.isMyOkr) && actualNode.inEdges && actualNode.inEdges.length > 0) {
+			if (
+				type === 'source' &&
+				(actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
+				actualNode.inEdges &&
+				actualNode.inEdges.length > 0
+			) {
 				this.ToggleNodeVisibility(actualNode, true, !actualNode.data.isExpanded, true);
 				actualNode.data.isExpanded = !actualNode.data.isExpanded;
 				this.RefreshLayout();
@@ -195,7 +204,7 @@ export class DiagramSelectionHelper {
 	SetObjVisibility(diagramIns, node, visibility) {
 		if (node.children && node.children.length > 0) {
 			for (let i = 0; i < node.children.length; i++) {
-				let cNode = diagramIns.nodes.find(n => n.id === node.children[i]);
+				let cNode = diagramIns.nodes.find((n) => n.id === node.children[i]);
 				if (cNode) {
 					cNode.data.visible = visibility;
 					this.SetObjVisibility(diagramIns, cNode, visibility);
@@ -233,12 +242,12 @@ export class DiagramSelectionHelper {
 	}
 	SetNodeVisibility(node, visibility) {
 		//node.visible = visibility;
-		if (node.data)
-			node.data.visible = visibility;
-		if (!visibility) {//only hide will work here
+		if (node.data) node.data.visible = visibility;
+		if (!visibility) {
+			//only hide will work here
 			if (node.children && node.children.length > 0) {
 				for (let i = 0; i < node.children.length; i++) {
-					let cNode = this.diagramIns.nodes.find(n => n.id === node.children[i]);
+					let cNode = this.diagramIns.nodes.find((n) => n.id === node.children[i]);
 					if (cNode) {
 						this.SetNodeVisibility(cNode, visibility);
 					}
@@ -254,8 +263,7 @@ export class DiagramSelectionHelper {
 			if (htmlEle) {
 				htmlEle.style.display = visibility ? '' : 'none';
 			}
-		}
-		else {
+		} else {
 			this.laterVisibleObj.push(node);
 		}
 	}
@@ -265,7 +273,7 @@ export class DiagramSelectionHelper {
 			skipEdges = true;
 		}
 		if (!skipEdges) {
-			let edgePropName = isParent ? "inEdges" : "outEdges";
+			let edgePropName = isParent ? 'inEdges' : 'outEdges';
 			let edges = node[edgePropName];
 			for (let i = 0; edges && i < edges.length; i++) {
 				this.ToggleEdges(edges[i], toggleVisibility, isParent);
@@ -277,7 +285,7 @@ export class DiagramSelectionHelper {
 		}
 	}
 	ToggleEdges(cId, toggleVisibility, isParent) {
-		let edgeNodePropName = isParent ? "sourceID" : "targetID";
+		let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
 		let con = this.diagramIns.connectors.find((c) => c.id === cId);
 		let connectedNode = this.diagramIns.nodes.find((n) => n.id === con[edgeNodePropName]);
 		this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent);
