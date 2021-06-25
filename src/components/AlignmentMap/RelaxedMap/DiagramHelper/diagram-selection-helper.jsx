@@ -317,11 +317,12 @@ export class DiagramSelectionHelper {
 		return link;
 	}
 	CanHighlight(krNode) {
-		// if (krNode.data && krNode.data.parentNode) {
-		// 	return this.diagramIns.getNodeObject(krNode.data.parentNode.id).visible;
-		// }
-		// return false;
-		return true;
+		if (krNode.data && krNode.data.diagramParentNodeId) {
+			let parentNodeId = krNode.data.diagramParentNodeId;
+			let parentNode = this.GetNode(parentNodeId);
+			return parentNode.data.visible;
+		}
+		return false;
 	}
 	SetNodeProperty(node, name, value) {
 		let curNode = this.diagramIns.nodes.find(n => n.id == node.id);
