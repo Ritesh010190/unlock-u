@@ -12,7 +12,7 @@ export class DiagramOkrHelper {
 	port;
 	bindProps;
 	constructor() {
-		this.firstRowHeight = 165;
+		this.firstRowHeight = 180;
 		this.krHeight = 36;
 		this.margin = { left: 10, top: 10, right: 10, bottom: 10 };
 		this.krSpace = 5;
@@ -24,20 +24,8 @@ export class DiagramOkrHelper {
 		this.port = { width: 24, height: 24, x: this.iconInfo.margin.left, y: 22 + this.iconInfo.margin.top }
 		this.bindProps = DiagramJsonHelper.bindProps;
 	}
-	getPortPoints(node, type) {
-		let data = node.data;
-		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
-		if (type === "right") {
-			pts.x += 1;
-			if (data && data.isContributorExist && !data.isParentOkr) {
-				pts.x += (((this.port.x + this.port.width / 2) * 100) / node.width) / 100;
-			}
-		} else if (type == "left") {
-			if (data && data.isSourceExist) {
-				pts.x = -(pts.x + (((this.port.x + this.port.width / 2) * 100) / node.width) / 100);
-			}
-		}
-		return pts;
+	SetHelpers(diagramInstance) {
+		this.diagramIns = diagramInstance;
 	}
 	//#region - Parent Connector Port Creation
 	getLeftPort(node) {
@@ -78,12 +66,22 @@ export class DiagramOkrHelper {
 		};
 		return rightMidPort;
 	}
+	getPortPoints(node, type) {
+		let data = node.data;
+		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
+		if (type === "right") {
+			pts.x += 1;
+			if (data && data.isContributorExist && !data.isParentOkr) {
+				pts.x += (((this.port.x + this.port.width / 2) * 100) / node.width) / 100;
+			}
+		} else if (type == "left") {
+			if (data && data.isSourceExist) {
+				pts.x = -(pts.x + (((this.port.x + this.port.width / 2) * 100) / node.width) / 100);
+			}
+		}
+		return pts;
+	}
 	//#endregion
-	construtor() {
-	}
-	SetHelpers(diagramInstance) {
-		this.diagramIns = diagramInstance;
-	}
 
 	//#region Okr Templated Nodes Creation
 	GetOkrHeight(node) {
@@ -91,7 +89,7 @@ export class DiagramOkrHelper {
 		if (node.data && node.data.objectiveType === 2) {
 			height += 14;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
-			height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
+			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
 		}
@@ -180,7 +178,7 @@ export class DiagramOkrHelper {
 	CreateKrResultItems(nodeModel, diagramIns) {
 		let margin = this.margin;
 		let okrData = nodeModel.data;
-		let firstRowHeight = this.firstRowHeight + Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
+		let firstRowHeight = this.firstRowHeight; //+ Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			let startY = firstRowHeight;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
