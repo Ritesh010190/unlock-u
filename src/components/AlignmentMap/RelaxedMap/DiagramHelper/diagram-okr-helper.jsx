@@ -27,6 +27,7 @@ export class DiagramOkrHelper {
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
 	}
+
 	//#region - Parent Connector Port Creation
 	getLeftPort(node) {
 		let pt = this.getPortPoints(node, "left");
@@ -221,5 +222,6 @@ export class DiagramOkrHelper {
 			}
 		}
 	}
-	#endregion
+	//#endregion
+
 }

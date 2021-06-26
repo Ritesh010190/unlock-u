@@ -225,6 +225,7 @@ export default class RelaxedMap extends SampleBase {
 					}
 					return item;
 				});
+			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 		}
 
 		return (
@@ -281,11 +282,11 @@ export default class RelaxedMap extends SampleBase {
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
 								parentId: 'parent',
-								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
+									nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								},
+								}
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
@@ -335,7 +336,7 @@ export default class RelaxedMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
-	if (!diagramSelectionHelper.IsSelectionHelper(obj) && !obj.excludeFromLayout) {
+	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
 		//obj.visible = false;
 		obj.style = {
 			fill: 'none',
@@ -390,8 +391,6 @@ function expandAll(isOnLoad = false) {
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout = null;
-		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
