@@ -20,7 +20,7 @@ export class DiagramJsonHelper {
 		this.SetData(jsonData);
 		for (let i = 0; i < this.jsonData.length; i++) {
 			let data = this.jsonData[i];
-			data["visible"] = true;
+			data["visible"] = false;
 			data["isExpanded"] = true;
 			data["jsonNode"] = true;
 			if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
@@ -46,6 +46,8 @@ export class DiagramJsonHelper {
 		if (myOkrList) {
 			myOkrList.forEach((d, index) => {
 				d["sIndex"] = index;
+				d["isExpanded"] = false;
+				d["visible"] = true;
 				ins.UpdatMyOkrParents(d);
 			});
 		}

@@ -286,7 +286,20 @@ export class DiagramSelectionHelper {
 		//con.visible = toggleVisibility;
 		this.SetNodeVisibility(con, toggleVisibility);
 	}
-
+	HideExceptMyOkrs(diagramInstance) {
+		this.SetHelpers(diagramInstance);
+		let nodesToHide = diagramInstance.nodes.filter((j) => {
+			if (j.data && !j.data.isMyOkr && j.data.jsonNode)
+				return true;
+		});
+		for (let i = 0; i < nodesToHide.length; i++) {
+			this.SetNodeVisibility(nodesToHide[i], false);
+			this.ToggleNodeHelpers(nodesToHide[i], false);
+		}
+		for (let i = 0; i < diagramInstance.connectors.length; i++) {
+			this.SetNodeVisibility(diagramInstance.connectors[i], false);
+		}
+	}
 
 	GetRootKrNode(krItemNode) {
 		let parentNode = krItemNode;

@@ -21,15 +21,17 @@ export class DiagramLayoutHelper {
 		return layoutNodes;
 	}
 	IsHelperNode(obj) {
-		return obj && obj.id.indexOf('_link_helper') >= 0 || obj.id.indexOf("okrItem_") >= 0 || obj.id.indexOf("krResItem_") >= 0
+		return obj && (obj.id.indexOf('_contributorIcon') >= 0 || obj.id.indexOf('_sourceIcon') >= 0 ||
+			obj.id.indexOf('_link_helper') >= 0 || obj.id.indexOf("okrItem_") >= 0 ||
+			obj.id.indexOf("krResItem_") >= 0)
 	}
 	DoCustomOkrLayout(diagramInstance, diagramOkrHelper) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
-		let nodeList = this.GetLayoutNodes(diagramInstance);
-		nodeList.forEach((n) => {
+		diagramInstance.nodes.forEach((n) => {
 			n.offsetX = 0;
 			n.offsetY = 0;
 		});
+		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j) => {
 			if (j.data && j.data.visible && j.data.isMyOkr)
 				return true;
@@ -47,7 +49,7 @@ export class DiagramLayoutHelper {
 			});
 			startY = nodes[0].offsetY + (nodes[0].height / 2) + 30;
 		}
-	}
+	}		
 	PositionNodes(diagramInstance, currentNode, startX, startY, maxHeight, isParentArrangement) {
 		currentNode.offsetX = startX;
 		currentNode.offsetY = startY + currentNode.height / 2;

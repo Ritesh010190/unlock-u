@@ -393,6 +393,8 @@ function onAfterDiagramCreated() {
 		diagramInstance.layout = null;
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 
@@ -402,9 +404,6 @@ function onAfterDiagramCreated() {
 			n.style.strokeWidth = 1;
 			n.style.strokeColor = '#9CD3FF';
 		}
-		diagramInstance.connectors.forEach((c) => {
-			c.visible = true;
-		});
 
 		diagramInstance.dataBind();
 		console.log("Dynamic creation done");
