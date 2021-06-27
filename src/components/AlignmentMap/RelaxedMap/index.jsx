@@ -11,6 +11,7 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
+	ConnectorConstraints,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -93,27 +94,10 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// }
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={node}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-					/>
-				);
-			}
-			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-first'>
-						<IndividualSmallIcon />
-					</IconButton>
-				);
+			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
+				return (<IconButton className='connect-icon connect-icon-first'>
+					<IndividualSmallIcon />
+				</IconButton>);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
 				return (
@@ -190,6 +174,21 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
+			if (node.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
+				);
+			}
 		}
 		return '';
 	};
@@ -231,7 +230,7 @@ export default class RelaxedMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane'>
+			<Box className='diagram-control-pane okr-view-relaxed'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>
@@ -287,7 +286,6 @@ export default class RelaxedMap extends SampleBase {
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									console.log('doBinding called');
 									nodeDefaults(nodeModel, diagram);
 								},
 							}}
@@ -338,8 +336,8 @@ export default class RelaxedMap extends SampleBase {
 
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
-	//obj.backgroundColor = obj.data.color;
-	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
+	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
+	if (!diagramSelectionHelper.IsSelectionHelper(obj) && !obj.excludeFromLayout) {
 		//obj.visible = false;
 		obj.style = {
 			fill: 'none',
@@ -349,9 +347,7 @@ function nodeDefaults(obj, diagram) {
 		obj.shape = {
 			cornerRadius: 10,
 			// type: 'HTML'
-		};
-		//obj.pivot = { x: 0, y: 0 }
-		obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
+		}
 		obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
@@ -360,6 +356,7 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
@@ -407,7 +404,6 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 			n.style.strokeWidth = 1;
 			n.style.strokeColor = '#9CD3FF';
-			diagramOkrHelper.UpdateChildOffsets(n);
 		}
 		diagramInstance.connectors.forEach((c) => {
 			c.visible = true;

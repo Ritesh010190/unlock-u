@@ -15,16 +15,16 @@
 			@include box-shadow(0px 10px 30px $color3Light3);
 		}
 	}
-	// .relaxed-tab{
-	// 	.diagram-control-pane{
-	// 			[id*="_tarDec_groupElement"] {
-	// 				@include transform(translate(-20px , -60px));
-	// 			}
-	// 			[id*="_path_groupElement"] {
-	// 				@include transform(translate(-0px , -60px));
-	// 			}
-	// 	}
-	// }
+	.team-relaxed-tab{
+		.diagram-control-pane{
+	 			[id*="_tarDec_groupElement"] {
+	 				@include transform(translate(-20px , -61px));
+	 			}
+	 			[id*="_path_groupElement"] {					
+					@include transform(translate(-0px , -61px));
+				}
+		}
+	}
 	.compact-tab {
 		.diagram-control-pane {
 			[id*="_tarDec_groupElement"] {
@@ -487,15 +487,15 @@
 
 .alignment-card {
 	max-width: 31.25em;
-	// border: 1px solid $backgroundColor13;
-	// @include border-radius(0.375em);
-	// @include box-shadow(0px 0px 5px $color3Light4);
+	border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	@include box-shadow(0px 0px 5px $color3Light4);
 	background-color: $backgroundColor1;
-	// padding: 0.625em;
+	padding: 0.625em;
 	position: relative;
 	min-width: 31.25em;
 	&:hover {
-		// @include box-shadow(0px 10px 30px $color3Light3);
+		@include box-shadow(0px 10px 30px $color3Light3);
 		.card-toggle {
 			.okr-field-actions {
 				opacity: 1;
@@ -636,33 +636,17 @@
 		}
 	}
 }
-.alignment-kr-card {
-	max-width: 31.25em;
-	//border: 1px solid $backgroundColor13;
-	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $color3Light4);
-	background-color: $backgroundColor1;
-	// padding: 0.625em;
-	position: relative;
-	min-width: 31.25em;
-	&:hover {
-		@include box-shadow(0px 10px 30px $color3Light3);
-		.card-toggle {
-			.okr-field-actions {
-				opacity: 1;
-			}
-		}
-	}
+.alignment-tab-panel{
 	.kr-list {
 		@include flex;
 		flex-direction: column;
-		// margin-top: 1em;
+		margin-top: 1em;
 		.kr-item {
-			// margin-top: 5px;
+			margin-top: 5px;
 			background: $backgroundColor9;
 			border: 1px solid $backgroundColor12;
 			@include border-radius(6px);
-			// padding: 3px 0px 3px 8px;
+			 padding: 3px 0px 3px 8px;
 			@include flex;
 			align-items: center;
 			justify-content: space-between;
@@ -708,26 +692,11 @@
 		}
 	}
 }
-.hidden-kr-list {
-	display: none;
-}
-.relaxed-tab .diagram-control-pane .e-diagram {
-	[id*="_diagramLayer_svg"] {
-		g > g > g[id*="_content_groupElement"] {
-			-webkit-filter: drop-shadow(0px 0px 5px $color3Light4);
-			filter: drop-shadow(0px 0px 5px $color3Light4);
-		}
-	}
-}
-.relaxed-tab .diagram-control-pane .e-diagram .svg-hover-shadow {
-	-webkit-filter: drop-shadow(0px 10px 30px $color3Light3);
-	filter: drop-shadow(0px 10px 30px $color3Light3);
-}
 
 .MuiIconButton-root.connect-icon {
 	position: absolute;
-	// top: 1em;
-	// right: -1.25em;
+	top: 1em;
+	right: -1.25em;
 	width: 24px;
 	height: 24px;
 	border-radius: 100%;
@@ -747,8 +716,8 @@
 		}
 	}
 	&.connect-icon-arrow {
-		// right: auto;
-		// left: -1.375em;
+		right: auto;
+		left: -1.375em;
 		svg {
 			width: 11px;
 			@include transform(rotate(180deg));
@@ -1391,5 +1360,64 @@
 	&::before,
 	&::after {
 		display: none;
+	}
+}
+
+/****/
+.alignment-kr-card {
+	max-width: 31.25em;
+	//border: 1px solid $backgroundColor13;
+	@include border-radius(0.375em);
+	//@include box-shadow(0px 0px 5px $color3Light4);
+	//background-color: $backgroundColor1;
+	// padding: 0.625em;
+	position: relative;
+	min-width: 31.25em;
+	&:hover {
+		@include box-shadow(0px 10px 30px $color3Light3);
+		.card-toggle {
+			.okr-field-actions {
+				opacity: 1;
+			}
+		}
+	}
+	.kr-list{
+		margin-top: 0px;
+		.kr-item {
+			 //padding:0px 0 0 8px;
+			 margin-top: 0px;
+	}
+  }  
+	
+}
+.okr-view-relaxed{
+	.alignment-card{
+		border: 0;	
+		border-radius:0px;	
+		box-shadow: none;
+		padding: 0;
+		&:hover{	
+			box-shadow:none;
+		}
+	}
+	.MuiIconButton-root.connect-icon{
+		top: auto!important;
+		right: auto!important;
+		left:auto!important;
+	}
+	.hidden-kr-list {
+		display: none;
+	}
+	&.diagram-control-pane .e-diagram {
+		[id*="_diagramLayer_svg"] {
+			g > g > g[id*="_content_groupElement"] {
+				-webkit-filter: drop-shadow(0px 0px 5px $color3Light4);
+				filter: drop-shadow(0px 0px 5px $color3Light4);
+			}
+		}
+	}
+	&.diagram-control-pane .e-diagram .svg-hover-shadow {
+		-webkit-filter: drop-shadow(0px 10px 30px $color3Light3);
+		filter: drop-shadow(0px 10px 30px $color3Light3);
 	}
 }
