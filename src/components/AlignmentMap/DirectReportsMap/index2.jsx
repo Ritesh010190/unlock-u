@@ -476,26 +476,28 @@ export default class DirectReportsMap extends SampleBase {
 	alignNodes(allNodes) {
 		let x = 200;
 		let y = 100;
-		// let rows = Math.ceil(allNodes.length / 3);
-		// rows = rows > 4 ? rows : 4;
+		const totalNodes = allNodes.length;
 		allNodes.forEach((item, i) => {
 			item.data = JSON.parse(JSON.stringify(item));
-			if (i % 4 !== 0) {
-				y += 240;
-			} else if (i % 4 === 0) {
-				x += 530;
-				y = 240;
+			if (totalNodes < 13 || i < 12) {
+				if (i % 4 !== 0) {
+					y += 240;
+				} else if (i % 4 === 0) {
+					x += 530;
+					y = 240;
+				}
+			} else {
+				if (i % 3 === 0) {
+					x = 730;
+					y += 240;
+				} else if (i % 3 !== 0) {
+					x += 530;
+				}
 			}
-
-			/* if (i % rows !== 0) {
-				y += 240;
-			} else if (i % rows === 0) {
-				x += 530;
-				y = 240;
-			} */
 
 			item.offsetX = x;
 			item.offsetY = y;
+			item.offsetIndex = i;
 			item.shape = {
 				type: 'HTML',
 				// content: renderNode(item),
@@ -607,10 +609,10 @@ function getNodeDefaults(node, filters) {
 		node.width = 120;
 		node.height = 120;
 		// if (filters.length) {
-			setTimeout(() => {
-				node.offsetY = 652;
-			}, 0);
-		// } 
+		setTimeout(() => {
+			node.offsetY = 652;
+		}, 0);
+		// }
 		// else {
 		// 	setTimeout(() => {
 		// 		node.offsetY = 652;
