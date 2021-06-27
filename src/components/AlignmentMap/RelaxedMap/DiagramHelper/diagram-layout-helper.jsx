@@ -18,8 +18,7 @@ export class DiagramLayoutHelper {
 			n.offsetY = 0;
 		});
 		let myOkrData = diagramInstance.nodes.filter((j) => {
-			if (j.data && !j.excludeFromLayout && j.data.isMyOkr)
-				return true;
+			if (j.data && !j.excludeFromLayout && j.data.isMyOkr) return true;
 		});
 		let startY = 0;
 		for (let i = 0; i < myOkrData.length; i++) {
@@ -27,9 +26,9 @@ export class DiagramLayoutHelper {
 			this.PositionNodes(diagramInstance, myOkrData[i], myOkrData[i].offsetX, startY, myOkrData[i].height, true);
 			this.PositionNodes(diagramInstance, myOkrData[i], myOkrData[i].offsetX, startY, myOkrData[i].height, false);
 			let nodes = diagramInstance.nodes.sort(function (n1, n2) {
-				return (n2.offsetY + n2.height) - (n1.offsetY + n1.height);
+				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 			});
-			startY = nodes[0].offsetY + (nodes[0].height/2) + 30;
+			startY = nodes[0].offsetY + nodes[0].height / 2 + 30;
 		}
 	}
 
@@ -37,18 +36,23 @@ export class DiagramLayoutHelper {
 		currentNode.offsetX = startX;
 		currentNode.offsetY = startY + currentNode.height / 2;
 		let parentnodes = [];
-		if (isParentArrangement)
-			parentnodes = this.GetParentNodes(diagramInstance, currentNode);
-		else
-			parentnodes = this.GetChildNodes(diagramInstance, currentNode);
+		if (isParentArrangement) parentnodes = this.GetParentNodes(diagramInstance, currentNode);
+		else parentnodes = this.GetChildNodes(diagramInstance, currentNode);
 		startY = this.RenderChildNodes(diagramInstance, parentnodes, startX, startY, maxHeight, isParentArrangement);
 		return startY;
 	}
 
 	RenderChildNodes(diagramInstance, parentnodes, startX, startY, maxheight, isparentarrangement) {
 		for (let i = 0; i < parentnodes.length; i++) {
-			let sX = isparentarrangement ? (startX - parentnodes[i].width - 200) : (startX + parentnodes[i].width + 200);
-			startY = this.PositionNodes(diagramInstance, parentnodes[i], sX, startY, this.GetMaxHeight(maxheight, parentnodes[i]), isparentarrangement);
+			let sX = isparentarrangement ? startX - parentnodes[i].width - 200 : startX + parentnodes[i].width + 200;
+			startY = this.PositionNodes(
+				diagramInstance,
+				parentnodes[i],
+				sX,
+				startY,
+				this.GetMaxHeight(maxheight, parentnodes[i]),
+				isparentarrangement
+			);
 			if (parentnodes.length - 1 > i) {
 				startY = startY + parentnodes[i].height + 30;
 			}
@@ -88,12 +92,12 @@ export class DiagramLayoutHelper {
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance) {
 		let myOkrData = diagramInstance.nodes.filter((j) => {
-			return j.data && !j.excludeFromLayout && j.data.isMyOkr
+			return j.data && !j.excludeFromLayout && j.data.isMyOkr;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
 			let extraLeftRightSpace = 50;
-			let totalWidth = (myOkrData[0].width * 3) + (2 * layoutHSpace) + extraLeftRightSpace; // layout spacing;
+			let totalWidth = myOkrData[0].width * 3 + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
@@ -101,13 +105,13 @@ export class DiagramLayoutHelper {
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 			//diagramInstance.zoomTo(zoomOutOptions);
-			let scrollx = myOkrData[0].offsetX - diagramInstance.scrollSettings.viewPortWidth / 2;//((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2));
+			let scrollx = myOkrData[0].offsetX - diagramInstance.scrollSettings.viewPortWidth / 2; //((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2));
 			//scrollx= scrollx * intialzoom;
 			let scrollSettings = {
 				//Sets scroll status
-				horizontalOffset: -(scrollx),
-				verticalOffset: -5000
-			}
+				horizontalOffset: -scrollx,
+				verticalOffset: -5000,
+			};
 			diagramInstance.scrollSettings = scrollSettings;
 			diagramInstance.dataBind();
 		}
@@ -151,7 +155,7 @@ export class DiagramLayoutHelper {
 	}
 
 	GetSameLocationNode(updatedNodes, x, y) {
-		let node = updatedNodes.find(n => n.offsetX === x && n.offsetY === y);
+		let node = updatedNodes.find((n) => n.offsetX === x && n.offsetY === y);
 		if (node !== null && node !== undefined && node.id !== null && node.id !== undefined) {
 			return node;
 		}
