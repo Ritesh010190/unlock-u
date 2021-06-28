@@ -64,6 +64,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
+
 	const fetchOkrForCurrentUser = async () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		const response = await props.fetchObjectiveList(data);
