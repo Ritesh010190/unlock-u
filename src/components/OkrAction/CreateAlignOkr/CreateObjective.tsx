@@ -288,6 +288,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalsAttribute.teamOkrRequests !== null &&
 					goalsAttribute.teamOkrRequests.length !== 0 &&
 					!isTeamArraySame());
+		} else if (
+			goalsAttribute.goalTypeId == 1 &&
+			objectiveDetail.goalTypeId == 1 &&
+			goalsAttribute.teamOkrRequests !== undefined &&
+			objectiveDetail.teamOkrRequests !== undefined
+		) {
+			isUpdated = !isTeamArraySame();
 		}
 		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
 			//isUpdated = true;
@@ -299,7 +306,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 		let isSame = true;
 		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
 			isSame = false;
-		} else if (!goalsAttribute.teamOkrRequests[0].id || objectiveDetail.teamOkrRequests[0].id) {
+		} else if (goalsAttribute.teamOkrRequests.length === 0 && objectiveDetail.teamOkrRequests.length === 0) {
+			isSame = true;
+		} else if (!goalsAttribute.teamOkrRequests[0].id && objectiveDetail.teamOkrRequests[0].id) {
 			isSame = false;
 		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
 			isSame = false;

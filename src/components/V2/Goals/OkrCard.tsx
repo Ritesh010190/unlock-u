@@ -101,13 +101,23 @@ export const OkrCard: React.FC<any> = (props) => {
 		let crSrTeam: any = null;
 		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId != '') {
 			setLocalStorageItem('currentSearchedTeamId', '');
+			const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeamData') || '{}');
+			setLocalStorageItem('currentSearchedTeamData', '{}');
 			data.forEach((teamD: any) => {
 				if (teamD.teamId == currentSearchedTeamId) {
 					crSrTeam = teamD;
 				}
 			});
 			if (crSrTeam === null) {
-				enqueueSnackbar('There is no team okr available', { variant: 'error', autoHideDuration: 5000 });
+				let selectedTeamDetail = Object.assign({}, currentSearchedTeam);
+				selectedTeamDetail.teamName = currentSearchedTeam.organisationName;
+				selectedTeamDetail.teamId = currentSearchedTeam.organisationId;
+				selectedTeamDetail.teamLogo = currentSearchedTeam.imagePath;
+				selectedTeamDetail.leaderName = `${currentSearchedTeam.firstName} ${currentSearchedTeam.lastName}`;
+				selectedTeamDetail.teamFound = 'no';
+				return selectedTeamDetail;
+			} else {
+				crSrTeam.teamFound = 'yes';
 			}
 		}
 		return crSrTeam;
@@ -171,6 +181,20 @@ export const OkrCard: React.FC<any> = (props) => {
 					setShowTeamsBar(true);
 					if (saveActionType) {
 						setSaveActionType(null);
+					}
+					if (teamDetails.teamFound) {
+						if (teamDetails.teamFound === 'yes') {
+							enqueueSnackbar(t('alreadyAlignedToTeam'), {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+						} else if (teamDetails.teamFound === 'no') {
+							enqueueSnackbar(t('notAlignedToTeam'), {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+						delete teamDetails.teamFound;
 					}
 				})
 				.catch((_error: any) => {

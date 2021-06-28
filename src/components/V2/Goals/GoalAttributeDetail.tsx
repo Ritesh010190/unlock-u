@@ -128,7 +128,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			if (goalsAttribute.goalTypeId === 1) {
 				if (!apiCalled) {
-					if (!dataUpdated && objectiveDetail.teamOkrRequests.length > 0) {
+					if (
+						!dataUpdated &&
+						objectiveDetail.teamOkrRequests.length > 0 &&
+						(!goalsAttribute.teamOkrRequests || goalsAttribute.teamOkrRequests.length === 0)
+					) {
 						let selected: any = [];
 						objectiveDetail.teamOkrRequests.forEach((element: any) => {
 							selected.push(element);
@@ -136,6 +140,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						setSelectedTeams(selected);
 						if (selected.length > 0) {
 							setShowChips(true);
+						}
+					} else if (
+						goalsAttribute.teamOkrRequests &&
+						goalsAttribute.teamOkrRequests.length !== 0 &&
+						objectiveDetail.teamOkrRequests.length != 0
+					) {
+						if (goalsAttribute.teamOkrRequests.length > 0) {
+							let selected: any = [];
+							goalsAttribute.teamOkrRequests.forEach((element: any) => {
+								selected.push(element);
+							});
+							setSelectedTeams(selected);
+							if (selected.length > 0) {
+								setShowChips(true);
+							}
 						}
 					}
 					getUserTeams();
@@ -446,7 +465,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setGoalsAttribute({
 			...goalsAttribute,
 			linkedObjective: selectedLink,
-			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : '',
+			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : 0,
 		});
 	};
 

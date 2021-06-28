@@ -11,6 +11,7 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
+	ConnectorConstraints,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -93,32 +94,21 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// }
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
-					<StandaloneCard
-						{...this.props}
-						data={node}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-					/>
+					<IconButton className='connect-icon connect-icon-first'>
+						<IndividualSmallIcon />
+					</IconButton>
 				);
 			}
-			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist) {
-				return (<IconButton className='connect-icon connect-icon-first'>
-					<IndividualSmallIcon />
-				</IconButton>)
+			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
+				return (
+					<IconButton className='connect-icon connect-icon-arrow'>
+						<RightArrowIcon />
+					</IconButton>
+				);
 			}
-			if (node.id.indexOf("sourceIcon") >= 0 && node.data.isSourceExist) {
-				return (<IconButton className='connect-icon connect-icon-arrow'>
-					<RightArrowIcon />
-				</IconButton>);
-			}
-			if (node.data.krItemId && node.id.indexOf("krResItem") >= 0) {
+			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				return (
 					<KrResultItemCard
 						{...this.props}
@@ -152,7 +142,7 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.id.indexOf("okrItem") >= 0) {
+			if (node.id.indexOf('okrItem') >= 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -186,20 +176,45 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
+			if (node.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
+				);
+			}
 		}
-		return ("");
+		return '';
 	};
-
-	render() {
-		const { alignResult } = this.props;
+	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
-			console.log("onAfterDiagramCreated cleared");
+			this.toggleDiagramLoading(true);
+			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log("onAfterDiagramCreated started");
+			console.log('onAfterDiagramCreated started');
+			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
-		}, 100);
+		}, 10);
+	}
+	toggleDiagramLoading(isShow) {
+		let wText = document.querySelector('.control-section .welcome-content');
+		if (wText) {
+			wText.style.display = isShow ? '' : 'none';
+		}
+	}
+	render() {
+		const { alignResult } = this.props;
+		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -224,6 +239,7 @@ export default class RelaxedMap extends SampleBase {
 					}
 					return item;
 				});
+			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 		}
 
 		return (
@@ -266,35 +282,41 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				</Box>
 				<Box className='control-section'>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>Loading Relaxmap...</Typography>
+						</Box>
+					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 265px)'}
+							height={'calc(100vh - 250px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
+							scrollSettings={{
+								scrollLimit: 'infinity'
+							}}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
 								parentId: 'parent',
-								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									console.log("doBinding called");
+									//nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								},
+								}
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
-								type: 'ComplexHierarchicalTree',
-								orientation: 'LeftToRight',
+								type: 'HierarchicalTree',
+								//orientation: 'LeftToRight',
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
-								arrangement: ChildArrangement.Linear,
+								//arrangement: ChildArrangement.Linear,
 								// getLayoutInfo: (node, options) => {
 								// 	/* tslint:disable:no-string-literal */
 								// 	if (node.data['TextToShow'] === 'General Manager') {
@@ -313,7 +335,7 @@ export default class RelaxedMap extends SampleBase {
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
-								obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select
+								obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
@@ -322,33 +344,31 @@ export default class RelaxedMap extends SampleBase {
 								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
-			</Box>
+			</Box >
 		);
 	}
 }
 
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
-	//obj.backgroundColor = obj.data.color;
+	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
 		//obj.visible = false;
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
-			color: 'white'
+			color: 'white',
 		};
 		obj.shape = {
-			cornerRadius: 10,
+			cornerRadius: 6,
 			// type: 'HTML'
-		}
-		//obj.pivot = { x: 0, y: 0 }
-		obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
-		obj.width = 520;
+		};
+		obj.width = 500;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -356,6 +376,7 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
@@ -391,10 +412,10 @@ function expandAll(isOnLoad = false) {
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout = null;
-		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 
@@ -403,13 +424,9 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 			n.style.strokeWidth = 1;
 			n.style.strokeColor = '#9CD3FF';
-			diagramOkrHelper.UpdateChildOffsets(n);
 		}
-		diagramInstance.connectors.forEach((c) => {
-			c.visible = true;
-		});
 
 		diagramInstance.dataBind();
-		console.log("Dynamic creation done");
+		console.log('Dynamic creation done');
 	}
 }

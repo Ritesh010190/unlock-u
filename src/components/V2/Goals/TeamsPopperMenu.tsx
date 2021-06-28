@@ -38,10 +38,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 		setOpenMenu(false);
 	};
 
-	const resetFeedback = () => {
-		setFeedback({});
-	};
-
 	return (
 		<Fragment>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -141,11 +137,11 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					objective={team}
 					isTeamsFeedback={true}
 					objId={feedback.goalId}
-					// setFeedback={setFeedback}
+					setFeedback={setFeedback}
 					userDetail={userDetail}
 					type={'teamsOkrCard'}
 					currentUser={currentUser}
-					resetNotificationData={resetFeedback}
+					// resetNotificationData={resetFeedback}
 					{...props}
 				/>
 			)}
@@ -158,11 +154,11 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					isTeamsFeedback={true}
 					objId={feedback.goalId}
 					isAskFeedback={false}
-					// setFeedback={setFeedback}
+					setFeedback={setFeedback}
 					userDetail={userDetail}
 					type={'teamsOkrCardGiveFeedBack'}
 					teamsGiveFeedBack={true}
-					resetNotificationData={resetFeedback}
+					// resetNotificationData={resetFeedback}
 					{...props}
 				/>
 			)}

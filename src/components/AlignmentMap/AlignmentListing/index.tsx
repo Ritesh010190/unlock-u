@@ -9,10 +9,10 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
-import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import { useSnackbar } from 'notistack';
 import { DirectReportsTabs } from './DirectReportsTabs';
 import { TeamTabs } from './TeamTabs';
+import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -371,7 +371,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								)}
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>
+							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<CompactViewOKRMap
 										{...props}
@@ -411,7 +411,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								)}
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>
+							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<UltraCompactViewOKRMap
 										{...props}

@@ -197,7 +197,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card ultra-compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
+						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
 							</IconButton>
@@ -206,7 +206,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
-						)}
+						)}*/}
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>

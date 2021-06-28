@@ -561,54 +561,57 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 								</Fragment>
 							)}
-							{!isLocked && okr.employeeId === userDetail.employeeId && (
-								<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-									<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-								</Box>
-							)}
+							{!isLocked &&
+								okr.employeeId === userDetail.employeeId &&
+								okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
+										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+									</Box>
+								)}
 						</Box>
-						<Box className='alignedRow'>
-							<Box className='usersAligned'>
-								<UserAvatarGroup
-									{...props}
-									contributorDetails={
-										okr.okrViewContributors && okr.okrViewContributors.length
-											? okr.okrViewContributors.filter(
-													(items: any) =>
-														(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-														items.userType !== 'Owner'
-											  )
-											: []
-									}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={false}
-									max={3}
-									loginUserAvatar={
-										okr.okrViewContributors && okr.okrViewContributors.length
+					</Box>
+					<Box className='alignedRow'>
+						<Box className='usersAligned'>
+							<UserAvatarGroup
+								{...props}
+								contributorDetails={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.filter(
+												(items: any) =>
+													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+													items.userType !== 'Owner'
+										  )
+										: []
+								}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								max={3}
+								loginUserAvatar={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
 											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-												? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-												: okr
 											: okr
-									}
-									currentUser={currentUser}
-									contributorDetailsType={true}
-									isOnHoverVisible={true}
-									poperContainer={false}
-								/>
+										: okr
+								}
+								currentUser={currentUser}
+								contributorDetailsType={true}
+								isOnHoverVisible={true}
+								poperContainer={false}
+							/>
+						</Box>
+
+						<Box className='cycleProgress'>
+							<Box className='quaterCycle'>
+								<Box className='date-settings alignment-date-settings'>
+									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
+									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+								</Box>
 							</Box>
 
-							<Box className='cycleProgress'>
-								<Box className='quaterCycle'>
-									<Box className='date-settings alignment-date-settings'>
-										<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
-										<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
-									</Box>
-								</Box>
-
-								<Box className='progressChart'>
-									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
-								</Box>
+							<Box className='progressChart'>
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 						</Box>
 					</Box>
