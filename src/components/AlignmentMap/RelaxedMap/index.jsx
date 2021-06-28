@@ -135,10 +135,10 @@ export default class RelaxedMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -169,10 +169,10 @@ export default class RelaxedMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -296,6 +296,9 @@ export default class RelaxedMap extends SampleBase {
 							height={'calc(100vh - 265px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
+							scrollSettings={{
+								scrollLimit: 'infinity'
+							}}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
@@ -303,17 +306,17 @@ export default class RelaxedMap extends SampleBase {
 								parentId: 'parent',
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									nodeModel.excludeFromLayout = true;
+									//nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								},
+								}
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'ComplexHierarchicalTree',
-								orientation: 'LeftToRight',
+								type: 'HierarchicalTree',
+								//orientation: 'LeftToRight',
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
-								arrangement: ChildArrangement.Linear,
+								//arrangement: ChildArrangement.Linear,
 								// getLayoutInfo: (node, options) => {
 								// 	/* tslint:disable:no-string-literal */
 								// 	if (node.data['TextToShow'] === 'General Manager') {
@@ -346,7 +349,7 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
-			</Box>
+			</Box >
 		);
 	}
 }

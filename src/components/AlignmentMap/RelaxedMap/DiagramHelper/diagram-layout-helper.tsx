@@ -4,7 +4,7 @@ let diagramIns: any;
 let diagramOkrHelper: DiagramOkrHelper;
 let layoutNodes;
 export class DiagramLayoutHelper {
-	constructor(diagramInstance: any) {}
+	constructor(diagramInstance: any) { }
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -134,35 +134,37 @@ export class DiagramLayoutHelper {
 	//#endregion
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance: any) {
-		let myOkrData = diagramInstance.nodes.filter((j: any) => {
-			return j.data && j.data.isMyOkr;
+		let nodeList = this.GetLayoutNodes(diagramInstance);
+		let myOkrData = nodeList.filter((j: any) => {
+			return j.data && j.data.visible && j.data.isMyOkr
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
 			let extraLeftRightSpace = 50;
-			let totalWidth = myOkrData[0].width * 3 + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
+			let totalWidth = (myOkrData[0].width * 3) + (2 * layoutHSpace) + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
 			let zoomDiff = currentZoom - intialZoom;
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
-			//diagramInstance.zoomTo(zoomOutOptions);
+			diagramInstance.zoomTo(zoomOutOptions);
 
-			let scrollX =
-				myOkrData[0].offsetX * intialZoom -
-				diagramInstance.scrollSettings.viewPortWidth / 2 +
-				(myOkrData[0].width / 2) * intialZoom;
-
-			let scrollY = myOkrData[0].offsetY * intialZoom - (myOkrData[0].height / 2) * intialZoom;
+			let topMargin = 10;
+			let scrollX = ((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2));
+			let scrollY = ((myOkrData[0].offsetY * intialZoom) - ((myOkrData[0].height * intialZoom)));
 			//scrollx= scrollx * intialzoom;
 			let scrollSettings = {
 				//Sets scroll status
-				horizontalOffset: -scrollX,
-				verticalOffset: -scrollY,
-			};
+				horizontalOffset: -(scrollX),
+				verticalOffset: -(scrollY + topMargin),
+				scrollLimit: 'infinity'
+			}
 			diagramInstance.scrollSettings = scrollSettings;
+
+
 			diagramInstance.dataBind();
+
 		}
 	}
 	//#endregion
