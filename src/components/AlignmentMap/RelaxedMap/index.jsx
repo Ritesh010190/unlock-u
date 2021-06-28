@@ -94,17 +94,21 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// }
 		if (node.data) {
-			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
-				return (<IconButton className='connect-icon connect-icon-first'>
-					<IndividualSmallIcon />
-				</IconButton>);
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
+				return (
+					<IconButton className='connect-icon connect-icon-first'>
+						<IndividualSmallIcon />
+					</IconButton>
+				);
 			}
-			if (node.id.indexOf("sourceIcon") >= 0 && node.data.isSourceExist) {
-				return (<IconButton className='connect-icon connect-icon-arrow'>
-					<RightArrowIcon />
-				</IconButton>);
+			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
+				return (
+					<IconButton className='connect-icon connect-icon-arrow'>
+						<RightArrowIcon />
+					</IconButton>
+				);
 			}
-			if (node.data.krItemId && node.id.indexOf("krResItem") >= 0) {
+			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				return (
 					<KrResultItemCard
 						{...this.props}
@@ -131,14 +135,14 @@ export default class RelaxedMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
-			if (node.id.indexOf("okrItem") >= 0) {
+			if (node.id.indexOf('okrItem') >= 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -165,10 +169,10 @@ export default class RelaxedMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -188,19 +192,29 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 		}
-		return ("");
+		return '';
 	};
-
-	render() {
-		const { alignResult } = this.props;
+	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
-			console.log("onAfterDiagramCreated cleared");
+			this.toggleDiagramLoading(true);
+			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log("onAfterDiagramCreated started");
+			console.log('onAfterDiagramCreated started');
+			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
-		}, 100);
+		}, 10);
+	}
+	toggleDiagramLoading(isShow) {
+		let wText = document.querySelector('.control-section .welcome-content');
+		if (wText) {
+			wText.style.display = isShow ? '' : 'none';
+		}
+	}
+	render() {
+		const { alignResult } = this.props;
+		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -268,6 +282,11 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				</Box>
 				<Box className='control-section'>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>Loading Relaxmap...</Typography>
+						</Box>
+					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
@@ -286,11 +305,10 @@ export default class RelaxedMap extends SampleBase {
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								}
+								},
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
 								type: 'ComplexHierarchicalTree',
 								orientation: 'LeftToRight',
 								horizontalSpacing: 200,
@@ -323,7 +341,7 @@ export default class RelaxedMap extends SampleBase {
 								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
 					</Box>
 				</Box>
@@ -341,12 +359,12 @@ function nodeDefaults(obj, diagram) {
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
-			color: 'white'
+			color: 'white',
 		};
 		obj.shape = {
 			cornerRadius: 10,
 			// type: 'HTML'
-		}
+		};
 		obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
@@ -355,7 +373,7 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
-	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
@@ -406,6 +424,6 @@ function onAfterDiagramCreated() {
 		}
 
 		diagramInstance.dataBind();
-		console.log("Dynamic creation done");
+		console.log('Dynamic creation done');
 	}
 }
