@@ -81,9 +81,9 @@ export default function AskFeedback(props) {
 				setFormData({
 					...formData,
 					message: type === 'teamsOkrCard' ? t('askFeedBackTeams') : '',
-					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
-					submit: isTeamOkr ? true : false, // set submit true if teamsokr
-					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
+					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr card
+					submit: isTeamOkr ? true : false, // set submit true if teamsokr card
+					employeeIds: isTeamOkr ? [objective.leaderEmployeeId] : [], // set employeeIds array if teamsokr card
 				});
 			} else {
 				//Default user dispplay if teams okr
