@@ -5,21 +5,24 @@ export class DiagramJsonHelper {
 		krId: 'krUniqueId',
 		krParent: 'parentId',
 	};
-	static diagramIns;
-	static jsonData;
+	static diagramIns: any;
+	static jsonData: any;
 	static allKrNodes = [];
 	static allKrLink = [];
 	constructor() {}
-	static SetDiagramIns(diagramIns) {
+	static SetDiagramIns(diagramIns: any) {
 		this.diagramIns = diagramIns;
 	}
-	static SetData(jsonData) {
+	static SetData(jsonData: any) {
 		this.jsonData = jsonData;
 	}
-	static UpdateHelperProperties(jsonData) {
+	static UpdateHelperProperties(jsonData: any) {
 		this.SetData(jsonData);
 		for (let i = 0; i < this.jsonData.length; i++) {
 			let data = this.jsonData[i];
+			data['visible'] = false;
+			data['isExpanded'] = true;
+			data['jsonNode'] = true;
 			if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
 					let result = data.okrViewKeyResults[j];
@@ -29,33 +32,36 @@ export class DiagramJsonHelper {
 							if (!parentKrData.childOkrs) {
 								parentKrData.childOkrs = [];
 							}
-							if (!parentKrData.childOkrs.find((c) => c === result[this.bindProps.krId]))
+							if (!parentKrData.childOkrs.find((c: string) => c === result[this.bindProps.krId]))
 								parentKrData.childOkrs.push(result[this.bindProps.krId]);
 						}
 					}
 				}
 			}
 		}
-		let myOkrList = this.jsonData.filter((j) => {
+		let myOkrList = this.jsonData.filter((j: any) => {
 			return j.isMyOkr;
 		});
 		let ins = this;
 		if (myOkrList) {
-			myOkrList.forEach((d) => {
+			myOkrList.forEach((d: any, index: number) => {
+				d['sIndex'] = index;
+				d['isExpanded'] = false;
+				d['visible'] = true;
 				ins.UpdatMyOkrParents(d);
 			});
 		}
 	}
-	static UpdatMyOkrParents(myOkrJson) {
+	static UpdatMyOkrParents(myOkrJson: any) {
 		if (myOkrJson) {
 			for (let i = 0; i < myOkrJson.parent.length; i++) {
-				let parentJson = this.jsonData.find((j) => j.objectiveUniqueId == myOkrJson.parent[i]);
+				let parentJson = this.jsonData.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
 				parentJson['isParentOkr'] = true;
 				this.UpdatMyOkrParents(parentJson);
 			}
 		}
 	}
-	static GetKrDataById(krId) {
+	static GetKrDataById(krId: any) {
 		let jsonData = this.jsonData;
 		let okrResult;
 		let okr;
@@ -68,7 +74,7 @@ export class DiagramJsonHelper {
 		}
 		return null;
 	}
-	static GetOkrResultObject(krId, okr) {
+	static GetOkrResultObject(krId: string, okr: any) {
 		if (okr?.okrViewKeyResults && okr.okrViewKeyResults?.length > 0) {
 			for (let j = 0; j < okr.okrViewKeyResults.length; j++) {
 				if (okr.okrViewKeyResults[j][this.bindProps.krId] === krId) {

@@ -11,6 +11,7 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
+	ConnectorConstraints,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -112,7 +113,7 @@ export default class CompactViewOKRMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist) {
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
 						<IndividualSmallIcon />
@@ -227,7 +228,8 @@ export default class CompactViewOKRMap extends SampleBase {
 						item.parent = '';
 					}
 					return item;
-				});
+				});				
+				DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 		}
 
 		return (
@@ -285,7 +287,7 @@ export default class CompactViewOKRMap extends SampleBase {
 								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									console.log('doBinding called');
+									nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
 								},
 							}}
@@ -337,7 +339,7 @@ export default class CompactViewOKRMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
-	if (!diagramSelectionHelper.IsSelectionHelper(obj) && !obj.excludeFromLayout) {
+	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
 		//obj.visible = false;
 		obj.style = {
 			fill: 'none',
@@ -356,6 +358,7 @@ function nodeDefaults(obj, diagram) {
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
@@ -391,10 +394,10 @@ function expandAll(isOnLoad = false) {
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout = null;
-		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 
@@ -403,11 +406,7 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 			n.style.strokeWidth = 1;
 			n.style.strokeColor = '#9CD3FF';
-			diagramOkrHelper.UpdateChildOffsets(n);
 		}
-		diagramInstance.connectors.forEach((c) => {
-			c.visible = true;
-		});
 
 		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
