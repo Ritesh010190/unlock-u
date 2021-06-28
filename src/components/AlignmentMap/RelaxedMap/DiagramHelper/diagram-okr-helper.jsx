@@ -41,7 +41,7 @@ export class DiagramOkrHelper {
 	}
 	//#region - Parent Connector Port Creation
 	getLeftPort(node) {
-		let pt = this.getPortPoints(node, "left");
+		let pt = this.getPortPoints(node, 'left');
 		let leftMidPort = {
 			style: {
 				strokeColor: 'none',
@@ -55,12 +55,12 @@ export class DiagramOkrHelper {
 			offset: {
 				x: pt.x,
 				y: pt.y,
-			}
+			},
 		};
 		return leftMidPort;
 	}
 	getRightPort(node) {
-		let pt = this.getPortPoints(node, "right");
+		let pt = this.getPortPoints(node, 'right');
 		let rightMidPort = {
 			style: {
 				strokeColor: 'none',
@@ -74,13 +74,12 @@ export class DiagramOkrHelper {
 			offset: {
 				x: pt.x,
 				y: pt.y,
-			}
+			},
 		};
 		return rightMidPort;
 	}
 	//#endregion
-	construtor() {
-	}
+	construtor() {}
 	SetHelpers(diagramInstance) {
 		this.diagramIns = diagramInstance;
 	}
@@ -91,7 +90,7 @@ export class DiagramOkrHelper {
 		if (node.data && node.data.objectiveType === 2) {
 			height += 14;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
-			height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
+			height += Math.ceil(this.getTextWidth(node.data.name) / 275 - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
 		}
@@ -116,7 +115,7 @@ export class DiagramOkrHelper {
 		let margin = this.margin;
 		let data = nodeModel.data;
 		let okrTopItem = {
-			id: "okrItem_" + data[DiagramJsonHelper.bindProps.okrId],
+			id: 'okrItem_' + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,
 			height: this.firstRowHeight,
 			width: nodeModel.width - margin.right,
@@ -159,10 +158,10 @@ export class DiagramOkrHelper {
 					fill: "none"
 				},
 				shape: {
-					type: 'HTML'
+					type: 'HTML',
 				},
-				excludeFromLayout: true
-			}
+				excludeFromLayout: true,
+			};
 			diagramIns.add(sourceIcon);
 		}
 	}
@@ -180,7 +179,7 @@ export class DiagramOkrHelper {
 	CreateKrResultItems(nodeModel, diagramIns) {
 		let margin = this.margin;
 		let okrData = nodeModel.data;
-		let firstRowHeight = this.firstRowHeight + Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
+		let firstRowHeight = this.firstRowHeight + Math.ceil(this.getTextWidth(okrData.name) / 275 - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			let startY = firstRowHeight;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
@@ -190,7 +189,7 @@ export class DiagramOkrHelper {
 				okrData["krItemId"] = krId; //for kr result card template
 				okrData["diagramParentNodeId"] = nodeModel.id;
 				let krItem = {
-					id: "krResItem_" + krId,
+					id: 'krResItem_' + krId,
 					data: okrData,
 					height: this.krHeight,
 					width: krWidth,
@@ -198,7 +197,7 @@ export class DiagramOkrHelper {
 						type: 'HTML',
 					},
 					style: {
-						fill: 'pink'
+						fill: 'pink',
 					},
 					margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
 					excludeFromLayout: true
@@ -223,5 +222,5 @@ export class DiagramOkrHelper {
 			}
 		}
 	}
-	#endregion
+	#endregion;
 }

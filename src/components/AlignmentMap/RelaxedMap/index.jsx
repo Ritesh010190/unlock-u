@@ -99,12 +99,14 @@ export default class RelaxedMap extends SampleBase {
 					<IndividualSmallIcon />
 				</IconButton>);
 			}
-			if (node.id.indexOf("sourceIcon") >= 0 && node.data.isSourceExist) {
-				return (<IconButton className='connect-icon connect-icon-arrow'>
-					<RightArrowIcon />
-				</IconButton>);
+			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
+				return (
+					<IconButton className='connect-icon connect-icon-arrow'>
+						<RightArrowIcon />
+					</IconButton>
+				);
 			}
-			if (node.data.krItemId && node.id.indexOf("krResItem") >= 0) {
+			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				return (
 					<KrResultItemCard
 						{...this.props}
@@ -131,14 +133,14 @@ export default class RelaxedMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
-			if (node.id.indexOf("okrItem") >= 0) {
+			if (node.id.indexOf('okrItem') >= 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -165,10 +167,10 @@ export default class RelaxedMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -188,17 +190,17 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 		}
-		return ("");
+		return '';
 	};
 
 	render() {
 		const { alignResult } = this.props;
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
-			console.log("onAfterDiagramCreated cleared");
+			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log("onAfterDiagramCreated started");
+			console.log('onAfterDiagramCreated started');
 			onAfterDiagramCreated();
 		}, 100);
 		if (alignResult.length <= 0) {
@@ -340,7 +342,7 @@ function nodeDefaults(obj, diagram) {
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
-			color: 'white'
+			color: 'white',
 		};
 		obj.shape = {
 			cornerRadius: 10,
@@ -408,6 +410,6 @@ function onAfterDiagramCreated() {
 		});
 
 		diagramInstance.dataBind();
-		console.log("Dynamic creation done");
+		console.log('Dynamic creation done');
 	}
 }

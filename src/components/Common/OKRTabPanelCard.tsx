@@ -44,7 +44,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
-					onClick={(e) => handleCardClick(e, directData.employeeId)}
+					// onClick={(e) => handleCardClick(e, directData.employeeId)}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
 							? 'okr-tabpanel-compact-card'
