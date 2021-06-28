@@ -1,22 +1,20 @@
 import { PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { DiagramJsonHelper } from './diagram-json-helper';
 export class DiagramOkrHelper {
-	diagramIns;
-	diagramTemplateHelper;
-	firstRowHeight;
-	krHeight;
-	margin;
-	krSpace;
-	portY;
-	iconInfo;
-	port;
-	bindProps;
+	diagramIns: any;
+	diagramTemplateHelper: any;
+	firstRowHeight: any;
+	krHeight: any;
+	margin: any;
+	krSpace: any;
+	iconInfo: any;
+	port: any;
+	bindProps: any;
 	constructor() {
-		this.firstRowHeight = 178;
+		this.firstRowHeight = 180;
 		this.krHeight = 36;
 		this.margin = { left: 10, top: 10, right: 10, bottom: 10 };
 		this.krSpace = 5;
-		this.portY = 36;
 		this.iconInfo = {
 			width: 24,
 			height: 24,
@@ -25,23 +23,12 @@ export class DiagramOkrHelper {
 		this.port = { width: 24, height: 24, x: this.iconInfo.margin.left, y: 22 + this.iconInfo.margin.top };
 		this.bindProps = DiagramJsonHelper.bindProps;
 	}
-	getPortPoints(node, type) {
-		let data = node.data;
-		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
-		if (type === 'right') {
-			pts.x += 1;
-			if (data && data.isContributorExist && !data.isParentOkr) {
-				pts.x += ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
-			}
-		} else if (type == 'left') {
-			if (data && data.isSourceExist) {
-				pts.x = -(pts.x + ((this.port.x + this.port.width / 2) * 100) / node.width / 100);
-			}
-		}
-		return pts;
+	SetHelpers(diagramInstance: any) {
+		this.diagramIns = diagramInstance;
 	}
+
 	//#region - Parent Connector Port Creation
-	getLeftPort(node) {
+	getLeftPort(node: any) {
 		let pt = this.getPortPoints(node, 'left');
 		let leftMidPort = {
 			style: {
@@ -60,7 +47,7 @@ export class DiagramOkrHelper {
 		};
 		return leftMidPort;
 	}
-	getRightPort(node) {
+	getRightPort(node: any) {
 		let pt = this.getPortPoints(node, 'right');
 		let rightMidPort = {
 			style: {
@@ -79,26 +66,37 @@ export class DiagramOkrHelper {
 		};
 		return rightMidPort;
 	}
-	//#endregion
-	construtor() {}
-	SetHelpers(diagramInstance) {
-		this.diagramIns = diagramInstance;
+	getPortPoints(node: any, type: string) {
+		let data = node.data;
+		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
+		if (type === 'right') {
+			pts.x += 1;
+			if (data && data.isContributorExist && !data.isParentOkr) {
+				pts.x += ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
+			}
+		} else if (type == 'left') {
+			if (data && data.isSourceExist) {
+				pts.x = -(pts.x + ((this.port.x + this.port.width / 2) * 100) / node.width / 100);
+			}
+		}
+		return pts;
 	}
+	//#endregion
 
 	//#region Okr Templated Nodes Creation
-	GetOkrHeight(node) {
+	GetOkrHeight(node: any) {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
 			height += 2;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
-			height += Math.ceil(this.getTextWidth(node.data.name) / 275 - 1) * 12;
+			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
 		}
 		height += this.margin.bottom;
 		return height;
 	}
-	CreateOkrNodes(diagramInstance) {
+	CreateOkrNodes(diagramInstance: any) {
 		this.SetHelpers(diagramInstance);
 		let ins = this;
 		let nodes = this.diagramIns.nodes;
@@ -107,12 +105,12 @@ export class DiagramOkrHelper {
 			ins.CreateOkrNode(nodes[i], diagramInstance);
 		}
 	}
-	CreateOkrNode(node, diagramIns) {
+	CreateOkrNode(node: any, diagramIns: any) {
 		this.CreateOkrTopItem(node, diagramIns);
 		this.CreateKrResultItems(node, diagramIns);
 		//this.UpdateChildOffsets(node);
 	}
-	CreateOkrTopItem(nodeModel, diagramIns) {
+	CreateOkrTopItem(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let data = nodeModel.data;
 		let okrTopItem = {
@@ -166,21 +164,14 @@ export class DiagramOkrHelper {
 			diagramIns.add(sourceIcon);
 		}
 	}
-	AddChildren(parentNode, child, diagramIns) {
+	AddChildren(parentNode: any, child: any, diagramIns: any) {
 		diagramIns.addChild(parentNode, child);
 	}
-	getTextWidth(text, font) {
-		const canvas = document.createElement('canvas');
-		const context = canvas.getContext('2d');
-		font = '16px "DM Sans",sans-serif';
-		context.font = font || getComputedStyle(document.body).font;
 
-		return context.measureText(text).width;
-	}
-	CreateKrResultItems(nodeModel, diagramIns) {
+	CreateKrResultItems(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let okrData = nodeModel.data;
-		let firstRowHeight = this.firstRowHeight + Math.ceil(this.getTextWidth(okrData.name) / 275 - 1) * 12;
+		let firstRowHeight = this.firstRowHeight; //+ Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			let startY = firstRowHeight;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
@@ -208,16 +199,16 @@ export class DiagramOkrHelper {
 			}
 		}
 	}
-	UpdateChildOffsets(node) {
+	UpdateChildOffsets(node: any) {
 		if (this.diagramIns) {
 			let margin = this.margin;
-			let contributorIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_contributorIcon');
+			let contributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon');
 			if (contributorIcon) {
 				contributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
 				contributorIcon.offsetY =
 					node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			}
-			let sourceIcon = this.diagramIns.nodes.find((n) => n.id === node.id + '_sourceIcon');
+			let sourceIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_sourceIcon');
 			if (sourceIcon) {
 				sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
 				sourceIcon.offsetY =
@@ -225,5 +216,5 @@ export class DiagramOkrHelper {
 			}
 		}
 	}
-	#endregion;
+	//#endregion
 }
