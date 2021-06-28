@@ -1,6 +1,9 @@
 import React, { Fragment } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import DirectReportsMap from '../DirectReportsMap';
+// import DirectReportsMap from '../DirectReportsMap';
+import DirectReportsMap from '../DirectReportsMap/index2';
+import DirectReportsMapCompact from '../DirectReportsMap/compact';
+import DirectReportsMapUltra from '../DirectReportsMap/ultracompact';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 
@@ -9,7 +12,13 @@ export const DirectReportsTabs: React.FC<any> = (props) => {
 	return (
 		<Box className='alignment-direct-reports-tab'>
 			{directReportResultStatus === 'success' && directReportResult && directReportResult.length > 0 ? (
-				<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+				props.tabFilter === 'relaxed' ? (
+					<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+				) : props.tabFilter === 'compact' ? (
+					<DirectReportsMapCompact {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+				) : (
+					<DirectReportsMapUltra {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+				)
 			) : directReportResultStatus === 'pending' ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
