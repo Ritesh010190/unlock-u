@@ -276,7 +276,7 @@ export default class CompactViewOKRMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 265px)'}
+							height={'calc(100vh - 250px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'

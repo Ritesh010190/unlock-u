@@ -290,7 +290,7 @@
 	}
 }
 .tabpanel-inner {
-	padding: 1.25em 0 0 0;
+	//padding: 1.25em 0 0 0;
 	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
 	min-height: calc(100vh - 224px);
 }
@@ -476,6 +476,7 @@
 			.main-wrapper {
 				padding-bottom: 0px;
 				max-width: 100%;
+				min-height: 0px;
 				&::before {
 					content: '';
 					background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
