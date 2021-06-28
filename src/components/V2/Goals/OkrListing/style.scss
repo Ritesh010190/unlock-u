@@ -282,7 +282,6 @@
 	.my-obj-listing-content {
 		padding: 0;
 		margin-bottom: 1em;
-		cursor: pointer;
 		.my-obj-listing-inner {
 			padding: 0.3125em;
 			position: relative;
@@ -1633,6 +1632,15 @@
 				}
 			}
 		}
+		.my-obj-listing-content {
+			.my-obj-listing-inner {
+				.okr-head {
+					> svg {
+						display: none;
+					}
+				}
+			}
+		}
 	}
 }
 .okr-description-popup {
@@ -1683,7 +1691,7 @@
 		width: 495px;
 		height: 85px;
 		@include custom-scrollbar;
-        strong{
+		strong {
 			font-weight: $fontWeightBold;
 		}
 		a {
@@ -1805,8 +1813,8 @@
 .okr-tabs {
 	margin-right: 1em;
 	min-height: 60px;
-	.Mui-disabled{
-		opacity:1;
+	.Mui-disabled {
+		opacity: 1;
 	}
 	.MuiTab-root {
 		min-width: auto;
@@ -2121,7 +2129,8 @@
 	display: flex;
 	align-items: center;
 }
-.contributor-details-list.k-treeview p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
+.contributor-details-list.k-treeview
+	p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
 	padding: 0 0.625em 0 0.625em;
 	color: #626262;
 	background: rgba(98, 98, 98, 0.1);
@@ -2736,169 +2745,163 @@ span.text-name {
 	}
 }
 
-
 .pos-rel {
 	position: relative;
 }
 .pos-abs {
 	position: absolute;
 }
-.top0{
-	top:0;
+.top0 {
+	top: 0;
 }
 
-.contributor-details-popover.link-objective-popover{
-	margin:0px;
-	padding:0px;
-	min-width:636px;
-	max-height:400px;
+.contributor-details-popover.link-objective-popover {
+	margin: 0px;
+	padding: 0px;
+	min-width: 636px;
+	max-height: 400px;
 	border-radius: 6px;
-	.link_objective_main{
+	.link_objective_main {
 		position: relative;
 		background-color: #fff;
-		.disp-none{
-			display:none;
+		.disp-none {
+			display: none;
 		}
-		.search-link-objective{
-			border-bottom: 1px solid #EFEFEF;
+		.search-link-objective {
+			border-bottom: 1px solid #efefef;
 			.no-border {
 				border: none !important;
-				width:98%;
-				padding:0em;
-				margin:0em;
-				height:54px;
-				border-radius:0px;
-				.search-icon{
-				height:58px;
+				width: 98%;
+				padding: 0em;
+				margin: 0em;
+				height: 54px;
+				border-radius: 0px;
+				.search-icon {
+					height: 58px;
 				}
-				input{
-					width:90%;
-					padding-top:10px;
-					
+				input {
+					width: 90%;
+					padding-top: 10px;
 				}
-				input::placeholder{
-					font-weight:500;
-					font-size:14px;
+				input::placeholder {
+					font-weight: 500;
+					font-size: 14px;
 				}
-				span svg{
-					cursor:pointer;
+				span svg {
+					cursor: pointer;
 				}
 			}
 		}
-		.link-objective-search-users{
+		.link-objective-search-users {
 			width: 100%;
 			background-color: #fff;
 			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 			border-radius: 6px;
-			max-height:306px;
-			overflow:auto;
+			max-height: 306px;
+			overflow: auto;
 			.search-result:hover {
-				background-color:#EFEFEF;
+				background-color: #efefef;
 			}
-			.no-records-users{
-				height:306px;
-			  .no-teams{
-				padding-top: 3em;
-				  img{
-					max-width: 44%;
-				  }
-				  .no-record-message{
+			.no-records-users {
+				height: 306px;
+				.no-teams {
 					padding-top: 3em;
-				  }
-			  }
-
+					img {
+						max-width: 44%;
+					}
+					.no-record-message {
+						padding-top: 3em;
+					}
+				}
 			}
 		}
-		.linking-objective-content{
+		.linking-objective-content {
 			position: absolute;
 			background-color: #fff;
 			min-height: 306px;
 			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 			width: 100%;
 			z-index: -1;
-			top:3.5em;
-			.blur-list{
-				opacity:0.7;
+			top: 3.5em;
+			.blur-list {
+				opacity: 0.7;
 			}
-		.link-objective-tabs{
-			height:40px;
-			background: rgba(229, 240, 255, .5);
-			border-bottom:1.4px solid #EFEFEF;
-			font-size: 14px;
-			font-weight:400;
-			color:#292929;
-			.okr-tabs .MuiTab-root{
-				min-height:40px;
+			.link-objective-tabs {
+				height: 40px;
+				background: rgba(229, 240, 255, 0.5);
+				border-bottom: 1.4px solid #efefef;
+				font-size: 14px;
+				font-weight: 400;
+				color: #292929;
+				.okr-tabs .MuiTab-root {
+					min-height: 40px;
+				}
+				.okr-tabs .MuiTab-root:last-child {
+					color: #39a3fa;
+				}
 			}
-			.okr-tabs .MuiTab-root:last-child{
-				color:#39A3FA;
-			}
-		}
-		.link_objective_data{
-			font-size: 16px;
-			font-weight:500;
-			max-height: 17em;
-			overflow: auto;
-			.no-teams
-			{
-				padding-bottom:0em;
-			 img{
-				max-width: 44%;
-				margin-top: 1em;
-				min-width: 38%;
-			}
-			.no-record-message{
-				margin-top:3em;
-			}
-		}
-			ul li{
-				border-bottom:1.4px solid #EFEFEF;
-				padding: 0.9em 0.8em 0.9em 1.5em;
-				cursor: pointer;
-				.objective-chips{
-					font-weight:700;
-					margin-top: 0.625em;
-					span{
-						margin-right: 0.518em;
-						border-radius: 3px;
-						font-size: 10px;
-						display: inline-block;
-						max-width: 117px;
-						overflow: hidden;
-						white-space: nowrap;
-						text-overflow: ellipsis;
-						padding: 0em 0.6em;
+			.link_objective_data {
+				font-size: 16px;
+				font-weight: 500;
+				max-height: 17em;
+				overflow: auto;
+				.no-teams {
+					padding-bottom: 0em;
+					img {
+						max-width: 44%;
+						margin-top: 1em;
+						min-width: 38%;
 					}
-					.quarter-chip{
-						background: #E3E5E5;
-						color:#626262;
-					}
-					.performance-chip{
-						background: #FDE1CD;
-						color:#E1630B;
-					}
-					.management-chip{
-						background: #E5EABE;
-						color:#798902;
+					.no-record-message {
+						margin-top: 3em;
 					}
 				}
-			
-			}
-			.objective-ul li p:first-child{
-				font-weight: 500;
-			}
-			.objective-ul li:hover{
-				background: #EFEFEF;
-			}
-			.objective-ul li.active{
-				background: #E5F0FF;
+				ul li {
+					border-bottom: 1.4px solid #efefef;
+					padding: 0.9em 0.8em 0.9em 1.5em;
+					cursor: pointer;
+					.objective-chips {
+						font-weight: 700;
+						margin-top: 0.625em;
+						span {
+							margin-right: 0.518em;
+							border-radius: 3px;
+							font-size: 10px;
+							display: inline-block;
+							max-width: 117px;
+							overflow: hidden;
+							white-space: nowrap;
+							text-overflow: ellipsis;
+							padding: 0em 0.6em;
+						}
+						.quarter-chip {
+							background: #e3e5e5;
+							color: #626262;
+						}
+						.performance-chip {
+							background: #fde1cd;
+							color: #e1630b;
+						}
+						.management-chip {
+							background: #e5eabe;
+							color: #798902;
+						}
+					}
+				}
+				.objective-ul li p:first-child {
+					font-weight: 500;
+				}
+				.objective-ul li:hover {
+					background: #efefef;
+				}
+				.objective-ul li.active {
+					background: #e5f0ff;
+				}
 			}
 		}
 	}
-		
-	}
-	.link-objective-scroll{
-		margin-bottom:9em;
+	.link-objective-scroll {
+		margin-bottom: 9em;
 	}
 	.search-result {
 		display: flex;
@@ -2912,24 +2915,23 @@ span.text-name {
 		display: flex;
 		flex: 1;
 		align-items: center;
-		p:first-child{
-			font-weight:500;
-			color:#292929;
+		p:first-child {
+			font-weight: 500;
+			color: #292929;
 		}
-		p{
-			color:#626262;
+		p {
+			color: #626262;
 		}
 	}
-	.selected-user-link{
-		border-bottom: 1.4px solid #EFEFEF;
+	.selected-user-link {
+		border-bottom: 1.4px solid #efefef;
 	}
-	.search-user-close-icon{
+	.search-user-close-icon {
 		margin-top: 1.3em;
-        margin-right: 1em;
-
+		margin-right: 1em;
 	}
 	.info-details {
-		display:flex;
+		display: flex;
 	}
 	.myself-txt {
 		background: #e3e5e5;
@@ -2945,7 +2947,7 @@ span.text-name {
 	}
 }
 .linking-objective {
-	.link_objective_desc{
+	.link_objective_desc {
 		font-size: 14px;
 		font-style: italic;
 		font-weight: 500;
@@ -2954,65 +2956,65 @@ span.text-name {
 		cursor: default;
 		padding-left: 1.2em;
 	}
-	ul.objective-ul{
-		width:90%;
-		 li{
-		cursor: pointer;
-		p{
-			font-weight:500;
-		}
-		span.virtualdeleteicon{
-			float:right;
-			display:none;
-		}
-		.objective-chips{
-			font-size:10px;
-			font-weight:700;
-			margin-top: 1em;
-			float:left;
-			span{
-				margin-right: 0.518em;
-				border-radius: 3px;
+	ul.objective-ul {
+		width: 90%;
+		li {
+			cursor: pointer;
+			p {
+				font-weight: 500;
+			}
+			span.virtualdeleteicon {
+				float: right;
+				display: none;
+			}
+			.objective-chips {
 				font-size: 10px;
-				display: inline-block;
-				max-width: 117px;
-				overflow: hidden;
-				white-space: nowrap;
-				text-overflow: ellipsis;
-				padding: 0em 0.6em;
-			}
-			.quarter-chip{
-				background: #E3E5E5;
-				color:#626262;
-			}
-			.performance-chip{
-				background: #FDE1CD;
-				color:#E1630B;
-			}
-			.management-chip{
-				background: #E5EABE;
-				color:#798902;
+				font-weight: 700;
+				margin-top: 1em;
+				float: left;
+				span {
+					margin-right: 0.518em;
+					border-radius: 3px;
+					font-size: 10px;
+					display: inline-block;
+					max-width: 117px;
+					overflow: hidden;
+					white-space: nowrap;
+					text-overflow: ellipsis;
+					padding: 0em 0.6em;
+				}
+				.quarter-chip {
+					background: #e3e5e5;
+					color: #626262;
+				}
+				.performance-chip {
+					background: #fde1cd;
+					color: #e1630b;
+				}
+				.management-chip {
+					background: #e5eabe;
+					color: #798902;
+				}
 			}
 		}
 	}
-	}
-	
+
 	.assigned-link {
 		.left-content {
 			width:85%;
-			display: inline-block;
+			float:left;
 			.objective-chips {
 				width: 100%;
 			}
 		}
 		.right-content {
-			width:15%;
-			display: inline-block;
+			width:10%;
+			float:left;
 		}
 		.virtualdeleteicon {
 			float: unset;
 		}
-		&:hover{ 
+		&:hover {
 			.virtualdeleteicon {
 				display: block;
 				position: absolute;
@@ -3020,34 +3022,32 @@ span.text-name {
 		}
 	}
 }
-.link-objective-scroll{
-	margin-bottom:9em;
+.link-objective-scroll {
+	margin-bottom: 9em;
 }
 .link-objective-label {
-	color:$color1;
+	color: $color1;
 }
 .linking-objective {
 	padding-bottom: 1em;
 	padding-top: 0.5em;
 	cursor: pointer;
-	.link-objective-label{
+	.link-objective-label {
 		font-size: 16px;
 	}
 	svg {
 		margin-right: 0.2em;
 		vertical-align: middle;
-		margin-top:-3px;
+		margin-top: -3px;
 	}
-	
 }
-.search-result{
-	.search-user-info{
-		p{
-			span.organization-leader-name{
-				color:$color1;
+.search-result {
+	.search-user-info {
+		p {
+			span.organization-leader-name {
+				color: $color1;
 				text-decoration: underline;
 			}
 		}
 	}
 }
-
