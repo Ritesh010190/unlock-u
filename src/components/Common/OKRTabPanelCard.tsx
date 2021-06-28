@@ -125,7 +125,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									directReports={true}
 									panelUsed={props.panelUsed}
 									t={t}
-									poperPlacement={'bottom-start'}
+									poperPlacement={'bottom-end'}
 									poperContainer={false}
 									showGiveFeedback={1}
 								/>
