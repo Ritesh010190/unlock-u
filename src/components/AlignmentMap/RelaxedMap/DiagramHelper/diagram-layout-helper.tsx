@@ -27,12 +27,10 @@ export class DiagramLayoutHelper {
 				obj.id.indexOf('krResItem_') >= 0)
 		);
 	}
-	DoCustomOkrLayout(diagramInstance: any, diagramOkrHelper: any) {
+	DoCustomOkrLayout(diagramInstance: any, diagramOkrHelper: any, isExpanding: boolean = false) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
-		diagramInstance.nodes.forEach((n: any) => {
-			n.offsetX = 0;
-			n.offsetY = 0;
-		});
+		let startX = diagramInstance.scrollSettings.viewPortWidth / 2 - 520 / 2;
+
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
 			if (j.data && j.data.visible && j.data.isMyOkr) return true;
@@ -40,11 +38,18 @@ export class DiagramLayoutHelper {
 		myOkrData = myOkrData.sort(function (n1: any, n2: any) {
 			return n1.data.sIndex - n2.data.sIndex;
 		});
+		if (isExpanding && myOkrData && myOkrData.length > 0) {
+			startX = myOkrData[0].offsetX; // - diagramInstance.scrollSettings.viewPortWidth / 2;
+		}
+		diagramInstance.nodes.forEach((n: any) => {
+			n.offsetX = 0;
+			n.offsetY = 0;
+		});
 		let startY = 0;
 		for (let i = 0; i < myOkrData.length; i++) {
 			startY = startY ? startY : myOkrData[i].offsetY;
-			this.PositionNodes(diagramInstance, myOkrData[i], myOkrData[i].offsetX, startY, myOkrData[i].height, true);
-			this.PositionNodes(diagramInstance, myOkrData[i], myOkrData[i].offsetX, startY, myOkrData[i].height, false);
+			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true);
+			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false);
 			let nodes = nodeList.sort(function (n1: any, n2: any) {
 				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 			});
@@ -129,10 +134,8 @@ export class DiagramLayoutHelper {
 	//#endregion
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance: any) {
-		let ins = this;
-		let nodeList = this.GetLayoutNodes(diagramInstance);
-		let myOkrData = nodeList.filter((j: any) => {
-			return j.data && j.data.visible && j.data.isMyOkr;
+		let myOkrData = diagramInstance.nodes.filter((j: any) => {
+			return j.data && j.data.isMyOkr;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
@@ -145,8 +148,13 @@ export class DiagramLayoutHelper {
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 			//diagramInstance.zoomTo(zoomOutOptions);
-			let scrollX = myOkrData[0].offsetX - diagramInstance.scrollSettings.viewPortWidth / 2; //((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2));
-			let scrollY = myOkrData[0].offsetY - myOkrData[0].height / 2; //((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2));
+
+			let scrollX =
+				myOkrData[0].offsetX * intialZoom -
+				diagramInstance.scrollSettings.viewPortWidth / 2 +
+				(myOkrData[0].width / 2) * intialZoom;
+
+			let scrollY = myOkrData[0].offsetY * intialZoom - (myOkrData[0].height / 2) * intialZoom;
 			//scrollx= scrollx * intialzoom;
 			let scrollSettings = {
 				//Sets scroll status

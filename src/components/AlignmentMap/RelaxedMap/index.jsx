@@ -194,17 +194,27 @@ export default class RelaxedMap extends SampleBase {
 		}
 		return '';
 	};
-
-	render() {
-		const { alignResult } = this.props;
+	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
+			this.toggleDiagramLoading(true);
 			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
 			console.log('onAfterDiagramCreated started');
+			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
-		}, 100);
+		}, 10);
+	}
+	toggleDiagramLoading(isShow) {
+		let wText = document.querySelector('.control-section .welcome-content');
+		if (wText) {
+			wText.style.display = isShow ? '' : 'none';
+		}
+	}
+	render() {
+		const { alignResult } = this.props;
+		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -272,6 +282,11 @@ export default class RelaxedMap extends SampleBase {
 					</Box>
 				</Box>
 				<Box className='control-section'>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>Loading Relaxmap...</Typography>
+						</Box>
+					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
@@ -294,7 +309,6 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
 								type: 'ComplexHierarchicalTree',
 								orientation: 'LeftToRight',
 								horizontalSpacing: 200,
@@ -327,7 +341,7 @@ export default class RelaxedMap extends SampleBase {
 								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
 					</Box>
 				</Box>
