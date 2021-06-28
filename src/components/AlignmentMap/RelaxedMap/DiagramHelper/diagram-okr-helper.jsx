@@ -27,15 +27,15 @@ export class DiagramOkrHelper {
 	}
 	getPortPoints(node, type) {
 		let data = node.data;
-		let pts = { x: 0, y: ((this.port.y * 100) / node.height) / 100 };
-		if (type === "right") {
+		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
+		if (type === 'right') {
 			pts.x += 1;
 			if (data && data.isContributorExist && !data.isParentOkr) {
-				pts.x += (((this.port.x + this.port.width / 2) * 100) / node.width) / 100;
+				pts.x += ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
 			}
-		} else if (type == "left") {
+		} else if (type == 'left') {
 			if (data && data.isSourceExist) {
-				pts.x = -(pts.x + (((this.port.x + this.port.width / 2) * 100) / node.width) / 100);
+				pts.x = -(pts.x + ((this.port.x + this.port.width / 2) * 100) / node.width / 100);
 			}
 		}
 		return pts;
@@ -138,14 +138,14 @@ export class DiagramOkrHelper {
 				width: this.iconInfo.height,
 				data: { isContributorExist: data.isContributorExist, isParentOkr: data.isParentOkr },
 				style: {
-					strokeColor: "none",
-					fill: "none"
+					strokeColor: 'none',
+					fill: 'none',
 				},
 				shape: {
-					type: 'HTML'
+					type: 'HTML',
 				},
-				excludeFromLayout: true
-			}
+				excludeFromLayout: true,
+			};
 			diagramIns.add(contributorIcon);
 		}
 		if (data.isSourceExist) {

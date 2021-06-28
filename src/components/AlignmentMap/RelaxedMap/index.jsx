@@ -94,10 +94,12 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// }
 		if (node.data) {
-			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
-				return (<IconButton className='connect-icon connect-icon-first'>
-					<IndividualSmallIcon />
-				</IconButton>);
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
+				return (
+					<IconButton className='connect-icon connect-icon-first'>
+						<IndividualSmallIcon />
+					</IconButton>
+				);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
 				return (
