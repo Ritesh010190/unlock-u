@@ -21,7 +21,7 @@ import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { DiagramJsonHelper } from '../RelaxedMap/DiagramHelper/diagram-json-helper';
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
 	const {
@@ -38,7 +38,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		setGoalDetail,
 		fetchOkr,
 		listOkrResult,
-		krItemId
+		krItemId,
 	} = props;
 	const okr = data.data;
 	const getKrItem = (okrObj: any, krId: string): any => {
@@ -46,7 +46,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			return okrObj.okrViewKeyResults.find((kr: any) => kr[DiagramJsonHelper.bindProps.krId] === krId);
 		}
 		return null;
-	}
+	};
 	const krItem = getKrItem(okr, krItemId);
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	const [showKr, setShowKr] = useState(false);
@@ -73,7 +73,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
@@ -340,8 +339,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-										? objectiveDetail.isPrivate
-										: goalsAttribute.isPrivate,
+									? objectiveDetail.isPrivate
+									: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -424,8 +423,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
-				? true
-				: true;
+			? true
+			: true;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
@@ -497,7 +496,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-kr-card relaxed-card'>
 				<Box className='alignment-kr kr-list'>
-					{okr.okrViewKeyResults && krItem &&
+					{okr.okrViewKeyResults && krItem && (
 						<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
 							{/* {okr?.parent !== '' && (
 								<IconButton className='connect-icon connect-icon-link'>
@@ -522,7 +521,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									type={'krAlignmentMap'}
 									t={t}
 									updateProgress={props.updateProgress}
-									showEditLoader={() => { }}
+									showEditLoader={() => {}}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 								/>
@@ -588,7 +587,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								)}
 							</Box>
 						</Box>
-					}
+					)}
 				</Box>
 				{/* {openObjectAttribute && ( */}
 				<GoalAttributes
@@ -625,4 +624,3 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 };
 
 export default KrResultItemCard;
-

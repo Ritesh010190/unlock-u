@@ -1,15 +1,15 @@
 export class DiagramJsonHelper {
 	static bindProps = {
-		okrId: "objectiveUniqueId",
-		okrParent: "parent",
-		krId: "krUniqueId",
-		krParent: "parentId"
-	}
+		okrId: 'objectiveUniqueId',
+		okrParent: 'parent',
+		krId: 'krUniqueId',
+		krParent: 'parentId',
+	};
 	static diagramIns: any;
 	static jsonData: any;
 	static allKrNodes = [];
 	static allKrLink = [];
-	constructor() { }
+	constructor() {}
 	static SetDiagramIns(diagramIns: any) {
 		this.diagramIns = diagramIns;
 	}
@@ -20,9 +20,9 @@ export class DiagramJsonHelper {
 		this.SetData(jsonData);
 		for (let i = 0; i < this.jsonData.length; i++) {
 			let data = this.jsonData[i];
-			data["visible"] = false;
-			data["isExpanded"] = true;
-			data["jsonNode"] = true;
+			data['visible'] = false;
+			data['isExpanded'] = true;
+			data['jsonNode'] = true;
 			if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
 					let result = data.okrViewKeyResults[j];
@@ -45,9 +45,9 @@ export class DiagramJsonHelper {
 		let ins = this;
 		if (myOkrList) {
 			myOkrList.forEach((d: any, index: number) => {
-				d["sIndex"] = index;
-				d["isExpanded"] = false;
-				d["visible"] = true;
+				d['sIndex'] = index;
+				d['isExpanded'] = false;
+				d['visible'] = true;
 				ins.UpdatMyOkrParents(d);
 			});
 		}
@@ -56,7 +56,7 @@ export class DiagramJsonHelper {
 		if (myOkrJson) {
 			for (let i = 0; i < myOkrJson.parent.length; i++) {
 				let parentJson = this.jsonData.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
-				parentJson["isParentOkr"] = true;
+				parentJson['isParentOkr'] = true;
 				this.UpdatMyOkrParents(parentJson);
 			}
 		}

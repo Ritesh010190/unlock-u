@@ -1,5 +1,5 @@
 export class DiagramHelperUtil {
-	constructor() { }
+	constructor() {}
 	static isNullOrUndefined(val: any) {
 		return val === null || val === undefined;
 	}
