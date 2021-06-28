@@ -94,27 +94,10 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// }
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={node}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-					/>
-				);
-			}
-			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-first'>
-						<IndividualSmallIcon />
-					</IconButton>
-				);
+			if (node.id.indexOf("contributorIcon") >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
+				return (<IconButton className='connect-icon connect-icon-first'>
+					<IndividualSmallIcon />
+				</IconButton>);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
 				return (
@@ -188,6 +171,21 @@ export default class RelaxedMap extends SampleBase {
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
 						// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+			if (node.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
 					/>
 				);
 			}
