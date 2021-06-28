@@ -290,7 +290,7 @@ export default class RelaxedMap extends SampleBase {
 								doBinding: (nodeModel, data, diagram) => {
 									nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								}
+								},
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,

@@ -300,7 +300,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
-	if (!diagramSelectionHelper.IsSelectionHelper(obj) ) {
+	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
 		//obj.visible = false;
 		obj.style = {
 			fill: 'none',
@@ -318,7 +318,7 @@ function nodeDefaults(obj, diagram) {
 	return obj;
 }
 //sets default value for Connector.
-function connectorDefaults(connector, diagram) {	
+function connectorDefaults(connector, diagram) {
 	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';

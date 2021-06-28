@@ -228,8 +228,8 @@ export default class CompactViewOKRMap extends SampleBase {
 						item.parent = '';
 					}
 					return item;
-				});				
-				DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+				});
+			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 		}
 
 		return (
