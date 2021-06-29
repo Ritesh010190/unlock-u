@@ -97,11 +97,11 @@
 				padding: 0px !important;
 				min-width: 1.75em;
 				min-height: 1.75em;
-				button {
+				button.e-btn {
 					background: $backgroundColor1;
 					width: 28px !important;
 					height: 28px;
-					border: 1.4px solid $color2Light1;
+					border: 1px solid $color2Light1;
 					@include border-radius(32px);
 					padding: 0px !important;
 					text-align: center;

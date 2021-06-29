@@ -190,7 +190,7 @@ export class DiagramLayoutHelper {
 							diagramOkrHelper.UpdateChildOffsets(item);
 						}
 					}
-					prevY = item.offsetY + 200 + diagramIns.layout.verticalSpacing;
+					prevY = item.offsetY + 120 + diagramIns.layout.verticalSpacing;
 					//200 is min node height
 					prevNode = item;
 				}

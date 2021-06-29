@@ -91,7 +91,7 @@ export class DiagramOkrHelper {
 		} /*else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
-			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
+			height += resCount * this.krHeight + (resCount - 1) * this.krSpace + 14;
 		}
 		height += this.margin.bottom;*/
 		return height;
