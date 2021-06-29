@@ -91,8 +91,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (selectedTeams && selectedTeams.length > 0) {
-			if(selectedTeams) {
-				if(selectedTeams[0].id != goalsAttribute.teamId){
+			if (selectedTeams) {
+				if (selectedTeams[0].id != goalsAttribute.teamId) {
 					setGoalsAttribute({
 						...goalsAttribute,
 						teamOkrRequests: selectedTeams,
@@ -214,8 +214,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setShowTeamsOkr(true);
 			getUserTeams();
 			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
-				setGoalsAttribute({ 
-					...goalsAttribute, 
+				setGoalsAttribute({
+					...goalsAttribute,
 					goalTypeId: item.goalTypeId,
 					owner: loggedInUserDetail.employeeId,
 					ownerDesignation: loggedInUserDetail.designation,
@@ -223,12 +223,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerFirstName: loggedInUserDetail.firstName,
 					ownerLastName: loggedInUserDetail.lastName,
 					ownerImagePath: loggedInUserDetail.imagePath,
-					ownerEmployeeCode: loggedInUserDetail.employeeCode 
+					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
 			} else {
-				setGoalsAttribute({ 
-					...goalsAttribute, 
-					goalTypeId: item.goalTypeId
+				setGoalsAttribute({
+					...goalsAttribute,
+					goalTypeId: item.goalTypeId,
 				});
 			}
 		} else {
@@ -250,16 +250,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerFirstName: loggedInUserDetail.firstName,
 					ownerLastName: loggedInUserDetail.lastName,
 					ownerImagePath: loggedInUserDetail.imagePath,
-					ownerEmployeeCode: loggedInUserDetail.employeeCode
-				}); 
+					ownerEmployeeCode: loggedInUserDetail.employeeCode,
+				});
 			} else {
 				setGoalsAttribute({
 					...goalsAttribute,
 					goalTypeId: item.goalTypeId,
 					teamId: 0,
 					teamName: '',
-					teamOkrRequests: []
-				}); 
+					teamOkrRequests: [],
+				});
 			}
 		}
 	};
@@ -357,11 +357,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			let userExists = false;
 			apiRes?.data?.entity?.teamEmployees.map((teamItem: any) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
-				if(teamItem?.employeeId == loggedInUserDetail?.employeeId) {
+				if (teamItem?.employeeId == loggedInUserDetail?.employeeId) {
 					userExists = true;
 				}
 			});
-			if(!userExists) {
+			if (!userExists) {
 				const userData = {
 					employeeId: loggedInUserDetail.employeeId,
 					employeeCode: loggedInUserDetail.employeeCode,
@@ -477,8 +477,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							1
 					);
 				}
-				setGoalsAttribute({ 
-					...goalsAttribute, 
+				setGoalsAttribute({
+					...goalsAttribute,
 					isPrivate: modalProps.data,
 					owner: loggedInUserDetail.employeeId,
 					ownerDesignation: loggedInUserDetail.designation,
@@ -486,7 +486,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerFirstName: loggedInUserDetail.firstName,
 					ownerLastName: loggedInUserDetail.lastName,
 					ownerImagePath: loggedInUserDetail.imagePath,
-					ownerEmployeeCode: loggedInUserDetail.employeeCode
+					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
 				setShowChips(false);
 				setSelectedTeams([]);
@@ -512,9 +512,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			} else {
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
 			}
-			setGoalsAttribute({ 
-				...goalsAttribute, 
-				isPrivate: event.target.checked, 
+			setGoalsAttribute({
+				...goalsAttribute,
+				isPrivate: event.target.checked,
 				teamOkrRequests: [],
 				owner: loggedInUserDetail.employeeId,
 				ownerDesignation: loggedInUserDetail.designation,
@@ -522,7 +522,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				ownerFirstName: loggedInUserDetail.firstName,
 				ownerLastName: loggedInUserDetail.lastName,
 				ownerImagePath: loggedInUserDetail.imagePath,
-				ownerEmployeeCode: loggedInUserDetail.employeeCode 
+				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
 		}
 	};
@@ -629,7 +629,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
-{goalsAttribute.type}
+										{goalsAttribute.type}
 										<Grid item>
 											<Switch
 												name='checkedB'
@@ -643,7 +643,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												onChange={(event) => {
 													handleIsPrivate(event);
 												}}
-												disabled={goalsAttribute.goalObjectiveId && goalsAttribute?.goalObjectiveId != 0 && goalsAttribute.createdBy != loggedInUserDetail.employeeId}
+												disabled={
+													goalsAttribute.goalObjectiveId &&
+													goalsAttribute?.goalObjectiveId != 0 &&
+													goalsAttribute.createdBy != loggedInUserDetail.employeeId
+												}
 											/>
 										</Grid>
 										<Grid item>{t('privateLabel')}</Grid>
@@ -696,7 +700,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	}}
 																	text={item.name}
 																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																	disabled={goalsAttribute.goalObjectiveId && goalsAttribute?.goalObjectiveId != 0 && goalsAttribute.createdBy != loggedInUserDetail.employeeId}
+																	disabled={
+																		goalsAttribute.goalObjectiveId &&
+																		goalsAttribute?.goalObjectiveId != 0 &&
+																		goalsAttribute.createdBy != loggedInUserDetail.employeeId
+																	}
 																/>
 															)
 														)}
@@ -732,7 +740,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								teamsLoading={teamsLoading}
 								setDataUpdated={setDataUpdated}
 								setIsSaveDisabled={setIsSaveDisabled}
-								editEnabled={goalsAttribute.goalObjectiveId && goalsAttribute?.goalObjectiveId != 0 && goalsAttribute.createdBy != loggedInUserDetail.employeeId}
+								editEnabled={
+									goalsAttribute.goalObjectiveId &&
+									goalsAttribute?.goalObjectiveId != 0 &&
+									goalsAttribute.createdBy != loggedInUserDetail.employeeId
+								}
 								totalCount={totalCount}
 								t={t}
 								setDeletedNodes={setDeletedNodes}
@@ -787,18 +799,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																	{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
-																		goalsAttribute.goalObjectiveId && goalsAttribute?.goalObjectiveId != 0 && 
-																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ?
-																		'' :
-																		<OKRButton 
-																			icon={<DownFilledArrow />}
-																			handleClick={(event:any) => {
-																				setCustomStyle(false);
-																				setAddContributorAnchorEl(event.currentTarget);
-																				setAddContributorOpen(true);
-																				onHandleLinkOwnerClick();
-																			}}
-																		></OKRButton>
+																		goalsAttribute.goalObjectiveId &&
+																		goalsAttribute?.goalObjectiveId != 0 &&
+																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ? (
+																			''
+																		) : (
+																			<OKRButton
+																				icon={<DownFilledArrow />}
+																				handleClick={(event: any) => {
+																					setCustomStyle(false);
+																					setAddContributorAnchorEl(event.currentTarget);
+																					setAddContributorOpen(true);
+																					onHandleLinkOwnerClick();
+																				}}
+																			></OKRButton>
+																		)
 																	) : (
 																		<></>
 																	)}
@@ -810,7 +825,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	className={`teams-listing ${
 																		goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
 																	}`}
-																	
 																>
 																	<Box className='owner-info'>
 																		<ListItemAvatar>
@@ -836,18 +850,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																	{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
-																		goalsAttribute.goalObjectiveId && goalsAttribute?.goalObjectiveId != 0 && 
-																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ?
-																		'' :
-																		<OKRButton 
-																			icon={<DownFilledArrow />}
-																			handleClick={(event:any) => {
-																				setCustomStyle(false);
-																				setAddContributorAnchorEl(event.currentTarget);
-																				setAddContributorOpen(true);
-																				onHandleLinkOwnerClick();
-																			}}
-																		></OKRButton>
+																		goalsAttribute.goalObjectiveId &&
+																		goalsAttribute?.goalObjectiveId != 0 &&
+																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ? (
+																			''
+																		) : (
+																			<OKRButton
+																				icon={<DownFilledArrow />}
+																				handleClick={(event: any) => {
+																					setCustomStyle(false);
+																					setAddContributorAnchorEl(event.currentTarget);
+																					setAddContributorOpen(true);
+																					onHandleLinkOwnerClick();
+																				}}
+																			></OKRButton>
+																		)
 																	) : (
 																		<></>
 																	)}
@@ -878,10 +895,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															/>
 														)}
 													</Box>
-										
 												</Box>
 											</Box>
-											</Box>
+										</Box>
 										/*)*/
 									}
 								</Box>

@@ -179,10 +179,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
-		if(selectedContributorDetails.goalTypeId == 1) {
+		if (selectedContributorDetails.goalTypeId == 1) {
 			setKRContributorDetail({
 				...krContributorDetail,
-				assignmentTypeId: selectedContributorDetails.assignmentTypeId
+				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
 			});
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
@@ -403,7 +403,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	const isAssignmentObjectiveDisabled = (item: any) => {
-		if(krContributorDetail?.goalTypeId == 1 && item?.assignmentTypeId == 1) {
+		if (krContributorDetail?.goalTypeId == 1 && item?.assignmentTypeId == 1) {
 			return true;
 		}
 		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {

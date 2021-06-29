@@ -733,7 +733,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else {
 			ownerId = objectiveDetail.owner;
 		}
-		if(ownerId !== null && ownerId != loggedInUserDetail.employeeId) {
+		if (ownerId !== null && ownerId != loggedInUserDetail.employeeId) {
 			return true;
 		}
 		if (objectiveDetail?.isPrivate) {

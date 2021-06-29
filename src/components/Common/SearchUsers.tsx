@@ -259,7 +259,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
 					)
 				) {
-					if(isLeaderClicked === true){
+					if (isLeaderClicked === true) {
 						selected.isLeaderClicked = true;
 						setIsLeaderClicked(false);
 					}
@@ -366,9 +366,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													option.firstName ? (
 														<span>
 															{t('leaderLable')}&nbsp;-&nbsp;
-															<span className='organization-leader-name' 
-																onClick={leaderClicked}
-															>
+															<span className='organization-leader-name' onClick={leaderClicked}>
 																{option.firstName} {option.lastName}
 															</span>
 														</span>

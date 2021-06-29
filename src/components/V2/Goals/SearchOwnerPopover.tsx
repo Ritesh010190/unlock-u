@@ -38,8 +38,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		totalCount: 0,
 	});
 	useEffect(() => {
-		setInitial({...initial,
-			options: linkObjectiveData, })
+		setInitial({ ...initial, options: linkObjectiveData });
 	}, [linkObjectiveData]);
 
 	const NoRecordFound = (detail: any) => {
@@ -73,7 +72,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 	};
 	const handleInputThrottled = (searchString: string) => {
 		setsearchValue(searchString);
-		let filteredLink:any = [];
+		let filteredLink: any = [];
 		linkObjectiveData.forEach((element: any) => {
 			if (
 				element.firstName.toLowerCase().indexOf(searchString.toLowerCase()) > -1 ||
@@ -89,7 +88,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 			totalCount: filteredLink.length,
 			selected: null,
 		});
-	}
+	};
 	const clearSearch = () => {
 		setsearchValue('');
 		setInitial({
@@ -107,25 +106,25 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 					<Box className='contributor-details-popover link-objective-popover pos-abs top0'>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Box className='link_objective_main'>
-									<Box className='search-link-objective'>
-										<div className='search-btn no-border'>
-											<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
-											<InputBase
-												placeholder={searchPlaceHolderText}
-												className='search-area objective-search no-border'
-												autoFocus={true}
-												onChange={(e) => handleInputThrottled(e.target.value)}
-												value={searchValue}
-											/>
-											<span
-												onClick={(e) => {
-													clearSearch();
-												}}
-											>
-												<LinkDeleteIcon />
-											</span>
-										</div>
-									</Box>
+								<Box className='search-link-objective'>
+									<div className='search-btn no-border'>
+										<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
+										<InputBase
+											placeholder={searchPlaceHolderText}
+											className='search-area objective-search no-border'
+											autoFocus={true}
+											onChange={(e) => handleInputThrottled(e.target.value)}
+											value={searchValue}
+										/>
+										<span
+											onClick={(e) => {
+												clearSearch();
+											}}
+										>
+											<LinkDeleteIcon />
+										</span>
+									</div>
+								</Box>
 								<Box className={`link-objective-search-users`} id='custom-scroll'>
 									{initial.options.length > 0 ? (
 										initial.options.map((option: any) => {
@@ -147,19 +146,17 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 																<Typography variant='body2' color='textSecondary'>
 																	{option.designation}
 																</Typography>
-																{
-																	option?.self !== true && ( 
-																		<Box className='teams-chips'>
-																			<Chip
-																				className='chip'
-																				label={option.organisationName}
-																				title={option.organisationName}
-																			/>
-																		</Box>)
-																}
+																{option?.self !== true && (
+																	<Box className='teams-chips'>
+																		<Chip
+																			className='chip'
+																			label={option.organisationName}
+																			title={option.organisationName}
+																		/>
+																	</Box>
+																)}
 															</Box>
 														</Box>
-														
 													</Box>
 												</Fragment>
 											);
@@ -168,13 +165,13 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 										<Box className={` no-records-users`}>
 											<NoRecordFound />
 										</Box>
-									) : linkOwnerLoading === true ?
+									) : linkOwnerLoading === true ? (
 										<span className='loader-owner'> Loading...</span>
-									:(
+									) : (
 										'Type to search'
 									)}
 								</Box>
-								</Box>
+							</Box>
 						</ClickAwayListener>
 					</Box>
 				) : (
@@ -182,6 +179,5 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 				)}
 			</Box>
 		</Box>
-		
 	);
 };
