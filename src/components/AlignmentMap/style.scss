@@ -61,6 +61,10 @@
 
 	.diagram-control-pane {
 		margin: 0 0px;
+		.e-menu-wrapper,
+		.e-keyboard {
+			display: none;
+		}
 		.control-panel {
 			padding: 0 3%;
 			#toolbar_diagram {
@@ -220,7 +224,7 @@
 			}
 		}
 		#diagramcontent {
-			@include custom-scrollbar;
+			@include horizontal-custom-scrollbar;
 		}
 		#diagram_diagramPorts_svg {
 			rect {
@@ -463,6 +467,8 @@
 		&.people-maps-wrapper {
 			background: $color12;
 			padding-bottom: 0px;
+			overflow: hidden;
+			height: 100vh;
 			.welcome-content {
 				margin-top: 2em;
 				object {
