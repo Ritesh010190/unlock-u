@@ -189,12 +189,20 @@ export const OkrCard: React.FC<any> = (props) => {
 								autoHideDuration: 5000,
 							});
 						} else if (teamDetails.teamFound === 'no') {
-							enqueueSnackbar(t('notAlignedToTeam'), {
-								variant: 'error',
-								autoHideDuration: 5000,
-							});
+							if(data?.entity?.myGoalOkrResponses?.length > 0){
+								enqueueSnackbar(t('alreadyAlignedToTeam'), {
+									variant: 'success',
+									autoHideDuration: 5000,
+								});
+							} else {
+								enqueueSnackbar(t('notAlignedToTeam'), {
+									variant: 'error',
+									autoHideDuration: 5000,
+								});
+							}
 						}
 						delete teamDetails.teamFound;
+						localStorage.setItem('teamId', JSON.stringify(teamDetails));
 					}
 				})
 				.catch((_error: any) => {
