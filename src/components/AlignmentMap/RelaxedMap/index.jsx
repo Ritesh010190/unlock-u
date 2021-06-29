@@ -284,7 +284,7 @@ export default class RelaxedMap extends SampleBase {
 				<Box className='control-section'>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography>Loading Relaxmap...</Typography>
+							<Typography>Loading...</Typography>
 						</Box>
 					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
