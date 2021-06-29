@@ -284,7 +284,26 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
-	const handleBecomeAContributor = async (event: any, krDetails: any, okrDetails: any) => {
+
+	const handleBecomeAContributor = (kr: any, okr: any) => {
+		if (okr.objectiveId > 0) {
+			Promise.allSettled([props.getOkrDetail(okr.objectiveId), props.getKrDetail(kr.krId)]).then((response: any) => {
+				if (response) {
+					let getOKRDetail =
+						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+					let getKRDetail =
+						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+						} else {
+							_handleBecomeAContributor(getKRDetail.data.entity, getOKRDetail.data.entity);
+						}
+					}
+				}
+			});
+		}
+	};
+	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 
 		const { objectiveName } = okrDetails;
@@ -421,7 +440,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
-				props.fetchOkr();
 			}
 		}
 	};
@@ -444,55 +462,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				setOpenAddContributorDrawer(false);
 				setKRAttrDateError(defaultKRDateError);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
-				props.fetchOkr();
 			}
 		}
-	};
-
-	const validateAddContributorForm = (formData: any) => {
-		if (formData.assignmentTypeId === Enums.TWO) {
-			if (!formData.objectiveName) {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			} else if (formData.objectiveName.trim() === '') {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			}
-		}
-		if (!formData.keyResult) {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		} else if (formData.keyResult.trim() === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
-		}
-		return true;
 	};
 
 	return (
@@ -682,19 +653,21 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
-											// goalType === 'kr' && (
-											// 	<MenuItem
-											// 		key={'become-a-contributor'}
-											// 		onClick={(e) => {
-											// 			handleBecomeAContributor(e, kr, okr);
-											// 		}}
-											// 	>
-											// 		<ListItemIcon>
-											// 			<RequestOneOnOneIcon />
-											// 		</ListItemIcon>
-											// 		<ListItemText primary={t('becomeAContributor')} />
-											// 	</MenuItem>
-											// ),
+											goalType === 'kr' && (
+												<MenuItem
+													key={'become-a-contributor'}
+													onClick={(e) => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														handleBecomeAContributor(kr, okr);
+													}}
+												>
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('becomeAContributor')} />
+												</MenuItem>
+											),
 										]}
 
 									{alignmentMap &&

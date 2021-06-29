@@ -46,19 +46,19 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 				className={
 					okr?.krStatusId === Enums.KR_STATUS_PENDING
 						? 'alignment-card ultra-compact-view ultra-view-orphan orphan-btn-active'
-						: 'alignment-card ultra-compact-view ultra-view-orphan'
+						: 'alignment-card ultra-compact-view ultra-view-orphan '
 				}
 			>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
+						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
-						</IconButton>
+						</IconButton>*/}
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
 								<img src={krFlag} alt='Kr Flag' />

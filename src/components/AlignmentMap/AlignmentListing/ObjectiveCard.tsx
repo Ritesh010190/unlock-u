@@ -490,7 +490,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
-							{okr?.isContributorExist === true && (
+							{/* {okr?.isContributorExist === true && (
 								<IconButton className='connect-icon connect-icon-first'>
 									<IndividualSmallIcon />
 								</IconButton>
@@ -499,7 +499,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<IconButton className='connect-icon connect-icon-arrow'>
 									<RightArrowIcon />
 								</IconButton>
-							)}
+							)} */}
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
@@ -570,53 +570,53 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Box>
 								)}
 						</Box>
-						<Box className='alignedRow'>
-							<Box className='usersAligned'>
-								<UserAvatarGroup
-									{...props}
-									contributorDetails={
-										okr.okrViewContributors && okr.okrViewContributors.length
-											? okr.okrViewContributors.filter(
-													(items: any) =>
-														(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-														items.userType !== 'Owner'
-											  )
-											: []
-									}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={false}
-									max={3}
-									loginUserAvatar={
-										okr.okrViewContributors && okr.okrViewContributors.length
+					</Box>
+					<Box className='alignedRow'>
+						<Box className='usersAligned'>
+							<UserAvatarGroup
+								{...props}
+								contributorDetails={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.filter(
+												(items: any) =>
+													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
+													items.userType !== 'Owner'
+										  )
+										: []
+								}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								max={3}
+								loginUserAvatar={
+									okr.okrViewContributors && okr.okrViewContributors.length
+										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
 											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-												? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-												: okr
 											: okr
-									}
-									currentUser={currentUser}
-									contributorDetailsType={true}
-									isOnHoverVisible={true}
-									poperContainer={false}
-								/>
+										: okr
+								}
+								currentUser={currentUser}
+								contributorDetailsType={true}
+								isOnHoverVisible={true}
+								poperContainer={false}
+							/>
+						</Box>
+
+						<Box className='cycleProgress'>
+							<Box className='quaterCycle'>
+								<Box className='date-settings alignment-date-settings'>
+									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
+									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+								</Box>
 							</Box>
 
-							<Box className='cycleProgress'>
-								<Box className='quaterCycle'>
-									<Box className='date-settings alignment-date-settings'>
-										<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
-										<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
-									</Box>
-								</Box>
-
-								<Box className='progressChart'>
-									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
-								</Box>
+							<Box className='progressChart'>
+								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 						</Box>
 					</Box>
 				</Box>
-				<Box className='kr-list'>
+				<Box className='hidden-kr-list'>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>

@@ -36,6 +36,7 @@ import {
 	updateKrAttributes,
 	resetObjective,
 	fetchObjectiveList,
+	becomeContributor,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -141,6 +142,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateKrAttributes,
 			addOrganisationFilter,
 			fetchObjectiveList,
+			becomeContributor,
 		},
 		dispatch
 	);
