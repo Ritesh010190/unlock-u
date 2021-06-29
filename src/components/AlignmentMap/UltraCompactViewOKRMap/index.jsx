@@ -99,16 +99,16 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 			if (node.data.objectiveType === 2) {
 				return (
 					<UltraCompactStandaloneCard
-					{...this.props}
-					data={node}
-					userDetail={this.props.userDetail}
-					handleDeleteOkr={this.props.handleDeleteOkr}
-					setOpenDrawer={this.props.setOpenDrawer}
-					setModalProps={this.props.setModalProps}
-					updateProgress={this.props.updateProgress}
-					showEditLoader={this.props.showEditLoader}
-					isLocked={this.props.isLocked}
-				/>
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
 				);
 			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
@@ -152,10 +152,10 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -189,7 +189,6 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 					/>
 				);
 			}
-			
 		}
 		return '';
 	};
@@ -296,7 +295,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							scrollSettings={{
-								scrollLimit: 'infinity'
+								scrollLimit: 'infinity',
 							}}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
@@ -307,7 +306,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 								doBinding: (nodeModel, data, diagram) => {
 									//nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								}
+								},
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
@@ -348,7 +347,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
-			</Box >
+			</Box>
 		);
 	}
 }

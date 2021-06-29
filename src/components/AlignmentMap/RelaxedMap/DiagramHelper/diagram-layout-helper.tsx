@@ -4,7 +4,7 @@ let diagramIns: any;
 let diagramOkrHelper: DiagramOkrHelper;
 let layoutNodes;
 export class DiagramLayoutHelper {
-	constructor(diagramInstance: any) { }
+	constructor(diagramInstance: any) {}
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -136,12 +136,12 @@ export class DiagramLayoutHelper {
 	FocusMyOkrs(diagramInstance: any) {
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
-			return j.data && j.data.visible && j.data.isMyOkr
+			return j.data && j.data.visible && j.data.isMyOkr;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
 			let extraLeftRightSpace = 50;
-			let totalWidth = (myOkrData[0].width * 3) + (2 * layoutHSpace) + extraLeftRightSpace; // layout spacing;
+			let totalWidth = myOkrData[0].width * 3 + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
@@ -151,20 +151,18 @@ export class DiagramLayoutHelper {
 			diagramInstance.zoomTo(zoomOutOptions);
 
 			let topMargin = 10;
-			let scrollX = ((myOkrData[0].offsetX * intialZoom) - (diagramInstance.scrollSettings.viewPortWidth / 2));
-			let scrollY = ((myOkrData[0].offsetY * intialZoom) - ((myOkrData[0].height * intialZoom)));
+			let scrollX = myOkrData[0].offsetX * intialZoom - diagramInstance.scrollSettings.viewPortWidth / 2;
+			let scrollY = myOkrData[0].offsetY * intialZoom - myOkrData[0].height * intialZoom;
 			//scrollx= scrollx * intialzoom;
 			let scrollSettings = {
 				//Sets scroll status
-				horizontalOffset: -(scrollX),
+				horizontalOffset: -scrollX,
 				verticalOffset: -(scrollY + topMargin),
-				scrollLimit: 'infinity'
-			}
+				scrollLimit: 'infinity',
+			};
 			diagramInstance.scrollSettings = scrollSettings;
 
-
 			diagramInstance.dataBind();
-
 		}
 	}
 	//#endregion

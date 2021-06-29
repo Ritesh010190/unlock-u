@@ -152,10 +152,10 @@ export default class CompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -188,7 +188,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						isLocked={this.props.isLocked}
 					/>
 				);
-			}			
+			}
 		}
 		return '';
 	};
@@ -295,7 +295,7 @@ export default class CompactViewOKRMap extends SampleBase {
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							scrollSettings={{
-								scrollLimit: 'infinity'
+								scrollLimit: 'infinity',
 							}}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
@@ -306,7 +306,7 @@ export default class CompactViewOKRMap extends SampleBase {
 								doBinding: (nodeModel, data, diagram) => {
 									//nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								}
+								},
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
