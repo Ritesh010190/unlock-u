@@ -727,6 +727,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
 			return true;
 		}
+		let ownerId = null;
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
+			ownerId = goalDetail.okr.owner;
+		} else {
+			ownerId = objectiveDetail.owner;
+		}
+		if (ownerId !== null && ownerId != loggedInUserDetail.employeeId) {
+			return true;
+		}
 		if (objectiveDetail?.isPrivate) {
 			return true;
 		}
