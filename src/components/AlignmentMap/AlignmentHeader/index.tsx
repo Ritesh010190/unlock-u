@@ -36,7 +36,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<string>('relaxed');
+	const [tabFilter, setTabFilter] = useState<string>('compact');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');

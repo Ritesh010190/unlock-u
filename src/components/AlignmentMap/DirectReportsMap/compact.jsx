@@ -70,7 +70,8 @@ export default class DirectReportsMapCompact extends SampleBase {
 			...parentNode[0],
 			id: 'parent',
 			offsetX: 350,
-			offsetY: 420,
+			offsetY: 150,
+			// offsetY: 420,
 			shape: { type: 'HTML' },
 			data: parentNode[0],
 		});
@@ -128,25 +129,34 @@ export default class DirectReportsMapCompact extends SampleBase {
 	}
 
 	alignNodes(allNodes) {
-		let x = 200;
+		let x = 610;
 		let y = 100;
-		// let rows = Math.ceil(allNodes.length / 3);
-		// rows = rows > 4 ? rows : 4;
+		let rows = Math.ceil(allNodes.length / 3);
+		// let rows = rows > 4 ? rows : 4;
+		const totalNodes = allNodes.length;
 		allNodes.forEach((item, i) => {
 			item.data = JSON.parse(JSON.stringify(item));
-			if (i % 4 !== 0) {
+
+			/* if (i % 4 !== 0) {
 				y += 160;
 			} else if (i % 4 === 0) {
 				x += 530;
 				y = 160;
-			}
+			} */
 
 			/* if (i % rows !== 0) {
-				y += 240;
+				y += 160;
 			} else if (i % rows === 0) {
 				x += 530;
-				y = 240;
+				y = 160;
 			} */
+
+			if (i % 3 !== 0) {
+				x += 530;
+			} else if (i % 3 === 0) {
+				x = 610;
+				y += 160;
+			}
 
 			item.offsetX = x;
 			item.offsetY = y;
@@ -230,8 +240,8 @@ export default class DirectReportsMapCompact extends SampleBase {
 									id='diagram'
 									ref={(diagram) => (diagramInstance = diagram)}
 									width={'100%'}
-									// height={'calc(100vh - 265px)'}
-									height={'1500px'}
+									height={'calc(100vh - 221px)'}
+									//height={'1500px'}
 									tool={DiagramTools.ZoomPan}
 									nodeTemplate={template.bind(this)}
 									snapSettings={{ constraints: SnapConstraints.None }}
@@ -244,7 +254,7 @@ export default class DirectReportsMapCompact extends SampleBase {
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
-								<button onClick={this.forceUpdateHandler}>Click me</button>
+								{/* <button onClick={this.forceUpdateHandler}>Click me</button> */}
 							</div>
 						</div>
 					</div>
@@ -260,11 +270,12 @@ function getNodeDefaults(node, filters) {
 	if (node.id === 'parent') {
 		node.width = 120;
 		node.height = 120;
-		if (filters.length) {
-			setTimeout(() => {
-				node.offsetY = 422;
-			}, 0);
-		}
+		// if (filters.length) {
+		setTimeout(() => {
+			// node.offsetY = 80;
+			node.offsetX = 352;
+		}, 0);
+		// }
 	}
 	node.style = { strokeColor: 'transparent' };
 	return node;
