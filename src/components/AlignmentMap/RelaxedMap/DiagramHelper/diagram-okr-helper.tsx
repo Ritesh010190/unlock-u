@@ -87,7 +87,7 @@ export class DiagramOkrHelper {
 	GetOkrHeight(node: any) {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
-			height += 14;
+			height += 0;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
@@ -114,21 +114,22 @@ export class DiagramOkrHelper {
 		let margin = this.margin;
 		let data = nodeModel.data;
 		let okrTopItem = {
-			id: 'okrItem_' + data[DiagramJsonHelper.bindProps.okrId],
+			id: nodeModel.id + '_okrItem',// + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,
 			height: this.firstRowHeight,
-			width: nodeModel.width - margin.right,
+			width: nodeModel.width - margin.right - margin.left,
 			shape: {
 				type: 'HTML',
 			},
 			style: {
-				strokeColor: 'green',
+				fill: 'green'
 			},
-			margin: { left: margin.left, top: margin.top, right: 0, bottom: 0 },
+			// margin: { left: margin.left, top: margin.top, right: 0, bottom: 0 },
 			excludeFromLayout: true,
 		};
 
 		this.AddChildren(nodeModel, okrTopItem, diagramIns);
+
 		if (data.isContributorExist) {
 			let contributorIcon = {
 				id: nodeModel.id + '_contributorIcon',
@@ -165,7 +166,8 @@ export class DiagramOkrHelper {
 		}
 	}
 	AddChildren(parentNode: any, child: any, diagramIns: any) {
-		diagramIns.addChild(parentNode, child);
+		diagramIns.add(child);
+		//diagramIns.addChild(parentNode, child);
 	}
 
 	CreateKrResultItems(nodeModel: any, diagramIns: any) {
@@ -173,11 +175,10 @@ export class DiagramOkrHelper {
 		let okrData = nodeModel.data;
 		let firstRowHeight = this.firstRowHeight; //+ Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			let startY = firstRowHeight;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
 				let krId = kr[DiagramJsonHelper.bindProps.krId];
-				let krWidth = nodeModel.width - 10;
+				let krWidth = nodeModel.width - margin.right - margin.left;
 				okrData['krItemId'] = krId; //for kr result card template
 				okrData['diagramParentNodeId'] = nodeModel.id;
 				let krItem = {
@@ -191,17 +192,34 @@ export class DiagramOkrHelper {
 					style: {
 						fill: 'pink',
 					},
-					margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
+					//margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
 					excludeFromLayout: true,
 				};
 				this.AddChildren(nodeModel, krItem, diagramIns);
-				startY += krItem.height + this.krSpace;
 			}
 		}
 	}
 	UpdateChildOffsets(node: any) {
 		if (this.diagramIns) {
 			let margin = this.margin;
+			let okrData = node.data;
+			let okrFirstRow = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_okrItem');
+			if (okrFirstRow) {
+				okrFirstRow.offsetX = node.offsetX;
+				okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
+
+				if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+					let startY = node.offsetY - node.height / 2 + margin.top + this.firstRowHeight + this.krSpace;
+					for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
+						let kr = okrData.okrViewKeyResults[i];
+						let krId = kr[DiagramJsonHelper.bindProps.krId];
+						let krItemNode = this.diagramIns.nodes.find((n: any) => n.id === 'krResItem_' + krId);
+						krItemNode.offsetX = node.offsetX;
+						krItemNode.offsetY = startY;
+						startY += krItemNode.height + this.krSpace;
+					}
+				}
+			}
 			let contributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon');
 			if (contributorIcon) {
 				contributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
