@@ -378,7 +378,7 @@ function connectorDefaults(connector, diagram) {
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
 		//connector.type = 'Orthogonal'; // "Bezier";
-	    connector.type = "Bezier";
+		connector.type = 'Bezier';
 		connector.visible = false;
 		connector.cornerRadius = 100;
 		connector.targetDecorator.height = 10;
