@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import * as React from 'react';
 import {
 	LayoutAnimation,
 	DataBinding,
@@ -28,11 +28,9 @@ import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
-import okrJsonData from './DiagramHelper/okr_data';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
-import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
+import okrJsonData from './DiagramHelper/okr_data';
 
 let diagramInstance;
 let template;
@@ -127,7 +125,7 @@ export default class CompactViewOKRMap extends SampleBase {
 					</IconButton>
 				);
 			}
-			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0 && this.props.tabFilter === 'relaxed') {
+			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				return (
 					<KrResultItemCard
 						{...this.props}
@@ -154,10 +152,10 @@ export default class CompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -190,21 +188,31 @@ export default class CompactViewOKRMap extends SampleBase {
 						isLocked={this.props.isLocked}
 					/>
 				);
-			}
+			}			
 		}
 		return '';
 	};
-
-	render() {
-		const { alignResult } = this.props;
+	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
+			this.toggleDiagramLoading(true);
 			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
 			console.log('onAfterDiagramCreated started');
+			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
-		}, 100);
+		}, 10);
+	}
+	toggleDiagramLoading(isShow) {
+		let wText = document.querySelector('.control-section .welcome-content');
+		if (wText) {
+			wText.style.display = isShow ? '' : 'none';
+		}
+	}
+	render() {
+		const { alignResult } = this.props;
+		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -260,16 +268,23 @@ export default class CompactViewOKRMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
-									/*{
+									{
 										type: 'Button',
+										//tooltipText: 'Reset',
 										text: 'ToggleExpand',
-									},*/
+										//prefixIcon: 'e-diagram-icons e-diagram-reset',
+									},
 								]}
 							/>
 						</Box>
 					</Box>
 				</Box>
 				<Box className='control-section'>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>Loading...</Typography>
+						</Box>
+					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
@@ -279,26 +294,27 @@ export default class CompactViewOKRMap extends SampleBase {
 							height={'calc(100vh - 250px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
+							scrollSettings={{
+								scrollLimit: 'infinity'
+							}}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
 								parentId: 'parent',
-								//dataSource: new DataManager(localBindData),
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									nodeModel.excludeFromLayout = true;
+									//nodeModel.excludeFromLayout = true;
 									nodeDefaults(nodeModel, diagram);
-								},
+								}
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
-								type: 'ComplexHierarchicalTree',
-								orientation: 'LeftToRight',
+								type: 'HierarchicalTree',
+								//orientation: 'LeftToRight',
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
-								arrangement: ChildArrangement.Linear,
+								//arrangement: ChildArrangement.Linear,
 								// getLayoutInfo: (node, options) => {
 								// 	/* tslint:disable:no-string-literal */
 								// 	if (node.data['TextToShow'] === 'General Manager') {
@@ -326,7 +342,7 @@ export default class CompactViewOKRMap extends SampleBase {
 								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
 					</Box>
 				</Box>

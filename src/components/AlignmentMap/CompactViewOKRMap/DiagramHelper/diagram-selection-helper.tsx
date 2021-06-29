@@ -105,13 +105,15 @@ export class DiagramSelectionHelper {
 				let sourceNode = diagramInstance.nodes.find((n: any) => n.id === c.sourceID);
 				let targetNode = diagramInstance.nodes.find((n: any) => n.id === c.targetID);
 				if (sourceNode && targetNode) {
-					c.sourcePortID = sourceNode.ports[1].id;
-					c.targetPortID = targetNode.ports[0].id;
-					if (sourceNode.data && sourceNode.data.isParentOkr) {
-						c.sourceDecorator.shape = 'Arrow';
-						c.sourceDecorator.style.strokeColor = parentConnectorDefaultStyle.decorator.strokeColor;
-						c.sourceDecorator.style.fill = parentConnectorDefaultStyle.decorator.fill;
-						c.targetDecorator.shape = 'none';
+					if (sourceNode.ports.length > 1) {
+						c.sourcePortID = sourceNode.ports[1].id;
+						c.targetPortID = targetNode.ports[0].id;
+						if (sourceNode.data && sourceNode.data.isParentOkr) {
+							c.sourceDecorator.shape = 'Arrow';
+							c.sourceDecorator.style.strokeColor = parentConnectorDefaultStyle.decorator.strokeColor;
+							c.sourceDecorator.style.fill = parentConnectorDefaultStyle.decorator.fill;
+							c.targetDecorator.shape = 'none';
+						}
 					}
 				}
 				c.visible = true;
@@ -161,7 +163,7 @@ export class DiagramSelectionHelper {
 		console.log(iconType + ' clicked!');
 	}
 	RefreshLayout() {
-		this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper);
+		this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);
 		let ins = this;
 		if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
 			setTimeout(() => {

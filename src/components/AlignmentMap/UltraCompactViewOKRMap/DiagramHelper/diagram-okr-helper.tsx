@@ -91,9 +91,9 @@ export class DiagramOkrHelper {
 		} /* else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
-			height += resCount * this.krHeight + (resCount - 1) * this.krSpace;
-		}*/
-		//	height += this.margin.bottom;
+			height += resCount * this.krHeight + (resCount - 1) * this.krSpace + 14;
+		}
+		height += this.margin.bottom;*/
 		return height;
 	}
 	CreateOkrNodes(diagramInstance: any) {
@@ -173,7 +173,7 @@ export class DiagramOkrHelper {
 		let okrData = nodeModel.data;
 		let firstRowHeight = this.firstRowHeight; //+ Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			let startY = firstRowHeight;
+			let startY = firstRowHeight + 14;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
 				let krId = kr[DiagramJsonHelper.bindProps.krId];
