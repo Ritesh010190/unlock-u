@@ -250,8 +250,8 @@ export default class DirectReportsMap extends SampleBase {
 									id='diagram'
 									ref={(diagram) => (diagramInstance = diagram)}
 									width={'100%'}
-									// height={'calc(100vh - 265px)'}
-									height={'1500px'}
+									height={'calc(100vh - 221px)'}
+									//height={'1500px'}
 									tool={DiagramTools.ZoomPan}
 									nodeTemplate={template.bind(this)}
 									snapSettings={{ constraints: SnapConstraints.None }}
@@ -264,7 +264,7 @@ export default class DirectReportsMap extends SampleBase {
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
-								<button onClick={this.forceUpdateHandler}>Click me</button>
+								{/*<button onClick={this.forceUpdateHandler}>Click me</button>*/}
 							</div>
 						</div>
 					</div>

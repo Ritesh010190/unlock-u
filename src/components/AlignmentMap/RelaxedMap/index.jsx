@@ -270,12 +270,12 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
-									{
+									/*{
 										type: 'Button',
 										//tooltipText: 'Reset',
 										text: 'ToggleExpand',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
-									},
+									},*/
 								]}
 							/>
 						</Box>
@@ -293,7 +293,7 @@ export default class RelaxedMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 250px)'}
+							height={'calc(100vh - 222px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							scrollSettings={{

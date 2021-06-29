@@ -240,8 +240,8 @@ export default class DirectReportsMapCompact extends SampleBase {
 									id='diagram'
 									ref={(diagram) => (diagramInstance = diagram)}
 									width={'100%'}
-									// height={'calc(100vh - 265px)'}
-									height={'1500px'}
+									height={'calc(100vh - 221px)'}
+									//height={'1500px'}
 									tool={DiagramTools.ZoomPan}
 									nodeTemplate={template.bind(this)}
 									snapSettings={{ constraints: SnapConstraints.None }}
@@ -254,7 +254,7 @@ export default class DirectReportsMapCompact extends SampleBase {
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
-								<button onClick={this.forceUpdateHandler}>Click me</button>
+								{/* <button onClick={this.forceUpdateHandler}>Click me</button> */}
 							</div>
 						</div>
 					</div>
@@ -283,7 +283,7 @@ function getNodeDefaults(node, filters) {
 
 function getConnectorDefaults(connector) {
 	connector.type = 'Orthogonal';
-	// connector.cornerRadius = 5;
+	connector.cornerRadius = 5;
 	connector.style = { strokeColor: '#5B708B', strokeWidth: 1.25 };
 	connector.targetDecorator.style = {
 		fill: '#5B708B',
