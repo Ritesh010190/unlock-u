@@ -90,8 +90,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>,
 										  ]
 										: []}
-									{!isLocked &&
-										!currentUser &&
+									{!currentUser &&
 										isTeamsDashboard && [
 											<MenuItem
 												key={'req-feedback-okr'}
