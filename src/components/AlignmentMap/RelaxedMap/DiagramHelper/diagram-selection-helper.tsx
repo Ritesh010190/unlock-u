@@ -268,8 +268,7 @@ export class DiagramSelectionHelper {
 		let connectedNode = this.diagramIns.nodes.find((n: any) => n.id === con[edgeNodePropName]);
 		this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent);
 		//con.visible = toggleVisibility;
-		if (!toggleVisibility)
-			this.SetElementVisibility(con.id, toggleVisibility);
+		if (!toggleVisibility) this.SetElementVisibility(con.id, toggleVisibility);
 		else {
 			this.laterVisibleObj.push(con);
 		}
