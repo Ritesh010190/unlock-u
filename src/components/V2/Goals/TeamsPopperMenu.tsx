@@ -106,7 +106,9 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 													<AskFeedbackIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('requestFeedback')} />
-											</MenuItem>,
+											</MenuItem>
+										]}
+									{team.leaderEmployeeId === userDetail.employeeId && [
 											<MenuItem
 												key={'giveFeedBack-teams'}
 												onClick={(event) => {
@@ -121,25 +123,8 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 													<GiveFeedbackIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('giveFeedback')} />
-											</MenuItem>,
-										]}
-									{/* {team.leaderEmployeeId === userDetail.employeeId && [ */}
-									{/* <MenuItem
-												key={'giveFeedBack-teams'}
-												onClick={(event) => {
-													event.preventDefault();
-													event.stopPropagation();
-													setAnchorEl(null);
-													setOpenMenu(false);
-													setFeedback({ openGiveFeedback: true, open: false, reqType: 1 });
-												}}
-											>
-												<ListItemIcon>
-													<GiveFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('giveFeedback')} />
-											</MenuItem> */}
-									{/* ]} */}
+											</MenuItem>
+									]}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
