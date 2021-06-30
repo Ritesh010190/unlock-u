@@ -100,13 +100,13 @@ export default function AskFeedback(props) {
 				setFormData({
 					...formData,
 					message:
-						type === 'okr' && !objective.teamId > 0 //condition if it is teams okr
+						(type === 'okr' || type === 'kr') && !objective.teamId > 0 //condition if it is teams okr
 							? type === 'okr' || feedbackOnTypeId === 1
 								? objective.assignmentTypeId !== 1
 									? t('askFeedbackOkr')
 									: t('askFeedbackKr')
 								: t('askFeedbackKr')
-							: t('teamsObjectiveMsg'),
+							: type === 'okr' ? t('teamsObjectiveMsg', {objectiveType: 'Objective'}) : t('teamsObjectiveMsg', {objectiveType: 'KR'}),
 					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
 					submit: isTeamOkr ? true : false, // set submit true if teamsokr
 					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
