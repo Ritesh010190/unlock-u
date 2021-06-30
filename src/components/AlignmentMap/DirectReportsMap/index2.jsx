@@ -51,13 +51,9 @@ let dynamicNodes;
 export default class DirectReportsMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// this.alignNodes(nodes);
-		// this.createConnections(nodes);
 		template = this.diagramTemplate;
 		dynamicNodes = JSON.parse(JSON.stringify(this.props.directReportResult));
 		this.createLayout(dynamicNodes);
-		this.forceUpdateHandler = this.forceUpdateHandler.bind(this);
-		console.log('constructor', this.props.tabFilter);
 	}
 
 	createLayout(dynamicNodes) {
@@ -92,9 +88,9 @@ export default class DirectReportsMap extends SampleBase {
 				diagramInstance.zoomTo(zoomout);
 				break;
 			case 'Reset':
-				diagramInstance.fitToPage({ mode: 'Width' });
-				// diagramInstance.reset();
-				// diagramInstance.fitToPage();
+				// diagramInstance.fitToPage({ mode: 'Width' });
+				diagramInstance.reset();
+				diagramInstance.fitToPage();
 				break;
 			default:
 				break;
@@ -183,14 +179,6 @@ export default class DirectReportsMap extends SampleBase {
 		if (diagramInstance) {
 			diagramInstance.fitToPage({ mode: 'Width' });
 		}
-		if (!this.props.organisationFilterData.length) {
-			this.forceUpdate();
-		}
-	}
-
-	forceUpdateHandler() {
-		console.log('rendeeeeeeeee');
-		this.forceUpdate();
 	}
 
 	render() {
@@ -260,7 +248,12 @@ export default class DirectReportsMap extends SampleBase {
 									nodes={filteredData}
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
-									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData)}
+									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
+									scrollSettings={{
+										canAutoScroll: true,
+										scrollLimit: 'Infinity',
+										horizontalOffset: 0,
+									}}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
@@ -274,7 +267,7 @@ export default class DirectReportsMap extends SampleBase {
 	}
 }
 
-function getNodeDefaults(node, filters) {
+function getNodeDefaults(node, filters, data) {
 	node.height = 120;
 	node.width = 200;
 	if (node.id === 'parent') {
@@ -283,7 +276,7 @@ function getNodeDefaults(node, filters) {
 		// if (filters.length) {
 		setTimeout(() => {
 			// node.offsetY = 652;
-			node.offsetX = 202;
+			node.offsetX = 352;
 		}, 0);
 		// }
 		// else {
@@ -291,6 +284,10 @@ function getNodeDefaults(node, filters) {
 		// 		node.offsetY = 652;
 		// 	}, 1000);
 		// }
+
+		if (data.length === 2) {
+			node.offsetY = 340;
+		}
 	}
 	node.style = { strokeColor: 'transparent' };
 	return node;
@@ -298,7 +295,7 @@ function getNodeDefaults(node, filters) {
 
 function getConnectorDefaults(connector) {
 	connector.type = 'Orthogonal';
-	// connector.cornerRadius = 5;
+	connector.cornerRadius = 5;
 	connector.style = { strokeColor: '#5B708B', strokeWidth: 1.25 };
 	connector.targetDecorator.style = {
 		fill: '#5B708B',
