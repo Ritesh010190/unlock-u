@@ -50,7 +50,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 					<Box className='no-record-message' textAlign='center'>
 						<Typography variant='h2' component='h2'>
-							{t('noobjectivefound')}
+							{t('globalSearchNoRecord')}
 						</Typography>
 					</Box>
 				</Box>

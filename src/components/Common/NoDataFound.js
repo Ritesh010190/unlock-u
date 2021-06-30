@@ -75,7 +75,7 @@ export default function NoDataFound(props) {
 					</Typography>
 					<Typography variant='h3'>{t('allDone')}</Typography>
 					<Typography>{t('noOkr')}</Typography>
-					<img alt={t('noRecord')} src={noFound} />
+					<img alt={t('globalSearchNoRecord')} src={noFound} />
 				</div>
 			)}
 		</Fragment>

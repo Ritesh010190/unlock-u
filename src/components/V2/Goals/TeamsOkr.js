@@ -272,7 +272,7 @@ export default class TeamsOkr extends Component {
 													<Typography variant='h1' component='h2'>
 														{this.props.t('CommonOOPS')}
 													</Typography>
-													<Typography>{this.props.t('noTeamFound')}</Typography>
+													<Typography>{this.props.t('globalSearchNoRecord')}</Typography>
 													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
 												</Box>
 											</Box>

@@ -79,7 +79,7 @@ export const NoListFound: React.FC<any> = (props) => {
 						</Typography>
 						<Typography variant='h3'>{t('allDone')}</Typography>
 						<Typography>{t('noOkr')}</Typography>
-						<img alt={t('noRecord')} src={noFound} />
+						<img alt={t('globalSearchNoRecord')} src={noFound} />
 					</Box>
 				</Box>
 			)}

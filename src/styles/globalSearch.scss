@@ -26,6 +26,18 @@
 	.rbt-input-hint {
 		display: none;
 	}
+	.search-no-record {
+		.no-record-message {
+			.MuiTypography-h1 {
+				font-size: 1.5em;
+				color: $color3;
+			}
+			.MuiTypography-h3 {
+				font-size: 1.125em;
+				font-weight: $fontWeightReg;
+			}
+		}
+	}
 }
 .rbt-input-hint {
 	display: none;

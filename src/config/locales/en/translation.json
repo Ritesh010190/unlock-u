@@ -120,7 +120,7 @@
 	"activeLabel": "Active",
 	"inactiveLabel": "Inactive",
 	"createOrganization": "Create Organization",
-	"searchPeople": "Search People",
+	"searchPeople": "Search",
 	"chooseFiles": "Choose Files",
 
 	"requestAccount": "Don't have an account? Request an UnlockOKR ID",
@@ -277,8 +277,7 @@
 	"forbiddenPrimaryMsg": "We have a problem!",
 	"forbiddenSecondaryMsg": "Oops! It seems the page/request you are looking for has either been deleted or cancelled, or is temporarily unavailable",
 
-	"globalSearchNoRecord": "No record found!",
-	"noRecord": "No record found!",
+	"globalSearchNoRecord": "Try using different search terms?",
 	"keyResults": "Key Result(s)",
 	"noOkr": "Nothing to see! Now, why don't you spend this time to progress your KRs?",
 	"allDone": "All done here!",
@@ -491,7 +490,7 @@
 
 	"commonDueDate": "Due Date",
 	"CommonChangeDate": "change date",
-	"CommonOOPS": "OOPS!",
+	"CommonOOPS": "No records matched your search.",
 
 	"FeedbackMessageLabel": "Message",
 	"FeedbackViewAriaLabel": "Feedback comments",
@@ -639,12 +638,10 @@
 	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?",
 	"assignBtn": "Assign",
 	"trackingProgress": "Your key result will not display a metric for tracking progress.",
-	"noTeamFound": "No teams found!",
 	"alignmentMap": "Alignment Map",
 	"selectContrib": "User should have atleast one contributor.",
 	"SearchOwner": "Search Owner",
 	"NudgeOrTalk": "Team members need your attention. Take the next few mins to nudge them or talk to them.",
-	"noobjectivefound": "OOps... No record found!",
 	"teamNoDataMsg1":"You have not aligned with the team yet.",
 	"teamNoDataMsg2": "Contact support team.",
 	"askFeedBackTeams": "It would be really appreciated if you could share your constructive feedback on this Team. Thank you in advance!",
