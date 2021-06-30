@@ -411,9 +411,8 @@ function onAfterDiagramCreated() {
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		//let nodes = diagramInstance.nodes;
 		for (let i = 0; i < nodes.length; i++) {

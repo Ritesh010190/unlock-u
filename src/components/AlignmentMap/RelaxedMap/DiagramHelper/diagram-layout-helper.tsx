@@ -29,7 +29,7 @@ export class DiagramLayoutHelper {
 	}
 	DoCustomOkrLayout(diagramInstance: any, diagramOkrHelper: any, isExpanding: boolean = false) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
-		let startX = diagramInstance.scrollSettings.viewPortWidth / 2 - 520 / 2;
+		let startX = diagramInstance.scrollSettings.viewPortWidth / 2;
 
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
@@ -148,21 +148,7 @@ export class DiagramLayoutHelper {
 			let zoomDiff = currentZoom - intialZoom;
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
-			//diagramInstance.zoomTo(zoomOutOptions);
-
-			let topMargin = 10;
-			let scrollX = myOkrData[0].offsetX * intialZoom - diagramInstance.scrollSettings.viewPortWidth / 2;
-			let scrollY = myOkrData[0].offsetY * intialZoom - myOkrData[0].height * intialZoom;
-			//scrollx= scrollx * intialzoom;
-			let scrollSettings = {
-				//Sets scroll status
-				horizontalOffset: -scrollX,
-				verticalOffset: -(scrollY + topMargin),
-				scrollLimit: 'infinity',
-			};
-			//diagramInstance.scrollSettings = scrollSettings;
-
-			//diagramInstance.dataBind();
+			diagramInstance.zoomTo(zoomOutOptions);
 		}
 	}
 	//#endregion
