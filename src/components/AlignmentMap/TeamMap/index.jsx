@@ -234,9 +234,9 @@ export default class TeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { alignResult } = this.props;
+		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		if (alignResult.length <= 0) {
+		if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -248,7 +248,7 @@ export default class TeamMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult;
+			alignmentData = teamResult;
 			//alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
