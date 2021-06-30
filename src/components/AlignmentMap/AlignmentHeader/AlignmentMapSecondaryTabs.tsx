@@ -120,7 +120,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							text='OKR View'
 							handleClick={() => {
 								setTabButtonFilter('okrView');
-								setTabFilter('relaxed');
+								setTabFilter('compact');
 								addAlignmentFilter([]);
 							}}
 						/>
@@ -130,7 +130,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							text='People View'
 							handleClick={() => {
 								setTabButtonFilter('peopleView');
-								setTabFilter('peoplerelaxed');
+								setTabFilter('peoplecompact');
 								addAlignmentFilter([]);
 							}}
 						/>

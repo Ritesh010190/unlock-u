@@ -40,7 +40,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-card orphan-card'>
+			<Box className='alignment-card orphan-card '>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
@@ -129,25 +129,15 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						<Box className='usersAligned'>
 							<UserAvatarGroup
 								{...props}
+								loginUserAvatar={okr.okrViewContributors && okr.okrViewContributors[0]}
 								contributorDetails={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.filter(
-												(item: any) => okr.krStatusId === Enums.KR_STATUS_ACCEPTED && item.userType !== 'Owner'
-										  )
-										: []
+									okr.okrViewContributors && okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
 								handleAddUserClick={() => {}}
 								max={3}
-								loginUserAvatar={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.find((item: any) => item.userType === 'Owner')
-											? okr.okrViewContributors.find((item: any) => item.userType === 'Owner')
-											: okr
-										: okr
-								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
 								poperContainer={false}

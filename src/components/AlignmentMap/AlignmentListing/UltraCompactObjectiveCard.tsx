@@ -26,6 +26,8 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		fetchOkr,
 		listOkrResult,
 		currentCycleEndDate,
+		setGoalDetail,
+		isLocked,
 	} = props;
 	const okr = data.data;
 	const { color } = getOkrProgressDetails({
@@ -197,7 +199,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card ultra-compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
+						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
 							</IconButton>
@@ -206,7 +208,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
-						)}
+						)}*/}
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
@@ -228,19 +230,27 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 									{okr?.score}%
 								</Typography>
 							</Box>
-							<OkrPopperMenu
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								type={1}
-								t={t}
-								currentUser={currentUser}
-								handleDeleteOkr={handleDeleteOkr}
-								{...props}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-								alignmentMap={true}
-								openSettingsDrawer={openSettingsDrawer}
-							/>
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<OkrPopperMenu
+										{...props}
+										poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+										okr={okr}
+										type={1}
+										t={t}
+										currentUser={currentUser}
+										handleDeleteOkr={handleDeleteOkr}
+										alignmentMap={true}
+										poperPlacement={'bottom-start'}
+										poperContainer={false}
+										openSettingsDrawer={openSettingsDrawer}
+										dataUpdated={dataUpdated}
+										setdataUpdated={setdataUpdated}
+										goalDetail={goalDetail}
+										setGoalDetail={setGoalDetail}
+										isLocked={isLocked}
+									/>
+								)}
 						</Box>
 					</Box>
 				</Box>

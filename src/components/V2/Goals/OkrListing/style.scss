@@ -1923,7 +1923,7 @@
 	}
 	&.dropdown-active {
 		.owner-info {
-			cursor: pointer;
+			
 		}
 	}
 	.MuiButton-root {
@@ -2973,7 +2973,7 @@ span.text-name {
 			}
 			span.virtualdeleteicon {
 				float: right;
-				display: none;
+			
 			}
 			.objective-chips {
 				font-size: 10px;
@@ -3021,12 +3021,7 @@ span.text-name {
 		}
 		.virtualdeleteicon {
 			float: unset;
-		}
-		&:hover {
-			.virtualdeleteicon {
-				display: block;
-				position: absolute;
-			}
+		
 		}
 	}
 }
@@ -3058,4 +3053,57 @@ span.text-name {
 			}
 		}
 	}
+}
+
+.owner-main {
+	position: relative;
+
+.search-owner-popover{
+	.link-objective-popover{
+		max-width:450px;
+		min-width:370px;
+		max-height:360px;
+		.search-user-info{
+			text-align:left;
+		}
+		.search-result{
+			padding-top: 0.3em;
+            padding-bottom: 0.3em;
+			.teams-chips {
+				margin-top: 0.3em;
+				.chip {
+					background: #fde1cd;
+					color: #e1630b;
+				}
+			}
+		}
+		.link_objective_main{
+			.link-objective-search-users{
+				min-height: 215px;
+				text-align: center;
+				max-height: 250px;
+				.loader-owner{
+				    top: 55%;
+					left: 40%;
+					position: absolute;
+					font-weight: 500;
+				}
+				.no-records-users{
+					height:auto;
+				 .no-teams .no-record-message {
+					padding-top: 1em;
+				}
+			}
+			}
+	.search-link-objective{
+		 .no-border{
+			width:96%;
+		}
+	  
+	}
+}
+
+	}
+	
+}
 }

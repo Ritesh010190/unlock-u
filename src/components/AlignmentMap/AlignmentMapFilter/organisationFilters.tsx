@@ -51,7 +51,8 @@ const OrganisationFilters: React.FC<any> = (props) => {
 		setOpenTeamMenu(false);
 	};
 
-	const handleFilterClick = (filterItem: any, isAll = false) => {
+	const handleFilterClick = (e: any, filterItem: any, isAll = false) => {
+		e.preventDefault();
 		if (isAll) {
 			addOrganisationFilter([]);
 			return;
@@ -72,7 +73,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 					<OKRButton
 						className={`all-teams-btn ${!organisationFilterData.length ? 'active' : ''} `}
 						text='All'
-						handleClick={(e) => handleFilterClick('', true)}
+						handleClick={(e) => handleFilterClick(e, '', true)}
 					/>
 				) : (
 					''
@@ -86,7 +87,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 									: ''
 							}`}
 							text={item.organisationName}
-							handleClick={(e) => handleFilterClick(item)}
+							handleClick={(e) => handleFilterClick(e, item)}
 						/>
 					</Fragment>
 				))}
@@ -113,7 +114,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 												<MenuItem
 													key={team.organisationName}
 													onClick={(e) => {
-														handleFilterClick(team);
+														handleFilterClick(e, team);
 														handleToggle(e);
 													}}
 												>

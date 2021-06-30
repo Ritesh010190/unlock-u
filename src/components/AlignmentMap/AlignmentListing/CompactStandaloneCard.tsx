@@ -41,14 +41,14 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card compact-view compact-view-orphan'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
+						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
-						</IconButton>
+						</IconButton> */}
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
 								<img src={krFlag} alt='Kr Flag' />

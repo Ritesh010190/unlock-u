@@ -64,6 +64,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
+
 	const fetchOkrForCurrentUser = async () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		const response = await props.fetchObjectiveList(data);
@@ -177,6 +178,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					  })
 					: [];
 			setKRAssignmentTypes([...updatedData]);
+		}
+		if (selectedContributorDetails.goalTypeId == 1) {
+			setKRContributorDetail({
+				...krContributorDetail,
+				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
+			});
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -395,7 +402,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 	};
 
-	const isAssignmentObjectiveDisabled = () => {
+	const isAssignmentObjectiveDisabled = (item: any) => {
+		if (krContributorDetail?.goalTypeId == 1 && item?.assignmentTypeId == 1) {
+			return true;
+		}
 		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
 			return false;
 		} else if (!krContributorDetail.objectiveName) {
@@ -449,7 +459,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												? 'active'
 												: ''
 										}
-										disabled={isAssignmentObjectiveDisabled()}
+										disabled={isAssignmentObjectiveDisabled(item)}
 										text={item.description}
 										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 									/>
