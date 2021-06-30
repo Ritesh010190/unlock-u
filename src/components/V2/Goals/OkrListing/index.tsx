@@ -993,6 +993,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																		handleClickInputAway={handleClickInputAway}
 																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																		currentUser={currentUser}
+																		highlightGoalId={props.highlightGoalId}
+																		setHighlightGoalId={setHighlightGoalId}
 																	/>
 																) : (
 																	<ObjectiveList

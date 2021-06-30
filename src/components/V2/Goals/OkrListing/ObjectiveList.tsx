@@ -1,4 +1,3 @@
-
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
 import {
@@ -206,8 +205,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		);
 	};
 
-	const highlightGoal =  getLocalStorageItem('highlightGoal');
-
 	return (
 		<Fragment>
 			<Box
@@ -215,9 +212,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
 				className={
-					highlightGoal && Number(highlightGoal) === okr.goalObjectiveId ?
-					'newly-highlighted my-obj-listing-content drafted-okr-content'
-					: 
 					maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
 						: 'my-obj-listing-content drafted-okr-content'
