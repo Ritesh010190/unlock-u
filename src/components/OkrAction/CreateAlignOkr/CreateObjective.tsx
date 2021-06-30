@@ -599,6 +599,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					myGoalsDetails && myGoalsDetails.length > 0
 						? myGoalsDetails.map((element: any, index: number) => {
 								element.goalKeyId = getGoalKeyId(element, index);
+								element.krStatusId = Enums.KR_STATUS_PENDING;
 								return element;
 						  })
 						: [];
