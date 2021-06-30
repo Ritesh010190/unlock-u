@@ -575,26 +575,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='usersAligned'>
 							<UserAvatarGroup
 								{...props}
+								loginUserAvatar={okr.okrViewContributors && okr.okrViewContributors[0]}
 								contributorDetails={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.filter(
-												(items: any) =>
-													(items.goalStatusId && items.goalStatusId === Enums.KR_STATUS_ACCEPTED) ||
-													items.userType !== 'Owner'
-										  )
-										: []
+									okr.okrViewContributors && okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
 								max={3}
-								loginUserAvatar={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-											? okr.okrViewContributors.find((itemKR: any) => itemKR.userType === 'Owner')
-											: okr
-										: okr
-								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
 								isOnHoverVisible={true}
@@ -616,7 +604,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='kr-list hidden-kr-list'>
+				<Box className='hidden-kr-list kr-list'>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>

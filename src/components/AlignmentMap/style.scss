@@ -520,6 +520,7 @@
 	.alignment-card-top {
 		.okr-after-edit {
 			padding-top: 1px;
+			//height: 43px;
 		}
 	}
 	.button-gray-kr {
@@ -1415,12 +1416,17 @@
 		}
 		&.relaxed-card {
 			.objective-section {
-				min-height: 161px;
+				min-height: 165px;
 			}
 		}
 		&.orphan-card {
 			.objective-section {
 				min-height: 171px;
+				.alignment-card-top {
+					.connect-icon {
+						display: none;
+					}
+				}
 			}
 		}
 		&.ultra-compact-view {
