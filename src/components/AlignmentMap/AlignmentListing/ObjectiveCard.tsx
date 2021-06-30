@@ -604,7 +604,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='hidden-kr-list'>
+				<Box className='hidden-kr-list kr-list'>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>
