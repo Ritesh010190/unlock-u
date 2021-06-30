@@ -1,3 +1,4 @@
+
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
 import {
@@ -205,6 +206,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		);
 	};
 
+	const highlightGoal =  getLocalStorageItem('highlightGoal');
+
 	return (
 		<Fragment>
 			<Box
@@ -212,6 +215,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
 				className={
+					highlightGoal && Number(highlightGoal) === okr.goalObjectiveId ?
+					'newly-highlighted my-obj-listing-content drafted-okr-content'
+					: 
 					maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
 						: 'my-obj-listing-content drafted-okr-content'
@@ -265,10 +271,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											(okr.myGoalsDetails &&
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
 										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
-											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-												okr.teamId !== Enums.ZERO &&
-												okr?.createdBy === userDetail?.employeeId)) && (
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId)) && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -419,10 +422,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														!showArchiveList &&
 														!currentUser &&
 														// kr.teamId !== Enums.ZERO &&
-														(kr?.owner === userDetail?.employeeId ||
-															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-																okr.teamId !== Enums.ZERO &&
-																okr?.createdBy === userDetail?.employeeId)) && (
+														kr?.owner === userDetail?.employeeId && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
