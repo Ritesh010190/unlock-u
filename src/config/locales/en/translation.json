@@ -650,5 +650,6 @@
 	"askFeedBackTeams": "It would be really appreciated if you could share your constructive feedback on this Team. Thank you in advance!",
 	"alreadyAlignedToTeam": "You are already aligned with this team",
 	"notAlignedToTeam": "No Team OKR(s) aligned with this team",
-	"searchTeamMember":"Search Team Member"
+	"searchTeamMember":"Search Team Member",
+	"teamsObjectiveMsg": "It would be really appreciated if you could share your constructive feedback on this Teams Objective. Thank you in advance!"
 }

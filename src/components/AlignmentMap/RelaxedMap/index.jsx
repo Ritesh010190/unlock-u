@@ -87,13 +87,22 @@ export default class RelaxedMap extends SampleBase {
 		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
 	}
 	diagramTemplate = (node) => {
-		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
-		// if (cardobject.length > 0) {
-		// 	cardobject.forEach(function (value, index) {
-		// 		value.style.zIndex = cardobject.length - index;
-		// 	});
-		// }
 		if (node.data) {
+			if (node.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
+				);
+			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
@@ -176,21 +185,6 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.data.objectiveType === 2) {
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={node}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-					/>
-				);
-			}
 		}
 		return '';
 	};
@@ -270,12 +264,12 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
-									{
+									/*{
 										type: 'Button',
 										//tooltipText: 'Reset',
 										text: 'ToggleExpand',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
-									},
+									},*/
 								]}
 							/>
 						</Box>
@@ -284,7 +278,7 @@ export default class RelaxedMap extends SampleBase {
 				<Box className='control-section'>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography>Loading Relaxmap...</Typography>
+							<Typography>Loading...</Typography>
 						</Box>
 					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
@@ -293,7 +287,7 @@ export default class RelaxedMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 250px)'}
+							height={'calc(100vh - 222px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							scrollSettings={{
@@ -362,6 +356,7 @@ function nodeDefaults(obj, diagram) {
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
+			strokeWidth: 1,
 			color: 'white',
 		};
 		obj.shape = {
@@ -411,22 +406,22 @@ function expandAll(isOnLoad = false) {
 }
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout = null;
+		diagramInstance.layout.type = null;
+
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-
-		for (let i = 0; i < diagramInstance.nodes.length; i++) {
-			let n = diagramInstance.nodes[i];
-			n.style.fill = 'white';
-			n.style.strokeWidth = 1;
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		//let nodes = diagramInstance.nodes;
+		for (let i = 0; i < nodes.length; i++) {
+			let n = nodes[i];
 			n.style.strokeColor = '#9CD3FF';
+			n.style.fill = 'white';
 		}
 
-		diagramInstance.dataBind();
+		//diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}
 }

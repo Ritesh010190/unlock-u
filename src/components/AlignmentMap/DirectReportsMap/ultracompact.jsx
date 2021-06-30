@@ -71,7 +71,7 @@ export default class DirectReportsMapUltra extends SampleBase {
 			...parentNode[0],
 			id: 'parent',
 			offsetX: 380,
-			offsetY: 260,
+			offsetY: 100,
 			shape: { type: 'HTML' },
 			data: parentNode[0],
 		});
@@ -137,23 +137,30 @@ export default class DirectReportsMapUltra extends SampleBase {
 	alignNodes(allNodes) {
 		let x = 200;
 		let y = 100;
-		// let rows = Math.ceil(allNodes.length / 3);
+		let rows = Math.ceil(allNodes.length / 3);
 		// rows = rows > 4 ? rows : 4;
 		allNodes.forEach((item, i) => {
 			item.data = JSON.parse(JSON.stringify(item));
-			if (i % 4 !== 0) {
+			/* if (i % 4 !== 0) {
 				y += 100;
 			} else if (i % 4 === 0) {
 				x += 440;
 				y = 100;
-			}
+			} */
 
 			/* if (i % rows !== 0) {
-				y += 240;
+				y += 100;
 			} else if (i % rows === 0) {
-				x += 530;
-				y = 240;
+				x += 440;
+				y = 100;
 			} */
+
+			if (i % 3 !== 0) {
+				x += 440;
+			} else if (i % 3 === 0) {
+				x = 610;
+				y += 100;
+			}
 
 			item.offsetX = x;
 			item.offsetY = y;
@@ -235,8 +242,8 @@ export default class DirectReportsMapUltra extends SampleBase {
 									id='diagram'
 									ref={(diagram) => (diagramInstance = diagram)}
 									width={'100%'}
-									// height={'calc(100vh - 265px)'}
-									height={'1500px'}
+									height={'calc(100vh - 221px)'}
+									//height={'1500px'}
 									tool={DiagramTools.ZoomPan}
 									nodeTemplate={template.bind(this)}
 									snapSettings={{ constraints: SnapConstraints.None }}
@@ -249,7 +256,7 @@ export default class DirectReportsMapUltra extends SampleBase {
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
-								<button onClick={this.forceUpdateHandler}>Click me</button>
+								{/*<button onClick={this.forceUpdateHandler}>Click me</button>*/}
 							</div>
 						</div>
 					</div>
@@ -263,13 +270,18 @@ function getNodeDefaults(node, filters) {
 	node.height = 50;
 	node.width = 140;
 	if (node.id === 'parent') {
-		node.width = 50;
+		node.width = 120;
 		node.height = 120;
-		if (filters.length) {
-			setTimeout(() => {
-				node.offsetY = 262;
-			}, 0);
-		}
+		// if (filters.length) {
+		setTimeout(() => {
+			// node.offsetY = 102;
+			node.offsetX = 382;
+		}, 0);
+		// }
+		// if (diagramInstance) {
+		// 	diagramInstance.dataBind();
+		// 	diagramInstance.doLayout();
+		// }
 	}
 	node.style = { strokeColor: 'transparent' };
 	return node;

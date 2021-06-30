@@ -100,11 +100,13 @@ export default function AskFeedback(props) {
 				setFormData({
 					...formData,
 					message:
-						type === 'okr' || feedbackOnTypeId === 1
-							? objective.assignmentTypeId !== 1
-								? t('askFeedbackOkr')
+						type === 'okr' && !objective.teamId > 0 //condition if it is teams okr
+							? type === 'okr' || feedbackOnTypeId === 1
+								? objective.assignmentTypeId !== 1
+									? t('askFeedbackOkr')
+									: t('askFeedbackKr')
 								: t('askFeedbackKr')
-							: t('askFeedbackKr'),
+							: t('teamsObjectiveMsg'),
 					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
 					submit: isTeamOkr ? true : false, // set submit true if teamsokr
 					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
@@ -395,7 +397,21 @@ export default function AskFeedback(props) {
 								{!objective.objectiveType && !objective.assignmentTypeId && objective.objectiveName}
 
 								{/* This is for Teams */}
-								{isTeamsFeedback && objective && objective.teamName}
+								{isTeamsFeedback && objective && objective.teamName && (
+									<Box className='okr-tabpanel-card feedbackDrawer'>
+										<Box className='okr-tabpanel-card-top'>
+											<Box className='user-info-details'>
+												<Avatar src={objective?.teamLogo}>
+													{getUserName({ firstName: '', lastName: '', fullName: objective?.teamName })}
+												</Avatar>
+												<Box className='user-info-text'>
+													<Typography variant='h4'>{objective?.teamName}</Typography>
+													<Typography variant='body2'>{`${objective?.teamEmployeeCount} Members`}</Typography>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								)}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>

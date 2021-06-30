@@ -43,6 +43,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		selected: [],
 		totalCount: 0,
 	});
+	const [isLeaderClicked, setIsLeaderClicked] = useState(false);
 
 	useEffect(() => {
 		if (defaultValue && !defaultId) {
@@ -258,14 +259,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
 					)
 				) {
+					if (isLeaderClicked === true) {
+						selected.isLeaderClicked = true;
+						setIsLeaderClicked(false);
+					}
 					onSelectedUser(selected, ref);
 				}
 				setInitial({ ...initial, selected });
 				if (module === 'myGoal') {
 					try {
-						ref.current.blur();
+						ref?.current?.blur();
 					} catch (err) {}
-					ref.current.clear();
+					ref?.current?.clear();
 					setInitial({
 						isLoading: false,
 						options: [],
@@ -307,6 +312,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const getLabelKey = (option: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
+	};
+	const leaderClicked = () => {
+		setIsLeaderClicked(true);
 	};
 
 	return (
@@ -358,7 +366,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													option.firstName ? (
 														<span>
 															{t('leaderLable')}&nbsp;-&nbsp;
-															<span className='organization-leader-name'>
+															<span className='organization-leader-name' onClick={leaderClicked}>
 																{option.firstName} {option.lastName}
 															</span>
 														</span>
