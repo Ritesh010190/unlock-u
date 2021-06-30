@@ -45,11 +45,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 
 	const getClass = (goalKeyId: any) => {
 		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2' && goalKeyId === highlightGoalId) {
-			return 'my-obj-listing newly-highlighted';
+			return 'my-obj-listing newly-highlighted-kr';
 		} else {
 			return 'my-obj-listing';
 		}
-		alert('dhdhdh')
 	};
 	return (
 		<Box
