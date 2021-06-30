@@ -7,13 +7,10 @@ import { CancelIcon } from '../../../config/svg/Action';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, directReportResult } = props;
-	console.log(props);
 	const [getCount, setGetCount] = useState<any>(0);
 
 	useEffect(() => {
 		const filterData = directReportResult.filter((item: any) => item.progress === 1 || item.progress === 2);
-		console.log('filterData', filterData);
-		console.log('directReportResult', directReportResult);
 		if (filterData && filterData.length === 0) {
 			setGetCount(false);
 		}
