@@ -87,13 +87,22 @@ export default class RelaxedMap extends SampleBase {
 		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
 	}
 	diagramTemplate = (node) => {
-		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
-		// if (cardobject.length > 0) {
-		// 	cardobject.forEach(function (value, index) {
-		// 		value.style.zIndex = cardobject.length - index;
-		// 	});
-		// }
 		if (node.data) {
+			if (node.data.objectiveType === 2) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
+				);
+			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
@@ -173,21 +182,6 @@ export default class RelaxedMap extends SampleBase {
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
 						// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
-			}
-			if (node.data.objectiveType === 2) {
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={node}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
 					/>
 				);
 			}
@@ -362,6 +356,7 @@ function nodeDefaults(obj, diagram) {
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
+			strokeWidth: 1,
 			color: 'white',
 		};
 		obj.shape = {
@@ -411,22 +406,23 @@ function expandAll(isOnLoad = false) {
 }
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout = null;
+		diagramInstance.layout.type = null;
+
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
 
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-
-		for (let i = 0; i < diagramInstance.nodes.length; i++) {
-			let n = diagramInstance.nodes[i];
-			n.style.fill = 'white';
-			n.style.strokeWidth = 1;
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		//let nodes = diagramInstance.nodes;
+		for (let i = 0; i < nodes.length; i++) {
+			let n = nodes[i];
 			n.style.strokeColor = '#9CD3FF';
+			n.style.fill = 'white';
 		}
 
-		diagramInstance.dataBind();
+		//diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}
 }
