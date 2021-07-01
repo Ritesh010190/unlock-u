@@ -253,7 +253,6 @@ export class DiagramOkrHelper {
 		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Parent_OKRs', x - (w + hS), (y - h / 2 - top), 130, 'PARENT OKRs');
 		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Contributor_OKRs', x + (w + hS), (y - h / 2 - top), 180, 'CONTRIBUTER OkRs');
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
-
 	}
 
 	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
