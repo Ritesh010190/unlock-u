@@ -528,13 +528,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const onHandleLinkObjectiveClick = async (event: any) => {
-		if(
+		if (
 			goalsAttribute.goalObjectiveId &&
 			goalsAttribute?.goalObjectiveId != 0 &&
-			(goalsAttribute.createdBy != loggedInUserDetail.employeeId && 
-				goalsAttribute.owner != loggedInUserDetail.employeeId)
-		){
-		} else{
+			goalsAttribute.createdBy != loggedInUserDetail.employeeId &&
+			goalsAttribute.owner != loggedInUserDetail.employeeId
+		) {
+		} else {
 			setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : anchorEl || event.currentTarget);
 			setLinkObjectiveUserOpen(true);
 			scrollTo();

@@ -430,7 +430,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														!showArchiveList &&
 														!currentUser &&
 														// kr.teamId !== Enums.ZERO &&
-														(kr?.owner === userDetail?.employeeId  ||
+														(kr?.owner === userDetail?.employeeId ||
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId)) && (

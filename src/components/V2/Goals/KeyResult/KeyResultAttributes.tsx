@@ -756,8 +756,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const getUserTeams = async (event: any) => {
 		scrollTo(event);
 		if (completeOrgData.length === 0) {
-			let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId
-			const apiRes = await props.getOwnerTeamsData('?teamId='+teamId);
+			let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
+			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
