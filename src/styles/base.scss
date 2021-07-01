@@ -2001,6 +2001,8 @@ body {
 				.no-record-message {
 					.MuiTypography-h2 {
 						line-height: 26px;
+						font-size: $heading3textSize;
+						color: $color3;
 					}
 					.MuiTypography-h3 {
 						font-size: 16px;
