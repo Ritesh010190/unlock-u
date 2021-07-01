@@ -2316,22 +2316,22 @@
 		}
 	}
 }
-.no-teams {
-	padding-top: 2em;
-	padding-bottom: 2em;
-	img {
-		max-width: 50%;
-	}
-	.MuiTypography-h2 {
-		font-size: 1.5em;
-		line-height: 1.2;
-	}
-	.MuiTypography-h3 {
-		font-size: $textSize1;
-		color: $color2;
-		line-height: 1.2;
-	}
-}
+// .no-teams {
+// 	padding-top: 2em;
+// 	padding-bottom: 2em;
+// 	img {
+// 		max-width: 50%;
+// 	}
+// 	.MuiTypography-h2 {
+// 		font-size: 1.5em;
+// 		line-height: 1.2;
+// 	}
+// 	.MuiTypography-h3 {
+// 		font-size: $textSize1;
+// 		color: $color2;
+// 		line-height: 1.2;
+// 	}
+// }
 .select-all .e-checkbox-wrapper:hover .e-label,
 .select-all .e-css.e-checkbox-wrapper:hover .e-label {
 	color: #39a3fa;
@@ -2870,17 +2870,6 @@ span.text-name {
 				font-weight: 500;
 				max-height: 17em;
 				overflow: auto;
-				.no-teams {
-					padding-bottom: 0em;
-					img {
-						max-width: 44%;
-						margin-top: 1em;
-						min-width: 38%;
-					}
-					.no-record-message {
-						margin-top: 3em;
-					}
-				}
 				ul li {
 					border-bottom: 1.4px solid #efefef;
 					padding: 0.9em 0.8em 0.9em 1.5em;

@@ -333,17 +333,28 @@
 	}
 }
 .okr-drawer-area {
+	.search-no-record {
+		text-align: center;
+		padding-top: 4em;
+		img,
+		.no-record-img {
+			margin-top: 2em;
+		}
+		.no-record-message {
+			.MuiTypography-h2 {
+				line-height: 1;
+			}
+			.MuiTypography-h3 {
+				font-size: $textSize1;
+				color: $color2;
+			}
+		}
+	}
 	.rbt-menu {
 		a {
 			.search-no-record {
-				text-align: center;
-				padding-top: 4em;
-				img,
-				.no-record-img {
-					margin-top: 2em;
-				}
 				.no-record-message {
-					.MuiTypography-h1 {
+					.MuiTypography-h2 {
 						font-size: $heading3textSize;
 					}
 					.MuiTypography-h3 {

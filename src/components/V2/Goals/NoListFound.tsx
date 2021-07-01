@@ -74,7 +74,7 @@ export const NoListFound: React.FC<any> = (props) => {
 			) : (
 				<Box display='flex' justifyContent='center'>
 					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h1' component='h2'>
+						<Typography variant='h2' component='h2'>
 							{t('CommonOOPS')}
 						</Typography>
 						<Typography variant='h3'>{t('allDone')}</Typography>

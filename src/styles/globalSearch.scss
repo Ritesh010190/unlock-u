@@ -28,7 +28,7 @@
 	}
 	.search-no-record {
 		.no-record-message {
-			.MuiTypography-h1 {
+			.MuiTypography-h2 {
 				font-size: 1.5em;
 				color: $color3;
 			}
@@ -73,7 +73,7 @@
 			padding-top: 1.5em;
 			padding-bottom: 1em;
 			.no-record-message {
-				.MuiTypography-h1 {
+				.MuiTypography-h2 {
 					line-height: 1;
 					font-size: 1.5em;
 					color: $color3;

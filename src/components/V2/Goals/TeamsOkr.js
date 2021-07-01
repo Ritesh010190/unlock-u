@@ -266,19 +266,17 @@ export default class TeamsOkr extends Component {
 											<span>Loading...</span>
 										</div>
 									) : (
-										<div className='no-teams'>
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h2' component='h2'>
-														{this.props.t('CommonOOPS')}
-													</Typography>
-													<Typography variant='h3' component='h3'>
-														{this.props.t('globalSearchNoRecord')}
-													</Typography>
-													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
-												</Box>
+										<Box className='search-no-record owner-search' display='flex' justifyContent='center'>
+											<Box className='no-record-message' textAlign='center'>
+												<Typography variant='h2' component='h2'>
+													{this.props.t('CommonOOPS')}
+												</Typography>
+												<Typography variant='h3' component='h3'>
+													{this.props.t('globalSearchNoRecord')}
+												</Typography>
+												<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
 											</Box>
-										</div>
+										</Box>
 									)}
 								</Box>
 							</Box>

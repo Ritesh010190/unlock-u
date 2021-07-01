@@ -45,17 +45,15 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		const { text } = detail;
 
 		return (
-			<div className='no-teams'>
-				<Box display='flex' justifyContent='left'>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h2' component='h2'>
-							{t('CommonOOPS')}
-						</Typography>
-						<Typography>{t('globalSearchNoRecord')}</Typography>
-					</Box>
-				</Box>
-			</div>
+			<Box className='no-record-message' textAlign='center'>
+				<Typography variant='h2' component='h2'>
+					{t('CommonOOPS')}
+				</Typography>
+				<Typography variant='h3' component='h3'>
+					{t('globalSearchNoRecord')}
+				</Typography>
+				<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+			</Box>
 		);
 	};
 	const handleClose = (event: any) => {
@@ -163,7 +161,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 											);
 										})
 									) : searchValue != '' ? (
-										<Box className={` no-records-users`}>
+										<Box className='search-no-record' display='flex' justifyContent='center'>
 											<NoRecordFound />
 										</Box>
 									) : linkOwnerLoading === true ? (
