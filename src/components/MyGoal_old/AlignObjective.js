@@ -344,7 +344,7 @@ export const AlignObjective = (props) => {
 									) : props.listAlignOkrSuccess ? (
 										<Fragment>
 											<div className='no-record-message' align='center'>
-												<Typography variant='h1' component='h2'>
+												<Typography variant='h2' component='h2'>
 													{t('CommonOOPS')}
 												</Typography>
 												<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>

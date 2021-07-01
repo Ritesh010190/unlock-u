@@ -192,17 +192,17 @@ const ViewPersonalFeedback = (props) => {
 			) : loader ? (
 				<Typography></Typography>
 			) : (
-				<Box className='search-no-record' display='flex' justifyContent='center'>
+				<Box className='search-no-record ' display='flex' justifyContent='center'>
 					<Box className='no-record-message'>
-						<Typography variant='h1' component='h2'>
+						<Typography variant='h2' component='h2'>
 							{t('CommonOOPS')}
 						</Typography>
 						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
-						{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
+						{/* {(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Typography>{t('needToType')}</Typography>
 						) : (
 							<></>
-						)}
+						)} */}
 						<AnimatedIcon
 							className='no-record-img'
 							width='250'

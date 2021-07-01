@@ -543,6 +543,45 @@
 					}
 				}
 			}
+			.search-no-record {
+				padding-top: 1em;
+				padding-bottom: 1em;
+				&.owner-search {
+					padding-top: 2em;
+					padding-bottom: 2em;
+				}
+				&.no-teams {
+					padding: 3em 1em 2em;
+					img {
+						max-width: 30%;
+					}
+					.no-record-message {
+						.MuiTypography-h2 {
+							font-size: $heading3textSize;
+							line-height: 1.2;
+						}
+						.MuiTypography-h3 {
+							font-size: $textSize1;
+							color: $color2;
+							line-height: 1.2;
+						}
+					}
+				}
+				.no-record-message {
+					img {
+						max-width: 50%;
+					}
+					.MuiTypography-h2 {
+						font-size: $heading3textSize;
+						line-height: 1.2;
+					}
+					.MuiTypography-h3 {
+						font-size: $textSize1;
+						color: $color2;
+						line-height: 1.2;
+					}
+				}
+			}
 		}
 		.drawer-footer-actions {
 			padding: 0.75em 5em 2.25em;
