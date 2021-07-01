@@ -130,44 +130,41 @@ export class DiagramTemplateHelper {
 	handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		let t = this.props.t;
 		if (okr.objectiveId > 0) {
-			Promise.allSettled([
-				this.props.getOkrDetail(okr.objectiveId),
-				this.props.getKrDetail(kr[DiagramJsonHelper.bindProps.krId]),
-			]).then((response: any) => {
-				if (response) {
-					let getOKRDetail =
-						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
-					let getKRDetail =
-						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
-							this.props.setOpenDrawer({
-								open: true,
-								okr: getOKRDetail.data.entity,
-								kr: getKRDetail.data.entity,
-								type: type,
-								KRType: 'WithParent',
-							});
-						} else {
-							this.props.setModalProps({
-								open: true,
-								type: 'AcceptKR',
-								message: t('actionAlreadyTaken'),
-								module: 'user',
-								isCancel: true,
-							});
+			Promise.allSettled([this.props.getOkrDetail(okr.objectiveId), this.props.getKrDetail(kr.krId)]).then(
+				(response: any) => {
+					if (response) {
+						let getOKRDetail =
+							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+						let getKRDetail =
+							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+						if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+							if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
+								this.props.setOpenDrawer({
+									open: true,
+									okr: getOKRDetail.data.entity,
+									kr: getKRDetail.data.entity,
+									type: type,
+									KRType: 'WithParent',
+								});
+							} else {
+								this.props.setModalProps({
+									open: true,
+									type: 'AcceptKR',
+									message: t('actionAlreadyTaken'),
+									module: 'user',
+									isCancel: true,
+								});
+							}
 						}
 					}
 				}
-			});
+			);
 		}
 	};
 	handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(this.props.listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		let getKR = currentORK[0].myGoalsDetails.filter(
-			(kr: any) => kr.goalKeyId === krObj[DiagramJsonHelper.bindProps.krId]
-		);
+		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
 		let obj = {
 			kr: getKR[0],
 			okr: currentORK[0],
@@ -546,11 +543,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 	return (
 		<Box>
 			<Box className='alignment-kr kr-list'>
-				<Box
-					className='kr-item'
-					id={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`}
-					key={`kr_${kr[DiagramJsonHelper.bindProps.krId]}`}
-				>
+				<Box className='kr-item' id={`kr_${kr.krId}`} key={`kr_${kr.krId}`}>
 					{/* {okr?.parent !== '' && (
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
@@ -614,7 +607,6 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							/>
 						) : (
 							<OkrPopperMenu
-								// key={kr[DiagramJsonHelper.bindProps.krId]}
 								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
 								okr={okr}

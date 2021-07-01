@@ -8,20 +8,20 @@ export const TeamTabs: React.FC<any> = (props) => {
 	const { tabValue, userDetail, teamStatus, teamResult, tabFilter, t } = props;
 	return (
 		<Fragment>
-			{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-				<TeamMap
-					{...props}
-					userDetail={userDetail}
-					tabValue={tabValue}
-					tabFilter={tabFilter}
-					handleDeleteOkr={props.handleDeleteOkr}
-					setOpenDrawer={props.setOpenDrawer}
-					setModalProps={props.setModalProps}
-					updateProgress={props.updateProgress}
-					showEditLoader={props.showEditLoader}
-					currentUser={props.currentUser}
-				/>
-			) : teamStatus === 'pending' ? (
+			{/* {teamStatus === 'success' && teamResult && teamResult.length > 0 ? ( */}
+			<TeamMap
+				{...props}
+				userDetail={userDetail}
+				tabValue={tabValue}
+				tabFilter={tabFilter}
+				handleDeleteOkr={props.handleDeleteOkr}
+				setOpenDrawer={props.setOpenDrawer}
+				setModalProps={props.setModalProps}
+				updateProgress={props.updateProgress}
+				showEditLoader={props.showEditLoader}
+				currentUser={props.currentUser}
+			/>
+			{/* ) : teamStatus === 'pending' ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
@@ -45,7 +45,7 @@ export const TeamTabs: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<></>
-			)}
+			)} */}
 		</Fragment>
 	);
 };

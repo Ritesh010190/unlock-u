@@ -44,7 +44,7 @@ export default class TeamMap extends SampleBase {
 		const { teamResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			mapData: teamResult,
+			mapData: okrJsonData, //teamResult,
 			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
@@ -222,33 +222,32 @@ export default class TeamMap extends SampleBase {
 	render() {
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		console.log('teamresult', teamResult);
-		if (teamResult.length <= 0) {
-			return (
-				<Box className='welcome-content'>
-					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
-					</Box>
-				</Box>
-			);
-		} else {
-			alignmentData = teamResult;
-			//alignmentData = okrJsonData;
-			alignmentData =
-				alignmentData &&
-				alignmentData.length > 0 &&
-				alignmentData.map((item, i) => {
-					//item.index = i + 1;
-					if (item.parent.length === 0) {
-						item.parent = '';
-					}
-					return item;
-				});
-			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		}
+		// if (teamResult.length <= 0) {
+		// 	return (
+		// 		<Box className='welcome-content'>
+		// 			<Box textAlign='center'>
+		// 				<Typography>Loading...</Typography>
+		// 				{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+		// 				<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
+		// 				<Typography>Start aligning to Organizational Objectives</Typography> */}
+		// 			</Box>
+		// 		</Box>
+		// 	);
+		// } else {
+		//alignmentData = teamResult;
+		alignmentData = okrJsonData;
+		alignmentData =
+			alignmentData &&
+			alignmentData.length > 0 &&
+			alignmentData.map((item, i) => {
+				//item.index = i + 1;
+				if (item.parent.length === 0) {
+					item.parent = '';
+				}
+				return item;
+			});
+		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+		// }
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
