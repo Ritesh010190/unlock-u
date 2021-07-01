@@ -587,7 +587,8 @@
 }
 .my-obj-listing {
 	&.newly-highlighted-kr {
-		.my-obj-listing-inner, ul {
+		.my-obj-listing-inner,
+		ul {
 			background-color: #fff5ef !important;
 		}
 	}
@@ -2320,6 +2321,15 @@
 	padding-bottom: 2em;
 	img {
 		max-width: 50%;
+	}
+	.MuiTypography-h2 {
+		font-size: 1.5em;
+		line-height: 1.2;
+	}
+	.MuiTypography-h3 {
+		font-size: $textSize1;
+		color: $color2;
+		line-height: 1.2;
 	}
 }
 .select-all .e-checkbox-wrapper:hover .e-label,

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
+import { Collapse } from '@material-ui/core';
 
 export const CommonMessages: React.FC<any> = (props) => {
 	const { snackbarProps, setSnackbarProps } = props;
@@ -9,7 +10,8 @@ export const CommonMessages: React.FC<any> = (props) => {
 	useEffect(() => {
 		enqueueSnackbar(message, {
 			variant: variant,
-			autoHideDuration: 2000,
+			autoHideDuration: 20000000,
+			TransitionComponent: Collapse,
 		});
 		return () => {
 			setSnackbarProps({});

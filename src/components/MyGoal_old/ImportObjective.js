@@ -362,9 +362,9 @@ export const ImportObjective = (props) => {
 												<Typography variant='h1' component='h2'>
 													{t('CommonOOPS')}
 												</Typography>
-												<Typography variant='h3'>{t('noRecord')}</Typography>
+												<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 												<Typography>{t('noRecordImport')}</Typography>
-												<img alt={t('noRecord')} src={noFound} />
+												<img alt={t('globalSearchNoRecord')} src={noFound} />
 											</div>
 										</Fragment>
 									) : (

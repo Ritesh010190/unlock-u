@@ -269,10 +269,12 @@ export default class TeamsOkr extends Component {
 										<div className='no-teams'>
 											<Box display='flex' justifyContent='center'>
 												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h1' component='h2'>
+													<Typography variant='h2' component='h2'>
 														{this.props.t('CommonOOPS')}
 													</Typography>
-													<Typography>{this.props.t('noTeamFound')}</Typography>
+													<Typography variant='h3' component='h3'>
+														{this.props.t('globalSearchNoRecord')}
+													</Typography>
 													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
 												</Box>
 											</Box>

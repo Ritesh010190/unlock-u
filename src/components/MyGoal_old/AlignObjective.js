@@ -345,13 +345,13 @@ export const AlignObjective = (props) => {
 										<Fragment>
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
-													{'OOPS!'}
+													{t('CommonOOPS')}
 												</Typography>
-												<Typography variant='h3'>{t('noRecord')}</Typography>
+												<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 												<Typography>
 													{t('noRecordAlign1')} <br /> {t('noRecordAlign2')}
 												</Typography>
-												<img alt={t('noRecord')} src={noFound} />
+												<img alt={t('globalSearchNoRecord')} src={noFound} />
 											</div>
 										</Fragment>
 									) : loader ? (
