@@ -71,7 +71,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>,
 										]}
-									{!isLocked && !currentUser && team?.keyCount && team?.keyCount > 0
+									{!currentUser && team?.keyCount && team?.keyCount > 0
 										? [
 												<MenuItem
 													key={'nudge-team'}

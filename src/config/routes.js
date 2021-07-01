@@ -174,12 +174,6 @@ export default function AppRoutes(props) {
 					url: `KRAcceptDecline/${type}/${krId}/${objId}`,
 				})
 			);
-			setLocalStorageItem(
-				'redirectUrlNew',
-				JSON.stringify({
-					url: `KRAcceptDecline/${type}/${krId}/${objId}`,
-				})
-			);
 			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist

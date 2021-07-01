@@ -185,11 +185,15 @@ export default function ViewFeedback(props) {
 								? objectiveName
 								: objective.keyDescription}
 
+							{/* This is for teams okr card */}
+							{objective.teamId > 0 && objectiveName}
+
 							{/* This is for Alignment map */}
 							{objective.objectiveType ? objective.name : ''}
 						</Typography>
 					</div>
-					<div className='okr-keys'>
+					{objective.teamId < 1 &&
+						<div className='okr-keys'>
 						{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
@@ -219,6 +223,7 @@ export default function ViewFeedback(props) {
 							</List>
 						)}
 					</div>
+					}
 					<div className='feedback-comments-area view-feedback-area'>
 						{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
 							feedbackData.feedbackResponses.map((feedback) => (

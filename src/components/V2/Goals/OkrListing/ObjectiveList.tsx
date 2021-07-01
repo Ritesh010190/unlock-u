@@ -219,12 +219,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				ref={provided.innerRef}
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
-				className={getClass(okr.goalObjectiveId)}
-				// className={
-				// 	maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-				// 		? 'newly-highlighted my-obj-listing-content drafted-okr-content'
-				// 		: 'my-obj-listing-content drafted-okr-content'
-				// }
+				// className={getClass(okr.goalObjectiveId)}
+				className={
+					getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId ?
+					'my-obj-listing-content drafted-okr-content newly-highlighted' :
+					maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
+						: 'my-obj-listing-content drafted-okr-content'
+				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`myGoal${okr.goalObjectiveId}`}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
