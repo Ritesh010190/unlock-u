@@ -6,42 +6,12 @@ let nodeSelectedStyle = {
 	fill: 'white',
 	strokeWidth: 3,
 };
-let nodeDefaultStyle = {
-	strokeColor: '#C8C8C8',
-	fill: 'white',
-	strokeWidth: 1,
-};
-let parentConnectorDefaultStyle = {
-	strokeColor: '#5B708B',
-	strokeWidth: 3,
-	opacity: 1,
-	decorator: {
-		fill: '#5B708B',
-		strokeColor: '#5B708B',
-		opacity: 1,
-	},
-};
-let parentConnectorHiddenStyle = {
-	strokeColor: '#C8C8C8',
-	strokeWidth: 3,
-	opacity: 0.5,
-	decorator: {
-		fill: '#C8C8C8',
-		strokeColor: '#C8C8C8',
-		opacity: 0.5,
-	},
-};
+let nodeDefaultStyle = DiagramHelperUtil.nodeSelectedStyle;
+let parentConnectorDefaultStyle = DiagramHelperUtil.parentConnectorDefaultStyle;
+let parentConnectorHiddenStyle = DiagramHelperUtil.parentConnectorHiddenStyle;
+let connectorDefaultStyle = DiagramHelperUtil.connectorDefaultStyle;
+let connectorSelectedStyle = DiagramHelperUtil.connectorSelectedStyle;
 
-let connectorDefaultStyle = {
-	strokeColor: '#C8C8C8',
-	strokeWidth: 1,
-	opacity: 0.5,
-};
-let connectorSelectedStyle = {
-	strokeColor: 'rgba(57,158,247,255)',
-	strokeWidth: 2,
-	opacity: 1,
-};
 let krResIdPrefix = 'krResItem';
 export class DiagramSelectionHelper {
 	//#region Node Selection
@@ -105,8 +75,10 @@ export class DiagramSelectionHelper {
 				let gElement;
 				if (nodeId.indexOf('krResItem') >= 0) {
 					let childNode = diagramInstance.nodes.find((n: any) => n.id === nodeId);
-					nodeId = childNode.data.diagramParentNodeId;
-				} else {
+					if (childNode && childNode.data)
+						nodeId = childNode.data.diagramParentNodeId;
+				}
+				if (DiagramHelperUtil.isNullOrUndefined(nodeId)) {
 					if (nodeId.indexOf('_') >= 0)
 						nodeId = nodeId.substring(0, nodeId.indexOf('_'));
 				}
@@ -249,6 +221,7 @@ export class DiagramSelectionHelper {
 	SetElementVisibility(id: string, visibility: boolean) {
 		let node = this.diagramIns.nodes.find((n: any) => n.id === id);
 		if (node) {
+			node.data.visible = visibility;
 			node.visible = visibility;
 		}
 		let gpId = id + '_groupElement';

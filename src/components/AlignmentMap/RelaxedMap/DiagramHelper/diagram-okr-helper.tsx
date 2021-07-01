@@ -1,4 +1,5 @@
 import { PortVisibility } from '@syncfusion/ej2-react-diagrams';
+import { DiagramHelperUtil } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 export class DiagramOkrHelper {
 	diagramIns: any;
@@ -10,6 +11,8 @@ export class DiagramOkrHelper {
 	iconInfo: any;
 	port: any;
 	bindProps: any;
+	distInfoLineDefaultStyle = DiagramHelperUtil.distInfoLineDefaultStyle;
+	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
 	constructor() {
 		this.firstRowHeight = 180;
 		this.krHeight = 36;
@@ -235,6 +238,171 @@ export class DiagramOkrHelper {
 					node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			}
 		}
+	}
+	//#endregion
+
+	//#region - Okr Labels Creation
+	CreateOkrLabels(diagramIns: any, myOkrData: any) {
+		let x = myOkrData[0].offsetX;
+		let y = myOkrData[0].offsetY;
+		let h = myOkrData[0].height;
+		let w = myOkrData[0].width;
+		let hS = 200;
+		let top = 50;
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, (y - h / 2 - top), 100, 'MY OKRs');
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Parent_OKRs', x - (w + hS), (y - h / 2 - top), 130, 'PARENT OKRs');
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Contributor_OKRs', x + (w + hS), (y - h / 2 - top), 180, 'CONTRIBUTER OkRs');
+		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
+
+	}
+
+	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
+		for (let i = 0; i < myOkrList.length - 1; i++) {
+			let nextOkrsCount = (myOkrList.length - (i + 1))
+			let text: string = nextOkrsCount + ' MORE OKR';
+			text += nextOkrsCount > 1 ? 'S' : '';
+			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text)
+		}
+	}
+
+	CreateDistanceInfoNode(diagramIns: any, srcOkrNode: any, targetOkrNode: any, text: string) {
+		let topNodeId = "topDistNode_" + srcOkrNode.id;
+		let btmNodeId = "btmDistNode_" + srcOkrNode.id;
+		this.ClearIfExist(diagramIns, topNodeId, 'nodes');
+		this.ClearIfExist(diagramIns, btmNodeId, 'nodes');
+
+		if (((targetOkrNode.offsetY - targetOkrNode.height / 2) - (srcOkrNode.offsetY + srcOkrNode.height / 2)) >= 150) {
+			let topInfoNode = {
+				id: topNodeId,
+				offsetX: srcOkrNode.offsetX,
+				offsetY: srcOkrNode.offsetY + srcOkrNode.height / 2 + 30,
+				width: 100,
+				height: 30,
+				style: {
+					fill: 'none',
+					strokeColor: 'none'
+				},
+				annotations: [{
+					content: text,
+					// style: {
+					// 	color: this.distInfoNodeDefaultStyle.color
+					// }
+				}],
+				excludeFromLayout: true,
+			}
+			let btmInfoNode = {
+				id: btmNodeId,
+				offsetX: srcOkrNode.offsetX,
+				offsetY: targetOkrNode.offsetY - targetOkrNode.height / 2 - 30,
+				width: srcOkrNode.width,
+				height: 30,
+				style: {
+					fill: 'none',
+					strokeColor: 'none'
+				},
+				excludeFromLayout: true,
+			}
+			let linkId = topNodeId + '_link_helper';
+			this.ClearIfExist(diagramIns, linkId, 'connectors');
+
+			let link = {
+				id: linkId,
+				sourceID: topInfoNode.id,
+				targetID: btmInfoNode.id,
+				sourceDecorator: { shape: 'None' },
+				targetDecorator: { shape: 'None' },
+				style: {
+					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+				}
+			}
+
+			let bottomLineId = topNodeId + '_link_helper' + '_btm_line';
+			this.ClearIfExist(diagramIns, bottomLineId, 'connectors');
+			let bottomLine = {
+				id: bottomLineId,
+				sourcePoint: { x: topInfoNode.offsetX - topInfoNode.width / 2, y: topInfoNode.offsetY + topInfoNode.height / 2 },
+				targetPoint: { x: topInfoNode.offsetX + topInfoNode.width / 2, y: topInfoNode.offsetY + topInfoNode.height / 2 },
+				sourceDecorator: { shape: 'None' },
+				targetDecorator: { shape: 'None' },
+				style: {
+					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+				}
+			}
+
+			diagramIns.add(bottomLine);
+			diagramIns.add(topInfoNode);
+			diagramIns.add(btmInfoNode);
+			diagramIns.add(link);
+		}
+	}
+
+	ClearIfExist(diagramIns: any, id: string, type: string) {
+		let obj = diagramIns[type].find((n: any) => n.id === id);
+		if (obj) {
+			diagramIns.remove(obj);
+		}
+	}
+
+	CreateOkrLabel(diagramIns: any, okrNode: any, id: string, x: number, y: number, w: number, label: string) {
+		let node = diagramIns.nodes.find((n: any) => n.id === id);
+		if (node) {
+			diagramIns.remove(node);
+		}
+		node = {
+			id: id,
+			height: 20,
+			offsetX: x,
+			offsetY: y,
+			width: w,
+			style: {
+				strokeColor: 'none',
+				fill: 'none'
+			},
+			annotations: [{
+				content: label
+			}],
+			excludeFromLayout: true,
+		};
+
+		let leftLineId = node.id + '_link_helper' + '_left _line';
+		this.ClearIfExist(diagramIns, leftLineId, 'connectors');
+		let leftLine = {
+			id: leftLineId,
+			sourcePoint: {
+				x: node.offsetX - okrNode.width / 2 - 30,
+				y: node.offsetY
+			},
+			targetID: node.id,
+			sourceDecorator: { shape: 'None' },
+			targetDecorator: { shape: 'None' },
+			style: {
+				strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+				strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+			}
+		}
+
+		let rightLineId = node.id + '_link_helper' + '_right _line';
+		this.ClearIfExist(diagramIns, rightLineId, 'connectors');
+		let rightLine = {
+			id: rightLineId,
+			sourceID: node.id,
+			targetPoint: {
+				x: node.offsetX + okrNode.width / 2 + 30,
+				y: node.offsetY
+			},
+			sourceDecorator: { shape: 'None' },
+			targetDecorator: { shape: 'None' },
+			style: {
+				strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+				strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+			}
+		}
+
+		diagramIns.add(node);
+		diagramIns.add(leftLine);
+		diagramIns.add(rightLine);
 	}
 	//#endregion
 }
