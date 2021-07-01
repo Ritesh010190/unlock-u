@@ -17,6 +17,7 @@ import {
 	QUARTER_REPORT,
 	STATUS_REPORT,
 	PROGRESS_REPORT,
+	GET_OWNER_TEAMS,
 	MY_GOAL_DETAIL,
 	ALIGNMENT_GRAPH_DETAIL,
 	UPDATE_OKR_SEQUENCE,
@@ -92,7 +93,7 @@ export const updateKrProgressValueApi = (data) => putRequest(`${UPDATE_KR_PROGRE
 export const becomeContributorApi = (data) => postRequest(`${BECOME_CONTRIBUTOR}`, data);
 export const getKrDetailAPI = (data) => getRequest(`${GET_KR_DETAIL}/${data}`, data);
 export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`, data);
-
+export const getOwnerTeamsDataApi = (data) => getRequest(`${GET_OWNER_TEAMS}/${data}`, data);
 export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
 export const resetObjectiveApi = (data) => putRequest(`${RESET_OBJECTIVE}?${data}`, data);
 export const getLinkOwnerDataApi = (data) => getRequest(`${GET_LINK_OWNER_DATA}?${data}`, data);
