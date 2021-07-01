@@ -505,7 +505,6 @@
 	.alignment-card-top {
 		.okr-after-edit {
 			padding-top: 1px;
-			height: 43px;
 		}
 	}
 	.button-gray-kr {
@@ -1398,6 +1397,12 @@
 		padding: 0;
 		&:hover {
 			box-shadow: none;
+		}
+		.alignment-card-top {
+			.okr-after-edit {
+				padding-top: 1px;
+				height: 43px;
+			}
 		}
 	}
 	.MuiIconButton-root.connect-icon {

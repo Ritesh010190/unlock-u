@@ -75,16 +75,23 @@ export default class RelaxedMap extends SampleBase {
 	}
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
-		// if (diagramContainer)
-		// 	diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
+		if (diagramContainer) {
+			diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
+			diagramContainer.removeEventListener("click", this.handleDiagramAreaMouseClick);
+		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
-		// if (diagramContainer)
-		// 	diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+		if (diagramContainer) {
+			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.addEventListener("click", this.handleDiagramAreaMouseClick);
+		}
+	}
+	handleDiagramAreaMouseClick(e) {
+		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 	handleDiagramAreaMouseMove(e) {
-		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
+		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
 	diagramTemplate = (node) => {
 		if (node.data) {
@@ -307,25 +314,11 @@ export default class RelaxedMap extends SampleBase {
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
 								type: 'HierarchicalTree',
-								//orientation: 'LeftToRight',
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
-								//arrangement: ChildArrangement.Linear,
-								// getLayoutInfo: (node, options) => {
-								// 	/* tslint:disable:no-string-literal */
-								// 	if (node.data['TextToShow'] === 'General Manager') {
-								// 		options.assistants.push(options.children[0]);
-								// 		options.children.splice(0, 1);
-								// 	}
-								// 	if (!options.hasSubTree) {
-								// 		options.type = 'Right';
-								// 	}
-								// },
 							}}
 							//Disables all interactions except zoom/pan
-							//tool={DiagramTools.ZoomPan}
-							//Configures automatic layout
-
+							tool={DiagramTools.ZoomPan}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
@@ -333,9 +326,6 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
-							}}
-							click={(args) => {
-								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
