@@ -145,7 +145,8 @@
 		"coverage": "react-scripts test --coverage --watchAll=false",
 		"lint": "eslint src/**/*.{js,jsx,ts,tsx}",
 		"format": "prettier --write --ignore-unknown src/**/*.{js,jsx,ts,tsx}",
-		"pre-commit": "set CI=true && npm run format && npm run lint"
+		"pre-commit": "set CI=true && npm run format && npm run lint",
+		"postbuild": "node webconfig/copyWebConfig.js"
 	},
 	"husky": {
 		"hooks": {

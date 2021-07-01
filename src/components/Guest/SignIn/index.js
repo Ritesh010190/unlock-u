@@ -15,6 +15,7 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import axios from 'axios';
 
 import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
@@ -40,6 +41,7 @@ export default function Login(props) {
 		setLocalStorageItem('LoginAs', 'user');
 		props.history.push(HOME);
 	}
+
 
 	//AAD login
 	const { instance } = useMsal();
@@ -158,6 +160,26 @@ export default function Login(props) {
 				)}
 			</>
 		);
+	};
+
+	const testData = {
+		username: 'piyush.kumar@compunneldigital.com',
+		password: 'Mouse@2020',
+		grant_type: 'password',
+		client_id: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
+		scope: 'api://ad2e6351-5e26-46e7-90bc-e449934f43e2/default',
+		client_Secret: 'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
+	};
+	const hitAzureAD = () => {
+		return axios({
+			method: 'POST',
+			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
+			headers: {
+				'Access-Control-Allow-Origin': '*',
+				'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept',
+			},
+			testData,
+		});
 	};
 
 	const handleChange = (prop) => (event) => {
@@ -339,7 +361,7 @@ export default function Login(props) {
 							<div className='forget-pass'>
 								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
 							</div>
-							<Button type='submit' className='btn1 login-btn'>
+							<Button type='button' onClick={hitAzureAD} className='btn1 login-btn'>
 								{t('logIn')}
 							</Button>
 							<Button type='button' className='btn1 login-btn' onClick={() => handleAzure('popup')}>
