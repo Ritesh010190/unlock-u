@@ -196,10 +196,8 @@ export default class CompactViewOKRMap extends SampleBase {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
 			this.toggleDiagramLoading(true);
-			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log('onAfterDiagramCreated started');
 			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
 		}, 10);

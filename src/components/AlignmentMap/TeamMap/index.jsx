@@ -1,14 +1,11 @@
 import * as React from 'react';
 import {
-	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
 	NodeConstraints,
 	Inject,
-	DiagramTools,
 	ComplexHierarchicalTree,
-	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
 	ConnectorConstraints,
@@ -22,7 +19,6 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
-import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
@@ -44,7 +40,7 @@ export default class TeamMap extends SampleBase {
 		const { teamResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			mapData: teamResult, //teamResult,
+			mapData: okrJsonData, //teamResult,
 			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
@@ -129,40 +125,7 @@ export default class TeamMap extends SampleBase {
 					</IconButton>
 				);
 			}
-			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
-				return (
-					<KrResultItemCard
-						{...this.props}
-						data={node}
-						krItemId={node.data.krItemId}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						showAddGoalForm={this.props.showAddGoalForm}
-						showAddGoal={this.props.showAddGoal}
-						durationCycleDetail={this.props.durationCycleDetail}
-						currentCycleEndDate={this.props.currentCycleEndDate}
-						currentCycleId={this.props.currentCycleId}
-						year={this.props.year}
-						t={this.props.t}
-						fetchOkr={this.props.fetchOkr}
-						setGoalDetail={this.props.setGoalDetail}
-						setIsGoalCreated={this.props.setIsGoalCreated}
-						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
-						setFormSubmit={this.props.setFormSubmit}
-						formSubmit={this.props.formSubmit}
-						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
-			}
+
 			if (node.data.objectiveType === 1 && node.data.employeeId !== 0) {
 				return (
 					<ObjectiveCard
@@ -190,10 +153,7 @@ export default class TeamMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+						tabValue={this.props.tabValue}
 					/>
 				);
 			}
@@ -204,10 +164,8 @@ export default class TeamMap extends SampleBase {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
 			this.toggleDiagramLoading(true);
-			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log('onAfterDiagramCreated started');
 			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
 		}, 10);
@@ -221,32 +179,28 @@ export default class TeamMap extends SampleBase {
 	render() {
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		if (teamResult.length <= 0) {
-			return (
-				<Box className='welcome-content'>
-					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
-					</Box>
-				</Box>
-			);
-		} else {
-			alignmentData = teamResult;
-			//alignmentData = okrJsonData;
-			alignmentData =
-				alignmentData &&
-				alignmentData.length > 0 &&
-				alignmentData.map((item, i) => {
-					//item.index = i + 1;
-					if (item.parent.length === 0) {
-						item.parent = '';
-					}
-					return item;
-				});
-			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		}
+		// if (teamResult.length <= 0) {
+		// 	return (
+		// 		<Box className='welcome-content'>
+		// 			<Box textAlign='center'>
+		// 				<Typography>Loading...</Typography>
+		// 			</Box>
+		// 		</Box>
+		// 	);
+		// } else {
+		// alignmentData = teamResult;
+		alignmentData = okrJsonData;
+		alignmentData =
+			alignmentData &&
+			alignmentData.length > 0 &&
+			alignmentData.map((item, i) => {
+				if (item.parent.length === 0) {
+					item.parent = '';
+				}
+				return item;
+			});
+		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+		// }
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
