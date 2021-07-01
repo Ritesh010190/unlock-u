@@ -162,7 +162,7 @@ export default function CustomDomain(props) {
 								</Typography>
 							</div>
 						</div>
-					</div>
+					</div>																		
 				</div>
 			</section>
 		</Fragment>

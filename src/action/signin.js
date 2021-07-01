@@ -1,4 +1,4 @@
-import { signInAPI, logoutAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI, azureSignInAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 
 const signInPending = () => ({
@@ -34,6 +34,20 @@ export const sigInAction = (data) => {
 	return (dispatch) => {
 		dispatch(signInPending());
 		return signInAPI(data)
+			.then((response) => {
+				dispatch(signInCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(signInFailed(error));
+			});
+	};
+};
+
+export const azureSignInAction = (data) => {
+	return (dispatch) => {
+		//dispatch(signInPending());
+		return azureSignInAPI(data)
+		//return signInAPI(data)
 			.then((response) => {
 				dispatch(signInCompleted(response.data));
 			})

@@ -16,6 +16,10 @@ import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
+import { loginRequest } from "../../../config/azureAuthConfig"
+import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal,useIsAuthenticated } from "@azure/msal-react";
+import { callMsGraph } from "../../../config/graph";
+
 export default function Login(props) {
 	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
@@ -36,6 +40,73 @@ export default function Login(props) {
 		setLocalStorageItem('LoginAs', 'user');
 		props.history.push(HOME);
 	}
+
+	//AAD login
+	const { instance } = useMsal();
+	const isAuthenticated = useIsAuthenticated();
+	const handleLogin = (loginType) => {
+        if (loginType === "popup") {
+            instance.loginPopup(loginRequest).catch(e => {
+                console.log(e);
+            });
+        } else if (loginType === "redirect") {
+            instance.loginRedirect(loginRequest).catch(e => {
+                console.log(e);
+            });
+        }
+    }
+	const handleLogout = (logoutType) => {
+        if (logoutType === "popup") {
+            instance.logoutPopup({
+                postLogoutRedirectUri: "/",
+                mainWindowRedirectUri: "/"
+            });
+        } else if (logoutType === "redirect") {
+            instance.logoutRedirect({
+                postLogoutRedirectUri: "/",
+            });
+        }
+    }
+	/**
+	 * Renders information about the signed-in user or a button to retrieve data about the user
+	 */
+	const ProfileContent =  () => {
+		const { instance, accounts } = useMsal();
+		const [graphData, setGraphData] = useState(null);
+
+		instance.acquireTokenSilent({
+			...loginRequest,
+			account: accounts[0]
+		}).then((response) => {
+			setLocalStorageItem('signInStatus', 200);
+			setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
+			const data = {
+				// userEmail: 'puja.kumari@compunneldigital.com'
+				// userName: 'puja.kumari@compunneldigital.com',
+				// password: 'abcd@1234'
+			};
+			props.azureSignInAction(data);
+		});
+
+		function RequestProfileData() {
+			// Silently acquires an access token which is then attached to a request for MS Graph data
+			instance.acquireTokenSilent({
+				...loginRequest,
+				account: accounts[0]
+			}).then((response) => {
+				callMsGraph(response.accessToken).then(response => setGraphData(response));
+			});
+		}
+
+		return (
+			<>
+				<h5 className="card-title">Welcome {accounts[0].name}</h5>
+				{graphData && 
+				<Button variant="secondary" onClick={RequestProfileData}>Request Profile Information</Button>
+				}
+			</>
+		);
+	};
 
 	const handleChange = (prop) => (event) => {
 		setIsFormSubmit(false);
@@ -77,7 +148,7 @@ export default function Login(props) {
 		if (props.signInStatus === 200) {
 			setLocalStorageItem('signInStatus', props.signInStatus);
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
-			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
+			//setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
 			setLocalStorageItem('isAbleToDesign', false);
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');
@@ -219,7 +290,19 @@ export default function Login(props) {
 							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}
 							</Button>
+
+							{ !isAuthenticated ? 
+								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin("popup")}>
+								Sign in using AAD
+								</Button>
+							 : 
+								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout("popup")}>
+								Logout
+								</Button>
+							}
 						</form>
+						<AuthenticatedTemplate><ProfileContent /> </AuthenticatedTemplate>
+						
 						<div className='footer-content'>
 							<Typography variant='body2'>
 								&copy; {currentYear} {t('infoproRights')}

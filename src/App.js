@@ -6,6 +6,15 @@ import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
 import './styles/base.scss';
 import './styles/syncfusion.css';
+import { PublicClientApplication } from "@azure/msal-browser";
+import { MsalProvider } from "@azure/msal-react";
+import { msalConfig } from "./config/azureAuthConfig";
+
+/**
+ * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
+ * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
+ */
+ const msalInstance = new PublicClientApplication(msalConfig);
 
 const App = (props) => {
 	const theme = createMuiTheme({
@@ -16,6 +25,7 @@ const App = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Fragment>
+			<MsalProvider instance={msalInstance}>
 			<ThemeProvider theme={theme}>
 				<AppRoutes {...props} t={t} />
 				<div className='screenlock-message'>
@@ -35,6 +45,7 @@ const App = (props) => {
 					</Typography>
 				</div>
 			</ThemeProvider>
+			</MsalProvider>
 		</Fragment>
 	);
 };
