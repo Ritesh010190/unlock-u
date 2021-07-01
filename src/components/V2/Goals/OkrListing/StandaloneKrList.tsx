@@ -10,6 +10,7 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -34,6 +35,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		currentUser,
 		handleBecomeAContributorClick,
 		okrMasterData,
+		highlightGoalId,
 	} = props;
 	const userDetail: any = getUserDetails();
 
@@ -41,12 +43,19 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
 
+	const getClass = (goalKeyId: any) => {
+		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2' && goalKeyId === highlightGoalId) {
+			return 'my-obj-listing newly-highlighted-kr';
+		} else {
+			return 'my-obj-listing';
+		}
+	};
 	return (
 		<Box
 			ref={provided.innerRef}
 			{...provided.draggableProps}
 			{...provided.dragHandleProps}
-			className='my-obj-listing'
+			className={getClass(okr.goalKeyId)}
 			key={`okr${okr.goalKeyId}`}
 			id={`myGoal${okr.goalKeyId}`}
 			onClick={(e) => showActionButton(e, okr)}

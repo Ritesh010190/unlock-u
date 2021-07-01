@@ -116,7 +116,7 @@ export default class TeamsOkr extends Component {
 		//if (this.treeObj) {
 		let treeData = this.props.treeNodesData;
 		let element;
-		if (treeData.length > 0) {
+		if (treeData && treeData.length > 0) {
 			element = Object.assign({}, treeData[0]);
 		} else {
 			element = Object.assign({}, this.props.completeOrgData[0]);
