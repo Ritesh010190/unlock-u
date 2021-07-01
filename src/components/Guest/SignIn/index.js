@@ -16,9 +16,9 @@ import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
-import { loginRequest } from '../../../config/azureAuthConfig';
-import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
-import { callMsGraph } from '../../../config/graph';
+import { loginRequest } from "../../../config/azureAuthConfig"
+import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal,useIsAuthenticated } from "@azure/msal-react";
+import { callMsGraph } from "../../../config/graph";
 
 export default function Login(props) {
 	const { t } = useTranslation();
@@ -45,71 +45,112 @@ export default function Login(props) {
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
 	const handleLogin = (loginType) => {
-		if (loginType === 'popup') {
-			instance.loginPopup(loginRequest).catch((e) => {
-				console.log(e);
-			});
-		} else if (loginType === 'redirect') {
-			instance.loginRedirect(loginRequest).catch((e) => {
-				console.log(e);
-			});
-		}
-	};
+        if (loginType === "popup") {
+            instance.loginPopup(loginRequest).catch(e => {
+                console.log(e);
+            });
+        } else if (loginType === "redirect") {
+            instance.loginRedirect(loginRequest).catch(e => {
+                console.log(e);
+            });
+        }
+    }
+
+	const handleAzure = (loginType) => {
+		debugger;
+        var axios = require("axios").default;
+		var options = {
+			method: 'POST',
+			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
+			headers: {'content-type': 'application/x-www-form-urlencoded', 
+			'Access-Control-Allow-Origin': 'http://localhost:3000/',
+			'Access-Control-Allow-Methods': '*',
+			'Access-Control-Allow-Headers':'*'},
+			data: {
+			//   grant_type: 'password',
+			//   username: 'user@example.com',
+			//   password: 'pwd',
+			//   audience: 'YOUR_API_IDENTIFIER',
+			//   scope: 'read:sample',
+			//   client_id: 'YOUR_CLIENT_ID',
+			//   client_secret: 'YOUR_CLIENT_SECRET'
+
+			   client_id:'ad2e6351-5e26-46e7-90bc-e449934f43e2',
+              client_secret:'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
+                  scope:'user.read%20openid%20profile%20offline_access',
+        	 username:'shiv.kumar@compunneldigital.com',
+	 		password:'Abcd@123456',
+			 	grant_type:'password'
+
+
+			// grant_type:'client_credentials',
+			// client_secret:'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
+			// client_id:'ad2e6351-5e26-46e7-90bc-e449934f43e2',
+			// code:'AUTHORIZATION_CODE',
+			// scope:'https://graph.microsoft.com/.default'
+
+			  
+			}
+		  };
+		  axios.request(options).then(function (response) {
+			console.log(response.data);
+		  }).catch(function (error) {
+			console.error(error);
+		  });
+
+
+
+	}
+	
 	const handleLogout = (logoutType) => {
-		if (logoutType === 'popup') {
-			instance.logoutPopup({
-				postLogoutRedirectUri: '/',
-				mainWindowRedirectUri: '/',
-			});
-		} else if (logoutType === 'redirect') {
-			instance.logoutRedirect({
-				postLogoutRedirectUri: '/',
-			});
-		}
-	};
+        if (logoutType === "popup") {
+            instance.logoutPopup({
+                postLogoutRedirectUri: "/",
+                mainWindowRedirectUri: "/"
+            });
+        } else if (logoutType === "redirect") {
+            instance.logoutRedirect({
+                postLogoutRedirectUri: "/",
+            });
+        }
+    }
 	/**
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
-	const ProfileContent = () => {
+	const ProfileContent =  () => {
 		const { instance, accounts } = useMsal();
 		const [graphData, setGraphData] = useState(null);
 
-		instance
-			.acquireTokenSilent({
-				...loginRequest,
-				account: accounts[0],
-			})
-			.then((response) => {
-				setLocalStorageItem('signInStatus', 200);
-				setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
-				const data = {
-					// userEmail: 'puja.kumari@compunneldigital.com'
-					// userName: 'puja.kumari@compunneldigital.com',
-					// password: 'abcd@1234'
-				};
-				props.azureSignInAction(data);
-			});
+		instance.acquireTokenSilent({
+			...loginRequest,
+			account: accounts[0]
+		}).then((response) => {
+			setLocalStorageItem('signInStatus', 200);
+			setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
+			const data = {
+				// userEmail: 'puja.kumari@compunneldigital.com'
+				// userName: 'puja.kumari@compunneldigital.com',
+				// password: 'abcd@1234'
+			};
+			props.azureSignInAction(data);
+		});
 
 		function RequestProfileData() {
 			// Silently acquires an access token which is then attached to a request for MS Graph data
-			instance
-				.acquireTokenSilent({
-					...loginRequest,
-					account: accounts[0],
-				})
-				.then((response) => {
-					callMsGraph(response.accessToken).then((response) => setGraphData(response));
-				});
+			instance.acquireTokenSilent({
+				...loginRequest,
+				account: accounts[0]
+			}).then((response) => {
+				callMsGraph(response.accessToken).then(response => setGraphData(response));
+			});
 		}
 
 		return (
 			<>
-				<h5 className='card-title'>Welcome {accounts[0].name}</h5>
-				{graphData && (
-					<Button variant='secondary' onClick={RequestProfileData}>
-						Request Profile Information
-					</Button>
-				)}
+				<h5 className="card-title">Welcome {accounts[0].name}</h5>
+				{graphData && 
+				<Button variant="secondary" onClick={RequestProfileData}>Request Profile Information</Button>
+				}
 			</>
 		);
 	};
@@ -296,21 +337,22 @@ export default function Login(props) {
 							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}
 							</Button>
+							<Button type='button' className='btn1 login-btn' onClick={() => handleAzure("popup")}>
+								Sign in Test
+								</Button>
 
-							{!isAuthenticated ? (
-								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
-									Sign in using AAD
+							{ !isAuthenticated ? 
+								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin("popup")}>
+								Sign in using AAD
 								</Button>
-							) : (
-								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
-									Logout
+							 : 
+								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout("popup")}>
+								Logout
 								</Button>
-							)}
+							}
 						</form>
-						<AuthenticatedTemplate>
-							<ProfileContent />{' '}
-						</AuthenticatedTemplate>
-
+						<AuthenticatedTemplate><ProfileContent /> </AuthenticatedTemplate>
+						
 						<div className='footer-content'>
 							<Typography variant='body2'>
 								&copy; {currentYear} {t('infoproRights')}
