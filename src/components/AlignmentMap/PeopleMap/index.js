@@ -10,29 +10,26 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
-	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from '../RelaxedMap/sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import { localBindData } from './peopleviewData';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
-import PeopleRelaxedCard from '../AlignmentListing/PeopleRelaxedCard';
+import PeopleCard from '../AlignmentListing/PeopleCard';
+
 let diagramInstance;
 let template;
+
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		this.state = {
-			dHeight: '200px',
-		};
 		template = this.diagramTemplate;
-	}
-
-	componentDidMount() {
-		//this.props.getPeopleData();
+		this.state = {
+			hSpace: 200,
+			vSpace: 30,
+		};
 	}
 
 	onItemClick(args) {
@@ -61,9 +58,10 @@ export default class PeopleMap extends SampleBase {
 				value.style.zIndex = cardobject.length - index;
 			});
 		}
+
 		if (data && data.data.actionLevel !== 0) {
 			return (
-				<PeopleRelaxedCard
+				<PeopleCard
 					{...this.props}
 					data={data}
 					userDetail={this.props.userDetail}
@@ -78,35 +76,14 @@ export default class PeopleMap extends SampleBase {
 		return <PeopleRootNode {...this.props} data={data} />;
 	};
 	rendereComplete() {
-		// diagramInstance.reset();
-		// diagramInstance.fitToPage();
-	}
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
+		if (diagramInstance) {
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			window.scrollTo({
+				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
+				behavior: 'smooth',
 			});
 		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
 	}
 
 	render() {
@@ -201,25 +178,15 @@ export default class PeopleMap extends SampleBase {
 								type: 'ComplexHierarchicalTree',
 								orientation: 'RightToLeft',
 								// orientation: 'LeftToRight',
-								horizontalSpacing: 200,
-								verticalSpacing: 130,
+								horizontalSpacing: this.props.tabFilter === 'peopleultracompact' ? 100 : this.state.hSpace,
+								verticalSpacing: this.props.tabFilter === 'peopleultracompact' ? 30 : this.state.vSpace,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
-									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
 							}}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram);
+								return nodeDefaults(obj, diagram, this.props.tabFilter);
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
@@ -239,7 +206,7 @@ export default class PeopleMap extends SampleBase {
 }
 
 //sets default value for Node.
-function nodeDefaults(obj, diagram) {
+function nodeDefaults(obj, diagram, tab) {
 	//obj.backgroundColor = obj.data.color;
 	obj.style = {
 		fill: 'none',
@@ -267,8 +234,16 @@ function nodeDefaults(obj, diagram) {
 	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 	obj.collapseIcon.fill = 'white';
 	obj.collapseIcon.borderColor = '#39a3fa';
-	obj.width = 500;
-	obj.height = 180;
+	if (tab === 'peoplerelaxed') {
+		obj.width = 500;
+		obj.height = 180;
+	} else if (tab === 'peoplecompact') {
+		obj.width = 500;
+		obj.height = 118;
+	} else {
+		obj.width = 404;
+		obj.height = 66;
+	}
 	obj.offsetX = 500;
 	// obj.offsetY = obj.data.index * 300;
 	if (obj.data && obj.data.actionLevel === 0) {

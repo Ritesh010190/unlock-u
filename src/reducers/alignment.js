@@ -10,6 +10,7 @@ const INITIAL_STATE = {
 	alignmentFilterData: [],
 	directReportResultStatus: '',
 	directReportResult: [],
+	organisationFilterData: [],
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
@@ -70,7 +71,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_DIRECT_REPORTS_SUCCESS:
 			return {
 				...state,
-				teamStatus: 'success',
+				directReportResultStatus: 'success',
 				directReportResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_DIRECT_REPORTS_FAILED:
@@ -91,6 +92,11 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				alignmentFilterData: action.filter,
+			};
+		case actionTypes.ADD_ORGANISATION_FILTER:
+			return {
+				...state,
+				organisationFilterData: action.filter,
 			};
 		default:
 			return state;

@@ -9,7 +9,7 @@ import { AlignmentHeader } from './AlignmentHeader';
 import './style.scss';
 
 export const AlignmentMap: React.FC<any> = (props) => {
-	const { getAlignmentList, resetAlignment, updateStatus, getOkrStatusList, alignmentFilterData } = props;
+	const { resetAlignment, updateStatus, getOkrStatusList } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -40,10 +40,6 @@ export const AlignmentMap: React.FC<any> = (props) => {
 			updateStatus();
 		};
 	}, [history.location]);
-
-	/* useEffect(() => {
-		getAlignmentData();
-	}, [alignmentFilterData]); */
 
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {

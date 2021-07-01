@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useRef, useEffect } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Popper,
 	Grow,
@@ -19,15 +19,25 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { t, listOkrStatusResult, addAlignmentFilter, alignmentFilterData } = props;
+	const { listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const anchorRef = useRef(null);
-	// const [selectedFilters, setSelectedFilters] = useState<any>({});
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
 	const [filter, setFilter] = useState<boolean>(false);
 	const [filterApplied, setfilterApplied] = useState<boolean>(false);
 	const [filterObjs, setFilterObjs] = useState<any>([]);
+	const [byTypes, setByTypes] = useState<any>([]);
+	// this is static filter, object schema is same for fitler
+	const [privateOkr, setPrivateOkr] = useState<any>({
+		id: 100,
+		statusName: 'Private',
+		description: 'Private Okr Filter',
+		code: 'Private',
+		color: '',
+		isActive: true,
+		isChecked: false,
+		type: 'private',
+	});
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -39,7 +49,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		setOpenFilter(false);
 	};
 
-	const handleFilterChanged = (e: any, obj: any, index: number) => {
+	const handleFilterChanged = (e: any, obj: any, index: number, type: string) => {
 		const { name, value, id, checked } = e.target;
 		let newItem = [...selectArrayId];
 		let item = newItem.indexOf(obj.id);
@@ -52,62 +62,127 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			setSelectArrayId(newItem);
 		}
 
-		// setSelectedFilters((prevState: any) => ({
-		// 	...prevState,
-		// 	[name]: checked,
-		// }));
+		// const combined = [...filterObjs, ...byTypes];
+		const privateCopy = privateOkr.isChecked ? [privateOkr] : [];
+		const combined = [...filterObjs, ...byTypes, ...privateCopy];
 
-		let filters = [...filterObjs];
-		filters[index].isChecked = checked;
-		setFilterObjs(filters);
-		setFilter(true);
-		let filtersItems = filterObjs.filter((item: any) => item.isChecked);
-		if (filtersItems.length > 0) {
-			setfilterApplied(true);
-		} else {
-			setfilterApplied(false);
+		if (type === 'progress') {
+			let filterByProgress = [...filterObjs];
+			filterByProgress[index].isChecked = checked;
+			setFilterObjs(filterByProgress);
+			setFilter(true);
+			let filtersItems = filterObjs.filter((item: any) => item.isChecked);
+			if (filtersItems.length > 0) {
+				setfilterApplied(true);
+			}
+		} else if (type === 'type') {
+			let filters = [...byTypes];
+			filters[index].isChecked = checked;
+			setByTypes(filters);
+			setFilter(true);
+			let typesItems = byTypes.filter((item: any) => item.isChecked);
+			if (typesItems.length > 0) {
+				setfilterApplied(true);
+			}
 		}
-		// addAlignmentFilter([value]);
+		const count = combined.filter((item: any) => item.isChecked).length;
+		if (!count) {
+			setfilterApplied(false);
+			addAlignmentFilter([]);
+		}
 	};
 
 	const clearFilter = () => {
 		let filters = [...filterObjs];
+		let byTypesFilters = [...byTypes];
 		filters.map((item: any) => (item.isChecked = false));
+		byTypesFilters.map((item: any) => (item.isChecked = false));
+		setPrivateOkr({ ...privateOkr, isChecked: false });
+
+		setByTypes(byTypesFilters);
 		setFilterObjs(filters);
 		setfilterApplied(false);
-	};
-
-	const handleCloseChip = (id: number) => {
-		let dataFilters = [...filterObjs];
-		let removedChip = dataFilters.map((item: any) => {
-			if (item.id === id) {
-				item.isChecked = false;
-			}
-			return item;
-		});
-		let findFilter = dataFilters.filter((item: any) => item.isChecked);
-		if (!findFilter.length) {
-			setfilterApplied(false);
+		if (alignmentFilterData.length) {
+			addAlignmentFilter([]);
 		}
-		setFilterObjs(removedChip);
+	};
+
+	const handleCloseChip = (filter: any) => {
+		if (filter.type === 'progress') {
+			let copy = [...filterObjs];
+			let removedChip = copy.map((item: any) => {
+				if (item.code === filter.code) {
+					item.isChecked = false;
+				}
+				return item;
+			});
+			setFilterObjs(removedChip);
+		} else if (filter.type === 'type') {
+			let copy = [...byTypes];
+			let removedChip = copy.map((item: any) => {
+				if (item.code === filter.code) {
+					item.isChecked = false;
+				}
+				return item;
+			});
+			setByTypes(removedChip);
+		} else if (filter.type === 'private') {
+			setPrivateOkr({ ...privateOkr, isChecked: false });
+		}
+
+		if (alignmentFilterData.length === 1) {
+			setfilterApplied(false);
+			addAlignmentFilter([]);
+		}
 	};
 
 	useEffect(() => {
-		const copy = filterObjs.filter((item: any) => item.isChecked);
-		addAlignmentFilter(copy);
-	}, [filterObjs]);
+		const copy = filterObjs
+			.filter((item: any) => item.isChecked)
+			.map((item: any) => {
+				return { ...item, type: 'progress' };
+			});
+		const copyTypes = byTypes
+			.filter((item: any) => item.isChecked)
+			.map((item: any) => {
+				return { ...item, type: 'type' };
+			});
+		const privateCopy = privateOkr.isChecked ? [privateOkr] : [];
+		const combined = [...copy, ...copyTypes, ...privateCopy];
+		// console.log('combined', combined);
+		if (filterApplied) {
+			addAlignmentFilter(combined);
+		}
+	}, [filterObjs, byTypes, privateOkr]);
 
 	useEffect(() => {
-		if (listOkrStatusResult && listOkrStatusResult.okrStatusDetails) {
-			setFilterObjs(listOkrStatusResult.okrStatusDetails);
+		let items = JSON.parse(JSON.stringify(listOkrStatusResult));
+		if (items && items.okrStatusDetails) {
+			setFilterObjs(items.okrStatusDetails);
 		}
 	}, [listOkrStatusResult]);
+
+	useEffect(() => {
+		if (okrMasterData && okrMasterData.okrTypes) {
+			let items = JSON.parse(JSON.stringify(okrMasterData));
+			if (items && items.okrTypes && items.okrTypes.length) {
+				setByTypes(items.okrTypes);
+			}
+		}
+	}, [okrMasterData]);
 
 	useEffect(() => {
 		if (!alignmentFilterData.length && filterApplied) {
 			clearFilter();
 		}
 	}, [alignmentFilterData]);
+
+	const onChangePrivateOkr = (e: any) => {
+		e.preventDefault();
+		setPrivateOkr({ ...privateOkr, isChecked: !privateOkr.isChecked });
+		setfilterApplied(true);
+		setFilter(true);
+	};
 
 	return (
 		<Fragment>
@@ -124,7 +199,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 								{item.isChecked && (
 									<ListItem key={index}>
 										<Typography variant='body2'>{item.statusName}</Typography>
-										<Button className='cancel-btn' onClick={() => handleCloseChip(item.id)}>
+										<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
 											<CancelIcon />
 										</Button>
 									</ListItem>
@@ -158,6 +233,36 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
+									{/* {Show these option only for okr view} */}
+									{viewName && viewName === 'okrView' && (
+										<>
+											<Box className='okr-type-filter'>
+												<Typography variant='body2'>By Type:</Typography>
+												<List>
+													{byTypes &&
+														byTypes.length > 0 &&
+														byTypes.map((item: any, index: number) => (
+															<ListItem key={index}>
+																<FormControlLabel
+																	control={
+																		<Checkbox
+																			checked={item.isChecked}
+																			value={item.id}
+																			onChange={(e) => handleFilterChanged(e, item, index, 'type')}
+																			name={item.code}
+																			id={item.id}
+																			color='primary'
+																		/>
+																	}
+																	label={item.statusName}
+																/>
+																<Typography className='color-circle not-started-circle'></Typography>
+															</ListItem>
+														))}
+												</List>
+											</Box>
+										</>
+									)}
 									{/* <Box className='okr-type-filter'> */}
 									<Box className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
@@ -166,29 +271,13 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
-													// <ListItem key={index}>
-													// 	<FormControlLabel
-													// 		control={
-													// 			<Checkbox
-													// 				checked={item.isChecked}
-													// 				value={item.id}
-													// 				onChange={(e) => handleFilterChanged(e, item, index)}
-													// 				name={item.code}
-													// 				id={item.id}
-													// 				color='primary'
-													// 			/>
-													// 		}
-													// 		label={item.statusName}
-													// 	/>
-													// </ListItem>
-
 													<ListItem key={index}>
 														<FormControlLabel
 															control={
 																<Checkbox
 																	checked={item.isChecked}
 																	value={item.id}
-																	onChange={(e) => handleFilterChanged(e, item, index)}
+																	onChange={(e) => handleFilterChanged(e, item, index, 'progress')}
 																	name={item.code}
 																	id={item.id}
 																	color='primary'
@@ -203,58 +292,22 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 													</ListItem>
 												))}
 										</List>
-										{/* <List>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Assigned'} />
-											</ListItem>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Aligned'} />
-											</ListItem>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Standalone'} />
-											</ListItem>
-											<ListItem key={`typeChk`}>
-												<FormControlLabel control={<Checkbox id={`type`} color='primary' />} label={'Individual'} />
-											</ListItem>
-										</List> */}
 									</Box>
-
-									{/* Below filter are commennted for now */}
-
-									{/* <Box className='okr-type-filter'>
-										<Typography variant='body2'>By Type:</Typography>
-										<List>
-											<ListItem>
-												<FormControlLabel
-													control={
-														<Checkbox id={`score`} color='primary' onChange={(e) => onChangeFilter(e, 'inprogress')} />
-													}
-													label={'Not Started'}
-												/>
-												<Typography className='color-circle not-started-circle'></Typography>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'At Risk'} />
-												<Typography className='color-circle at-risk-circle'></Typography>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'In Progress'} />
-												<Typography className='color-circle in-progress-circle'></Typography>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id={`score`} color='primary' />} label={'On Track'} />
-												<Typography className='color-circle on-track-circle'></Typography>
-											</ListItem>
-										</List>
-									</Box>
-									<Box className='private-public-filter'>
-										<List>
-											<ListItem>
-												<Typography variant='body2'>View Private OKRs</Typography>
-												<Switch name='checkedB' />
-											</ListItem>
-										</List>
-									</Box> */}
+									{/* {Show this option only for okr view} */}
+									{viewName && viewName === 'okrView' && (
+										<Box className='private-public-filter'>
+											<List>
+												<ListItem>
+													<Typography variant='body2'>View Private OKRs</Typography>
+													<Switch
+														name='checkedB'
+														checked={privateOkr.isChecked}
+														onChange={(e) => onChangePrivateOkr(e)}
+													/>
+												</ListItem>
+											</List>
+										</Box>
+									)}
 								</Fragment>
 							</Paper>
 						</ClickAwayListener>

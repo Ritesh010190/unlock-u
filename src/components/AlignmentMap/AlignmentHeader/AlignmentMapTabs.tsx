@@ -33,28 +33,49 @@ function a11yProps(index: number) {
 }
 
 export const AlignmentMapTabs: React.FC<any> = (props) => {
-	const { tabValue, handleTabChange, tabFilter, setTabFilter, setTabButtonFilter, tabButtonFilter, userDetail } = props;
+	const {
+		tabValue,
+		handleTabChange,
+		setTabFilter,
+		setTabButtonFilter,
+		userDetail,
+		addAlignmentFilter,
+		addOrganisationFilter,
+	} = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
 				icon={<AllOkrsIcon />}
 				label='All'
 				onClick={() => {
+					addAlignmentFilter([]);
 					setTabButtonFilter('okrView');
 					setTabFilter('relaxed');
 				}}
 				{...a11yProps(0)}
 			/>
-			{<Tab icon={<TeamIcon />} label='Team OKRs' onClick={() => setTabFilter('relaxed')} {...a11yProps(1)} />}
-			{userDetail.directReports === true ? (
+			{
+				<Tab
+					icon={<TeamIcon />}
+					label='Team OKRs'
+					onClick={() => {
+						addAlignmentFilter([]);
+						setTabFilter('relaxed');
+					}}
+					{...a11yProps(1)}
+				/>
+			}
+			{userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
 					label='Direct Reports'
-					onClick={() => setTabFilter('relaxed')}
+					onClick={() => {
+						addAlignmentFilter([]);
+						addOrganisationFilter([]);
+						setTabFilter('relaxed');
+					}}
 					{...a11yProps(2)}
 				/>
-			) : (
-				<></>
 			)}
 		</Tabs>
 	);

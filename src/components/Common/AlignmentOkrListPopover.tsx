@@ -1,6 +1,6 @@
-import React, { FC, Fragment, useEffect, useRef, useState } from 'react';
+import React, { FC, Fragment } from 'react';
 import { Box, ClickAwayListener, MenuItem, MenuList, Popper, Tooltip, Typography } from '@material-ui/core';
-import { getMonthDate, getOkrProgressDetails } from '../../config/utils';
+import { getOkrProgressDetails } from '../../config/utils';
 import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
 import CircularProgress from '../OkrAction/CircularProgress';
@@ -17,7 +17,7 @@ interface ContributorDetailsProps {
 }
 
 export const AlignmentOkrListPopover: FC<any> = (props) => {
-	const { contributorDetails, open, anchorEl, setOpen, setAnchorEl, loginUserAvatar, currentUser, data } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, data } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -57,18 +57,18 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			<Popper className='alignment-okr-popover' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
+			<Popper className='okr-popover-dropdown' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
 				<ClickAwayListener onClickAway={handleClose}>
 					<Box className='' onKeyDown={handleListKeyDown}>
-						<Box className='alignment-okr-popover-inner'>
-							<Box className='alignment-okr-popover-shadow'>
+						<Box className='okr-popover-dropdown-inner'>
+							<Box className='okr-popover-dropdown-shadow'>
 								{okrList.length > 0 && (
-									<MenuList className='alignment-okr-list'>
+									<MenuList className='okr-popover-okr-list'>
 										{okrList.length > 0 &&
 											okrList.map((item: any, index: any) => (
 												<MenuItem>
-													<Box className='alignment-okr'>
-														<Box className='alignment-okr-left'>
+													<Box className='okr-popover-okr'>
+														<Box className='okr-popover-okr-left'>
 															<img src={OKRFlag} alt='okricon' />
 															<Box className='okr-title'>
 																{item.name.length > 75 ? (
@@ -81,7 +81,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 															</Box>
 															<Box className='okr-cycle-info'></Box>
 														</Box>
-														<Box className='alignment-okr-right'>
+														<Box className='okr-popover-okr-right'>
 															<Box className='progressChart'>
 																<CircularProgress
 																	percentage={item?.score}
@@ -91,12 +91,12 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 															</Box>
 														</Box>
 													</Box>
-													<MenuList className='alignment-kr-list'>
+													<MenuList className='okr-popover-kr-list'>
 														{item.peopleViewKeyResults &&
 															item.peopleViewKeyResults.length > 0 &&
 															item.peopleViewKeyResults.map((kr: any, idx: any) => (
 																<MenuItem>
-																	<Box className='alignment-okr-left'>
+																	<Box className='okr-popover-okr-left'>
 																		<img src={krFlag} alt='kricon' />
 																		<Box className='okr-title'>
 																			{kr.krName.length > 32 ? (
@@ -108,7 +108,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 																			)}
 																		</Box>
 																	</Box>
-																	<Box className='alignment-okr-right'>{getProgessPercentage(kr)}</Box>
+																	<Box className='okr-popover-okr-right'>{getProgessPercentage(kr)}</Box>
 																</MenuItem>
 															))}
 													</MenuList>
@@ -121,11 +121,11 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 										<Typography variant='body2' className='standalone-head'>
 											Standalone Key Result
 										</Typography>
-										<MenuList className='alignment-kr-list'>
+										<MenuList className='okr-popover-kr-list'>
 											{standAloneKrList.length > 0 &&
 												standAloneKrList.map((item: any, index: any) => (
 													<MenuItem>
-														<Box className='alignment-okr-left'>
+														<Box className='okr-popover-okr-left'>
 															<img src={krFlag} alt='kricon' />
 															<Box className='okr-title'>
 																{item.name.length > 32 ? (
@@ -137,7 +137,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 																)}
 															</Box>
 														</Box>
-														<Box className='alignment-okr-right'>{getProgessStandalonePercentage(item)}</Box>
+														<Box className='okr-popover-okr-right'>{getProgessStandalonePercentage(item)}</Box>
 													</MenuItem>
 												))}
 										</MenuList>

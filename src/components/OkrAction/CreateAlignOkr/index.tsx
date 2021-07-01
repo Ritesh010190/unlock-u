@@ -14,9 +14,10 @@ import {
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
-import { USER_VIEW } from '../../../config/app-url';
+import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -26,7 +27,7 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm } = props;
+	const { showAddGoalForm, isTeamSearch, currentCycleId, getMyTeamDetails } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -40,6 +41,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const currentYear = getLocalStorageItem('currentYear') || null;
 	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
@@ -56,10 +58,19 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
-			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
-			props.resetOkr();
-			props.history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
+			if (selected[0].searchType && selected[0].searchType === 2) {
+				setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
+				setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
+				setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
+				props.resetOkr();
+				props.history.push(HOME);
+				props.updateRoute(HOME);
+			} else {
+				setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+				props.resetOkr();
+				props.history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+			}
 		}
 	};
 
@@ -147,8 +158,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 					vertical: 'bottom',
 					horizontal: 'right',
 				}}
-				searchPlaceHolderText={t('SearchEmployee')}
+				searchPlaceHolderText={isTeamSearch ? t('SearchTeamColleague') : t('SearchEmployee')}
 				handleSearchUserInputChange={handleSearchUserInputChange}
+				isTeamSearch={isTeamSearch ? isTeamSearch : false}
 			/>
 		</React.Fragment>
 	);

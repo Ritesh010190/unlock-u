@@ -10,9 +10,8 @@ import {
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
-	// OverviewComponent,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
@@ -49,6 +48,17 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 
+	rendereComplete() {
+		if (diagramInstance) {
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			window.scrollTo({
+				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
+				behavior: 'smooth',
+			});
+		}
+	}
+
 	diagramTemplate = (data) => {
 		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
 		if (cardobject.length > 0) {
@@ -79,37 +89,6 @@ export default class CompactViewOKRMap extends SampleBase {
 			/>
 		);
 	};
-	rendereComplete() {
-		// diagramInstance.reset();
-		// diagramInstance.fitToPage();
-	}
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
-			});
-		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
-	}
 
 	render() {
 		const { alignResult } = this.props;
@@ -209,16 +188,16 @@ export default class CompactViewOKRMap extends SampleBase {
 								verticalSpacing: 30,
 								arrangement: ChildArrangement.Linear,
 								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
-									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
+								// getLayoutInfo: (node, options) => {
+								// 	/* tslint:disable:no-string-literal */
+								// 	if (node.data['TextToShow'] === 'General Manager') {
+								// 		options.assistants.push(options.children[0]);
+								// 		options.children.splice(0, 1);
+								// 	}
+								// 	if (!options.hasSubTree) {
+								// 		options.type = 'Right';
+								// 	}
+								// },
 							}}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {

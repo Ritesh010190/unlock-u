@@ -28,6 +28,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 		linkObjectiveData,
 		showTeamsUsersOnly,
 		linkSelectedOwner,
+		isTeamSearch,
+		globalSearchAPIWithTeam,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -68,7 +70,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	}, [defaultFocus]);
 
 	useEffect(() => {
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			const options = linkObjectiveData;
 			setInitial({
 				...initial,
@@ -91,17 +93,36 @@ export const SearchUsers: React.FC<any> = (props) => {
 		}
 	}, [globalSearchPage]);
 
+	useEffect(() => {
+		if (showTeamsUsersOnly === true) {
+			const options = linkObjectiveData;
+			setInitial({
+				...initial,
+				isLoading: false,
+				options,
+				totalCount: 10000,
+			});
+		}
+	}, [showTeamsUsersOnly]);
+
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setDefaultId(true);
 		setInitial({ ...initial, isLoading: true });
 		if (!query) {
 			query = ref.current.getInput().value;
 		}
-		const resp = await searchEmployee(query, page, 6);
+		let resp;
+		if (isTeamSearch) {
+			resp = await globalSearchAPIWithTeam(query, page, 6);
+		} else {
+			resp = await searchEmployee(query, page, 6);
+		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (module === 'myGoal') {
-			list = entityList && entityList.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			list =
+				entityList &&
+				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
 		}
 		if (list) {
 			const options = list;
@@ -112,11 +133,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const getUserName = (data: any) => {
-		const { firstName, lastName } = data;
-		if (firstName && lastName) {
-			return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+		if (data.searchType === 2) {
+			return data.organisationName ? data.organisationName.substring(0, 2) : '';
+		} else {
+			const { firstName, lastName } = data;
+			if (firstName && lastName) {
+				return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+			}
+			return firstName ? firstName.slice(2) : '';
 		}
-		return firstName ? firstName.slice(2) : '';
 	};
 
 	const NoRecordFound = (detail: any) => {
@@ -155,9 +180,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleSearch = async (query: any) => {
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			let filteredLink: any[] = [];
-			if (query?.trim() == '') {
+			if (query?.trim() === '') {
 				filteredLink = linkObjectiveData;
 			} else {
 				query = query?.trim();
@@ -187,7 +212,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const _handleInputChange = (input: any) => {
 		onInputChange(input, ref);
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			const options = linkObjectiveData;
 			setInitial({
 				...initial,
@@ -214,7 +239,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleOnChange = (selected: any) => {
-		if (showTeamsUsersOnly == true) {
+		if (showTeamsUsersOnly === true) {
 			linkSelectedOwner(selected[0]);
 			ref.current.clear();
 			setInitial({
@@ -228,7 +253,11 @@ export const SearchUsers: React.FC<any> = (props) => {
 			updatePage(1);
 
 			if (module === 'myGoal') {
-				if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
+				if (
+					!selected.find(
+						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
+					)
+				) {
 					onSelectedUser(selected, ref);
 				}
 				setInitial({ ...initial, selected });
@@ -276,6 +305,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 		} catch (err) {}
 	};
 
+	const getLabelKey = (option: any) => {
+		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
+	};
+
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box>
@@ -287,7 +320,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					paginate
 					ref={ref}
 					delay={100}
-					minLength={1}
+					minLength={showTeamsUsersOnly ? 0 : 1}
 					maxResults={5}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
@@ -299,7 +332,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					linkSelectedOwner={linkSelectedOwner}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
-					labelKey={(option: any) => `${option.firstName} ${option.lastName}`}
+					labelKey={(option: any) => getLabelKey(option)}
 					renderMenuItemChildren={(option: any, props: any) => {
 						if (option.length === 0) {
 							return null;
@@ -313,22 +346,42 @@ export const SearchUsers: React.FC<any> = (props) => {
 									<Box className='search-user-info'>
 										<Box className='user-info'>
 											<Typography key={option.employeeId}>
-												<Highlighter search={text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
+												{option.self && (
+													<Typography component='span' className='myself-txt' variant='body2'>
+														Myself
+													</Typography>
+												)}
 											</Typography>
 											<Typography variant='body2' color='textSecondary'>
-												{option.designation}
+												{option.searchType === 2 ? (
+													option.firstName ? (
+														<span>
+															{t('leaderLable')}&nbsp;-&nbsp;
+															<span className='organization-leader-name'>
+																{option.firstName} {option.lastName}
+															</span>
+														</span>
+													) : (
+														''
+													)
+												) : (
+													`${option.designation}`
+												)}
 											</Typography>
-											<Box className='teams-chips'>
-												<Chip
-													className='chip'
-													style={{
-														backgroundColor: getRandomBackgroundColor(),
-														color: getRandomColor(),
-													}}
-													label={option.organisationName}
-													title={option.organisationName}
-												/>
-											</Box>
+											{showTeamsUsersOnly && option?.self !== true && (
+												<Box className='teams-chips'>
+													<Chip
+														className='chip'
+														style={{
+															backgroundColor: getRandomBackgroundColor(),
+															color: getRandomColor(),
+														}}
+														label={option.organisationName}
+														title={option.organisationName}
+													/>
+												</Box>
+											)}
 										</Box>
 									</Box>
 								</Box>

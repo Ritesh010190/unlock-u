@@ -46,27 +46,11 @@ export default function MainNavigation(props) {
 					<Link>{t('myGoals')}</Link>
 				</MenuItem>
 			)}
-			{/* {isPermission(4, 'AlignmentMap') && (
-				<MenuItem
-					className={currentRoute === ALIGNMENT_MAP ? 'active' : ''}
-					onClick={(e) => updateCurrentRoute(e, ALIGNMENT_MAP)}
-				>
-					<Link>{t('goalsMap')}</Link>
-				</MenuItem>
-			)}
-			{isPermission(3, 'People') && (
-				<MenuItem className={currentRoute === PEOPLE ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, PEOPLE)}>
-					<Link>{t('peopleMap')}</Link>
-				</MenuItem>
-			)} */}
 			<MenuItem
 				className={currentRoute === ALIGNMENTMAPS ? 'active' : ''}
 				onClick={(e) => updateCurrentRoute(e, ALIGNMENTMAPS)}
 			>
 				<Link>{t('Alignment Maps')}</Link>
-			</MenuItem>
-			<MenuItem className={currentRoute === INSIGHT ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, INSIGHT)}>
-				<Link>{t('insights')}</Link>
 			</MenuItem>
 		</MenuList>
 	);

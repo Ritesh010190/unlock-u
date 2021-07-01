@@ -132,6 +132,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					className='add-btn2'
 					icon={<AddIconSvg />}
 					color='primary'
+					title={'Assign Contributor'}
 					handleClick={handleAddUserClick}
 					disabled={isButtonDisable}
 				/>

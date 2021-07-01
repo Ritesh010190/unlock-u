@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	ClickAwayListener,
 	Grow,
@@ -11,14 +11,18 @@ import {
 } from '@material-ui/core';
 import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-// import { getUserDetails } from '../../../config/utils';
+import Feedback from '../../Feedback';
+import { getUserDetails } from '../../../config/utils';
+import { AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
-	const { t, isLocked, currentUser, handleMenuAction, team, type } = props;
+	const { t, isLocked, currentUser, handleMenuAction, team, type, isTeamsDashboard } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
+	const userDetail: any = getUserDetails();
 
-	// const userDetail: any = getUserDetails();
+	const [giveFeedback, setGiveFeedback] = useState<any>({ type: 0, open: false });
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -52,6 +56,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 									{!currentUser &&
 										type === 'teams' && [
 											<MenuItem
+												key={'view-okr'}
 												onClick={(event: any) => {
 													event.preventDefault();
 													event.stopPropagation();
@@ -69,6 +74,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 									{!isLocked && !currentUser && team?.keyCount && team?.keyCount > 0
 										? [
 												<MenuItem
+													key={'nudge-team'}
 													onClick={(event: any) => {
 														event.preventDefault();
 														event.stopPropagation();
@@ -84,12 +90,78 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>,
 										  ]
 										: []}
+									{!isLocked &&
+										!currentUser &&
+										isTeamsDashboard && [
+											<MenuItem
+												key={'req-feedback-okr'}
+												onClick={(event) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ open: true, openGiveFeedback: false, reqType: 1 });
+												}}
+											>
+												<ListItemIcon>
+													<AskFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestFeedback')} />
+											</MenuItem>,
+											<MenuItem
+												key={'giveFeedBack-teams'}
+												onClick={(event) => {
+													event.preventDefault();
+													event.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setFeedback({ openGiveFeedback: true, open: false, reqType: 1 });
+												}}
+											>
+												<ListItemIcon>
+													<GiveFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('giveFeedback')} />
+											</MenuItem>,
+										]}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
 					</Grow>
 				)}
 			</Popper>
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={team}
+					isTeamsFeedback={true}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={userDetail}
+					type={'teamsOkrCard'}
+					currentUser={currentUser}
+					// resetNotificationData={resetFeedback}
+					{...props}
+				/>
+			)}
+
+			{feedback.openGiveFeedback && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={team}
+					isTeamsFeedback={true}
+					objId={feedback.goalId}
+					isAskFeedback={false}
+					setFeedback={setFeedback}
+					userDetail={userDetail}
+					type={'teamsOkrCardGiveFeedBack'}
+					teamsGiveFeedBack={true}
+					// resetNotificationData={resetFeedback}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 };

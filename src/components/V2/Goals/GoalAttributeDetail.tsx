@@ -15,7 +15,15 @@ import {
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
-import { AddIconSvg, DashIcon, IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
+import {
+	AddIconSvg,
+	DashIcon,
+	IndividualIcon,
+	TeamIcon,
+	VirtualLinkCrossIcon,
+	VirtualDeleteIcon,
+	LinkingIcon,
+} from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
@@ -25,6 +33,9 @@ import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
+import AlertDialog from '../../Common/Dialog';
+import { LinkObjectivePopover } from './LinkObjectivePopover';
+
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -60,6 +71,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkOwnerOpen, setLinkOwnerOpen] = useState<boolean>(false);
 	const [linkObjectiveData, setLinkObjectiveData] = useState<any[]>([]);
 	const [showTeamsUsersOnly, setshowTeamsUsersOnly] = useState<boolean>(false);
+	const [isReset, setIsReset] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>(null);
+
+	const [linkObjectiveOpen, setLinkObjectiveOpen] = useState<boolean>(false);
+	const [linkedObjectiveData, setLinkedObjectiveData] = useState<any[]>([]);
+	const [linkObjectiveLoading, setlinkObjectiveLoading] = useState<boolean>(false);
+
+	const [linkObjectiveUserAnchorEl, setLinkObjectiveUserAnchorEl] = useState<HTMLElement | null>(null);
+	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
+	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
@@ -69,7 +90,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [goalDetail]);
 
 	useEffect(() => {
-		selectedTeams && setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: selectedTeams });
+		if (selectedTeams && selectedTeams.length > 0) {
+			selectedTeams &&
+				setGoalsAttribute({
+					...goalsAttribute,
+					teamOkrRequests: selectedTeams,
+					teamId: selectedTeams[0].id,
+					teamName: selectedTeams[0].fullname,
+				});
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
 
@@ -77,6 +106,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (objectiveDetail.teamOkrRequests?.length > 0) {
 			goalsAttribute.goalTypeId = 1;
 		}
+		if (
+			objectiveDetail.linkedObjective &&
+			objectiveDetail.linkedObjective.objectiveId &&
+			!goalsAttribute.linkedObjective
+		) {
+			goalsAttribute.linkedObjective = objectiveDetail.linkedObjective;
+			goalsAttribute.linkedObjectiveId = objectiveDetail.linkedObjectiveId;
+		}
+
 		if (objectiveDetail.owner && !goalsAttribute.owner) {
 			goalsAttribute.owner = objectiveDetail.owner;
 			goalsAttribute.ownerDesignation = objectiveDetail.ownerDesignation;
@@ -90,7 +128,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			if (goalsAttribute.goalTypeId === 1) {
 				if (!apiCalled) {
-					if (!dataUpdated && objectiveDetail.teamOkrRequests.length > 0) {
+					if (
+						!dataUpdated &&
+						objectiveDetail.teamOkrRequests.length > 0 &&
+						(!goalsAttribute.teamOkrRequests || goalsAttribute.teamOkrRequests.length === 0)
+					) {
 						let selected: any = [];
 						objectiveDetail.teamOkrRequests.forEach((element: any) => {
 							selected.push(element);
@@ -98,6 +140,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						setSelectedTeams(selected);
 						if (selected.length > 0) {
 							setShowChips(true);
+						}
+					} else if (
+						goalsAttribute.teamOkrRequests &&
+						goalsAttribute.teamOkrRequests.length !== 0 &&
+						objectiveDetail.teamOkrRequests.length != 0
+					) {
+						if (goalsAttribute.teamOkrRequests.length > 0) {
+							let selected: any = [];
+							goalsAttribute.teamOkrRequests.forEach((element: any) => {
+								selected.push(element);
+							});
+							setSelectedTeams(selected);
+							if (selected.length > 0) {
+								setShowChips(true);
+							}
 						}
 					}
 					getUserTeams();
@@ -126,15 +183,33 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
+		if (isReset === false && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
+			setIsReset(true);
+			setModalProps({ open: true, data: item, type: '' });
+		} else {
+			assignmentSetter(item);
+		}
+	};
+
+	const assignmentSetter = (item: any) => {
 		setCurrentGoalId(item.goalTypeId);
-		setGoalsAttribute({ ...goalsAttribute, goalTypeId: item.goalTypeId });
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
 			setShowTeamsOkr(true);
 			getUserTeams();
+			setGoalsAttribute({ ...goalsAttribute, goalTypeId: item.goalTypeId });
 		} else {
 			setShowChips(false);
 			setSelectedTeams([]);
 			objectiveDetail.teamOkrRequests = [];
+			objectiveDetail.teamId = 0;
+			objectiveDetail.teamName = '';
+			setGoalsAttribute({
+				...goalsAttribute,
+				goalTypeId: item.goalTypeId,
+				teamId: 0,
+				teamName: '',
+				teamOkrRequests: [],
+			});
 		}
 	};
 
@@ -225,12 +300,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleLinkOwnerClick = async () => {
 		setshowTeamsUsersOnly(false);
 		let tId =
-			goalDetail?.okr?.teamId == undefined ? goalsAttribute?.teamOkrRequests[0]?.teamId : goalDetail?.okr?.teamId;
+			goalDetail?.okr?.teamId == undefined || goalDetail?.okr?.teamId == 0
+				? goalsAttribute?.teamOkrRequests[0]?.teamId
+				: goalDetail?.okr?.teamId;
 		const apiRes = await props.getLinkOwnerData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-			apiRes.data.entity.teamEmployees.map((teamItem: any) => {
+			apiRes?.data?.entity?.teamEmployees.map((teamItem: any) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
 			});
+			const userData = {
+				employeeId: loggedInUserDetail.employeeId,
+				employeeCode: loggedInUserDetail.employeeCode,
+				firstName: loggedInUserDetail.firstName,
+				lastName: loggedInUserDetail.lastName,
+				designation: loggedInUserDetail.designation,
+				imagePath: loggedInUserDetail.imagePath,
+				organisationId: loggedInUserDetail.organisationId,
+				organisationName: loggedInUserDetail.organisationName,
+				self: true,
+			};
+			apiRes?.data?.entity?.teamEmployees.unshift(userData);
 			setLinkObjectiveData(apiRes.data.entity.teamEmployees);
 			setshowTeamsUsersOnly(true);
 		}
@@ -248,6 +337,180 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
+	const handleCloseModal = (e: any, action: any) => {
+		if (action === 1) {
+			setModalProps({ ...modalProps, open: false });
+			resetObjectiveId();
+		} else {
+			if (modalProps.type === 'private') {
+				objectiveDetail.isPrivate = !modalProps.data;
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
+			}
+			setIsReset(false);
+			setModalProps({ open: false, data: '', type: '' });
+		}
+	};
+
+	const resetObjectiveId = async () => {
+		if (modalProps.type !== 'private' && modalProps.type !== 'teams') {
+			if (goalsAttribute.goalObjectiveId) {
+				const apiRes = await props.resetObjective(
+					'employeeId=' +
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						modalProps.data.goalTypeId
+				);
+			}
+			assignmentSetter(modalProps.data);
+		} else if (modalProps.type === 'teams') {
+			if (goalsAttribute.goalObjectiveId) {
+				const apiRes = await props.resetObjective(
+					'employeeId=' +
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						goalsAttribute.goalTypeId
+				);
+			}
+			setSelectedTeams(modalProps.data);
+		} else {
+			setIsSaveDisabled(false);
+			if (modalProps.data) {
+				if (goalsAttribute.goalObjectiveId) {
+					const apiRes = await props.resetObjective(
+						'employeeId=' +
+							goalsAttribute.employeeId +
+							'&goalObjectiveId=' +
+							goalsAttribute.goalObjectiveId +
+							'&goalType=' +
+							2
+					);
+				}
+				setCurrentGoalId(2);
+				setGoalsAttribute({
+					...goalsAttribute,
+					isPrivate: modalProps.data,
+					goalTypeId: 2,
+					teamId: 0,
+					teamName: '',
+					teamOkrRequests: [],
+				});
+				setShowChips(false);
+				setSelectedTeams([]);
+				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
+			} else {
+				if (goalsAttribute.goalObjectiveId) {
+					const apiRes = await props.resetObjective(
+						'employeeId=' +
+							goalsAttribute.employeeId +
+							'&goalObjectiveId=' +
+							goalsAttribute.goalObjectiveId +
+							'&goalType=' +
+							1
+					);
+				}
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: modalProps.data });
+				setShowChips(false);
+				setSelectedTeams([]);
+				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
+			}
+		}
+		setModalProps({ open: false, data: '', type: '' });
+	};
+	const handleIsPrivate = (event: any) => {
+		if (isReset === false && (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')) {
+			setIsReset(true);
+			setModalProps({ open: true, data: event.target.checked, type: 'private' });
+		} else {
+			setIsSaveDisabled(false);
+			if (event.target.checked) {
+				setCurrentGoalId(2);
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests: [] });
+				setShowChips(false);
+				setSelectedTeams([]);
+				objectiveDetail.teamOkrRequests = [];
+			} else {
+				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
+			}
+			setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
+		}
+	};
+
+	const onHandleLinkObjectiveClick = async (event: any) => {
+		setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : anchorEl || event.currentTarget);
+		setLinkObjectiveUserOpen(true);
+		scrollTo();
+		setLinkObjectiveOpen(true);
+	};
+	const fetchUserObjectiveList = async (userData: any) => {
+		setlinkObjectiveLoading(true);
+		const apiRes = await props.getLinkObjectiveData(
+			'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + userData.cycleId
+		);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setLinkedObjectiveData(apiRes.data.entityList);
+		}
+		setlinkObjectiveLoading(false);
+		setLinkObjectiveOpen(true);
+		scrollTo();
+	};
+	const linkSelected = (selectedLink: any) => {
+		setGoalsAttribute({
+			...goalsAttribute,
+			linkedObjective: selectedLink,
+			linkedObjectiveId: selectedLink ? selectedLink.objectiveId : 0,
+		});
+	};
+
+	const scrollTo = () => {
+		setTimeout(function () {
+			let element = document.getElementById('objective-link');
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 200);
+	};
+
+	const checkTeamUpdated = (teams: any) => {
+		if (teams && teams.length > 0) {
+			if (goalsAttribute.goalObjectiveId && goalsAttribute.goalObjectiveId !== 0) {
+				if (goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
+					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
+						if (isReset === false) {
+							setIsReset(true);
+							setModalProps({ open: true, data: teams, type: 'teams' });
+						} else {
+							setSelectedTeams(teams);
+						}
+					}
+				} else {
+					setSelectedTeams(teams);
+				}
+			} else {
+				if (goalsAttribute.teamOkrRequests && goalsAttribute.teamOkrRequests.length > 0) {
+					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
+						if (isReset === false) {
+							setIsReset(true);
+							setModalProps({ open: true, data: teams, type: 'teams' });
+						} else {
+							setSelectedTeams(teams);
+						}
+					}
+				} else {
+					setSelectedTeams(teams);
+				}
+			}
+		} else {
+			setSelectedTeams(teams);
+		}
+	};
 	return (
 		<Fragment>
 			<Box className='okr-drawer-content'>
@@ -282,6 +545,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
+
 										<Grid item>
 											<Switch
 												name='checkedB'
@@ -293,13 +557,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														: goalsAttribute.isPrivate
 												}
 												onChange={(event) => {
-													setIsSaveDisabled(false);
-													if (event.target.checked) {
-														onHandleAssignmentTypeClick(event, { goalTypeId: 2 });
-													}
-													setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked });
+													handleIsPrivate(event);
 												}}
-												disabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+												disabled={false}
 											/>
 										</Grid>
 										<Grid item>{t('privateLabel')}</Grid>
@@ -352,9 +612,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	}}
 																	text={item.name}
 																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																	disabled={
-																		goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'
-																	}
+																	disabled={false}
 																/>
 															)
 														)}
@@ -375,7 +633,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							)}
 							<TeamsOkr
 								{...props}
-								setSelectedTeams={setSelectedTeams}
+								setSelectedTeams={checkTeamUpdated}
 								selectedTeams={selectedTeams}
 								selectedValues={selectedValues}
 								setSelectedValues={setSelectedValues}
@@ -390,7 +648,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								teamsLoading={teamsLoading}
 								setDataUpdated={setDataUpdated}
 								setIsSaveDisabled={setIsSaveDisabled}
-								editEnabled={goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal'}
+								editEnabled={false}
 								totalCount={totalCount}
 								t={t}
 								setDeletedNodes={setDeletedNodes}
@@ -409,7 +667,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												{goalsAttribute && goalsAttribute.owner && goalsAttribute.ownerFirstName ? (
 													<Fragment>
 														<Box
-															className='teams-listing'
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
 															onClick={(event) => {
 																setCustomStyle(false);
 																setAddContributorAnchorEl(event.currentTarget);
@@ -456,7 +716,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												) : (
 													<Fragment>
 														<Box
-															className='teams-listing'
+															className={`teams-listing ${
+																goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+															}`}
 															onClick={(event) => {
 																setCustomStyle(false);
 																setAddContributorAnchorEl(event.currentTarget);
@@ -562,7 +824,91 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 							/>
 						</Box>
+						<Box className='link-objective pos-rel'>
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+								<Box className='kr-field-row assigned-btn'>
+									<Box className='link-objective-label' onClick={onHandleLinkObjectiveClick}>
+										<LinkingIcon />
+										{t('linkObjeativeTitle')}
+									</Box>
+									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
+										<ul className='objective-ul assigned-link'>
+											<li className={`objective-li `}>
+												<Box className='left-content'>
+													<Typography className='objective-label'>
+														{goalsAttribute.linkedObjective.objectiveName}
+													</Typography>
+													<Typography className='objective-chips'>
+														{goalsAttribute.linkedObjective.dueCycle != '' && (
+															<span
+																className='objective-chip quarter-chip'
+																title={goalsAttribute.linkedObjective.dueCycle}
+															>
+																{' '}
+																{goalsAttribute.linkedObjective.dueCycle}
+															</span>
+														)}
+														{goalsAttribute.linkedObjective.teamName != '' && (
+															<span
+																className='objective-chip performance-chip'
+																title={goalsAttribute.linkedObjective.teamName}
+															>
+																{' '}
+																{goalsAttribute.linkedObjective.teamName}
+															</span>
+														)}
+														{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
+													</Typography>
+												</Box>
+												<Box className='right-content'>
+													<span
+														className='virtualdeleteicon'
+														onClick={(e) => {
+															linkSelected(null);
+														}}
+													>
+														<VirtualDeleteIcon />
+													</span>
+												</Box>
+											</li>
+										</ul>
+									) : (
+										<FormLabel component='legend' className='link_objective_desc'>
+											{t('linkObjeativeDescription')}
+										</FormLabel>
+									)}
+								</Box>
+							</Box>
+							<LinkObjectivePopover
+								{...props}
+								popperAddClassName={'link-objective-popover'}
+								linkObjectiveOpen={linkObjectiveOpen}
+								linkObjectiveData={linkedObjectiveData}
+								setLinkObjectiveOpen={setLinkObjectiveOpen}
+								linkSelected={linkSelected}
+								selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
+								t={t}
+								linkObjectiveLoading={linkObjectiveLoading}
+								linkObjectiveUserOpen={linkObjectiveUserOpen}
+								setLinkObjectiveUserOpen={setLinkObjectiveUserOpen}
+								linkObjectiveUserAnchorEl={linkObjectiveUserAnchorEl}
+								setLinkObjectiveUserAnchorEl={setLinkObjectiveUserAnchorEl}
+								fetchUserObjectiveList={fetchUserObjectiveList}
+								scrollTo={scrollTo}
+								loggedInUserDetail={loggedInUserDetail}
+								isLinkObjectiveInitiated={isLinkObjectiveInitiated}
+								setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
+							></LinkObjectivePopover>
+						</Box>
 					</form>
+					{modalProps && modalProps.open && (
+						<AlertDialog
+							module='organization'
+							message={t('deleteTeamMemberAlertMessage')}
+							handleCloseModal={handleCloseModal}
+							modalOpen={modalProps.open}
+						/>
+					)}
 				</Box>
 			</Box>
 			{showTeamsUsersOnly && (

@@ -4,21 +4,15 @@ import { getUserDetails, getCurrentUserDetails, createUUID, formatDate } from '.
 import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
-import CompactViewPeopleMap from '../CompactViewPeopleMap';
 import { Enums } from '../../../config/enums';
-import TeamMap from '../TeamMap';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
-import UltraCompactViewPeopleMap from '../UltraCompactViewPeopleMap';
 import { useSnackbar } from 'notistack';
-import CompactViewTeamMap from '../CompactViewTeamMap';
-import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
-import { createSocket } from 'dgram';
-import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
-import DirectReportsMap from '../DirectReportsMap';
+import { DirectReportsTabs } from './DirectReportsTabs';
+import { TeamTabs } from './TeamTabs';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -27,19 +21,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		handleDeleteOkr,
 		alignResult,
 		alignStatus,
-		teamResult,
-		teamStatus,
 		peopleResult,
 		peopleStatus,
 		isDashboard,
 		listOkrResult,
 		okrMasterData,
 		addUpdateObjective,
-		addAlignmentFilter,
 		alignmentFilterData,
-		showAddGoal,
-		directReportResultStatus,
-		directReportResult,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -53,7 +41,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
-	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -121,35 +108,25 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	};
 
-	// useEffect(() => {
-	// reset filters on tab change
-	// if (alignmentFilterData.length) {
-	// 	addAlignmentFilter([]);
-	// } else
-	// console.log('----', tabValue, tabFilter);
-	// if (tabValue === 0 && tabFilter === 'peoplerelaxed' && !peopleResult.length) {
-	// 	getPeopleData();
-	// } else if (tabValue === 1 && tabFilter === 'relaxed') {
-	// 	fetchTeamsAlignmentMap();
-	// }
-	// }, [tabValue, tabFilter]);
-
 	useEffect(() => {
 		getPeopleData();
 		fetchTeamsAlignmentMap();
-	}, [alignmentFilterData]);
-	useEffect(() => {
 		fetchDirectsReportsMap();
-	}, []);
+	}, [alignmentFilterData]);
+
+	const makeFilter = () => {
+		let filters = alignmentFilterData.length
+			? alignmentFilterData
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
+			: '';
+		return (filters = filters ? `&${filters}` : '');
+	};
+
 	const getPeopleData = () => {
 		if (tabValue === 0 && ['peoplerelaxed', 'peoplecompact', 'peopleultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
+			let filters = makeFilter();
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.getPeopleMapList(data);
 		}
@@ -157,23 +134,20 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
-			let filters = alignmentFilterData.length
-				? alignmentFilterData
-						.filter((item: any) => item.isChecked)
-						.map((item: any) => `searchTexts=${item.code}`)
-						.join('&')
-				: '';
-			filters = filters ? `&${filters}` : '';
+			let filters = makeFilter();
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.fetchTeamsAlignmentMap(data);
 		}
 	};
+
 	const fetchDirectsReportsMap = () => {
 		if (tabValue === 2) {
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			let filters = makeFilter();
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
 			props.fetchDirectsReportsMap(data);
 		}
 	};
+
 	const fetchOkr = (isLoader: boolean) => {
 		// setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
@@ -328,6 +302,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
+
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -353,14 +328,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 										setFormSubmit={setFormSubmit}
 										formSubmit={formSubmit}
-										// showAddGoal={showAddGoal}
-										// showAddGoalForm={showAddGoalForm}
 										currentCycleId={currentCycleId}
 										currentCycleEndDate={currentCycleEndDate}
 										fetchOkr={fetchOkr}
 										t={t}
 										currentUser={currentUser}
-										durationCycleDetail={durationCycleDetail}
 										year={year}
 										highlightGoalId={highlightGoalId}
 										setHighlightGoalId={setHighlightGoalId}
@@ -409,6 +381,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										handleDeleteOkr={handleDeleteOkr}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -447,6 +421,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										handleDeleteOkr={handleDeleteOkr}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -514,7 +490,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'peoplecompact' ? (
 							<Box className='people-compact-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-									<CompactViewPeopleMap
+									<PeopleMap
 										{...props}
 										userDetail={userDetail}
 										tabValue={tabValue}
@@ -551,7 +527,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : tabFilter === 'peopleultracompact' ? (
 							<Box className='people-ultracompact-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-									<UltraCompactViewPeopleMap
+									<PeopleMap
 										{...props}
 										userDetail={userDetail}
 										tabValue={tabValue}
@@ -593,124 +569,45 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<TeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-										currentUser={currentUser}
-									/>
-								) : teamStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : teamStatus === 'success' ? (
-									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
-											</Box>
-										</Box>
-									</Fragment>
-								) : (
-									<></>
-								)}
+								<TeamTabs
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								></TeamTabs>
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
-								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<CompactViewTeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
-								) : teamStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : teamStatus === 'success' ? (
-									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
-											</Box>
-										</Box>
-									</Fragment>
-								) : (
-									<></>
-								)}
+								<TeamTabs
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								></TeamTabs>
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>
-								{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
-									<UltraCompactViewTeamMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										setOpenDrawer={props.setOpenDrawer}
-										setModalProps={props.setModalProps}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
-								) : teamStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : teamStatus === 'success' ? (
-									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
-											</Box>
-										</Box>
-									</Fragment>
-								) : (
-									<></>
-								)}
+							<Box className='ultraCompact-tab team-ultraCompact-tab'>
+								<TeamTabs
+									{...props}
+									userDetail={userDetail}
+									tabValue={tabValue}
+									tabFilter={tabFilter}
+									handleDeleteOkr={handleDeleteOkr}
+									setOpenDrawer={props.setOpenDrawer}
+									setModalProps={props.setModalProps}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+								></TeamTabs>
 							</Box>
 						) : (
 							<></>
@@ -719,13 +616,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 2 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab'>
-								<DirectReportsMap {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
-							</Box>
+							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>compact card</Box>
+							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>ultracompact card</Box>
+							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
 						) : (
 							<></>
 						)}

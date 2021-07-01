@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
-import AssignContributor from '../MyGoal/AssignContributor';
+import AssignContributor from '../OkrAction/AssignContributor';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getTime, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';

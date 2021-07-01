@@ -34,6 +34,17 @@ export default class RelaxedMap extends SampleBase {
 		template = this.diagramTemplate;
 	}
 
+	rendereComplete() {
+		if (diagramInstance) {
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			window.scrollTo({
+				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
+				behavior: 'smooth',
+			});
+		}
+	}
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -74,6 +85,7 @@ export default class RelaxedMap extends SampleBase {
 					setModalProps={this.props.setModalProps}
 					updateProgress={this.props.updateProgress}
 					showEditLoader={this.props.showEditLoader}
+					isLocked={this.props.isLocked}
 				/>
 			);
 		}
@@ -88,7 +100,6 @@ export default class RelaxedMap extends SampleBase {
 				showEditLoader={this.props.showEditLoader}
 				showAddGoalForm={this.props.showAddGoalForm}
 				showAddGoal={this.props.showAddGoal}
-				durationCycleDetail={this.props.durationCycleDetail}
 				currentCycleEndDate={this.props.currentCycleEndDate}
 				currentCycleId={this.props.currentCycleId}
 				year={this.props.year}
@@ -102,6 +113,7 @@ export default class RelaxedMap extends SampleBase {
 				isGoalCreated={this.props.isGoalCreated}
 				keyDetailObject={this.props.keyDetailObject}
 				goalDetailObject={this.props.goalDetailObject}
+				isLocked={this.props.isLocked}
 				// showApiMsgs={showApiMsgs}
 				// isTabChanged={isTabChanged}
 				// setIsTabChanged={setIsTabChanged}
@@ -109,37 +121,6 @@ export default class RelaxedMap extends SampleBase {
 			/>
 		);
 	};
-	// rendereComplete() {
-	// 	// diagramInstance.reset();
-	// 	// diagramInstance.fitToPage();
-	// }
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
-			});
-		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
-	}
 
 	render() {
 		const { alignResult } = this.props;
@@ -197,12 +178,10 @@ export default class RelaxedMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
-									{
+									/*{
 										type: 'Button',
-										//tooltipText: 'Reset',
 										text: 'ToggleExpand',
-										//prefixIcon: 'e-diagram-icons e-diagram-reset',
-									},
+									},*/
 								]}
 							/>
 						</Box>

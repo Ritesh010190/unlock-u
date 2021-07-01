@@ -454,7 +454,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAddContributorOpen(true);
 		} else {
 			setShowTeamsOkr(true);
-			callTreeNodes();
+			callTreeNodes(event);
 		}
 	};
 	const onSelectedUser = async (selected: any) => {
@@ -577,6 +577,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
+			if (
+				selectedContributorDetails &&
+				selectedContributorDetails.krAssignerMessage &&
+				selectedContributorDetails.krAssignerMessage != ''
+			) {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					krAssignerMessage: contributorDetail.krAssignerMessage,
+				});
+			}
 			let idVal = selectedTeam.id;
 			if (!selectedTeam.isParent) {
 				idVal = selectedTeam.id.split('_')[1];
@@ -658,7 +668,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsListEnabled((prev) => !prev);
 				setShowTeamsOkr(true);
 				setTreeNodesData(null);
-				callTreeNodes();
+				callTreeNodes(event);
 			}
 		}
 	};
@@ -730,11 +740,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKrDesc((prev) => !prev);
 	};
 
-	const callTreeNodes = () => {
-		getUserTeams();
+	const callTreeNodes = (event: any) => {
+		getUserTeams(event);
 	};
 
-	const getUserTeams = async () => {
+	const getUserTeams = async (event: any) => {
+		scrollTo(event);
 		if (completeOrgData.length === 0) {
 			const apiRes = await props.getUserTeamsData('?goalType=2');
 			setTreeNodesData(null);
@@ -742,10 +753,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setTeamsLoading(false);
 				setTeamDetails(apiRes?.data?.entityList || []);
 				prepareTeamData(apiRes?.data?.entityList || []);
+				scrollTo(event);
 			}
 		} else {
 			prepareTeamData(teamDetails);
 			setTeamsLoading(false);
+			scrollTo(event);
 		}
 	};
 
@@ -771,6 +784,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					selValParent.push(data.id ? data.id : data.teamId);
 				});
 			}
+		} else {
+			selectedContributorDetails.krAssignerMessage = contributor[0].krAssignerMessage;
 		}
 
 		contributor.forEach((contributor: any) => {
@@ -818,10 +833,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isParent: true,
 				secondaryText: orgData.parentName,
 				imagePath: orgData.imagePath,
-				isChecked:
+				isChecked: false,
+				/*isChecked:
 					selValParent.indexOf(orgData.organisationId) !== -1 ||
 					(parentCounter[orgData.organisationId] &&
-						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),
+						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),*/
 				hasForm:
 					selValParent.indexOf(orgData.organisationId) !== -1 ||
 					(parentCounter[orgData.organisationId] &&
@@ -851,7 +867,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					(parentCounter[orgData.organisationId] &&
 						parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
 				) {
-					parentExists = true;
+					//parentExists = true;
 				}
 				let childObj = {
 					id: orgData.organisationId + '_' + childData.employeeId,
@@ -936,6 +952,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
 
+	const scrollTo = (e: any) => {
+		setTimeout(function () {
+			let element = document.getElementById('custom-scroll');
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -956,7 +981,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='kr-label-name'>
 								<TextField
 									label={t('keyResultTab')}
-									value={keyAttribute.keyDescription}
+									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
 									}}
@@ -1032,9 +1057,33 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<ListItemText
 													className='contributor-name'
 													primary={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
-													secondary={<Typography variant='body2'>Myself</Typography>}
+													secondary={<Typography variant='body2'></Typography>}
 												/>
 												<Typography variant='body2'>{keyAttribute.ownerDesignation}</Typography>
+											</Box>
+										</Box>
+									) : objectiveDetail && objectiveDetail.ownerFirstName ? (
+										<Box className=' teams-listing'>
+											<ListItemAvatar>
+												<Avatar
+													className='avatar-default'
+													alt={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
+													src={objectiveDetail.ownerImagePath}
+												>
+													{getUserName({
+														firstName: objectiveDetail.ownerFirstName,
+														lastName: objectiveDetail.ownerLastName,
+														fullName: '',
+													})}
+												</Avatar>
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText
+													className='contributor-name'
+													primary={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
+													secondary={<Typography variant='body2'></Typography>}
+												/>
+												<Typography variant='body2'>{objectiveDetail.ownerDesignation}</Typography>
 											</Box>
 										</Box>
 									) : (
@@ -1311,7 +1360,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+											{!currentUser && <FormLabel component='legend'>Assign Contributor(s)</FormLabel>}
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
@@ -1358,7 +1407,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setTreeNodesData={setTreeNodesData}
 										open={showTeamsOkr}
 										setOpen={setShowTeamsOkr}
-										callTreeNodes={callTreeNodes}
 										teamsLoading={teamsLoading}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}

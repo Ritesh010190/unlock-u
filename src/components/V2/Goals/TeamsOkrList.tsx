@@ -997,6 +997,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 															handleClickInputAway={handleClickInputAway}
 															isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 															currentUser={currentUser}
+															teamsOkr={true}
 														/>
 													) : (
 														<ObjectiveList
@@ -1030,6 +1031,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 															isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 															showArchiveList={showArchiveList}
 															ObjectiveList={ObjectiveList}
+															teamsOkr={true}
 															{...props}
 														/>
 													)}

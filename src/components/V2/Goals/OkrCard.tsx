@@ -13,11 +13,12 @@ import {
 	Slider,
 	Avatar,
 	Typography,
+	Tooltip,
 } from '@material-ui/core';
 import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
-import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { DownFilledArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
@@ -25,6 +26,7 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from '../../Common/ProgressLabel';
+import { useSnackbar } from 'notistack';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -57,6 +59,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
+	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -83,15 +86,44 @@ export const OkrCard: React.FC<any> = (props) => {
 	// based on saveActionType teamokrdetail reloaded
 	// [todo] add check of type e.g. teams tab / all tab
 	useEffect(() => {
-		const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		let teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+		let crSrTeam: any = getSelectedTeam(teamDetails || []);
+		if (crSrTeam !== null) {
+			teamData = crSrTeam;
+		}
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
 		}
 	}, [saveActionType]);
 
+	const getSelectedTeam = (data: any) => {
+		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
+		let crSrTeam: any = null;
+		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId != '') {
+			setLocalStorageItem('currentSearchedTeamId', '');
+			const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeamData') || '{}');
+			setLocalStorageItem('currentSearchedTeamData', '{}');
+			data.forEach((teamD: any) => {
+				if (teamD.teamId == currentSearchedTeamId) {
+					crSrTeam = teamD;
+				}
+			});
+			if (crSrTeam === null) {
+				let selectedTeamDetail = Object.assign({}, currentSearchedTeam);
+				selectedTeamDetail.teamName = currentSearchedTeam.organisationName;
+				selectedTeamDetail.teamId = currentSearchedTeam.organisationId;
+				selectedTeamDetail.teamLogo = currentSearchedTeam.imagePath;
+				selectedTeamDetail.leaderName = `${currentSearchedTeam.firstName} ${currentSearchedTeam.lastName}`;
+				selectedTeamDetail.teamFound = 'no';
+				return selectedTeamDetail;
+			} else {
+				crSrTeam.teamFound = 'yes';
+			}
+		}
+		return crSrTeam;
+	};
 	const getTeamDetails = () => {
 		props.showLoader(true);
-		localStorage.removeItem('teamId');
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 			.then((response: any) => {
 				if (
@@ -100,15 +132,24 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
+					let crSrTeam: any = getSelectedTeam(response?.data?.entityList || []);
 					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setTeamDetails(entityList);
-					viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+					const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+					if (crSrTeam !== null) {
+						viewSelectedTeamsOkr('', crSrTeam, crSrTeam?.teamName);
+					} else {
+						if (teamData?.teamId !== undefined) {
+							viewSelectedTeamsOkr('', teamData, teamData?.teamName);
+						} else {
+							viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+						}
+					}
 				} else {
 					setTeamDetails([]);
 				}
-				props.showLoader(false);
 			})
 			.catch((_error: any) => {
 				showApiMsgs('There is no Team OKR for the particular user.', 'error');
@@ -120,9 +161,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
 			props.showLoader(true);
-			// setTeamsOKRDetails(null);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
+					updateTeamData();
 					const { data } = response;
 					setTeamsOKR(teamDetails);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
@@ -138,16 +179,55 @@ export const OkrCard: React.FC<any> = (props) => {
 					}
 					setShowNudgeBar(true);
 					setShowTeamsBar(true);
-					props.showLoader(false);
 					if (saveActionType) {
 						setSaveActionType(null);
 					}
+					if (teamDetails.teamFound) {
+						if (teamDetails.teamFound === 'yes') {
+							enqueueSnackbar(t('alreadyAlignedToTeam'), {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+						} else if (teamDetails.teamFound === 'no') {
+							enqueueSnackbar(t('notAlignedToTeam'), {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+						delete teamDetails.teamFound;
+					}
 				})
 				.catch((_error: any) => {
-					showApiMsgs('There is no Okr for the particular Team.', 'error');
 					props.showLoader(false);
+					showApiMsgs('There is no Okr for the particular Team.', 'error');
 				});
 		}
+	};
+
+	const updateTeamData = () => {
+		props.showLoader(true);
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
+			.then((response: any) => {
+				if (
+					response?.data &&
+					response?.data?.status === Enums.STATUS_SUCCESS &&
+					response?.data?.entityList &&
+					response?.data?.entityList.length > 0
+				) {
+					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
+					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
+					const { entityList } = response?.data;
+					setTeamDetails(entityList);
+				} else {
+					setTeamDetails([]);
+				}
+				props.showLoader(false);
+			})
+			.catch((_error: any) => {
+				showApiMsgs('There is no Team OKR for the particular user.', 'error');
+				setTeamDetails([]);
+				props.showLoader(false);
+			});
 	};
 
 	const getCardColor = (progress: any) => {
@@ -206,6 +286,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		} else if (menuName === 'nudgeTeam') {
+			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 			setModalProps({
 				open: true,
 				type: 'nudgeTeam',
@@ -281,7 +362,12 @@ export const OkrCard: React.FC<any> = (props) => {
 					  )
 					: 0;
 		}
-		return (filterData && filterData.length) || 0;
+
+		const getCount = (filterData && filterData.length) || 0;
+		if (getCount === 0) {
+			setShowNudgeBar(false);
+		}
+		return getCount;
 	};
 
 	return (
@@ -311,7 +397,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
 							</Box>
 							<Popper
-								className='popper-menu-list team-list-menu'
+								className='popper-menu-list team-filter-list-menu'
 								open={openTeamMenu}
 								anchorEl={anchorEl}
 								placement='bottom-start'
@@ -338,7 +424,19 @@ export const OkrCard: React.FC<any> = (props) => {
 																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
 																</Avatar>
 															</ListItemAvatar>
-															<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+															<ListItemText
+																primary={
+																	<Typography variant='h5'>
+																		{team.teamName && team.teamName.length > 18 ? (
+																			<Tooltip arrow title={team?.teamName} aria-label='Teams'>
+																				<Typography>{team?.teamName.substring(0, 17)}...</Typography>
+																			</Tooltip>
+																		) : (
+																			<Typography>{team.teamName}</Typography>
+																		)}
+																	</Typography>
+																}
+															/>
 
 															<ProgressLabel percentage={team} />
 														</MenuItem>
@@ -354,7 +452,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
 					<Box className='nudge-message-box'>
-						{teamsOKR && teamsOKR.teamScore < 1 ? (
+						{teamsOKRDetails.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 							<Box className='nudge-bar'>
 								<Typography variant='body2'>
 									{`No progress in last 7 days. Take the next few mins to update progress.`}
@@ -443,14 +541,17 @@ export const OkrCard: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-tabpanel-card-bottom'>
 									<Box className='user-progress-text'>
-										{team?.keyCount && team?.keyCount > 0 && team?.teamScore === 0 ? (
-											<Typography variant='body2' className='progress-not-started'>
-												0% Progress in last 7 Days
-											</Typography>
-										) : team?.keyCount && team?.keyCount > 0 && team?.teamScore > 0 ? (
-											<Typography variant='body2' className='progress-started'>
-												{`${team?.teamScore || 0}% Progress in last 7 Days`}
-											</Typography>
+										{team?.keyCount && team?.keyCount > 0 ? (
+											team?.lastSevenDaysProgress > 0 ? (
+												<Typography variant='body2' className='progress-started'>
+													<ProgressUpArrow />
+													{`${team?.teamScore || 0}% Progress in last 7 Days`}
+												</Typography>
+											) : (
+												<Typography variant='body2' className='progress-not-started'>
+													0% Progress in last 7 Days
+												</Typography>
+											)
 										) : (
 											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 										)}
