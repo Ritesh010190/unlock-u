@@ -2,7 +2,7 @@ import React, { Fragment, Component, useState, useCallback } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import { debounce, throttle } from 'lodash';
-import noFound from '../../../images/no-found.svg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
@@ -522,7 +522,7 @@ export default class TeamsOkr extends Component {
 															<Typography variant='h3' component='h3'>
 																{this.props.t('globalSearchNoRecord')}
 															</Typography>
-															<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
+															<img alt={this.props.t('globalSearchNoRecord')} src={noRecordFound} />
 														</Box>
 													</Box>
 												)}

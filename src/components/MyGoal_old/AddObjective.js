@@ -14,6 +14,7 @@ import {
 	Link,
 	FormControlLabel,
 	Checkbox,
+	Collapse,
 } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -569,11 +570,13 @@ export const AddObjective = (props) => {
 				enqueueSnackbar(t('okrDeletedSuccess'), {
 					variant: 'success',
 					autoHideDuration: 5000,
+					TransitionComponent: Collapse,
 				});
 			} else {
 				enqueueSnackbar(t('OkrDeletedFail'), {
 					variant: 'error',
 					autoHideDuration: 5000,
+					TransitionComponent: Collapse,
 				});
 			}
 			handleDrawerClose('', 'success');

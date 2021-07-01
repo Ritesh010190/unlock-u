@@ -24,7 +24,7 @@ import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import AlertDialog from '../Common/Dialog';
-import noFound from '../../images/no-found.svg';
+import noRecordFound from '../../images/search-placeholder.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
 import { useTranslation } from 'react-i18next';
 
@@ -351,7 +351,7 @@ export const AlignObjective = (props) => {
 												<Typography>
 													{t('noRecordAlign1')} <br /> {t('noRecordAlign2')}
 												</Typography>
-												<img alt={t('globalSearchNoRecord')} src={noFound} />
+												<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</div>
 										</Fragment>
 									) : loader ? (
