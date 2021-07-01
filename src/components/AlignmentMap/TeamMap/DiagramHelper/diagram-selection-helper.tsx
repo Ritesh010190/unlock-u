@@ -193,7 +193,7 @@ export class DiagramSelectionHelper {
 			}
 			if (
 				type === 'source' &&
-				(actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
+				(actualNode.data.isParentOkr || actualNode.data.employeeId === 0) &&
 				actualNode.inEdges &&
 				actualNode.inEdges.length > 0
 			) {
@@ -276,7 +276,7 @@ export class DiagramSelectionHelper {
 	HideExceptMyOkrs(diagramInstance: any) {
 		this.SetHelpers(diagramInstance);
 		let nodesToHide = diagramInstance.nodes.filter((j: any) => {
-			if (j.data && !DiagramHelperUtil.IsHelperNode(j) && !j.data.isMyOkr && j.data.jsonNode) return true;
+			if (j.data && !DiagramHelperUtil.IsHelperNode(j) && j.data.employeeId !== 0 && j.data.jsonNode) return true;
 		});
 		for (let i = 0; i < nodesToHide.length; i++) {
 			let n = nodesToHide[i];

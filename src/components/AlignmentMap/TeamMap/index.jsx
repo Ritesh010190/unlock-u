@@ -89,23 +89,31 @@ export default class TeamMap extends SampleBase {
 	}
 	diagramTemplate = (node) => {
 		if (node.data) {
-			if (node.data.objectiveId !== 0) {
-				if (node.data.objectiveType === 2) {
-					//console.log('firs');
-					return (
-						<StandaloneCard
-							{...this.props}
-							data={node}
-							userDetail={this.props.userDetail}
-							handleDeleteOkr={this.props.handleDeleteOkr}
-							setOpenDrawer={this.props.setOpenDrawer}
-							setModalProps={this.props.setModalProps}
-							updateProgress={this.props.updateProgress}
-							showEditLoader={this.props.showEditLoader}
-							isLocked={this.props.isLocked}
-						/>
-					);
-				}
+			if (node.data.employeeId === 0) {
+				return (
+					<TeamOkrCard
+						{...this.props}
+						data={node}
+						currentUser={this.props.currentUser}
+						userDetail={this.props.userDetail}
+						t={this.props.t}
+					/>
+				);
+			}
+			if (node.data.objectiveType === 2 && node.data.employeeId !== 0) {
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
+				);
 			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
@@ -155,7 +163,7 @@ export default class TeamMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.data.objectiveType === 1) {
+			if (node.data.objectiveType === 1 && node.data.employeeId !== 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -186,17 +194,6 @@ export default class TeamMap extends SampleBase {
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
 						// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
-			}
-			if (node.data.employeeId === 0) {
-				return (
-					<TeamOkrCard
-						{...this.props}
-						data={node}
-						currentUser={this.props.currentUser}
-						userDetail={this.props.userDetail}
-						t={this.props.t}
 					/>
 				);
 			}
