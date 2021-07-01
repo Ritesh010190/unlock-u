@@ -498,7 +498,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						fetchOkr={fetchOkr}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
-					<Box>{t('globalSearchNoRecord')}</Box>
+					<Box>No Teams Available</Box>
 				) : (
 					<Box></Box>
 				)
@@ -581,7 +581,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							</Box>
 						))
 					) : teamDetails && teamDetails.length === 0 ? (
-						<Box>{t('globalSearchNoRecord')}</Box>
+						<Box>No Teams Available</Box>
 					) : (
 						<Box></Box>
 					)}
