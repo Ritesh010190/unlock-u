@@ -106,8 +106,10 @@ export class DiagramOkrHelper {
 		}
 	}
 	CreateOkrNode(node: any, diagramIns: any) {
-		this.CreateOkrTopItem(node, diagramIns);
-		this.CreateKrResultItems(node, diagramIns);
+		if (node.data) {
+			this.CreateOkrTopItem(node, diagramIns);
+			this.CreateKrResultItems(node, diagramIns);
+		}
 		//this.UpdateChildOffsets(node);
 	}
 	CreateOkrTopItem(nodeModel: any, diagramIns: any) {
