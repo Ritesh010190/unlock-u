@@ -533,21 +533,24 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										</MenuItem>,
 									]}
 
+									{console.log('okr', okr)}
 									{directReports && [
-										<MenuItem
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												redirectViewOkr(okr.employeeId, 'directReport');
-											}}
-										>
-											<ListItemIcon>
-												<ViewPeopleOkrIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('viewOkr')} />
-										</MenuItem>,
+										okr.objectivesCount > 0 && okr.keyResultCount > 0 && (
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													redirectViewOkr(okr.employeeId, 'directReport');
+												}}
+											>
+												<ListItemIcon>
+													<ViewPeopleOkrIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('viewOkr')} />
+											</MenuItem>
+										),
 										<MenuItem
 											onClick={(e) => {
 												e.preventDefault();
