@@ -135,7 +135,7 @@ export class DiagramSelectionHelper {
 		let okrData = krItemNode.data;
 		let krItemId = krItemNode.data.krItemId;
 		if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			return okrData.okrViewKeyResults.find((kr: any) => kr.krId === krItemId);
+			return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
 		}
 		return null;
 	}
@@ -214,7 +214,7 @@ export class DiagramSelectionHelper {
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
-				let krId = kr.krId;
+				let krId = kr[DiagramJsonHelper.bindProps.krId];
 				this.SetElementVisibility('krResItem_' + krId, visibility);
 			}
 		}
@@ -292,7 +292,7 @@ export class DiagramSelectionHelper {
 		let isParentKrFound = true;
 		while (isParentKrFound) {
 			let krData = this.GetKrData(parentNode);
-			let parentKrNode = this.GetNode(krResIdPrefix + '_' + krData.krId);
+			let parentKrNode = this.GetNode(krResIdPrefix + '_' + krData[this.bindProps.krParent]);
 			if (parentKrNode && parentKrNode.data && parentKrNode.visible && parentKrNode.data.krItemId) {
 				parentNode = parentKrNode;
 			} else {
@@ -347,7 +347,7 @@ export class DiagramSelectionHelper {
 	}
 	CreateConnections(krNode: any) {
 		let krData = this.GetKrData(krNode);
-		let srcKrId = krData.krId;
+		let srcKrId = krData[this.bindProps.krId];
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetNode(krResIdPrefix + '_' + srcKrId);
 		if (this.CanHighlight(srcKrNode)) {
@@ -559,7 +559,7 @@ export class DiagramSelectionHelper {
 	SelectKrResult(krNode: any) {
 		if (krNode.visible) {
 			let krData = this.GetKrData(krNode);
-			this.AddClassToElement('kr_' + krData.krId);
+			this.AddClassToElement('kr_' + krData[this.bindProps.krId]);
 			if (krData && krData.childOkrs) {
 				let ins = this;
 				krData.childOkrs.forEach((childId: string) => {

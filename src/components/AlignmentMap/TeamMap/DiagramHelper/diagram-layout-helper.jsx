@@ -97,7 +97,7 @@ export class DiagramLayoutHelper {
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance) {
 		let myOkrData = diagramInstance.nodes.filter((j) => {
-			return j.data && !j.excludeFromLayout && j.data.isMyOkr;
+			return j.data && !j.excludeFromLayout && j.data.employeeId === 0;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;

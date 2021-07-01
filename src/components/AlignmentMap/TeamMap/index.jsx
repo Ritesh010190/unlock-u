@@ -105,50 +105,7 @@ export default class TeamMap extends SampleBase {
 							isLocked={this.props.isLocked}
 						/>
 					);
-				} else if (node.data.objectiveType === 1) {
-					return (
-						<ObjectiveCard
-							{...this.props}
-							data={node}
-							userDetail={this.props.userDetail}
-							handleDeleteOkr={this.props.handleDeleteOkr}
-							setModalProps={this.props.setModalProps}
-							updateProgress={this.props.updateProgress}
-							showEditLoader={this.props.showEditLoader}
-							showAddGoalForm={this.props.showAddGoalForm}
-							showAddGoal={this.props.showAddGoal}
-							durationCycleDetail={this.props.durationCycleDetail}
-							currentCycleEndDate={this.props.currentCycleEndDate}
-							currentCycleId={this.props.currentCycleId}
-							year={this.props.year}
-							t={this.props.t}
-							fetchOkr={this.props.fetchOkr}
-							setGoalDetail={this.props.setGoalDetail}
-							setIsGoalCreated={this.props.setIsGoalCreated}
-							saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
-							setFormSubmit={this.props.setFormSubmit}
-							formSubmit={this.props.formSubmit}
-							isGoalCreated={this.props.isGoalCreated}
-							keyDetailObject={this.props.keyDetailObject}
-							goalDetailObject={this.props.goalDetailObject}
-							isLocked={this.props.isLocked}
-							// showApiMsgs={showApiMsgs}
-							// isTabChanged={isTabChanged}
-							// setIsTabChanged={setIsTabChanged}
-							// addObjectiveCallback={addObjectiveCallback}
-						/>
-					);
 				}
-			} else {
-				return (
-					<TeamOkrCard
-						{...this.props}
-						data={node}
-						currentUser={this.props.currentUser}
-						userDetail={this.props.userDetail}
-						t={this.props.t}
-					/>
-				);
 			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
@@ -195,6 +152,51 @@ export default class TeamMap extends SampleBase {
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
 						// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+			if (node.data.objectiveType === 1) {
+				return (
+					<ObjectiveCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						showAddGoalForm={this.props.showAddGoalForm}
+						showAddGoal={this.props.showAddGoal}
+						durationCycleDetail={this.props.durationCycleDetail}
+						currentCycleEndDate={this.props.currentCycleEndDate}
+						currentCycleId={this.props.currentCycleId}
+						year={this.props.year}
+						t={this.props.t}
+						fetchOkr={this.props.fetchOkr}
+						setGoalDetail={this.props.setGoalDetail}
+						setIsGoalCreated={this.props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+						setFormSubmit={this.props.setFormSubmit}
+						formSubmit={this.props.formSubmit}
+						isGoalCreated={this.props.isGoalCreated}
+						keyDetailObject={this.props.keyDetailObject}
+						goalDetailObject={this.props.goalDetailObject}
+						isLocked={this.props.isLocked}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+			if (node.data.employeeId === 0) {
+				return (
+					<TeamOkrCard
+						{...this.props}
+						data={node}
+						currentUser={this.props.currentUser}
+						userDetail={this.props.userDetail}
+						t={this.props.t}
 					/>
 				);
 			}

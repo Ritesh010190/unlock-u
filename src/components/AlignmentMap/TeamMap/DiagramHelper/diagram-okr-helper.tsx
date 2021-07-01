@@ -177,11 +177,12 @@ export class DiagramOkrHelper {
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
+				let krId = kr[DiagramJsonHelper.bindProps.krId];
 				let krWidth = nodeModel.width - margin.right - margin.left;
-				okrData['krItemId'] = kr.krId; //for kr result card template
+				okrData['krItemId'] = krId; //for kr result card template
 				okrData['diagramParentNodeId'] = nodeModel.id;
 				let krItem = {
-					id: 'krResItem_' + kr.krId,
+					id: 'krResItem_' + krId,
 					data: okrData,
 					height: this.krHeight,
 					width: krWidth,
@@ -211,7 +212,7 @@ export class DiagramOkrHelper {
 					let startY = node.offsetY - node.height / 2 + margin.top + this.firstRowHeight + this.krSpace + 18;
 					for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 						let kr = okrData.okrViewKeyResults[i];
-						let krId = kr.krId;
+						let krId = kr[DiagramJsonHelper.bindProps.krId];
 						let krItemNode = this.diagramIns.nodes.find((n: any) => n.id === 'krResItem_' + krId);
 						krItemNode.offsetX = node.offsetX;
 						krItemNode.offsetY = startY;

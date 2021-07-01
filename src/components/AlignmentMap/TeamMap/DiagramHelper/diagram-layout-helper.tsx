@@ -136,8 +136,7 @@ export class DiagramLayoutHelper {
 	FocusMyOkrs(diagramInstance: any) {
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
-			console.log('data ====> ', j.data);
-			return j.data && j.data.visible && j.data.isMyOkr;
+			return j.data && j.data.visible && j.data.employeeId === 0;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
