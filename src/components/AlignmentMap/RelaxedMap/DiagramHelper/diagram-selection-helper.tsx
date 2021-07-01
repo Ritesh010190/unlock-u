@@ -276,11 +276,13 @@ export class DiagramSelectionHelper {
 		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
 			skipEdges = true;
 		}
-		if (!skipEdges && isStartNode) {
-			let edgePropName = isParent ? 'inEdges' : 'outEdges';
-			let edges = node[edgePropName];
-			for (let i = 0; edges && i < edges.length; i++) {
-				this.ToggleEdges(edges[i], toggleVisibility, isParent);
+		if (!skipEdges) {
+			if (!toggleVisibility || isStartNode) {
+				let edgePropName = isParent ? 'inEdges' : 'outEdges';
+				let edges = node[edgePropName];
+				for (let i = 0; edges && i < edges.length; i++) {
+					this.ToggleEdges(edges[i], toggleVisibility, isParent);
+				}
 			}
 		}
 		if (!isStartNode) {
