@@ -92,7 +92,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (selectedTeams && selectedTeams.length > 0) {
 			if (selectedTeams) {
-				if (selectedTeams[0].id != goalsAttribute.teamId) {
+				if (selectedTeams[0].id != goalsAttribute.teamId && goalsAttribute.teamId) {
 					setGoalsAttribute({
 						...goalsAttribute,
 						teamOkrRequests: selectedTeams,
@@ -528,10 +528,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const onHandleLinkObjectiveClick = async (event: any) => {
-		setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : anchorEl || event.currentTarget);
-		setLinkObjectiveUserOpen(true);
-		scrollTo();
-		setLinkObjectiveOpen(true);
+		if (
+			goalsAttribute.goalObjectiveId &&
+			goalsAttribute?.goalObjectiveId != 0 &&
+			goalsAttribute.createdBy != loggedInUserDetail.employeeId &&
+			goalsAttribute.owner != loggedInUserDetail.employeeId
+		) {
+		} else {
+			setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : anchorEl || event.currentTarget);
+			setLinkObjectiveUserOpen(true);
+			scrollTo();
+			setLinkObjectiveOpen(true);
+		}
 	};
 	const fetchUserObjectiveList = async (userData: any) => {
 		setlinkObjectiveLoading(true);

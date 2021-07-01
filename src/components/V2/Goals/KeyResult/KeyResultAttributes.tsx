@@ -756,12 +756,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const getUserTeams = async (event: any) => {
 		scrollTo(event);
 		if (completeOrgData.length === 0) {
-			const apiRes = await props.getUserTeamsData('?goalType=2');
+			let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
+			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
-				setTeamDetails(apiRes?.data?.entityList || []);
-				prepareTeamData(apiRes?.data?.entityList || []);
+				setTeamDetails(apiRes?.data?.entity || []);
+				prepareTeamData(apiRes?.data?.entity || []);
 				scrollTo(event);
 			}
 		} else {
@@ -814,18 +815,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}*/
 			}
 		});
-		if (selValParent.length > 0) {
+		/*if (selValParent.length > 0) {
 			data = data.filter((item: any) => item.organisationId == selValParent[0]);
 			setTeamDetails(data);
 		} else if (selValChild.length > 0) {
 			let teamIdToFilter = selValChild[0].split('_')[0];
 			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
 			setTeamDetails(data);
-		}
+		}*/
 		let startDate = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 		);
+		data = [data];
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -1047,7 +1049,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 								<Box className='kr-field-row assigned-btn'>
 									<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-									{goalDetail.actionType === 'editKR' ? (
+									{goalDetail.actionType === 'editKR' && keyAttribute.ownerFirstName ? (
 										<Box className=' teams-listing'>
 											<ListItemAvatar>
 												<Avatar

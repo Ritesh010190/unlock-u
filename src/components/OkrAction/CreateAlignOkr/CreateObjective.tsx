@@ -279,9 +279,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
 			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
 			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
-			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId);
-
-		if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId) ||
+			(goalsAttribute?.owner && objectiveDetail.owner !== goalsAttribute?.owner);
+		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
 			isUpdated =
 				goalsAttribute.goalTypeId !== 1 ||
 				(goalsAttribute.teamOkrRequests !== undefined &&
@@ -289,6 +289,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalsAttribute.teamOkrRequests.length !== 0 &&
 					!isTeamArraySame());
 		} else if (
+			!isUpdated &&
 			goalsAttribute.goalTypeId == 1 &&
 			objectiveDetail.goalTypeId == 1 &&
 			goalsAttribute.teamOkrRequests !== undefined &&
