@@ -150,10 +150,11 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 			<div className='no-teams'>
 				<Box display='flex' justifyContent='left'>
 					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-					<Box className='no-record-message' textAlign='center'>
+					<Box className='no-record-message'>
 						<Typography variant='h2' component='h2'>
-							{t('globalSearchNoRecord')}
+							{t('CommonOOPS')}
 						</Typography>
+						<Typography>{t('globalSearchNoRecord')}</Typography>
 					</Box>
 				</Box>
 			</div>

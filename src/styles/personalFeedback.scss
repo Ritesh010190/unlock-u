@@ -333,12 +333,24 @@
 	}
 }
 .okr-drawer-area {
-	.search-no-record {
-		text-align: center;
-		padding-top: 4em;
-		img,
-		.no-record-img {
-			margin-top: 2em;
+	.rbt-menu {
+		a {
+			.search-no-record {
+				text-align: center;
+				padding-top: 4em;
+				img,
+				.no-record-img {
+					margin-top: 2em;
+				}
+				.no-record-message {
+					.MuiTypography-h1 {
+						font-size: $heading3textSize;
+					}
+					.MuiTypography-h3 {
+						font-size: $textSize1;
+					}
+				}
+			}
 		}
 	}
 }
