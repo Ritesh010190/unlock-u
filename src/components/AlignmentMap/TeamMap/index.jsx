@@ -92,8 +92,21 @@ export default class TeamMap extends SampleBase {
 		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
 	}
 	diagramTemplate = (node) => {
+		console.log('hiiiiiiiiiiiiiii', node.data);
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
+			if (node.data.employeeId === 0) {
+				console.log('team okr', node.data);
+				return (
+					<TeamOkrCard
+						{...this.props}
+						data={node}
+						currentUser={this.props.currentUser}
+						userDetail={this.props.userDetail}
+						t={this.props.t}
+					/>
+				);
+			} else if (node.data.objectiveType === 2) {
+				console.log('kr', node.data);
 				return (
 					<StandaloneCard
 						{...this.props}
@@ -105,6 +118,40 @@ export default class TeamMap extends SampleBase {
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
+					/>
+				);
+			} else if (node.data.objectiveType === 1) {
+				console.log('okr', node.data);
+				return (
+					<ObjectiveCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						showAddGoalForm={this.props.showAddGoalForm}
+						showAddGoal={this.props.showAddGoal}
+						durationCycleDetail={this.props.durationCycleDetail}
+						currentCycleEndDate={this.props.currentCycleEndDate}
+						currentCycleId={this.props.currentCycleId}
+						year={this.props.year}
+						t={this.props.t}
+						fetchOkr={this.props.fetchOkr}
+						setGoalDetail={this.props.setGoalDetail}
+						setIsGoalCreated={this.props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+						setFormSubmit={this.props.setFormSubmit}
+						formSubmit={this.props.formSubmit}
+						isGoalCreated={this.props.isGoalCreated}
+						keyDetailObject={this.props.keyDetailObject}
+						goalDetailObject={this.props.goalDetailObject}
+						isLocked={this.props.isLocked}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -122,97 +169,6 @@ export default class TeamMap extends SampleBase {
 					</IconButton>
 				);
 			}
-			if (node && node.data.objectiveId !== 0) {
-				if (node.data && node.data.objectiveType === 2) {
-					return (
-						<>
-							{this.props.tabFilter === 'relaxed' ? (
-								<StandaloneCard
-									{...this.props}
-									data={node}
-									userDetail={this.props.userDetail}
-									handleDeleteOkr={this.props.handleDeleteOkr}
-									setOpenDrawer={this.props.setOpenDrawer}
-									setModalProps={this.props.setModalProps}
-									updateProgress={this.props.updateProgress}
-									showEditLoader={this.props.showEditLoader}
-								/>
-							) : this.props.tabFilter === 'compact' ? (
-								<CompactStandaloneCard
-									{...this.props}
-									data={node}
-									userDetail={this.props.userDetail}
-									handleDeleteOkr={this.props.handleDeleteOkr}
-									setOpenDrawer={this.props.setOpenDrawer}
-									setModalProps={this.props.setModalProps}
-									updateProgress={this.props.updateProgress}
-									showEditLoader={this.props.showEditLoader}
-								/>
-							) : this.props.tabFilter === 'ultracompact' ? (
-								<UltraCompactStandaloneCard
-									{...this.props}
-									data={node}
-									userDetail={this.props.userDetail}
-									handleDeleteOkr={this.props.handleDeleteOkr}
-									setOpenDrawer={this.props.setOpenDrawer}
-									setModalProps={this.props.setModalProps}
-									updateProgress={this.props.updateProgress}
-									showEditLoader={this.props.showEditLoader}
-								/>
-							) : (
-								<></>
-							)}
-						</>
-					);
-				} else if (node.data && node.data.objectiveType === 1) {
-					return (
-						<>
-							{this.props.tabFilter === 'relaxed' ? (
-								<ObjectiveCard
-									{...this.props}
-									data={node}
-									userDetail={this.props.userDetail}
-									handleDeleteOkr={this.props.handleDeleteOkr}
-									setModalProps={this.props.setModalProps}
-									updateProgress={this.props.updateProgress}
-									showEditLoader={this.props.showEditLoader}
-								/>
-							) : this.props.tabFilter === 'compact' ? (
-								<CompactObjectveCard
-									{...this.props}
-									data={node}
-									userDetail={this.props.userDetail}
-									handleDeleteOkr={this.props.handleDeleteOkr}
-									setModalProps={this.props.setModalProps}
-									updateProgress={this.props.updateProgress}
-									showEditLoader={this.props.showEditLoader}
-								/>
-							) : this.props.tabFilter === 'ultracompact' ? (
-								<UltraCompactObjectiveCard
-									{...this.props}
-									data={node}
-									userDetail={this.props.userDetail}
-									handleDeleteOkr={this.props.handleDeleteOkr}
-									setModalProps={this.props.setModalProps}
-									updateProgress={this.props.updateProgress}
-									showEditLoader={this.props.showEditLoader}
-								/>
-							) : (
-								<></>
-							)}
-						</>
-					);
-				}
-			}
-			return (
-				<TeamOkrCard
-					{...this.props}
-					data={node}
-					currentUser={this.props.currentUser}
-					userDetail={this.props.userDetail}
-					t={this.props.t}
-				/>
-			);
 		}
 	};
 	setDiagramTimer() {
@@ -265,6 +221,7 @@ export default class TeamMap extends SampleBase {
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
+				{console.log('inner')}
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>
@@ -438,7 +395,7 @@ function onAfterDiagramCreated() {
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+		//diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		//let nodes = diagramInstance.nodes;
