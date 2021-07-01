@@ -21,8 +21,7 @@ import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
-import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal,useIsAuthenticated } from "@azure/msal-react";
-
+import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -49,7 +48,6 @@ export default function MyAccount(props) {
 		setShowPersonalFeedback('view');
 	};
 
-	
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
 	const logoutUser = async () => {

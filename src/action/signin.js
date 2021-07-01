@@ -46,14 +46,16 @@ export const sigInAction = (data) => {
 export const azureSignInAction = (data) => {
 	return (dispatch) => {
 		//dispatch(signInPending());
-		return azureSignInAPI(data)
-		//return signInAPI(data)
-			.then((response) => {
-				dispatch(signInCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(signInFailed(error));
-			});
+		return (
+			azureSignInAPI(data)
+				//return signInAPI(data)
+				.then((response) => {
+					dispatch(signInCompleted(response.data));
+				})
+				.catch((error) => {
+					dispatch(signInFailed(error));
+				})
+		);
 	};
 };
 

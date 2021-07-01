@@ -60,15 +60,15 @@ export const request = async (path, data, method) => {
 			authorization: `Bearer ${tokenId}`,
 			controlerheader: `${tokenId}`,
 			ControllerHeader: `${tokenId}`,
-			'Access-Control-Allow-Origin':'*',
-			'Access-Control-Allow-Methods' : 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
 	} else {
 		headers = {
 			'Content-Type': 'application/json',
 			authorization: `Bearer ${tokenId}`,
-			'Access-Control-Allow-Origin':'*',
-			'Access-Control-Allow-Methods' : 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
 	}
 

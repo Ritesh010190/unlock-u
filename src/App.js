@@ -6,15 +6,15 @@ import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
 import './styles/base.scss';
 import './styles/syncfusion.css';
-import { PublicClientApplication } from "@azure/msal-browser";
-import { MsalProvider } from "@azure/msal-react";
-import { msalConfig } from "./config/azureAuthConfig";
+import { PublicClientApplication } from '@azure/msal-browser';
+import { MsalProvider } from '@azure/msal-react';
+import { msalConfig } from './config/azureAuthConfig';
 
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
  */
- const msalInstance = new PublicClientApplication(msalConfig);
+const msalInstance = new PublicClientApplication(msalConfig);
 
 const App = (props) => {
 	const theme = createMuiTheme({
@@ -26,25 +26,25 @@ const App = (props) => {
 	return (
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
-			<ThemeProvider theme={theme}>
-				<AppRoutes {...props} t={t} />
-				<div className='screenlock-message'>
-					<Box className='screenlock-img'>
-						<img src={ResponsiveImg} alt='responsive' />
-					</Box>
-					<Typography>
-						Oops! This application is currently not compatible with IPAD or other mobile devices. We would soon
-						introduce them for our product. However, if you are still observing this issue in your desktop or laptop,
-						following could be the possible reasons for the same:
-						<br />
-						You browser zoom setting is expanded to more than what the current resolution is set.
-					</Typography>
+				<ThemeProvider theme={theme}>
+					<AppRoutes {...props} t={t} />
+					<div className='screenlock-message'>
+						<Box className='screenlock-img'>
+							<img src={ResponsiveImg} alt='responsive' />
+						</Box>
+						<Typography>
+							Oops! This application is currently not compatible with IPAD or other mobile devices. We would soon
+							introduce them for our product. However, if you are still observing this issue in your desktop or laptop,
+							following could be the possible reasons for the same:
+							<br />
+							You browser zoom setting is expanded to more than what the current resolution is set.
+						</Typography>
 
-					<Typography>
-						This application currently works best in desktop/laptops with display settings greater than 1024 pixels
-					</Typography>
-				</div>
-			</ThemeProvider>
+						<Typography>
+							This application currently works best in desktop/laptops with display settings greater than 1024 pixels
+						</Typography>
+					</div>
+				</ThemeProvider>
 			</MsalProvider>
 		</Fragment>
 	);

@@ -1,21 +1,21 @@
-import { graphConfig } from "./azureAuthConfig";
+import { graphConfig } from './azureAuthConfig';
 
 /**
  * Attaches a given access token to a MS Graph API call. Returns information about the user
- * @param accessToken 
+ * @param accessToken
  */
 export async function callMsGraph(accessToken) {
-    const headers = new Headers();
-    const bearer = `Bearer ${accessToken}`;
+	const headers = new Headers();
+	const bearer = `Bearer ${accessToken}`;
 
-    headers.append("Authorization", bearer);
+	headers.append('Authorization', bearer);
 
-    const options = {
-        method: "GET",
-        headers: headers
-    };
+	const options = {
+		method: 'GET',
+		headers: headers,
+	};
 
-    return fetch(graphConfig.graphMeEndpoint, options)
-        .then(response => response.json())
-        .catch(error => console.log(error));
+	return fetch(graphConfig.graphMeEndpoint, options)
+		.then((response) => response.json())
+		.catch((error) => console.log(error));
 }
