@@ -398,17 +398,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
-													) : kr.isContributor ?
-														(<Fragment>
+													) : kr.isContributor ? (
+														<Fragment>
 															<OKRButton
 																className='button-transparent-border'
 																icon={<AlignedAsContributor />}
 																title={t('alignedAsContributor')}
 																text={t('alignedAsContributor')}
 															/>
-														</Fragment>)
-														: ''
-													}
+														</Fragment>
+													) : (
+														''
+													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
