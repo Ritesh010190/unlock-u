@@ -278,6 +278,7 @@
 	"forbiddenSecondaryMsg": "Oops! It seems the page/request you are looking for has either been deleted or cancelled, or is temporarily unavailable",
 
 	"globalSearchNoRecord": "Try using different search terms?",
+	"NoRecord": "No record found!",
 	"keyResults": "Key Result(s)",
 	"noOkr": "Nothing to see! Now, why don't you spend this time to progress your KRs?",
 	"allDone": "All done here!",

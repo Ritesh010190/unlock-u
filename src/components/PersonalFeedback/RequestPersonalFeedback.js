@@ -630,15 +630,18 @@ const RequestPersonalFeedback = (props) => {
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
-								<Typography variant='h2' component='h2'>
-									{t('CommonOOPS')}
-								</Typography>
-								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
-								{/* {(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
-									<Typography>{t('needToType')}</Typography>
+								{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
+									<Fragment>
+										<Typography variant='h2' component='h2'>
+											{t('CommonOOPS')}
+										</Typography>
+										<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+									</Fragment>
 								) : (
-									<></>
-								)} */}
+									<Typography variant='h2' component='h2'>
+										{t('NoRecord')}
+									</Typography>
+								)}
 								<AnimatedIcon
 									className='no-record-img'
 									width='250'

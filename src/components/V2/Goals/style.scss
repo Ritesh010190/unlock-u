@@ -549,6 +549,12 @@
 				&.owner-search {
 					padding-top: 2em;
 					padding-bottom: 2em;
+					.no-record-message {
+						img {
+							margin-top: 1em;
+							max-width: 70%;
+						}
+					}
 				}
 				&.no-teams {
 					padding: 3em 1em 2em;
@@ -569,6 +575,7 @@
 				}
 				.no-record-message {
 					img {
+						margin-top: 0.5em;
 						max-width: 50%;
 					}
 					.MuiTypography-h2 {

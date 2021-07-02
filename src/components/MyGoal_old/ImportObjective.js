@@ -25,7 +25,7 @@ import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import LoadSkeleton from '../Common/LoadSkeleton';
-import noFound from '../../images/no-found.svg';
+import noRecordFound from '../../images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
 
 export const ImportObjective = (props) => {
@@ -364,7 +364,7 @@ export const ImportObjective = (props) => {
 												</Typography>
 												<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 												<Typography>{t('noRecordImport')}</Typography>
-												<img alt={t('globalSearchNoRecord')} src={noFound} />
+												<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</div>
 										</Fragment>
 									) : (

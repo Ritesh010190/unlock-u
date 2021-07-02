@@ -10,7 +10,7 @@ export const CommonMessages: React.FC<any> = (props) => {
 	useEffect(() => {
 		enqueueSnackbar(message, {
 			variant: variant,
-			autoHideDuration: 20000000,
+			autoHideDuration: 2000,
 			TransitionComponent: Collapse,
 		});
 		return () => {
