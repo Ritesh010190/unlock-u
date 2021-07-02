@@ -1806,13 +1806,14 @@ body {
 	}
 
 	.button-transparent-border {
-		padding: 0 12px 0 10px;
+		padding: 0 12px 0 0px;
 		color: $color9;
 		background: transparent;
 		font-size: $textSize2;
 		line-height: 18px;
 		font-weight: $fontWeightBold;
 		box-shadow: none;
+		pointer-events: none;
 		border-radius: 0.25em;
 		// border: 1px solid $color9;
 		@include transition;

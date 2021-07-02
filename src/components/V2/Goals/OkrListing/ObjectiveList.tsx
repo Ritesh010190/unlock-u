@@ -7,6 +7,7 @@ import {
 	AddIconSvg,
 	ContributorIcon,
 	LinkIcon,
+	AlignedAsContributor,
 } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -387,7 +388,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{(currentUser || kr.isCollaborator) && (
+													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
@@ -397,7 +398,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
-													)}
+													) : kr.isContributor ?
+														(<Fragment>
+															<OKRButton
+																className='button-transparent-border'
+																icon={<AlignedAsContributor />}
+																title={t('alignedAsContributor')}
+																text={t('alignedAsContributor')}
+															/>
+														</Fragment>)
+														: ''
+													}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
