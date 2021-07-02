@@ -54,8 +54,11 @@ export class DiagramLayoutHelper {
 				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 			});
 			startY = nodes[0].offsetY + nodes[0].height / 2 + 30;
+			diagramIns.dataBind();
 		}
+		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);
 	}
+
 	PositionNodes(
 		diagramInstance: any,
 		currentNode: any,
