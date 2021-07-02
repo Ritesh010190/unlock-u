@@ -27,11 +27,11 @@ const App = (props) => {
 						introduce them for our product. However, if you are still observing this issue in your desktop or laptop,
 						following could be the possible reasons for the same:
 						<br />
-						You browser zoom setting is expanded to more than what the current resolution is set.
+						Your browser zoom setting is expanded to more than what the current resolution is set.
 					</Typography>
 
 					<Typography>
-						This application currently works best in desktop/laptops with display settings greater than 1024 pixels
+						This application currently works best in desktop/laptops with display settings greater than 1024 pixels.
 					</Typography>
 				</div>
 			</ThemeProvider>

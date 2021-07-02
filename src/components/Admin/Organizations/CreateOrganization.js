@@ -13,6 +13,7 @@ import {
 	Radio,
 	RadioGroup,
 	FormLabel,
+	Collapse,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -89,7 +90,11 @@ export default function CreateOrganization(props) {
 				})
 				.catch((error) => {
 					setLoader(false);
-					enqueueSnackbar(t('fetchOrganizationFail'), { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(t('fetchOrganizationFail'), {
+						variant: 'error',
+						autoHideDuration: 5000,
+						TransitionComponent: Collapse,
+					});
 				});
 		}
 		return () => {
@@ -150,7 +155,11 @@ export default function CreateOrganization(props) {
 						const logoDetails = await uploadLogoHandler();
 						data.imagePath = logoDetails;
 					} catch (err) {
-						enqueueSnackbar(t('uploadingLogoError'), { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(t('uploadingLogoError'), {
+							variant: 'error',
+							autoHideDuration: 5000,
+							TransitionComponent: Collapse,
+						});
 					}
 				} else {
 					if (!uploadedImage) {
@@ -187,16 +196,32 @@ export default function CreateOrganization(props) {
 						const responseAPI = resp.data.messageList;
 						const keys = Object.keys(responseAPI);
 						const messages = keys.map((item) => responseAPI[item]);
-						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(`${messages} `, {
+							variant: 'error',
+							autoHideDuration: 5000,
+							TransitionComponent: Collapse,
+						});
 					} else {
 						if (createType === 'addOrg') {
-							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
+							enqueueSnackbar(`${message} `, {
+								variant: 'success',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						} else if (createType === 'addParent') {
 							message = t('orgParentAddedSuccess');
-							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
+							enqueueSnackbar(`${message} `, {
+								variant: 'success',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						} else if (createType === 'editOrg') {
 							message = t('orgUpdatedSuccess');
-							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
+							enqueueSnackbar(`${message} `, {
+								variant: 'success',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						}
 					}
 				} else {
@@ -204,12 +229,13 @@ export default function CreateOrganization(props) {
 					enqueueSnackbar(t('saveOrgFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
+						TransitionComponent: Collapse,
 					});
 				}
 			} catch (err) {
 				console.log(err);
 				setLoader(false);
-				enqueueSnackbar(t('saveOrgFail'), { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(t('saveOrgFail'), { variant: 'error', autoHideDuration: 5000, TransitionComponent: Collapse });
 			}
 		} else {
 			setLoader(false);

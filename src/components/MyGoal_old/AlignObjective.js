@@ -24,7 +24,7 @@ import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import AlertDialog from '../Common/Dialog';
-import noFound from '../../images/no-found.svg';
+import noRecordFound from '../../images/search-placeholder.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
 import { useTranslation } from 'react-i18next';
 
@@ -344,14 +344,14 @@ export const AlignObjective = (props) => {
 									) : props.listAlignOkrSuccess ? (
 										<Fragment>
 											<div className='no-record-message' align='center'>
-												<Typography variant='h1' component='h2'>
-													{'OOPS!'}
+												<Typography variant='h2' component='h2'>
+													{t('CommonOOPS')}
 												</Typography>
-												<Typography variant='h3'>{t('noRecord')}</Typography>
+												<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 												<Typography>
 													{t('noRecordAlign1')} <br /> {t('noRecordAlign2')}
 												</Typography>
-												<img alt={t('noRecord')} src={noFound} />
+												<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</div>
 										</Fragment>
 									) : loader ? (

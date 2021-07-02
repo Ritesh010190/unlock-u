@@ -192,6 +192,43 @@ export default function AppRoutes(props) {
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
+		if (props.location.search) {
+			const windowUrl = window.location.href;
+			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
+			const empId = getParameterByName('empId', windowUrl);
+
+			const urlItem = redirectUrl.split('/');
+			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
+			if (
+				urlType === 'organization' &&
+				Boolean(userDetail) &&
+				userDetail.loggedInAs &&
+				userDetail.loggedInAs === 'Admin'
+			) {
+				//=== in case of admin redirection to organization
+				setRedirectDetails(redirectUrl, empId);
+			} else if (
+				Boolean(redirectUrl) &&
+				Boolean(empId) &&
+				Boolean(userDetail) &&
+				parseInt(userDetail.employeeId) === parseInt(empId)
+			) {
+				setRedirectDetails(redirectUrl, empId);
+			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
+				setRedirectDetails(redirectUrl, empId);
+			} else if (
+				Boolean(redirectUrl) &&
+				Boolean(userDetail) &&
+				Boolean(empId) &&
+				parseInt(userDetail.employeeId) !== parseInt(empId)
+			) {
+				clearLocalStorage();
+
+				setRedirectDetails(redirectUrl, empId);
+			} else {
+				clearLocalStorage();
+			}
+		}
 
 		url = url.replace('/', '');
 		checkForAuthorization(url);

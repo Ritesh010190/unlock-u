@@ -289,7 +289,7 @@
 			background-color: $backgroundColor1;
 			@include border-radius(0.375em);
 			@include box-shadow(0px 0px 5px $color3Light4);
-
+			cursor: default;
 			&:hover,
 			&.active-okr-list {
 				@include box-shadow(0px 10px 30px $color3Light3);
@@ -585,6 +585,14 @@
 		padding-top: 1em;
 	}
 }
+.my-obj-listing {
+	&.newly-highlighted-kr {
+		.my-obj-listing-inner,
+		ul {
+			background-color: #fff5ef !important;
+		}
+	}
+}
 /*Progress bar css*/
 .my-obj-listing,
 .create-okr-card {
@@ -759,6 +767,7 @@
 		}
 		.kr-progress-action {
 			color: $color9Light1;
+			cursor: pointer;
 			&:hover {
 				color: $color9;
 			}
@@ -1923,7 +1932,6 @@
 	}
 	&.dropdown-active {
 		.owner-info {
-			cursor: pointer;
 		}
 	}
 	.MuiButton-root {
@@ -2308,13 +2316,22 @@
 		}
 	}
 }
-.no-teams {
-	padding-top: 2em;
-	padding-bottom: 2em;
-	img {
-		max-width: 50%;
-	}
-}
+// .no-teams {
+// 	padding-top: 2em;
+// 	padding-bottom: 2em;
+// 	img {
+// 		max-width: 50%;
+// 	}
+// 	.MuiTypography-h2 {
+// 		font-size: 1.5em;
+// 		line-height: 1.2;
+// 	}
+// 	.MuiTypography-h3 {
+// 		font-size: $textSize1;
+// 		color: $color2;
+// 		line-height: 1.2;
+// 	}
+// }
 .select-all .e-checkbox-wrapper:hover .e-label,
 .select-all .e-css.e-checkbox-wrapper:hover .e-label {
 	color: #39a3fa;
@@ -2496,6 +2513,14 @@ span.text-name {
 	flex-direction: column;
 	justify-content: space-between;
 	@include box-shadow(0px 0px 5px $color3Light4);
+	&.feedbackDrawer {
+		@include box-shadow(0px 0px 0px $color3Light4);
+		min-height: auto;
+		margin-top: 0;
+		.okr-tabpanel-card-top {
+			padding: 0;
+		}
+	}
 	.okr-tabpanel-card-top {
 		@include flex;
 		justify-content: space-between;
@@ -2845,17 +2870,6 @@ span.text-name {
 				font-weight: 500;
 				max-height: 17em;
 				overflow: auto;
-				.no-teams {
-					padding-bottom: 0em;
-					img {
-						max-width: 44%;
-						margin-top: 1em;
-						min-width: 38%;
-					}
-					.no-record-message {
-						margin-top: 3em;
-					}
-				}
 				ul li {
 					border-bottom: 1.4px solid #efefef;
 					padding: 0.9em 0.8em 0.9em 1.5em;
@@ -2965,7 +2979,6 @@ span.text-name {
 			}
 			span.virtualdeleteicon {
 				float: right;
-				display: none;
 			}
 			.objective-chips {
 				font-size: 10px;
@@ -3001,24 +3014,18 @@ span.text-name {
 
 	.assigned-link {
 		.left-content {
-			width:85%;
-			float:left;
+			width: 85%;
+			float: left;
 			.objective-chips {
 				width: 100%;
 			}
 		}
 		.right-content {
-			width:10%;
-			float:left;
+			width: 10%;
+			float: left;
 		}
 		.virtualdeleteicon {
 			float: unset;
-		}
-		&:hover {
-			.virtualdeleteicon {
-				display: block;
-				position: absolute;
-			}
 		}
 	}
 }
@@ -3047,6 +3054,56 @@ span.text-name {
 			span.organization-leader-name {
 				color: $color1;
 				text-decoration: underline;
+			}
+		}
+	}
+}
+
+.owner-main {
+	position: relative;
+
+	.search-owner-popover {
+		.link-objective-popover {
+			max-width: 450px;
+			min-width: 370px;
+			max-height: 360px;
+			.search-user-info {
+				text-align: left;
+			}
+			.search-result {
+				padding-top: 0.3em;
+				padding-bottom: 0.3em;
+				.teams-chips {
+					margin-top: 0.3em;
+					.chip {
+						background: #fde1cd;
+						color: #e1630b;
+					}
+				}
+			}
+			.link_objective_main {
+				.link-objective-search-users {
+					min-height: 215px;
+					text-align: center;
+					max-height: 250px;
+					.loader-owner {
+						top: 55%;
+						left: 40%;
+						position: absolute;
+						font-weight: 500;
+					}
+					.no-records-users {
+						height: auto;
+						.no-teams .no-record-message {
+							padding-top: 1em;
+						}
+					}
+				}
+				.search-link-objective {
+					.no-border {
+						width: 96%;
+					}
+				}
 			}
 		}
 	}

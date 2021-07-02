@@ -29,6 +29,7 @@ import {
 	getKrDetailAPI,
 	getOkrDetailAPI,
 	getUserTeamsDataApi,
+	getOwnerTeamsDataApi,
 	getMyTeamDetailsAPI,
 	updateNudgeTeamsAPI,
 	updateNudgePersonAPI,
@@ -474,6 +475,12 @@ export const getOkrDetail = (data) => {
 export const getUserTeamsData = (data) => {
 	return () => {
 		return getUserTeamsDataApi(data);
+	};
+};
+
+export const getOwnerTeamsData = (data) => {
+	return () => {
+		return getOwnerTeamsDataApi(data);
 	};
 };
 

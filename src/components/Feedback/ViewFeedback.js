@@ -185,40 +185,49 @@ export default function ViewFeedback(props) {
 								? objectiveName
 								: objective.keyDescription}
 
+							{/* This is for teams okr card */}
+							{objective.teamId > 0 && objectiveName}
+
 							{/* This is for Alignment map */}
 							{objective.objectiveType ? objective.name : ''}
 						</Typography>
 					</div>
-					<div className='okr-keys'>
-						{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
-							<Fragment>
-								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
-								</Button>
-								<Collapse in={checked}>
-									<List>
-										{keysDetail.map((item) => (
-											<ListItem key={`krDesc${item.goalKeyId || item.krId}`}>
-												<ListItemText primary={item.keyDescription || item.krName} />
-											</ListItem>
-										))}
-									</List>
-								</Collapse>
-							</Fragment>
-						) : (
-							<List>
-								<ListItem>
-									<ListItemText
-										className='active-key'
-										primary={
-											keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription ||
-											keysDetail.find((item) => item.krId === typeOnId)?.krName
-										}
-									/>
-								</ListItem>
-							</List>
-						)}
-					</div>
+					{objective.teamId < 1 && (
+						<div className='okr-keys'>
+							{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
+								<Fragment>
+									<Button
+										variant='contained'
+										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+										onClick={handleChange}
+									>
+										{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
+									</Button>
+									<Collapse in={checked}>
+										<List>
+											{keysDetail.map((item) => (
+												<ListItem key={`krDesc${item.goalKeyId || item.krId}`}>
+													<ListItemText primary={item.keyDescription || item.krName} />
+												</ListItem>
+											))}
+										</List>
+									</Collapse>
+								</Fragment>
+							) : (
+								<List>
+									<ListItem>
+										<ListItemText
+											className='active-key'
+											primary={
+												keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription ||
+												keysDetail.find((item) => item.krId === typeOnId)?.krName
+											}
+										/>
+									</ListItem>
+								</List>
+							)}
+						</div>
+					)}
 					<div className='feedback-comments-area view-feedback-area'>
 						{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
 							feedbackData.feedbackResponses.map((feedback) => (

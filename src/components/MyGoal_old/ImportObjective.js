@@ -25,7 +25,7 @@ import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import LoadSkeleton from '../Common/LoadSkeleton';
-import noFound from '../../images/no-found.svg';
+import noRecordFound from '../../images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
 
 export const ImportObjective = (props) => {
@@ -359,12 +359,12 @@ export const ImportObjective = (props) => {
 									) : listAlignOkrSuccess && goalList.length === 0 ? (
 										<Fragment>
 											<div className='no-record-message' align='center'>
-												<Typography variant='h1' component='h2'>
+												<Typography variant='h2' component='h2'>
 													{t('CommonOOPS')}
 												</Typography>
-												<Typography variant='h3'>{t('noRecord')}</Typography>
+												<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 												<Typography>{t('noRecordImport')}</Typography>
-												<img alt={t('noRecord')} src={noFound} />
+												<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</div>
 										</Fragment>
 									) : (
