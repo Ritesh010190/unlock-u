@@ -64,7 +64,7 @@ export default function Login(props) {
 			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
 			headers: {
 				'content-type': 'application/x-www-form-urlencoded',
-				'Access-Control-Allow-Origin': 'http://localhost:3000/',
+				'Access-Control-Allow-Origin': '*',
 				'Access-Control-Allow-Methods': '*',
 				'Access-Control-Allow-Headers': '*',
 			},
@@ -83,6 +83,7 @@ export default function Login(props) {
 				username: 'shiv.kumar@compunneldigital.com',
 				password: 'Abcd@123456',
 				grant_type: 'password',
+				redirectUri:'https://unlockokr-ui-dev.azurewebsites.net',
 
 				// grant_type:'client_credentials',
 				// client_secret:'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
@@ -348,7 +349,7 @@ export default function Login(props) {
 
 							{!isAuthenticated ? (
 								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
-									Sign in using AAD
+									AAD Login
 								</Button>
 							) : (
 								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
