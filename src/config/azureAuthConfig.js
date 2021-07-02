@@ -15,7 +15,7 @@ export const msalConfig = {
 		clientId: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
 		client_assertion: 'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
 		authority: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89',
-		redirectUri: 'http://localhost:3000',
+		redirectUri: 'https://unlockokr-ui-dev.azurewebsites.net',
 	},
 	cache: {
 		cacheLocation: 'sessionStorage', // This configures where your cache will be stored
