@@ -1713,6 +1713,9 @@ body {
 		svg {
 			margin-right: 0.375em;
 		}
+		.teams-chips{
+			margin:0 5px;
+		}
 	}
 	.add-key-btn {
 		border: 1px solid $color2Light1;
@@ -1790,6 +1793,28 @@ body {
 		box-shadow: none;
 		border-radius: 0.25em;
 		border: 1px solid $color9;
+		@include transition;
+		margin-left: 5px;
+		&:hover {
+			background: $color9Light2;
+		}
+		svg {
+			margin-right: 0.583em;
+			max-width: 12px;
+			max-height: 12px;
+		}
+	}
+
+	.button-transparent-border {
+		padding: 0 12px 0 10px;
+		color: $color9;
+		background: transparent;
+		font-size: $textSize2;
+		line-height: 18px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.25em;
+		// border: 1px solid $color9;
 		@include transition;
 		margin-left: 5px;
 		&:hover {
