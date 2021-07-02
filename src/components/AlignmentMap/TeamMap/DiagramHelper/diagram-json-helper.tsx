@@ -54,13 +54,13 @@ export class DiagramJsonHelper {
 	}
 	static UpdatMyOkrParents(myOkrJson: any) {
 		console.log('myOkrJson', myOkrJson);
-		// if (myOkrJson) {
-		// 	for (let i = 0; i < myOkrJson.parent.length; i++) {
-		// 		let parentJson = this.jsonData.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
-		// 		parentJson['isParentOkr'] = true;
-		// 		this.UpdatMyOkrParents(parentJson);
-		// 	}
-		// }
+		if (myOkrJson) {
+			for (let i = 0; i < myOkrJson.parent.length; i++) {
+				let parentJson = this.jsonData.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
+				parentJson['isParentOkr'] = true;
+				// this.UpdatMyOkrParents(parentJson);
+			}
+		}
 	}
 	static GetKrDataById(krId: any) {
 		let jsonData = this.jsonData;

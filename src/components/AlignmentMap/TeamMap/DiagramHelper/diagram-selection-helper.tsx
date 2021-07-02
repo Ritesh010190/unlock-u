@@ -360,11 +360,6 @@ export class DiagramSelectionHelper {
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode);
 					}
-					// let isMyOkr = targetKrNode.data.okr && !this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
-					// 	targetKrNode.data.okr.isMyOkr;
-					// if (!this.reachedMyOkr && isMyOkr) {
-					// 	this.reachedMyOkr = true;
-					// }
 					let targetHelperNode = this.GetOrCreateHelperNode(
 						krResIdPrefix + '_' + targetElementIds[i],
 						'target',

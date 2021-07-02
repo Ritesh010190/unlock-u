@@ -33,7 +33,7 @@ export class DiagramLayoutHelper {
 
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
-			if (j.data && j.data.visible && j.data.isMyOkr) return true;
+			if (j.data && j.data.visible && j.data.employeeId === 0) return true;
 		});
 		myOkrData = myOkrData.sort(function (n1: any, n2: any) {
 			return n1.data.sIndex - n2.data.sIndex;
@@ -139,7 +139,7 @@ export class DiagramLayoutHelper {
 	FocusMyOkrs(diagramInstance: any) {
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
-			return j.data && j.data.visible && j.data.isMyOkr;
+			return j.data && j.data.visible && j.data.employeeId === 0;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
