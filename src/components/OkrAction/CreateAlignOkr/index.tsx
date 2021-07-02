@@ -56,20 +56,27 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		}
 	};
 
-	const onSelectedUser = (selected: any) => {
+	const onSelectedUser = (selected: any, ref?: any) => {
 		if (Boolean(selected) && selected.length) {
-			if (selected[0].searchType && selected[0].searchType === 2) {
-				setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
-				setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
-				setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
-				props.resetOkr();
-				props.history.push(HOME);
-				props.updateRoute(HOME);
-			} else {
+			if (selected.isLeaderClicked === true) {
 				setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 				props.resetOkr();
 				props.history.push(USER_VIEW);
 				props.updateRoute(USER_VIEW);
+			} else {
+				if (selected[0]?.searchType && selected[0]?.searchType === 2) {
+					setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
+					setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
+					setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
+					props.resetOkr();
+					props.history.push(HOME);
+					props.updateRoute(HOME);
+				} else {
+					setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+					props.resetOkr();
+					props.history.push(USER_VIEW);
+					props.updateRoute(USER_VIEW);
+				}
 			}
 		}
 	};

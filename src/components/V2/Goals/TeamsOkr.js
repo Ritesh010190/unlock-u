@@ -1,7 +1,7 @@
 import React, { Fragment, Component } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-import noFound from '../../../images/no-found.svg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
@@ -266,17 +266,17 @@ export default class TeamsOkr extends Component {
 											<span>Loading...</span>
 										</div>
 									) : (
-										<div className='no-teams'>
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h1' component='h2'>
-														{this.props.t('CommonOOPS')}
-													</Typography>
-													<Typography>{this.props.t('noTeamFound')}</Typography>
-													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
-												</Box>
+										<Box className='search-no-record owner-search' display='flex' justifyContent='center'>
+											<Box className='no-record-message' textAlign='center'>
+												<Typography variant='h2' component='h2'>
+													{this.props.t('CommonOOPS')}
+												</Typography>
+												<Typography variant='h3' component='h3'>
+													{this.props.t('globalSearchNoRecord')}
+												</Typography>
+												<img alt={this.props.t('globalSearchNoRecord')} src={noRecordFound} />
 											</Box>
-										</div>
+										</Box>
 									)}
 								</Box>
 							</Box>

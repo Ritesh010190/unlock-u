@@ -1,7 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import Select from 'react-select';
-import { Button, FormControl, Drawer, IconButton, Typography, TextField, InputLabel } from '@material-ui/core';
+import {
+	Button,
+	FormControl,
+	Drawer,
+	IconButton,
+	Typography,
+	TextField,
+	InputLabel,
+	Collapse,
+} from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -117,6 +126,7 @@ export default function CreateChild(props) {
 					enqueueSnackbar(t('fetchOrganizationFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
+						TransitionComponent: Collapse,
 					});
 				});
 		}
@@ -194,11 +204,13 @@ export default function CreateChild(props) {
 						enqueueSnackbar(`${messages} `, {
 							variant: 'error',
 							autoHideDuration: 5000,
+							TransitionComponent: Collapse,
 						});
 					} else {
 						enqueueSnackbar(createType === 'editChild' ? t('childUpdatedSuccess') : t('childAddedSuccess'), {
 							variant: 'success',
 							autoHideDuration: 5000,
+							TransitionComponent: Collapse,
 						});
 					}
 				} else {
@@ -206,6 +218,7 @@ export default function CreateChild(props) {
 					enqueueSnackbar(t('saveChildFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
+						TransitionComponent: Collapse,
 					});
 				}
 			} catch (err) {
@@ -214,6 +227,7 @@ export default function CreateChild(props) {
 				enqueueSnackbar(t('saveChildFail'), {
 					variant: 'error',
 					autoHideDuration: 5000,
+					TransitionComponent: Collapse,
 				});
 			}
 		} else {

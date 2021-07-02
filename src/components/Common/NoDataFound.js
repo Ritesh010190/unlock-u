@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { List, ListItem, Typography, Button, Avatar } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { Skeleton } from '@material-ui/lab';
-import noFound from '../../images/no-found.svg';
+import noRecordFound from '../../images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
 
 export default function NoDataFound(props) {
@@ -70,12 +70,12 @@ export default function NoDataFound(props) {
 				</div>
 			) : (
 				<div className='no-record-message' align='center'>
-					<Typography variant='h1' component='h2'>
+					<Typography variant='h2' component='h2'>
 						{t('CommonOOPS')}
 					</Typography>
 					<Typography variant='h3'>{t('allDone')}</Typography>
 					<Typography>{t('noOkr')}</Typography>
-					<img alt={t('noRecord')} src={noFound} />
+					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 				</div>
 			)}
 		</Fragment>

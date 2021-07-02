@@ -147,16 +147,17 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		const { text } = detail;
 
 		return (
-			<div className='no-teams'>
-				<Box display='flex' justifyContent='left'>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h2' component='h2'>
-							{t('noobjectivefound')}
-						</Typography>
-					</Box>
+			<Box className='search-no-record no-teams' display='flex' justifyContent='flex-start' alignItems='center'>
+				<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+				<Box className='no-record-message'>
+					<Typography variant='h2' component='h2'>
+						{t('CommonOOPS')}
+					</Typography>
+					<Typography variant='h3' component='h3'>
+						{t('globalSearchNoRecord')}
+					</Typography>
 				</Box>
-			</div>
+			</Box>
 		);
 	};
 
@@ -250,10 +251,8 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												</Fragment>
 											);
 										})
-									) : searchValue != '' ? (
-										<Box className={` no-records-users`}>
-											<NoRecordFound />
-										</Box>
+									) : searchValue !== '' ? (
+										<NoRecordFound />
 									) : (
 										''
 									)}
