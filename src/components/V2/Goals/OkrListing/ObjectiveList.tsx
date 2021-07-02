@@ -154,7 +154,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else {
-				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newKeyList] };
+				const newList =
+					newKeyList && newKeyList.length > 0
+						? newKeyList.map((element: any, index: number) => {
+								element.contributors.map((ele: any) => {
+									ele.krStatusId = Enums.KR_STATUS_PENDING;
+									return ele;
+								});
+								return element;
+						  })
+						: [];
+				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
