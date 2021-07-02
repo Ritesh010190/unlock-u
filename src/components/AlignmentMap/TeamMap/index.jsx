@@ -41,10 +41,10 @@ let alignmentData = [];
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
+		const { teamResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			mapData: okrJsonData, //alignResult,
+			mapData: okrJsonData, //teamResult,
 			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
@@ -76,16 +76,23 @@ export default class TeamMap extends SampleBase {
 	}
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
-		// if (diagramContainer)
-		// 	diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
+		if (diagramContainer) {
+			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
+		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
-		// if (diagramContainer)
-		// 	diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+		if (diagramContainer) {
+			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
+		}
+	}
+	handleDiagramAreaMouseClick(e) {
+		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 	handleDiagramAreaMouseMove(e) {
-		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
+		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
 	diagramTemplate = (node) => {
 		if (node.data) {
@@ -129,7 +136,6 @@ export default class TeamMap extends SampleBase {
 					</IconButton>
 				);
 			}
-			console.log(node.data.krItemId);
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				return (
 					<KrResultItemCard
@@ -164,7 +170,8 @@ export default class TeamMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.data.objectiveType === 1 && node.data.employeeId !== 0) {
+			// if (node.data.objectiveType === 1 && node.data.employeeId !== 0) {
+			if (node.id.indexOf('okrItem') >= 0 && node.data.employeeId !== 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -218,7 +225,7 @@ export default class TeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { alignResult } = this.props;
+		const { teamsResult } = this.props;
 		this.setDiagramTimer();
 		// if (alignResult.length <= 0) {
 		// 	return (
@@ -232,7 +239,6 @@ export default class TeamMap extends SampleBase {
 		// 		</Box>
 		// 	);
 		// } else {
-		//alignmentData = alignResult;
 		alignmentData = okrJsonData;
 		alignmentData =
 			alignmentData &&
@@ -245,7 +251,7 @@ export default class TeamMap extends SampleBase {
 				return item;
 			});
 		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		//}
+		// }
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
@@ -318,25 +324,11 @@ export default class TeamMap extends SampleBase {
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
 								type: 'HierarchicalTree',
-								//orientation: 'LeftToRight',
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
-								//arrangement: ChildArrangement.Linear,
-								// getLayoutInfo: (node, options) => {
-								// 	/* tslint:disable:no-string-literal */
-								// 	if (node.data['TextToShow'] === 'General Manager') {
-								// 		options.assistants.push(options.children[0]);
-								// 		options.children.splice(0, 1);
-								// 	}
-								// 	if (!options.hasSubTree) {
-								// 		options.type = 'Right';
-								// 	}
-								// },
 							}}
 							//Disables all interactions except zoom/pan
-							//tool={DiagramTools.ZoomPan}
-							//Configures automatic layout
-
+							tool={DiagramTools.ZoomPan}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
@@ -344,9 +336,6 @@ export default class TeamMap extends SampleBase {
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
-							}}
-							click={(args) => {
-								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />

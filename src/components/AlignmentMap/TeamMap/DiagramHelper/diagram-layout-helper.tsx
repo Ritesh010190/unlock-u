@@ -33,7 +33,7 @@ export class DiagramLayoutHelper {
 
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
-			if (j.data && j.data.visible && j.data.employeeId === 0) return true;
+			if (j.data && j.data.visible && j.data.isMyOkr) return true;
 		});
 		myOkrData = myOkrData.sort(function (n1: any, n2: any) {
 			return n1.data.sIndex - n2.data.sIndex;
@@ -54,8 +54,11 @@ export class DiagramLayoutHelper {
 				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 			});
 			startY = nodes[0].offsetY + nodes[0].height / 2 + 30;
+			diagramIns.dataBind();
 		}
+		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);
 	}
+
 	PositionNodes(
 		diagramInstance: any,
 		currentNode: any,
@@ -136,7 +139,7 @@ export class DiagramLayoutHelper {
 	FocusMyOkrs(diagramInstance: any) {
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrData = nodeList.filter((j: any) => {
-			return j.data && j.data.visible && j.data.employeeId === 0;
+			return j.data && j.data.visible && j.data.isMyOkr;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
