@@ -365,10 +365,6 @@ export default function Login(props) {
 							<Button type='button' onClick={hitAzureAD} className='btn1 login-btn'>
 								{t('logIn')}
 							</Button>
-							<Button type='button' className='btn1 login-btn' onClick={() => handleAzure('popup')}>
-								Sign in Test
-							</Button>
-
 							{!isAuthenticated ? (
 								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
 									AAD Login
@@ -378,6 +374,9 @@ export default function Login(props) {
 									Logout
 								</Button>
 							)}
+							{/* <Button type='button' className='btn1 login-btn' onClick={() => handleAzure('popup')}>
+								Sign in Test
+							</Button> */}
 						</form>
 						<AuthenticatedTemplate>
 							<ProfileContent />{' '}
