@@ -76,15 +76,15 @@ export default class RelaxedMap extends SampleBase {
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
-			diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
-			diagramContainer.removeEventListener("click", this.handleDiagramAreaMouseClick);
+			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
 		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
 			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
-			diagramContainer.addEventListener("click", this.handleDiagramAreaMouseClick);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
