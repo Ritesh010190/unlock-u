@@ -6,42 +6,12 @@ let nodeSelectedStyle = {
 	fill: 'white',
 	strokeWidth: 3,
 };
-let nodeDefaultStyle = {
-	strokeColor: '#C8C8C8',
-	fill: 'white',
-	strokeWidth: 1,
-};
-let parentConnectorDefaultStyle = {
-	strokeColor: '#5B708B',
-	strokeWidth: 3,
-	opacity: 1,
-	decorator: {
-		fill: '#5B708B',
-		strokeColor: '#5B708B',
-		opacity: 1,
-	},
-};
-let parentConnectorHiddenStyle = {
-	strokeColor: '#C8C8C8',
-	strokeWidth: 3,
-	opacity: 0.5,
-	decorator: {
-		fill: '#C8C8C8',
-		strokeColor: '#C8C8C8',
-		opacity: 0.5,
-	},
-};
+let nodeDefaultStyle = DiagramHelperUtil.nodeSelectedStyle;
+let parentConnectorDefaultStyle = DiagramHelperUtil.parentConnectorDefaultStyle;
+let parentConnectorHiddenStyle = DiagramHelperUtil.parentConnectorHiddenStyle;
+let connectorDefaultStyle = DiagramHelperUtil.connectorDefaultStyle;
+let connectorSelectedStyle = DiagramHelperUtil.connectorSelectedStyle;
 
-let connectorDefaultStyle = {
-	strokeColor: '#C8C8C8',
-	strokeWidth: 1,
-	opacity: 0.5,
-};
-let connectorSelectedStyle = {
-	strokeColor: 'rgba(57,158,247,255)',
-	strokeWidth: 2,
-	opacity: 1,
-};
 let krResIdPrefix = 'krResItem';
 export class DiagramSelectionHelper {
 	//#region Node Selection
@@ -62,32 +32,61 @@ export class DiagramSelectionHelper {
 		if (diagramOkrHelper) this.diagramOkrHelper = diagramOkrHelper;
 		if (diagramLayoutHelper) this.diagramLayoutHelper = diagramLayoutHelper;
 	}
+	//#region  - Events
+	OnDiagramMouseClick(e: any, diagramIns: any, diagramLayoutHelper: any, diagramOkrHelper: any) {
+		this.SetHelpers(diagramIns, diagramLayoutHelper, diagramOkrHelper);
+		this.RemoveAllSelection();
+		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
+		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
+		if (node) {
+			this.OnNodeClick(node);
+		}
+	}
+	OnDiagramMouseMove(e: any, diagramIns: any) {
+		this.ToggleNodeShadow(e, diagramIns);
+	}
+	GetNodeIdFromElement(element: any, diagramInstance: any) {
+		let nodeId;
+		let nodeTemplateElement = element.closest('.foreign-object');
+		if (nodeTemplateElement) {
+			let suffixIndex = nodeTemplateElement.id.indexOf('_content_html_element');
+			if (suffixIndex >= 0) {
+				nodeId = nodeTemplateElement.id.substring(0, suffixIndex);
+			}
+		}
+		else if (element.id.indexOf('left-port') >= 0) {
+			nodeId = element.id.substring(0, element.id.indexOf('_')) + "_sourceIcon";
+		}
+		else if (element.id.indexOf('right-port') >= 0) {
+			nodeId = element.id.substring(0, element.id.indexOf('_')) + "_contributorIcon";
+		}
+		else {
+			nodeId = element.id.substring(0, element.id.indexOf('_'));
+		}
+		return nodeId;
+	}
+	//#endregion
 	//#region - Node Shadow Effect
 	ToggleNodeShadow(e: any, diagramInstance: any) {
 		let isClearAllShadow = true;
 		if (e.target) {
-			let target = e.target;
-			let gElement;
-			let okrNodeId;
-			let nodeTemplateElement = target.closest('.foreign-object');
-			if (nodeTemplateElement) {
-				okrNodeId = nodeTemplateElement.id.substring(0, nodeTemplateElement.id.indexOf('_'));
-				if (okrNodeId === 'krResItem' || okrNodeId === 'okrItem') {
-					let strId = nodeTemplateElement.id.substring(okrNodeId.length + 1);
-					strId = strId.substring(0, strId.indexOf('_'));
-					let krNode = this.GetNode(okrNodeId + '_' + strId, diagramInstance);
-					if (krNode && krNode.data) okrNodeId = krNode.data.diagramParentNodeId;
+			let nodeId = this.GetNodeIdFromElement(e.target, diagramInstance);
+			if (nodeId) {
+				let gElement;
+				if (nodeId.indexOf('krResItem') >= 0) {
+					let childNode = diagramInstance.nodes.find((n: any) => n.id === nodeId);
+					if (childNode && childNode.data)
+						nodeId = childNode.data.diagramParentNodeId;
 				}
-				gElement = document.getElementById(okrNodeId + '_groupElement');
-			}
-			if (!gElement) {
-				okrNodeId = target.id.substring(0, target.id.indexOf('_'));
-				gElement = document.getElementById(okrNodeId + '_groupElement');
-			}
-			if (gElement) {
-				//[id*='_groupElement']
-				isClearAllShadow = false;
-				gElement.classList.add('svg-hover-shadow');
+				if (DiagramHelperUtil.isNullOrUndefined(nodeId)) {
+					if (nodeId.indexOf('_') >= 0)
+						nodeId = nodeId.substring(0, nodeId.indexOf('_'));
+				}
+				gElement = document.getElementById(nodeId + '_groupElement');
+				if (gElement) {
+					gElement?.classList.add('svg-hover-shadow');
+					isClearAllShadow = false;
+				}
 			}
 		}
 		if (isClearAllShadow) {
@@ -125,9 +124,27 @@ export class DiagramSelectionHelper {
 	//#endregion
 
 	//#region  - Kr result item selection
-	GetKrResultItem(args: any) {
-		if (args && args.actualObject && args.actualObject.id.indexOf(krResIdPrefix + '_') >= 0) {
-			return args.actualObject;
+	OnNodeClick(actualObject: any) {
+		if (actualObject) {
+			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
+				this.OnOkrIconClick(actualObject, 'contributor');
+			} else if (actualObject.id.indexOf('_sourceIcon') >= 0) {
+				this.OnOkrIconClick(actualObject, 'source');
+			} else {
+				let krItemNode = this.GetKrResultItem(actualObject);
+				if (krItemNode && krItemNode.data && krItemNode.data.krItemId) {
+					let rootKrNode = this.GetRootKrNode(krItemNode);
+					if (rootKrNode && rootKrNode.data && rootKrNode.data.krItemId) {
+						this.SelectKrResult(rootKrNode);
+						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
+					}
+				}
+			}
+		}
+	}
+	GetKrResultItem(actualObject: any) {
+		if (actualObject && actualObject.id.indexOf(krResIdPrefix + '_') >= 0) {
+			return actualObject;
 		}
 		return null;
 	}
@@ -138,26 +155,6 @@ export class DiagramSelectionHelper {
 			return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
 		}
 		return null;
-	}
-	OnClickDiagram(args: any, diagramInstance: any, diagramLayoutHelper: any, diagramOkrHelper: any) {
-		this.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
-		this.RemoveAllSelection();
-		if (args && args.actualObject) {
-			if (args.actualObject.id.indexOf('_contributorIcon') >= 0) {
-				this.OnOkrIconClick(args.actualObject, 'contributor');
-			} else if (args.actualObject.id.indexOf('_sourceIcon') >= 0) {
-				this.OnOkrIconClick(args.actualObject, 'source');
-			} else {
-				let krItemNode = this.GetKrResultItem(args);
-				if (krItemNode && krItemNode.data && krItemNode.data.krItemId) {
-					let rootKrNode = this.GetRootKrNode(krItemNode);
-					if (rootKrNode && rootKrNode.data && rootKrNode.data.krItemId) {
-						this.SelectKrResult(rootKrNode);
-						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
-					}
-				}
-			}
-		}
 	}
 	OnOkrIconClick(node: any, iconType: string) {
 		this.ToggleExpand(node, iconType);
@@ -174,31 +171,28 @@ export class DiagramSelectionHelper {
 			}, 20);
 		}
 	}
+	GetToggleValue(diagramIns: any, edgeId: string, nodeTypeName: string) {
+		let line = diagramIns.connectors.find((n: any) => n.id === edgeId);
+		let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
+		return node.visible;
+	}
 	ToggleExpand(iconNode: any, type: string) {
 		if (iconNode && iconNode.data) {
 			var actualNodeId = iconNode.id.substring(0, iconNode.id.indexOf('_'));
 			var actualNode = this.diagramIns.nodes.find((n: any) => n.id === actualNodeId);
 
 			if (!actualNode || !actualNode.data) return;
-			if (
-				type === 'contributor' &&
-				!actualNode.data.isParentOkr &&
-				actualNode.outEdges &&
-				actualNode.outEdges.length > 0
-			) {
-				this.ToggleNodeVisibility(actualNode, true, !actualNode.data.isExpanded, false);
-				actualNode.data.isExpanded = !actualNode.data.isExpanded;
+			if (type === 'contributor' && !actualNode.data.isParentOkr &&
+				actualNode.outEdges && actualNode.outEdges.length > 0) {
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges[0], "targetID");
+				this.ToggleNodeVisibility(actualNode, true, !toggle, false);
 				this.RefreshLayout();
 				return;
 			}
-			if (
-				type === 'source' &&
-				(actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
-				actualNode.inEdges &&
-				actualNode.inEdges.length > 0
-			) {
-				this.ToggleNodeVisibility(actualNode, true, !actualNode.data.isExpanded, true);
-				actualNode.data.isExpanded = !actualNode.data.isExpanded;
+			if (type === 'source' && (actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
+				actualNode.inEdges && actualNode.inEdges.length > 0) {
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges[0], "sourceID");
+				this.ToggleNodeVisibility(actualNode, true, !toggle, true);
 				this.RefreshLayout();
 				return;
 			}
@@ -224,6 +218,7 @@ export class DiagramSelectionHelper {
 	SetElementVisibility(id: string, visibility: boolean) {
 		let node = this.diagramIns.nodes.find((n: any) => n.id === id);
 		if (node) {
+			node.data.visible = visibility;
 			node.visible = visibility;
 		}
 		let gpId = id + '_groupElement';
@@ -252,10 +247,12 @@ export class DiagramSelectionHelper {
 			skipEdges = true;
 		}
 		if (!skipEdges) {
-			let edgePropName = isParent ? 'inEdges' : 'outEdges';
-			let edges = node[edgePropName];
-			for (let i = 0; edges && i < edges.length; i++) {
-				this.ToggleEdges(edges[i], toggleVisibility, isParent);
+			if (!toggleVisibility || isStartNode) {
+				let edgePropName = isParent ? 'inEdges' : 'outEdges';
+				let edges = node[edgePropName];
+				for (let i = 0; edges && i < edges.length; i++) {
+					this.ToggleEdges(edges[i], toggleVisibility, isParent);
+				}
 			}
 		}
 		if (!isStartNode) {
