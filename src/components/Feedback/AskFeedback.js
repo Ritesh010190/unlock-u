@@ -127,7 +127,7 @@ export default function AskFeedback(props) {
 		if (type === 'teamsOkrCardGiveFeedBack') {
 			setFormData({
 				...formData,
-				message: t('askFeedBackTeams'),
+				message: t('giveFeedBackTeams'),
 			});
 		}
 	}, [type]);
