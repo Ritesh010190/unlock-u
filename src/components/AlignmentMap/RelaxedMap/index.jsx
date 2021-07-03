@@ -313,7 +313,8 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'HierarchicalTree',
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
 							}}
@@ -411,7 +412,7 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 		}
 
-		//diagramInstance.dataBind();
+		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}
 }
