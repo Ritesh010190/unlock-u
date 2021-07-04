@@ -76,15 +76,15 @@ export default class RelaxedMap extends SampleBase {
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
-			diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
-			diagramContainer.removeEventListener("click", this.handleDiagramAreaMouseClick);
+			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
 		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
 			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
-			diagramContainer.addEventListener("click", this.handleDiagramAreaMouseClick);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
@@ -351,13 +351,13 @@ function nodeDefaults(obj, diagram) {
 			color: 'white',
 		};
 		obj.shape = {
-			cornerRadius: 10
+			cornerRadius: 6,
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
 			obj.id = 'sta_' + obj.data.objectiveUniqueId;
 		}
-		obj.width = 520;
+		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}

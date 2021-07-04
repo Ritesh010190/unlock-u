@@ -1,5 +1,5 @@
 export class DiagramHelperUtil {
-	constructor() { }
+	constructor() {}
 	static nodeSelectedStyle = {
 		strokeColor: 'rgba(57,158,247,255)',
 		fill: 'white',
@@ -31,12 +31,12 @@ export class DiagramHelperUtil {
 		},
 	};
 	static distInfoNodeDefaultStyle = {
-		color: '#C8C8C8'
-	}
+		color: '#C8C8C8',
+	};
 	static distInfoLineDefaultStyle = {
-		strokeColor: '#C8C8C8',
-		strokeWidth: 2
-	}
+		strokeColor: 'rgba(161, 171, 185, 0.5)',
+		strokeWidth: 1,
+	};
 	static connectorDefaultStyle = {
 		strokeColor: '#C8C8C8',
 		strokeWidth: 1,
