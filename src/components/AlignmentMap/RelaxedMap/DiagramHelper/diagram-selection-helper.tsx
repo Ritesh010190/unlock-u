@@ -13,6 +13,7 @@ let connectorDefaultStyle = DiagramHelperUtil.connectorDefaultStyle;
 let connectorSelectedStyle = DiagramHelperUtil.connectorSelectedStyle;
 
 let krResIdPrefix = 'krResItem';
+let staIdPrefix = 'sta';
 export class DiagramSelectionHelper {
 	//#region Node Selection
 	diagramIns: any;
@@ -132,9 +133,9 @@ export class DiagramSelectionHelper {
 				this.OnOkrIconClick(actualObject, 'source');
 			} else {
 				let krItemNode = this.GetKrResultItem(actualObject);
-				if (krItemNode && krItemNode.data && krItemNode.data.krItemId) {
+				if (krItemNode && krItemNode.data) {
 					let rootKrNode = this.GetRootKrNode(krItemNode);
-					if (rootKrNode && rootKrNode.data && rootKrNode.data.krItemId) {
+					if (rootKrNode && rootKrNode.data) {
 						this.SelectKrResult(rootKrNode);
 						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
 					}
@@ -143,16 +144,22 @@ export class DiagramSelectionHelper {
 		}
 	}
 	GetKrResultItem(actualObject: any) {
-		if (actualObject && actualObject.id.indexOf(krResIdPrefix + '_') >= 0) {
+		if (actualObject && (actualObject.id.indexOf(krResIdPrefix + '_') >= 0
+			|| actualObject.id.indexOf(staIdPrefix + '_') >= 0)) {
 			return actualObject;
 		}
 		return null;
 	}
 	GetKrData(krItemNode: any) {
 		let okrData = krItemNode.data;
-		let krItemId = krItemNode.data.krItemId;
-		if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
+		if (okrData.objectiveType === 2) {
+			return okrData;
+		}
+		else {
+			let krItemId = krItemNode.data.krItemId;
+			if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+				return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
+			}
 		}
 		return null;
 	}
@@ -289,14 +296,20 @@ export class DiagramSelectionHelper {
 		let isParentKrFound = true;
 		while (isParentKrFound) {
 			let krData = this.GetKrData(parentNode);
-			let parentKrNode = this.GetNode(krResIdPrefix + '_' + krData[this.bindProps.krParent]);
+			let parentKrNode;
+			if (krData.objectiveType === 2) {
+				parentKrNode = this.GetKrNodeById(krData[this.bindProps.staKrParent]);
+			}
+			else {
+				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
+			}
 			if (parentKrNode && parentKrNode.data && parentKrNode.visible && parentKrNode.data.krItemId) {
 				parentNode = parentKrNode;
 			} else {
 				isParentKrFound = false;
 			}
+			return parentNode;
 		}
-		return parentNode;
 	}
 	IsNullOrUndefined(obj: any) {
 		return obj == null || obj === undefined;
@@ -328,7 +341,7 @@ export class DiagramSelectionHelper {
 		return link;
 	}
 	CanHighlight(krNode: any) {
-		if (krNode.data && krNode.data.diagramParentNodeId) {
+		if (krNode && krNode.data && krNode.data.diagramParentNodeId) {
 			let parentNodeId = krNode.data.diagramParentNodeId;
 			let parentNode = this.GetNode(parentNodeId);
 			return parentNode.data.visible;
@@ -342,26 +355,55 @@ export class DiagramSelectionHelper {
 		}
 		node[name] = value;
 	}
+	GetKrId(krData: any) {
+		if (krData.objectiveType === 2)
+			return krData[this.bindProps.okrId];
+		return krData[this.bindProps.krId];
+	}
+	GetKrNodeById(krId: string) {
+		krId = this.GetActualKrNodeId(krId);
+		if (krId)
+			return this.GetNode(krId);
+		return null;
+	}
+	GetActualKrNodeId(krId: string) {
+		if (krId) {
+			krId = krId.toString();
+			if (krId.indexOf(staIdPrefix + ':') >= 0) {
+				return staIdPrefix + '_' + krId.substring(4, krId.length) + '_okrItem';
+			}
+			return krResIdPrefix + '_' + krId;
+		}
+		return '';
+	}
+	GetActualKrElement(krId: string): any {
+		let elementId = '';
+		if (krId) {
+			krId = krId.toString();
+			if (krId.indexOf(staIdPrefix + ':') >= 0) {
+				let eleId = staIdPrefix + '_' + krId.substring(4, krId.length) + '_okrItem_content_html_element';
+				return document.querySelector("#" + eleId + " .orphan-card")!;
+			} else {
+				return document.getElementById(elementId = 'kr_' + krId)!;
+			}
+		}
+	}
 	CreateConnections(krNode: any) {
 		let krData = this.GetKrData(krNode);
-		let srcKrId = krData[this.bindProps.krId];
+		let srcKrId = this.GetKrId(krData);
 		let targetElementIds = krData.childOkrs;
-		let srcKrNode = this.GetNode(krResIdPrefix + '_' + srcKrId);
+		let srcKrNode = this.GetKrNodeById(srcKrId);
 		if (this.CanHighlight(srcKrNode)) {
 			let srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
 			for (let i = 0; i < targetElementIds.length; i++) {
-				let targetKrNode = this.GetNode(krResIdPrefix + '_' + targetElementIds[i]);
+				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					let targetKrData = this.GetKrData(targetKrNode);
 
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode);
 					}
-					// let isMyOkr = targetKrNode.data.okr && !this.IsNullOrUndefined(targetKrNode.data.okr.isMyOkr) &&
-					// 	targetKrNode.data.okr.isMyOkr;
-					// if (!this.reachedMyOkr && isMyOkr) {
-					// 	this.reachedMyOkr = true;
-					// }
+
 					let targetHelperNode = this.GetOrCreateHelperNode(
 						krResIdPrefix + '_' + targetElementIds[i],
 						'target',
@@ -418,15 +460,11 @@ export class DiagramSelectionHelper {
 			],
 			visible: false,
 		};
-		let strokeWidth = 0;
-		//let topPt = this.getTopPt(parentNode);
-		// helperNode.offsetX = topPt.x + parentNode.width + 15;
-		// helperNode.offsetY = topPt.y - strokeWidth + krNode.margin.top + krNode.height / 2;
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
 		helperNode.offsetY = krNode.offsetY;
-		// if (!this.IsNullOrUndefined(krData.outValue)) {
-		// 	helperNode.annotations[0].content = krData.outValue.toString();
-		// }
+		if (krData.objectiveType && krData.objectiveType === 2) {
+			helperNode.offsetY! = helperNode.offsetY! - helperNode.height! / 2 + helperNode.height! / 4;
+		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
 		return helperNode;
@@ -480,16 +518,9 @@ export class DiagramSelectionHelper {
 		};
 		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / 2;
 		helperNode.offsetY = krNode.offsetY;
-		//let parentNodeId = krNode.data.diagramParentNodeId;
-		//let parentNode = this.GetNode(parentNodeId);
-		//let topPt = this.getTopPt(parentNode);
-		//let krspace = 0;
-		// helperNode.offsetX = topPt.x + krNode.margin.left - helperNode.width! / 2;
-		// helperNode.offsetY = topPt.y - krspace + krNode.margin.top + krNode.height / 2;
-		// if (!this.IsNullOrUndefined(krData.inValue)) {
-		// 	helperNode.annotations[0].content = krData.inValue.toString();;
-		// }
-		//}
+		if (krData.objectiveType && krData.objectiveType === 2) {
+			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
 		return helperNode;
@@ -508,8 +539,7 @@ export class DiagramSelectionHelper {
 		return helperNode;
 	}
 	RemoveAllSelection() {
-		// this.reachedMyOkr = false;
-		this.RemoveClass('.kr-item', 'selected');
+		this.RemoveClass(['.kr-item', '.orphan-card'], 'selected');
 		for (let i = 0; i < this.allKrHelperNodes.length; i++) {
 			this.diagramIns.remove(this.allKrHelperNodes[i]);
 			//this.GetNode(this.allKrHelperNodes[i].id).visible = false;
@@ -552,32 +582,35 @@ export class DiagramSelectionHelper {
 		let connModel = this.diagramIns.connectors.find((c: any) => c.id === connectorId);
 		return connModel;
 	}
-
 	SelectKrResult(krNode: any) {
 		if (krNode.visible) {
 			let krData = this.GetKrData(krNode);
-			this.AddClassToElement('kr_' + krData[this.bindProps.krId]);
+			this.AddClassToElement(krData[this.bindProps.krId], 'selected');
 			if (krData && krData.childOkrs) {
 				let ins = this;
 				krData.childOkrs.forEach((childId: string) => {
-					ins.AddClassToElement('kr_' + childId);
+					ins.AddClassToElement(childId, 'selected');
 				});
 				this.CreateConnections(krNode);
 			}
 		}
 	}
-	RemoveClass(selector: string, className: string) {
-		document.querySelectorAll(selector).forEach((element: any) => {
-			element.classList.remove(className);
-			element.style.border = '1px solid #cde4ef';
-			element.style['box-shadow'] = 'none';
-		});
+	RemoveClass(selectorList: string[], className: string) {
+		for (let i = 0; i < selectorList.length; i++) {
+			document.querySelectorAll(selectorList[i] + '.' + className).forEach((element: any) => {
+				element.classList.remove(className);
+				element.style.border = '1px solid #cde4ef';
+				element.style['box-shadow'] = 'none';
+			});
+		}
 	}
-	AddClassToElement(elementId: string) {
-		let element: any = document.getElementById(elementId);
-		//element.classList.add(className);
-		element.style.border = '2px solid ' + nodeSelectedStyle.strokeColor;
-		element.style['box-shadow'] = '0px 10px 30px rgba(41, 41, 41, 0.2)';
+	AddClassToElement(krId: string, className: string) {
+		let element = this.GetActualKrElement(krId);
+		if (element) {
+			element.classList.add(className);
+			element.style['border'] = '2px solid ' + nodeSelectedStyle.strokeColor;
+			element.style['box-shadow'] = '0px 10px 30px rgba(41, 41, 41, 0.2)';
+		}
 	}
 	//#endregion
 }

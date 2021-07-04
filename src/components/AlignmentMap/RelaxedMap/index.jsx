@@ -313,7 +313,8 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'HierarchicalTree',
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
 							}}
@@ -350,10 +351,13 @@ function nodeDefaults(obj, diagram) {
 			color: 'white',
 		};
 		obj.shape = {
-			cornerRadius: 6,
-			// type: 'HTML'
+			cornerRadius: 10
 		};
 		obj.width = 500;
+		if (obj.data.objectiveType === 2) {
+			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+		}
+		obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -411,7 +415,7 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 		}
 
-		//diagramInstance.dataBind();
+		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}
 }
