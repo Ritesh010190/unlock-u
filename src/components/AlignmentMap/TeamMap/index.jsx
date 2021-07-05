@@ -29,7 +29,6 @@ import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import okrJsonData from './DiagramHelper/okr_data';
-import TeamOkrCard from '../AlignmentListing/TeamOkrCard';
 
 let diagramInstance;
 let template;
@@ -44,7 +43,7 @@ export default class TeamMap extends SampleBase {
 		const { teamResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			mapData: okrJsonData, //teamResult,
+			mapData: teamResult,
 			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
@@ -96,18 +95,7 @@ export default class TeamMap extends SampleBase {
 	}
 	diagramTemplate = (node) => {
 		if (node.data) {
-			if (node.data.employeeId === 0) {
-				return (
-					<TeamOkrCard
-						{...this.props}
-						data={node}
-						currentUser={this.props.currentUser}
-						userDetail={this.props.userDetail}
-						t={this.props.t}
-					/>
-				);
-			}
-			if (node.data.objectiveType === 2 && node.data.employeeId !== 0) {
+			if (node.data.objectiveType === 2) {
 				return (
 					<StandaloneCard
 						{...this.props}
@@ -170,8 +158,7 @@ export default class TeamMap extends SampleBase {
 					/>
 				);
 			}
-			// if (node.data.objectiveType === 1 && node.data.employeeId !== 0) {
-			if (node.id.indexOf('okrItem') >= 0 && node.data.employeeId !== 0) {
+			if (node.id.indexOf('okrItem') >= 0) {
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -225,33 +212,34 @@ export default class TeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { teamsResult } = this.props;
+		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		// if (alignResult.length <= 0) {
-		// 	return (
-		// 		<Box className='welcome-content'>
-		// 			<Box textAlign='center'>
-		// 				<Typography>Loading...</Typography>
-		// 				{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-		// 				<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-		// 				<Typography>Start aligning to Organizational Objectives</Typography> */}
-		// 			</Box>
-		// 		</Box>
-		// 	);
-		// } else {
-		alignmentData = okrJsonData;
-		alignmentData =
-			alignmentData &&
-			alignmentData.length > 0 &&
-			alignmentData.map((item, i) => {
-				//item.index = i + 1;
-				if (item.parent.length === 0) {
-					item.parent = '';
-				}
-				return item;
-			});
-		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		// }
+		if (teamResult && teamResult.length <= 0) {
+			return (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography>Loading...</Typography>
+						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
+						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
+						<Typography>Start aligning to Organizational Objectives</Typography> */}
+					</Box>
+				</Box>
+			);
+		} else {
+			alignmentData = teamResult;
+			//alignmentData = okrJsonData;
+			alignmentData =
+				alignmentData &&
+				alignmentData.length > 0 &&
+				alignmentData.map((item, i) => {
+					//item.index = i + 1;
+					if (item.parent.length === 0) {
+						item.parent = '';
+					}
+					return item;
+				});
+			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+		}
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
@@ -323,7 +311,8 @@ export default class TeamMap extends SampleBase {
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'HierarchicalTree',
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
 							}}
@@ -361,9 +350,12 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.shape = {
 			cornerRadius: 6,
-			// type: 'HTML'
 		};
 		obj.width = 500;
+		if (obj.data.objectiveType === 2) {
+			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+		}
+		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -421,7 +413,7 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 		}
 
-		//diagramInstance.dataBind();
+		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}
 }

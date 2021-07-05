@@ -18,7 +18,7 @@ export class DiagramLayoutHelper {
 			n.offsetY = 0;
 		});
 		let myOkrData = diagramInstance.nodes.filter((j) => {
-			if (j.data && !j.excludeFromLayout && j.data.employeeId === 0) return true;
+			if (j.data && !j.excludeFromLayout && j.data.isMyOkr) return true;
 		});
 		myOkrData = myOkrData.sort(function (n1, n2) {
 			return n1.data.sIndex - n2.data.sIndex;
@@ -97,7 +97,7 @@ export class DiagramLayoutHelper {
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance) {
 		let myOkrData = diagramInstance.nodes.filter((j) => {
-			return j.data && !j.excludeFromLayout && j.data.employeeId === 0;
+			return j.data && !j.excludeFromLayout && j.data.isMyOkr;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;

@@ -41,67 +41,67 @@ export const LogoutIcon = () => (
 export const SwitchToAdmin = () => (
 	<svg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M7.40643 3.4825C7.40643 4.69073 6.82632 5.23833 5.625 5.23833C4.42367 5.23833 3.87723 4.69073 3.87723 3.4825C3.87723 2.27427 4.42367 1.75 5.625 1.75C6.82632 1.75 7.40643 2.27427 7.40643 3.4825Z'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M9.25 10.75L2 10.75C2 10.2319 2 10.189 2 9.74272C2 8.53381 2.97378 7.55417 4.175 7.55417L7.075 7.55417C8.27622 7.55417 9.25 8.53381 9.25 9.74272C9.25 10.189 9.25 10.2319 9.25 10.75Z'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M16.4064 10.7325C16.4064 11.9407 15.8263 12.4883 14.625 12.4883C13.4237 12.4883 12.8772 11.9407 12.8772 10.7325C12.8772 9.52427 13.4237 9 14.625 9C15.8263 9 16.4064 9.52427 16.4064 10.7325Z'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M18.25 18.0609L11 18.0609C11 17.5428 11 17.4999 11 16.9927C11 15.7838 11.9738 14.8042 13.175 14.8042L16.075 14.8042C17.2762 14.8042 18.25 15.7838 18.25 16.9927C18.25 17.4999 18.25 17.5428 18.25 18.0609Z'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
 			d='M11.125 2H15.5C16.0523 2 16.5 2.44772 16.5 3V6.625'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
 			d='M18.4666 4.73328L16.4833 6.71652L14.5001 4.73328'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
 			d='M7.5 18.1249L4.21646 18.1249C3.66418 18.1249 3.21646 17.6772 3.21646 17.1249L3.21646 13.5914'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 		<path
 			d='M1.25 15.4833L3.23325 13.5L5.21649 15.4833'
 			stroke='#626262'
-			stroke-width='1.6'
-			stroke-linecap='round'
+			strokeWidth='1.6'
+			strokeLinecap='round'
 			stroke-linejoin='round'
 		/>
 	</svg>

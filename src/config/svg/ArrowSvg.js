@@ -53,8 +53,8 @@ export const InfoArrow = () => (
 export const DownFilledArrow = () => (
 	<svg width='20' height='20' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M23.1153 9.52175C23.2986 9.84426 23.2946 10.2404 23.1047 10.559L15.8859 20.4262C15.7 20.7384 15.3634 20.9297 15 20.9297C14.6366 20.9297 14.3 20.7384 14.1141 20.4262L6.8953 10.559C6.70544 10.2404 6.70138 9.84426 6.88465 9.52175C7.06793 9.19923 7.4103 9 7.78125 9L22.2187 9C22.5897 9 22.9321 9.19923 23.1153 9.52175Z'
 			fill='#626262'
 		/>

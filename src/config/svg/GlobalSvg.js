@@ -75,44 +75,44 @@ export const AlertSavedIcon = () => (
 		<path
 			d='M7.34955 61.0209L5 71.5939L26.5 63M49.6414 46.9236C53.7531 50.4479 51.4035 53.3849 49.1699 54.0552L45.8363 55.3914M11.5 41.5C10.9444 46.1014 18.4994 58.4995 26.5 63M26.5 63L35.0022 59.7344L45.8363 55.3914M22.6216 21.0786C20.677 20.2434 16.6675 20.815 16.6675 24.8239C16.6675 29.8349 26.6683 48.376 45.8363 55.3914'
 			stroke='#626262'
-			stroke-width='6'
-			stroke-linecap='round'
+			strokeWidth='6'
+			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
 		<path
 			d='M32 6.5C34.0294 10.1548 35.5 14.5 30.5 25.5'
 			stroke='#626262'
-			stroke-width='6'
-			stroke-linecap='round'
+			strokeWidth='6'
+			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
 		<path
 			d='M44.4559 24.272L34.5 35M40 43.5L50.5 34L60.5 25.5'
 			stroke='#626262'
-			stroke-width='6'
-			stroke-linecap='round'
+			strokeWidth='6'
+			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
-		<rect x='44' y='11' width='2.34955' height='2.34955' rx='1.17477' stroke='#626262' stroke-width='6' />
+		<rect x='44' y='11' width='2.34955' height='2.34955' rx='1.17477' stroke='#626262' strokeWidth='6' />
 		<path
 			d='M59.7622 13L58.5874 10.6504'
 			stroke='#626262'
-			stroke-width='6'
-			stroke-linecap='round'
+			strokeWidth='6'
+			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
 		<path
 			d='M70.7023 19.9443L73.6472 18.4052'
 			stroke='#626262'
-			stroke-width='6'
-			stroke-linecap='round'
+			strokeWidth='6'
+			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
 		<path
 			d='M68.1423 32.5369L70.3578 36.9631'
 			stroke='#626262'
-			stroke-width='6'
-			stroke-linecap='round'
+			strokeWidth='6'
+			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
 	</svg>
@@ -271,8 +271,8 @@ export const RightArrowIcon = () => (
 export const BackArrow = () => (
 	<svg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M6.94537 3.65772C6.63295 3.3453 6.12642 3.3453 5.814 3.65772L1.814 7.65772C1.50158 7.97013 1.50158 8.47667 1.814 8.78909L5.814 12.7891C6.12642 13.1015 6.63295 13.1015 6.94537 12.7891C7.25779 12.4767 7.25779 11.9701 6.94537 11.6577L4.31106 9.0234H15.3797C15.8215 9.0234 16.1797 8.66523 16.1797 8.2234C16.1797 7.78157 15.8215 7.4234 15.3797 7.4234H4.31106L6.94537 4.78909C7.25779 4.47667 7.25779 3.97013 6.94537 3.65772Z'
 			fill='#626262'
 		/>
