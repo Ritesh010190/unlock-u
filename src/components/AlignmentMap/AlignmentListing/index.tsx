@@ -15,6 +15,7 @@ import { TeamTabs } from './TeamTabs';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import TeamMap from '../TeamMap';
 import CompactViewTeamMap from '../CompactViewTeamMap';
+import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -570,7 +571,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 1 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<Box className='relaxed-tab team-relaxed-tab'>
+							<Box className='relaxed-tab'>
 								<TeamMap
 									{...props}
 									userDetail={userDetail}
@@ -585,7 +586,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>
+							<Box className='relaxed-tab'>
 								<CompactViewTeamMap
 									{...props}
 									userDetail={userDetail}
@@ -600,8 +601,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								/>
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab team-ultraCompact-tab'>
-								<TeamMap
+							<Box className='relaxed-tab'>
+								<UltraCompactViewTeamMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
