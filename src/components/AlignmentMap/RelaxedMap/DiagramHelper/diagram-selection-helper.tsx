@@ -139,8 +139,10 @@ export class DiagramSelectionHelper {
 		}
 	}
 	GetKrResultItem(actualObject: any) {
-		if (actualObject && (actualObject.id.indexOf(krResIdPrefix + '_') >= 0
-			|| actualObject.id.indexOf(staIdPrefix + '_') >= 0)) {
+		if (
+			actualObject &&
+			(actualObject.id.indexOf(krResIdPrefix + '_') >= 0 || actualObject.id.indexOf(staIdPrefix + '_') >= 0)
+		) {
 			return actualObject;
 		}
 		return null;
@@ -149,8 +151,7 @@ export class DiagramSelectionHelper {
 		let okrData = krItemNode.data;
 		if (okrData.objectiveType === 2) {
 			return okrData;
-		}
-		else {
+		} else {
 			let krItemId = krItemNode.data.krItemId;
 			if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 				return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
@@ -302,8 +303,7 @@ export class DiagramSelectionHelper {
 			let parentKrNode;
 			if (krData.objectiveType === 2) {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.staKrParent]);
-			}
-			else {
+			} else {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
 			}
 			if (parentKrNode && parentKrNode.data && parentKrNode.visible && parentKrNode.data.krItemId) {
@@ -359,14 +359,12 @@ export class DiagramSelectionHelper {
 		node[name] = value;
 	}
 	GetKrId(krData: any) {
-		if (krData.objectiveType === 2)
-			return krData[this.bindProps.okrId];
+		if (krData.objectiveType === 2) return krData[this.bindProps.okrId];
 		return krData[this.bindProps.krId];
 	}
 	GetKrNodeById(krId: string) {
 		krId = this.GetActualKrNodeId(krId);
-		if (krId)
-			return this.GetNode(krId);
+		if (krId) return this.GetNode(krId);
 		return null;
 	}
 	GetActualKrNodeId(krId: string) {
@@ -385,9 +383,9 @@ export class DiagramSelectionHelper {
 			krId = krId.toString();
 			if (krId.indexOf(staIdPrefix + ':') >= 0) {
 				let eleId = staIdPrefix + '_' + krId.substring(4, krId.length) + '_okrItem_content_html_element';
-				return document.querySelector("#" + eleId + " .orphan-card")!;
+				return document.querySelector('#' + eleId + ' .orphan-card')!;
 			} else {
-				return document.getElementById(elementId = 'kr_' + krId)!;
+				return document.getElementById((elementId = 'kr_' + krId))!;
 			}
 		}
 	}

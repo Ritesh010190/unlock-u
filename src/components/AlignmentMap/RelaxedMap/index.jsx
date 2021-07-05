@@ -349,7 +349,7 @@ function nodeDefaults(obj, diagram) {
 			color: 'white',
 		};
 		obj.shape = {
-			cornerRadius: 10
+			cornerRadius: 10,
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
