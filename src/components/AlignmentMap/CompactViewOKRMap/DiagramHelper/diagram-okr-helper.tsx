@@ -272,14 +272,14 @@ export class DiagramOkrHelper {
 		let w = myOkrData[0].width;
 		let hS = 200;
 		let top = 50;
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, y - h / 2 - top, 100, 'MY OKRs');
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, y - h / 2 - top, 70, 'MY OKRs');
 		this.CreateOkrLabel(
 			diagramIns,
 			myOkrData[0],
 			'okrlabel_Parent_OKRs',
 			x - (w + hS),
 			y - h / 2 - top,
-			130,
+			98,
 			'PARENT OKRs'
 		);
 		this.CreateOkrLabel(
@@ -288,7 +288,7 @@ export class DiagramOkrHelper {
 			'okrlabel_Contributor_OKRs',
 			x + (w + hS),
 			y - h / 2 - top,
-			180,
+			130,
 			'MY CONTRIBUTORS'
 		);
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
@@ -297,7 +297,7 @@ export class DiagramOkrHelper {
 	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
 		for (let i = 0; i < myOkrList.length - 1; i++) {
 			let nextOkrsCount = myOkrList.length - (i + 1);
-			let text: string = nextOkrsCount + ' MORE OKR';
+			let text: string = nextOkrsCount + ' MORE OKRs';
 			text += nextOkrsCount > 1 ? 'S' : '';
 			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text);
 		}
