@@ -349,13 +349,13 @@ function nodeDefaults(obj, diagram) {
 			color: 'white',
 		};
 		obj.shape = {
-			cornerRadius: 10,
+			cornerRadius: 6,
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
 			obj.id = 'sta_' + obj.data.objectiveUniqueId;
 		}
-		obj.width = 520;
+		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}

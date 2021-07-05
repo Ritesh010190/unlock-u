@@ -34,8 +34,8 @@ export class DiagramHelperUtil {
 		color: '#C8C8C8',
 	};
 	static distInfoLineDefaultStyle = {
-		strokeColor: '#C8C8C8',
-		strokeWidth: 2,
+		strokeColor: 'rgba(161, 171, 185, 0.5)',
+		strokeWidth: 1,
 	};
 	static connectorDefaultStyle = {
 		strokeColor: '#C8C8C8',

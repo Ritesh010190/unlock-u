@@ -1444,7 +1444,7 @@
 			}
 		}
 	}
-    .orphan-card {
+	.orphan-card {
 		border-radius: 6px;
 	}
 	.MuiIconButton-root.connect-icon {
@@ -1473,6 +1473,8 @@
 		}
 	}
 }
-.hidden-kr-list {
-	display: none;
+tspan {
+	font-family: $fontFamily !important;
+	fill: $color9Light4 !important;
+	font-weight: 500 !important;
 }
