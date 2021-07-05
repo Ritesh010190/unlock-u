@@ -1468,12 +1468,20 @@
 		div,
 		svg,
 		g {
-			cursor: default;
+			//cursor: default;
 		}
 	}
-	tspan {
-		font-family: $fontFamily !important;
-		fill: $color9Light4 !important;
-		font-weight: 500 !important;
+	[id*='okrlabel_'],
+	[id*='topDistNode_'] {
+		tspan {
+			font-family: $fontFamily !important;
+			fill: $color9Light4 !important;
+			font-weight: 500 !important;
+		}
+	}
+	[id*='okrlabel_My_OKRs_EAiCE_groupElement'],
+	[id*='okrlabel_Contributor_OKRs_nUbuQ_groupElement'],
+	[id*='okrlabel_Parent_OKRs_nQkhJ_groupElement'] {
+		transform: translateX(3px);
 	}
 }
