@@ -637,6 +637,7 @@
 	"nudgePerson": "Nudge",
 	"actionAlreadyTaken": "Action already taken",
 	"deleteTeamMemberAlertMessage": "Are you sure you want to remove the Team from here?",
+	"resetTeamsOkrAlertMessage": "Your action will reset progress and assigned contributor(s) of the Objective. Are you sure you want to proceed?",
 	"assignBtn": "Assign",
 	"trackingProgress": "Your key result will not display a metric for tracking progress.",
 	"noTeamFound": "No teams found!",
@@ -652,5 +653,6 @@
 	"notAlignedToTeam": "No Team OKR(s) aligned with this team",
 	"searchTeamMember":"Search Team Member",
 	"teamsObjectiveMsg": "It would be really appreciated if you could share your constructive feedback on this Teams {{objectiveType}}. Thank you in advance!",
-	"alignedAsContributor": "Aligned as Contributor"
+	"alignedAsContributor": "Aligned as Contributor",
+	"changeOwnerMessage": "Your action will delete the new owner and owner's progress as contibutor. Do You wish to continue?"
 }
