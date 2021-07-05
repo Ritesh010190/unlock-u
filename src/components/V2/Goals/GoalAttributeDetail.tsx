@@ -206,7 +206,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (isReset === false && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
 			setIsReset(true);
-			setModalProps({ open: true, message:t('resetTeamsOkrAlertMessage'), data: item, type: '' });
+			setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
 		} else {
 			assignmentSetter(item);
 		}
@@ -339,23 +339,30 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const linkSelectedOwner = (selectedLink: any) => {
-		if(goalsAttribute.owner && goalsAttribute.owner != selectedLink.employeeId) {
+		if (goalsAttribute.owner && goalsAttribute.owner != selectedLink.employeeId) {
 			let contributorData: any[] = [];
-			let goalDetailsData = goalsAttribute.myGoalsDetails ? goalsAttribute.myGoalsDetails : objectiveDetail.myGoalsDetails; 
-			goalDetailsData?.forEach((kr:any) => {
-				kr?.contributors.forEach((contributor:any) => {
-					if(contributor.employeeId == selectedLink.employeeId){
+			let goalDetailsData = goalsAttribute.myGoalsDetails
+				? goalsAttribute.myGoalsDetails
+				: objectiveDetail.myGoalsDetails;
+			goalDetailsData?.forEach((kr: any) => {
+				kr?.contributors.forEach((contributor: any) => {
+					if (contributor.employeeId == selectedLink.employeeId) {
 						contributorData.push(contributor);
 					}
 				});
 			});
-			if(contributorData.length>0) {
-				setModalProps({ open: true,message:t('changeOwnerMessage'), data: {contributorData:contributorData,selectedLink:selectedLink} , type: 'contibutor' });
+			if (contributorData.length > 0) {
+				setModalProps({
+					open: true,
+					message: t('changeOwnerMessage'),
+					data: { contributorData: contributorData, selectedLink: selectedLink },
+					type: 'contibutor',
+				});
 			} else {
-				setOwnerInGoalAttribute(selectedLink)
+				setOwnerInGoalAttribute(selectedLink);
 			}
 		} else {
-			setOwnerInGoalAttribute(selectedLink)
+			setOwnerInGoalAttribute(selectedLink);
 		}
 	};
 
@@ -368,7 +375,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		goalAttributeData.ownerLastName = selectedLink.lastName;
 		goalAttributeData.ownerImagePath = selectedLink.imagePath;
 		goalAttributeData.ownerEmployeeCode = selectedLink.employeeCode;
-		goalAttributeData?.myGoalsDetails?.forEach((kr:any) => {
+		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
 			kr.owner = selectedLink.employeeId;
 			kr.ownerDesignation = selectedLink.designation;
 			kr.ownerEmailId = selectedLink.employeeId;
@@ -376,14 +383,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			kr.ownerLastName = selectedLink.lastName;
 			kr.ownerImagePath = selectedLink.imagePath;
 			kr.ownerEmployeeCode = selectedLink.employeeCode;
-			kr.contributors = kr.contributors && kr.contributors.length
-			? kr.contributors.filter((item: any) => item.employeeId !== selectedLink.employeeId)
-			: [];
-			
+			kr.contributors =
+				kr.contributors && kr.contributors.length
+					? kr.contributors.filter((item: any) => item.employeeId !== selectedLink.employeeId)
+					: [];
 		});
 		setGoalsAttribute(goalAttributeData);
 		setAddContributorOpen(false);
-	}
+	};
 
 	const onHandleLinkOwnerClick = async () => {
 		setshowTeamsUsersOnly(false);
@@ -443,7 +450,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setModalProps({ open: false, data: '', type: '' });
 		}
 	};
-	const deleteKrContributor = async (contributorDetails:any, selectedLink:any, goalId:any, employeeId:any) => {
+	const deleteKrContributor = async (contributorDetails: any, selectedLink: any, goalId: any, employeeId: any) => {
 		const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
 		const response = await deleteContributor(data);
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -451,7 +458,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
-			contributorDetails?.myGoalsDetails?.forEach((kr:any) => {
+			contributorDetails?.myGoalsDetails?.forEach((kr: any) => {
 				kr.owner = selectedLink.employeeId;
 				kr.ownerDesignation = selectedLink.designation;
 				kr.ownerEmailId = selectedLink.employeeId;
@@ -459,21 +466,23 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				kr.ownerLastName = selectedLink.lastName;
 				kr.ownerImagePath = selectedLink.imagePath;
 				kr.ownerEmployeeCode = selectedLink.employeeCode;
-				kr.contributors = kr.contributors && kr.contributors.length
-				? kr.contributors.filter((item: any) => (item.employeeId !== employeeId && item.goalId !== goalId))
-				: [];
+				kr.contributors =
+					kr.contributors && kr.contributors.length
+						? kr.contributors.filter((item: any) => item.employeeId !== employeeId && item.goalId !== goalId)
+						: [];
 			});
-			contributorDetails = {...contributorDetails,
+			contributorDetails = {
+				...contributorDetails,
 				owner: selectedLink.employeeId,
 				ownerDesignation: selectedLink.designation,
 				ownerEmailId: selectedLink.employeeId,
 				ownerFirstName: selectedLink.firstName,
 				ownerLastName: selectedLink.lastName,
 				ownerImagePath: selectedLink.imagePath,
-				ownerEmployeeCode: selectedLink.employeeCode
+				ownerEmployeeCode: selectedLink.employeeCode,
 			};
 			setGoalsAttribute(contributorDetails);
-		}  else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+		} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 			const errorMessages = Object.values(response?.data?.messageList);
 			if (errorMessages && errorMessages.length > 0) {
 				errorMessages.forEach((item: any) =>
@@ -484,18 +493,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				);
 			}
 		}
-	}
+	};
 	const resetObjectiveId = async () => {
-		if(modalProps.type === 'contibutor'){
+		if (modalProps.type === 'contibutor') {
 			let contributorDetails = goalsAttribute;
 			let selectedLink = modalProps.data.selectedLink;
 			let isNewParsingDone = false;
-			modalProps.data.contributorData.forEach((contributor:any) => {
+			modalProps.data.contributorData.forEach((contributor: any) => {
 				let { employeeId, goalId } = contributor;
 				if (!goalsAttribute.goalObjectiveId) {
-					if(!isNewParsingDone) {
+					if (!isNewParsingDone) {
 						isNewParsingDone = true;
-						contributorDetails?.myGoalsDetails?.forEach((kr:any) => {
+						contributorDetails?.myGoalsDetails?.forEach((kr: any) => {
 							kr.owner = selectedLink.employeeId;
 							kr.ownerDesignation = selectedLink.designation;
 							kr.ownerEmailId = selectedLink.employeeId;
@@ -503,18 +512,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							kr.ownerLastName = selectedLink.lastName;
 							kr.ownerImagePath = selectedLink.imagePath;
 							kr.ownerEmployeeCode = selectedLink.employeeCode;
-							kr.contributors = kr.contributors && kr.contributors.length
-							? kr.contributors.filter((item: any) => item.employeeId !== employeeId)
-							: [];
+							kr.contributors =
+								kr.contributors && kr.contributors.length
+									? kr.contributors.filter((item: any) => item.employeeId !== employeeId)
+									: [];
 						});
 						objectiveDetail.myGoalsDetails = contributorDetails?.myGoalsDetails;
 						setGoalsAttribute(contributorDetails);
 					}
-				} else{
+				} else {
 					deleteKrContributor(contributorDetails, selectedLink, goalId, employeeId);
 				}
 			});
-		}else{
+		} else {
 			if (modalProps.type !== 'private' && modalProps.type !== 'teams') {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
@@ -608,7 +618,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const handleIsPrivate = (event: any) => {
 		if (isReset === false && (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')) {
 			setIsReset(true);
-			setModalProps({ open: true, message:t('resetTeamsOkrAlertMessage'), data: event.target.checked, type: 'private' });
+			setModalProps({
+				open: true,
+				message: t('resetTeamsOkrAlertMessage'),
+				data: event.target.checked,
+				type: 'private',
+			});
 		} else {
 			setIsSaveDisabled(false);
 			if (event.target.checked) {
@@ -685,7 +700,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
 						if (isReset === false) {
 							setIsReset(true);
-							setModalProps({ open: true, message:t('resetTeamsOkrAlertMessage'), data: teams, type: 'teams' });
+							setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: teams, type: 'teams' });
 						} else {
 							setSelectedTeams(teams);
 						}
@@ -698,7 +713,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
 						if (isReset === false) {
 							setIsReset(true);
-							setModalProps({ open: true, message:t('resetTeamsOkrAlertMessage'), data: teams, type: 'teams' });
+							setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: teams, type: 'teams' });
 						} else {
 							setSelectedTeams(teams);
 						}

@@ -449,7 +449,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row kr-assign-type'>
 						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup className='kr-btn-group assignment-btns' disableElevation variant='contained' color='primary'>
+							<ButtonGroup
+								className='kr-btn-group assignment-btns'
+								disableElevation
+								variant='contained'
+								color='primary'
+							>
 								{krAssignmentTypes.map((item: any) => (
 									<OKRButton
 										key={`assignmentType-${item.assignmentTypeId}`}
