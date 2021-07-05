@@ -12,6 +12,7 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Avatar,
+	Tooltip
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
@@ -989,20 +990,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														{goalsAttribute.linkedObjective.dueCycle != '' && (
 															<span
 																className='objective-chip quarter-chip'
-																title={goalsAttribute.linkedObjective.dueCycle}
+																// title={goalsAttribute.linkedObjective.dueCycle}
 															>
 																{' '}
 																{goalsAttribute.linkedObjective.dueCycle}
 															</span>
 														)}
 														{goalsAttribute.linkedObjective.teamName != '' && (
-															<span
-																className='objective-chip performance-chip'
-																title={goalsAttribute.linkedObjective.teamName}
-															>
-																{' '}
-																{goalsAttribute.linkedObjective.teamName}
-															</span>
+															<Tooltip arrow title={goalsAttribute.linkedObjective.teamName}>
+																<span
+																	className='objective-chip performance-chip'
+																	// title={goalsAttribute.linkedObjective.teamName}
+																>
+																	{' '}
+																	{goalsAttribute.linkedObjective.teamName}
+																</span>
+															</Tooltip>
 														)}
 														{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
 													</Typography>

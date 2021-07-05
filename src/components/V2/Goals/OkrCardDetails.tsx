@@ -199,22 +199,24 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				<ProgressCard cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
 			</Box>
 
-			<OkrListingHead
-				sortGoalList={props.sortGoalList}
-				sortingColumn={props.sortingColumn}
-				sortOrder={props.sortOrder}
-				showArchiveList={false}
-				expandCollapseAll={(type: any) => {}}
-				isExpandAll={false}
-			/>
 			{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
-				<TeamsOkrList
-					{...props}
-					teamsOKR={teamsOKR}
-					teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
-					getMyTeamOKR={getMyTeamOKR}
-					fetchOkr={fetchOkr}
-				/>
+				<Fragment>
+					<OkrListingHead
+						sortGoalList={props.sortGoalList}
+						sortingColumn={props.sortingColumn}
+						sortOrder={props.sortOrder}
+						showArchiveList={false}
+						expandCollapseAll={(type: any) => {}}
+						isExpandAll={false}
+					/>
+					<TeamsOkrList
+						{...props}
+						teamsOKR={teamsOKR}
+						teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
+						getMyTeamOKR={getMyTeamOKR}
+						fetchOkr={fetchOkr}
+					/>
+				</Fragment>
 			) : (
 				<Box className='welcome-content' id='welcome-id'>
 					{showAddGoal ? (
