@@ -90,7 +90,7 @@ export class DiagramOkrHelper {
 	GetOkrHeight(node: any) {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
-			height += 2;
+			height += 1;
 		} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
@@ -286,7 +286,7 @@ export class DiagramOkrHelper {
 			x + (w + hS),
 			y - h / 2 - top,
 			180,
-			'CONTRIBUTER OkRs'
+			'MY CONTRIBUTORS'
 		);
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
 	}
