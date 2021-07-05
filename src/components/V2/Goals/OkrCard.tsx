@@ -95,7 +95,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(teamData);
 		}
 
-		if(props.listOkrResult){
+		if (props.listOkrResult) {
 			getMyTeamOKR(teamData);
 		}
 	}, [saveActionType, props.listOkrResult]);

@@ -12,7 +12,7 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Avatar,
-	Tooltip
+	Tooltip,
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
