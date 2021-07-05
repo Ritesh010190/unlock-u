@@ -71,7 +71,7 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 				}`}
 			>
 				<Box className='okr-tabpanel-card-top'>
-					{teamOkr?.isSourceExist === true && (
+					{/*{teamOkr?.isSourceExist === true && (
 						<IconButton className='connect-icon connect-icon-arrow connect-icon-first '>
 							<RightArrowIcon />
 						</IconButton>
@@ -80,7 +80,7 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 						<IconButton className='connect-icon connect-icon-arrow right-arrow'>
 							<RightArrowIcon />
 						</IconButton>
-					)}
+					)}*/}
 					<Box className='user-info-details'>
 						<Avatar
 							src={teamOkr?.teamLogo}

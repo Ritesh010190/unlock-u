@@ -47,7 +47,7 @@ export class DiagramLayoutHelper {
 		});
 		let startY = 0;
 		for (let i = 0; i < myOkrData.length; i++) {
-			startY = startY ? startY : myOkrData[i].offsetY;
+			startY = startY ? startY : -(myOkrData[i].height / 2) + 60;
 			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true);
 			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false);
 			let nodes = nodeList.sort(function (n1: any, n2: any) {

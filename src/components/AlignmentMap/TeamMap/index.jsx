@@ -1,39 +1,59 @@
-import React, { Fragment } from 'react';
+import * as React from 'react';
 import {
 	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
+	NodeConstraints,
 	Inject,
 	DiagramTools,
 	ComplexHierarchicalTree,
 	ChildArrangement,
 	LineDistribution,
 	ConnectionPointOrigin,
+	ConnectorConstraints,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, Typography } from '@material-ui/core';
+import { Box, IconButton, Typography } from '@material-ui/core';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import TeamOkrCard from '../AlignmentListing/TeamOkrCard';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
+import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
-import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
-import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
+import okrJsonData from './DiagramHelper/okr_data';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import AlignmentImage from '../../../images/alignment-bg.svg';
 
 let diagramInstance;
 let template;
+let diagramTimer;
+let diagramLayoutHelper;
+let diagramSelectionHelper;
+let diagramOkrHelper;
+let alignmentData = [];
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
+		const { teamResult } = this.props;
+		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			dHeight: '200px',
+			mapData: teamResult,
+			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
+		diagramLayoutHelper = new DiagramLayoutHelper();
+		diagramSelectionHelper = new DiagramSelectionHelper();
+		diagramOkrHelper = new DiagramOkrHelper();
 	}
+
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -48,149 +68,174 @@ export default class TeamMap extends SampleBase {
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
 				break;
+			case 'ToggleExpand':
+				expandAll();
+				break;
 			default:
 				break;
 		}
 	}
-
-	diagramTemplate = (data) => {
-		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
-		if (cardobject.length > 0) {
-			cardobject.forEach(function (value, index) {
-				value.style.zIndex = cardobject.length - index;
-			});
+	componentWillUnmount() {
+		let diagramContainer = document.getElementById('diagram-container');
+		if (diagramContainer) {
+			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
 		}
-
-		if (data && data.data.objectiveId !== 0) {
-			if (data.data && data.data.objectiveType === 2) {
+	}
+	componentDidMount() {
+		let diagramContainer = document.getElementById('diagram-container');
+		if (diagramContainer) {
+			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
+		}
+	}
+	handleDiagramAreaMouseClick(e) {
+		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+	}
+	handleDiagramAreaMouseMove(e) {
+		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
+	}
+	diagramTemplate = (node) => {
+		if (node.data) {
+			if (node.data.objectiveType === 2) {
 				return (
-					<Fragment>
-						{this.props.tabFilter === 'relaxed' ? (
-							<StandaloneCard
-								{...this.props}
-								data={data}
-								userDetail={this.props.userDetail}
-								handleDeleteOkr={this.props.handleDeleteOkr}
-								setOpenDrawer={this.props.setOpenDrawer}
-								setModalProps={this.props.setModalProps}
-								updateProgress={this.props.updateProgress}
-								showEditLoader={this.props.showEditLoader}
-							/>
-						) : this.props.tabFilter === 'compact' ? (
-							<CompactStandaloneCard
-								{...this.props}
-								data={data}
-								userDetail={this.props.userDetail}
-								handleDeleteOkr={this.props.handleDeleteOkr}
-								setOpenDrawer={this.props.setOpenDrawer}
-								setModalProps={this.props.setModalProps}
-								updateProgress={this.props.updateProgress}
-								showEditLoader={this.props.showEditLoader}
-							/>
-						) : this.props.tabFilter === 'ultracompact' ? (
-							<UltraCompactStandaloneCard
-								{...this.props}
-								data={data}
-								userDetail={this.props.userDetail}
-								handleDeleteOkr={this.props.handleDeleteOkr}
-								setOpenDrawer={this.props.setOpenDrawer}
-								setModalProps={this.props.setModalProps}
-								updateProgress={this.props.updateProgress}
-								showEditLoader={this.props.showEditLoader}
-							/>
-						) : (
-							<></>
-						)}
-					</Fragment>
+					<StandaloneCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+					/>
 				);
-			} else if (data.data && data.data.objectiveType === 1) {
+			}
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
-					<Fragment>
-						{this.props.tabFilter === 'relaxed' ? (
-							<ObjectiveCard
-								{...this.props}
-								data={data}
-								userDetail={this.props.userDetail}
-								handleDeleteOkr={this.props.handleDeleteOkr}
-								setModalProps={this.props.setModalProps}
-								updateProgress={this.props.updateProgress}
-								showEditLoader={this.props.showEditLoader}
-							/>
-						) : this.props.tabFilter === 'compact' ? (
-							<CompactObjectveCard
-								{...this.props}
-								data={data}
-								userDetail={this.props.userDetail}
-								handleDeleteOkr={this.props.handleDeleteOkr}
-								setModalProps={this.props.setModalProps}
-								updateProgress={this.props.updateProgress}
-								showEditLoader={this.props.showEditLoader}
-							/>
-						) : this.props.tabFilter === 'ultracompact' ? (
-							<UltraCompactObjectiveCard
-								{...this.props}
-								data={data}
-								userDetail={this.props.userDetail}
-								handleDeleteOkr={this.props.handleDeleteOkr}
-								setModalProps={this.props.setModalProps}
-								updateProgress={this.props.updateProgress}
-								showEditLoader={this.props.showEditLoader}
-							/>
-						) : (
-							<></>
-						)}
-					</Fragment>
+					<IconButton className='connect-icon connect-icon-first'>
+						<IndividualSmallIcon />
+					</IconButton>
+				);
+			}
+			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
+				return (
+					<IconButton className='connect-icon connect-icon-arrow'>
+						<RightArrowIcon />
+					</IconButton>
+				);
+			}
+			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+				return (
+					<KrResultItemCard
+						{...this.props}
+						data={node}
+						krItemId={node.data.krItemId}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						showAddGoalForm={this.props.showAddGoalForm}
+						showAddGoal={this.props.showAddGoal}
+						durationCycleDetail={this.props.durationCycleDetail}
+						currentCycleEndDate={this.props.currentCycleEndDate}
+						currentCycleId={this.props.currentCycleId}
+						year={this.props.year}
+						t={this.props.t}
+						fetchOkr={this.props.fetchOkr}
+						setGoalDetail={this.props.setGoalDetail}
+						setIsGoalCreated={this.props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+						setFormSubmit={this.props.setFormSubmit}
+						formSubmit={this.props.formSubmit}
+						isGoalCreated={this.props.isGoalCreated}
+						keyDetailObject={this.props.keyDetailObject}
+						goalDetailObject={this.props.goalDetailObject}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+			if (node.id.indexOf('okrItem') >= 0) {
+				return (
+					<ObjectiveCard
+						{...this.props}
+						data={node}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						showAddGoalForm={this.props.showAddGoalForm}
+						showAddGoal={this.props.showAddGoal}
+						durationCycleDetail={this.props.durationCycleDetail}
+						currentCycleEndDate={this.props.currentCycleEndDate}
+						currentCycleId={this.props.currentCycleId}
+						year={this.props.year}
+						t={this.props.t}
+						fetchOkr={this.props.fetchOkr}
+						setGoalDetail={this.props.setGoalDetail}
+						setIsGoalCreated={this.props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+						setFormSubmit={this.props.setFormSubmit}
+						formSubmit={this.props.formSubmit}
+						isGoalCreated={this.props.isGoalCreated}
+						keyDetailObject={this.props.keyDetailObject}
+						goalDetailObject={this.props.goalDetailObject}
+						isLocked={this.props.isLocked}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
+					/>
 				);
 			}
 		}
-		return (
-			<TeamOkrCard
-				{...this.props}
-				data={data}
-				currentUser={this.props.currentUser}
-				userDetail={this.props.userDetail}
-				t={this.props.t}
-			/>
-		);
+		return '';
 	};
-
-	rendereComplete() {
-		// diagramInstance.reset();
-		// diagramInstance.fitToPage();
-	}
-	RenameCard = (data) => {
-		alert(data.data.TextToShow);
-	};
-
-	handleMenuClick = (data, element) => {
-		alert(data.data.TextToShow + ' ' + element + 'd successfully');
-	};
-
-	projectActionList = (data) => {
-		let actions = [];
-		if (data.data.menuOptions) {
-			data.data.menuOptions.forEach((element) => {
-				actions.push({
-					key: element.toLowerCase().replace(/ /g, '_'),
-					text: element,
-					onClick: () => {
-						this.handleMenuClick(data, element);
-					},
-				});
-			});
+	setDiagramTimer() {
+		if (diagramTimer) {
+			clearTimeout(diagramTimer);
+			this.toggleDiagramLoading(true);
 		}
-		return actions;
-	};
-
-	increase() {
-		let height = '500px';
-		this.setState({ dHeight: height });
+		diagramTimer = setTimeout(() => {
+			this.toggleDiagramLoading(false);
+			onAfterDiagramCreated();
+		}, 10);
 	}
-
+	toggleDiagramLoading(isShow) {
+		let wText = document.querySelector('.control-section .welcome-content');
+		if (wText) {
+			wText.style.display = isShow ? '' : 'none';
+		}
+	}
 	render() {
-		const { teamResult } = this.props;
-		let alignmentData = [];
-		if (teamResult && teamResult.length <= 0) {
+		const { teamResult, teamStatus, t } = this.props;
+		console.log(teamResult, teamStatus);
+		this.setDiagramTimer();
+		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
+			return (
+				<>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='519'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+							<Typography>{t('teamNoDataMsg2')}</Typography>
+						</Box>
+					</Box>
+				</>
+			);
+		} else if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -199,20 +244,23 @@ export default class TeamMap extends SampleBase {
 				</Box>
 			);
 		} else {
+			alignmentData = teamResult;
+			//alignmentData = okrJsonData;
 			alignmentData =
-				teamResult &&
-				teamResult.length > 0 &&
-				teamResult.map((item, i) => {
+				alignmentData &&
+				alignmentData.length > 0 &&
+				alignmentData.map((item, i) => {
 					//item.index = i + 1;
 					if (item.parent.length === 0) {
 						item.parent = '';
 					}
 					return item;
 				});
+			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 		}
 
 		return (
-			<Box className='diagram-control-pane'>
+			<Box className='diagram-control-pane okr-view-relaxed'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>
@@ -239,13 +287,24 @@ export default class TeamMap extends SampleBase {
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
+									/*{
+										type: 'Button',
+										//tooltipText: 'Reset',
+										text: 'ToggleExpand',
+										//prefixIcon: 'e-diagram-icons e-diagram-reset',
+									},*/
 								]}
 							/>
 						</Box>
 					</Box>
 				</Box>
 				<Box className='control-section'>
-					<Box className='content-wrapper'>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>Loading...</Typography>
+						</Box>
+					</Box>
+					<Box id='diagram-container' className='content-wrapper'>
 						<DiagramComponent
 							id='diagram'
 							ref={(diagram) => (diagramInstance = diagram)}
@@ -254,6 +313,9 @@ export default class TeamMap extends SampleBase {
 							height={'calc(100vh - 222px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
+							scrollSettings={{
+								scrollLimit: 'infinity',
+							}}
 							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
@@ -261,157 +323,115 @@ export default class TeamMap extends SampleBase {
 								parentId: 'parent',
 								dataSource: new DataManager(alignmentData),
 								doBinding: (nodeModel, data, diagram) => {
-									nodeModel.nodeTemplate = template.bind(data);
-									nodeModel.template = template;
-									nodeModel.style = { boder: '1px solid #000000' };
-									nodeModel.shape = {
-										type: 'HTML',
-									};
+									//nodeModel.excludeFromLayout = true;
+									nodeDefaults(nodeModel, diagram);
 								},
+							}}
+							layout={{
+								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
+								horizontalSpacing: 200,
+								verticalSpacing: 130,
 							}}
 							//Disables all interactions except zoom/pan
 							tool={DiagramTools.ZoomPan}
-							//Configures automatic layout
-							layout={{
-								// connectionPointOrigin: ConnectionPointOrigin.DifferentPoint,
-								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								enableAnimation: true,
-								type: 'ComplexHierarchicalTree',
-								// type: 'HierarchicalTree',
-								orientation: 'LeftToRight',
-								// orientation: 'TopToBottom',
-								horizontalSpacing: 200,
-								verticalSpacing:
-									this.props.tabFilter === 'compact' ? 30 : this.props.tabFilter === 'ultracompact' ? 58 : 130,
-								arrangement: ChildArrangement.Linear,
-								// arrangement: ChildArrangement.NonLinear,
-								getLayoutInfo: (node, options) => {
-									/* tslint:disable:no-string-literal */
-									if (node.data['TextToShow'] === 'General Manager') {
-										options.assistants.push(options.children[0]);
-										options.children.splice(0, 1);
-									}
-									if (!options.hasSubTree) {
-										options.type = 'Right';
-									}
-								},
-							}}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
-								return nodeDefaults(obj, diagram, this.props.tabFilter);
+								obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-							//   created={() => {
-							//     //fits the diagram content within the viewport
-							//     diagramInstance.fitToPage();
-							//   }}
 						>
-							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
+							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
 					</Box>
 				</Box>
+				{/* <button onClick={() => expandAll()}>Expand All</button> */}
 			</Box>
 		);
 	}
 }
 
 //sets default value for Node.
-function nodeDefaults(obj, diagram, tabFilter) {
-	//obj.backgroundColor = obj.data.color;
-	obj.style = {
-		fill: 'none',
-		strokeColor: 'none',
-		color: 'white',
-		borderCorner: '30',
-	};
-	obj.expandIcon = {
-		height: 24,
-		width: 24,
-		shape: '',
-		fill: 'white',
-		fillOpacity: 0.1,
-		offset: {
-			x: tabFilter === 'compact' ? 0.26 : tabFilter === 'ultracompact' ? 0.5 : 0.16,
-			y: tabFilter === 'ultracompact' ? 1.012 : 1.01,
-		},
-		borderColor: '#39a3fa',
-	};
-	obj.expandIcon.verticalAlignment = 'Center';
-	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = {
-		x: tabFilter === 'compact' ? 0.26 : tabFilter === 'ultracompact' ? 0.5 : 0.16,
-		y: tabFilter === 'ultracompact' ? 1.012 : 1.01,
-	};
-	obj.collapseIcon.verticalAlignment = 'Center';
-	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.height = 24;
-	obj.collapseIcon.width = 24;
-	obj.collapseIcon.shape = '';
-	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-	obj.collapseIcon.fill = 'white';
-	obj.collapseIcon.borderColor = '#39a3fa';
-	//obj.width = 500;
-	obj.width = tabFilter === 'ultracompact' ? 404 : 500;
-	//obj.height = 180;
-	obj.height = tabFilter === 'compact' ? 110 : tabFilter === 'ultracompact' ? 41 : 180;
-	obj.offsetX = 800;
-	obj.offsetY = 100;
-	// if (obj.data && obj.data.objectiveType === 1) {
-	// 	obj.offsetY = obj.data.index * 120;
-	// } else {
-	// 	obj.offsetY = obj.data.index * 250;
-	// }
-	obj.pivot = { x: 1, y: 1 };
-	obj.click = () => {};
-	obj.isExpanded = true;
+function nodeDefaults(obj, diagram) {
+	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
+	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
+		//obj.visible = false;
+		obj.style = {
+			fill: 'none',
+			strokeColor: 'none',
+			strokeWidth: 1,
+			color: 'white',
+		};
+		obj.shape = {
+			cornerRadius: 6,
+		};
+		obj.width = 500;
+		if (obj.data.objectiveType === 2) {
+			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+		}
+		//obj.width = 520;
+		obj.height = diagramOkrHelper.GetOkrHeight(obj);
+		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
+	}
 	return obj;
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
-	connector.targetDecorator.shape = 'Arrow';
-	connector.type = 'Orthogonal'; // "Bezier";
-	// connector.type = "Bezier";
-	connector.cornerRadius = 100;
-	connector.targetDecorator.height = 10;
-	connector.targetDecorator.width = 10;
-	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
-	connector.targetDecorator.style = {
-		fill: '#5B708B',
-		strokeColor: '#5B708B',
-	};
-	let sourceNode = diagram.getObject(connector.sourceID);
-	let targetNode = diagram.getObject(connector.targetID);
-	if (sourceNode.data.objectiveUniqueId === '1596') {
-		// connector.sourcePortID = 'port1'; //sourceNode.ports[0].id;
-		// connector.targetPortID = 'port2'; //targetNode.ports[1].id;
-
-		connector.sourceDecorator = {
-			style: {
-				strokeColor: '#6f409f',
-				fill: '#6f409f',
-				strokeWidth: 20,
-			},
-			shape: 'Arrow',
+	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
+	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
+		connector.targetDecorator.shape = 'Arrow';
+		connector.type = 'Orthogonal'; // "Bezier";
+		// connector.type = "Bezier";
+		connector.visible = false;
+		connector.cornerRadius = 100;
+		connector.targetDecorator.height = 10;
+		connector.targetDecorator.width = 10;
+		connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
+		connector.targetDecorator.style = {
+			fill: '#5B708B',
+			strokeColor: '#5B708B',
 		};
-		connector.targetDecorator = {
-			style: {
-				strokeColor: '#6f409f',
-				fill: '#6f409f',
-				strokeWidth: 2,
-			},
-			shape: 'Flat',
-		};
-
-		// connector.sourcePortID = sourceNode.ports[1].id;
-		// connector.targetPortID = targetNode.ports[0].id;
-
-		connector.targetDecorator.height = 20;
-		connector.targetDecorator.width = 20;
-		connector.style = { strokeWidth: 8, strokeColor: '#8E44AD' };
+		return connector;
 	}
+}
+function expandAll(isOnLoad = false) {
+	//fits the diagram content within the viewport
+	// if (diagramInstance) {
+	diagramInstance.fitToPage();
+	if (diagramInstance) {
+		setTimeout(
+			() => {
+				for (let i = 0; i < diagramInstance.nodes.length; i++) {
+					diagramInstance.nodes[i].isExpanded = isOnLoad ? false : !diagramInstance.nodes[i].isExpanded;
+				}
+			},
+			isOnLoad ? 1000 : 100
+		);
+	}
+	// }
+}
+function onAfterDiagramCreated() {
+	if (diagramInstance && diagramInstance.nodes) {
+		diagramInstance.layout.type = null;
 
-	return connector;
+		diagramSelectionHelper.DoReverseConnection(diagramInstance);
+		diagramOkrHelper.CreateOkrNodes(diagramInstance);
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		//let nodes = diagramInstance.nodes;
+		for (let i = 0; i < nodes.length; i++) {
+			let n = nodes[i];
+			n.style.strokeColor = '#9CD3FF';
+			n.style.fill = 'white';
+		}
+
+		diagramInstance.dataBind();
+		console.log('Dynamic creation done');
+	}
 }

@@ -13,6 +13,8 @@ import { useSnackbar } from 'notistack';
 import { DirectReportsTabs } from './DirectReportsTabs';
 import { TeamTabs } from './TeamTabs';
 import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
+import TeamMap from '../TeamMap';
+import CompactViewTeamMap from '../CompactViewTeamMap';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -569,45 +571,48 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab team-relaxed-tab'>
-								<TeamTabs
+								<TeamMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
+									handleDeleteOkr={props.handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								></TeamTabs>
+									updateProgress={props.updateProgress}
+									showEditLoader={props.showEditLoader}
+									currentUser={props.currentUser}
+								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
 							<Box className='compact-tab'>
-								<TeamTabs
+								<CompactViewTeamMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
+									handleDeleteOkr={props.handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								></TeamTabs>
+									updateProgress={props.updateProgress}
+									showEditLoader={props.showEditLoader}
+									currentUser={props.currentUser}
+								/>
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
 							<Box className='ultraCompact-tab team-ultraCompact-tab'>
-								<TeamTabs
+								<TeamMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
+									handleDeleteOkr={props.handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								></TeamTabs>
+									updateProgress={props.updateProgress}
+									showEditLoader={props.showEditLoader}
+									currentUser={props.currentUser}
+								/>
 							</Box>
 						) : (
 							<></>

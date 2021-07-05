@@ -1,6 +1,12 @@
 import React, { Fragment } from 'react';
 import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
-import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
+import {
+	DragIndicator,
+	InfoIcon,
+	LinkIcon,
+	ContributorIcon,
+	AlignedAsContributor,
+} from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
@@ -100,7 +106,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								{currentUser && (
+								{currentUser && !okr.isContributor ? (
 									<Fragment>
 										<OKRButton
 											className='button-gray-border'
@@ -126,6 +132,17 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 																</Box>
 													</Box>*/}
 									</Fragment>
+								) : currentUser && okr.isContributor ? (
+									<Fragment>
+										<OKRButton
+											className='button-transparent-border'
+											icon={<AlignedAsContributor />}
+											title={t('alignedAsContributor')}
+											text={t('alignedAsContributor')}
+										/>
+									</Fragment>
+								) : (
+									''
 								)}
 								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
