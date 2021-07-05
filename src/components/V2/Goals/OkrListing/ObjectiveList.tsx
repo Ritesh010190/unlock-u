@@ -405,7 +405,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	color: getRandomColor(),
 																}}
 																label={kr.teamName}
-																title={kr.teamName}
+																// title={kr.teamName}
 															/>
 														</Box>
 													) : (
