@@ -184,6 +184,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...krContributorDetail,
 				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
 			});
+			setIsWithParentObjective(true);
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -448,7 +449,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row kr-assign-type'>
 						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+							<ButtonGroup className='kr-btn-group assignment-btns' disableElevation variant='contained' color='primary'>
 								{krAssignmentTypes.map((item: any) => (
 									<OKRButton
 										key={`assignmentType-${item.assignmentTypeId}`}

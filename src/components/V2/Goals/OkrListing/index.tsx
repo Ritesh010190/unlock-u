@@ -1218,6 +1218,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						...selectedContributorDetails,
 						...selectedUser,
 						goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+						goalTypeId: okrDetails?.goalTypeId,
 						krStatusId: Enums.ONE,
 						krStatusName: 'Pending',
 						assignmentTypeId: assignmentTypeId || Enums.TWO,

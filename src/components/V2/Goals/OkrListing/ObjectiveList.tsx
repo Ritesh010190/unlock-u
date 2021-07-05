@@ -166,6 +166,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						  })
 						: [];
 				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
+				if (
+					updatedDetails.linkedObjective &&
+					updatedDetails.linkedObjective.objectiveId &&
+					!updatedDetails.linkedObjectiveId
+				) {
+					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
+				}
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
@@ -173,6 +180,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			}
+			if (
+				okr.linkedObjective &&
+				okr.linkedObjective.objectiveId &&
+				!okr.linkedObjectiveId
+			) {
+				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
 			saveChanges(event, okr, saveType);
 			setNewKeyList([]);
