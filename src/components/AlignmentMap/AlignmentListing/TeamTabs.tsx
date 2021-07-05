@@ -3,25 +3,76 @@ import { Box, Typography } from '@material-ui/core';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import TeamMap from '../TeamMap';
+import CompactViewTeamMap from '../CompactViewTeamMap';
 
 export const TeamTabs: React.FC<any> = (props) => {
 	const { tabValue, userDetail, teamStatus, teamResult, tabFilter, t } = props;
 	return (
 		<Fragment>
-			{/* {teamStatus === 'success' && teamResult && teamResult.length > 0 ? ( */}
-			<TeamMap
-				{...props}
-				userDetail={userDetail}
-				tabValue={tabValue}
-				tabFilter={tabFilter}
-				handleDeleteOkr={props.handleDeleteOkr}
-				setOpenDrawer={props.setOpenDrawer}
-				setModalProps={props.setModalProps}
-				updateProgress={props.updateProgress}
-				showEditLoader={props.showEditLoader}
-				currentUser={props.currentUser}
-			/>
-			{/* ) : teamStatus === 'pending' ? (
+			{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
+				<>
+					{tabFilter === 'relaxed' ? (
+						<Box className='relaxed-tab team-relaxed-tab'>
+							<TeamMap
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={props.handleDeleteOkr}
+								setOpenDrawer={props.setOpenDrawer}
+								setModalProps={props.setModalProps}
+								updateProgress={props.updateProgress}
+								showEditLoader={props.showEditLoader}
+								currentUser={props.currentUser}
+							/>
+						</Box>
+					) : tabFilter === 'compact' ? (
+						<Box className='compact-tab'>
+							<CompactViewTeamMap
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={props.handleDeleteOkr}
+								setOpenDrawer={props.setOpenDrawer}
+								setModalProps={props.setModalProps}
+								updateProgress={props.updateProgress}
+								showEditLoader={props.showEditLoader}
+								currentUser={props.currentUser}
+							/>
+						</Box>
+					) : tabFilter === 'ultracompact' ? (
+						<Box className='ultraCompact-tab team-ultraCompact-tab'>
+							<TeamMap
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								handleDeleteOkr={props.handleDeleteOkr}
+								setOpenDrawer={props.setOpenDrawer}
+								setModalProps={props.setModalProps}
+								updateProgress={props.updateProgress}
+								showEditLoader={props.showEditLoader}
+								currentUser={props.currentUser}
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
+					<TeamMap
+						{...props}
+						userDetail={userDetail}
+						tabValue={tabValue}
+						tabFilter={tabFilter}
+						handleDeleteOkr={props.handleDeleteOkr}
+						setOpenDrawer={props.setOpenDrawer}
+						setModalProps={props.setModalProps}
+						updateProgress={props.updateProgress}
+						showEditLoader={props.showEditLoader}
+						currentUser={props.currentUser}
+					/>
+				</>
+			) : teamStatus === 'pending' ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
@@ -45,7 +96,7 @@ export const TeamTabs: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<></>
-			)} */}
+			)}
 		</Fragment>
 	);
 };

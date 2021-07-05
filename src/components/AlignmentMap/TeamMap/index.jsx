@@ -29,6 +29,8 @@ import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import okrJsonData from './DiagramHelper/okr_data';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import AlignmentImage from '../../../images/alignment-bg.svg';
 
 let diagramInstance;
 let template;
@@ -212,16 +214,32 @@ export default class TeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { teamResult } = this.props;
+		const { teamResult, teamStatus, t } = this.props;
+		console.log(teamResult, teamStatus);
 		this.setDiagramTimer();
-		if (teamResult && teamResult.length <= 0) {
+		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
+			return (
+				<>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='519'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+							<Typography>{t('teamNoDataMsg2')}</Typography>
+						</Box>
+					</Box>
+				</>
+			);
+		} else if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
