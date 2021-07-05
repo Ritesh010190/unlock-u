@@ -12,11 +12,12 @@ import {
 	List,
 	ListItem,
 	Menu,
+	Avatar,
 } from '@material-ui/core';
 import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
-import { formatDate, getCurrencyIcon, getMonthDate } from '../../config/utils';
+import { formatDate, getCurrencyIcon, getFullName, getMonthDate, getUserName } from '../../config/utils';
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 
@@ -38,6 +39,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
+	const [sourceContributor, setSourceContributor] = useState<any>();
 	const filterGoal =
 		goalList &&
 		clone(goalList).filter(
@@ -78,6 +80,17 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 			: setSelectedGoalData(null);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		const { contributors } = kr;
+		if (contributors) {
+			const sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			setSourceContributor(sourceData);
+		} else {
+			const { contributors } = okr;
+			const sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			setSourceContributor(sourceData);
+		}
+	}, [okr, kr]);
 
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -332,7 +345,31 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
-					<Box className='kr-field-row'>
+					{sourceContributor && sourceContributor?.krAssignerMessage && (
+						<Box className='message-trail'>
+							<Typography className='message-trail-label'>Message</Typography>
+							<List className='message-trail-first-label' component='ul'>
+								<ListItem className='first-label-row'>
+									<Box className='user-message-info'>
+										<Avatar alt='' src={sourceContributor?.imagePath} className='user-img'>
+											{getUserName(sourceContributor)}
+										</Avatar>
+										<Box className='user-info'>
+											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
+											<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
+											<Typography variant='body2'>{`Received on ${getMonthDate(
+												sourceContributor?.createdOnAssigner || new Date()
+											)}`}</Typography>
+										</Box>
+									</Box>
+									<Box className='user-message-description'>
+										<Typography>{sourceContributor?.krAssignerMessage}</Typography>
+									</Box>
+								</ListItem>
+							</List>
+						</Box>
+					)}
+					{/* <Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
 							value={orphanKRData?.krAssigneeMessage}
@@ -347,7 +384,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							InputProps={{ 'aria-label': 'Message', disableUnderline: true }}
 							fullWidth
 						/>
-					</Box>
+					</Box> */}
 					{KRType === 'Standalone' ? (
 						<Box className='kr-field-row add-objective-dropdown'>
 							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
