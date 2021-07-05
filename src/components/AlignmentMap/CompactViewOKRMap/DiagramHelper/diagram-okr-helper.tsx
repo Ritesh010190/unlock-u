@@ -297,7 +297,7 @@ export class DiagramOkrHelper {
 	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
 		for (let i = 0; i < myOkrList.length - 1; i++) {
 			let nextOkrsCount = myOkrList.length - (i + 1);
-			let text: string = nextOkrsCount + ' MORE OKRs';
+			let text: string = nextOkrsCount + ' MORE OKR';
 			text += nextOkrsCount > 1 ? 'S' : '';
 			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text);
 		}

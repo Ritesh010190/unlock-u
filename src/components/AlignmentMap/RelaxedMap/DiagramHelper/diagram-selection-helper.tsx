@@ -2,7 +2,7 @@ import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej
 import { DiagramHelperUtil } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
-	strokeColor: 'rgba(57,158,247,255)',
+	strokeColor: '#39A3FA',
 	fill: 'white',
 	strokeWidth: 3,
 };
@@ -462,7 +462,7 @@ export class DiagramSelectionHelper {
 			visible: false,
 		};
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - helperNode.height! / 2 + helperNode.height! / 4;
 		}
@@ -518,7 +518,7 @@ export class DiagramSelectionHelper {
 			],
 		};
 		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / 2;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
 		}

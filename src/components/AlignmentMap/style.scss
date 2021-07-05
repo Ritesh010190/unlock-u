@@ -1446,6 +1446,13 @@
 	}
 	.orphan-card {
 		border-radius: 6px;
+		background-color: #f1f3f4;
+		//border-radius: 6px;
+		border: 1px solid #cde4ef;
+		.objective-section {
+			border: 0px;
+			background: none;
+		}
 	}
 	.MuiIconButton-root.connect-icon {
 		top: auto !important;
@@ -1500,14 +1507,27 @@
 			font-size: 14px !important;
 		}
 	}
+
 	[id*='_srcNode_link_helper_groupElement'] {
-		[id*='__srcNode_link_helper_'] {
-			//transform: translateY(2px);
+		g[id*='_srcNode_link_helper_'] {
+			transform: translateY(1.5px);
+		}
+	}
+	[id*='_srcNode_link_helper_groupElement'] {
+		g[id*='_srcNode_link_helper_content_groupElement'] {
+			transform: none;
 		}
 	}
 	[id*='_targetNode_link_helper_groupElement'] {
-		[id*='_targetNode_link_helper_'] {
-			//transform: translateY(2px);
+		transform: none;
+		g[id*='_targetNode_link_helper_'] {
+			transform: translateY(1.5px);
+		}
+	}
+	g[id*='_targetNode_link_helper_groupElement'] {
+		transform: none;
+		g[id*='_targetNode_link_helper_content_groupElement'] {
+			transform: none;
 		}
 	}
 }
