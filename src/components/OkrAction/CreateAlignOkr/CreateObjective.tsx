@@ -721,7 +721,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		// delayedQuery({
 
 		// });
-		console.log(updatedDetail);
 		setAutoSave({
 			...obj,
 			goalObjectiveId: autoSaveData?.goalObjectiveId || 0,
