@@ -199,10 +199,8 @@ export default class RelaxedMap extends SampleBase {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
 			this.toggleDiagramLoading(true);
-			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log('onAfterDiagramCreated started');
 			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
 		}, 10);
@@ -221,9 +219,6 @@ export default class RelaxedMap extends SampleBase {
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
@@ -313,7 +308,8 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'HierarchicalTree',
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
 							}}
@@ -351,9 +347,12 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.shape = {
 			cornerRadius: 6,
-			// type: 'HTML'
 		};
 		obj.width = 500;
+		if (obj.data.objectiveType === 2) {
+			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+		}
+		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -411,7 +410,7 @@ function onAfterDiagramCreated() {
 			n.style.fill = 'white';
 		}
 
-		//diagramInstance.dataBind();
+		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}
 }

@@ -691,7 +691,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
+						{/* <CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} /> */}
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
