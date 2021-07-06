@@ -32,4 +32,3 @@ export const searchTeamEmpAPI = (searchStr, teamId, page, pageSize) => {
 		return searchTeamEmployeeAPI(searchStr, teamId, page, pageSize);
 	};
 };
-

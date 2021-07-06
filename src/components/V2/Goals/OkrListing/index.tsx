@@ -138,7 +138,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 	const [saveActionType, setSaveActionType] = useState<any>(null);
-    const [currentObjective, setCurrentObjective] = useState<any>({});
+	const [currentObjective, setCurrentObjective] = useState<any>({});
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -265,7 +265,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
 		setOpenCalender(true);
-	}; 
+	};
 
 	const handleDateChange = (date: any, _name: any) => {
 		setOpenCalender(false);
