@@ -281,7 +281,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	}, [goalDetail]); */
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
-		setShowKr(false);
+		// setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
 			setSnackbarProps({});
@@ -306,7 +306,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
-							setIsSaveDisabled(true);
+							// setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
 							// setOpenDrawer(false);
 							setOpenObjectAttribute(false);
@@ -353,8 +353,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				}
 			}
 		} else if (type === 'close') {
-			setShowKr(false);
-			setGoalDetail({});
+			// setShowKr(false);
+			// setGoalDetail({});
 			if (!isGoalAttributeUpdated()) {
 				setModalProps({
 					open: true,
@@ -365,8 +365,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				});
 			} else {
 				setGoalsAttribute({});
-				setOpenDrawer(false);
-				setOpenDrawer(false);
+				setOpenObjectAttribute(false);
 			}
 		}
 	};
