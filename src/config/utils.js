@@ -19,7 +19,11 @@ import {
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
 	let date = new Date(time);
-	return moment(date).fromNow().replace('a few', 'Few ').replace('a ', '1 ');
+	let now = moment.now();
+	if (moment(now).diff(date, 'seconds') < 40) {
+		return 'Few seconds ago';
+	}
+	return moment(date).add(44, 'seconds').fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };
 
 export const getMonthDate = (time) => {

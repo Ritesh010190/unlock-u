@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip } from '@material-ui/core';
 import {
 	DragIndicator,
 	DeleteIcon,
@@ -166,6 +166,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						  })
 						: [];
 				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
+				if (
+					updatedDetails.linkedObjective &&
+					updatedDetails.linkedObjective.objectiveId &&
+					!updatedDetails.linkedObjectiveId
+				) {
+					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
+				}
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
@@ -173,6 +180,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			}
+			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
+				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
 			saveChanges(event, okr, saveType);
 			setNewKeyList([]);
@@ -389,14 +399,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													/>
 													{kr.teamName && kr.teamName.length > 0 ? (
 														<Box className='teams-chips'>
-															<Chip
-																style={{
-																	backgroundColor: getRandomBackgroundColor(),
-																	color: getRandomColor(),
-																}}
-																label={kr.teamName}
-																title={kr.teamName}
-															/>
+															<Tooltip title={kr.teamName} arrow>
+																<Chip
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(),
+																		color: getRandomColor(),
+																	}}
+																	label={kr.teamName}
+																	// title={kr.teamName}
+																/>
+															</Tooltip>
 														</Box>
 													) : (
 														<></>

@@ -2974,6 +2974,7 @@ span.text-name {
 		width: 90%;
 		li {
 			cursor: pointer;
+			display:flex;
 			p {
 				font-weight: 500;
 			}
@@ -3106,5 +3107,11 @@ span.text-name {
 				}
 			}
 		}
+	}
+}
+
+.kr-btn-group {
+	&.assignment-btns .Mui-disabled .MuiButton-label{
+		opacity: 50%;
 	}
 }

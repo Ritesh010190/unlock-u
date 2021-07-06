@@ -138,6 +138,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 	const [saveActionType, setSaveActionType] = useState<any>(null);
+	const [currentObjective, setCurrentObjective] = useState<any>({});
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -940,6 +941,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 		setAddContributorOpen(true);
 		setBecomeAContributor(false);
+		setCurrentObjective(krDetails);
 	};
 
 	const getListing = () => {
@@ -1218,6 +1220,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						...selectedContributorDetails,
 						...selectedUser,
 						goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+						goalTypeId: okrDetails?.goalTypeId,
 						krStatusId: Enums.ONE,
 						krStatusName: 'Pending',
 						assignmentTypeId: assignmentTypeId || Enums.TWO,
@@ -1706,6 +1709,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					isCustomStyle={customStyle}
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
+					currentObjective={currentObjective}
 				/>
 			)}
 
