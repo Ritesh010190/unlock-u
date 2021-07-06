@@ -33,6 +33,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		loader,
 		goalDetail,
 	} = props;
+	const [isDetailsCalled, setIsDetailsCalled] = useState<boolean>(false);
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
 		type: '',
@@ -208,6 +209,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setGoalAttributeModalProps={setGoalAttributeModalProps}
 						updateGoalDueDate={updateGoalDueDate}
 						updateGoalStartDate={updateGoalStartDate}
+						setIsDetailsCalled={setIsDetailsCalled}
 						{...props}
 					/>
 				}

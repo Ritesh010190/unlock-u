@@ -1432,6 +1432,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										keyData={keyData}
 										completeOrgData={completeOrgData}
 										disabledNodes={disabledNodes}
+										deleteContributor={deleteContributorFromKR}
+										contributorDetails={contributorDetails}
 									></TeamsKr>
 
 									{addContributorOpen ? (

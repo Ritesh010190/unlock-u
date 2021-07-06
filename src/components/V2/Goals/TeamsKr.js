@@ -14,6 +14,7 @@ import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
+import AlertDialog from '../../Common/Dialog';
 
 //enableRipple(true);
 
@@ -33,6 +34,7 @@ export default class TeamsOkr extends Component {
 			crTeams: [],
 			metricId: '5',
 			disabledNodes: [],
+			modalProps:{ open: false, message: '', data: null }
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
@@ -93,6 +95,9 @@ export default class TeamsOkr extends Component {
 				this.treeObj.checkAll(prevS.selectedTeamIds);
 			}
 		}
+	}
+	setModalProps(val){
+		this.setState({modalProps: val})
 	}
 	nodeChecked = (data, isChecked) => {
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
@@ -375,11 +380,41 @@ export default class TeamsOkr extends Component {
 	};
 
 	onSaveContributorDetailClick = (event, krContributorDetail) => {
-		this.props.setDataUpdated(true);
-		this.handleClose();
-		this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
-		this.props.setIsSaveDisabled(false);
-		this.setState({ nextClicked: false, prevClicked: false });
+		let missingContributor = [];
+		let selectedT = [];
+		if(this.props.selectedValues.length>0) {
+			this.props.selectedValues.forEach(selectedVal => {
+				let exists = false;
+				this.state.crTeams.forEach(existingTeam => {
+					if(existingTeam.id === selectedVal) {
+						exists = true;
+						selectedT.push(existingTeam.id);
+					}
+				});
+				if(!exists) {
+					missingContributor.push(selectedVal);
+				}
+			});
+		}
+		if(missingContributor.length > 0){
+			this.setModalProps({ 
+				open: true, 
+				message: 'This action will delete the unchecked contributors and progess from contributor lists', 
+				data: {
+					missingContributor:missingContributor,
+					selectedT: selectedT,
+					event: event,
+					krContributorDetail: krContributorDetail
+				}
+			});
+		} else {
+			this.props.setSelectedValues(selectedT);
+			this.props.setDataUpdated(true);
+			this.handleClose();
+			this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
+			this.props.setIsSaveDisabled(false);
+			this.setState({ nextClicked: false, prevClicked: false });
+		}
 	};
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
@@ -433,7 +468,6 @@ export default class TeamsOkr extends Component {
 
 	handleNext = () => {
 		const selectedT = this.treeObj.getAllCheckedNodes();
-		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
 		let selectedIDs = nodes.map((field) => field.id);
 		this.setState({ nextClicked: true, crTeams: nodes, selectedTeamIds: selectedIDs });
@@ -441,6 +475,34 @@ export default class TeamsOkr extends Component {
 
 	handleBack = () => {
 		this.setState({ nextClicked: false, prevClicked: true });
+	};
+	deleteContributorFromKR = async (contributor) => {
+		await this.props.deleteContributor(contributor);
+	}
+	handleCloseModal = (e, action) => {
+		if (action === 1) {
+			this.setModalProps({ 
+				open: false
+			});
+			this.state.modalProps.data.missingContributor.forEach(contributor => {
+				let childId = contributor.split('_')[1];
+				let contributorIs = this.props.contributorDetails.filter(cont=>childId == cont.employeeId);
+				if(contributorIs.length > 0){
+					this.deleteContributorFromKR(contributorIs[0])
+				}
+			})
+			this.props.setSelectedValues(this.state.modalProps.data.selectedT);
+			this.props.setDataUpdated(true);
+			this.handleClose();
+			this.props.onSaveTeamContributorsDetailClick(this.state.modalProps.data.event, this.state.modalProps.data.krContributorDetail, this.state.crTeams);
+			this.props.setIsSaveDisabled(false);
+			this.setState({ nextClicked: false, prevClicked: false });
+		} else {
+			this.setModalProps({ 
+				open: false,
+				data: null
+			});
+		}
 	};
 
 	render() {
@@ -550,6 +612,14 @@ export default class TeamsOkr extends Component {
 												onSaveContributorDetailClick={this.onSaveContributorDetailClick}
 											></TeamContributorDetail>
 										</Box>
+										{this.state.modalProps && this.state.modalProps.open && (
+											<AlertDialog
+												module='organization'
+												message={this.state.modalProps.message}
+												handleCloseModal={this.handleCloseModal}
+												modalOpen={this.state.modalProps.open}
+											/>
+										)}
 									</Box>
 								</ClickAwayListener>
 							</Box>
