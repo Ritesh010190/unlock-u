@@ -271,7 +271,7 @@ export class DiagramOkrHelper {
 		let w = myOkrData[0].width;
 		let hS = 120;
 		let top = 50;
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, y - h / 2 - top, 88, 'Team OKRs');
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, y - h / 2 - top, 88, 'TEAM OKRs');
 		this.CreateOkrLabel(
 			diagramIns,
 			myOkrData[0],
