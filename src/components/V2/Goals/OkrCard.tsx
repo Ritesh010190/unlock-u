@@ -27,6 +27,8 @@ import AlertDialog from '../../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { useSnackbar } from 'notistack';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -593,6 +595,21 @@ export const OkrCard: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
+
+			{teamDetails && teamDetails.length < 1 &&
+				<Box textAlign='center'>
+					<AnimatedIcon
+						className=''
+						width='516'
+						type='image/svg+xml'
+						alt='WelcomeImage'
+						imagePath={WelcomeImage}
+					/>
+					<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+					<Typography>{t('myGoalNoDataMsg2')}</Typography>
+				</Box>
+			}
+
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}
