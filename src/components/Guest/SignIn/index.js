@@ -362,7 +362,7 @@ export default function Login(props) {
 							<div className='forget-pass'>
 								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
 							</div>
-							<Button type='button' onClick={hitAzureAD} className='btn1 login-btn'>
+							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}
 							</Button>
 							{!isAuthenticated ? (
