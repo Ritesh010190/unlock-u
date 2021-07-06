@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { globalSearchAPI, globalSearchAPIWithTeamAPI } from '../services/GlobalSearchService';
+import { globalSearchAPI, globalSearchAPIWithTeamAPI, searchTeamEmployeeAPI } from '../services/GlobalSearchService';
 
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -25,3 +25,11 @@ export const globalSearchAPIWithTeam = (searchStr, page, pageSize) => {
 		return globalSearchAPIWithTeamAPI(searchStr, page, pageSize);
 	};
 };
+
+export const searchTeamEmpAPI = (searchStr, teamId, page, pageSize) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return searchTeamEmployeeAPI(searchStr, teamId, page, pageSize);
+	};
+};
+
