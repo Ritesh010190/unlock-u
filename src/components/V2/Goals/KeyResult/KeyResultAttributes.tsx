@@ -509,19 +509,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							),
 							dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
 							startValue: keyAttribute.startValue
-											? keyAttribute.startValue
-											: isStartValueUpdated
-											? keyAttribute.startValue
-												? keyAttribute.startValue
-												: ''
-											: keyData.startValue || '',
+								? keyAttribute.startValue
+								: isStartValueUpdated
+								? keyAttribute.startValue
+									? keyAttribute.startValue
+									: ''
+								: keyData.startValue || '',
 							targetValue: keyAttribute.targetValue
-											? keyAttribute.targetValue
-											: isTargetValueUpdated
-											? keyAttribute.targetValue
-												? keyAttribute.targetValue
-												: ''
-											: keyData.targetValue || ''
+								? keyAttribute.targetValue
+								: isTargetValueUpdated
+								? keyAttribute.targetValue
+									? keyAttribute.targetValue
+									: ''
+								: keyData.targetValue || '',
 						});
 						setAddContributorAnchorEl(null);
 						setAddContributorOpen(false);
@@ -554,9 +554,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						});
 					}
 				} else {
-					setSelectedContributorDetails({ 
-						...selectedContributorDetails, 
-						...selectedUser, 
+					setSelectedContributorDetails({
+						...selectedContributorDetails,
+						...selectedUser,
 						isAddedNew: true,
 						startDate: getMinDate(
 							keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
@@ -564,19 +564,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						),
 						dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
 						startValue: keyAttribute.startValue
-										? keyAttribute.startValue
-										: isStartValueUpdated
-										? keyAttribute.startValue
-											? keyAttribute.startValue
-											: ''
-										: keyData.startValue || '',
+							? keyAttribute.startValue
+							: isStartValueUpdated
+							? keyAttribute.startValue
+								? keyAttribute.startValue
+								: ''
+							: keyData.startValue || '',
 						targetValue: keyAttribute.targetValue
-										? keyAttribute.targetValue
-										: isTargetValueUpdated
-										? keyAttribute.targetValue
-											? keyAttribute.targetValue
-											: ''
-										: keyData.targetValue || ''
+							? keyAttribute.targetValue
+							: isTargetValueUpdated
+							? keyAttribute.targetValue
+								? keyAttribute.targetValue
+								: ''
+							: keyData.targetValue || '',
 					});
 					setAddContributorAnchorEl(null);
 					setAddContributorOpen(false);

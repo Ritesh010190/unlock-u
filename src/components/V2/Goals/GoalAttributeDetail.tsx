@@ -616,7 +616,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	};
 	const handleIsPrivate = (event: any) => {
-		if (event.target.checked !== false && isReset === false && (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')) {
+		if (
+			event.target.checked !== false &&
+			isReset === false &&
+			(objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')
+		) {
 			setIsReset(true);
 			setModalProps({
 				open: true,

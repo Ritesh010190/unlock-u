@@ -144,7 +144,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
-		} else if (type === 2) { 
+		} else if (type === 2) {
 			setKRContributorDetail({
 				...contributorDefaultData,
 				...myObj,
@@ -170,12 +170,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 
-		if(type === 2){
-		    contributorDefaultData.assignmentTypeId === Enums.TWO
-		 	    ? setIsWithParentObjective(true)
-		 	    : setIsWithParentObjective(false);
+		if (type === 2) {
+			contributorDefaultData.assignmentTypeId === Enums.TWO
+				? setIsWithParentObjective(true)
+				: setIsWithParentObjective(false);
 		}
-		
+
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =
