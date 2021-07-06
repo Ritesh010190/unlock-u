@@ -395,10 +395,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box hidden>
 						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
 							<Box className='kr-field-row assigned-btn'>
-								<Box className='link-objective-label'>
-									<LinkingIcon />
-									{t('linkObjeativeTitle')}
-								</Box>
+								<Box className='link-objective-label'>{t('linkObjeativeTitle')}</Box>
 								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>
 							</Box>
 						</Box>
