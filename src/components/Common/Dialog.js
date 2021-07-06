@@ -14,6 +14,8 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('cancelBtn') : t('proceedBtn');
 		} else if (module === 'nudgeTeam') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
+		} else if (module === 'goalAttribute') {
+			return type === 1 ? t('cancelBtn') : t('acceptLabel');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}

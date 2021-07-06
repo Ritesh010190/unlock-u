@@ -503,6 +503,25 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							...selectedUser,
 							isAddedNew: true,
 							objectiveName: okr.objectiveName,
+							startDate: getMinDate(
+								keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+								goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+							),
+							dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
+							startValue: keyAttribute.startValue
+											? keyAttribute.startValue
+											: isStartValueUpdated
+											? keyAttribute.startValue
+												? keyAttribute.startValue
+												: ''
+											: keyData.startValue || '',
+							targetValue: keyAttribute.targetValue
+											? keyAttribute.targetValue
+											: isTargetValueUpdated
+											? keyAttribute.targetValue
+												? keyAttribute.targetValue
+												: ''
+											: keyData.targetValue || ''
 						});
 						setAddContributorAnchorEl(null);
 						setAddContributorOpen(false);
@@ -535,7 +554,30 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						});
 					}
 				} else {
-					setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+					setSelectedContributorDetails({ 
+						...selectedContributorDetails, 
+						...selectedUser, 
+						isAddedNew: true,
+						startDate: getMinDate(
+							keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+							goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+						),
+						dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
+						startValue: keyAttribute.startValue
+										? keyAttribute.startValue
+										: isStartValueUpdated
+										? keyAttribute.startValue
+											? keyAttribute.startValue
+											: ''
+										: keyData.startValue || '',
+						targetValue: keyAttribute.targetValue
+										? keyAttribute.targetValue
+										: isTargetValueUpdated
+										? keyAttribute.targetValue
+											? keyAttribute.targetValue
+											: ''
+										: keyData.targetValue || ''
+					});
 					setAddContributorAnchorEl(null);
 					setAddContributorOpen(false);
 					setHideDefaultButton(true);
