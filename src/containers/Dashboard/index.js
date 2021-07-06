@@ -48,7 +48,7 @@ import {
 import { fetchFeedback } from '../../action/feedback';
 import { Goals } from '../../components/V2/Goals';
 
-import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
+import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
 	getPreviousCycleDetails,
@@ -131,6 +131,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchFeedback,
 			searchEmployee,
 			globalSearchAPIWithTeam,
+			searchTeamEmpAPI,
 			giveFeedback,
 			askFeedback,
 			resetFeedback,
