@@ -34,8 +34,8 @@ export class DiagramHelperUtil {
 		color: '#C8C8C8',
 	};
 	static distInfoLineDefaultStyle = {
-		strokeColor: '#C8C8C8',
-		strokeWidth: 2,
+		strokeColor: 'rgba(161, 171, 185, 0.5)',
+		strokeWidth: 1,
 	};
 	static connectorDefaultStyle = {
 		strokeColor: '#C8C8C8',
@@ -46,6 +46,10 @@ export class DiagramHelperUtil {
 		strokeColor: 'rgba(57,158,247,255)',
 		strokeWidth: 2,
 		opacity: 1,
+	};
+	static distInfoLineGradientDefaultStyle = {
+		strokeColor: 'linear-gradient(90deg, rgba(161, 171, 185, 0) 0%, rgba(161, 171, 185, 0.5) 100%)',
+		strokeWidth: 1,
 	};
 	static isNullOrUndefined(val: any) {
 		return val === null || val === undefined;

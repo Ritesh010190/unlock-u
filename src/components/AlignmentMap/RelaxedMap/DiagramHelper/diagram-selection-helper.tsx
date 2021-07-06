@@ -2,7 +2,7 @@ import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej
 import { DiagramHelperUtil } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
-	strokeColor: 'rgba(57,158,247,255)',
+	strokeColor: '#39A3FA',
 	fill: 'white',
 	strokeWidth: 3,
 };
@@ -139,8 +139,10 @@ export class DiagramSelectionHelper {
 		}
 	}
 	GetKrResultItem(actualObject: any) {
-		if (actualObject && (actualObject.id.indexOf(krResIdPrefix + '_') >= 0
-			|| actualObject.id.indexOf(staIdPrefix + '_') >= 0)) {
+		if (
+			actualObject &&
+			(actualObject.id.indexOf(krResIdPrefix + '_') >= 0 || actualObject.id.indexOf(staIdPrefix + '_') >= 0)
+		) {
 			return actualObject;
 		}
 		return null;
@@ -149,8 +151,7 @@ export class DiagramSelectionHelper {
 		let okrData = krItemNode.data;
 		if (okrData.objectiveType === 2) {
 			return okrData;
-		}
-		else {
+		} else {
 			let krItemId = krItemNode.data.krItemId;
 			if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 				return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
@@ -302,8 +303,7 @@ export class DiagramSelectionHelper {
 			let parentKrNode;
 			if (krData.objectiveType === 2) {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.staKrParent]);
-			}
-			else {
+			} else {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
 			}
 			if (parentKrNode && parentKrNode.data && parentKrNode.visible && parentKrNode.data.krItemId) {
@@ -359,14 +359,12 @@ export class DiagramSelectionHelper {
 		node[name] = value;
 	}
 	GetKrId(krData: any) {
-		if (krData.objectiveType === 2)
-			return krData[this.bindProps.okrId];
+		if (krData.objectiveType === 2) return krData[this.bindProps.okrId];
 		return krData[this.bindProps.krId];
 	}
 	GetKrNodeById(krId: string) {
 		krId = this.GetActualKrNodeId(krId);
-		if (krId)
-			return this.GetNode(krId);
+		if (krId) return this.GetNode(krId);
 		return null;
 	}
 	GetActualKrNodeId(krId: string) {
@@ -385,9 +383,9 @@ export class DiagramSelectionHelper {
 			krId = krId.toString();
 			if (krId.indexOf(staIdPrefix + ':') >= 0) {
 				let eleId = staIdPrefix + '_' + krId.substring(4, krId.length) + '_okrItem_content_html_element';
-				return document.querySelector("#" + eleId + " .orphan-card")!;
+				return document.querySelector('#' + eleId + ' .orphan-card')!;
 			} else {
-				return document.getElementById(elementId = 'kr_' + krId)!;
+				return document.getElementById((elementId = 'kr_' + krId))!;
 			}
 		}
 	}
@@ -425,7 +423,7 @@ export class DiagramSelectionHelper {
 	CreateSourceHelperNode(nodeId: string, krNode: any, krData: any) {
 		let parentNodeId = krNode.data.diagramParentNodeId;
 		//let parentNode = this.GetNode(parentNodeId);
-		let krOutText: string = krData.outValue?.toString();
+		let krOutText: string = krData.inValue?.toString();
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -464,7 +462,7 @@ export class DiagramSelectionHelper {
 			visible: false,
 		};
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - helperNode.height! / 2 + helperNode.height! / 4;
 		}
@@ -476,7 +474,7 @@ export class DiagramSelectionHelper {
 		return { x: node.offsetX - node.pivot.x * node.width, y: node.offsetY - node.pivot.y * node.height };
 	}
 	CreateTargetHelperNode(nodeId: string, krNode: any, krData: any) {
-		let krInText: string = krData.inValue?.toString();
+		let krInText: string = krData.outValue?.toString();
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -520,7 +518,7 @@ export class DiagramSelectionHelper {
 			],
 		};
 		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / 2;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
 		}
