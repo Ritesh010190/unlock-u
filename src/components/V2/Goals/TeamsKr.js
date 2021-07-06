@@ -34,7 +34,7 @@ export default class TeamsOkr extends Component {
 			crTeams: [],
 			metricId: '5',
 			disabledNodes: [],
-			modalProps:{ open: false, message: '', data: null }
+			modalProps: { open: false, message: '', data: null },
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
@@ -96,8 +96,8 @@ export default class TeamsOkr extends Component {
 			}
 		}
 	}
-	setModalProps(val){
-		this.setState({modalProps: val})
+	setModalProps(val) {
+		this.setState({ modalProps: val });
 	}
 	nodeChecked = (data, isChecked) => {
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
@@ -382,30 +382,30 @@ export default class TeamsOkr extends Component {
 	onSaveContributorDetailClick = (event, krContributorDetail) => {
 		let missingContributor = [];
 		let selectedT = [];
-		if(this.props.selectedValues.length>0) {
-			this.props.selectedValues.forEach(selectedVal => {
+		if (this.props.selectedValues.length > 0) {
+			this.props.selectedValues.forEach((selectedVal) => {
 				let exists = false;
-				this.state.crTeams.forEach(existingTeam => {
-					if(existingTeam.id === selectedVal) {
+				this.state.crTeams.forEach((existingTeam) => {
+					if (existingTeam.id === selectedVal) {
 						exists = true;
 						selectedT.push(existingTeam.id);
 					}
 				});
-				if(!exists) {
+				if (!exists) {
 					missingContributor.push(selectedVal);
 				}
 			});
 		}
-		if(missingContributor.length > 0){
-			this.setModalProps({ 
-				open: true, 
-				message: 'This action will delete the unchecked contributors and progess from contributor lists', 
+		if (missingContributor.length > 0) {
+			this.setModalProps({
+				open: true,
+				message: 'This action will delete the unchecked contributors and progess from contributor lists',
 				data: {
-					missingContributor:missingContributor,
+					missingContributor: missingContributor,
 					selectedT: selectedT,
 					event: event,
-					krContributorDetail: krContributorDetail
-				}
+					krContributorDetail: krContributorDetail,
+				},
 			});
 		} else {
 			this.props.setSelectedValues(selectedT);
@@ -478,29 +478,33 @@ export default class TeamsOkr extends Component {
 	};
 	deleteContributorFromKR = async (contributor) => {
 		await this.props.deleteContributor(contributor);
-	}
+	};
 	handleCloseModal = (e, action) => {
 		if (action === 1) {
-			this.setModalProps({ 
-				open: false
+			this.setModalProps({
+				open: false,
 			});
-			this.state.modalProps.data.missingContributor.forEach(contributor => {
+			this.state.modalProps.data.missingContributor.forEach((contributor) => {
 				let childId = contributor.split('_')[1];
-				let contributorIs = this.props.contributorDetails.filter(cont=>childId == cont.employeeId);
-				if(contributorIs.length > 0){
-					this.deleteContributorFromKR(contributorIs[0])
+				let contributorIs = this.props.contributorDetails.filter((cont) => childId == cont.employeeId);
+				if (contributorIs.length > 0) {
+					this.deleteContributorFromKR(contributorIs[0]);
 				}
-			})
+			});
 			this.props.setSelectedValues(this.state.modalProps.data.selectedT);
 			this.props.setDataUpdated(true);
 			this.handleClose();
-			this.props.onSaveTeamContributorsDetailClick(this.state.modalProps.data.event, this.state.modalProps.data.krContributorDetail, this.state.crTeams);
+			this.props.onSaveTeamContributorsDetailClick(
+				this.state.modalProps.data.event,
+				this.state.modalProps.data.krContributorDetail,
+				this.state.crTeams
+			);
 			this.props.setIsSaveDisabled(false);
 			this.setState({ nextClicked: false, prevClicked: false });
 		} else {
-			this.setModalProps({ 
+			this.setModalProps({
 				open: false,
-				data: null
+				data: null,
 			});
 		}
 	};
