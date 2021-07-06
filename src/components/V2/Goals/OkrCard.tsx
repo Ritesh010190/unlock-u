@@ -596,19 +596,13 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 			)}
 
-			{teamDetails && teamDetails.length < 1 &&
+			{teamDetails && teamDetails.length < 1 && (
 				<Box textAlign='center'>
-					<AnimatedIcon
-						className=''
-						width='516'
-						type='image/svg+xml'
-						alt='WelcomeImage'
-						imagePath={WelcomeImage}
-					/>
+					<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 					<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
 					<Typography>{t('myGoalNoDataMsg2')}</Typography>
 				</Box>
-			}
+			)}
 
 			{modalProps.open && (
 				<AlertDialog
