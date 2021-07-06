@@ -544,8 +544,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<Box className='teams-chips'>
 									<Chip
 										style={{
-											backgroundColor: getRandomBackgroundColor(),
-											color: getRandomColor(),
+											backgroundColor: getRandomBackgroundColor(okr.backGroundColorCode),
+											color: getRandomColor(okr.colorCode),
 										}}
 										label={okr.teamName}
 										title={okr.teamName}
