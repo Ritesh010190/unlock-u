@@ -269,28 +269,44 @@ export class DiagramOkrHelper {
 		let w = myOkrData[0].width;
 		let hS = 200;
 		let top = 50;
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, (y - h / 2 - top), 100, 'MY OKRs');
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Parent_OKRs', x - (w + hS), (y - h / 2 - top), 130, 'PARENT OKRs');
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Contributor_OKRs', x + (w + hS), (y - h / 2 - top), 180, 'CONTRIBUTER OkRs');
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, y - h / 2 - top, 100, 'MY OKRs');
+		this.CreateOkrLabel(
+			diagramIns,
+			myOkrData[0],
+			'okrlabel_Parent_OKRs',
+			x - (w + hS),
+			y - h / 2 - top,
+			130,
+			'PARENT OKRs'
+		);
+		this.CreateOkrLabel(
+			diagramIns,
+			myOkrData[0],
+			'okrlabel_Contributor_OKRs',
+			x + (w + hS),
+			y - h / 2 - top,
+			180,
+			'CONTRIBUTER OkRs'
+		);
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
 	}
 
 	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
 		for (let i = 0; i < myOkrList.length - 1; i++) {
-			let nextOkrsCount = (myOkrList.length - (i + 1))
+			let nextOkrsCount = myOkrList.length - (i + 1);
 			let text: string = nextOkrsCount + ' MORE OKR';
 			text += nextOkrsCount > 1 ? 'S' : '';
-			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text)
+			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text);
 		}
 	}
 
 	CreateDistanceInfoNode(diagramIns: any, srcOkrNode: any, targetOkrNode: any, text: string) {
-		let topNodeId = "topDistNode_" + srcOkrNode.id;
-		let btmNodeId = "btmDistNode_" + srcOkrNode.id;
+		let topNodeId = 'topDistNode_' + srcOkrNode.id;
+		let btmNodeId = 'btmDistNode_' + srcOkrNode.id;
 		this.ClearIfExist(diagramIns, topNodeId, 'nodes');
 		this.ClearIfExist(diagramIns, btmNodeId, 'nodes');
 
-		if (((targetOkrNode.offsetY - targetOkrNode.height / 2) - (srcOkrNode.offsetY + srcOkrNode.height / 2)) >= 150) {
+		if (targetOkrNode.offsetY - targetOkrNode.height / 2 - (srcOkrNode.offsetY + srcOkrNode.height / 2) >= 150) {
 			let topInfoNode = {
 				id: topNodeId,
 				offsetX: srcOkrNode.offsetX,
@@ -299,16 +315,18 @@ export class DiagramOkrHelper {
 				height: 30,
 				style: {
 					fill: 'none',
-					strokeColor: 'none'
+					strokeColor: 'none',
 				},
-				annotations: [{
-					content: text,
-					// style: {
-					// 	color: this.distInfoNodeDefaultStyle.color
-					// }
-				}],
+				annotations: [
+					{
+						content: text,
+						// style: {
+						// 	color: this.distInfoNodeDefaultStyle.color
+						// }
+					},
+				],
 				excludeFromLayout: true,
-			}
+			};
 			let btmInfoNode = {
 				id: btmNodeId,
 				offsetX: srcOkrNode.offsetX,
@@ -317,10 +335,10 @@ export class DiagramOkrHelper {
 				height: 30,
 				style: {
 					fill: 'none',
-					strokeColor: 'none'
+					strokeColor: 'none',
 				},
 				excludeFromLayout: true,
-			}
+			};
 			let linkId = topNodeId + '_link_helper';
 			this.ClearIfExist(diagramIns, linkId, 'connectors');
 
@@ -333,22 +351,28 @@ export class DiagramOkrHelper {
 				style: {
 					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-				}
-			}
+				},
+			};
 
 			let bottomLineId = topNodeId + '_link_helper' + '_btm_line';
 			this.ClearIfExist(diagramIns, bottomLineId, 'connectors');
 			let bottomLine = {
 				id: bottomLineId,
-				sourcePoint: { x: topInfoNode.offsetX - topInfoNode.width / 2, y: topInfoNode.offsetY + topInfoNode.height / 2 },
-				targetPoint: { x: topInfoNode.offsetX + topInfoNode.width / 2, y: topInfoNode.offsetY + topInfoNode.height / 2 },
+				sourcePoint: {
+					x: topInfoNode.offsetX - topInfoNode.width / 2,
+					y: topInfoNode.offsetY + topInfoNode.height / 2,
+				},
+				targetPoint: {
+					x: topInfoNode.offsetX + topInfoNode.width / 2,
+					y: topInfoNode.offsetY + topInfoNode.height / 2,
+				},
 				sourceDecorator: { shape: 'None' },
 				targetDecorator: { shape: 'None' },
 				style: {
 					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-				}
-			}
+				},
+			};
 
 			diagramIns.add(bottomLine);
 			diagramIns.add(topInfoNode);
@@ -377,11 +401,13 @@ export class DiagramOkrHelper {
 			width: w,
 			style: {
 				strokeColor: 'none',
-				fill: 'none'
+				fill: 'none',
 			},
-			annotations: [{
-				content: label
-			}],
+			annotations: [
+				{
+					content: label,
+				},
+			],
 			excludeFromLayout: true,
 		};
 
@@ -391,7 +417,7 @@ export class DiagramOkrHelper {
 			id: leftLineId,
 			sourcePoint: {
 				x: node.offsetX - okrNode.width / 2 - 30,
-				y: node.offsetY
+				y: node.offsetY,
 			},
 			targetID: node.id,
 			sourceDecorator: { shape: 'None' },
@@ -399,8 +425,8 @@ export class DiagramOkrHelper {
 			style: {
 				strokeColor: this.distInfoLineDefaultStyle.strokeColor,
 				strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-			}
-		}
+			},
+		};
 
 		let rightLineId = node.id + '_link_helper' + '_right _line';
 		this.ClearIfExist(diagramIns, rightLineId, 'connectors');
@@ -409,15 +435,15 @@ export class DiagramOkrHelper {
 			sourceID: node.id,
 			targetPoint: {
 				x: node.offsetX + okrNode.width / 2 + 30,
-				y: node.offsetY
+				y: node.offsetY,
 			},
 			sourceDecorator: { shape: 'None' },
 			targetDecorator: { shape: 'None' },
 			style: {
 				strokeColor: this.distInfoLineDefaultStyle.strokeColor,
 				strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-			}
-		}
+			},
+		};
 
 		diagramIns.add(node);
 		diagramIns.add(leftLine);

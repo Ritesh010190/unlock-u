@@ -94,7 +94,11 @@ export const OkrCard: React.FC<any> = (props) => {
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
 		}
-	}, [saveActionType]);
+
+		if (props.listOkrResult) {
+			getMyTeamOKR(teamData);
+		}
+	}, [saveActionType, props.listOkrResult]);
 
 	const getSelectedTeam = (data: any) => {
 		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
@@ -126,6 +130,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		props.showLoader(true);
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 			.then((response: any) => {
+				props.showLoader(false);
 				if (
 					response?.data &&
 					response?.data?.status === Enums.STATUS_SUCCESS &&
@@ -163,6 +168,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			props.showLoader(true);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
+					props.showLoader(false);
 					updateTeamData();
 					const { data } = response;
 					setTeamsOKR(teamDetails);

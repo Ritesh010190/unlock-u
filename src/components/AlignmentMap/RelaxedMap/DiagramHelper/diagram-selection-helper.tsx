@@ -54,14 +54,11 @@ export class DiagramSelectionHelper {
 			if (suffixIndex >= 0) {
 				nodeId = nodeTemplateElement.id.substring(0, suffixIndex);
 			}
-		}
-		else if (element.id.indexOf('left-port') >= 0) {
-			nodeId = element.id.substring(0, element.id.indexOf('_')) + "_sourceIcon";
-		}
-		else if (element.id.indexOf('right-port') >= 0) {
-			nodeId = element.id.substring(0, element.id.indexOf('_')) + "_contributorIcon";
-		}
-		else {
+		} else if (element.id.indexOf('left-port') >= 0) {
+			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_sourceIcon';
+		} else if (element.id.indexOf('right-port') >= 0) {
+			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_contributorIcon';
+		} else {
 			nodeId = element.id.substring(0, element.id.indexOf('_'));
 		}
 		return nodeId;
@@ -76,12 +73,10 @@ export class DiagramSelectionHelper {
 				let gElement;
 				if (nodeId.indexOf('krResItem') >= 0) {
 					let childNode = diagramInstance.nodes.find((n: any) => n.id === nodeId);
-					if (childNode && childNode.data)
-						nodeId = childNode.data.diagramParentNodeId;
+					if (childNode && childNode.data) nodeId = childNode.data.diagramParentNodeId;
 				}
 				if (DiagramHelperUtil.isNullOrUndefined(nodeId)) {
-					if (nodeId.indexOf('_') >= 0)
-						nodeId = nodeId.substring(0, nodeId.indexOf('_'));
+					if (nodeId.indexOf('_') >= 0) nodeId = nodeId.substring(0, nodeId.indexOf('_'));
 				}
 				gElement = document.getElementById(nodeId + '_groupElement');
 				if (gElement) {
@@ -189,16 +184,24 @@ export class DiagramSelectionHelper {
 			var actualNode = this.diagramIns.nodes.find((n: any) => n.id === actualNodeId);
 
 			if (!actualNode || !actualNode.data) return;
-			if (type === 'contributor' && !actualNode.data.isParentOkr &&
-				actualNode.outEdges && actualNode.outEdges.length > 0) {
-				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges[0], "targetID");
+			if (
+				type === 'contributor' &&
+				!actualNode.data.isParentOkr &&
+				actualNode.outEdges &&
+				actualNode.outEdges.length > 0
+			) {
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges[0], 'targetID');
 				this.ToggleNodeVisibility(actualNode, true, !toggle, false);
 				this.RefreshLayout();
 				return;
 			}
-			if (type === 'source' && (actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
-				actualNode.inEdges && actualNode.inEdges.length > 0) {
-				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges[0], "sourceID");
+			if (
+				type === 'source' &&
+				(actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
+				actualNode.inEdges &&
+				actualNode.inEdges.length > 0
+			) {
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges[0], 'sourceID');
 				this.ToggleNodeVisibility(actualNode, true, !toggle, true);
 				this.RefreshLayout();
 				return;

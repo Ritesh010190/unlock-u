@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip } from '@material-ui/core';
 import {
 	DragIndicator,
 	DeleteIcon,
@@ -7,6 +7,7 @@ import {
 	AddIconSvg,
 	ContributorIcon,
 	LinkIcon,
+	AlignedAsContributor,
 } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -154,7 +155,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else {
-				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newKeyList] };
+				const newList =
+					newKeyList && newKeyList.length > 0
+						? newKeyList.map((element: any, index: number) => {
+								element.contributors.map((ele: any) => {
+									ele.krStatusId = Enums.KR_STATUS_PENDING;
+									return ele;
+								});
+								return element;
+						  })
+						: [];
+				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
+				if (
+					updatedDetails.linkedObjective &&
+					updatedDetails.linkedObjective.objectiveId &&
+					!updatedDetails.linkedObjectiveId
+				) {
+					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
+				}
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
@@ -162,6 +180,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			}
+			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
+				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
 			saveChanges(event, okr, saveType);
 			setNewKeyList([]);
@@ -378,19 +399,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													/>
 													{kr.teamName && kr.teamName.length > 0 ? (
 														<Box className='teams-chips'>
-															<Chip
-																style={{
-																	backgroundColor: getRandomBackgroundColor(),
-																	color: getRandomColor(),
-																}}
-																label={kr.teamName}
-																title={kr.teamName}
-															/>
+															<Tooltip title={kr.teamName} arrow>
+																<Chip
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(),
+																		color: getRandomColor(),
+																	}}
+																	label={kr.teamName}
+																	// title={kr.teamName}
+																/>
+															</Tooltip>
 														</Box>
 													) : (
 														<></>
 													)}
-													{(currentUser || kr.isCollaborator) && (
+													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
@@ -400,6 +423,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
+													) : kr.isContributor ? (
+														<Fragment>
+															<OKRButton
+																className='button-transparent-border'
+																icon={<AlignedAsContributor />}
+																title={t('alignedAsContributor')}
+																text={t('alignedAsContributor')}
+															/>
+														</Fragment>
+													) : (
+														''
 													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>

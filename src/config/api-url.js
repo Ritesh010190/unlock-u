@@ -113,6 +113,7 @@ export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResu
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 export const GLOBAL_SEARCH_WITH_TEAM = `${UserManagement}/User/GlobalSearch`;
+export const SEARCH_IN_TEAM = `${UserManagement}/User/SearchTeamEmployee`;
 
 /** Feedback */
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Provide`;
