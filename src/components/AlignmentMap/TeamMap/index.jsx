@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
@@ -215,7 +214,6 @@ export default class TeamMap extends SampleBase {
 	}
 	render() {
 		const { teamResult, teamStatus, t } = this.props;
-		console.log(teamResult, teamStatus);
 		this.setDiagramTimer();
 		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
 			return (

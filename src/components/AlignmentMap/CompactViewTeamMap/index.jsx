@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
@@ -31,6 +30,8 @@ import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 import okrJsonData from './DiagramHelper/okr_data';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import AlignmentImage from '../../../images/alignment-bg.svg';
 
 let diagramInstance;
 let template;
@@ -214,9 +215,27 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { teamResult } = this.props;
+		const { teamResult, teamStatus, t } = this.props;
 		this.setDiagramTimer();
-		if (teamResult && teamResult.length <= 0) {
+		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
+			return (
+				<>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='519'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+							<Typography>{t('teamNoDataMsg2')}</Typography>
+						</Box>
+					</Box>
+				</>
+			);
+		} else if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
