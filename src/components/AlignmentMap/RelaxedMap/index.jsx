@@ -63,8 +63,7 @@ export default class RelaxedMap extends SampleBase {
 				diagramInstance.zoomTo(zoomout);
 				break;
 			case 'Reset':
-				diagramInstance.reset();
-				diagramInstance.fitToPage();
+				resetDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -72,7 +71,7 @@ export default class RelaxedMap extends SampleBase {
 			default:
 				break;
 		}
-	}
+	}	
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
@@ -296,7 +295,7 @@ export default class RelaxedMap extends SampleBase {
 							//height={'1500px'}
 							height={'calc(100vh - 222px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
-							nodeTemplate={template}							
+							nodeTemplate={template}
 							//configures data source settings
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
@@ -397,7 +396,6 @@ function expandAll(isOnLoad = false) {
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout.type = null;
-
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
@@ -410,8 +408,15 @@ function onAfterDiagramCreated() {
 			n.style.strokeColor = '#9CD3FF';
 			n.style.fill = 'white';
 		}
-
 		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
+	}
+}
+function resetDiagram() {
+	if (diagramInstance) {
+		diagramInstance.reset();
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
 }
