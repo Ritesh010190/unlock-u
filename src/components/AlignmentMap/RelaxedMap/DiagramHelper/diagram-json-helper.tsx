@@ -4,12 +4,13 @@ export class DiagramJsonHelper {
 		okrParent: 'parent',
 		krId: 'krUniqueId',
 		krParent: 'parentId',
+		staKrParent: 'krParentId'
 	};
 	static diagramIns: any;
 	static jsonData: any;
 	static allKrNodes = [];
 	static allKrLink = [];
-	constructor() {}
+	constructor() { }
 	static SetDiagramIns(diagramIns: any) {
 		this.diagramIns = diagramIns;
 	}
@@ -23,7 +24,17 @@ export class DiagramJsonHelper {
 			data['visible'] = false;
 			data['isExpanded'] = false;
 			data['jsonNode'] = true;
-			if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
+			if (data.objectiveType === 2) {
+				let parentKrData = this.GetKrDataById(data[this.bindProps.staKrParent].toString());
+				if (parentKrData) {
+					if (!parentKrData.childOkrs) {
+						parentKrData.childOkrs = [];
+					}
+					if (!parentKrData.childOkrs.find((c: string) => c === "sta:" + data[this.bindProps.okrId]))
+						parentKrData.childOkrs.push("sta:" + data[this.bindProps.okrId]);
+				}
+			}
+			else if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
 					let result = data.okrViewKeyResults[j];
 					if (result[this.bindProps.krParent]) {
@@ -48,16 +59,18 @@ export class DiagramJsonHelper {
 				d['sIndex'] = index;
 				d['isExpanded'] = false;
 				d['visible'] = true;
-				ins.UpdatMyOkrParents(d);
+				ins.UpdatMyOkrParents(d, ins.jsonData);
 			});
 		}
 	}
-	static UpdatMyOkrParents(myOkrJson: any) {
+	static UpdatMyOkrParents(myOkrJson: any, jsonList: any) {
 		if (myOkrJson) {
 			for (let i = 0; i < myOkrJson.parent.length; i++) {
-				let parentJson = this.jsonData.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
-				parentJson['isParentOkr'] = true;
-				this.UpdatMyOkrParents(parentJson);
+				let parentJson = jsonList.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
+				if (parentJson) {
+					parentJson['isParentOkr'] = true;
+					this.UpdatMyOkrParents(parentJson, jsonList);
+				}
 			}
 		}
 	}

@@ -509,7 +509,7 @@ let okrJsonData: any = [
 		owner: 1499,
 		objectiveType: 2,
 		objectiveId: 3003,
-		name: 'Test OKR',
+		name: 'Standalone OKR',
 		teamId: 393,
 		teamName: '',
 		startDate: '2021-05-27T00:00:00',

@@ -47,7 +47,7 @@ export class DiagramLayoutHelper {
 		});
 		let startY = 0;
 		for (let i = 0; i < myOkrData.length; i++) {
-			startY = startY ? startY : myOkrData[i].offsetY;
+			startY = startY ? startY : -(myOkrData[i].height/2)+60;
 			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true);
 			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false);
 			let nodes = nodeList.sort(function (n1: any, n2: any) {
@@ -111,7 +111,7 @@ export class DiagramLayoutHelper {
 		var ps = currentnode.data.parent;
 		for (let i = 0; i < ps.length; i++) {
 			var node = this.GetLayoutNodes(diagramInstance).find(
-				(n: any) => n.data && n.data.visible && n.data.objectiveUniqueId === ps[i].toString()
+				(n: any) => n.data && n.data.visible && !n.data.isMyOkr && n.data.objectiveUniqueId === ps[i].toString()
 			);
 			if (node) {
 				ns.push(node);
@@ -126,7 +126,7 @@ export class DiagramLayoutHelper {
 		for (let i = 0; i < oEdges.length; i++) {
 			var con = diagramInstance.connectors.find((n: any) => n.id === oEdges[i]);
 			var node = this.GetLayoutNodes(diagramInstance).find(
-				(n: any) => n.data && n.data.visible && n.id === con.targetID
+				(n: any) => n.data && n.data.visible && !n.data.isMyOkr && n.id === con.targetID
 			);
 			if (node) {
 				ns.push(node);
