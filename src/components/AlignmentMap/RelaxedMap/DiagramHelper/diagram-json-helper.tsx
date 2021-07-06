@@ -4,13 +4,13 @@ export class DiagramJsonHelper {
 		okrParent: 'parent',
 		krId: 'krUniqueId',
 		krParent: 'parentId',
-		staKrParent: 'krParentId'
+		staKrParent: 'krParentId',
 	};
 	static diagramIns: any;
 	static jsonData: any;
 	static allKrNodes = [];
 	static allKrLink = [];
-	constructor() { }
+	constructor() {}
 	static SetDiagramIns(diagramIns: any) {
 		this.diagramIns = diagramIns;
 	}
@@ -25,16 +25,17 @@ export class DiagramJsonHelper {
 			data['isExpanded'] = false;
 			data['jsonNode'] = true;
 			if (data.objectiveType === 2) {
-				let parentKrData = this.GetKrDataById(data[this.bindProps.staKrParent].toString());
+				let parentKrData = data[this.bindProps.staKrParent]
+					? this.GetKrDataById(data[this.bindProps.staKrParent].toString())
+					: {};
 				if (parentKrData) {
 					if (!parentKrData.childOkrs) {
 						parentKrData.childOkrs = [];
 					}
-					if (!parentKrData.childOkrs.find((c: string) => c === "sta:" + data[this.bindProps.okrId]))
-						parentKrData.childOkrs.push("sta:" + data[this.bindProps.okrId]);
+					if (!parentKrData.childOkrs.find((c: string) => c === 'sta:' + data[this.bindProps.okrId]))
+						parentKrData.childOkrs.push('sta:' + data[this.bindProps.okrId]);
 				}
-			}
-			else if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
+			} else if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
 					let result = data.okrViewKeyResults[j];
 					if (result[this.bindProps.krParent]) {

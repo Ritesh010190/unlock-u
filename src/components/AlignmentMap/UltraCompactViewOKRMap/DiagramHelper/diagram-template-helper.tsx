@@ -20,6 +20,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import AlertDialog from '../../../Common/Dialog';
 import StandaloneCard from '../../AlignmentListing/StandaloneCard';
 import { DiagramJsonHelper } from './diagram-json-helper';
+import { ListTooltip } from '../../../OkrAction/ListTooltip';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -677,7 +678,7 @@ function getContributorIconTemplate(okr: any) {
 	return (
 		<Box>
 			{okr?.isContributorExist === true && (
-				<IconButton className='connect-icon connect-icon-first'>
+				<IconButton className='connect-icon connect-icon-first connect-icon-syncfusion'>
 					<IndividualSmallIcon />
 				</IconButton>
 			)}
@@ -688,7 +689,7 @@ function getSourceIconTemplate(okr: any) {
 	return (
 		<Box>
 			{okr?.isSourceExist === true && (
-				<IconButton className='connect-icon connect-icon-arrow'>
+				<IconButton className='connect-icon connect-icon-arrow connect-icon-syncfusion'>
 					<RightArrowIcon />
 				</IconButton>
 			)}
@@ -704,7 +705,7 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 	let handleDeleteOkr = props.handleDeleteOkr;
 	let openSettingsDrawer = context.openSettingsDrawer;
 	return (
-		<Box className='alignment-card relaxed-card'>
+		<Box className='alignment-card relaxed-card alignmentmap-card-wrap'>
 			<Box className='objective-section'>
 				<Box className='cardHeader'>
 					{/* {okr?.isContributorExist === true && (
@@ -722,17 +723,14 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 							<img src={OKRFlag} alt={'Okr flag'} />
 						</Box>
 						<Box className='okr-after-edit'>
-							{okr?.name.length > 92 ? (
-								<Tooltip title={okr?.name} arrow>
-									<Typography variant='h4' className='cardTitle'>
-										{okr?.name.substring(0, 92)}...
-									</Typography>
-								</Tooltip>
-							) : (
-								<Typography variant='h4' className='cardTitle'>
-									{okr?.name}
-								</Typography>
-							)}
+							<ListTooltip
+								objName={okr?.name || ''}
+								description={okr?.objectiveDescription || ''}
+								alignmentMapDescription={true}
+								characterCount={86}
+								titleClassName={'cardTitle'}
+								currentUser={currentUser}
+							/>
 						</Box>
 					</Box>
 					<Box className='cardHeader-col2'>

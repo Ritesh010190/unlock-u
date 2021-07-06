@@ -77,24 +77,25 @@ export default class CompactViewOKRMap extends SampleBase {
 	}
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
-		// if (diagramContainer)
-		// 	diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
+		if (diagramContainer) {
+			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
+		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
-		// if (diagramContainer)
-		// 	diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+		if (diagramContainer) {
+			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
+		}
+	}
+	handleDiagramAreaMouseClick(e) {
+		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 	handleDiagramAreaMouseMove(e) {
-		diagramSelectionHelper.ToggleNodeShadow(e, diagramInstance);
+		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
 	diagramTemplate = (node) => {
-		let cardobject = document.querySelectorAll('.foreign-object .foreign-object');
-		// if (cardobject.length > 0) {
-		// 	cardobject.forEach(function (value, index) {
-		// 		value.style.zIndex = cardobject.length - index;
-		// 	});
-		// }
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
 				return (
@@ -186,6 +187,10 @@ export default class CompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -196,10 +201,8 @@ export default class CompactViewOKRMap extends SampleBase {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
 			this.toggleDiagramLoading(true);
-			console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log('onAfterDiagramCreated started');
 			this.toggleDiagramLoading(false);
 			onAfterDiagramCreated();
 		}, 10);
@@ -218,9 +221,6 @@ export default class CompactViewOKRMap extends SampleBase {
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography>Loading...</Typography>
-						{/* <AnimatedIcon className='' width='519' type='image/svg+xml' alt='WelcomeImage' imagePath={AlignmentImage} />
-						<Typography variant='h2'>Setting Objectives is the first step towards success</Typography>
-						<Typography>Start aligning to Organizational Objectives</Typography> */}
 					</Box>
 				</Box>
 			);
@@ -310,26 +310,13 @@ export default class CompactViewOKRMap extends SampleBase {
 							}}
 							layout={{
 								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'HierarchicalTree',
-								//orientation: 'LeftToRight',
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
 								horizontalSpacing: 200,
 								verticalSpacing: 130,
-								//arrangement: ChildArrangement.Linear,
-								// getLayoutInfo: (node, options) => {
-								// 	/* tslint:disable:no-string-literal */
-								// 	if (node.data['TextToShow'] === 'General Manager') {
-								// 		options.assistants.push(options.children[0]);
-								// 		options.children.splice(0, 1);
-								// 	}
-								// 	if (!options.hasSubTree) {
-								// 		options.type = 'Right';
-								// 	}
-								// },
 							}}
 							//Disables all interactions except zoom/pan
-							//tool={DiagramTools.ZoomPan}
-							//Configures automatic layout
-
+							tool={DiagramTools.ZoomPan}
 							//Defines the default node and connector properties
 							getNodeDefaults={(obj, diagram) => {
 								/* tslint:disable:no-string-literal */
@@ -337,9 +324,6 @@ export default class CompactViewOKRMap extends SampleBase {
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
-							}}
-							click={(args) => {
-								diagramSelectionHelper.OnClickDiagram(args, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
@@ -360,13 +344,17 @@ function nodeDefaults(obj, diagram) {
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
+			strokeWidth: 1,
 			color: 'white',
 		};
 		obj.shape = {
 			cornerRadius: 6,
-			// type: 'HTML'
 		};
 		obj.width = 500;
+		if (obj.data.objectiveType === 2) {
+			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+		}
+		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -409,19 +397,19 @@ function expandAll(isOnLoad = false) {
 }
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout = null;
+		diagramInstance.layout.type = null;
+
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-
-		for (let i = 0; i < diagramInstance.nodes.length; i++) {
-			let n = diagramInstance.nodes[i];
-			n.style.fill = 'white';
-			n.style.strokeWidth = 1;
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		//let nodes = diagramInstance.nodes;
+		for (let i = 0; i < nodes.length; i++) {
+			let n = nodes[i];
 			n.style.strokeColor = '#9CD3FF';
+			n.style.fill = 'white';
 		}
 
 		diagramInstance.dataBind();

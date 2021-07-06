@@ -604,15 +604,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='hidden-kr-list kr-list'>
+				<Box className={`${props.tabValue !== 1 && 'hidden-kr-list'} hidden-kr-list kr-list`}>
 					{okr.okrViewKeyResults &&
 						okr.okrViewKeyResults.map((kr: any, index: Number) => (
 							<Box className='kr-item' key={`kr_${kr?.krId}`}>
-								{okr?.parent !== '' && (
+								{/*{okr?.parent !== '' && (
 									<IconButton className='connect-icon connect-icon-link'>
 										<LinkIcon />
 									</IconButton>
-								)}
+								)}*/}
 								<Box className='kr-item-col1'>
 									<img src={krFlag} alt='kr flag' />
 									<ListTooltip
