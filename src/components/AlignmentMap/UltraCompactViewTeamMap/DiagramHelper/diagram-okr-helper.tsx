@@ -91,7 +91,7 @@ export class DiagramOkrHelper {
 		let height = this.firstRowHeight;
 		if (node.data && node.data.objectiveType === 2) {
 			height += 0;
-		} /*else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
+		} /* else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
 			//height += Math.ceil((this.getTextWidth(node.data.name) / 275) - 1) * 12;
 			let resCount = node.data.okrViewKeyResults.length;
 			height += resCount * this.krHeight + (resCount - 1) * this.krSpace + 14;
@@ -111,7 +111,7 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			// this.CreateKrResultItems(node, diagramIns);
+			//this.CreateKrResultItems(node, diagramIns);
 		}
 		//this.UpdateChildOffsets(node);
 	}
