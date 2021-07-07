@@ -33,6 +33,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		alignmentFilterData,
 		teamStatus,
 		teamResult,
+		teamOkrFilterData,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -122,6 +123,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		fetchDirectsReportsMap();
 	}, [alignmentFilterData]);
 
+	useEffect(() => {
+		if (teamOkrFilterData) {
+			fetchTeamsAlignmentMap();
+		}
+	}, [teamOkrFilterData]);
+
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
@@ -129,6 +136,14 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					.map((item: any) => `searchTexts=${item.code}`)
 					.join('&')
 			: '';
+		return (filters = filters ? `&${filters}` : '');
+	};
+
+	const teamOkrFilter = () => {
+		let filters =
+			teamOkrFilterData && teamOkrFilterData.length
+				? teamOkrFilterData.map((item: any) => `teamId=${item.teamId}`).join('&')
+				: '';
 		return (filters = filters ? `&${filters}` : '');
 	};
 
@@ -143,7 +158,10 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			let filters = makeFilter();
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			let teamFilter = teamOkrFilter();
+			const data = `empId=${
+				userDetail && userDetail.employeeId
+			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
 			props.fetchTeamsAlignmentMap(data);
 		}
 	};
@@ -391,6 +409,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -431,6 +450,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -585,6 +605,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
+									// updateProgress={props.updateProgress}
+									// showEditLoader={props.showEditLoader}
+									// currentUser={props.currentUser}
+									setGoalDetail={setGoalDetail}
+									goalDetail={goalDetail}
+									setDataUpdated={setDataUpdated}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}
@@ -601,6 +627,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										handleDeleteOkr={handleDeleteOkr}
 										setOpenDrawer={props.setOpenDrawer}
 										setModalProps={props.setModalProps}
+										// updateProgress={props.updateProgress}
+										// showEditLoader={props.showEditLoader}
+										// currentUser={props.currentUser}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 										currentUser={currentUser}
@@ -639,6 +671,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
+									// updateProgress={props.updateProgress}
+									// showEditLoader={props.showEditLoader}
+									// currentUser={props.currentUser}
+									setGoalDetail={setGoalDetail}
+									goalDetail={goalDetail}
+									setDataUpdated={setDataUpdated}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}

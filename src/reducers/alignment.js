@@ -11,6 +11,7 @@ const INITIAL_STATE = {
 	directReportResultStatus: '',
 	directReportResult: [],
 	organisationFilterData: [],
+	teamOkrFilterData: null,
 };
 
 export default function alignReducer(state = INITIAL_STATE, action) {
@@ -97,6 +98,11 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				organisationFilterData: action.filter,
+			};
+		case actionTypes.ADD_TEAMOKR_FILTER:
+			return {
+				...state,
+				teamOkrFilterData: action.filter,
 			};
 		default:
 			return state;

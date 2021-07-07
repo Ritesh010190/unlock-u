@@ -41,6 +41,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		userDetail,
 		addAlignmentFilter,
 		addOrganisationFilter,
+		addTeamOkrFilter,
 	} = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
@@ -48,6 +49,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				icon={<AllOkrsIcon />}
 				label='All'
 				onClick={() => {
+					addTeamOkrFilter(null);
 					addAlignmentFilter([]);
 					setTabButtonFilter('okrView');
 					setTabFilter('compact');
@@ -59,6 +61,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					icon={<TeamIcon />}
 					label='Team OKRs'
 					onClick={() => {
+						addTeamOkrFilter(null);
 						addAlignmentFilter([]);
 						setTabFilter('compact');
 					}}
@@ -70,6 +73,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					icon={<DirectReportsIcon />}
 					label='Direct Reports'
 					onClick={() => {
+						addTeamOkrFilter(null);
 						addAlignmentFilter([]);
 						addOrganisationFilter([]);
 						setTabFilter('compact');

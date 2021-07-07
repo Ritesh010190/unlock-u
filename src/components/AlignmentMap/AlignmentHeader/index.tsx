@@ -138,7 +138,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	const getAlignmentData = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
-			if (tabValue === 0 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+			if (['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 				let filters = alignmentFilterData.length
 					? alignmentFilterData
 							.filter((item: any) => item.isChecked)
