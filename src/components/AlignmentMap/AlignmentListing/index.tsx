@@ -108,6 +108,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			props.getAlignmentData();
+			getPeopleData();
+			fetchTeamsAlignmentMap();
+			fetchDirectsReportsMap();
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -579,12 +582,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={props.handleDeleteOkr}
+									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={props.updateProgress}
-									showEditLoader={props.showEditLoader}
-									currentUser={props.currentUser}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+									currentUser={currentUser}
 								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
@@ -595,16 +598,36 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										userDetail={userDetail}
 										tabValue={tabValue}
 										tabFilter={tabFilter}
-										handleDeleteOkr={props.handleDeleteOkr}
+										handleDeleteOkr={handleDeleteOkr}
 										setOpenDrawer={props.setOpenDrawer}
 										setModalProps={props.setModalProps}
-										updateProgress={props.updateProgress}
-										showEditLoader={props.showEditLoader}
-										currentUser={props.currentUser}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+										currentUser={currentUser}
 									/>
 								</Box>
+							) : teamStatus === 'pending' ? (
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<Typography>Loading...</Typography>
+									</Box>
+								</Box>
+							) : teamStatus === 'success' ? (
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<AnimatedIcon
+											className=''
+											width='519'
+											type='image/svg+xml'
+											alt='WelcomeImage'
+											imagePath={AlignmentImage}
+										/>
+										<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+										<Typography>{t('teamNoDataMsg2')}</Typography>
+									</Box>
+								</Box>
 							) : (
-								''
+								<></>
 							)
 						) : tabFilter === 'ultracompact' ? (
 							<Box className='relaxed-tab'>
@@ -613,12 +636,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={props.handleDeleteOkr}
+									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={props.updateProgress}
-									showEditLoader={props.showEditLoader}
-									currentUser={props.currentUser}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+									currentUser={currentUser}
 								/>
 							</Box>
 						) : (
