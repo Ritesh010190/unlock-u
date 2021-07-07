@@ -616,7 +616,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	};
 	const handleIsPrivate = (event: any) => {
-		if (isReset === false && (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')) {
+		if (
+			event.target.checked !== false &&
+			isReset === false &&
+			(objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal')
+		) {
 			setIsReset(true);
 			setModalProps({
 				open: true,
@@ -1175,7 +1179,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</form>
 					{modalProps && modalProps.open && (
 						<AlertDialog
-							module='organization'
+							module={modalProps.type === 'contibutor' ? 'organization' : 'goalAttribute'}
 							message={modalProps.message}
 							handleCloseModal={handleCloseModal}
 							modalOpen={modalProps.open}

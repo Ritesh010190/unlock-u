@@ -144,6 +144,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
+		} else if (type === 2) {
+			setKRContributorDetail({
+				...contributorDefaultData,
+				...myObj,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
 		} else {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -162,9 +169,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
-		// contributorDefaultData.assignmentTypeId === Enums.TWO
-		// 	? setIsWithParentObjective(true)
-		// 	: setIsWithParentObjective(false);
+
+		if (type === 2) {
+			contributorDefaultData.assignmentTypeId === Enums.TWO
+				? setIsWithParentObjective(true)
+				: setIsWithParentObjective(false);
+		}
+
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =
@@ -893,7 +904,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<OKRButton
 							disabled={false}
 							className='button-blue-filled'
-							text={t('addBtn')}
+							text={t('saveBtn')}
 							handleClick={onHandleSaveClick}
 						/>
 					</Box>
@@ -914,7 +925,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<OKRButton
 								disabled={false}
 								className='button-blue-filled'
-								text={t('addmeBtn')}
+								text={t('saveBtn')}
 								handleClick={onHandleSaveClick}
 							/>
 						</Box>
