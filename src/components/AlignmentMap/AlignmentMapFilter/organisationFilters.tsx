@@ -31,6 +31,8 @@ const OrganisationFilters: React.FC<any> = (props) => {
 			let filters = copy.map((item: any) => ({
 				organisationId: item.organisationId,
 				organisationName: item.organizationName,
+				backGroundColorCode: item.backGroundColorCode,
+				colorCode: item.colorCode,
 			}));
 			filters = uniqBy(filters, 'organisationId');
 			setOrganisations(filters);
@@ -88,6 +90,10 @@ const OrganisationFilters: React.FC<any> = (props) => {
 							}`}
 							text={item.organisationName}
 							handleClick={(e) => handleFilterClick(e, item)}
+							style={{
+								backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+								color: getRandomColor(item.colorCode),
+							}}
 						/>
 					</Fragment>
 				))}
@@ -121,8 +127,8 @@ const OrganisationFilters: React.FC<any> = (props) => {
 													<ListItemAvatar>
 														<Avatar
 															style={{
-																backgroundColor: getRandomBackgroundColor(),
-																color: getRandomColor(),
+																backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																color: getRandomColor(team.colorCode),
 															}}
 															src={team?.imagePath}
 														>

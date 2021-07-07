@@ -2059,6 +2059,9 @@ body {
 	}
 }
 .welcome-content {
+	&.dashboard{
+		margin-top: 2em;
+	}
 	object {
 		margin-bottom: 2em;
 	}
