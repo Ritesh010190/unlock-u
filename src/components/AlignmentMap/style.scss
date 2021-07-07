@@ -1388,6 +1388,7 @@
 	// padding: 0.625em;
 	position: relative;
 	min-width: 30em;
+	cursor: pointer;
 	&:hover {
 		@include box-shadow(0px 10px 30px $color3Light3);
 		.card-toggle {
@@ -1412,6 +1413,7 @@
 		box-shadow: none;
 		padding: 0;
 		min-width: 30em;
+		cursor: default;
 		&:hover {
 			box-shadow: none;
 		}
@@ -1530,4 +1532,37 @@
 			transform: none;
 		}
 	}
+	[id*='-right-port_groupElement'],
+	[id*='-left-port_groupElement'] {
+		path {
+			cursor: pointer;
+		}
+	}
+	.cursorTitle,
+	.cursor {
+		cursor: pointer;
+	}
+	.no-kabab {
+		margin-right: 30px;
+	}
+}
+
+.overview-diaparent{
+	position: absolute;
+    top: 10px;
+    right: 116px;
+    z-index: 10000;
+    width: 176px;
+    height: 110px;
+    background: #e8f5ff;
+}
+
+.overview-dragger{
+	width: 50px;
+    height: 50px;
+    position: relative;
+    left: 30px;
+    top: 30px;
+    background: #f3f8fc;
+    border: 1px solid #d3d3d3;
 }

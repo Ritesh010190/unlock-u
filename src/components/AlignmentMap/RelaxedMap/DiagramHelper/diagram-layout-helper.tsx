@@ -4,7 +4,7 @@ let diagramIns: any;
 let diagramOkrHelper: DiagramOkrHelper;
 let layoutNodes;
 export class DiagramLayoutHelper {
-	constructor(diagramInstance: any) {}
+	constructor(diagramInstance: any) { }
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -152,6 +152,11 @@ export class DiagramLayoutHelper {
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 			diagramInstance.zoomTo(zoomOutOptions);
+
+			diagramInstance.scrollSettings = {
+				verticalOffset: 0
+			}
+			diagramInstance.dataBind();
 		}
 	}
 	//#endregion
