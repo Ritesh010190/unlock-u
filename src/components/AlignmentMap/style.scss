@@ -1531,3 +1531,23 @@
 		}
 	}
 }
+
+.overview-diaparent{
+	position: absolute;
+    top: 10px;
+    right: 116px;
+    z-index: 10000;
+    width: 176px;
+    height: 110px;
+    background: #e8f5ff;
+}
+
+.overview-dragger{
+	width: 50px;
+    height: 50px;
+    position: relative;
+    left: 30px;
+    top: 30px;
+    background: #f3f8fc;
+    border: 1px solid #d3d3d3;
+}
