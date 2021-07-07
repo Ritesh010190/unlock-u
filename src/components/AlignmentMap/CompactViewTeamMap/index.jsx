@@ -217,26 +217,25 @@ export default class CompactViewTeamMap extends SampleBase {
 	render() {
 		const { teamResult, teamStatus, t } = this.props;
 		this.setDiagramTimer();
-		// if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
-		// 	return (
-		// 		<>
-		// 			<Box className='welcome-content'>
-		// 				<Box textAlign='center'>
-		// 					<AnimatedIcon
-		// 						className=''
-		// 						width='519'
-		// 						type='image/svg+xml'
-		// 						alt='WelcomeImage'
-		// 						imagePath={AlignmentImage}
-		// 					/>
-		// 					<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
-		// 					<Typography>{t('teamNoDataMsg2')}</Typography>
-		// 				</Box>
-		// 			</Box>
-		// 		</>
-		// 	);
-		// } else 
-		if (teamResult && teamResult.length <= 0) {
+		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
+			return (
+				<>
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='519'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+							<Typography>{t('teamNoDataMsg2')}</Typography>
+						</Box>
+					</Box>
+				</>
+			);
+		} else if (teamResult && teamResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
