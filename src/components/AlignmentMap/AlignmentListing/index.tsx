@@ -388,6 +388,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -428,6 +429,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -585,6 +587,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									updateProgress={props.updateProgress}
 									showEditLoader={props.showEditLoader}
 									currentUser={props.currentUser}
+									setGoalDetail={setGoalDetail}
+									goalDetail={goalDetail}
+									setDataUpdated={setDataUpdated}
 								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
@@ -601,6 +606,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={props.updateProgress}
 										showEditLoader={props.showEditLoader}
 										currentUser={props.currentUser}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
 									/>
 								</Box>
 							) : (
@@ -619,6 +627,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									updateProgress={props.updateProgress}
 									showEditLoader={props.showEditLoader}
 									currentUser={props.currentUser}
+									setGoalDetail={setGoalDetail}
+									goalDetail={goalDetail}
+									setDataUpdated={setDataUpdated}
 								/>
 							</Box>
 						) : (

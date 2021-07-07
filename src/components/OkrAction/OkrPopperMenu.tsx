@@ -534,7 +534,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										</MenuItem>,
 									]}
 
-									{console.log('okr', okr)}
 									{directReports && [
 										okr.objectivesCount > 0 && okr.keyResultCount > 0 && (
 											<MenuItem
