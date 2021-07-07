@@ -3112,6 +3112,7 @@ span.text-name {
 
 .kr-btn-group {
 	&.assignment-btns .Mui-disabled .MuiButton-label{
-		opacity: 50%;
+		opacity: 1;
+		color:$color2Light1;
 	}
 }

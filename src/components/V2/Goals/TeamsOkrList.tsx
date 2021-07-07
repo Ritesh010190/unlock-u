@@ -88,7 +88,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	});
 	const [currentObjective, setCurrentObjective] = useState<any>({});
 
-
 	useEffect(() => {
 		setMyGoalList(teamOKRData);
 	}, [teamOKRData]);
