@@ -7,7 +7,7 @@ import krFlag from '../../../../images/krFlag.svg';
 import CircularProgress from '../../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { Enums } from '../../../../config/enums';
-import { getCurrentUserDetails, getMonthDate } from '../../../../config/utils';
+import { getMonthDate } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -571,6 +571,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 						)}
 					</Box>
 					<Box className='kr-item-col2'>
+						{console.log('props=======> ', props)}
 						<OkrProgressBar
 							parentOkr={okr}
 							okr={kr}
