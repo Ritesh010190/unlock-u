@@ -579,12 +579,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={props.handleDeleteOkr}
+									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={props.updateProgress}
-									showEditLoader={props.showEditLoader}
-									currentUser={props.currentUser}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+									currentUser={currentUser}
 								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
@@ -595,12 +595,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										userDetail={userDetail}
 										tabValue={tabValue}
 										tabFilter={tabFilter}
-										handleDeleteOkr={props.handleDeleteOkr}
+										handleDeleteOkr={handleDeleteOkr}
 										setOpenDrawer={props.setOpenDrawer}
 										setModalProps={props.setModalProps}
-										updateProgress={props.updateProgress}
-										showEditLoader={props.showEditLoader}
-										currentUser={props.currentUser}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+										currentUser={currentUser}
 									/>
 								</Box>
 							) : (
@@ -613,12 +613,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									userDetail={userDetail}
 									tabValue={tabValue}
 									tabFilter={tabFilter}
-									handleDeleteOkr={props.handleDeleteOkr}
+									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									updateProgress={props.updateProgress}
-									showEditLoader={props.showEditLoader}
-									currentUser={props.currentUser}
+									updateProgress={updateProgress}
+									showEditLoader={showEditLoader}
+									currentUser={currentUser}
 								/>
 							</Box>
 						) : (
