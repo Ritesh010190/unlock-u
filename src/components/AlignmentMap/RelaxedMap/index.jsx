@@ -63,7 +63,8 @@ export default class RelaxedMap extends SampleBase {
 				diagramInstance.zoomTo(zoomout);
 				break;
 			case 'Reset':
-				resetDiagram();
+				diagramInstance.reset();
+				layoutDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -71,7 +72,7 @@ export default class RelaxedMap extends SampleBase {
 			default:
 				break;
 		}
-	}	
+	}
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
@@ -228,7 +229,7 @@ export default class RelaxedMap extends SampleBase {
 			);
 		} else {
 			alignmentData = alignResult;
-			//alignmentData = okrJsonData;
+			alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -398,11 +399,8 @@ function onAfterDiagramCreated() {
 		diagramInstance.layout.type = null;
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+		layoutDiagram();
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		//let nodes = diagramInstance.nodes;
 		for (let i = 0; i < nodes.length; i++) {
 			let n = nodes[i];
 			n.style.strokeColor = '#9CD3FF';
@@ -412,9 +410,8 @@ function onAfterDiagramCreated() {
 		console.log('Dynamic creation done');
 	}
 }
-function resetDiagram() {
+function layoutDiagram() {
 	if (diagramInstance) {
-		diagramInstance.reset();
 		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
