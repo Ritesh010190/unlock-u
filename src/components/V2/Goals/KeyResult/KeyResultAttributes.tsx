@@ -544,7 +544,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const updateSelectedContributor = (selectedUser: any, isAddedNew: boolean) => {
-		if((Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean))) {
+		if (Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean)) {
 			setSelectedContributorDetails({
 				...selectedContributorDetails,
 				...selectedUser,
@@ -578,10 +578,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 					goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 				),
-				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
 			});
 		}
-	}
+	};
 
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
