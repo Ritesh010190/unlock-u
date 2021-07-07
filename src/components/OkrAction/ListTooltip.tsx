@@ -43,7 +43,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 				<Fragment>
 					{objName.length > props.characterCount ? (
 						<Tooltip arrow title={objName}>
-							<Typography variant='h4' className={props.titleClassName} ref={divRef}>
+							<Typography variant='h4' className={`cursorTitle ${props.titleClassName}`} ref={divRef}>
 								{objName.substring(0, props.characterCount)}...
 								{description && (
 									<Tooltip title={'Description'} arrow>

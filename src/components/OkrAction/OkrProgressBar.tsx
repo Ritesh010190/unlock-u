@@ -888,7 +888,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 								</Box>
 							) : (
-								<Box onClick={handleToggle}>
+								<Box onClick={handleToggle} className='cursor'>
 									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 								</Box>
 							)}
