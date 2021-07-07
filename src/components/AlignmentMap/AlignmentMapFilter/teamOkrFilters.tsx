@@ -19,6 +19,7 @@ import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
+import ProgressLabel from '../../Common/ProgressLabel';
 const year = getLocalStorageItem('currentYear' || 'year') || null;
 const cycleId = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
 // const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
@@ -45,7 +46,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
-					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
+					response.data.entityList = response?.data?.entityList.filter((i: any) => i.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setOrganisations(entityList);
@@ -156,6 +157,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 															</Typography>
 														}
 													/>
+													<ProgressLabel percentage={team} />
 												</MenuItem>
 											))}
 										</MenuList>
