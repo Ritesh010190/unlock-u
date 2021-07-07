@@ -108,6 +108,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			props.getAlignmentData();
+			getPeopleData();
+			fetchTeamsAlignmentMap();
+			fetchDirectsReportsMap();
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -603,8 +606,28 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										currentUser={currentUser}
 									/>
 								</Box>
+							) : teamStatus === 'pending' ? (
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<Typography>Loading...</Typography>
+									</Box>
+								</Box>
+							) : teamStatus === 'success' ? (
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<AnimatedIcon
+											className=''
+											width='519'
+											type='image/svg+xml'
+											alt='WelcomeImage'
+											imagePath={AlignmentImage}
+										/>
+										<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+										<Typography>{t('teamNoDataMsg2')}</Typography>
+									</Box>
+								</Box>
 							) : (
-								''
+								<></>
 							)
 						) : tabFilter === 'ultracompact' ? (
 							<Box className='relaxed-tab'>
