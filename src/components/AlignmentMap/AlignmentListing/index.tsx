@@ -31,6 +31,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		okrMasterData,
 		addUpdateObjective,
 		alignmentFilterData,
+		teamStatus,
+		teamResult,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -586,20 +588,24 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='relaxed-tab'>
-								<CompactViewTeamMap
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									handleDeleteOkr={props.handleDeleteOkr}
-									setOpenDrawer={props.setOpenDrawer}
-									setModalProps={props.setModalProps}
-									updateProgress={props.updateProgress}
-									showEditLoader={props.showEditLoader}
-									currentUser={props.currentUser}
-								/>
-							</Box>
+							teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
+								<Box className='relaxed-tab'>
+									<CompactViewTeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={props.handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										updateProgress={props.updateProgress}
+										showEditLoader={props.showEditLoader}
+										currentUser={props.currentUser}
+									/>
+								</Box>
+							) : (
+								''
+							)
 						) : tabFilter === 'ultracompact' ? (
 							<Box className='relaxed-tab'>
 								<UltraCompactViewTeamMap
