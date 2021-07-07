@@ -68,7 +68,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				diagramInstance.fitToPage();
+				layoutDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -246,7 +246,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData = teamResult;
-			//alignmentData = okrJsonData;
+			// alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -314,10 +314,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							height={'calc(100vh - 222px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
-							scrollSettings={{
-								scrollLimit: 'infinity',
-							}}
-							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
@@ -385,8 +381,8 @@ function connectorDefaults(connector, diagram) {
 	connector.constraints = ConnectorConstraints.Default & ~ConnectorConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(connector)) {
 		connector.targetDecorator.shape = 'Arrow';
-		//connector.type = 'Orthogonal'; // "Bezier";
-		connector.type = 'Bezier';
+		connector.type = 'Orthogonal'; // "Bezier";
+		// connector.type = "Bezier";
 		connector.visible = false;
 		connector.cornerRadius = 100;
 		connector.targetDecorator.height = 10;
@@ -418,21 +414,23 @@ function expandAll(isOnLoad = false) {
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout.type = null;
-
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+		layoutDiagram();
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		//let nodes = diagramInstance.nodes;
 		for (let i = 0; i < nodes.length; i++) {
 			let n = nodes[i];
 			n.style.strokeColor = '#9CD3FF';
 			n.style.fill = 'white';
 		}
-
 		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
+	}
+}
+function layoutDiagram() {
+	if (diagramInstance) {
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
 }
