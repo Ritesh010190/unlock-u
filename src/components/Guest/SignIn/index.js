@@ -374,6 +374,8 @@ export default function Login(props) {
 									Logout
 								</Button>
 							)}
+							<p>​​​​​​​​{process.env.REACT_APP_ENV}</p>
+							<p>{process.env.REACT_APP_API_BASEURL}</p>
 							{/* <Button type='button' className='btn1 login-btn' onClick={() => handleAzure('popup')}>
 								Sign in Test
 							</Button> */}

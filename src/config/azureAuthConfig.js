@@ -12,10 +12,10 @@ import { LogLevel } from '@azure/msal-browser';
  */
 export const msalConfig = {
 	auth: {
-		clientId: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
-		client_assertion: 'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
-		authority: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89',
-		redirectUri: 'https://unlockokr-ui-dev.azurewebsites.net',
+		clientId: process.env.REACT_APP_AZURE_CLIENT,
+        client_assertion: process.env.REACT_APP_AZURE_CLIENT_ASSERTION,
+        authority: process.env.REACT_APP_AZURE_AUTHORITY,
+        redirectUri: process.env.REACT_APP_AZURE_REDIRECTURI,
 	},
 	cache: {
 		cacheLocation: 'sessionStorage', // This configures where your cache will be stored
@@ -53,7 +53,7 @@ export const msalConfig = {
  * https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#openid-connect-scopes
  */
 export const loginRequest = {
-	scopes: ['api://ad2e6351-5e26-46e7-90bc-e449934f43e2/OKRSingletenantScope'],
+	scopes: [process.env.REACT_APP_AZURE_SCOPE],
 };
 
 /**

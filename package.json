@@ -32,7 +32,8 @@
 		"redux-logger": "^3.0.6",
 		"redux-mock-store": "^1.5.4",
 		"sonarqube-scanner": "^2.7.0",
-		"ts-jest": "^26.5.0"
+		"ts-jest": "^26.5.0",
+		"serve": "^12.0.0"
 	},
 	"dependencies": {
 		"@ckeditor/ckeditor5-build-classic": "^26.0.0",
@@ -140,6 +141,9 @@
 	"scripts": {
 		"start": "react-scripts start",
 		"build": "react-scripts --max_old_space_size=4096 build",
+		"build:qa": "env-cmd -f ./.env.qa npm run-script build && serve -s build",
+		"build:uat": "env-cmd -f ./.env.uat npm run-script build && serve -s build",
+		"build:prod": "env-cmd -f ./.env.production npm run-script build && serve -s build",
 		"eject": "react-scripts eject",
 		"test": "react-scripts test",
 		"coverage": "react-scripts test --coverage --watchAll=false",
