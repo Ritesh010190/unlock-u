@@ -4,7 +4,7 @@ import '../../styles/globalComponents.scss';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
-import { getUserName } from '../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
@@ -186,13 +186,33 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='direct-reports-bottom'>
 							<Box className='teams-tags'>
 								<Box className='team-tag recruitment-tag'>
-									<Box className='team-tag-text'>
+									<Box
+										className='team-tag-text'
+										style={{
+											backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+											color: getRandomColor(directData?.colorCode),
+										}}
+									>
 										{directData?.organizationName && directData?.organizationName.length > 10 ? (
 											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
-												<Typography variant='body2'>{directData?.organizationName.substring(0, 10)}...</Typography>
+												<Typography
+													variant='body2'
+													style={{
+														color: getRandomColor(directData?.colorCode),
+													}}
+												>
+													{directData?.organizationName.substring(0, 10)}...
+												</Typography>
 											</Tooltip>
 										) : (
-											<Typography variant='body2'>{directData?.organizationName}</Typography>
+											<Typography
+												variant='body2'
+												style={{
+													color: getRandomColor(directData?.colorCode),
+												}}
+											>
+												{directData?.organizationName}
+											</Typography>
 										)}
 									</Box>
 									<Box

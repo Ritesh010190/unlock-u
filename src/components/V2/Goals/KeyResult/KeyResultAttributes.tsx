@@ -498,12 +498,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					const resp = await props.checkAlignStatus(apiData);
 					const { entity } = resp.data;
 					if (entity && entity?.isAligned === false) {
-						setSelectedContributorDetails({
-							...selectedContributorDetails,
-							...selectedUser,
-							isAddedNew: true,
-							objectiveName: okr.objectiveName,
-						});
+						updateSelectedContributor(selectedUser, true);
 						setAddContributorAnchorEl(null);
 						setAddContributorOpen(false);
 						setHideDefaultButton(true);
@@ -535,7 +530,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						});
 					}
 				} else {
-					setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+					updateSelectedContributor(selectedUser, true);
 					setAddContributorAnchorEl(null);
 					setAddContributorOpen(false);
 					setHideDefaultButton(true);
@@ -545,6 +540,46 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);
+		}
+	};
+
+	const updateSelectedContributor = (selectedUser: any, isAddedNew: boolean) => {
+		if (Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean)) {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				...selectedUser,
+				isAddedNew: isAddedNew,
+				startDate: getMinDate(
+					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+				),
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
+				startValue: keyAttribute.startValue
+					? keyAttribute.startValue
+					: isStartValueUpdated
+					? keyAttribute.startValue
+						? keyAttribute.startValue
+						: ''
+					: keyData.startValue || '',
+				targetValue: keyAttribute.targetValue
+					? keyAttribute.targetValue
+					: isTargetValueUpdated
+					? keyAttribute.targetValue
+						? keyAttribute.targetValue
+						: ''
+					: keyData.targetValue || '',
+			});
+		} else {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				...selectedUser,
+				isAddedNew: isAddedNew,
+				startDate: getMinDate(
+					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+				),
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
+			});
 		}
 	};
 
