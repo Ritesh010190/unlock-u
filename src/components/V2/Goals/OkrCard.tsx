@@ -528,9 +528,18 @@ export const OkrCard: React.FC<any> = (props) => {
 							>
 								<Box className='okr-tabpanel-card-top'>
 									<Box className='user-info-details'>
-										<Avatar src={team?.teamLogo}>
-											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-										</Avatar>
+										{team?.teamLogo ? (
+											<Avatar alt={team.teamName} src={team?.teamLogo} />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+													color: getRandomColor(team.colorCode),
+												}}
+											>
+												{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+											</Avatar>
+										)}
 										<Box className='user-info-text'>
 											<Typography variant='h4'>{team.teamName}</Typography>
 											<Typography variant='body2'>

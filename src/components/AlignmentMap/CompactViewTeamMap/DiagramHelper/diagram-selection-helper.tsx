@@ -59,9 +59,26 @@ export class DiagramSelectionHelper {
 		} else if (element.id.indexOf('right-port') >= 0) {
 			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_contributorIcon';
 		} else {
+			let g = element.closest('g');
+			if (g) {
+				let gElement = this.GetParentGroupElement(g);
+				if (gElement) return gElement.id.replace('_groupElement', '');
+			}
 			nodeId = element.id.substring(0, element.id.indexOf('_'));
 		}
 		return nodeId;
+	}
+	GetParentGroupElement(g: any) {
+		let parentNode = g;
+		if (parentNode && parentNode.id.indexOf('_groupElement') >= 0) {
+			let tempParentNode = this.GetParentGroupElement(g.parentNode);
+			if (tempParentNode) {
+				parentNode = tempParentNode;
+			}
+		} else {
+			return null;
+		}
+		return parentNode;
 	}
 	//#endregion
 	//#region - Node Shadow Effect
@@ -113,9 +130,26 @@ export class DiagramSelectionHelper {
 					}
 				}
 				c.visible = true;
-				//diagramInstance.dataBind();
+				diagramInstance.dataBind();
 			}
 		});
+	}
+	//#endregion
+
+	//#region - Distance Info node click
+	OnDistInfoNodeClick(distInfoNode: any) {
+		if (distInfoNode) {
+			let okrNodeId = distInfoNode.id.substring(distInfoNode.id.indexOf('_') + 1);
+			let okrNode = this.diagramIns.nodes.find((n: any) => n.id === okrNodeId);
+			if (okrNode && okrNode.data) {
+				let nextOkr = this.diagramIns.nodes.find(
+					(n: any) => n.data && n.data.isMyOkr && n.data.sIndex === okrNode.data.sIndex + 1
+				);
+				if (nextOkr) {
+					this.diagramIns.scrollSettings.verticalOffset = nextOkr.offsetY;
+				}
+			}
+		}
 	}
 	//#endregion
 
@@ -126,6 +160,8 @@ export class DiagramSelectionHelper {
 				this.OnOkrIconClick(actualObject, 'contributor');
 			} else if (actualObject.id.indexOf('_sourceIcon') >= 0) {
 				this.OnOkrIconClick(actualObject, 'source');
+			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
+				this.OnDistInfoNodeClick(actualObject);
 			} else {
 				let krItemNode = this.GetKrResultItem(actualObject);
 				if (krItemNode && krItemNode.data) {
@@ -462,7 +498,7 @@ export class DiagramSelectionHelper {
 			visible: false,
 		};
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - helperNode.height! / 2 + helperNode.height! / 4;
 		}
@@ -518,7 +554,7 @@ export class DiagramSelectionHelper {
 			],
 		};
 		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / 2;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
 		}

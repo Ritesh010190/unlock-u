@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
@@ -45,7 +45,15 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						//onClick={handleAvatarOpen}
 					/>
 				) : (
-					<Avatar className='view-people-img'>{getUserName(currentUser)}</Avatar>
+					<Avatar
+						className='view-people-img'
+						style={{
+							backgroundColor: getRandomBackgroundColor(currentUser.backGroundColorCode),
+							color: getRandomColor(currentUser.colorCode),
+						}}
+					>
+						{getUserName(currentUser)}
+					</Avatar>
 				)}
 
 				<Box className='view-people-details'>

@@ -357,8 +357,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 										) : (
 											<Avatar
 												style={{
-													backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
-													color: getRandomColor(option.colorCode),
+													backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+													color: getRandomColor(option?.colorCode),
 												}}
 											>
 												{getUserName(option)}

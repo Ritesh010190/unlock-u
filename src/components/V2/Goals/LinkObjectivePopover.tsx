@@ -8,7 +8,7 @@ import {
 	SearchBlueIcon,
 	LinkTeamIcon,
 } from '../../../config/svg/CommonSvg';
-import { getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
 
@@ -175,7 +175,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												{initial.selected.imagePath ? (
 													<Avatar src={initial.selected.imagePath} />
 												) : (
-													<Avatar>{getUserName(initial.selected)}</Avatar>
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(initial.selected.backGroundColorCode),
+															color: getRandomColor(initial.selected.colorCode),
+														}}
+													>
+														{getUserName(initial.selected)}
+													</Avatar>
 												)}
 											</Box>
 											<Box className='search-user-info'>
@@ -234,7 +241,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 															{option.imagePath ? (
 																<Avatar src={option.imagePath} />
 															) : (
-																<Avatar>{getUserName(option)}</Avatar>
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																		color: getRandomColor(option.colorCode),
+																	}}
+																>
+																	{getUserName(option)}
+																</Avatar>
 															)}
 														</Box>
 														<Box className='search-user-info'>
