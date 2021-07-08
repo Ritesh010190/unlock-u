@@ -710,7 +710,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
-			if(updateContributor){
+			if (updateContributor) {
 				const updatedContributorDetails =
 					contributorDetails && contributorDetails.length
 						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
@@ -723,7 +723,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const response = await deleteContributor(data);
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				/** Remove Contributor from List */
-				if(updateContributor){
+				if (updateContributor) {
 					const updatedContributorDetails =
 						contributorDetails && contributorDetails.length
 							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
