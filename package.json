@@ -41,7 +41,7 @@
 		"@material-ui/lab": "^4.0.0-alpha.46",
 		"@material-ui/pickers": "^3.2.10",
 		"@react-pdf/renderer": "^1.6.11",
-		"@syncfusion/ej2": "^19.1.55",
+		"@syncfusion/ej2": "19.1.55",
 		"@syncfusion/ej2-base": "^19.1.54",
 		"@syncfusion/ej2-buttons": "^19.1.54",
 		"@syncfusion/ej2-inputs": "^19.1.54",
