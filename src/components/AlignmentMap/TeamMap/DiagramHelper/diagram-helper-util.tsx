@@ -47,6 +47,10 @@ export class DiagramHelperUtil {
 		strokeWidth: 2,
 		opacity: 1,
 	};
+	static distInfoLineGradientDefaultStyle = {
+		strokeColor: 'linear-gradient(90deg, rgba(161, 171, 185, 0) 0%, rgba(161, 171, 185, 0.5) 100%)',
+		strokeWidth: 1,
+	};
 	static isNullOrUndefined(val: any) {
 		return val === null || val === undefined;
 	}

@@ -476,7 +476,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 			),
 		};
-		// console.log(getKR, currentORK)
 		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
 		setdataUpdated(obj);
