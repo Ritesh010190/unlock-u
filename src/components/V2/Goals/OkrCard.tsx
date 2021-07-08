@@ -401,6 +401,10 @@ export const OkrCard: React.FC<any> = (props) => {
 										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
 									}
 									percentage={teamDetails[team]}
+									style={{
+										backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
+										color: getRandomColor(teamDetails[team]?.colorCode),
+									}}
 								/>
 							))
 						) : (
@@ -430,15 +434,18 @@ export const OkrCard: React.FC<any> = (props) => {
 															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 														>
 															<ListItemAvatar>
-																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(),
-																		color: getRandomColor(),
-																	}}
-																	src={team?.teamLogo}
-																>
-																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-																</Avatar>
+																{team?.teamLogo ? (
+																	<Avatar alt={`${team.teamName}`} src={team?.teamLogo} />
+																) : (
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																			color: getRandomColor(team.colorCode),
+																		}}
+																	>
+																		{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																	</Avatar>
+																)}
 															</ListItemAvatar>
 															<ListItemText
 																primary={

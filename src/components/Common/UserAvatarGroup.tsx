@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Avatar, Box } from '@material-ui/core';
 import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
-import { getUserName } from '../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
 import { ContributorsListPopover } from './ContributorsListPopover';
@@ -70,32 +70,53 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={isOnHoverVisible && handleOpen}
 				onMouseLeave={isOnHoverVisible && handleClose}
 			>
-				{Boolean(loginUserAvatar) && loginUserAvatar && (
-					<Avatar
-						className='contributor-owner'
-						key={`user-icon-${loginUserAvatar.employeeId}`}
-						alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-						src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
-					>
-						{getUserName({
-							firstName: loginUserAvatar.firstName || '',
-							lastName: loginUserAvatar.lastName || '',
-							fullName: loginUserAvatar.fullName || '',
-						})}
-					</Avatar>
-				)}
+				{Boolean(loginUserAvatar) &&
+					loginUserAvatar &&
+					(loginUserAvatar.imagePath || loginUserAvatar.image ? (
+						<Avatar
+							className='contributor-owner'
+							key={`user-icon-${loginUserAvatar.employeeId}`}
+							alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+							src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
+						/>
+					) : (
+						<Avatar
+							className='contributor-owner'
+							key={`user-icon-${loginUserAvatar.employeeId}`}
+							// style={{
+							// 	backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
+							// 	color: getRandomColor(loginUserAvatar.colorCode),
+							// }}
+						>
+							{getUserName({
+								firstName: loginUserAvatar.firstName || '',
+								lastName: loginUserAvatar.lastName || '',
+								fullName: loginUserAvatar.fullName || '',
+							})}
+						</Avatar>
+					))}
 				{contributorDetails && contributorDetails.length ? (
 					<AvatarGroup max={max || 10} className='contributor-list'>
 						{contributorDetails.map(
 							(item: ContributorDetailsProps) =>
 								item &&
 								!item.isSource &&
-								(item.employeeId || item.teamId) && (
+								(item.employeeId || item.teamId) &&
+								(item.imagePath || item.image ? (
 									<Avatar
 										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
 										key={`user-icon-${item.employeeId}`}
 										alt={`${item.firstName} ${item.lastName}`}
 										src={item.imagePath || item.image || ''}
+									/>
+								) : (
+									<Avatar
+										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+										key={`user-icon-${item.employeeId}`}
+										// style={{
+										// 	backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
+										// 	color: getRandomColor(loginUserAvatar.colorCode),
+										// }}
 									>
 										{getUserName({
 											firstName: item.firstName || '',
@@ -103,7 +124,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 											fullName: item.fullName || '',
 										})}
 									</Avatar>
-								)
+								))
 						)}
 					</AvatarGroup>
 				) : (

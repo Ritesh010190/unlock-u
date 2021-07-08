@@ -20,7 +20,14 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { RAISED_TYPE_ID, REQUEST_TYPE_KR, REQUEST_TYPE_OKR, REQUEST_TYPE_TEAMS } from '../../config/constant';
-import { createUUID, getTime, getUserDetails, getUserName } from '../../config/utils';
+import {
+	createUUID,
+	getTime,
+	getUserDetails,
+	getUserName,
+	getRandomBackgroundColor,
+	getRandomColor,
+} from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
 
@@ -403,9 +410,18 @@ export default function AskFeedback(props) {
 									<Box className='okr-tabpanel-card feedbackDrawer'>
 										<Box className='okr-tabpanel-card-top'>
 											<Box className='user-info-details'>
-												<Avatar src={objective?.teamLogo}>
-													{getUserName({ firstName: '', lastName: '', fullName: objective?.teamName })}
-												</Avatar>
+												{objective?.teamLogo ? (
+													<Avatar alt={`${objective?.firstName} ${objective?.lastName}`} src={objective?.teamLogo} />
+												) : (
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(objective?.backGroundColorCode),
+															color: getRandomColor(objective?.colorCode),
+														}}
+													>
+														{getUserName({ firstName: '', lastName: '', fullName: objective?.teamName })}
+													</Avatar>
+												)}
 												<Box className='user-info-text'>
 													<Typography variant='h4'>{objective?.teamName}</Typography>
 													<Typography variant='body2'>{`${objective?.teamEmployeeCount} Members`}</Typography>
