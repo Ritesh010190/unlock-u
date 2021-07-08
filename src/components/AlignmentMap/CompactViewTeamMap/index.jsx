@@ -205,7 +205,7 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 		diagramTimer = setTimeout(() => {
 			this.toggleDiagramLoading(false);
-			// onAfterDiagramCreated();
+			onAfterDiagramCreated();
 		}, 10);
 	}
 	toggleDiagramLoading(isShow) {
