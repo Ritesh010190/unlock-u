@@ -241,7 +241,7 @@ export default class TeamsOkr extends Component {
 														text: 'fullname',
 														child: 'children',
 													}}
-													nodeTemplate={this.nodeTemplate.bind(this)}
+													// nodeTemplate={this.nodeTemplate.bind(this)}
 													nodeClicked={this.nodeClicked.bind(this)}
 													allowMultiSelection={false}
 												/>
