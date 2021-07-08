@@ -198,3 +198,4 @@ export const UPDATE_GOAT_TYPE = 'UPDATE_GOAT_TYPE';
 /** ================Filter types =========================*/
 export const ADD_ALIGNMENT_FILTER = 'ADD_ALIGNMENT_FILTER';
 export const ADD_ORGANISATION_FILTER = 'ADD_ORGANISATION_FILTER';
+export const ADD_TEAMOKR_FILTER = 'ADD_TEAMOKR_FILTER';

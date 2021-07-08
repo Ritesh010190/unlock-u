@@ -186,7 +186,6 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 			),
 		};
-		// console.log(getKR, currentORK)
 		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
 		setdataUpdated(obj);
@@ -224,7 +223,13 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							<Box className='progressChart'>
+							<Box
+								className={`progressChart ${
+									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
+										? ' '
+										: 'no-kabab'
+								}`}
+							>
 								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 							{okr.okrViewKeyResults &&
