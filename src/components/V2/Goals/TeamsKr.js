@@ -388,7 +388,6 @@ export default class TeamsOkr extends Component {
 				this.state.crTeams.forEach((existingTeam) => {
 					if (existingTeam.id === selectedVal) {
 						exists = true;
-						selectedT.push(existingTeam.id);
 					}
 				});
 				if (!exists) {
@@ -396,6 +395,9 @@ export default class TeamsOkr extends Component {
 				}
 			});
 		}
+		this.state.crTeams.forEach((existingTeam) => {
+			selectedT.push(existingTeam.id);
+		});
 		if (missingContributor.length > 0) {
 			this.setModalProps({
 				open: true,
@@ -477,7 +479,7 @@ export default class TeamsOkr extends Component {
 		this.setState({ nextClicked: false, prevClicked: true });
 	};
 	deleteContributorFromKR = async (contributor) => {
-		await this.props.deleteContributor(contributor);
+		await this.props.deleteContributor(contributor, false);
 	};
 	handleCloseModal = (e, action) => {
 		if (action === 1) {

@@ -707,26 +707,30 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const deleteContributorFromKR = async (contributor: any) => {
+	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
-			const updatedContributorDetails =
-				contributorDetails && contributorDetails.length
-					? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
-					: [];
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
-			const response = await deleteContributor(data);
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				/** Remove Contributor from List */
+			if(updateContributor){
 				const updatedContributorDetails =
 					contributorDetails && contributorDetails.length
 						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 						: [];
 				setContributorDetails(updatedContributorDetails);
 				updateKeyAttrDetail('contributors', updatedContributorDetails);
+			}
+		} else {
+			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
+			const response = await deleteContributor(data);
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				/** Remove Contributor from List */
+				if(updateContributor){
+					const updatedContributorDetails =
+						contributorDetails && contributorDetails.length
+							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
+							: [];
+					setContributorDetails(updatedContributorDetails);
+					updateKeyAttrDetail('contributors', updatedContributorDetails);
+				}
 
 				enqueueSnackbar(response?.data?.messageList?.Result, {
 					variant: 'success',
