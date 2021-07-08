@@ -162,6 +162,11 @@ export const addOrganisationFilter = (filter) => ({
 	filter,
 });
 
+export const addTeamOkrFilter = (filter) => ({
+	type: actionTypes.ADD_TEAMOKR_FILTER,
+	filter,
+});
+
 //Direct Reports
 const fetchDirectsReportsPending = () => ({
 	type: actionTypes.FETCH_DIRECT_REPORTS_PENDING,

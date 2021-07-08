@@ -10,6 +10,7 @@ import {
 	fetchDirectsReportsMap,
 	addAlignmentFilter,
 	addOrganisationFilter,
+	addTeamOkrFilter,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -38,6 +39,7 @@ import {
 	resetObjective,
 	fetchObjectiveList,
 	becomeContributor,
+	getMyTeamDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -84,6 +86,7 @@ const mapStateToProps = (state) => {
 
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
 		organisationFilterData: state.alignReducer.organisationFilterData,
+		teamOkrFilterData: state.alignReducer.teamOkrFilterData,
 
 		peopleAlignmentMap: false,
 	};
@@ -145,6 +148,8 @@ const mapDispatchToProps = (dispatch) =>
 			addOrganisationFilter,
 			fetchObjectiveList,
 			becomeContributor,
+			getMyTeamDetails,
+			addTeamOkrFilter,
 		},
 		dispatch
 	);

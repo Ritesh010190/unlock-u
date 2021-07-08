@@ -4,13 +4,16 @@ import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
+import TeamOkrFilters from '../AlignmentMapFilter/teamOkrFilters';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
+
 	useEffect(() => {
 		setShowNudgeBar(true);
 	}, []);
+
 	const getAttentionTeamsCount = () => {
 		const filterData =
 			teamResult && teamResult.length > 0
@@ -21,6 +24,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 		}
 		return (filterData && filterData.length) || 0;
 	};
+
 	return (
 		<Box className='tabs-secondary secondary-tab-team' id='secondary-tab'>
 			<Box className='secondary-tab-team-left'>
@@ -57,6 +61,9 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					</ListItem>
 					<ListItem className='active-color'></ListItem>
 				</List>
+				<Box className='teams-filter'>
+					<TeamOkrFilters {...props} />
+				</Box>
 			</Box>
 			{showNudgeBar && (
 				<Box className='nudge-message-box'>
