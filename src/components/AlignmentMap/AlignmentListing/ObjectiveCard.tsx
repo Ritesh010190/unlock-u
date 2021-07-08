@@ -19,6 +19,9 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+const year = getLocalStorageItem('currentYear') || null;
+const selectedYear = getLocalStorageItem('year') || year;
+const cycleId = getLocalStorageItem('cycleId') || 0;
 
 export interface RelaxedCardProps {}
 
@@ -61,7 +64,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 
-	const year = getLocalStorageItem('currentYear');
+	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -189,7 +192,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setdataUpdated({});
 							setShowKr(false);
 							props.fetchOkr();
-							props.getAlignmentData();
+							if (props.tabValue === 0) {
+								props.getAlignmentData();
+							} else if (props.tabValue === 1) {
+								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								props.fetchTeamsAlignmentMap(data);
+							}
 						} else {
 							setSnackbarProps({
 								show: true,
@@ -314,7 +322,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							// setGoalDetail({});
 							setdataUpdated({});
 							fetchOkr();
-							props.getAlignmentData();
+							if (props.tabValue === 0) {
+								props.getAlignmentData();
+							} else if (props.tabValue === 1) {
+								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								props.fetchTeamsAlignmentMap(data);
+							}
 						}
 					}
 				} else {
