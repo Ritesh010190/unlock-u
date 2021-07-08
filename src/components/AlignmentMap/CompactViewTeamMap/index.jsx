@@ -43,10 +43,10 @@ let alignmentData = [];
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { teamResult } = this.props;
+		// const { teamResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			mapData: teamResult,
+			// mapData: teamResult,
 			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
@@ -216,6 +216,7 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 	render() {
 		const { teamResult, teamStatus, t } = this.props;
+		console.log('teamResult', teamResult)
 		this.setDiagramTimer();
 		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
 			return (
