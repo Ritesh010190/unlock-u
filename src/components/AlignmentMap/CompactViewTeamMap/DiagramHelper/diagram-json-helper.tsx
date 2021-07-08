@@ -24,10 +24,8 @@ export class DiagramJsonHelper {
 			data['visible'] = false;
 			data['isExpanded'] = false;
 			data['jsonNode'] = true;
-			if (data.objectiveType === 2) {
-				let parentKrData = data[this.bindProps.staKrParent]
-					? this.GetKrDataById(data[this.bindProps.staKrParent].toString())
-					: {};
+			if (data.objectiveType === 2 && data[this.bindProps.staKrParent]) {
+				let parentKrData = this.GetKrDataById(data[this.bindProps.staKrParent].toString());
 				if (parentKrData) {
 					if (!parentKrData.childOkrs) {
 						parentKrData.childOkrs = [];
