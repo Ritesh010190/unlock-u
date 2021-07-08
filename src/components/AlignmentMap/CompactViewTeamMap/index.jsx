@@ -216,7 +216,6 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 	render() {
 		const { teamResult, teamStatus, t } = this.props;
-		console.log('teamResult', teamResult)
 		this.setDiagramTimer();
 		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
 			return (
