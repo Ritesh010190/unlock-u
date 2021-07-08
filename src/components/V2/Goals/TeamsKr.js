@@ -399,7 +399,7 @@ export default class TeamsOkr extends Component {
 		if (missingContributor.length > 0) {
 			this.setModalProps({
 				open: true,
-				message: 'This action will delete the unchecked contributors and progess from contributor lists',
+				message: this.props.t('deleteContributorFromTeam'),
 				data: {
 					missingContributor: missingContributor,
 					selectedT: selectedT,
