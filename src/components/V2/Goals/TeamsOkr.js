@@ -246,7 +246,6 @@ export default class TeamsOkr extends Component {
 													allowMultiSelection={false}
 												/>
 											</div>
-
 											<div className='teams-okr-btns disp-none'>
 												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
 													Cancel
