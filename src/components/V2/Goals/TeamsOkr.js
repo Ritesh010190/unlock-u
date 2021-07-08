@@ -96,6 +96,7 @@ export default class TeamsOkr extends Component {
 				this.treeObj.checkedNodes = [nodeDetails.id];
 			}
 		}*/
+		
 	};
 	nodeChecked = (data, isChecked) => {
 		//this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
