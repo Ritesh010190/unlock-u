@@ -110,8 +110,12 @@ export class DiagramOkrHelper {
 	}
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
-			this.CreateOkrTopItem(node, diagramIns);
-			//this.CreateKrResultItems(node, diagramIns);
+			if (node.data.objectiveType === 2) {
+				this.CreateStandaloneItem(node, diagramIns);
+			} else {
+				this.CreateOkrTopItem(node, diagramIns);
+				//this.CreateKrResultItems(node, diagramIns);
+			}
 		}
 		//this.UpdateChildOffsets(node);
 	}
@@ -135,7 +139,6 @@ export class DiagramOkrHelper {
 	CreateOkrTopItem(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let data = nodeModel.data;
-		data.diagramParentNodeId = nodeModel.id + '_okrItem';
 		let okrTopItem = {
 			id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,
@@ -294,8 +297,8 @@ export class DiagramOkrHelper {
 	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
 		for (let i = 0; i < myOkrList.length - 1; i++) {
 			let nextOkrsCount = myOkrList.length - (i + 1);
-			let text: string = nextOkrsCount + ' MORE OKR';
-			text += nextOkrsCount > 1 ? 's' : '';
+			let text: string = nextOkrsCount + ' MORE OKRs';
+			text += nextOkrsCount > 1 ? 'S' : '';
 			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text);
 		}
 	}

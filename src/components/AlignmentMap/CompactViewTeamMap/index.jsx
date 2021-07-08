@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-	LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
@@ -33,6 +32,7 @@ import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 import okrJsonData from './DiagramHelper/okr_data';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
+
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -67,7 +67,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				layoutDiagram();
+				diagramInstance.fitToPage();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -245,7 +245,7 @@ export default class CompactViewTeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData = teamResult;
-			// alignmentData = okrJsonData;
+			//alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -313,6 +313,10 @@ export default class CompactViewTeamMap extends SampleBase {
 							height={'calc(100vh - 222px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
+							scrollSettings={{
+								scrollLimit: 'infinity',
+							}}
+							// backgroundColor='#6BA5D7'
 							//configures data source settings
 							dataSourceSettings={{
 								id: 'objectiveUniqueId',
@@ -413,23 +417,21 @@ function expandAll(isOnLoad = false) {
 function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout.type = null;
+
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
 		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		layoutDiagram();
+		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		//let nodes = diagramInstance.nodes;
 		for (let i = 0; i < nodes.length; i++) {
 			let n = nodes[i];
 			n.style.strokeColor = '#9CD3FF';
 			n.style.fill = 'white';
 		}
+
 		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
-	}
-}
-function layoutDiagram() {
-	if (diagramInstance) {
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
 }

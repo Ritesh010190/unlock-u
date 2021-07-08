@@ -47,7 +47,7 @@ export class DiagramLayoutHelper {
 		});
 		let startY = 0;
 		for (let i = 0; i < myOkrData.length; i++) {
-			startY = startY ? startY : -(myOkrData[i].height / 2) + 60;
+			startY = startY ? startY : myOkrData[i].offsetY;
 			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true);
 			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false);
 			let nodes = nodeList.sort(function (n1: any, n2: any) {
@@ -144,7 +144,7 @@ export class DiagramLayoutHelper {
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
 			let extraLeftRightSpace = 50;
-			let totalWidth = myOkrData[0].width * 5 + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
+			let totalWidth = myOkrData[0].width * 3 + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
@@ -152,11 +152,6 @@ export class DiagramLayoutHelper {
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 			diagramInstance.zoomTo(zoomOutOptions);
-
-			diagramInstance.scrollSettings = {
-				verticalOffset: 0,
-			};
-			diagramInstance.dataBind();
 		}
 	}
 	//#endregion
