@@ -367,7 +367,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const setOwnerInGoalAttribute = (selectedLink: any) => {
-		let goalAttributeData = goalsAttribute;
+		let goalAttributeData = Object.assign({}, goalsAttribute);
 		goalAttributeData.owner = selectedLink.employeeId;
 		goalAttributeData.ownerDesignation = selectedLink.designation;
 		goalAttributeData.ownerEmailId = selectedLink.employeeId;
@@ -823,7 +823,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												{goalTypes && goalTypes.length ? (
 													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 														{goalTypes.map((item: any) =>
-															item.goalTypeId === 1 && goalsAttribute.isPrivate ? (
+															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
+															(loggedInUserDetail.directReports !== false && item.goalTypeId === Enums.ONE) ? (
 																''
 															) : (
 																<OKRButton
@@ -1101,14 +1102,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<Box className='link-objective pos-rel'>
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
 								<Box className='kr-field-row assigned-btn'>
-									<Box className='link-objective-label' onClick={onHandleLinkObjectiveClick}>
-										<LinkingIcon />
-										{t('linkObjeativeTitle')}
-									</Box>
 									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
 										<ul className='objective-ul assigned-link'>
 											<li className={`objective-li `}>
-												<Box className='left-content'>
+												<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
+													<Box className='link-objective-label'>
+														<LinkingIcon />
+														{t('linkObjeativeTitle')}
+													</Box>
 													<Typography className='objective-label'>
 														{goalsAttribute.linkedObjective.objectiveName}
 													</Typography>
@@ -1149,9 +1150,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											</li>
 										</ul>
 									) : (
-										<FormLabel component='legend' className='link_objective_desc'>
-											{t('linkObjeativeDescription')}
-										</FormLabel>
+										<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
+											<Box className='link-objective-label'>
+												<LinkingIcon />
+												{t('linkObjeativeTitle')}
+											</Box>
+											<FormLabel component='legend' className='link_objective_desc'>
+												{t('linkObjeativeDescription')}
+											</FormLabel>
+										</Box>
 									)}
 								</Box>
 							</Box>

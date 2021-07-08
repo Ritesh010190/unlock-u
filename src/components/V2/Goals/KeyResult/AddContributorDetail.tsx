@@ -135,6 +135,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			selectedCurrencyDetail = selectedCurrency;
 		}
 
+		console.log('type', type);
 		if (type === 3) {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -144,7 +145,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
-		} else if (type === 2) {
+		} else if (type === 2 || type === 1) {
 			setKRContributorDetail({
 				...contributorDefaultData,
 				...myObj,
@@ -165,12 +166,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetailDashboard({
 				...contributorDefaultData,
 				...myObj,
-				assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 
-		if (type === 2) {
+		if (type === 2 || type === 1) {
 			contributorDefaultData.assignmentTypeId === Enums.TWO
 				? setIsWithParentObjective(true)
 				: setIsWithParentObjective(false);
@@ -291,6 +291,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 		} else {
 			if (validateAddContributorForm(krContributorDetail)) {
+				console.log('krContributorDetail', krContributorDetail);
+				return;
 				setKRAttrDateError(defaultKRDateError);
 				if (type === 3) {
 					onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetail);

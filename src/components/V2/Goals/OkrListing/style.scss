@@ -2961,25 +2961,28 @@ span.text-name {
 	}
 }
 .linking-objective {
+	.left-content{
+		cursor: pointer;
+	}
 	.link_objective_desc {
 		font-size: 14px;
 		font-style: italic;
 		font-weight: 500;
 		color: #292929;
 		opacity: 0.5;
-		cursor: default;
 		padding-left: 1.2em;
 	}
 	ul.objective-ul {
 		width: 90%;
 		li {
-			cursor: pointer;
+			cursor: default;
 			display:flex;
 			p {
 				font-weight: 500;
 			}
 			span.virtualdeleteicon {
 				float: right;
+				cursor:pointer;
 			}
 			.objective-chips {
 				font-size: 10px;
@@ -3024,6 +3027,7 @@ span.text-name {
 		.right-content {
 			width: 10%;
 			float: left;
+			margin-top: 1.5em;
 		}
 		.virtualdeleteicon {
 			float: unset;
