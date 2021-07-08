@@ -192,7 +192,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setdataUpdated({});
 							setShowKr(false);
 							props.fetchOkr();
-							props.getAlignmentData();
+							if (props.tabValue === 0) {
+								props.getAlignmentData();
+							} else if (props.tabValue === 1) {
+								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								props.fetchTeamsAlignmentMap(data);
+							}
 						} else {
 							setSnackbarProps({
 								show: true,
