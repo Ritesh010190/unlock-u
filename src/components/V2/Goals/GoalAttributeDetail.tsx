@@ -824,7 +824,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 														{goalTypes.map((item: any) =>
 															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
-															(loggedInUserDetail.directReports !== false && item.goalTypeId === Enums.ONE) ? (
+															(loggedInUserDetail.isTeamLeader === false && item.goalTypeId === Enums.ONE) ? (
 																''
 															) : (
 																<OKRButton

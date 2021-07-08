@@ -135,7 +135,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			selectedCurrencyDetail = selectedCurrency;
 		}
 
-		console.log('type', type);
 		if (type === 3) {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -291,8 +290,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 		} else {
 			if (validateAddContributorForm(krContributorDetail)) {
-				console.log('krContributorDetail', krContributorDetail);
-				return;
 				setKRAttrDateError(defaultKRDateError);
 				if (type === 3) {
 					onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetail);
