@@ -489,9 +489,16 @@ export default function AskFeedback(props) {
 														formData.selectedUser.map((item) => (
 															<ListItem key={`assign_contributor_${item.employeeId}`}>
 																{item.imagePath ? (
-																	<Avatar src={item.imagePath} />
+																	<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
 																) : (
-																	<Avatar>{getUserName(item)}</Avatar>
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																	>
+																		{getUserName(item)}
+																	</Avatar>
 																)}
 																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
 																<Button className='cancel-btn' onClick={() => removeUser(item)}>

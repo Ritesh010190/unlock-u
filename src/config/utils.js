@@ -544,40 +544,42 @@ export const getRandomBackgroundColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		const randomIndex = Math.floor(Math.random() * 10);
-		const colorArr = [
-			amber[300],
-			blue[300],
-			blueGrey[300],
-			brown[300],
-			cyan[300],
-			deepOrange[300],
-			deepPurple[300],
-			green[300],
-			grey[300],
-			indigo[300],
-		];
-		return colorArr[randomIndex];
+		return '#ffe3e3';
+		// const randomIndex = Math.floor(Math.random() * 10);
+		// const colorArr = [
+		// 	amber[300],
+		// 	blue[300],
+		// 	blueGrey[300],
+		// 	brown[300],
+		// 	cyan[300],
+		// 	deepOrange[300],
+		// 	deepPurple[300],
+		// 	green[300],
+		// 	grey[300],
+		// 	indigo[300],
+		// ];
+		//return colorArr[randomIndex];
 	}
 };
 export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		const randomIndex = Math.floor(Math.random() * 10);
-		const colorArr = [
-			amber[900],
-			blue[900],
-			blueGrey[900],
-			brown[900],
-			cyan[900],
-			deepOrange[900],
-			deepPurple[900],
-			green[900],
-			grey[900],
-			indigo[900],
-		];
-		return colorArr[randomIndex];
+		return '#ec6363';
+		// const randomIndex = Math.floor(Math.random() * 10);
+		// const colorArr = [
+		// 	amber[900],
+		// 	blue[900],
+		// 	blueGrey[900],
+		// 	brown[900],
+		// 	cyan[900],
+		// 	deepOrange[900],
+		// 	deepPurple[900],
+		// 	green[900],
+		// 	grey[900],
+		// 	indigo[900],
+		// ];
+		//return colorArr[randomIndex];
 	}
 };
 

@@ -163,7 +163,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started'>
 										<ProgressUpArrow />
-										{`${teamsOKRDetails?.teamScore || 0}% Progress in last 7 Days`}
+										{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
 									</Typography>
 								) : (
 									<Typography variant='body2' className='progress-not-started'>
