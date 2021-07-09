@@ -286,7 +286,7 @@ export class DiagramOkrHelper {
 			x + (w + hS),
 			y - h / 2 - top,
 			130,
-			'MY CONTRIBUTORS'
+			'MY CONTRIBUTOR(S)'
 		);
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
 	}

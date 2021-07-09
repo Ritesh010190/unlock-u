@@ -656,7 +656,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
-											goalType === 'kr' && (
+											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && (
 												<MenuItem
 													key={'become-a-contributor'}
 													onClick={(e) => {
@@ -694,7 +694,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('goalAttributeText')} />
 													</MenuItem>,
 												],
-											(okr?.krStatusId === Enums.KR_STATUS_PENDING ||
+											((!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING) ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
 												<MenuItem
 													onClick={() => {
@@ -790,21 +790,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
-											keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
-												<MenuItem
-													key={'delete-all'}
-													onClick={(e: any) => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleDeleteOkr(e, okr, kr, type);
-													}}
-												>
-													<ListItemIcon>
-														<DeleteIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('delete')} />
-												</MenuItem>,
-											],
+											!isLocked &&
+												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
+													<MenuItem
+														key={'delete-all'}
+														onClick={(e: any) => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															handleDeleteOkr(e, okr, kr, type);
+														}}
+													>
+														<ListItemIcon>
+															<DeleteIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('delete')} />
+													</MenuItem>,
+												],
 										]}
 
 									{currentUser &&

@@ -8,8 +8,12 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { getDifferenceBetweenDates } from '../../../config/utils';
-import moment from 'moment';
 import { GoalAttributes } from './GoalAttributes';
+import moment from 'moment';
+// const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+const year = getLocalStorageItem('currentYear') || null;
+const selectedYear = getLocalStorageItem('year') || year;
+const cycleId = getLocalStorageItem('cycleId') || 0;
 
 export interface CompactObjectveCardProps {}
 
@@ -113,7 +117,12 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 							// setGoalDetail({});
 							setdataUpdated({});
 							fetchOkr();
-							props.getAlignmentData();
+							if (props.tabValue === 0) {
+								props.getAlignmentData();
+							} else if (props.tabValue === 1) {
+								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								props.fetchTeamsAlignmentMap(data);
+							}
 						}
 					}
 				} else {
@@ -186,7 +195,6 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 			),
 		};
-		// console.log(getKR, currentORK)
 		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
 		setdataUpdated(obj);
