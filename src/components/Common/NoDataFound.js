@@ -71,7 +71,7 @@ export default function NoDataFound(props) {
 			) : (
 				<div className='no-record-message' align='center'>
 					<Typography variant='h2' component='h2'>
-						{t('CommonOOPS')}
+						{t('NoRecord')}
 					</Typography>
 					<Typography variant='h3'>{t('allDone')}</Typography>
 					<Typography>{t('noOkr')}</Typography>
