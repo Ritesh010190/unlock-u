@@ -17,34 +17,7 @@ import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
 import { Box, Typography } from '@material-ui/core';
 
-let SAMPLE_CSS = `.image-pattern-style {
-  background-color: white;
-  background-size: contain;
-  background-repeat: no-repeat;
-  height: 75px;
-  width: calc((100% - 12px) / 3);
-  cursor: pointer;
-  border: 1px solid #D5D5D5;
-  background-position: center;
-  float: left;
-}
-
-.row {
-  margin-left: 0px;
-  margin-right: 0px;
-}
-
-.row-header {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.property-panel-header {
-  color: rgba(0, 0, 0, .7)
-}
-}`;
 let connectors2 = [];
-
 let diagramInstance;
 let template;
 let dynamicNodes;
@@ -91,6 +64,10 @@ export default class DirectReportsMap extends SampleBase {
 				// diagramInstance.fitToPage({ mode: 'Width' });
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
+				diagramInstance.zoomTo({
+					type: 'ZoomOut',
+					zoomFactor: 0.5,
+				});
 				break;
 			default:
 				break;
@@ -177,7 +154,13 @@ export default class DirectReportsMap extends SampleBase {
 	rendereComplete() {
 		// console.log('compelte render', diagramInstance)
 		if (diagramInstance) {
-			diagramInstance.fitToPage({ mode: 'Width' });
+			// diagramInstance.fitToPage({ mode: 'Width' });
+			// diagramInstance.zoomTo({ zoomOut: 0.2 });
+			diagramInstance.fitToPage();
+			diagramInstance.zoomTo({
+				type: 'ZoomOut',
+				zoomFactor: 0.5,
+			});
 		}
 	}
 
@@ -231,7 +214,6 @@ export default class DirectReportsMap extends SampleBase {
 						</Box>
 					</Box>
 					<div className='control-pane'>
-						<style>{SAMPLE_CSS}</style>
 						<div className='control-section'>
 							<div className='content-wrapper' style={{ width: '100%' }}>
 								<DiagramComponent
