@@ -574,7 +574,8 @@ export const OkrCard: React.FC<any> = (props) => {
 								<Box className='okr-tabpanel-card-bottom'>
 									<Box className='user-progress-text'>
 										{team?.keyCount && team?.keyCount > 0 ? (
-											team?.lastSevenDaysProgress > 0 ? (
+											team?.isDeltaVisible &&
+											(team?.lastSevenDaysProgress > 0 ? (
 												<Typography variant='body2' className='progress-started'>
 													<ProgressUpArrow />
 													{`${team?.teamScore || 0}% Progress in last 7 Days`}
@@ -583,7 +584,7 @@ export const OkrCard: React.FC<any> = (props) => {
 												<Typography variant='body2' className='progress-not-started'>
 													0% Progress in last 7 Days
 												</Typography>
-											)
+											))
 										) : (
 											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 										)}

@@ -147,7 +147,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									) : (
 										<Fragment>
 											{directData?.keyResultCount && directData?.keyResultCount > 0 ? (
-												directData?.lastSevenDaysProgress > 0 ? (
+												directData?.isDeltaVisible &&
+												(directData?.lastSevenDaysProgress > 0 ? (
 													<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 														<ProgressUpArrow />
 														{directData?.lastSevenDaysProgress}% Progress in last 7 Days
@@ -156,7 +157,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 													<Typography variant='body2' className='progress-not-started'>
 														0% Progress in last 7 Days
 													</Typography>
-												)
+												))
 											) : (
 												<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 											)}
