@@ -102,7 +102,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							{/*<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 	                    </Box>*/}
-							{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+							{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 								<Box className='action-message-wrap'>
 									<Box className='action-message'>
 										<InfoIcon />
