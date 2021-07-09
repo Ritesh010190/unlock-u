@@ -292,12 +292,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 													>
 														<Typography className='objective-label'>{item.objectiveName}</Typography>
 														<Typography className='objective-chips'>
-															{item.dueCycle && (
-																<span className='objective-chip quarter-chip'>
-																	{' '}
-																	{item.dueCycle}
-																</span>
-															)}
+															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
 															{item.teamName && (
 																<Tooltip title={item.teamName} arrow>
 																	<span className='objective-chip performance-chip' title={item.teamName}>

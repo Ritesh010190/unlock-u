@@ -119,12 +119,12 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				}
 				return item;
 			});
-			setTeamsOKRDetails((prev:any) => {
+			setTeamsOKRDetails((prev: any) => {
 				return {
-					...prev, 
-					myGoalOkrResponses: updatedList
-				}
-			})
+					...prev,
+					myGoalOkrResponses: updatedList,
+				};
+			});
 		} else {
 			setIsExpandAll(!isExpandAll);
 			const updatedList = teamsOKRDetails?.myGoalOkrResponses.map((item: any) => {
