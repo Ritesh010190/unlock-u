@@ -46,7 +46,6 @@ export default function Login(props) {
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
 	useEffect(() => {
-		debugger;
 		console.log(isAuthenticated);
 		handleLogin('popup');
 	}, []);
@@ -64,7 +63,6 @@ export default function Login(props) {
 	};
 
 	const handleAzure = (loginType) => {
-		debugger;
 		var axios = require('axios').default;
 		var options = {
 			method: 'POST',
@@ -110,7 +108,6 @@ export default function Login(props) {
 	};
 
 	const handleLogout = (logoutType) => {
-		debugger;
 		if (logoutType === 'popup') {
 			instance
 				.logoutPopup({
@@ -136,7 +133,6 @@ export default function Login(props) {
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
 	const ProfileContent = () => {
-		debugger;
 		const { instance, accounts } = useMsal();
 		const [graphData, setGraphData] = useState(null);
 		console.log(isAuthenticated);
@@ -146,7 +142,6 @@ export default function Login(props) {
 				account: accounts[0],
 			})
 			.then((response) => {
-				debugger;
 				setLocalStorageItem('signInStatus', 200);
 				console.log(response.accessToken);
 				setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
@@ -411,7 +406,7 @@ export default function Login(props) {
 				</div>
 			</div>
 		 */}
-			{!isAuthenticated ? (
+			{/* {!isAuthenticated ? (
 				<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
 					AAD Login
 				</Button>
@@ -419,9 +414,9 @@ export default function Login(props) {
 				<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
 					Logout
 				</Button>
-			)}
+			)} */}
 			<AuthenticatedTemplate>
-				<ProfileContent />{' '}
+				<ProfileContent />
 			</AuthenticatedTemplate>
 		</section>
 	);
