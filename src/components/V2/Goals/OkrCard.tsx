@@ -468,7 +468,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				</Box>
 				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
 					<Box className='nudge-message-box'>
-						{teamsOKRDetails.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
+						{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 							<Box className='nudge-bar'>
 								<Typography variant='body2'>
 									{`No progress in last 7 days. Take the next few mins to update progress.`}
@@ -496,6 +496,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					<OkrCardDetails
 						{...props}
 						teamsOKRDetails={teamsOKRDetails}
+						setTeamsOKRDetails={setTeamsOKRDetails}
 						teamsOKR={teamsOKR}
 						getCardColor={getCardColor}
 						getRandomBackgroundColor={getRandomBackgroundColor}
