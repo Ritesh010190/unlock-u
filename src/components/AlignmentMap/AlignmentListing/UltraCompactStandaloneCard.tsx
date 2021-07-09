@@ -74,7 +74,7 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+							{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 								<Box className='card-toggle'>
 									<Box className='action-message-wrap'>
 										<Box className='orphen-action-btn'>

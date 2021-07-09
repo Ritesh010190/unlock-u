@@ -93,7 +93,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+						{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 							<Box className='action-message-wrap'>
 								<Box className='action-message'>
 									<InfoIcon />
