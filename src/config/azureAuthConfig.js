@@ -13,9 +13,9 @@ import { LogLevel } from '@azure/msal-browser';
 export const msalConfig = {
 	auth: {
 		clientId: process.env.REACT_APP_AZURE_CLIENT,
-        client_assertion: process.env.REACT_APP_AZURE_CLIENT_ASSERTION,
-        authority: process.env.REACT_APP_AZURE_AUTHORITY,
-        redirectUri: process.env.REACT_APP_AZURE_REDIRECTURI,
+		client_assertion: process.env.REACT_APP_AZURE_CLIENT_ASSERTION,
+		authority: process.env.REACT_APP_AZURE_AUTHORITY,
+		redirectUri: process.env.REACT_APP_AZURE_REDIRECTURI,
 	},
 	cache: {
 		cacheLocation: 'sessionStorage', // This configures where your cache will be stored

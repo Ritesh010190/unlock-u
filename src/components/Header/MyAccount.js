@@ -17,11 +17,11 @@ import Profile from '../Profile';
 import { LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isModulePermission } from '../../config/utils';
-import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { LOGOUT_INITIATOR_URL } from '../../config/app-url';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
-import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
+import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -51,16 +51,12 @@ export default function MyAccount(props) {
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
 	const logoutUser = async () => {
-		instance.logoutPopup().catch(e => {
+		instance.logoutPopup().catch((e) => {
 			console.error(e);
 		});
 		await props.logoutAction();
 		clearLocalStorage();
-		if (userDetail.ssoLogin) {
-			window.location = LOGIN_INITIATOR_URL;
-		} else {
-			window.location.reload();
-		}
+		window.location = LOGOUT_INITIATOR_URL;
 	};
 
 	const resetPFData = () => {

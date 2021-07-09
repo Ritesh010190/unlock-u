@@ -42,6 +42,7 @@ import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
+import Logout from '../components/Logout';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -282,6 +283,7 @@ export default function AppRoutes(props) {
 	const CustomDomainComponent = () => <CustomLogin {...props} />;
 	const PrivacyPolicyComponent = () => <PrivacyPolicy {...props} />;
 	const TermsOfUseComponent = () => <TermsOfUse {...props} />;
+	const LogoutComponent = () => <Logout {...props} />;
 
 	return (
 		<Switch>
@@ -293,6 +295,7 @@ export default function AppRoutes(props) {
 			<Route path='/unauthorized' exact />
 			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
+			<Route path={'/logout'} exact component={LogoutComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />

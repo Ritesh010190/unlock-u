@@ -9,6 +9,7 @@ export const ROLES = 'roles';
 export const USERS = 'users';
 export const SECRET_LOGIN = '/secretlogin';
 export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
+export const LOGOUT_INITIATOR_URL = '/logout';
 // process.env.NODE_ENV === 'development' ? `${SECRET_LOGIN}` : 'https://passport.compunnel.com';
 export const INSIGHT = '/insight';
 export const ALIGNMENTMAPS = '/alignment-maps';
