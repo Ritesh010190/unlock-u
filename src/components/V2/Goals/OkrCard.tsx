@@ -294,6 +294,14 @@ export const OkrCard: React.FC<any> = (props) => {
 			// viewTeams OKR
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
+			if (teamDetails && teamDetails.length) {
+				const copy = [...teamDetails];
+				const index = teamDetails.indexOf(selectedTeamDetails);
+				const selected = teamDetails[index];
+				copy.splice(index, 1);
+				copy.unshift(selected);
+				setTeamDetails(copy);
+			}
 		}
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
