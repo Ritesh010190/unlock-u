@@ -175,6 +175,14 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'unlockaccount') { //case when user is locked
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: 'unlockaccount/unlockaccount',
+					lockedUser: true,
+				})
+			);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {

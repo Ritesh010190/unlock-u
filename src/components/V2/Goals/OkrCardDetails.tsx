@@ -17,6 +17,7 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
 		teamsOKRDetails,
+		setTeamsOKRDetails,
 		teamsOKR,
 		getCardColor,
 		userDetail,
@@ -103,6 +104,38 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			props.resetOkr();
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
+		}
+	};
+
+	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
+	const expandCollapseAll = (type: number) => {
+		if (type === 1) {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = teamsOKRDetails?.myGoalOkrResponses.map((item: any) => {
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+				return item;
+			});
+			setTeamsOKRDetails((prev:any) => {
+				return {
+					...prev, 
+					myGoalOkrResponses: updatedList
+				}
+			})
+		} else {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = teamsOKRDetails?.myGoalOkrResponses.map((item: any) => {
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+				return item;
+			});
+			setTeamsOKRDetails(updatedList);
 		}
 	};
 
@@ -209,7 +242,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						sortingColumn={props.sortingColumn}
 						sortOrder={props.sortOrder}
 						showArchiveList={false}
-						expandCollapseAll={(type: any) => {}}
+						expandCollapseAll={expandCollapseAll}
 						isExpandAll={false}
 					/>
 					<TeamsOkrList

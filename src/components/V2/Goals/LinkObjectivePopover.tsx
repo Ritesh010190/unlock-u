@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
-import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar } from '@material-ui/core';
+import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar, Tooltip } from '@material-ui/core';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import {
 	SearchIcon,
@@ -279,16 +279,18 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 														<Typography className='objective-label'>{item.objectiveName}</Typography>
 														<Typography className='objective-chips'>
 															{item.dueCycle && (
-																<span className='objective-chip quarter-chip' title={item.dueCycle}>
+																<span className='objective-chip quarter-chip'>
 																	{' '}
 																	{item.dueCycle}
 																</span>
 															)}
 															{item.teamName && (
-																<span className='objective-chip performance-chip' title={item.teamName}>
-																	{' '}
-																	{item.teamName}
-																</span>
+																<Tooltip title={item.teamName} arrow>
+																	<span className='objective-chip performance-chip' title={item.teamName}>
+																		{' '}
+																		{item.teamName}
+																	</span>
+																</Tooltip>
 															)}
 															{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
 														</Typography>

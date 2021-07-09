@@ -3,7 +3,7 @@ import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/materi
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
-import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu } from '@material-ui/core';
+import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu, Tooltip } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
 import { getUserName } from '../../../config/utils';
 import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
@@ -292,15 +292,17 @@ export default class TeamsOkr extends Component {
 								if (index < 4) {
 									if (!this.props.editEnabled) {
 										return (
-											<Chip
-												label={element.fullname}
-												className={`selected-t1 assigned-${index} `}
-												onDelete={() => {
-													this.handleDelete(element.id);
-												}}
-												deleteIcon={<CloseIcon />}
-												title={element.fullname}
-											/>
+											<Tooltip title={element.fullname} arrow>
+												<Chip
+													label={element.fullname}
+													className={`selected-t1 assigned-${index} `}
+													onDelete={() => {
+														this.handleDelete(element.id);
+													}}
+													deleteIcon={<CloseIcon />}
+													title={element.fullname}
+												/>
+											</Tooltip>
 										);
 									} else {
 										return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
@@ -381,9 +383,11 @@ export default class TeamsOkr extends Component {
 							{this.props.editEnabled ? (
 								<span></span>
 							) : this.props.selectedTeams.length > 0 ? (
-								<span className='edit-tree' onClick={this.props.callTreeNodes}>
-									<EditTreeIcon />
-								</span>
+								<Tooltip arrow title={'Edit'}>
+									<span className='edit-tree' onClick={this.props.callTreeNodes}>
+										<EditTreeIcon />
+									</span>
+								</Tooltip>
 							) : (
 								<span></span>
 							)}
