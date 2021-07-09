@@ -694,7 +694,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('goalAttributeText')} />
 													</MenuItem>,
 												],
-											(okr?.krStatusId === Enums.KR_STATUS_PENDING ||
+											((!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING) ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
 												<MenuItem
 													onClick={() => {
