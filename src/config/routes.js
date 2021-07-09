@@ -293,7 +293,7 @@ export default function AppRoutes(props) {
 			<Route path='/unauthorized' exact />
 			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
-			<Route path={"/logout"} exact component={PrivacyPolicyComponent} />
+			<Route path={'/logout'} exact component={PrivacyPolicyComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />

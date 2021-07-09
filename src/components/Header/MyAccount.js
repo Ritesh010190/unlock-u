@@ -51,7 +51,7 @@ export default function MyAccount(props) {
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
 	const logoutUser = async () => {
-		instance.logoutPopup().catch(e => {
+		instance.logoutPopup().catch((e) => {
 			console.error(e);
 		});
 		await props.logoutAction();

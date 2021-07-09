@@ -42,16 +42,14 @@ export default function Login(props) {
 		props.history.push(HOME);
 	}
 
-
 	//AAD login
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
-		useEffect(()=>{
-			debugger;
-			console.log(isAuthenticated);
-	       handleLogin('popup');
-		
-	 	},[]);
+	useEffect(() => {
+		debugger;
+		console.log(isAuthenticated);
+		handleLogin('popup');
+	}, []);
 
 	const handleLogin = (loginType) => {
 		if (loginType === 'popup') {
@@ -92,7 +90,7 @@ export default function Login(props) {
 				username: 'shiv.kumar@compunneldigital.com',
 				password: 'Abcd@123456',
 				grant_type: 'password',
-				redirectUri:'https://unlockokr-ui-dev.azurewebsites.net',
+				redirectUri: 'https://unlockokr-ui-dev.azurewebsites.net',
 
 				// grant_type:'client_credentials',
 				// client_secret:'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
@@ -114,24 +112,24 @@ export default function Login(props) {
 	const handleLogout = (logoutType) => {
 		debugger;
 		if (logoutType === 'popup') {
-			instance.logoutPopup({
-				postLogoutRedirectUri: '/',
-				mainWindowRedirectUri: '/',
-			}).then(()=>{
-
-			//localStorage.clear();
-			props.history.push("logout");
-			 });
-
+			instance
+				.logoutPopup({
+					postLogoutRedirectUri: '/',
+					mainWindowRedirectUri: '/',
+				})
+				.then(() => {
+					//localStorage.clear();
+					props.history.push('logout');
+				});
 		} else if (logoutType === 'redirect') {
-			instance.logoutRedirect({
-				postLogoutRedirectUri: '/',
-			}).then(()=>{
-
-				//localStorage.clear();
-				//props.history.push("logout");
-			 });
-			
+			instance
+				.logoutRedirect({
+					postLogoutRedirectUri: '/',
+				})
+				.then(() => {
+					//localStorage.clear();
+					//props.history.push("logout");
+				});
 		}
 	};
 	/**
@@ -141,7 +139,7 @@ export default function Login(props) {
 		debugger;
 		const { instance, accounts } = useMsal();
 		const [graphData, setGraphData] = useState(null);
-console.log(isAuthenticated);
+		console.log(isAuthenticated);
 		instance
 			.acquireTokenSilent({
 				...loginRequest,
@@ -158,8 +156,6 @@ console.log(isAuthenticated);
 					// password: 'abcd@1234'
 				};
 				props.azureSignInAction(data);
-
-				
 			});
 
 		function RequestProfileData() {
@@ -322,8 +318,8 @@ console.log(isAuthenticated);
 	/*===== Change Navigation END ======*/
 
 	return (
-		<section className='sign-in-area' >
-		{/* <div className='login-screen'>
+		<section className='sign-in-area'>
+			{/* <div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
 						<ClientLogo className='client-logo' />
@@ -415,19 +411,18 @@ console.log(isAuthenticated);
 				</div>
 			</div>
 		 */}
-		 {!isAuthenticated ? (
-								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
-									AAD Login
-								</Button>
-
-							) : (
-								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
-									Logout
-								</Button>
-							)}
-		 <AuthenticatedTemplate>
-							<ProfileContent />{' '}
-						</AuthenticatedTemplate>
+			{!isAuthenticated ? (
+				<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
+					AAD Login
+				</Button>
+			) : (
+				<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
+					Logout
+				</Button>
+			)}
+			<AuthenticatedTemplate>
+				<ProfileContent />{' '}
+			</AuthenticatedTemplate>
 		</section>
 	);
 }
