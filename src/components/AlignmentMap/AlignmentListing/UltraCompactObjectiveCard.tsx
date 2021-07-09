@@ -10,6 +10,9 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import moment from 'moment';
 import { GoalAttributes } from './GoalAttributes';
+const year = getLocalStorageItem('currentYear') || null;
+const selectedYear = getLocalStorageItem('year') || year;
+const cycleId = getLocalStorageItem('cycleId') || 0;
 
 export interface UltraCompactObjectiveCardProps {}
 
@@ -114,7 +117,12 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							// setGoalDetail({});
 							setdataUpdated({});
 							fetchOkr();
-							props.getAlignmentData();
+							if (props.tabValue === 0) {
+								props.getAlignmentData();
+							} else if (props.tabValue === 1) {
+								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								props.fetchTeamsAlignmentMap(data);
+							}
 						}
 					}
 				} else {
