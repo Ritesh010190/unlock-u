@@ -96,7 +96,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					keyDetails?.contributors && keyDetails.contributors.length > 0
 						? keyDetails.contributors.map((item: any) => {
 								item.objectiveName = goalDetail.okr.objectiveName;
-								item.krStatusId = Enums.KR_STATUS_PENDING;
+								if (!item.goalId) {
+									item.krStatusId = Enums.KR_STATUS_PENDING;
+								}
 								return item;
 						  })
 						: [],
