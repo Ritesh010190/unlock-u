@@ -240,7 +240,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						sortOrder={props.sortOrder}
 						showArchiveList={false}
 						expandCollapseAll={expandCollapseAll}
-						isExpandAll={false}
+						isExpandAll={isExpandAll}
 					/>
 					<TeamsOkrList
 						{...props}
