@@ -31,7 +31,7 @@ export const PageHeader: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let unlockUser = getLocalStorageItem('unlockUser') || null;
-		if(listOkrResult && listOkrResult.isLocked && unlockUser){
+		if (listOkrResult && listOkrResult.isLocked && unlockUser) {
 			setModalProps({
 				open: true,
 				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),

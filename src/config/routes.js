@@ -175,7 +175,8 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
-		} else if (urlType === 'unlockaccount') { //case when user is locked
+		} else if (urlType === 'unlockaccount') {
+			//case when user is locked
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
