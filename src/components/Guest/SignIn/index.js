@@ -46,6 +46,13 @@ export default function Login(props) {
 	//AAD login
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
+		useEffect(()=>{
+			debugger;
+			console.log(isAuthenticated);
+	       handleLogin('popup');
+		
+	 	},[]);
+
 	const handleLogin = (loginType) => {
 		if (loginType === 'popup') {
 			instance.loginPopup(loginRequest).catch((e) => {
@@ -105,31 +112,45 @@ export default function Login(props) {
 	};
 
 	const handleLogout = (logoutType) => {
+		debugger;
 		if (logoutType === 'popup') {
 			instance.logoutPopup({
 				postLogoutRedirectUri: '/',
 				mainWindowRedirectUri: '/',
-			});
+			}).then(()=>{
+
+			//localStorage.clear();
+			props.history.push("logout");
+			 });
+
 		} else if (logoutType === 'redirect') {
 			instance.logoutRedirect({
 				postLogoutRedirectUri: '/',
-			});
+			}).then(()=>{
+
+				//localStorage.clear();
+				//props.history.push("logout");
+			 });
+			
 		}
 	};
 	/**
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
 	const ProfileContent = () => {
+		debugger;
 		const { instance, accounts } = useMsal();
 		const [graphData, setGraphData] = useState(null);
-
+console.log(isAuthenticated);
 		instance
 			.acquireTokenSilent({
 				...loginRequest,
 				account: accounts[0],
 			})
 			.then((response) => {
+				debugger;
 				setLocalStorageItem('signInStatus', 200);
+				console.log(response.accessToken);
 				setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
 				const data = {
 					// userEmail: 'puja.kumari@compunneldigital.com'
@@ -137,6 +158,8 @@ export default function Login(props) {
 					// password: 'abcd@1234'
 				};
 				props.azureSignInAction(data);
+
+				
 			});
 
 		function RequestProfileData() {
@@ -153,7 +176,7 @@ export default function Login(props) {
 
 		return (
 			<>
-				<h5 className='card-title'>Welcome {accounts[0].name}</h5>
+				{/* <h5 className='card-title'>Welcome {accounts !=null && accounts[0]!=null && accounts[0].name}</h5> */}
 				{graphData && (
 					<Button variant='secondary' onClick={RequestProfileData}>
 						Request Profile Information
@@ -299,8 +322,8 @@ export default function Login(props) {
 	/*===== Change Navigation END ======*/
 
 	return (
-		<section className='sign-in-area'>
-			<div className='login-screen'>
+		<section className='sign-in-area' >
+		{/* <div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
 						<ClientLogo className='client-logo' />
@@ -375,13 +398,9 @@ export default function Login(props) {
 									Logout
 								</Button>
 							)}
-							{/* <Button type='button' className='btn1 login-btn' onClick={() => handleAzure('popup')}>
-								Sign in Test
-							</Button> */}
+							
 						</form>
-						<AuthenticatedTemplate>
-							<ProfileContent />{' '}
-						</AuthenticatedTemplate>
+						
 
 						<div className='footer-content'>
 							<Typography variant='body2'>
@@ -395,6 +414,20 @@ export default function Login(props) {
 					</div>
 				</div>
 			</div>
+		 */}
+		 {!isAuthenticated ? (
+								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
+									AAD Login
+								</Button>
+
+							) : (
+								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
+									Logout
+								</Button>
+							)}
+		 <AuthenticatedTemplate>
+							<ProfileContent />{' '}
+						</AuthenticatedTemplate>
 		</section>
 	);
 }
