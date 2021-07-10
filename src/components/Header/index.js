@@ -74,10 +74,10 @@ export default function Header(props) {
 	};
 
 	const checkDrawer = () => {
-		if(open){
+		if (open) {
 			setOpen(false);
 		}
-	}
+	};
 
 	useEffect(() => {
 		window.onfocus = function () {
