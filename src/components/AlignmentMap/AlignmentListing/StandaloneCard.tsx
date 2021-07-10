@@ -44,14 +44,14 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 				<Box className='objective-section wrapper-grey'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
-							{okr?.isContributorExist === true && (
+							{/* {okr?.isContributorExist === true && (
 								<IconButton className='connect-icon connect-icon-first'>
 									<IndividualSmallIcon />
 								</IconButton>
 							)}
 							<IconButton className='connect-icon connect-icon-link'>
 								<LinkIcon />
-							</IconButton>
+							</IconButton> */}
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img alt='' src={krFlag} />

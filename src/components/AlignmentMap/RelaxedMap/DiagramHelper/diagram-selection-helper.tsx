@@ -182,7 +182,7 @@ export class DiagramSelectionHelper {
 	}
 	GetKrResultItem(actualObject: any) {
 		if (actualObject && (actualObject.id.indexOf(krResIdPrefix + '_') >= 0
-			|| actualObject.id.indexOf(staIdPrefix + '_') >= 0)) {
+			|| actualObject.id.indexOf(staIdPrefix + '-') >= 0)) {
 			return actualObject;
 		}
 		return null;
@@ -407,7 +407,7 @@ export class DiagramSelectionHelper {
 		if (krId) {
 			krId = krId.toString();
 			if (krId.indexOf(staIdPrefix + ':') >= 0) {
-				return staIdPrefix + '_' + krId.substring(4, krId.length) + '_okrItem';
+				return staIdPrefix + '-' + krId.substring(4, krId.length) + '_okrItem';
 			}
 			return krResIdPrefix + '_' + krId;
 		}
@@ -418,7 +418,7 @@ export class DiagramSelectionHelper {
 		if (krId) {
 			krId = krId.toString();
 			if (krId.indexOf(staIdPrefix + ':') >= 0) {
-				let eleId = staIdPrefix + '_' + krId.substring(4, krId.length) + '_okrItem_content_html_element';
+				let eleId = staIdPrefix + '-' + krId.substring(4, krId.length) + '_okrItem_content_html_element';
 				return document.querySelector("#" + eleId + " .orphan-card")!;
 			} else {
 				return document.getElementById(elementId = 'kr_' + krId)!;
