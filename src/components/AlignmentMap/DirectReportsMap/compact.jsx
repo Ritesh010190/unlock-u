@@ -89,6 +89,10 @@ export default class DirectReportsMapCompact extends SampleBase {
 				// diagramInstance.fitToPage({ mode: 'Width' });
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
+				diagramInstance.zoomTo({
+					type: 'ZoomOut',
+					zoomFactor: 0.5,
+				});
 				break;
 			default:
 				break;
@@ -168,7 +172,13 @@ export default class DirectReportsMapCompact extends SampleBase {
 
 	rendereComplete() {
 		if (diagramInstance) {
-			diagramInstance.fitToPage({ mode: 'Width' });
+			// diagramInstance.fitToPage({ mode: 'Width' });
+			diagramInstance.fitToPage();
+			// diagramInstance.zoomTo({ zoomOut: 0.9 });
+			diagramInstance.zoomTo({
+				type: 'ZoomOut',
+				zoomFactor: 0.5,
+			});
 		}
 	}
 

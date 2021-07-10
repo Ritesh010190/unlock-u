@@ -532,6 +532,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('requestOnetoOne')} />
 										</MenuItem>,
+										<MenuItem
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												setAnchorEl(null);
+												setOpenMenu(false);
+												nudgePerson(okr, type);
+											}}
+										>
+											<ListItemIcon>
+												<NudgeTeamIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('nudgePerson')} />
+										</MenuItem>,
 									]}
 
 									{directReports && [
