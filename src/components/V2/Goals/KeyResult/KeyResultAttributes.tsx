@@ -1309,7 +1309,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}
 											className='current-value'
 											label={'Current'}
-											placeholder={selectedCurrency ? '0.00' : '0'}
+											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
 											helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
@@ -1352,7 +1352,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}
 											className='target-value'
 											label={'Target'}
-											placeholder={selectedCurrency ? '0.00' : '0'}
+											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
 											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
