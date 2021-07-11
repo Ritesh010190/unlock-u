@@ -90,6 +90,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [modalOpen, setModalOpen] = useState(false);
 
 	useEffect(() => {
 		// if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
@@ -240,6 +241,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					requestOneOnOne: true,
 					employeeId: employeeId,
 				});
+				setModalOpen(true);
 				break;
 			default:
 				setDrawer({
@@ -251,6 +253,47 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				handleClose(e);
 				break;
 		}
+	};
+
+	/** request 1:1 api calling */
+	const handleCloseModalRequestOneOnOne = (e: any, type: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const { userDetail } = props;
+		if (type === 1) {
+			const data = {
+				requestType: 4,
+				requestedTo: drawer.employeeId,
+				requestedFrom: userDetail.employeeId,
+				onetoOneRemark: t('thankyouFeedback'),
+			};
+			setModalOpen(false);
+			props
+				.requestOneToOnePersonalFeedback(data)
+				.then((response: any) => {
+					if (Boolean(response) && response.data && response.data.status === 200) {
+						enqueueSnackbar(t('requestRaisedSuccessfully'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					} else {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys: any = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item: any) => responseAPI[item]);
+						enqueueSnackbar(messages, {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				})
+				.catch((error: any) => {
+					enqueueSnackbar(t('errorRaisingRequest'), {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				});
+		}
+		setModalOpen(false);
 	};
 
 	// ======= Add contributor  =============//
@@ -1061,16 +1104,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{drawer.requestOneOnOne && !Boolean(currentUser) && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'requestOneOnOne'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.requestOneOnOne}
-					currentUser={currentUser}
-					showPersonalFeedback={false}
-					setFeedbackData={() => {}}
+			{drawer.requestOneOnOne && modalOpen && (
+				<AlertDialog
+					module='oneToOne'
+					message={t('requestOnToOneMsg')}
+					handleCloseModal={handleCloseModalRequestOneOnOne}
+					modalOpen={modalOpen}
 				/>
 			)}
 
