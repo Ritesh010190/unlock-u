@@ -1566,3 +1566,11 @@
 	background: #f3f8fc;
 	border: 1px solid #d3d3d3;
 }
+.alignmentmap-contributorPopup {
+	min-width: 336px;
+}
+.contributor-details-popover {
+	&.alignmentmap-contributorPopup {
+		min-width: 336px !important;
+	}
+}
