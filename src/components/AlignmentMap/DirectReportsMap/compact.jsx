@@ -67,7 +67,7 @@ export default class DirectReportsMapCompact extends SampleBase {
 		dynamicNodes.unshift({
 			...parentNode[0],
 			id: 'parent',
-			offsetX: 350,
+			offsetX: 200,
 			offsetY: 150,
 			// offsetY: 420,
 			shape: { type: 'HTML' },
@@ -89,6 +89,10 @@ export default class DirectReportsMapCompact extends SampleBase {
 				// diagramInstance.fitToPage({ mode: 'Width' });
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
+				diagramInstance.zoomTo({
+					type: 'ZoomOut',
+					zoomFactor: 0.5,
+				});
 				break;
 			default:
 				break;
@@ -168,7 +172,13 @@ export default class DirectReportsMapCompact extends SampleBase {
 
 	rendereComplete() {
 		if (diagramInstance) {
-			diagramInstance.fitToPage({ mode: 'Width' });
+			// diagramInstance.fitToPage({ mode: 'Width' });
+			diagramInstance.fitToPage();
+			// diagramInstance.zoomTo({ zoomOut: 0.9 });
+			diagramInstance.zoomTo({
+				type: 'ZoomOut',
+				zoomFactor: 0.5,
+			});
 		}
 	}
 
@@ -240,11 +250,11 @@ export default class DirectReportsMapCompact extends SampleBase {
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									scrollSettings={{
-										canAutoScroll: true,
-										scrollLimit: 'Infinity',
-										horizontalOffset: 0,
-									}}
+									// scrollSettings={{
+									// 	// canAutoScroll: true,
+									// 	scrollLimit: 'Infinity',
+									// 	// horizontalOffset: 0,
+									// }}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
@@ -259,15 +269,15 @@ export default class DirectReportsMapCompact extends SampleBase {
 }
 
 function getNodeDefaults(node, filters, data) {
-	node.height = 80;
-	node.width = 200;
+	node.height = 120;
+	node.width = 500;
 	if (node.id === 'parent') {
 		node.width = 120;
 		node.height = 120;
 		// if (filters.length) {
 		setTimeout(() => {
 			// node.offsetY = 80;
-			node.offsetX = 352;
+			node.offsetX = 202;
 		}, 0);
 		// }
 

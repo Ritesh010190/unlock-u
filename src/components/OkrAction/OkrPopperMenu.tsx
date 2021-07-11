@@ -77,19 +77,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr?.goalObjectiveId || okr?.objectiveId : keyData?.goalKeyId || keyData?.krId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
-	const [modalProps, setModalProps] = useState({
-		open: false,
-		type: '',
-		message: '',
-		module: '',
-		details: { employeeId: 0 },
-		actionType: '',
-	});
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [modalOpen, setModalOpen] = useState(false);
 
 	useEffect(() => {
 		// if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
@@ -147,57 +140,34 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	};
 
 	const nudgePerson = (selectedPersonDetails: any, type: string) => {
-		setModalProps({
-			open: true,
-			type: 'nudgeTeam',
-			message: `Are you sure want to nudge to ${selectedPersonDetails.firstName} ${selectedPersonDetails.lastName}?`,
-			module: 'nudgeTeam',
-			details: selectedPersonDetails,
-			actionType: type,
-		});
-	};
-
-	const handleCloseModal = async (event: any, type: Number) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 1) {
-			const { employeeId } = modalProps?.details;
-			const apiRequest = {
-				empId: employeeId || 0,
-				cycle: currentCycleId || 0,
-				year: selectedYear || 0,
-			};
-			props
-				.updateNudgePerson(apiRequest)
-				.then((response: any) => {
-					if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-						const { messageList } = response?.data;
-						if (messageList) {
-							const keys = Object.keys(messageList);
-							const messages = keys.map((item) => messageList[item]);
-							showApiMsgs(messages, 'success');
-						}
-					} else {
-						const { messageList } = response?.data;
-						if (messageList) {
-							const keys = Object.keys(messageList);
-							const messages = keys.map((item) => messageList[item]);
-							showApiMsgs(messages, 'error');
-						}
+		const { employeeId } = selectedPersonDetails;
+		const apiRequest = {
+			empId: employeeId || 0,
+			cycle: currentCycleId || 0,
+			year: selectedYear || 0,
+		};
+		props
+			.updateNudgePerson(apiRequest)
+			.then((response: any) => {
+				if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data;
+					if (messageList) {
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						showApiMsgs(messages, 'success');
 					}
-				})
-				.catch((_error: any) => {
-					showApiMsgs(t('internalServerError'), 'error');
-				});
-		}
-		setModalProps({
-			open: false,
-			type: '',
-			message: '',
-			module: '',
-			details: { employeeId: 0 },
-			actionType: '',
-		});
+				} else {
+					const { messageList } = response?.data;
+					if (messageList) {
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						showApiMsgs(messages, 'error');
+					}
+				}
+			})
+			.catch((_error: any) => {
+				showApiMsgs(t('internalServerError'), 'error');
+			});
 	};
 
 	const showApiMsgs = (msg: any, variant: any) => {
@@ -240,6 +210,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					requestOneOnOne: true,
 					employeeId: employeeId,
 				});
+				setModalOpen(true);
 				break;
 			default:
 				setDrawer({
@@ -251,6 +222,47 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				handleClose(e);
 				break;
 		}
+	};
+
+	/** request 1:1 api calling */
+	const handleCloseModalRequestOneOnOne = (e: any, type: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const { userDetail } = props;
+		if (type === 1) {
+			const data = {
+				requestType: 4,
+				requestedTo: drawer.employeeId,
+				requestedFrom: userDetail.employeeId,
+				onetoOneRemark: t('thankyouFeedback'),
+			};
+			setModalOpen(false);
+			props
+				.requestOneToOnePersonalFeedback(data)
+				.then((response: any) => {
+					if (Boolean(response) && response.data && response.data.status === 200) {
+						enqueueSnackbar(t('requestRaisedSuccessfully'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					} else {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys: any = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item: any) => responseAPI[item]);
+						enqueueSnackbar(messages, {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				})
+				.catch((error: any) => {
+					enqueueSnackbar(t('errorRaisingRequest'), {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				});
+		}
+		setModalOpen(false);
 	};
 
 	// ======= Add contributor  =============//
@@ -532,6 +544,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('requestOnetoOne')} />
 										</MenuItem>,
+										<MenuItem
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												setAnchorEl(null);
+												setOpenMenu(false);
+												nudgePerson(okr, type);
+											}}
+										>
+											<ListItemIcon>
+												<NudgeTeamIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('nudgePerson')} />
+										</MenuItem>,
 									]}
 
 									{directReports && [
@@ -679,6 +705,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											!isLocked &&
 												goalType === 'okr' &&
 												okr.objectiveType === 1 &&
+												((okr.teamId && okr.owner === userDetail.employeeId) ||
+													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'key-result-attribute'}
@@ -727,6 +755,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											goalType === 'kr' &&
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
+												((kr.teamId && kr.owner === userDetail.employeeId) ||
+													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'req-feedback-okr2'}
@@ -1047,16 +1077,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{drawer.requestOneOnOne && !Boolean(currentUser) && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'requestOneOnOne'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.requestOneOnOne}
-					currentUser={currentUser}
-					showPersonalFeedback={false}
-					setFeedbackData={() => {}}
+			{drawer.requestOneOnOne && modalOpen && (
+				<AlertDialog
+					module='oneToOne'
+					message={t('requestOnToOneMsg')}
+					handleCloseModal={handleCloseModalRequestOneOnOne}
+					modalOpen={modalOpen}
 				/>
 			)}
 
@@ -1099,15 +1125,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						/>
 					</Fragment>
 				</OKRDrawer>
-			)}
-
-			{modalProps.open && (
-				<AlertDialog
-					module={modalProps.module ? modalProps.module : 'user'}
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
 			)}
 		</Fragment>
 	);

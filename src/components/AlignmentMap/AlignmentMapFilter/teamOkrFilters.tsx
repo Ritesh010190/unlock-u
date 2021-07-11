@@ -20,8 +20,9 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
 import ProgressLabel from '../../Common/ProgressLabel';
-const year = getLocalStorageItem('currentYear' || 'year') || null;
-const cycleId = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
+import { setYear } from 'date-fns/esm';
+// const year = getLocalStorageItem('currentYear' || 'year') || null;
+// const cycleId = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
 // const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
 // import uniqBy from 'lodash/uniqBy';
 
@@ -30,9 +31,18 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [organisations, setOrganisations] = useState<any[]>([]);
+	const [year, setYear] = useState<any>(null);
+	const [cycleId, setCycleId] = useState<any>(null);
 
 	useEffect(() => {
-		if (cycleId > 0) {
+		const year = getLocalStorageItem('currentYear' || 'year') || null;
+		const cycle = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
+		setYear(year);
+		setCycleId(cycle);
+	}, []);
+
+	useEffect(() => {
+		if (cycleId && cycleId > 0) {
 			getTeamDetails();
 		}
 	}, [cycleId]);

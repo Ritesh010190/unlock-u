@@ -68,7 +68,7 @@ export default class DirectReportsMapUltra extends SampleBase {
 		dynamicNodes.unshift({
 			...parentNode[0],
 			id: 'parent',
-			offsetX: 380,
+			offsetX: 200,
 			offsetY: 100,
 			shape: { type: 'HTML' },
 			data: parentNode[0],
@@ -89,6 +89,10 @@ export default class DirectReportsMapUltra extends SampleBase {
 				// diagramInstance.fitToPage({ mode: 'Width' });
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
+				diagramInstance.zoomTo({
+					type: 'ZoomOut',
+					zoomFactor: 0.5,
+				});
 				break;
 			default:
 				break;
@@ -171,7 +175,12 @@ export default class DirectReportsMapUltra extends SampleBase {
 	}
 
 	rendereComplete() {
-		diagramInstance.fitToPage({ mode: 'Width' });
+		// diagramInstance.fitToPage({ mode: 'Width' });
+		diagramInstance.fitToPage();
+		diagramInstance.zoomTo({
+			type: 'ZoomOut',
+			zoomFactor: 0.5,
+		});
 	}
 
 	render() {
@@ -242,11 +251,11 @@ export default class DirectReportsMapUltra extends SampleBase {
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									scrollSettings={{
-										canAutoScroll: true,
-										scrollLimit: 'Infinity',
-										horizontalOffset: 0,
-									}}
+									// scrollSettings={{
+									// 	canAutoScroll: true,
+									// 	scrollLimit: 'Infinity',
+									// 	horizontalOffset: 0,
+									// }}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
@@ -261,15 +270,15 @@ export default class DirectReportsMapUltra extends SampleBase {
 }
 
 function getNodeDefaults(node, filters, data) {
-	node.height = 50;
-	node.width = 140;
+	node.height = 80;
+	node.width = 400;
 	if (node.id === 'parent') {
 		node.width = 120;
 		node.height = 120;
 		// if (filters.length) {
 		setTimeout(() => {
 			// node.offsetY = 102;
-			node.offsetX = 382;
+			node.offsetX = 202;
 		}, 0);
 		// }
 		// if (diagramInstance) {
