@@ -532,7 +532,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			const items = reorder(myGoalList, result.source.index, result.destination.index);
 			const data = items.map((ele: any, index: number) => {
-				const goalType = ele.assignmentTypeId === 1 ? 1 : 2;
+				const goalType = ele.assignmentTypeId === 1 ? 2 : 1;
 				const goalId = ele.assignmentTypeId === 1 ? ele.goalKeyId : ele.goalObjectiveId;
 				return { goalId, sequence: index, goalType, goalCycleId: currentCycleId };
 			});
