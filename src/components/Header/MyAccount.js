@@ -51,15 +51,10 @@ export default function MyAccount(props) {
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
 	const logoutUser = async () => {
-		const resp = await instance
+		await instance
 			.logoutPopup()
-			.then((e) => {
-				console.error('then ', e);
-			})
-			.catch((e) => {
-				console.error('ggggggggggggggg', e);
-			});
-		console.log('res==========>', resp);
+			.then(() => {})
+			.catch(() => {});
 		await props.logoutAction();
 		clearLocalStorage();
 		window.location = LOGOUT_INITIATOR_URL;
