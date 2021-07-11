@@ -599,6 +599,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetailsType={true}
 								isOnHoverVisible={true}
 								poperContainer={false}
+								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 							/>
 						</Box>
 
