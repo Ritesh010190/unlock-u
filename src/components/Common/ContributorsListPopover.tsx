@@ -46,6 +46,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		loginUserAvatar,
 		currentUser,
 		poperContainer,
+		contributorClassName,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -96,7 +97,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 
 	return (
 		<Popper
-			className='contributor-details-popover'
+			className={contributorClassName || 'contributor-details-popover'}
 			open={open}
 			anchorEl={anchorEl}
 			transition

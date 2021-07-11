@@ -47,7 +47,9 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				children={
 					<KrDeclineAttributesDetail {...props} declineMessage={declineMessage} setDeclineMessage={setDeclineMessage} />
 				}
-				handleDrawerClose={(event: any) =>
+				handleDrawerClose={(event: any) => {
+					event.preventDefault();
+					event.stopPropagation();
 					handleDeclineDrawerClose(
 						event,
 						'close',
@@ -58,8 +60,8 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 						goalId,
 						goalType,
 						sourceContributor
-					)
-				}
+					);
+				}}
 				handleSaveClick={(event: any) =>
 					handleDeclineDrawerClose(
 						event,
@@ -73,7 +75,9 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 						sourceContributor
 					)
 				}
-				handleCancelClick={(event: any) =>
+				handleCancelClick={(event: any) => {
+					event.preventDefault();
+					event.stopPropagation();
 					handleDeclineDrawerClose(
 						event,
 						'requestOneOnOne',
@@ -84,8 +88,8 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 						goalId,
 						goalType,
 						sourceContributor
-					)
-				}
+					);
+				}}
 				hideDefaultButton={false}
 				cancelBtnText={'Request 1:1'}
 				saveButtonText={'Decline'}

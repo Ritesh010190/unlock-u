@@ -232,7 +232,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		if (type === 1) {
 			const data = {
 				requestType: 4,
-				requestedTo: drawer.employeeId,
+				requestedTo: [drawer.employeeId],
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: t('thankyouFeedback'),
 			};
