@@ -466,7 +466,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														(kr?.owner === userDetail?.employeeId ||
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
-																okr?.createdBy === userDetail?.employeeId)) && (
+																okr?.createdBy === userDetail?.employeeId) ||
+															(okr.myGoalsDetails && kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}

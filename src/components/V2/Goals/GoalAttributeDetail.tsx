@@ -374,27 +374,31 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const setOwnerInGoalAttribute = (selectedLink: any) => {
 		let goalAttributeData = Object.assign({}, goalsAttribute);
-		goalAttributeData.owner = selectedLink.employeeId;
-		goalAttributeData.ownerDesignation = selectedLink.designation;
-		goalAttributeData.ownerEmailId = selectedLink.employeeId;
-		goalAttributeData.ownerFirstName = selectedLink.firstName;
-		goalAttributeData.ownerLastName = selectedLink.lastName;
-		goalAttributeData.ownerImagePath = selectedLink.imagePath;
-		goalAttributeData.ownerEmployeeCode = selectedLink.employeeCode;
 		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
 			kr.owner = selectedLink.employeeId;
 			kr.ownerDesignation = selectedLink.designation;
 			kr.ownerEmailId = selectedLink.employeeId;
 			kr.ownerFirstName = selectedLink.firstName;
 			kr.ownerLastName = selectedLink.lastName;
-			kr.ownerImagePath = selectedLink.imagePath;
+			kr.ownerImagePath = selectedLink.imagePath ? selectedLink.imagePath : '';
 			kr.ownerEmployeeCode = selectedLink.employeeCode;
 			kr.contributors =
 				kr.contributors && kr.contributors.length
 					? kr.contributors.filter((item: any) => item.employeeId !== selectedLink.employeeId)
 					: [];
 		});
-		setGoalsAttribute(goalAttributeData);
+		console.log(selectedLink);
+		setGoalsAttribute({
+			...goalsAttribute,
+			owner: selectedLink.employeeId,
+			ownerDesignation: selectedLink.designation,
+			ownerEmailId: selectedLink.employeeId,
+			ownerFirstName: selectedLink.firstName,
+			ownerLastName: selectedLink.lastName,
+			ownerImagePath: selectedLink.imagePath ? selectedLink.imagePath : '',
+			ownerEmployeeCode: selectedLink.employeeCode,
+			myGoalsDetails: goalAttributeData?.myGoalsDetails,
+		});
 		setAddContributorOpen(false);
 	};
 
@@ -502,7 +506,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 	const resetObjectiveId = async () => {
 		if (modalProps.type === 'contibutor') {
-			let contributorDetails = goalsAttribute;
+			let contributorDetails = Object.assign({}, goalsAttribute);
 			let selectedLink = modalProps.data.selectedLink;
 			let isNewParsingDone = false;
 			modalProps.data.contributorData.forEach((contributor: any) => {
@@ -524,6 +528,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									: [];
 						});
 						objectiveDetail.myGoalsDetails = contributorDetails?.myGoalsDetails;
+						contributorDetails = {
+							...contributorDetails,
+							owner: selectedLink.employeeId,
+							ownerDesignation: selectedLink.designation,
+							ownerEmailId: selectedLink.employeeId,
+							ownerFirstName: selectedLink.firstName,
+							ownerLastName: selectedLink.lastName,
+							ownerImagePath: selectedLink.imagePath,
+							ownerEmployeeCode: selectedLink.employeeCode,
+						};
 						setGoalsAttribute(contributorDetails);
 					}
 				} else {
@@ -829,7 +843,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												{goalTypes && goalTypes.length ? (
 													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 														{goalTypes.map((item: any) =>
-															item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate ? (
+															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
+															(loggedInUserDetail.isTeamLeader === false && item.goalTypeId === Enums.ONE) ? (
 																''
 															) : (
 																<OKRButton
