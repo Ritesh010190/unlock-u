@@ -923,6 +923,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 					<Popper
 						className='popper-progress-bar alignment-popper-progress-bar'
+						style={{ pointerEvents: 'none' }}
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom'
