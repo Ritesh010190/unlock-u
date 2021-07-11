@@ -229,18 +229,19 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	const fetchIfTeamVisible = () =>{
-		props.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}&a=1`)
+	const fetchIfTeamVisible = () => {
+		props
+			.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}&a=1`)
 			.then((response: any) => {
-				if(response.data?.entityList?.length > 0) {
+				if (response.data?.entityList?.length > 0) {
 					setIsTeamTabVisible(true);
 				} else {
-					if(response.data?.messageList?.empId > 0) {
+					if (response.data?.messageList?.empId > 0) {
 						setIsTeamTabVisible(false);
 					}
 				}
 			});
-	} 
+	};
 
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);

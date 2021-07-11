@@ -397,7 +397,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			ownerLastName: selectedLink.lastName,
 			ownerImagePath: selectedLink.imagePath ? selectedLink.imagePath : '',
 			ownerEmployeeCode: selectedLink.employeeCode,
-			myGoalsDetails: goalAttributeData?.myGoalsDetails
+			myGoalsDetails: goalAttributeData?.myGoalsDetails,
 		});
 		setAddContributorOpen(false);
 	};
