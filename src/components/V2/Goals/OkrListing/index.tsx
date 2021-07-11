@@ -67,6 +67,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		scrollTo,
 		setHighlightGoalId,
+		isTeamTabVisible,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1835,7 +1836,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							{/* <Typography variant='h3' className='home-title'>
 						{showArchiveList ? t('archive') : t('myGoals')}
 						</Typography> */}
-							<OkrListingTabs handleTabChange={handleTabChange} tabValue={tabValue} userDetail={userDetail} />
+							<OkrListingTabs handleTabChange={handleTabChange} isTeamTabVisible={isTeamTabVisible} tabValue={tabValue} userDetail={userDetail} />
 							{!showAddGoal && (
 								<Box className='goal-okr-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}

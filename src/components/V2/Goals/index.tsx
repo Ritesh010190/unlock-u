@@ -53,6 +53,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
 	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
+	const [isTeamTabVisible, setIsTeamTabVisible] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -214,6 +215,7 @@ export const Goals: React.FC<any> = (props) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
+			fetchIfTeamVisible();
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
@@ -222,9 +224,23 @@ export const Goals: React.FC<any> = (props) => {
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
 				props.getDashboardDetail(data, isLoader);
+				fetchIfTeamVisible();
 			}
 		}
 	};
+
+	const fetchIfTeamVisible = () =>{
+		props.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}&a=1`)
+			.then((response: any) => {
+				if(response.data?.entityList?.length > 0) {
+					setIsTeamTabVisible(true);
+				} else {
+					if(response.data?.messageList?.empId > 0) {
+						setIsTeamTabVisible(false);
+					}
+				}
+			});
+	} 
 
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
@@ -681,6 +697,7 @@ export const Goals: React.FC<any> = (props) => {
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
 						setShowAlignGoal={setShowAlignGoal}
+						isTeamTabVisible={isTeamTabVisible}
 					/>
 				</Box>
 			</Box>

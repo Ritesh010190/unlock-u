@@ -410,9 +410,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							ownerLastName: goalsAttribute.ownerLastName
 								? goalsAttribute.ownerLastName
 								: objectiveDetail.ownerLastName,
-							ownerImagePath: goalsAttribute.ownerImagePath
-								? goalsAttribute.ownerImagePath
-								: objectiveDetail.ownerImagePath,
+							ownerImagePath: goalsAttribute.ownerImagePath,
 							ownerEmployeeCode: goalsAttribute.ownerEmployeeCode
 								? goalsAttribute.ownerEmployeeCode
 								: objectiveDetail.ownerEmployeeCode,

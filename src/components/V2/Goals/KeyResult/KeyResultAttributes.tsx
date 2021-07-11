@@ -639,7 +639,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
-				krStatusId: 2,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
 				year: year,
@@ -766,14 +765,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
 			return true;
 		}
-		let ownerId = null;
-		if (goalDetail && goalDetail?.okr?.goalTypeId) {
-			ownerId = goalDetail.okr.owner;
-		} else {
-			ownerId = objectiveDetail.owner;
-		}
-		if (ownerId !== null && ownerId != loggedInUserDetail.employeeId) {
-			return true;
+		if(goalDetail?.okr?.goalTypeId == 1 || objectiveDetail.goalTypeId === 1){
+			let ownerId = null;
+			if (goalDetail && goalDetail?.okr?.goalTypeId) {
+				ownerId = goalDetail.okr.owner;
+			} else {
+				ownerId = objectiveDetail.owner;
+			}
+			if (ownerId !== null && ownerId != loggedInUserDetail.employeeId) {
+				return true;
+			}
 		}
 		if (objectiveDetail?.isPrivate) {
 			return true;
@@ -1401,7 +1402,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<Box display='flex' alignItems='center'>
 											{!currentUser ? (
 												<OKRButton
-													className='add-btn2'
+													className = {`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 													icon={<AddIconSvg />}
 													color='primary'
 													handleClick={onHandleAddUserClick}
@@ -1415,7 +1416,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
 												<OKRButton
-													className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+													className = {`${isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'} ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
@@ -1423,7 +1424,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												/>
 											) : (
 												<OKRButton
-													className={'expand-btn collapse disabled'}
+													className = {`expand-btn collapse disabled ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
