@@ -577,7 +577,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							type={'krAlignmentMap'}
 							t={t}
 							updateProgress={props.updateProgress}
-							showEditLoader={() => {}}
+							showEditLoader={props.showEditLoader}
 							currentUser={currentUser}
 							okrMasterData={props.okrMasterData}
 						/>

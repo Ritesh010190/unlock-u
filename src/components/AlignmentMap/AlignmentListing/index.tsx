@@ -686,9 +686,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									// updateProgress={props.updateProgress}
-									// showEditLoader={props.showEditLoader}
-									// currentUser={props.currentUser}
 									setGoalDetail={setGoalDetail}
 									goalDetail={goalDetail}
 									setDataUpdated={setDataUpdated}
@@ -710,9 +707,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										handleDeleteOkr={handleDeleteOkr}
 										setOpenDrawer={props.setOpenDrawer}
 										setModalProps={props.setModalProps}
-										// updateProgress={props.updateProgress}
-										// showEditLoader={props.showEditLoader}
-										// currentUser={props.currentUser}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
 										setDataUpdated={setDataUpdated}
@@ -769,9 +763,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
-									// updateProgress={props.updateProgress}
-									// showEditLoader={props.showEditLoader}
-									// currentUser={props.currentUser}
 									setGoalDetail={setGoalDetail}
 									goalDetail={goalDetail}
 									setDataUpdated={setDataUpdated}
