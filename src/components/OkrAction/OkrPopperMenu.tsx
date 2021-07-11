@@ -77,14 +77,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const keyData = type === 2 || type === 4 ? kr : okr;
 	const goalId = type === 1 ? okr?.goalObjectiveId || okr?.objectiveId : keyData?.goalKeyId || keyData?.krId;
 	const goalType = type === 2 || type === 4 ? 'kr' : 'okr';
-	const [modalProps, setModalProps] = useState({
-		open: false,
-		type: '',
-		message: '',
-		module: '',
-		details: { employeeId: 0 },
-		actionType: '',
-	});
 
 	const userDetail: any = getUserDetails();
 	const [currentUser, setCurrentUser] = useState<any>(getCurrentUserDetails());
@@ -147,57 +139,34 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	};
 
 	const nudgePerson = (selectedPersonDetails: any, type: string) => {
-		setModalProps({
-			open: true,
-			type: 'nudgeTeam',
-			message: `Are you sure want to nudge to ${selectedPersonDetails.firstName} ${selectedPersonDetails.lastName}?`,
-			module: 'nudgeTeam',
-			details: selectedPersonDetails,
-			actionType: type,
-		});
-	};
-
-	const handleCloseModal = async (event: any, type: Number) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 1) {
-			const { employeeId } = modalProps?.details;
-			const apiRequest = {
-				empId: employeeId || 0,
-				cycle: currentCycleId || 0,
-				year: selectedYear || 0,
-			};
-			props
-				.updateNudgePerson(apiRequest)
-				.then((response: any) => {
-					if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-						const { messageList } = response?.data;
-						if (messageList) {
-							const keys = Object.keys(messageList);
-							const messages = keys.map((item) => messageList[item]);
-							showApiMsgs(messages, 'success');
-						}
-					} else {
-						const { messageList } = response?.data;
-						if (messageList) {
-							const keys = Object.keys(messageList);
-							const messages = keys.map((item) => messageList[item]);
-							showApiMsgs(messages, 'error');
-						}
+		const { employeeId } = selectedPersonDetails;
+		const apiRequest = {
+			empId: employeeId || 0,
+			cycle: currentCycleId || 0,
+			year: selectedYear || 0,
+		};
+		props
+			.updateNudgePerson(apiRequest)
+			.then((response: any) => {
+				if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data;
+					if (messageList) {
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						showApiMsgs(messages, 'success');
 					}
-				})
-				.catch((_error: any) => {
-					showApiMsgs(t('internalServerError'), 'error');
-				});
-		}
-		setModalProps({
-			open: false,
-			type: '',
-			message: '',
-			module: '',
-			details: { employeeId: 0 },
-			actionType: '',
-		});
+				} else {
+					const { messageList } = response?.data;
+					if (messageList) {
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						showApiMsgs(messages, 'error');
+					}
+				}
+			})
+			.catch((_error: any) => {
+				showApiMsgs(t('internalServerError'), 'error');
+			});
 	};
 
 	const showApiMsgs = (msg: any, variant: any) => {
@@ -1113,15 +1082,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						/>
 					</Fragment>
 				</OKRDrawer>
-			)}
-
-			{modalProps.open && (
-				<AlertDialog
-					module={modalProps.module ? modalProps.module : 'user'}
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
 			)}
 		</Fragment>
 	);
