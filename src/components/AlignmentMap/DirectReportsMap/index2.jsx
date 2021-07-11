@@ -40,7 +40,7 @@ export default class DirectReportsMap extends SampleBase {
 		dynamicNodes.unshift({
 			...parentNode[0],
 			id: 'parent',
-			offsetX: 350,
+			offsetX: 200,
 			offsetY: 200,
 			// offsetY: 650,
 			// offsetY: ((rows > 4 ? rows : 4) / 2) * 320 + 10,
@@ -231,11 +231,11 @@ export default class DirectReportsMap extends SampleBase {
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									scrollSettings={{
-										canAutoScroll: true,
-										scrollLimit: 'Infinity',
-										horizontalOffset: 0,
-									}}
+									// scrollSettings={{
+									// 	canAutoScroll: true,
+									// 	scrollLimit: 'Infinity',
+									// 	horizontalOffset: 0,
+									// }}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
@@ -250,15 +250,15 @@ export default class DirectReportsMap extends SampleBase {
 }
 
 function getNodeDefaults(node, filters, data) {
-	node.height = 120;
-	node.width = 200;
+	node.height = 210;
+	node.width = 500;
 	if (node.id === 'parent') {
 		node.width = 120;
 		node.height = 120;
 		// if (filters.length) {
 		setTimeout(() => {
 			// node.offsetY = 652;
-			node.offsetX = 352;
+			node.offsetX = 202;
 		}, 0);
 		// }
 		// else {
