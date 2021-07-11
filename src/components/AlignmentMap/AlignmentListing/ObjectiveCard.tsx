@@ -644,7 +644,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => {}}
+										showEditLoader={props.showEditLoader}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>
