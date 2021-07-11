@@ -141,6 +141,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								currentUser={currentUser}
 								contributorDetailsType={true}
 								poperContainer={false}
+								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 							/>
 						</Box>
 
