@@ -42,10 +42,14 @@ export default function Login(props) {
 		props.history.push(HOME);
 	}
 
-
 	//AAD login
 	const { instance } = useMsal();
 	const isAuthenticated = useIsAuthenticated();
+	useEffect(() => {
+		console.log(isAuthenticated);
+		handleLogin('popup');
+	}, []);
+
 	const handleLogin = (loginType) => {
 		if (loginType === 'popup') {
 			instance.loginPopup(loginRequest).catch((e) => {
@@ -59,7 +63,6 @@ export default function Login(props) {
 	};
 
 	const handleAzure = (loginType) => {
-		debugger;
 		var axios = require('axios').default;
 		var options = {
 			method: 'POST',
@@ -85,7 +88,7 @@ export default function Login(props) {
 				username: 'shiv.kumar@compunneldigital.com',
 				password: 'Abcd@123456',
 				grant_type: 'password',
-				redirectUri:'https://unlockokr-ui-dev.azurewebsites.net',
+				redirectUri: 'https://unlockokr-ui-dev.azurewebsites.net',
 
 				// grant_type:'client_credentials',
 				// client_secret:'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
@@ -106,14 +109,24 @@ export default function Login(props) {
 
 	const handleLogout = (logoutType) => {
 		if (logoutType === 'popup') {
-			instance.logoutPopup({
-				postLogoutRedirectUri: '/',
-				mainWindowRedirectUri: '/',
-			});
+			instance
+				.logoutPopup({
+					postLogoutRedirectUri: '/',
+					mainWindowRedirectUri: '/',
+				})
+				.then(() => {
+					//localStorage.clear();
+					props.history.push('logout');
+				});
 		} else if (logoutType === 'redirect') {
-			instance.logoutRedirect({
-				postLogoutRedirectUri: '/',
-			});
+			instance
+				.logoutRedirect({
+					postLogoutRedirectUri: '/',
+				})
+				.then(() => {
+					//localStorage.clear();
+					//props.history.push("logout");
+				});
 		}
 	};
 	/**
@@ -122,7 +135,7 @@ export default function Login(props) {
 	const ProfileContent = () => {
 		const { instance, accounts } = useMsal();
 		const [graphData, setGraphData] = useState(null);
-
+		console.log(isAuthenticated);
 		instance
 			.acquireTokenSilent({
 				...loginRequest,
@@ -130,6 +143,7 @@ export default function Login(props) {
 			})
 			.then((response) => {
 				setLocalStorageItem('signInStatus', 200);
+				console.log(response.accessToken);
 				setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
 				const data = {
 					// userEmail: 'puja.kumari@compunneldigital.com'
@@ -153,7 +167,7 @@ export default function Login(props) {
 
 		return (
 			<>
-				<h5 className='card-title'>Welcome {accounts[0].name}</h5>
+				{/* <h5 className='card-title'>Welcome {accounts !=null && accounts[0]!=null && accounts[0].name}</h5> */}
 				{graphData && (
 					<Button variant='secondary' onClick={RequestProfileData}>
 						Request Profile Information
@@ -300,7 +314,7 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-			<div className='login-screen'>
+			{/* <div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
 						<ClientLogo className='client-logo' />
@@ -369,18 +383,15 @@ export default function Login(props) {
 								<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
 									AAD Login
 								</Button>
+
 							) : (
 								<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
 									Logout
 								</Button>
 							)}
-							{/* <Button type='button' className='btn1 login-btn' onClick={() => handleAzure('popup')}>
-								Sign in Test
-							</Button> */}
+							
 						</form>
-						<AuthenticatedTemplate>
-							<ProfileContent />{' '}
-						</AuthenticatedTemplate>
+						
 
 						<div className='footer-content'>
 							<Typography variant='body2'>
@@ -394,6 +405,19 @@ export default function Login(props) {
 					</div>
 				</div>
 			</div>
+		 */}
+			{/* {!isAuthenticated ? (
+				<Button type='button' className='btn1 login-btn' onClick={() => handleLogin('popup')}>
+					AAD Login
+				</Button>
+			) : (
+				<Button type='button' className='btn1 login-btn' onClick={() => handleLogout('popup')}>
+					Logout
+				</Button>
+			)} */}
+			<AuthenticatedTemplate>
+				<ProfileContent />
+			</AuthenticatedTemplate>
 		</section>
 	);
 }

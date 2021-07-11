@@ -1,4 +1,4 @@
-export const BaseUrl = 'https://unlockokr-apim-dev.azure-api.net';
+export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 
 /** notification */
 export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api`; //'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
