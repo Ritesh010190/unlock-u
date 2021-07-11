@@ -923,7 +923,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 					<Popper
 						className='popper-progress-bar alignment-popper-progress-bar'
-						style={{ pointerEvents: 'none' }}
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom'
@@ -934,7 +933,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<ClickAwayListener onClickAway={handleClose}>
 									{okr?.objectiveType === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING
 										? getNonActionableProgressBar()
-										: getActionableAlignmentMapPB()}
+										: (okr.teamId && okr.owner === userDetail.employeeId) ||
+										  (!okr.teamId && okr.employeeId === userDetail.employeeId)
+										? getActionableAlignmentMapPB()
+										: getNonActionableProgressBar()}
 								</ClickAwayListener>
 							</Grow>
 						)}
