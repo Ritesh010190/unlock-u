@@ -13,6 +13,7 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
+import _ from 'lodash';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -31,6 +32,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const contributorDetails = teamsOKRDetails.contributorsLastSevenDaysProgress;
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [sortOrder, setSortOrder] = useState<string>('asc');
 
 	const handleProgressOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -139,6 +142,27 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		}
 	};
 
+	const sortTeamGoalList = (e: any, column: any) => {
+		let sortClass: any = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+
+		let list = teamsOKRDetails?.myGoalOkrResponses.map((subArray: any) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
+		setTeamsOKRDetails((prev: any) => {
+			return {
+				...prev,
+				myGoalOkrResponses: list,
+			};
+		});
+		setSortOrder(sortClass);
+		setSortingColumn(column);
+	};
+
 	return (
 		<Fragment>
 			<Box className='progress-cards team-progress-cards'>
@@ -238,9 +262,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
 				<Fragment>
 					<OkrListingHead
-						sortGoalList={props.sortGoalList}
-						sortingColumn={props.sortingColumn}
-						sortOrder={props.sortOrder}
+						sortGoalList={sortTeamGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
 						showArchiveList={false}
 						expandCollapseAll={expandCollapseAll}
 						isExpandAll={isExpandAll}
