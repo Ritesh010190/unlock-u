@@ -693,6 +693,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											!isLocked &&
 												goalType === 'okr' &&
 												okr.objectiveType === 1 &&
+												((okr.teamId && okr.owner === userDetail.employeeId) ||
+													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'key-result-attribute'}
@@ -741,6 +743,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											goalType === 'kr' &&
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
+												((kr.teamId && kr.owner === userDetail.employeeId) ||
+													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'req-feedback-okr2'}
