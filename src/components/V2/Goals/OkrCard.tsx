@@ -303,21 +303,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		} else if (menuName === 'nudgeTeam') {
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
-			setModalProps({
-				open: true,
-				type: 'nudgeTeam',
-				message: 'Are you sure want to nudge this team?',
-				module: 'nudgeTeam',
-				details: selectedTeamDetails,
-				actionType: type,
-			});
-		}
-	};
-	const handleCloseModal = async (event: any, type: Number) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 1) {
-			const { teamId, teamName } = modalProps?.details;
+			const { teamId, teamName } = selectedTeamDetails;
 			const apiRequest = {
 				teamName: teamName || '',
 				teamId: teamId || 0,
@@ -351,6 +337,13 @@ export const OkrCard: React.FC<any> = (props) => {
 				.catch((_error: any) => {
 					showApiMsgs(t('internalServerError'), 'error');
 				});
+		}
+	};
+	const handleCloseModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			const { teamId, teamName } = modalProps?.details;
 		}
 		setModalProps({
 			open: false,
