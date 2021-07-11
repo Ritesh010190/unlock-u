@@ -30,6 +30,7 @@ import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectRepo
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
+import Feedback from '../../Feedback';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -365,6 +366,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 	};
 
+	const resetDecline = () => {
+		setFeedback({ type: 0, open: false });
+		setOpenDrawer({ open: false });
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
 	/** handle drawer close */
 	const handleDeclineDrawerClose = async (
 		event: any,
@@ -846,6 +852,20 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
+				/>
+			)}
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={feedback.okr}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={userDetail}
+					currentUser={feedback.sourceContributor}
+					sourceDetails={feedback.sourceContributor}
+					resetDecline={resetDecline}
+					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
 
