@@ -145,15 +145,22 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				<Box className='okr-tabpanel-card'>
 					<Box className='okr-tabpanel-card-top'>
 						<Box className='user-info-details'>
-							<Avatar
-								style={{
-									backgroundColor: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-									color: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomColor(),
-								}}
-								src={teamsOKRDetails?.teamLogo}
-							>
-								{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
-							</Avatar>
+							{teamsOKRDetails?.teamLogo ? (
+								<Avatar
+									alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
+									src={teamsOKRDetails?.teamLogo}
+								/>
+							) : (
+								<Avatar
+									className='avatar-default'
+									style={{
+										backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
+										color: getRandomColor(teamsOKRDetails?.colorCode),
+									}}
+								>
+									{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
+								</Avatar>
+							)}
 							<Box className='user-info-text'>
 								<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
 								<Typography variant='body2'>
@@ -189,7 +196,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started'>
 										<ProgressUpArrow />
-										{`${teamsOKRDetails?.teamScore || 0}% Progress in last 7 Days`}
+										{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
 									</Typography>
 								) : (
 									<Typography variant='body2' className='progress-not-started'>

@@ -5,7 +5,7 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu, Tooltip } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
-import { getUserName } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
@@ -301,11 +301,24 @@ export default class TeamsOkr extends Component {
 													}}
 													deleteIcon={<CloseIcon />}
 													title={element.fullname}
+													style={{
+														backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
+														color: getRandomColor(element.colorCode),
+													}}
 												/>
 											</Tooltip>
 										);
 									} else {
-										return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
+										return (
+											<Chip
+												label={element.fullname}
+												style={{
+													backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
+													color: getRandomColor(element.colorCode),
+												}}
+												className={`selected-t1 assigned-${index} `}
+											/>
+										);
 									}
 								}
 								return '';
@@ -350,7 +363,13 @@ export default class TeamsOkr extends Component {
 																src={element.imagePath}
 															/>
 														) : (
-															<Avatar className='avatar-default small-avatar'>
+															<Avatar
+																className='avatar-default small-avatar'
+																style={{
+																	backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
+																	color: getRandomColor(element.colorCode),
+																}}
+															>
 																{getUserName({
 																	firstName: '',
 																	lastName: '',

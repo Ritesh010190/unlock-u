@@ -10,7 +10,7 @@ import {
 	SearchBlueIcon,
 	LinkTeamIcon,
 } from '../../../config/svg/CommonSvg';
-import { getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {
 	const {
@@ -132,9 +132,16 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 													<Box onClick={(e) => linkSelectedOwner(option)} className='search-result'>
 														<Box className='search-user-img'>
 															{option.imagePath ? (
-																<Avatar src={option.imagePath} />
+																<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 															) : (
-																<Avatar>{getUserName(option)}</Avatar>
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																		color: getRandomColor(option.colorCode),
+																	}}
+																>
+																	{getUserName(option)}
+																</Avatar>
 															)}
 														</Box>
 														<Box className='search-user-info'>
@@ -149,8 +156,11 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 																	<Box className='teams-chips'>
 																		<Chip
 																			className='chip'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																				color: getRandomColor(option.colorCode),
+																			}}
 																			label={option.organisationName}
-																			title={option.organisationName}
 																		/>
 																	</Box>
 																)}

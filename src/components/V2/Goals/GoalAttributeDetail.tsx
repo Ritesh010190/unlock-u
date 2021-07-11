@@ -26,7 +26,13 @@ import {
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	formatDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
@@ -906,17 +912,28 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																>
 																	<Box className='owner-info'>
 																		<ListItemAvatar>
-																			<Avatar
-																				className='avatar-default'
-																				alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-																				src={goalsAttribute.ownerImagePath}
-																			>
-																				{getUserName({
-																					firstName: goalsAttribute.ownerFirstName,
-																					lastName: goalsAttribute.ownerLastName,
-																					fullName: '',
-																				})}
-																			</Avatar>
+																			{goalsAttribute.ownerImagePath ? (
+																				<Avatar
+																					className='avatar-default'
+																					alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
+																					src={goalsAttribute.ownerImagePath}
+																				/>
+																			) : (
+																				<Avatar
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(
+																							goalsAttribute.backGroundColorCode
+																						),
+																						color: getRandomColor(goalsAttribute.colorCode),
+																					}}
+																				>
+																					{getUserName({
+																						firstName: goalsAttribute.ownerFirstName,
+																						lastName: goalsAttribute.ownerLastName,
+																						fullName: '',
+																					})}
+																				</Avatar>
+																			)}
 																		</ListItemAvatar>
 																		<Box className='contributor-info'>
 																			<ListItemText
@@ -963,17 +980,28 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																>
 																	<Box className='owner-info'>
 																		<ListItemAvatar>
-																			<Avatar
-																				className='avatar-default'
-																				alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-																				src={loggedInUserDetail.imagePath}
-																			>
-																				{getUserName({
-																					firstName: loggedInUserDetail.firstName,
-																					lastName: loggedInUserDetail.lastName,
-																					fullName: '',
-																				})}
-																			</Avatar>
+																			{loggedInUserDetail.ownerImagePath ? (
+																				<Avatar
+																					className='avatar-default'
+																					alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+																					src={loggedInUserDetail.imagePath}
+																				/>
+																			) : (
+																				<Avatar
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(
+																							loggedInUserDetail.backGroundColorCode
+																						),
+																						color: getRandomColor(loggedInUserDetail.colorCode),
+																					}}
+																				>
+																					{getUserName({
+																						firstName: loggedInUserDetail.firstName,
+																						lastName: loggedInUserDetail.lastName,
+																						fullName: '',
+																					})}
+																				</Avatar>
+																			)}
 																		</ListItemAvatar>
 																		<Box className='contributor-info'>
 																			<ListItemText

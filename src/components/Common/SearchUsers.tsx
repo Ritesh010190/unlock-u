@@ -352,7 +352,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 							<Fragment>
 								<Box className='search-result'>
 									<Box className='search-user-img'>
-										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+										{option.imagePath ? (
+											<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+													color: getRandomColor(option?.colorCode),
+												}}
+											>
+												{getUserName(option)}
+											</Avatar>
+										)}
 									</Box>
 									<Box className='search-user-info'>
 										<Box className='user-info'>
@@ -385,8 +396,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 													<Chip
 														className='chip'
 														style={{
-															backgroundColor: getRandomBackgroundColor(),
-															color: getRandomColor(),
+															backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+															color: getRandomColor(option.colorCode),
 														}}
 														label={option.organisationName}
 														title={option.organisationName}
