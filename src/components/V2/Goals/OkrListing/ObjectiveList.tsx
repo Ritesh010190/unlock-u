@@ -402,8 +402,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<Tooltip title={kr.teamName} arrow>
 																<Chip
 																	style={{
-																		backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
-																		color: getRandomColor(kr.colorCode),
+																		backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																		color: getRandomColor(kr?.colorCode),
 																	}}
 																	label={kr.teamName}
 																/>

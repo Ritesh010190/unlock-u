@@ -302,8 +302,8 @@ export default class TeamsOkr extends Component {
 													deleteIcon={<CloseIcon />}
 													title={element.fullname}
 													style={{
-														backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-														color: getRandomColor(element.colorCode),
+														backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+														color: getRandomColor(element?.colorCode),
 													}}
 												/>
 											</Tooltip>
@@ -313,8 +313,8 @@ export default class TeamsOkr extends Component {
 											<Chip
 												label={element.fullname}
 												style={{
-													backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-													color: getRandomColor(element.colorCode),
+													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+													color: getRandomColor(element?.colorCode),
 												}}
 												className={`selected-t1 assigned-${index} `}
 											/>
@@ -366,8 +366,8 @@ export default class TeamsOkr extends Component {
 															<Avatar
 																className='avatar-default small-avatar'
 																style={{
-																	backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-																	color: getRandomColor(element.colorCode),
+																	backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+																	color: getRandomColor(element?.colorCode),
 																}}
 															>
 																{getUserName({
