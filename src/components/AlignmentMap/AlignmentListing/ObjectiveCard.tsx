@@ -2,7 +2,7 @@ import { Box, Chip, IconButton, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -502,16 +502,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
-							{/* {okr?.isContributorExist === true && (
-								<IconButton className='connect-icon connect-icon-first'>
-									<IndividualSmallIcon />
-								</IconButton>
-							)}
-							{okr?.isSourceExist === true && (
-								<IconButton className='connect-icon connect-icon-arrow'>
-									<RightArrowIcon />
-								</IconButton>
-							)} */}
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
@@ -527,6 +517,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Box>
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+									<Box className='action-message-wrap'>
+										<Box className='action-message'>
+											<InfoIcon />
+										</Box>
+									</Box>
+								)}
 							<Box className='cardHeader-col2'>
 								{okr.okrViewKeyResults &&
 									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
@@ -562,7 +560,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										label={okr.teamName}
 										title={okr.teamName}
 									/>
-									{/* )} */}
 								</Box>
 							) : (
 								<Fragment>
@@ -574,7 +571,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Fragment>
 							)}
 							{!isLocked &&
-								// okr.employeeId === userDetail.employeeId &&
 								((okr.teamId && okr.owner === userDetail.employeeId) ||
 									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 								okr.okrViewKeyResults &&
