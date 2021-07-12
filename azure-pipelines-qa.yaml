@@ -27,7 +27,7 @@ steps:
   workingDirectory: .
  
 - script: 
-    set "REACT_APP_STAGE=$(stage)" && npm run build:qa
+    set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:qa
   displayName: 'npm build:qa'
   workingDirectory: .
  
