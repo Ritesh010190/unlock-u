@@ -113,7 +113,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	};
 
 	const _handleSearch = async (query: any) => {
-		if(query.trim() !== ''){
+		if (query.trim() !== '') {
 			setsearchValue(query);
 			const resp = await makeAndHandleRequest(query.trim());
 			resp.options = resp.options.filter((user: any) => user.employeeId !== loggedInUserDetail.employeeId);
@@ -222,17 +222,16 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												onChange={(e) => handleInputThrottled(e.target.value)}
 												value={searchValue}
 											/>
-											{
-												searchValue && searchValue.trim().length >0 &&
-													<span
-															onClick={(e) => {
-																clearSearch();
-																setHideList(true);
-															}}
-														>
-														<LinkDeleteIcon />
-													</span>
-											}
+											{searchValue && searchValue.trim().length > 0 && (
+												<span
+													onClick={(e) => {
+														clearSearch();
+														setHideList(true);
+													}}
+												>
+													<LinkDeleteIcon />
+												</span>
+											)}
 										</div>
 									</Box>
 								)}
