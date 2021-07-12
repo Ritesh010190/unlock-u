@@ -868,6 +868,10 @@
 		}
 		.card-key-result {
 			margin-top: -2.1875em;
+			width: 30%;
+		}
+		.action-message-wrap {
+			margin-top: -2.1875em;
 		}
 	}
 
@@ -937,6 +941,10 @@
 					font-weight: $fontWeightBold;
 					line-height: 25px;
 				}
+			}
+			.action-message-wrap-pending {
+				margin-right: 26px;
+				margin-top: 4px;
 			}
 		}
 		.kebab-icon {

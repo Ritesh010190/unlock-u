@@ -517,14 +517,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Box>
-							{okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
-									<Box className='action-message-wrap'>
-										<Box className='action-message'>
-											<InfoIcon />
-										</Box>
-									</Box>
-								)}
+
 							<Box className='cardHeader-col2'>
 								{okr.okrViewKeyResults &&
 									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
@@ -577,6 +570,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+									</Box>
+								)}
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+									<Box className='action-message-wrap'>
+										<Box className='action-message'>
+											<InfoIcon />
+											<Typography variant='body2'>Action Required</Typography>
+										</Box>
 									</Box>
 								)}
 						</Box>
