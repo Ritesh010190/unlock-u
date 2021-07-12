@@ -235,6 +235,21 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='cardHeader-col2'>
 							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+									<Box
+										className={`action-message-wrap action-message-wrap-pending ${
+											okr.okrViewKeyResults &&
+											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
+												? 'with-percentage'
+												: 'no-percentage'
+										}`}
+									>
+										<Box className='action-message'>
+											<InfoIcon />
+										</Box>
+									</Box>
+								)}
+							{okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<Box className='progressText'>
 										<Typography variant='body1' style={{ color: color }}>
@@ -262,14 +277,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 										setGoalDetail={setGoalDetail}
 										isLocked={isLocked}
 									/>
-								)}
-							{okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
-									<Box className='action-message-wrap action-message-wrap-pending'>
-										<Box className='action-message'>
-											<InfoIcon />
-										</Box>
-									</Box>
 								)}
 						</Box>
 					</Box>
