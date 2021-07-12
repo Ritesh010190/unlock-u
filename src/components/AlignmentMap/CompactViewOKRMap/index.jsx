@@ -226,7 +226,6 @@ export default class CompactViewOKRMap extends SampleBase {
 			);
 		} else {
 			alignmentData = alignResult;
-			// alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -348,7 +347,7 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
-			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+			obj.id = 'sta-' + obj.data.objectiveUniqueId;
 		}
 		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
