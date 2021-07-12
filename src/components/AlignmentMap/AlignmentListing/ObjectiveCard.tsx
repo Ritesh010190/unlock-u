@@ -563,15 +563,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 								</Fragment>
 							)}
-							{!isLocked &&
-								((okr.teamId && okr.owner === userDetail.employeeId) ||
-									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-								okr.okrViewKeyResults &&
-								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
-									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-									</Box>
-								)}
 							{okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
 									<Box className='action-message-wrap'>
@@ -579,6 +570,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											<InfoIcon />
 											<Typography variant='body2'>Action Required</Typography>
 										</Box>
+									</Box>
+								)}
+							{!isLocked &&
+								((okr.teamId && okr.owner === userDetail.employeeId) ||
+									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+								okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
+										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 									</Box>
 								)}
 						</Box>
