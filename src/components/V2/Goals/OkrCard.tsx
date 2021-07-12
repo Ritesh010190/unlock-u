@@ -311,21 +311,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		} else if (menuName === 'nudgeTeam') {
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
-			setModalProps({
-				open: true,
-				type: 'nudgeTeam',
-				message: 'Are you sure want to nudge this team?',
-				module: 'nudgeTeam',
-				details: selectedTeamDetails,
-				actionType: type,
-			});
-		}
-	};
-	const handleCloseModal = async (event: any, type: Number) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 1) {
-			const { teamId, teamName } = modalProps?.details;
+			const { teamId, teamName } = selectedTeamDetails;
 			const apiRequest = {
 				teamName: teamName || '',
 				teamId: teamId || 0,
@@ -359,6 +345,13 @@ export const OkrCard: React.FC<any> = (props) => {
 				.catch((_error: any) => {
 					showApiMsgs(t('internalServerError'), 'error');
 				});
+		}
+	};
+	const handleCloseModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			const { teamId, teamName } = modalProps?.details;
 		}
 		setModalProps({
 			open: false,
@@ -409,6 +402,10 @@ export const OkrCard: React.FC<any> = (props) => {
 										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
 									}
 									percentage={teamDetails[team]}
+									style={{
+										backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
+										color: getRandomColor(teamDetails[team]?.colorCode),
+									}}
 								/>
 							))
 						) : (
@@ -438,15 +435,18 @@ export const OkrCard: React.FC<any> = (props) => {
 															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 														>
 															<ListItemAvatar>
-																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(),
-																		color: getRandomColor(),
-																	}}
-																	src={team?.teamLogo}
-																>
-																	{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-																</Avatar>
+																{team?.teamLogo ? (
+																	<Avatar alt={`${team.teamName}`} src={team?.teamLogo} />
+																) : (
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																			color: getRandomColor(team.colorCode),
+																		}}
+																	>
+																		{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																	</Avatar>
+																)}
 															</ListItemAvatar>
 															<ListItemText
 																primary={
@@ -530,9 +530,18 @@ export const OkrCard: React.FC<any> = (props) => {
 							>
 								<Box className='okr-tabpanel-card-top'>
 									<Box className='user-info-details'>
-										<Avatar src={team?.teamLogo}>
-											{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-										</Avatar>
+										{team?.teamLogo ? (
+											<Avatar alt={team.teamName} src={team?.teamLogo} />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+													color: getRandomColor(team.colorCode),
+												}}
+											>
+												{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+											</Avatar>
+										)}
 										<Box className='user-info-text'>
 											<Typography variant='h4'>{team.teamName}</Typography>
 											<Typography variant='body2'>
@@ -571,7 +580,7 @@ export const OkrCard: React.FC<any> = (props) => {
 											(team?.lastSevenDaysProgress > 0 ? (
 												<Typography variant='body2' className='progress-started'>
 													<ProgressUpArrow />
-													{`${team?.teamScore || 0}% Progress in last 7 Days`}
+													{`${team?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
 												</Typography>
 											) : (
 												<Typography variant='body2' className='progress-not-started'>

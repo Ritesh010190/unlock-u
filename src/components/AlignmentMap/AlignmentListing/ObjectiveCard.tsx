@@ -599,6 +599,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								contributorDetailsType={true}
 								isOnHoverVisible={true}
 								poperContainer={false}
+								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 							/>
 						</Box>
 
@@ -643,7 +644,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										type={'krAlignmentMap'}
 										t={t}
 										updateProgress={props.updateProgress}
-										showEditLoader={() => {}}
+										showEditLoader={props.showEditLoader}
 										currentUser={currentUser}
 										okrMasterData={props.okrMasterData}
 									/>

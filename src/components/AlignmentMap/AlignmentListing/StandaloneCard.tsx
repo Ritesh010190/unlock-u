@@ -141,6 +141,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								currentUser={currentUser}
 								contributorDetailsType={true}
 								poperContainer={false}
+								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 							/>
 						</Box>
 
@@ -159,7 +160,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									type={'krAlignmentMap'}
 									t={t}
 									updateProgress={props.updateProgress}
-									showEditLoader={() => {}}
+									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 								/>

@@ -485,7 +485,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{isWithParentObjective ? (
+					{isWithParentObjective && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField
 								className='kr-text-field'
@@ -519,8 +519,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								fullWidth
 							/>
 						</Box>
-					) : (
-						<></>
 					)}
 					<Box className='kr-field-row kr-no-edit-field'>
 						<TextField
@@ -795,7 +793,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					{type === 3 && (
+					{type === 3 && !isWithParentObjective && (
 						<Box className='kr-field-row add-objective-dropdown'>
 							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
 							<List
