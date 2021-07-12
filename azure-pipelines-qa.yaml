@@ -12,7 +12,7 @@ pool:
 # Set variables
 variables:
   stage: development
-  serviceConnection: unlockokr-ui-dev
+  serviceConnection: unlockokr-dev
   appServiceName: unlockokr-ui-qa
  
 steps:
