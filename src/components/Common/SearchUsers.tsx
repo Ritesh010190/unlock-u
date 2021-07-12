@@ -396,8 +396,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 													<Chip
 														className='chip'
 														style={{
-															backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
-															color: getRandomColor(option.colorCode),
+															backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+															color: getRandomColor(option?.colorCode),
 														}}
 														label={option.organisationName}
 														title={option.organisationName}

@@ -136,8 +136,8 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 															) : (
 																<Avatar
 																	style={{
-																		backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
-																		color: getRandomColor(option.colorCode),
+																		backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+																		color: getRandomColor(option?.colorCode),
 																	}}
 																>
 																	{getUserName(option)}
@@ -157,8 +157,8 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 																		<Chip
 																			className='chip'
 																			style={{
-																				backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
-																				color: getRandomColor(option.colorCode),
+																				backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+																				color: getRandomColor(option?.colorCode),
 																			}}
 																			label={option.organisationName}
 																		/>
