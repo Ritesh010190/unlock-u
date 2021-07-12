@@ -22,6 +22,9 @@ import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthentic
 import { callMsGraph } from '../../../config/graph';
 
 export default function Login(props) {
+	const { instance } = useMsal();
+	const isAuthenticated = useIsAuthenticated();
+
 	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
@@ -43,16 +46,14 @@ export default function Login(props) {
 	}
 
 	//AAD login
-	const { instance } = useMsal();
-	const isAuthenticated = useIsAuthenticated();
-	useEffect(() => {
-		console.log(isAuthenticated);
-		handleLogin('popup');
-	}, []);
-
 	const handleLogin = (loginType) => {
 		if (loginType === 'popup') {
-			instance.loginPopup(loginRequest).catch((e) => {
+			instance.loginPopup(loginRequest).then((res)=>{
+				setLocalStorageItem('signInStatus', 200);
+				setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
+				const data = {};
+				props.azureSignInAction(data);
+			}).catch((e) => {
 				console.log(e);
 			});
 		} else if (loginType === 'redirect') {
@@ -62,141 +63,19 @@ export default function Login(props) {
 		}
 	};
 
-	const handleAzure = (loginType) => {
-		var axios = require('axios').default;
-		var options = {
-			method: 'POST',
-			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
-			headers: {
-				'content-type': 'application/x-www-form-urlencoded',
-				'Access-Control-Allow-Origin': '*',
-				'Access-Control-Allow-Methods': '*',
-				'Access-Control-Allow-Headers': '*',
-			},
-			data: {
-				//   grant_type: 'password',
-				//   username: 'user@example.com',
-				//   password: 'pwd',
-				//   audience: 'YOUR_API_IDENTIFIER',
-				//   scope: 'read:sample',
-				//   client_id: 'YOUR_CLIENT_ID',
-				//   client_secret: 'YOUR_CLIENT_SECRET'
-
-				client_id: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
-				client_secret: 'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
-				scope: 'user.read%20openid%20profile%20offline_access',
-				username: 'shiv.kumar@compunneldigital.com',
-				password: 'Abcd@123456',
-				grant_type: 'password',
-				redirectUri: 'https://unlockokr-ui-dev.azurewebsites.net',
-
-				// grant_type:'client_credentials',
-				// client_secret:'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
-				// client_id:'ad2e6351-5e26-46e7-90bc-e449934f43e2',
-				// code:'AUTHORIZATION_CODE',
-				// scope:'https://graph.microsoft.com/.default'
-			},
-		};
-		axios
-			.request(options)
-			.then(function (response) {
-				console.log(response.data);
-			})
-			.catch(function (error) {
-				console.error(error);
-			});
-	};
-
 	const handleLogout = (logoutType) => {
 		if (logoutType === 'popup') {
-			instance
-				.logoutPopup({
-					postLogoutRedirectUri: '/',
-					mainWindowRedirectUri: '/',
-				})
-				.then(() => {
-					//localStorage.clear();
-					props.history.push('logout');
-				});
-		} else if (logoutType === 'redirect') {
-			instance
-				.logoutRedirect({
-					postLogoutRedirectUri: '/',
-				})
-				.then(() => {
-					//localStorage.clear();
-					//props.history.push("logout");
-				});
-		}
-	};
-	/**
-	 * Renders information about the signed-in user or a button to retrieve data about the user
-	 */
-	const ProfileContent = () => {
-		const { instance, accounts } = useMsal();
-		const [graphData, setGraphData] = useState(null);
-		console.log(isAuthenticated);
-		instance
-			.acquireTokenSilent({
-				...loginRequest,
-				account: accounts[0],
-			})
-			.then((response) => {
-				setLocalStorageItem('signInStatus', 200);
-				console.log(response.accessToken);
-				setLocalStorageItem('tokenId', JSON.stringify(response.accessToken));
-				const data = {
-					// userEmail: 'puja.kumari@compunneldigital.com'
-					// userName: 'puja.kumari@compunneldigital.com',
-					// password: 'abcd@1234'
-				};
-				props.azureSignInAction(data);
+			instance.logoutPopup({
+				postLogoutRedirectUri: '/',
+				mainWindowRedirectUri: '/',
 			});
-
-		function RequestProfileData() {
-			// Silently acquires an access token which is then attached to a request for MS Graph data
-			instance
-				.acquireTokenSilent({
-					...loginRequest,
-					account: accounts[0],
-				})
-				.then((response) => {
-					callMsGraph(response.accessToken).then((response) => setGraphData(response));
-				});
+		} else if (logoutType === 'redirect') {
+			instance.logoutRedirect({
+				postLogoutRedirectUri: '/',
+			});
 		}
-
-		return (
-			<>
-				{/* <h5 className='card-title'>Welcome {accounts !=null && accounts[0]!=null && accounts[0].name}</h5> */}
-				{graphData && (
-					<Button variant='secondary' onClick={RequestProfileData}>
-						Request Profile Information
-					</Button>
-				)}
-			</>
-		);
 	};
-
-	const testData = {
-		username: 'piyush.kumar@compunneldigital.com',
-		password: 'Mouse@2020',
-		grant_type: 'password',
-		client_id: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
-		scope: 'api://ad2e6351-5e26-46e7-90bc-e449934f43e2/default',
-		client_Secret: 'Ph_qb4deK3Bm.~0_4-JsPsR6p~~Dw56q-l',
-	};
-	const hitAzureAD = () => {
-		return axios({
-			method: 'POST',
-			url: 'https://login.microsoftonline.com/e648628f-f65c-40cc-8a28-c601daf26a89/oauth2/v2.0/token',
-			headers: {
-				'Access-Control-Allow-Origin': '*',
-				'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept',
-			},
-			testData,
-		});
-	};
-
+	
 	const handleChange = (prop) => (event) => {
 		setIsFormSubmit(false);
 		const value = event.target.value;
@@ -234,6 +113,11 @@ export default function Login(props) {
 	};
 
 	useEffect(() => {
+		console.log(isAuthenticated);
+		if (props.signInStatus !== 200) {
+			handleLogin('popup');
+		}
+
 		if (props.signInStatus === 200) {
 			setLocalStorageItem('signInStatus', props.signInStatus);
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
@@ -415,9 +299,9 @@ export default function Login(props) {
 					Logout
 				</Button>
 			)} */}
-			<AuthenticatedTemplate>
+			{/* <AuthenticatedTemplate>
 				<ProfileContent />
-			</AuthenticatedTemplate>
+			</AuthenticatedTemplate> */}
 		</section>
 	);
 }
