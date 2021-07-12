@@ -17,7 +17,15 @@ import {
 import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
-import { formatDate, getCurrencyIcon, getFullName, getMonthDate, getUserName } from '../../config/utils';
+import {
+	formatDate,
+	getCurrencyIcon,
+	getFullName,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserName,
+} from '../../config/utils';
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 
@@ -351,9 +359,23 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>
 									<Box className='user-message-info'>
-										<Avatar alt='' src={sourceContributor?.imagePath} className='user-img'>
-											{getUserName(sourceContributor)}
-										</Avatar>
+										{sourceContributor?.imagePath ? (
+											<Avatar
+												alt={getFullName(sourceContributor)}
+												src={sourceContributor?.imagePath}
+												className='user-img'
+											/>
+										) : (
+											<Avatar
+												className='user-img'
+												style={{
+													backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
+													color: getRandomColor(sourceContributor?.colorCode),
+												}}
+											>
+												{getUserName(sourceContributor)}
+											</Avatar>
+										)}
 										<Box className='user-info'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
 											<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>

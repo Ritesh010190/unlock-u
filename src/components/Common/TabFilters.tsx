@@ -58,6 +58,10 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 								className={`team-btn filterBtn ${item.isActive ? 'active' : ''}`}
 								text={item.organizationName}
 								handleClick={(e) => handleFilterClick(item, item.organisationId)}
+								style={{
+									backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+									color: getRandomColor(item.colorCode),
+								}}
 							/>
 						)}
 					</Fragment>
@@ -90,15 +94,18 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 													}}
 												>
 													<ListItemAvatar>
-														<Avatar
-														// style={{
-														// 	backgroundColor: getRandomBackgroundColor(),
-														// 	color: getRandomColor(),
-														// }}
-														// src={team?.imagePath}
-														>
-															{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
-														</Avatar>
+														{team?.imagePath ? (
+															<Avatar alt={`${team.organizationName}`} src={team?.imagePath} />
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																	color: getRandomColor(team.colorCode),
+																}}
+															>
+																{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
+															</Avatar>
+														)}
 													</ListItemAvatar>
 													<ListItemText primary={<Typography variant='h5'>{team.organizationName}</Typography>} />
 												</MenuItem>
