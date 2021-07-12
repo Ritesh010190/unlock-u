@@ -290,11 +290,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 											{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
 										</Typography>
 									</ListItem>
-									<ListItem>
+									{/* <ListItem>
 										<Typography variant='body2' className='pending-text'>
 											{expandContributor?.krStatusName}
 										</Typography>
-									</ListItem>
+									</ListItem> */}
 									<ListItem className='edit-row'>
 										<OKRButton
 											disabled={false}

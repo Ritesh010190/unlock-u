@@ -2459,7 +2459,6 @@ span.text-name {
 		padding-right: 0.3em;
 		max-width: 130px;
 		.MuiChip-label {
-			font-weight: 700;
 			padding-left: 7px;
 			padding-right: 3px;
 		}
@@ -3115,8 +3114,23 @@ span.text-name {
 }
 
 .kr-btn-group {
-	&.assignment-btns .Mui-disabled .MuiButton-label{
-		opacity: 1;
-		color:$color2Light1;
+	&.assignment-btns{
+	  .Mui-disabled  {
+		 .MuiButton-label{
+			opacity: 1;
+			color:$color2Light1;
+	   }
 	}
+	   .active.Mui-disabled  {
+		 .MuiButton-label{
+			color:#292929;
+	  }
+    }
+  
+ }
+}
+
+
+.kr-assign-contributor .assign-contributor-label .no-pointer{
+	cursor: default;
 }

@@ -76,7 +76,13 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									src={directData?.imagePath}
 								/>
 							) : (
-								<Avatar className='avatar-default'>
+								<Avatar
+									className='avatar-default'
+									style={{
+										backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+										color: getRandomColor(directData?.colorCode),
+									}}
+								>
 									{getUserName({
 										firstName: directData?.firstName,
 										lastName: directData?.lastName,

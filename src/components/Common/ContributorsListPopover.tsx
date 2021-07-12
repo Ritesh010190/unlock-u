@@ -11,7 +11,14 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
+import {
+	getOkrProgressDetails,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getTime,
+	getUserDetails,
+	getUserName,
+} from '../../config/utils';
 import { LinkIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
@@ -115,7 +122,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												src={loginUserAvatar.imagePath || loginUserAvatar.image}
 											/>
 										) : (
-											<Avatar className='avatar-default'>
+											<Avatar
+												className='avatar-default'
+												style={{
+													backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
+													color: getRandomColor(loginUserAvatar.colorCode),
+												}}
+											>
 												{getUserName({
 													firstName: loginUserAvatar.firstName || '',
 													lastName: loginUserAvatar.lastName || '',
@@ -170,7 +183,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															src={item.imagePath || item.image}
 														/>
 													) : (
-														<Avatar className='avatar-default'>
+														<Avatar
+															className='avatar-default'
+															// style={{
+															// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+															// 	color: getRandomColor(item.colorCode),
+															// }}
+														>
 															{getUserName({
 																firstName: item.firstName || '',
 																lastName: item.lastName || '',
