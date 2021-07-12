@@ -34,7 +34,6 @@ import okrJsonData from './DiagramHelper/okr_data';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import noRecordFound from '../../../images/search-placeholder.svg';
-
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -260,7 +259,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData = teamResult;
-			// alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -382,7 +380,7 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.width = 300;
 		if (obj.data.objectiveType === 2) {
-			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+			obj.id = 'sta-' + obj.data.objectiveUniqueId;
 		}
 		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
