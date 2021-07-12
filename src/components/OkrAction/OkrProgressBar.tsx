@@ -652,7 +652,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Paper>
 				<Box className='progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
-						{t('wantsContribution', { name: okr.ownerFirstName ? okr.ownerFirstName + ' ' + okr.ownerLastName : '' })}
+						{t('wantsContribution', {
+							name: okr.ownerFirstName
+								? okr.ownerFirstName + ' ' + okr.ownerLastName
+								: okr.okrOwner
+								? okr.okrOwner
+								: '',
+						})}
 					</Typography>
 					{okr.metricId === 1 ? (
 						//=== Percentage
@@ -891,7 +897,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 					) : okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
 						<Box>
-							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
+							<Typography
+								className='kr-percentage cursor'
+								style={{ color: color }}
+								onMouseEnter={handleToggle}
+								onMouseLeave={handleClose}
+							>
 								{okr?.krScore}%
 							</Typography>
 						</Box>
@@ -931,7 +942,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
-									{okr?.objectiveType === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING
+									{okr.krStatusId === Enums.KR_STATUS_PENDING
 										? getNonActionableProgressBar()
 										: (okr.teamId && okr.owner === userDetail.employeeId) ||
 										  (!okr.teamId && okr.employeeId === userDetail.employeeId)

@@ -1,6 +1,6 @@
 import { Box, IconButton, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { InfoIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -10,6 +10,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import moment from 'moment';
 import { GoalAttributes } from './GoalAttributes';
+import { Enums } from '../../../config/enums';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -233,11 +234,14 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							<Box className='progressText'>
-								<Typography variant='body1' style={{ color: color }}>
-									{okr?.score}%
-								</Typography>
-							</Box>
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='progressText'>
+										<Typography variant='body1' style={{ color: color }}>
+											{okr?.score}%
+										</Typography>
+									</Box>
+								)}
 							{okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<OkrPopperMenu
@@ -258,6 +262,14 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 										setGoalDetail={setGoalDetail}
 										isLocked={isLocked}
 									/>
+								)}
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+									<Box className='action-message-wrap action-message-wrap-pending'>
+										<Box className='action-message'>
+											<InfoIcon />
+										</Box>
+									</Box>
 								)}
 						</Box>
 					</Box>
