@@ -574,7 +574,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								</Fragment>
 							)}
 							{!isLocked &&
-								okr.employeeId === userDetail.employeeId &&
+								// okr.employeeId === userDetail.employeeId &&
+								((okr.teamId && okr.owner === userDetail.employeeId) ||
+									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 								okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
