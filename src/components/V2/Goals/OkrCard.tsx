@@ -171,7 +171,9 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					props.showLoader(false);
-					updateTeamData();
+					if (!teamDetails) {
+						updateTeamData();
+					}
 					const { data } = response;
 					setTeamsOKR(teamDetails);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
@@ -294,14 +296,14 @@ export const OkrCard: React.FC<any> = (props) => {
 			// viewTeams OKR
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
-			if (teamDetails && teamDetails.length) {
-				const copy = [...teamDetails];
-				const index = teamDetails.indexOf(selectedTeamDetails);
-				const selected = teamDetails[index];
-				copy.splice(index, 1);
-				copy.unshift(selected);
-				setTeamDetails(copy);
-			}
+		}
+		if (teamDetails && teamDetails.length) {
+			const copy = [...teamDetails];
+			const index = teamDetails.indexOf(selectedTeamDetails);
+			const selected = teamDetails[index];
+			copy.splice(index, 1);
+			copy.unshift(selected);
+			setTeamDetails(copy);
 		}
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
