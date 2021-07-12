@@ -10,9 +10,6 @@ build
 .DS_Store
 npm-debug.log
 
-# azure pipeline file
-azure-pipelines.yml
-
 #ignore coverage
 coverage
 debug.log
