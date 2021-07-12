@@ -141,13 +141,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 	const nudgePerson = (selectedPersonDetails: any, type: string) => {
 		const { employeeId } = selectedPersonDetails;
-		const apiRequest = {
-			empId: employeeId || 0,
-			cycle: currentCycleId || 0,
-			year: selectedYear || 0,
-		};
 		props
-			.updateNudgePerson(apiRequest)
+			.updateNudgePerson(`empId=${employeeId}`)
 			.then((response: any) => {
 				if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { messageList } = response?.data;
