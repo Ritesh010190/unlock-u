@@ -682,7 +682,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
-											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && (
+											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && !kr.isContributor && (
 												<MenuItem
 													key={'become-a-contributor'}
 													onClick={(e) => {
