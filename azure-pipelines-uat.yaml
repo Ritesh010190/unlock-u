@@ -12,7 +12,7 @@ pool:
 # Set variables
 variables:
   stage: development
-  serviceConnection: unlockokr-ui-dev
+  serviceConnection: unlockokr-ui-uat
   appServiceName: unlockokr-ui-uat
  
 steps:
@@ -27,8 +27,8 @@ steps:
   workingDirectory: .
  
 - script: 
-    set "REACT_APP_STAGE=$(stage)" && npm run build
-  displayName: 'npm build'
+    set "REACT_APP_STAGE=$(stage)" && npm run build:uat
+  displayName: 'npm build:uat'
   workingDirectory: .
  
 - task: CopyFiles@2
