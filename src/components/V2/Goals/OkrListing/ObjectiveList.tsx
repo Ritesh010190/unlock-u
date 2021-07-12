@@ -402,8 +402,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<Tooltip title={kr.teamName} arrow>
 																<Chip
 																	style={{
-																		backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
-																		color: getRandomColor(kr.colorCode),
+																		backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																		color: getRandomColor(kr?.colorCode),
 																	}}
 																	label={kr.teamName}
 																/>
@@ -467,7 +467,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.myGoalsDetails && kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+															(okr.goalTypeId !== 1 &&
+																okr.myGoalsDetails &&
+																kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}

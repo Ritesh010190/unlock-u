@@ -184,6 +184,15 @@ export default class TeamsOkr extends Component {
 		this.handleClose();
 	};
 
+	getColor = (id, key) => {
+		const getSelected =
+			this.props.treeNodesData &&
+			this.props.treeNodesData.filter((item) => {
+				return item.id === parseInt(id);
+			});
+		return getSelected && getSelected.length > 0 && getSelected[0][key];
+	};
+
 	render() {
 		return (
 			<Fragment>
@@ -302,8 +311,8 @@ export default class TeamsOkr extends Component {
 													deleteIcon={<CloseIcon />}
 													title={element.fullname}
 													style={{
-														backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-														color: getRandomColor(element.colorCode),
+														backgroundColor: getRandomBackgroundColor(this.getColor(element.id, 'backGroundColorCode')),
+														color: getRandomColor(this.getColor(element.id, 'colorCode')),
 													}}
 												/>
 											</Tooltip>
@@ -313,8 +322,8 @@ export default class TeamsOkr extends Component {
 											<Chip
 												label={element.fullname}
 												style={{
-													backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-													color: getRandomColor(element.colorCode),
+													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+													color: getRandomColor(element?.colorCode),
 												}}
 												className={`selected-t1 assigned-${index} `}
 											/>
@@ -366,8 +375,8 @@ export default class TeamsOkr extends Component {
 															<Avatar
 																className='avatar-default small-avatar'
 																style={{
-																	backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-																	color: getRandomColor(element.colorCode),
+																	backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+																	color: getRandomColor(element?.colorCode),
 																}}
 															>
 																{getUserName({
@@ -442,7 +451,11 @@ export const UserInfo = (props) => {
 					</div>
 				) : (
 					<div
-						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault avatarColor-${avatarIndex} `}
+						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault`}
+						style={{
+							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
+							color: getRandomColor(kr.colorCode),
+						}}
 					>
 						{getUserName({
 							firstName: '',
