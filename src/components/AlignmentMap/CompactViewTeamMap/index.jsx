@@ -28,9 +28,11 @@ import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
+
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
 import okrJsonData from './DiagramHelper/okr_data';
+
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 let diagramInstance;
@@ -43,10 +45,10 @@ let alignmentData = [];
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { teamResult } = this.props;
+		const { teamResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			// mapData: teamResult,
+			mapData: teamResult,
 			loggedInUser: userDetail,
 		};
 		template = this.diagramTemplate;
@@ -245,7 +247,6 @@ export default class CompactViewTeamMap extends SampleBase {
 			);
 		} else {
 			alignmentData = teamResult;
-			// alignmentData = okrJsonData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -367,7 +368,7 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
-			obj.id = 'sta_' + obj.data.objectiveUniqueId;
+			obj.id = 'sta-' + obj.data.objectiveUniqueId;
 		}
 		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);

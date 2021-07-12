@@ -300,6 +300,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			secondaryText: secondaryText,
 			imagePath: orgData.imagePath,
 			isParent: true,
+			backGroundColorCode: orgData.backGroundColorCode,
+			colorCode: orgData.colorCode,
 		};
 	};
 	const prepareTeamData = (data: any) => {
@@ -387,7 +389,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					? kr.contributors.filter((item: any) => item.employeeId !== selectedLink.employeeId)
 					: [];
 		});
-		console.log(selectedLink);
 		setGoalsAttribute({
 			...goalsAttribute,
 			owner: selectedLink.employeeId,

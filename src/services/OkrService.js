@@ -62,7 +62,7 @@ export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data
 export const getGoalsDetailsAPI = (data) => getRequest(`${MY_GOAL_DETAIL}?${data}`, data);
 export const getMyTeamDetailsAPI = (data) => getRequest(`${MY_TEAM_OKR_VIEW}?${data}`, data);
 export const updateNudgeTeamsAPI = (data) => postRequest(`${NUDGE_TEAM}`, data);
-export const updateNudgePersonAPI = (data) => postRequest(`${NUDGE_PERSON}`, data);
+export const updateNudgePersonAPI = (data) => postRequest(`${NUDGE_PERSON}?${data}`, {});
 export const getMyTeamOKRDetailsAPI = (data) => getRequest(`${MY_TEAM_OKR_DETAILS_VIEW}?${data}`, data);
 
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);

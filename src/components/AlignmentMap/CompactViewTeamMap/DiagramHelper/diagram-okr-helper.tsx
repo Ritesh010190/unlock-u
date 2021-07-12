@@ -74,11 +74,11 @@ export class DiagramOkrHelper {
 		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
 		if (type === 'right') {
 			pts.x += 1;
-			if (data && data.isContributorExist && !data.isParentOkr) {
+			if (data && data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
 				pts.x += ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
 			}
 		} else if (type == 'left') {
-			if (data && data.isSourceExist) {
+			if (data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
 				pts.x = -(pts.x + ((this.port.x + this.port.width / 2) * 100) / node.width / 100);
 			}
 		}
@@ -115,23 +115,7 @@ export class DiagramOkrHelper {
 		}
 		//this.UpdateChildOffsets(node);
 	}
-	CreateStandaloneItem(nodeModel: any, diagramIns: any) {
-		let margin = this.margin;
-		let data = nodeModel.data;
-		data.diagramParentNodeId = nodeModel.id + '_okrItem';
-		let staItem = {
-			id: nodeModel.id + '_okrItem',
-			data: data,
-			height: this.firstRowHeight,
-			width: nodeModel.width - margin.right - margin.left,
-			shape: {
-				type: 'HTML',
-				cornerRadius: 6,
-			},
-			excludeFromLayout: true,
-		};
-		this.AddChildren(nodeModel, staItem, diagramIns);
-	}
+
 	CreateOkrTopItem(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let data = nodeModel.data;
@@ -152,7 +136,7 @@ export class DiagramOkrHelper {
 
 		this.AddChildren(nodeModel, okrTopItem, diagramIns);
 
-		if (data.isContributorExist) {
+		if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
 			let contributorIcon = {
 				id: nodeModel.id + '_contributorIcon',
 				height: this.iconInfo.width,
@@ -169,7 +153,7 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
-		if (data.isSourceExist) {
+		if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
