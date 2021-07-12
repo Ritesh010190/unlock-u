@@ -144,6 +144,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
+			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
 			setKRContributorDetail({
 				...contributorDefaultData,
