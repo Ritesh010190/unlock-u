@@ -41,6 +41,7 @@ import {
 	becomeContributor,
 	getMyTeamDetails,
 	getLinkOwnerData,
+	getLinkObjectiveData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -152,6 +153,7 @@ const mapDispatchToProps = (dispatch) =>
 			getMyTeamDetails,
 			addTeamOkrFilter,
 			getLinkOwnerData,
+			getLinkObjectiveData,
 		},
 		dispatch
 	);

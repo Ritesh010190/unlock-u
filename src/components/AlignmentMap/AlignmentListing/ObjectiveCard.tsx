@@ -159,7 +159,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			});
 		}
 
-		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+		// setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		// if (key === 'keyDescription' || key === 'dueDate') {
 		// 	getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		// }
@@ -369,18 +369,18 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		} else if (type === 'close') {
 			// setShowKr(false);
 			// setGoalDetail({});
-			if (!isGoalAttributeUpdated()) {
-				setModalProps({
-					open: true,
-					type: 'GoalAttr',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-					details: { id: '' },
-				});
-			} else {
-				setGoalsAttribute({});
-				setOpenObjectAttribute(false);
-			}
+			// if (!isGoalAttributeUpdated()) {
+			// 	setModalProps({
+			// 		open: true,
+			// 		type: 'GoalAttr',
+			// 		message: t('unSavedItemAlert'),
+			// 		module: 'user',
+			// 		details: { id: '' },
+			// 	});
+			// } else {
+			setGoalsAttribute({});
+			setOpenObjectAttribute(false);
+			// }
 		}
 	};
 
@@ -500,6 +500,22 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 		let getKR = currentORK[0].myGoalsDetails;
+
+		// getKR[0] = {
+		// 	...getKR[0],
+		// 	contributors: getKR[0].contributors.filter(
+		// 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+		// 	),
+		// };
+
+		currentORK[0] = {
+			...currentORK[0],
+			myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
+				...i,
+				contributors: i.contributors.filter((item: any) => !item.isSource && item.employeeId !== userDetail.employeeId),
+			})),
+		};
+
 		let obj = {
 			kr: getKR,
 			okr: currentORK[0],
@@ -507,13 +523,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			goalDetail: {},
 			showAttributeDrawer: true,
 		};
-		getKR[0] = {
-			...getKR[0],
-			contributors: getKR[0].contributors.filter(
-				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-			),
-		};
-		// console.log(getKR, currentORK)
+
+		console.log(getKR, currentORK[0].myGoalsDetails);
 		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
 		setdataUpdated(obj);
