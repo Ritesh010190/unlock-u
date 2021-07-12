@@ -289,7 +289,6 @@ export default class TeamsOkr extends Component {
 					<Box>
 						<Box className='teams-chips'>
 							{this.props.selectedTeams.map((element, index) => {
-								console.log(element);
 								if (index < 4) {
 									if (!this.props.editEnabled) {
 										return (
