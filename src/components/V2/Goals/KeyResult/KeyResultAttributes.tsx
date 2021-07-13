@@ -46,6 +46,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import TeamsKr from '../../../V2/Goals/TeamsKr';
+import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -368,15 +369,26 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	const formatNumber = (num: any) => {
+		return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
+	};
+
+	const [values, setValues] = useState('');
+
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'startValue');
+		// let format = value.toLocaleString()
+		setValues(value);
+		// updateKeyAttrDetail('startValue', formatNumber(value));
 		setIsUpdated(true);
 		setIsStartValueUpdated(true);
 	};
 	const handelTargetValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'targetValue');
+		// updateKeyAttrDetail('startValue', formatNumber(value));
 		setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
@@ -559,15 +571,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					: isStartValueUpdated
 					? keyAttribute.startValue
 						? keyAttribute.startValue
-						: ''
-					: keyData.startValue || '',
+						: 0
+					: keyData.startValue || 0,
 				targetValue: keyAttribute.targetValue
 					? keyAttribute.targetValue
 					: isTargetValueUpdated
 					? keyAttribute.targetValue
 						? keyAttribute.targetValue
-						: ''
-					: keyData.targetValue || '',
+						: 0
+					: keyData.targetValue || 0,
 			});
 		} else {
 			setSelectedContributorDetails({
@@ -1324,6 +1336,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1367,6 +1380,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
