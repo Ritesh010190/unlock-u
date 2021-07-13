@@ -1948,34 +1948,6 @@
 			.MuiTypography-root {
 				font-size: 14px;
 			}
-			&.colorTextSecondary-0 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #abe7e6 !important;
-					color: #2a7d7c !important;
-					font-weight: 700 !important;
-				}
-			}
-			&.colorTextSecondary-1 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #dcc7ff !important;
-					color: #502695 !important;
-					font-weight: 700 !important;
-				}
-			}
-			&.colorTextSecondary-2 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #abe7e6 !important;
-					color: #2a7d7c !important;
-					font-weight: 700 !important;
-				}
-			}
-			&.colorTextSecondary-3 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #ffbcbc !important;
-					color: #b80202 !important;
-					font-weight: 700 !important;
-				}
-			}
 			.MuiTypography-body2 {
 				padding: 0 0.625em;
 				background: #e3e5e5;
@@ -2096,20 +2068,6 @@
 	}
 }
 .teams-listing .MuiListItemText-root {
-	display: flex;
-	align-items: center;
-}
-.contributor-details-list.k-treeview
-	p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
-	padding: 0 0.625em 0 0.625em;
-	color: #626262;
-	background: rgba(98, 98, 98, 0.1);
-	font-size: 10px;
-	line-height: 16px;
-	font-weight: 500;
-	border-radius: 0.3em;
-	margin-left: 0.625em;
-	letter-spacing: 0.1px;
 	display: flex;
 	align-items: center;
 }
@@ -2853,10 +2811,6 @@ span.text-name {
 							background: #e3e5e5;
 							color: #626262;
 						}
-						.performance-chip {
-							background: #fde1cd;
-							color: #e1630b;
-						}
 						.management-chip {
 							background: #e5eabe;
 							color: #798902;
@@ -2964,10 +2918,6 @@ span.text-name {
 				.quarter-chip {
 					background: #e3e5e5;
 					color: #626262;
-				}
-				.performance-chip {
-					background: #fde1cd;
-					color: #e1630b;
 				}
 				.management-chip {
 					background: #e5eabe;

@@ -874,6 +874,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				id: orgData.organisationId,
 				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
+				backGroundColorCode: orgData.backGroundColorCode,
+				colorCode: orgData.colorCode,
 				canHaveForm: true,
 				children: [
 					{
@@ -929,6 +931,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					membersCount: childData.membersCount,
 					secondaryText: childData.designation,
 					imagePath: childData.imagePath,
+					backGroundColorCode: childData.backGroundColorCode,
+					colorCode: childData.colorCode,
 					canHaveForm: true,
 					isParent: false,
 					parentID: orgData.organisationId,
