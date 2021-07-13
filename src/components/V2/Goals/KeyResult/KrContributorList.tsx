@@ -3,9 +3,10 @@ import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel }
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { getKRStatus, getMonthDate } from '../../../../config/utils';
+import { abbreviateNumber, getKRStatus, getMonthDate } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRPopover } from '../../../Common/OKRPopover';
+import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -58,9 +59,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{`${item.startValue || 0}/`}
+					{`${abbreviateNumber(item.startValue) || 0}/`}
 					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{`${item.targetValue || 0}`}
+					{`${abbreviateNumber(item.targetValue) || 0}`}
 				</>
 			);
 		} else if (selectedMetric.name === 'Percentage') {
@@ -76,8 +77,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					<NumbersIcon />
-					{`${item.startValue || 0}/`}
-					{`${item.targetValue || 0}`}
+					{`${abbreviateNumber(item.startValue) || 0}/`}
+					{`${abbreviateNumber(item.targetValue) || 0}`}
 				</>
 			);
 		}
@@ -114,6 +115,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									shrink: true,
 								}}
 								InputProps={{
+									inputComponent: NumberFormatComponent,
 									startAdornment: (
 										<InputAdornment position='start'>
 											{selectedMetric.name === 'Percentage' ? (
@@ -139,6 +141,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									shrink: true,
 								}}
 								InputProps={{
+									inputComponent: NumberFormatComponent,
 									startAdornment: (
 										<InputAdornment position='start'>
 											{selectedMetric.name === 'Percentage' ? (

@@ -58,7 +58,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	const loggedInUserDetail = currentUser ? currentUser : getUserDetails();
+	const userDetail = getUserDetails();
+	const loggedInUserDetail = currentUser ? currentUser : userDetail;
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -111,9 +112,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<MenuItem>
 								<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
 									<ListItemAvatar
-										className={
-											loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
-										}
+										className={loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'}
 									>
 										{loginUserAvatar.imagePath || loginUserAvatar.image ? (
 											<Avatar
@@ -173,9 +172,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									item.employeeId && (
 										<MenuItem key={`cd${item.employeeId}`}>
 											<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-												<ListItemAvatar
-													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
-												>
+												<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
 													{item.imagePath || item.image ? (
 														<Avatar
 															className='avatar-default'

@@ -944,7 +944,15 @@
 			}
 			.action-message-wrap-pending {
 				margin-right: 26px;
-				margin-top: 4px;
+				//margin-top: 4px;
+
+				.action-message {
+					@include flex;
+					align-items: center;
+				}
+				&.with-percentage {
+					margin-right: 10px;
+				}
 			}
 		}
 		.kebab-icon {
@@ -1531,7 +1539,7 @@
 	[id*='_targetNode_link_helper_groupElement'] {
 		transform: none;
 		g[id*='_targetNode_link_helper_'] {
-			transform: translate(-5px, 1.5px);
+			transform: translate(-10px, 1.5px);
 		}
 	}
 	g[id*='_targetNode_link_helper_groupElement'] {
