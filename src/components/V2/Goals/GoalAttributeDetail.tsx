@@ -347,7 +347,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const linkSelectedOwner = (selectedLink: any) => {
-		if (goalsAttribute.owner && goalsAttribute.owner != selectedLink.employeeId) {
+		if (0 && goalsAttribute.owner && goalsAttribute.owner != selectedLink.employeeId) {
 			let contributorData: any[] = [];
 			let goalDetailsData = goalsAttribute.myGoalsDetails
 				? goalsAttribute.myGoalsDetails

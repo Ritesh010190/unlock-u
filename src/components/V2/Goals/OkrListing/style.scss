@@ -2940,8 +2940,8 @@ span.text-name {
 		border-bottom: 1.4px solid #efefef;
 	}
 	.search-user-close-icon {
-		margin-top: 1.3em;
-		margin-right: 1em;
+		margin-top: 1.18em;
+		margin-right: 0.8em;
 	}
 	.info-details {
 		display: flex;
@@ -2960,6 +2960,7 @@ span.text-name {
 	}
 }
 .linking-objective {
+	cursor:default;
 	.left-content{
 		cursor: pointer;
 	}

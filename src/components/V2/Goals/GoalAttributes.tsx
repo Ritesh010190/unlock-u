@@ -5,6 +5,8 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
+import { useSnackbar } from 'notistack';
 
 interface GoalAttributeModalProps {
 	open: boolean;
@@ -13,6 +15,7 @@ interface GoalAttributeModalProps {
 	module: String;
 	date: any;
 	isCancel?: any;
+	data?: any;
 }
 
 export const GoalAttributes: React.FC<any> = (props) => {
@@ -39,14 +42,35 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		message: '',
 		module: '',
 		date: '',
-		isCancel: false,
+		isCancel: false
 	});
+	const { enqueueSnackbar } = useSnackbar();
+
+	const changeOwnerApi = async () => {
+		const apiRes: any = await props.changeOwnerData('?goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&newOwner=' +goalsAttribute.owner);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
+			enqueueSnackbar('Owner updated successfully', {
+				variant: 'success',
+				autoHideDuration: 5000,
+			})
+			handleDrawerClose({}, 'save')
+		}
+	}
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
+		console.log('handleCloseGoalAttributeModal', type);
 		if (type === 1) {
-			updateDueDate(goalAttributeModalProps.date);
+			console.log(goalAttributeModalProps);
+			if(goalAttributeModalProps.type == 'owner') { 
+				changeOwnerApi();
+			} else {
+				updateDueDate(goalAttributeModalProps.date);
+			}
 		}
-		setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
+		if(goalAttributeModalProps.type != 'owner' || type !== 1) {
+			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
+		}
 	};
 	const updateGoalDueDate = (date: any, type: Boolean) => {
 		if (type) {
@@ -186,6 +210,18 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });
 	};
 
+	const checkIfOwnerChanged = (event: any) => {
+		console.log('called',goalsAttribute.owner, objectiveDetail.owner, goalsAttribute.goalStatusId, Enums.GOAL_STATUS_DRAFT)
+		if(!goalsAttribute.goalObjectiveId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT){
+			handleDrawerClose(event, 'save')
+		} else{
+			if(goalsAttribute.owner !== objectiveDetail.owner) {
+				setGoalAttributeModalProps({ open: true, type: 'owner', message: 'Owner Changed', module: 'goalAttribute', date: '' });
+			}
+		}
+
+	}
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -213,7 +249,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleSaveClick={(event: any) => checkIfOwnerChanged(event)}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={isGoalAttributeUpdated()}
