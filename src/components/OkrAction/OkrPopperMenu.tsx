@@ -198,7 +198,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					employeeId: employeeId,
 				});
 				break;
-			case 'requestOneOnOne':
+			case 'requestOneOnOnePF':
 				setDrawer({
 					askPersonalFeedback: false,
 					givePersonalFeedback: false,
@@ -531,13 +531,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											onClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
-												openDrawer(e, 'requestOneOnOne', okr.employeeId);
+												openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
 											}}
 										>
 											<ListItemIcon>
 												<RequestOneOnOneIcon />
 											</ListItemIcon>
-											<ListItemText primary={t('requestOnetoOne')} />
+											<ListItemText primary={t('requestOnetoOnePF')} />
 										</MenuItem>,
 										<MenuItem
 											onClick={(e) => {
@@ -638,13 +638,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											onClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
-												openDrawer(e, 'requestOneOnOne', okr.employeeId);
+												openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
 											}}
 										>
 											<ListItemIcon>
 												<RequestOneOnOneIcon />
 											</ListItemIcon>
-											<ListItemText primary={t('requestOnetoOne')} />
+											<ListItemText primary={t('requestOnetoOnePF')} />
 										</MenuItem>,
 									]}
 
@@ -669,7 +669,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												onClick={() => {
 													setAnchorEl(null);
 													setOpenMenu(false);
-													setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+													setFeedback({
+														open: true,
+														reqType: 4,
+														okr,
+														kr,
+														goalType,
+														goalId,
+														sourceDetails: { employeeId: kr ? kr.employeeId : okr.employeeId },
+													});
 												}}
 											>
 												<ListItemIcon>
@@ -1026,6 +1034,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setFeedback={setFeedback}
 					userDetail={userDetail}
 					currentUser={currentUser}
+					sourceDetails={feedback.sourceDetails}
 					alignmentMap={alignmentMap}
 					{...{ ...props, type: feedback.goalType }}
 				/>
