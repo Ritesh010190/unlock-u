@@ -571,15 +571,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					: isStartValueUpdated
 					? keyAttribute.startValue
 						? keyAttribute.startValue
-						: ''
-					: keyData.startValue || '',
+						: 0
+					: keyData.startValue || 0,
 				targetValue: keyAttribute.targetValue
 					? keyAttribute.targetValue
 					: isTargetValueUpdated
 					? keyAttribute.targetValue
 						? keyAttribute.targetValue
-						: ''
-					: keyData.targetValue || '',
+						: 0
+					: keyData.targetValue || 0,
 			});
 		} else {
 			setSelectedContributorDetails({
