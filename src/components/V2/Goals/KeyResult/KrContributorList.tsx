@@ -178,13 +178,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col3'>
 								<Typography variant='body2'>{t('commonDueDate')}</Typography>
 							</ListItem>
-							{goalTypeId !== 1 && (
-								<ListItem className='user-col4'>
-									<Typography variant='body2' className=''>
-										{t('acceptance')}
-									</Typography>
-								</ListItem>
-							)}
+							<ListItem className='user-col4'>
+								<Typography variant='body2' className=''>
+									{t('acceptance')}
+								</Typography>
+							</ListItem>
 							<ListItem className='user-col5'>
 								<Box className='btn-wrap'>Action</Box>
 							</ListItem>
@@ -223,13 +221,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 											<ListItem className='user-col3'>
 												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
 											</ListItem>
-											{goalTypeId !== 1 && (
-												<ListItem className='user-col4'>
-													<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
-														{getContributorStatus(item, 1)}
-													</Typography>
-												</ListItem>
-											)}
+
+											<ListItem className='user-col4'>
+												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
+													{getContributorStatus(item, 1)}
+												</Typography>
+											</ListItem>
+
 											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
 													<OKRButton
@@ -292,11 +290,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 											{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
 										</Typography>
 									</ListItem>
-									<ListItem>
+									{/* <ListItem>
 										<Typography variant='body2' className='pending-text'>
 											{expandContributor?.krStatusName}
 										</Typography>
-									</ListItem>
+									</ListItem> */}
 									<ListItem className='edit-row'>
 										<OKRButton
 											disabled={false}

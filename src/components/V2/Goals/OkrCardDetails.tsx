@@ -13,10 +13,12 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
+import _ from 'lodash';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
 		teamsOKRDetails,
+		setTeamsOKRDetails,
 		teamsOKR,
 		getCardColor,
 		userDetail,
@@ -30,6 +32,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const contributorDetails = teamsOKRDetails.contributorsLastSevenDaysProgress;
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [sortOrder, setSortOrder] = useState<string>('asc');
 
 	const handleProgressOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -106,21 +110,81 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		}
 	};
 
+	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
+	const expandCollapseAll = (type: number) => {
+		if (type === 1) {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = teamsOKRDetails?.myGoalOkrResponses.map((item: any) => {
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+				return item;
+			});
+			setTeamsOKRDetails((prev: any) => {
+				return {
+					...prev,
+					myGoalOkrResponses: updatedList,
+				};
+			});
+		} else {
+			setIsExpandAll(!isExpandAll);
+			const updatedList = teamsOKRDetails?.myGoalOkrResponses.map((item: any) => {
+				if (isExpandAll) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+				return item;
+			});
+			setTeamsOKRDetails(updatedList);
+		}
+	};
+
+	const sortTeamGoalList = (e: any, column: any) => {
+		let sortClass: any = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+
+		let list = teamsOKRDetails?.myGoalOkrResponses.map((subArray: any) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
+		setTeamsOKRDetails((prev: any) => {
+			return {
+				...prev,
+				myGoalOkrResponses: list,
+			};
+		});
+		setSortOrder(sortClass);
+		setSortingColumn(column);
+	};
+
 	return (
 		<Fragment>
 			<Box className='progress-cards team-progress-cards'>
 				<Box className='okr-tabpanel-card'>
 					<Box className='okr-tabpanel-card-top'>
 						<Box className='user-info-details'>
-							<Avatar
-								style={{
-									backgroundColor: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomBackgroundColor(),
-									color: teamsOKRDetails?.teamLogo ? 'transparent' : getRandomColor(),
-								}}
-								src={teamsOKRDetails?.teamLogo}
-							>
-								{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
-							</Avatar>
+							{teamsOKRDetails?.teamLogo ? (
+								<Avatar
+									alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
+									src={teamsOKRDetails?.teamLogo}
+								/>
+							) : (
+								<Avatar
+									className='avatar-default'
+									style={{
+										backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
+										color: getRandomColor(teamsOKRDetails?.colorCode),
+									}}
+								>
+									{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
+								</Avatar>
+							)}
 							<Box className='user-info-text'>
 								<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
 								<Typography variant='body2'>
@@ -151,15 +215,18 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					</Box>
 					<Box className='okr-tabpanel-card-bottom'>
 						<Box className='user-progress-text'>
-							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore === 0 ? (
-								<Typography variant='body2' className='progress-not-started'>
-									0% Progress in last 7 Days
-								</Typography>
-							) : teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 && teamsOKRDetails?.teamAvgScore > 0 ? (
-								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
-									<ProgressUpArrow />
-									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
-								</Typography>
+							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
+								teamsOKRDetails?.isDeltaVisible &&
+								(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
+									<Typography variant='body2' className='progress-started'>
+										<ProgressUpArrow />
+										{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
+									</Typography>
+								) : (
+									<Typography variant='body2' className='progress-not-started'>
+										0% Progress in last 7 Days
+									</Typography>
+								))
 							) : (
 								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 							)}
@@ -199,22 +266,24 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				<ProgressCard cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
 			</Box>
 
-			<OkrListingHead
-				sortGoalList={props.sortGoalList}
-				sortingColumn={props.sortingColumn}
-				sortOrder={props.sortOrder}
-				showArchiveList={false}
-				expandCollapseAll={(type: any) => {}}
-				isExpandAll={false}
-			/>
 			{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
-				<TeamsOkrList
-					{...props}
-					teamsOKR={teamsOKR}
-					teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
-					getMyTeamOKR={getMyTeamOKR}
-					fetchOkr={fetchOkr}
-				/>
+				<Fragment>
+					<OkrListingHead
+						sortGoalList={sortTeamGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
+						showArchiveList={false}
+						expandCollapseAll={expandCollapseAll}
+						isExpandAll={isExpandAll}
+					/>
+					<TeamsOkrList
+						{...props}
+						teamsOKR={teamsOKR}
+						teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
+						getMyTeamOKR={getMyTeamOKR}
+						fetchOkr={fetchOkr}
+					/>
+				</Fragment>
 			) : (
 				<Box className='welcome-content' id='welcome-id'>
 					{showAddGoal ? (

@@ -8,7 +8,7 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
-import { isModulePermission } from '../../config/utils';
+import { isModulePermission, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
 
@@ -98,7 +98,7 @@ const GlobalSearch = (props) => {
 		return (
 			<div className='search-no-record'>
 				<div className='no-record-message'>
-					<Typography variant='h1' component='h2'>
+					<Typography variant='h2' component='h2'>
 						{t('CommonOOPS')}
 					</Typography>
 					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
@@ -274,7 +274,18 @@ const GlobalSearch = (props) => {
 							<Fragment>
 								<div className='search-result' onClick={(e) => changeRoute(e, 2, option)}>
 									<div className='search-user-img'>
-										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+										{option.imagePath ? (
+											<Avatar alt={`${option.firstName} ${option.lastName}`} src={option.imagePath} />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+													color: getRandomColor(option.colorCode),
+												}}
+											>
+												{getUserName(option)}
+											</Avatar>
+										)}
 									</div>
 									<div className='search-user-info'>
 										<div className='user-info'>

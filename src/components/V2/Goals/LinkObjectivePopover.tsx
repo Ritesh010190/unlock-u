@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
-import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar } from '@material-ui/core';
+import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar, Tooltip } from '@material-ui/core';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import {
 	SearchIcon,
@@ -8,7 +8,7 @@ import {
 	SearchBlueIcon,
 	LinkTeamIcon,
 } from '../../../config/svg/CommonSvg';
-import { getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
 
@@ -147,16 +147,17 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		const { text } = detail;
 
 		return (
-			<div className='no-teams'>
-				<Box display='flex' justifyContent='left'>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h2' component='h2'>
-							{t('noobjectivefound')}
-						</Typography>
-					</Box>
+			<Box className='search-no-record no-teams' display='flex' justifyContent='flex-start' alignItems='center'>
+				<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+				<Box className='no-record-message'>
+					<Typography variant='h2' component='h2'>
+						{t('CommonOOPS')}
+					</Typography>
+					<Typography variant='h3' component='h3'>
+						{t('globalSearchNoRecord')}
+					</Typography>
 				</Box>
-			</div>
+			</Box>
 		);
 	};
 
@@ -174,7 +175,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												{initial.selected.imagePath ? (
 													<Avatar src={initial.selected.imagePath} />
 												) : (
-													<Avatar>{getUserName(initial.selected)}</Avatar>
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(initial.selected.backGroundColorCode),
+															color: getRandomColor(initial.selected.colorCode),
+														}}
+													>
+														{getUserName(initial.selected)}
+													</Avatar>
 												)}
 											</Box>
 											<Box className='search-user-info'>
@@ -233,7 +241,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 															{option.imagePath ? (
 																<Avatar src={option.imagePath} />
 															) : (
-																<Avatar>{getUserName(option)}</Avatar>
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																		color: getRandomColor(option.colorCode),
+																	}}
+																>
+																	{getUserName(option)}
+																</Avatar>
 															)}
 														</Box>
 														<Box className='search-user-info'>
@@ -250,10 +265,8 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												</Fragment>
 											);
 										})
-									) : searchValue != '' ? (
-										<Box className={` no-records-users`}>
-											<NoRecordFound />
-										</Box>
+									) : searchValue !== '' ? (
+										<NoRecordFound />
 									) : (
 										''
 									)}
@@ -279,17 +292,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 													>
 														<Typography className='objective-label'>{item.objectiveName}</Typography>
 														<Typography className='objective-chips'>
-															{item.dueCycle && (
-																<span className='objective-chip quarter-chip' title={item.dueCycle}>
-																	{' '}
-																	{item.dueCycle}
-																</span>
-															)}
+															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
 															{item.teamName && (
-																<span className='objective-chip performance-chip' title={item.teamName}>
-																	{' '}
-																	{item.teamName}
-																</span>
+																<Tooltip title={item.teamName} arrow>
+																	<span className='objective-chip performance-chip' title={item.teamName}>
+																		{' '}
+																		{item.teamName}
+																	</span>
+																</Tooltip>
 															)}
 															{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
 														</Typography>

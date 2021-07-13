@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip } from '@material-ui/core';
 import {
 	DragIndicator,
 	DeleteIcon,
@@ -7,6 +7,7 @@ import {
 	AddIconSvg,
 	ContributorIcon,
 	LinkIcon,
+	AlignedAsContributor,
 } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -154,7 +155,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else {
-				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newKeyList] };
+				const newList =
+					newKeyList && newKeyList.length > 0
+						? newKeyList.map((element: any, index: number) => {
+								element.contributors.map((ele: any) => {
+									ele.krStatusId = Enums.KR_STATUS_PENDING;
+									return ele;
+								});
+								return element;
+						  })
+						: [];
+				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
+				if (
+					updatedDetails.linkedObjective &&
+					updatedDetails.linkedObjective.objectiveId &&
+					!updatedDetails.linkedObjectiveId
+				) {
+					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
+				}
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
@@ -162,6 +180,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			}
+			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
+				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
 			saveChanges(event, okr, saveType);
 			setNewKeyList([]);
@@ -205,14 +226,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		);
 	};
 
+	const getClass = (goalKeyId: any) => {
+		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '1' && goalKeyId === highlightGoalId) {
+			return 'my-obj-listing-content drafted-okr-content newly-highlighted';
+		} else {
+			return 'my-obj-listing-content drafted-okr-content';
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box
 				ref={provided.innerRef}
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
+				// className={getClass(okr.goalObjectiveId)}
 				className={
-					maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+					getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId
+						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
+						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
 						: 'my-obj-listing-content drafted-okr-content'
 				}
@@ -265,7 +297,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											(okr.myGoalsDetails &&
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
 										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId)) && (
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+												okr.teamId !== Enums.ZERO &&
+												okr?.createdBy === userDetail?.employeeId)) && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -364,19 +399,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													/>
 													{kr.teamName && kr.teamName.length > 0 ? (
 														<Box className='teams-chips'>
-															<Chip
-																style={{
-																	backgroundColor: getRandomBackgroundColor(),
-																	color: getRandomColor(),
-																}}
-																label={kr.teamName}
-																title={kr.teamName}
-															/>
+															<Tooltip title={kr.teamName} arrow>
+																<Chip
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																		color: getRandomColor(kr?.colorCode),
+																	}}
+																	label={kr.teamName}
+																/>
+															</Tooltip>
 														</Box>
 													) : (
 														<></>
 													)}
-													{(currentUser || kr.isCollaborator) && (
+													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
@@ -386,6 +422,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
+													) : kr.isContributor ? (
+														<Fragment>
+															<OKRButton
+																className='button-transparent-border'
+																icon={<AlignedAsContributor />}
+																title={t('alignedAsContributor')}
+																text={t('alignedAsContributor')}
+															/>
+														</Fragment>
+													) : (
+														''
 													)}
 													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
@@ -416,7 +463,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														!showArchiveList &&
 														!currentUser &&
 														// kr.teamId !== Enums.ZERO &&
-														kr?.owner === userDetail?.employeeId && (
+														(kr?.owner === userDetail?.employeeId ||
+															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+																okr.teamId !== Enums.ZERO &&
+																okr?.createdBy === userDetail?.employeeId) ||
+															(okr.goalTypeId !== 1 &&
+																okr.myGoalsDetails &&
+																kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -574,16 +627,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && okr?.owner === userDetail?.employeeId && (
-								<Fragment>
-									<OKRButton
-										className='add-key-btn'
-										handleClick={(e: any) => addNewKeyResult(e, okr)}
-										icon={<AddIconSvg />}
-										text={'Add Key Result'}
-									/>
-								</Fragment>
-							)}
+							{!showArchiveList &&
+								!isLocked &&
+								!currentUser &&
+								(okr?.owner === userDetail?.employeeId ||
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+										okr.teamId !== Enums.ZERO &&
+										okr?.createdBy === userDetail?.employeeId)) && (
+									<Fragment>
+										<OKRButton
+											className='add-key-btn'
+											handleClick={(e: any) => addNewKeyResult(e, okr)}
+											icon={<AddIconSvg />}
+											text={'Add Key Result'}
+										/>
+									</Fragment>
+								)}
 						</Box>
 					</Collapse>
 					{okr.expand && (

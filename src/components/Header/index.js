@@ -73,6 +73,12 @@ export default function Header(props) {
 		}
 	};
 
+	const checkDrawer = () => {
+		if (open) {
+			setOpen(false);
+		}
+	};
+
 	useEffect(() => {
 		window.onfocus = function () {
 			const url = getLocalStorageItem('currentRoute');
@@ -142,7 +148,7 @@ export default function Header(props) {
 		<Fragment>
 			{userDetail && (
 				<Fragment>
-					<AppBar className='app-header' position='fixed'>
+					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
 							<div className='header-left'>
 								<IconButton

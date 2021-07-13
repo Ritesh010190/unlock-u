@@ -11,13 +11,10 @@ import {
 } from '@material-ui/core';
 import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
-import AlertDialog from '../Common/Dialog';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import { HOME } from '../../config/app-url';
-import Home from '../../containers/Home';
-// import { getUserDetails } from '../../../config/utils';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const { t, isLocked, currentUser, team, type, poperPlacement } = props;
@@ -27,16 +24,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const year = getLocalStorageItem('currentYear') || null;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
-	const [modalProps, setModalProps] = useState({
-		open: false,
-		type: '',
-		message: '',
-		module: '',
-		details: { teamId: 0, teamName: '' },
-		actionType: '',
-	});
-
-	// const userDetail: any = getUserDetails();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -67,22 +54,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 			props.history.push(HOME);
 			props.updateRoute(HOME);
 		} else if (menuName === 'nudgeTeam') {
-			setModalProps({
-				open: true,
-				type: 'nudgeTeam',
-				message: 'Are you sure want to nudge this team?',
-				module: 'nudgeTeam',
-				details: selectedTeamDetails,
-				actionType: type,
-			});
-		}
-	};
-
-	const handleCloseModal = async (event: any, type: Number) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 1) {
-			const { teamId, teamName } = modalProps?.details;
+			const { teamId, teamName } = selectedTeamDetails;
 			const apiRequest = {
 				teamName: teamName || '',
 				teamId: teamId || 0,
@@ -118,14 +90,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					showApiMsgs(t('internalServerError'), 'error');
 				});
 		}
-		setModalProps({
-			open: false,
-			type: '',
-			message: '',
-			module: '',
-			details: { teamId: 0, teamName: '' },
-			actionType: '',
-		});
 	};
 
 	const showApiMsgs = (msg: any, variant: any) => {
@@ -193,15 +157,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					</Grow>
 				)}
 			</Popper>
-
-			{modalProps.open && (
-				<AlertDialog
-					module={modalProps.module ? modalProps.module : 'user'}
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
 		</Fragment>
 	);
 };

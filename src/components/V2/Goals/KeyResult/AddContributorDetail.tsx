@@ -64,6 +64,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
+
 	const fetchOkrForCurrentUser = async () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		const response = await props.fetchObjectiveList(data);
@@ -143,6 +144,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
+		} else if (type === 2 || type === 1) {
+			setKRContributorDetail({
+				...contributorDefaultData,
+				...myObj,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
 		} else {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -157,13 +165,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetailDashboard({
 				...contributorDefaultData,
 				...myObj,
-				assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
-		// contributorDefaultData.assignmentTypeId === Enums.TWO
-		// 	? setIsWithParentObjective(true)
-		// 	: setIsWithParentObjective(false);
+
+		if (type === 2 || type === 1) {
+			contributorDefaultData.assignmentTypeId === Enums.TWO
+				? setIsWithParentObjective(true)
+				: setIsWithParentObjective(false);
+		}
+
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =
@@ -177,6 +188,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					  })
 					: [];
 			setKRAssignmentTypes([...updatedData]);
+		}
+		if (selectedContributorDetails.goalTypeId == 1) {
+			setKRContributorDetail({
+				...krContributorDetail,
+				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
+			});
+			setIsWithParentObjective(true);
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -395,7 +413,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 	};
 
-	const isAssignmentObjectiveDisabled = () => {
+	const isAssignmentObjectiveDisabled = (item: any) => {
+		if (krContributorDetail?.goalTypeId == 1 && item?.assignmentTypeId == 1) {
+			return true;
+		}
 		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
 			return false;
 		} else if (!krContributorDetail.objectiveName) {
@@ -438,7 +459,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row kr-assign-type'>
 						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+							<ButtonGroup
+								className='kr-btn-group assignment-btns'
+								disableElevation
+								variant='contained'
+								color='primary'
+							>
 								{krAssignmentTypes.map((item: any) => (
 									<OKRButton
 										key={`assignmentType-${item.assignmentTypeId}`}
@@ -449,7 +475,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												? 'active'
 												: ''
 										}
-										disabled={isAssignmentObjectiveDisabled()}
+										disabled={isAssignmentObjectiveDisabled(item)}
 										text={item.description}
 										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 									/>
@@ -459,7 +485,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{isWithParentObjective ? (
+					{isWithParentObjective && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField
 								className='kr-text-field'
@@ -493,8 +519,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								fullWidth
 							/>
 						</Box>
-					) : (
-						<></>
 					)}
 					<Box className='kr-field-row kr-no-edit-field'>
 						<TextField
@@ -769,7 +793,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					{type === 3 && (
+					{type === 3 && !isWithParentObjective && (
 						<Box className='kr-field-row add-objective-dropdown'>
 							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
 							<List
@@ -877,7 +901,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<OKRButton
 							disabled={false}
 							className='button-blue-filled'
-							text={t('addBtn')}
+							text={t('saveBtn')}
 							handleClick={onHandleSaveClick}
 						/>
 					</Box>
@@ -898,7 +922,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<OKRButton
 								disabled={false}
 								className='button-blue-filled'
-								text={t('addmeBtn')}
+								text={t('saveBtn')}
 								handleClick={onHandleSaveClick}
 							/>
 						</Box>

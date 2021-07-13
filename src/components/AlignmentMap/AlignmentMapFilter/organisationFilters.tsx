@@ -31,6 +31,8 @@ const OrganisationFilters: React.FC<any> = (props) => {
 			let filters = copy.map((item: any) => ({
 				organisationId: item.organisationId,
 				organisationName: item.organizationName,
+				backGroundColorCode: item.backGroundColorCode,
+				colorCode: item.colorCode,
 			}));
 			filters = uniqBy(filters, 'organisationId');
 			setOrganisations(filters);
@@ -51,7 +53,8 @@ const OrganisationFilters: React.FC<any> = (props) => {
 		setOpenTeamMenu(false);
 	};
 
-	const handleFilterClick = (filterItem: any, isAll = false) => {
+	const handleFilterClick = (e: any, filterItem: any, isAll = false) => {
+		e.preventDefault();
 		if (isAll) {
 			addOrganisationFilter([]);
 			return;
@@ -72,7 +75,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 					<OKRButton
 						className={`all-teams-btn ${!organisationFilterData.length ? 'active' : ''} `}
 						text='All'
-						handleClick={(e) => handleFilterClick('', true)}
+						handleClick={(e) => handleFilterClick(e, '', true)}
 					/>
 				) : (
 					''
@@ -86,7 +89,11 @@ const OrganisationFilters: React.FC<any> = (props) => {
 									: ''
 							}`}
 							text={item.organisationName}
-							handleClick={(e) => handleFilterClick(item)}
+							handleClick={(e) => handleFilterClick(e, item)}
+							style={{
+								backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+								color: getRandomColor(item.colorCode),
+							}}
 						/>
 					</Fragment>
 				))}
@@ -113,15 +120,15 @@ const OrganisationFilters: React.FC<any> = (props) => {
 												<MenuItem
 													key={team.organisationName}
 													onClick={(e) => {
-														handleFilterClick(team);
+														handleFilterClick(e, team);
 														handleToggle(e);
 													}}
 												>
 													<ListItemAvatar>
 														<Avatar
 															style={{
-																backgroundColor: getRandomBackgroundColor(),
-																color: getRandomColor(),
+																backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																color: getRandomColor(team.colorCode),
 															}}
 															src={team?.imagePath}
 														>

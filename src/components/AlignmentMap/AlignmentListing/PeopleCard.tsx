@@ -175,7 +175,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 							currentUser={currentUser}
 							contributorDetailsType={true}
 							poperContainer={false}
-							//isOnHoverTrue={false}
+							contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 						/>
 					</Box>
 				)}

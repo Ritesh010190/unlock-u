@@ -1,11 +1,11 @@
 import React, { Fragment, Component } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-import noFound from '../../../images/no-found.svg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
-import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu } from '@material-ui/core';
+import { Avatar, Box, Typography, InputBase, Button, Chip, TextField, Menu, Tooltip } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
-import { getUserName } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { SearchIcon, EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
@@ -184,6 +184,15 @@ export default class TeamsOkr extends Component {
 		this.handleClose();
 	};
 
+	getColor = (id, key) => {
+		const getSelected =
+			this.props.treeNodesData &&
+			this.props.treeNodesData.filter((item) => {
+				return item.id === parseInt(id);
+			});
+		return getSelected && getSelected.length > 0 && getSelected[0][key];
+	};
+
 	render() {
 		return (
 			<Fragment>
@@ -246,7 +255,6 @@ export default class TeamsOkr extends Component {
 													allowMultiSelection={false}
 												/>
 											</div>
-
 											<div className='teams-okr-btns disp-none'>
 												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={this.handleCancel}>
 													Cancel
@@ -266,17 +274,17 @@ export default class TeamsOkr extends Component {
 											<span>Loading...</span>
 										</div>
 									) : (
-										<div className='no-teams'>
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h1' component='h2'>
-														{this.props.t('CommonOOPS')}
-													</Typography>
-													<Typography>{this.props.t('noTeamFound')}</Typography>
-													<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
-												</Box>
+										<Box className='search-no-record owner-search' display='flex' justifyContent='center'>
+											<Box className='no-record-message' textAlign='center'>
+												<Typography variant='h2' component='h2'>
+													{this.props.t('CommonOOPS')}
+												</Typography>
+												<Typography variant='h3' component='h3'>
+													{this.props.t('globalSearchNoRecord')}
+												</Typography>
+												<img alt={this.props.t('globalSearchNoRecord')} src={noRecordFound} />
 											</Box>
-										</div>
+										</Box>
 									)}
 								</Box>
 							</Box>
@@ -293,18 +301,33 @@ export default class TeamsOkr extends Component {
 								if (index < 4) {
 									if (!this.props.editEnabled) {
 										return (
-											<Chip
-												label={element.fullname}
-												className={`selected-t1 assigned-${index} `}
-												onDelete={() => {
-													this.handleDelete(element.id);
-												}}
-												deleteIcon={<CloseIcon />}
-												title={element.fullname}
-											/>
+											<Tooltip title={element.fullname} arrow>
+												<Chip
+													label={element.fullname}
+													className={`selected-t1 assigned-${index} `}
+													onDelete={() => {
+														this.handleDelete(element.id);
+													}}
+													deleteIcon={<CloseIcon />}
+													title={element.fullname}
+													style={{
+														backgroundColor: getRandomBackgroundColor(this.getColor(element.id, 'backGroundColorCode')),
+														color: getRandomColor(this.getColor(element.id, 'colorCode')),
+													}}
+												/>
+											</Tooltip>
 										);
 									} else {
-										return <Chip label={element.fullname} className={`selected-t1 assigned-${index} `} />;
+										return (
+											<Chip
+												label={element.fullname}
+												style={{
+													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+													color: getRandomColor(element?.colorCode),
+												}}
+												className={`selected-t1 assigned-${index} `}
+											/>
+										);
 									}
 								}
 								return '';
@@ -349,7 +372,13 @@ export default class TeamsOkr extends Component {
 																src={element.imagePath}
 															/>
 														) : (
-															<Avatar className='avatar-default small-avatar'>
+															<Avatar
+																className='avatar-default small-avatar'
+																style={{
+																	backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+																	color: getRandomColor(element?.colorCode),
+																}}
+															>
 																{getUserName({
 																	firstName: '',
 																	lastName: '',
@@ -382,9 +411,11 @@ export default class TeamsOkr extends Component {
 							{this.props.editEnabled ? (
 								<span></span>
 							) : this.props.selectedTeams.length > 0 ? (
-								<span className='edit-tree' onClick={this.props.callTreeNodes}>
-									<EditTreeIcon />
-								</span>
+								<Tooltip arrow title={'Edit'}>
+									<span className='edit-tree' onClick={this.props.callTreeNodes}>
+										<EditTreeIcon />
+									</span>
+								</Tooltip>
 							) : (
 								<span></span>
 							)}
@@ -420,7 +451,11 @@ export const UserInfo = (props) => {
 					</div>
 				) : (
 					<div
-						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault avatarColor-${avatarIndex} `}
+						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault`}
+						style={{
+							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
+							color: getRandomColor(kr.colorCode),
+						}}
 					>
 						{getUserName({
 							firstName: '',

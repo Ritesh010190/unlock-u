@@ -498,12 +498,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					const resp = await props.checkAlignStatus(apiData);
 					const { entity } = resp.data;
 					if (entity && entity?.isAligned === false) {
-						setSelectedContributorDetails({
-							...selectedContributorDetails,
-							...selectedUser,
-							isAddedNew: true,
-							objectiveName: okr.objectiveName,
-						});
+						updateSelectedContributor(selectedUser, true);
 						setAddContributorAnchorEl(null);
 						setAddContributorOpen(false);
 						setHideDefaultButton(true);
@@ -535,7 +530,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						});
 					}
 				} else {
-					setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser, isAddedNew: true });
+					updateSelectedContributor(selectedUser, true);
 					setAddContributorAnchorEl(null);
 					setAddContributorOpen(false);
 					setHideDefaultButton(true);
@@ -545,6 +540,46 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);
+		}
+	};
+
+	const updateSelectedContributor = (selectedUser: any, isAddedNew: boolean) => {
+		if (Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean)) {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				...selectedUser,
+				isAddedNew: isAddedNew,
+				startDate: getMinDate(
+					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+				),
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
+				startValue: keyAttribute.startValue
+					? keyAttribute.startValue
+					: isStartValueUpdated
+					? keyAttribute.startValue
+						? keyAttribute.startValue
+						: ''
+					: keyData.startValue || '',
+				targetValue: keyAttribute.targetValue
+					? keyAttribute.targetValue
+					: isTargetValueUpdated
+					? keyAttribute.targetValue
+						? keyAttribute.targetValue
+						: ''
+					: keyData.targetValue || '',
+			});
+		} else {
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				...selectedUser,
+				isAddedNew: isAddedNew,
+				startDate: getMinDate(
+					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+				),
+				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
+			});
 		}
 	};
 
@@ -604,7 +639,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
-				krStatusId: 2,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
 				year: year,
@@ -672,26 +706,30 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const deleteContributorFromKR = async (contributor: any) => {
+	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
-			const updatedContributorDetails =
-				contributorDetails && contributorDetails.length
-					? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
-					: [];
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
-			const response = await deleteContributor(data);
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				/** Remove Contributor from List */
+			if (updateContributor) {
 				const updatedContributorDetails =
 					contributorDetails && contributorDetails.length
 						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 						: [];
 				setContributorDetails(updatedContributorDetails);
 				updateKeyAttrDetail('contributors', updatedContributorDetails);
+			}
+		} else {
+			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
+			const response = await deleteContributor(data);
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				/** Remove Contributor from List */
+				if (updateContributor) {
+					const updatedContributorDetails =
+						contributorDetails && contributorDetails.length
+							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
+							: [];
+					setContributorDetails(updatedContributorDetails);
+					updateKeyAttrDetail('contributors', updatedContributorDetails);
+				}
 
 				enqueueSnackbar(response?.data?.messageList?.Result, {
 					variant: 'success',
@@ -727,6 +765,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
 			return true;
 		}
+		if (goalDetail?.okr?.goalTypeId == 1 || objectiveDetail.goalTypeId === 1) {
+			let ownerId = null;
+			if (goalDetail && goalDetail?.okr?.goalTypeId) {
+				ownerId = goalDetail.okr.owner;
+			} else {
+				ownerId = objectiveDetail.owner;
+			}
+			if (ownerId !== null && ownerId != loggedInUserDetail.employeeId) {
+				return true;
+			}
+		}
 		if (objectiveDetail?.isPrivate) {
 			return true;
 		}
@@ -747,12 +796,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const getUserTeams = async (event: any) => {
 		scrollTo(event);
 		if (completeOrgData.length === 0) {
-			const apiRes = await props.getUserTeamsData('?goalType=2');
+			let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
+			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
-				setTeamDetails(apiRes?.data?.entityList || []);
-				prepareTeamData(apiRes?.data?.entityList || []);
+				setTeamDetails(apiRes?.data?.entity || []);
+				prepareTeamData(apiRes?.data?.entity || []);
 				scrollTo(event);
 			}
 		} else {
@@ -805,18 +855,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}*/
 			}
 		});
-		if (selValParent.length > 0) {
+		/*if (selValParent.length > 0) {
 			data = data.filter((item: any) => item.organisationId == selValParent[0]);
 			setTeamDetails(data);
 		} else if (selValChild.length > 0) {
 			let teamIdToFilter = selValChild[0].split('_')[0];
 			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
 			setTeamDetails(data);
-		}
+		}*/
 		let startDate = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 		);
+		data = [data];
 		data.forEach((orgData: any) => {
 			tCount++;
 			let teamObj = {
@@ -1038,7 +1089,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 								<Box className='kr-field-row assigned-btn'>
 									<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-									{goalDetail.actionType === 'editKR' ? (
+									{goalDetail.actionType === 'editKR' && keyAttribute.ownerFirstName ? (
 										<Box className=' teams-listing'>
 											<ListItemAvatar>
 												<Avatar
@@ -1259,7 +1310,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}
 											className='current-value'
 											label={'Current'}
-											placeholder={selectedCurrency ? '0.00' : '0'}
+											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
 											helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
@@ -1302,7 +1353,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}
 											className='target-value'
 											label={'Target'}
-											placeholder={selectedCurrency ? '0.00' : '0'}
+											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
 											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
@@ -1351,7 +1402,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<Box display='flex' alignItems='center'>
 											{!currentUser ? (
 												<OKRButton
-													className='add-btn2'
+													className={`add-btn2 ${
+														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+													}`}
 													icon={<AddIconSvg />}
 													color='primary'
 													handleClick={onHandleAddUserClick}
@@ -1365,7 +1418,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
 												<OKRButton
-													className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+													className={`${isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'} ${
+														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
@@ -1373,7 +1428,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												/>
 											) : (
 												<OKRButton
-													className={'expand-btn collapse disabled'}
+													className={`expand-btn collapse disabled ${
+														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
@@ -1421,6 +1478,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										keyData={keyData}
 										completeOrgData={completeOrgData}
 										disabledNodes={disabledNodes}
+										deleteContributor={deleteContributorFromKR}
+										contributorDetails={contributorDetails}
 									></TeamsKr>
 
 									{addContributorOpen ? (

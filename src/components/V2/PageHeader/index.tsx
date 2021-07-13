@@ -2,7 +2,7 @@ import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { LockIcon } from '../../../config/svg/CommonSvg';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import AlertDialog from '../../Common/Dialog';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
@@ -28,6 +28,18 @@ export const PageHeader: React.FC<any> = (props) => {
 			window.removeEventListener('scroll', scrollPeopleHeader);
 		};
 	});
+
+	useEffect(() => {
+		let unlockUser = getLocalStorageItem('unlockUser') || null;
+		if (listOkrResult && listOkrResult.isLocked && unlockUser) {
+			setModalProps({
+				open: true,
+				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+				unlockRequest: true,
+			});
+			removeLocalStorageItem('unlockUser');
+		}
+	}, [listOkrResult]);
 
 	/**
 	 *

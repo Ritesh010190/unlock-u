@@ -7,7 +7,6 @@ import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
@@ -38,20 +37,21 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			}
 		}
 	};
+
 	return (
 		<React.Fragment>
-			<Box className='alignment-card orphan-card'>
+			<Box className='alignment-card orphan-card '>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
-							{okr?.isContributorExist === true && (
+							{/* {okr?.isContributorExist === true && (
 								<IconButton className='connect-icon connect-icon-first'>
 									<IndividualSmallIcon />
 								</IconButton>
 							)}
 							<IconButton className='connect-icon connect-icon-link'>
 								<LinkIcon />
-							</IconButton>
+							</IconButton> */}
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img alt='' src={krFlag} />
@@ -102,7 +102,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							{/*<Box className='okr-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
 	                    </Box>*/}
-							{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+							{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 								<Box className='action-message-wrap'>
 									<Box className='action-message'>
 										<InfoIcon />
@@ -129,28 +129,19 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						<Box className='usersAligned'>
 							<UserAvatarGroup
 								{...props}
+								loginUserAvatar={okr.okrViewContributors && okr.okrViewContributors[0]}
 								contributorDetails={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.filter(
-												(item: any) => okr.krStatusId === Enums.KR_STATUS_ACCEPTED && item.userType !== 'Owner'
-										  )
-										: []
+									okr.okrViewContributors && okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
 								handleAddUserClick={() => {}}
 								max={3}
-								loginUserAvatar={
-									okr.okrViewContributors && okr.okrViewContributors.length
-										? okr.okrViewContributors.find((item: any) => item.userType === 'Owner')
-											? okr.okrViewContributors.find((item: any) => item.userType === 'Owner')
-											: okr
-										: okr
-								}
 								currentUser={currentUser}
 								contributorDetailsType={true}
 								poperContainer={false}
+								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 							/>
 						</Box>
 
@@ -169,7 +160,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									type={'krAlignmentMap'}
 									t={t}
 									updateProgress={props.updateProgress}
-									showEditLoader={() => {}}
+									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 								/>

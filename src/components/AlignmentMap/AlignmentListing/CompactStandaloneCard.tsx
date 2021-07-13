@@ -41,14 +41,14 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card compact-view compact-view-orphan'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
+						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
 							</IconButton>
 						)}
 						<IconButton className='connect-icon connect-icon-link'>
 							<LinkIcon />
-						</IconButton>
+						</IconButton> */}
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
 								<img src={krFlag} alt='Kr Flag' />
@@ -71,7 +71,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									type={'krAlignmentMap'}
 									t={t}
 									updateProgress={props.updateProgress}
-									showEditLoader={() => {}}
+									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 								/>
@@ -93,7 +93,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='card-toggle'>
-						{okr?.krStatusId === Enums.KR_STATUS_PENDING && (
+						{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 							<Box className='action-message-wrap'>
 								<Box className='action-message'>
 									<InfoIcon />

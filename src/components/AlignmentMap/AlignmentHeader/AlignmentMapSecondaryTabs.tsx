@@ -7,7 +7,15 @@ import { getUserName } from '../../../config/utils';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter, setTabButtonFilter, tabButtonFilter, addAlignmentFilter, currentUser } = props;
+	const {
+		setTabFilter,
+		tabFilter,
+		setTabButtonFilter,
+		tabButtonFilter,
+		addAlignmentFilter,
+		currentUser,
+		addTeamOkrFilter,
+	} = props;
 	const [open, setOpen] = React.useState(false);
 
 	const handleClick = () => {
@@ -120,8 +128,9 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							text='OKR View'
 							handleClick={() => {
 								setTabButtonFilter('okrView');
-								setTabFilter('relaxed');
+								setTabFilter('compact');
 								addAlignmentFilter([]);
+								addTeamOkrFilter(null);
 							}}
 						/>
 						<OKRButton
@@ -130,8 +139,9 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							text='People View'
 							handleClick={() => {
 								setTabButtonFilter('peopleView');
-								setTabFilter('peoplerelaxed');
+								setTabFilter('peoplecompact');
 								addAlignmentFilter([]);
+								addTeamOkrFilter(null);
 							}}
 						/>
 					</ButtonGroup>

@@ -43,6 +43,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		selected: [],
 		totalCount: 0,
 	});
+	const [isLeaderClicked, setIsLeaderClicked] = useState(false);
 
 	useEffect(() => {
 		if (defaultValue && !defaultId) {
@@ -112,7 +113,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 			query = ref.current.getInput().value;
 		}
 		let resp;
-		if (isTeamSearch) {
+		if (props.currentObjective?.teamId && props.currentObjective?.teamId > 0) {
+			// resp = await globalSearchAPIWithTeam(query, page, 6);
+			resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
+		} else if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6);
 		} else {
 			resp = await searchEmployee(query, page, 6);
@@ -258,14 +262,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
 					)
 				) {
+					if (isLeaderClicked === true) {
+						selected.isLeaderClicked = true;
+						setIsLeaderClicked(false);
+					}
 					onSelectedUser(selected, ref);
 				}
 				setInitial({ ...initial, selected });
 				if (module === 'myGoal') {
 					try {
-						ref.current.blur();
+						ref?.current?.blur();
 					} catch (err) {}
-					ref.current.clear();
+					ref?.current?.clear();
 					setInitial({
 						isLoading: false,
 						options: [],
@@ -308,6 +316,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 	const getLabelKey = (option: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
+	const leaderClicked = () => {
+		setIsLeaderClicked(true);
+	};
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
@@ -341,7 +352,18 @@ export const SearchUsers: React.FC<any> = (props) => {
 							<Fragment>
 								<Box className='search-result'>
 									<Box className='search-user-img'>
-										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+										{option.imagePath ? (
+											<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+													color: getRandomColor(option?.colorCode),
+												}}
+											>
+												{getUserName(option)}
+											</Avatar>
+										)}
 									</Box>
 									<Box className='search-user-info'>
 										<Box className='user-info'>
@@ -358,7 +380,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													option.firstName ? (
 														<span>
 															{t('leaderLable')}&nbsp;-&nbsp;
-															<span className='organization-leader-name'>
+															<span className='organization-leader-name' onClick={leaderClicked}>
 																{option.firstName} {option.lastName}
 															</span>
 														</span>
@@ -374,8 +396,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 													<Chip
 														className='chip'
 														style={{
-															backgroundColor: getRandomBackgroundColor(),
-															color: getRandomColor(),
+															backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+															color: getRandomColor(option?.colorCode),
 														}}
 														label={option.organisationName}
 														title={option.organisationName}

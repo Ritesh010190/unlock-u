@@ -2,7 +2,7 @@ import React, { Fragment, Component, useState, useCallback } from 'react';
 import '../../../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css';
 import '../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import { debounce, throttle } from 'lodash';
-import noFound from '../../../images/no-found.svg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
@@ -14,6 +14,7 @@ import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
+import AlertDialog from '../../Common/Dialog';
 
 //enableRipple(true);
 
@@ -33,6 +34,7 @@ export default class TeamsOkr extends Component {
 			crTeams: [],
 			metricId: '5',
 			disabledNodes: [],
+			modalProps: { open: false, message: '', data: null },
 		};
 		let treeObj;
 		this.handleInputThrottled = throttle(this.handleInput, 700);
@@ -94,6 +96,9 @@ export default class TeamsOkr extends Component {
 			}
 		}
 	}
+	setModalProps(val) {
+		this.setState({ modalProps: val });
+	}
 	nodeChecked = (data, isChecked) => {
 		this.state.selectedTeamIds = this.state.selectedTeamIds.filter((v, i, a) => a.indexOf(v) === i);
 		if (isChecked === true) {
@@ -116,7 +121,7 @@ export default class TeamsOkr extends Component {
 		//if (this.treeObj) {
 		let treeData = this.props.treeNodesData;
 		let element;
-		if (treeData.length > 0) {
+		if (treeData && treeData.length > 0) {
 			element = Object.assign({}, treeData[0]);
 		} else {
 			element = Object.assign({}, this.props.completeOrgData[0]);
@@ -375,11 +380,43 @@ export default class TeamsOkr extends Component {
 	};
 
 	onSaveContributorDetailClick = (event, krContributorDetail) => {
-		this.props.setDataUpdated(true);
-		this.handleClose();
-		this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
-		this.props.setIsSaveDisabled(false);
-		this.setState({ nextClicked: false, prevClicked: false });
+		let missingContributor = [];
+		let selectedT = [];
+		if (this.props.selectedValues.length > 0) {
+			this.props.selectedValues.forEach((selectedVal) => {
+				let exists = false;
+				this.state.crTeams.forEach((existingTeam) => {
+					if (existingTeam.id === selectedVal) {
+						exists = true;
+					}
+				});
+				if (!exists) {
+					missingContributor.push(selectedVal);
+				}
+			});
+		}
+		this.state.crTeams.forEach((existingTeam) => {
+			selectedT.push(existingTeam.id);
+		});
+		if (missingContributor.length > 0) {
+			this.setModalProps({
+				open: true,
+				message: this.props.t('deleteContributorFromTeam'),
+				data: {
+					missingContributor: missingContributor,
+					selectedT: selectedT,
+					event: event,
+					krContributorDetail: krContributorDetail,
+				},
+			});
+		} else {
+			this.props.setSelectedValues(selectedT);
+			this.props.setDataUpdated(true);
+			this.handleClose();
+			this.props.onSaveTeamContributorsDetailClick(event, krContributorDetail, this.state.crTeams);
+			this.props.setIsSaveDisabled(false);
+			this.setState({ nextClicked: false, prevClicked: false });
+		}
 	};
 	getSelectedNodes = (selectedT) => {
 		let nodes = [];
@@ -433,7 +470,6 @@ export default class TeamsOkr extends Component {
 
 	handleNext = () => {
 		const selectedT = this.treeObj.getAllCheckedNodes();
-		this.props.setSelectedValues(selectedT);
 		let nodes = this.getSelectedNodes(selectedT);
 		let selectedIDs = nodes.map((field) => field.id);
 		this.setState({ nextClicked: true, crTeams: nodes, selectedTeamIds: selectedIDs });
@@ -441,6 +477,38 @@ export default class TeamsOkr extends Component {
 
 	handleBack = () => {
 		this.setState({ nextClicked: false, prevClicked: true });
+	};
+	deleteContributorFromKR = async (contributor) => {
+		await this.props.deleteContributor(contributor, false);
+	};
+	handleCloseModal = (e, action) => {
+		if (action === 1) {
+			this.setModalProps({
+				open: false,
+			});
+			this.state.modalProps.data.missingContributor.forEach((contributor) => {
+				let childId = contributor.split('_')[1];
+				let contributorIs = this.props.contributorDetails.filter((cont) => childId == cont.employeeId);
+				if (contributorIs.length > 0) {
+					this.deleteContributorFromKR(contributorIs[0]);
+				}
+			});
+			this.props.setSelectedValues(this.state.modalProps.data.selectedT);
+			this.props.setDataUpdated(true);
+			this.handleClose();
+			this.props.onSaveTeamContributorsDetailClick(
+				this.state.modalProps.data.event,
+				this.state.modalProps.data.krContributorDetail,
+				this.state.crTeams
+			);
+			this.props.setIsSaveDisabled(false);
+			this.setState({ nextClicked: false, prevClicked: false });
+		} else {
+			this.setModalProps({
+				open: false,
+				data: null,
+			});
+		}
 	};
 
 	render() {
@@ -465,7 +533,7 @@ export default class TeamsOkr extends Component {
 														<SearchIcon />
 													</div>
 													<InputBase
-														placeholder={'Search Team(s) and Individual(s)'}
+														placeholder={this.props.t('searchTeamMember')}
 														className='search-area'
 														autoFocus={true}
 														onChange={(e) => this.handleInputThrottled(e.target.value)}
@@ -514,17 +582,17 @@ export default class TeamsOkr extends Component {
 														<span>Loading...</span>
 													</div>
 												) : (
-													<div className='no-teams'>
-														<Box display='flex' justifyContent='center'>
-															<Box className='no-record-message' textAlign='center'>
-																<Typography variant='h1' component='h2'>
-																	{this.props.t('CommonOOPS')}
-																</Typography>
-																<Typography>{this.props.t('noTeamFound')}</Typography>
-																<img alt={this.props.t('globalSearchNoRecord')} src={noFound} />
-															</Box>
+													<Box className='search-no-record ' display='flex' justifyContent='center'>
+														<Box className='no-record-message' textAlign='center'>
+															<Typography variant='h2' component='h2'>
+																{this.props.t('CommonOOPS')}
+															</Typography>
+															<Typography variant='h3' component='h3'>
+																{this.props.t('globalSearchNoRecord')}
+															</Typography>
+															<img alt={this.props.t('globalSearchNoRecord')} src={noRecordFound} />
 														</Box>
-													</div>
+													</Box>
 												)}
 											</Box>
 										</Box>
@@ -550,6 +618,14 @@ export default class TeamsOkr extends Component {
 												onSaveContributorDetailClick={this.onSaveContributorDetailClick}
 											></TeamContributorDetail>
 										</Box>
+										{this.state.modalProps && this.state.modalProps.open && (
+											<AlertDialog
+												module='organization'
+												message={this.state.modalProps.message}
+												handleCloseModal={this.handleCloseModal}
+												modalOpen={this.state.modalProps.open}
+											/>
+										)}
 									</Box>
 								</ClickAwayListener>
 							</Box>

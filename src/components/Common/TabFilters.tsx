@@ -9,6 +9,7 @@ import {
 	MenuList,
 	Paper,
 	Popper,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import * as React from 'react';
@@ -52,14 +53,32 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 				/>
 				{filters.map((item: any, index: number) => (
 					<Fragment key={index}>
-						{index < 2 && (
-							<OKRButton
-								key={index}
-								className={`team-btn filterBtn ${item.isActive ? 'active' : ''}`}
-								text={item.organizationName}
-								handleClick={(e) => handleFilterClick(item, item.organisationId)}
-							/>
-						)}
+						{index < 2 &&
+							(item.organizationName && item.organizationName.length > 12 ? (
+								<Tooltip title={item.organizationName} arrow>
+									<OKRButton
+										key={index}
+										className={`team-btn filterBtn ${item.isActive ? 'active' : ''}`}
+										text={item.organizationName.substring(0, 12) + '...'}
+										handleClick={(e) => handleFilterClick(item, item.organisationId)}
+										style={{
+											backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+											color: getRandomColor(item?.colorCode),
+										}}
+									/>
+								</Tooltip>
+							) : (
+								<OKRButton
+									key={index}
+									className={`team-btn filterBtn ${item.isActive ? 'active' : ''}`}
+									text={item.organizationName}
+									handleClick={(e) => handleFilterClick(item, item.organisationId)}
+									style={{
+										backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+										color: getRandomColor(item?.colorCode),
+									}}
+								/>
+							))}
 					</Fragment>
 				))}
 			</Box>
@@ -90,15 +109,18 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 													}}
 												>
 													<ListItemAvatar>
-														<Avatar
-														// style={{
-														// 	backgroundColor: getRandomBackgroundColor(),
-														// 	color: getRandomColor(),
-														// }}
-														// src={team?.imagePath}
-														>
-															{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
-														</Avatar>
+														{team?.imagePath ? (
+															<Avatar alt={`${team.organizationName}`} src={team?.imagePath} />
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																	color: getRandomColor(team.colorCode),
+																}}
+															>
+																{getUserName({ firstName: '', lastName: '', fullName: team.organizationName })}
+															</Avatar>
+														)}
 													</ListItemAvatar>
 													<ListItemText primary={<Typography variant='h5'>{team.organizationName}</Typography>} />
 												</MenuItem>

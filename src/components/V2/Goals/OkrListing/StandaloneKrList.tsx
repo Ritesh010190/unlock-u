@@ -1,6 +1,12 @@
 import React, { Fragment } from 'react';
 import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
-import { DragIndicator, InfoIcon, LinkIcon, ContributorIcon } from '../../../../config/svg/CommonSvg';
+import {
+	DragIndicator,
+	InfoIcon,
+	LinkIcon,
+	ContributorIcon,
+	AlignedAsContributor,
+} from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
@@ -10,6 +16,7 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -34,6 +41,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		currentUser,
 		handleBecomeAContributorClick,
 		okrMasterData,
+		highlightGoalId,
 	} = props;
 	const userDetail: any = getUserDetails();
 
@@ -41,12 +49,19 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
 
+	const getClass = (goalKeyId: any) => {
+		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2' && goalKeyId === highlightGoalId) {
+			return 'my-obj-listing newly-highlighted-kr';
+		} else {
+			return 'my-obj-listing';
+		}
+	};
 	return (
 		<Box
 			ref={provided.innerRef}
 			{...provided.draggableProps}
 			{...provided.dragHandleProps}
-			className='my-obj-listing'
+			className={getClass(okr.goalKeyId)}
 			key={`okr${okr.goalKeyId}`}
 			id={`myGoal${okr.goalKeyId}`}
 			onClick={(e) => showActionButton(e, okr)}
@@ -81,8 +96,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									<Box className='teams-chips'>
 										<Chip
 											style={{
-												backgroundColor: getRandomBackgroundColor(),
-												color: getRandomColor(),
+												backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+												color: getRandomColor(okr?.colorCode),
 											}}
 											label={okr.teamName}
 											title={okr.teamName}
@@ -91,7 +106,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								{currentUser && (
+								{currentUser && !okr.isContributor ? (
 									<Fragment>
 										<OKRButton
 											className='button-gray-border'
@@ -117,6 +132,17 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 																</Box>
 													</Box>*/}
 									</Fragment>
+								) : currentUser && okr.isContributor ? (
+									<Fragment>
+										<OKRButton
+											className='button-transparent-border'
+											icon={<AlignedAsContributor />}
+											title={t('alignedAsContributor')}
+											text={t('alignedAsContributor')}
+										/>
+									</Fragment>
+								) : (
+									''
 								)}
 								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>

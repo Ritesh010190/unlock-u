@@ -11,7 +11,14 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import { getOkrProgressDetails, getTime, getUserDetails, getUserName } from '../../config/utils';
+import {
+	getOkrProgressDetails,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getTime,
+	getUserDetails,
+	getUserName,
+} from '../../config/utils';
 import { LinkIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
@@ -39,6 +46,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		loginUserAvatar,
 		currentUser,
 		poperContainer,
+		contributorClassName,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -50,7 +58,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	const loggedInUserDetail = currentUser ? currentUser : getUserDetails();
+	const userDetail = getUserDetails();
+	const loggedInUserDetail = currentUser ? currentUser : userDetail;
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -89,7 +98,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 
 	return (
 		<Popper
-			className='contributor-details-popover'
+			className={contributorClassName || 'contributor-details-popover'}
 			open={open}
 			anchorEl={anchorEl}
 			transition
@@ -103,9 +112,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<MenuItem>
 								<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
 									<ListItemAvatar
-										className={
-											loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
-										}
+										className={loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'}
 									>
 										{loginUserAvatar.imagePath || loginUserAvatar.image ? (
 											<Avatar
@@ -114,7 +121,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												src={loginUserAvatar.imagePath || loginUserAvatar.image}
 											/>
 										) : (
-											<Avatar className='avatar-default'>
+											<Avatar
+												className='avatar-default'
+												style={{
+													backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
+													color: getRandomColor(loginUserAvatar.colorCode),
+												}}
+											>
 												{getUserName({
 													firstName: loginUserAvatar.firstName || '',
 													lastName: loginUserAvatar.lastName || '',
@@ -159,9 +172,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									item.employeeId && (
 										<MenuItem key={`cd${item.employeeId}`}>
 											<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-												<ListItemAvatar
-													className={item.employeeId === loggedInUserDetail.employeeId ? 'owner-avatar' : ''}
-												>
+												<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
 													{item.imagePath || item.image ? (
 														<Avatar
 															className='avatar-default'
@@ -169,7 +180,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															src={item.imagePath || item.image}
 														/>
 													) : (
-														<Avatar className='avatar-default'>
+														<Avatar
+															className='avatar-default'
+															// style={{
+															// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+															// 	color: getRandomColor(item.colorCode),
+															// }}
+														>
 															{getUserName({
 																firstName: item.firstName || '',
 																lastName: item.lastName || '',

@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { Avatar, Box, Button, List, ListItem, Typography } from '@material-ui/core';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
-import noFound from '../../../images/no-found.svg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const NoListFound: React.FC<any> = (props) => {
 	const { t, showSkeleton } = props;
@@ -74,12 +74,12 @@ export const NoListFound: React.FC<any> = (props) => {
 			) : (
 				<Box display='flex' justifyContent='center'>
 					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h1' component='h2'>
-							{t('CommonOOPS')}
+						<Typography variant='h2' component='h2'>
+							{t('NoRecord')}
 						</Typography>
 						<Typography variant='h3'>{t('allDone')}</Typography>
 						<Typography>{t('noOkr')}</Typography>
-						<img alt={t('noRecord')} src={noFound} />
+						<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 					</Box>
 				</Box>
 			)}

@@ -25,6 +25,7 @@ import {
 	getOkrDetail,
 	updateKrProgressValue,
 	getUserTeamsData,
+	getOwnerTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
 	updateNudgePerson,
@@ -35,6 +36,8 @@ import {
 	getKrContributors,
 	updateKrAttributes,
 	resetObjective,
+	fetchObjectiveList,
+	becomeContributor,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -126,6 +129,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchFeedback,
 			fetchTeamsAlignmentMap,
 			getUserTeamsData,
+			getOwnerTeamsData,
 			resetObjective,
 			updateGoalAttributes,
 			updateNudgeTeams,
@@ -138,6 +142,8 @@ const mapDispatchToProps = (dispatch) =>
 			getKrContributors,
 			updateKrAttributes,
 			addOrganisationFilter,
+			fetchObjectiveList,
+			becomeContributor,
 		},
 		dispatch
 	);

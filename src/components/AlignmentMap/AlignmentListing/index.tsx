@@ -9,10 +9,14 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import { useTranslation } from 'react-i18next';
-import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import { useSnackbar } from 'notistack';
 import { DirectReportsTabs } from './DirectReportsTabs';
 import { TeamTabs } from './TeamTabs';
+import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
+import TeamMap from '../TeamMap';
+import CompactViewTeamMap from '../CompactViewTeamMap';
+import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const AlignmentListing: React.FC<any> = (props) => {
 	const {
@@ -28,6 +32,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		okrMasterData,
 		addUpdateObjective,
 		alignmentFilterData,
+		teamStatus,
+		teamResult,
+		teamOkrFilterData,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -103,6 +110,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			props.getAlignmentData();
+			getPeopleData();
+			fetchTeamsAlignmentMap();
+			fetchDirectsReportsMap();
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -114,6 +124,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		fetchDirectsReportsMap();
 	}, [alignmentFilterData]);
 
+	useEffect(() => {
+		if (teamOkrFilterData) {
+			fetchTeamsAlignmentMap();
+		}
+	}, [teamOkrFilterData]);
+
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
@@ -121,6 +137,14 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					.map((item: any) => `searchTexts=${item.code}`)
 					.join('&')
 			: '';
+		return (filters = filters ? `&${filters}` : '');
+	};
+
+	const teamOkrFilter = () => {
+		let filters =
+			teamOkrFilterData && teamOkrFilterData.length
+				? teamOkrFilterData.map((item: any) => `teamId=${item.teamId}`).join('&')
+				: '';
 		return (filters = filters ? `&${filters}` : '');
 	};
 
@@ -135,7 +159,10 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			let filters = makeFilter();
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			let teamFilter = teamOkrFilter();
+			const data = `empId=${
+				userDetail && userDetail.employeeId
+			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
 			props.fetchTeamsAlignmentMap(data);
 		}
 	};
@@ -352,26 +379,39 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									</Box>
 								) : alignStatus === 'success' ? (
 									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
 									</Fragment>
 								) : (
 									<></>
 								)}
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>
+							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<CompactViewOKRMap
 										{...props}
@@ -383,6 +423,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
+										goalDetailObject={goalDetailObject}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -392,26 +434,39 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									</Box>
 								) : alignStatus === 'success' ? (
 									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
 									</Fragment>
 								) : (
 									<></>
 								)}
 							</Box>
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab'>
+							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<UltraCompactViewOKRMap
 										{...props}
@@ -423,6 +478,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										setGoalDetail={setGoalDetail}
 										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
+										goalDetailObject={goalDetailObject}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
@@ -432,19 +489,32 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									</Box>
 								) : alignStatus === 'success' ? (
 									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
 									</Fragment>
 								) : (
 									<></>
@@ -452,15 +522,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-									<PeopleMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-									/>
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
+									<>
+										<PeopleMap
+											{...props}
+											userDetail={userDetail}
+											tabValue={tabValue}
+											tabFilter={tabFilter}
+											updateProgress={updateProgress}
+											showEditLoader={showEditLoader}
+										/>
+									</>
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
@@ -469,19 +541,32 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									</Box>
 								) : peopleStatus === 'success' ? (
 									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
 									</Fragment>
 								) : (
 									<></>
@@ -489,7 +574,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peoplecompact' ? (
 							<Box className='people-compact-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -506,19 +591,32 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									</Box>
 								) : peopleStatus === 'success' ? (
 									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
 									</Fragment>
 								) : (
 									<></>
@@ -526,7 +624,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peopleultracompact' ? (
 							<Box className='people-ultracompact-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -543,19 +641,32 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									</Box>
 								) : peopleStatus === 'success' ? (
 									<Fragment>
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<AnimatedIcon
-													className=''
-													width='519'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={AlignmentImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
 									</Fragment>
 								) : (
 									<></>
@@ -569,7 +680,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
 							<Box className='relaxed-tab'>
-								<TeamTabs
+								<TeamMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
@@ -577,27 +688,78 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
+									setGoalDetail={setGoalDetail}
+									goalDetail={goalDetail}
+									setDataUpdated={setDataUpdated}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
-								></TeamTabs>
+									currentUser={currentUser}
+									alignmentFilterData={alignmentFilterData}
+									teamOkrFilterData={teamOkrFilterData}
+									goalDetailObject={goalDetailObject}
+								/>
 							</Box>
 						) : tabFilter === 'compact' ? (
-							<Box className='compact-tab'>
-								<TeamTabs
-									{...props}
-									userDetail={userDetail}
-									tabValue={tabValue}
-									tabFilter={tabFilter}
-									handleDeleteOkr={handleDeleteOkr}
-									setOpenDrawer={props.setOpenDrawer}
-									setModalProps={props.setModalProps}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-								></TeamTabs>
-							</Box>
+							teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
+								<Box className='relaxed-tab'>
+									<CompactViewTeamMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										handleDeleteOkr={handleDeleteOkr}
+										setOpenDrawer={props.setOpenDrawer}
+										setModalProps={props.setModalProps}
+										setGoalDetail={setGoalDetail}
+										goalDetail={goalDetail}
+										setDataUpdated={setDataUpdated}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+										currentUser={currentUser}
+										goalDetailObject={goalDetailObject}
+									/>
+								</Box>
+							) : teamStatus === 'pending' ? (
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<Typography>Loading...</Typography>
+									</Box>
+								</Box>
+							) : teamStatus === 'success' ? (
+								<Fragment>
+									{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) ? (
+										<Box display='flex' justifyContent='center'>
+											<Box className='no-record-message' textAlign='center'>
+												<Typography variant='h2' component='h2'>
+													{t('CommonOOPS')}
+												</Typography>
+												<Typography variant='h3'>{t('allDone')}</Typography>
+												<Typography>{t('noOkr')}</Typography>
+												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+											</Box>
+										</Box>
+									) : (
+										<Box className='welcome-content'>
+											<Box textAlign='center'>
+												<AnimatedIcon
+													className=''
+													width='519'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={AlignmentImage}
+												/>
+												<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
+												<Typography>{t('teamNoDataMsg2')}</Typography>
+											</Box>
+										</Box>
+									)}
+								</Fragment>
+							) : (
+								<></>
+							)
 						) : tabFilter === 'ultracompact' ? (
-							<Box className='ultraCompact-tab team-ultraCompact-tab'>
-								<TeamTabs
+							<Box className='relaxed-tab'>
+								<UltraCompactViewTeamMap
 									{...props}
 									userDetail={userDetail}
 									tabValue={tabValue}
@@ -605,9 +767,14 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									handleDeleteOkr={handleDeleteOkr}
 									setOpenDrawer={props.setOpenDrawer}
 									setModalProps={props.setModalProps}
+									setGoalDetail={setGoalDetail}
+									goalDetail={goalDetail}
+									setDataUpdated={setDataUpdated}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
-								></TeamTabs>
+									currentUser={currentUser}
+									goalDetailObject={goalDetailObject}
+								/>
 							</Box>
 						) : (
 							<></>
@@ -616,11 +783,29 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				) : tabValue === 2 ? (
 					<Fragment>
 						{tabFilter === 'relaxed' ? (
-							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+							<DirectReportsTabs
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								alignmentFilterData={alignmentFilterData}
+							/>
 						) : tabFilter === 'compact' ? (
-							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+							<DirectReportsTabs
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								alignmentFilterData={alignmentFilterData}
+							/>
 						) : tabFilter === 'ultracompact' ? (
-							<DirectReportsTabs {...props} userDetail={userDetail} tabValue={tabValue} tabFilter={tabFilter} />
+							<DirectReportsTabs
+								{...props}
+								userDetail={userDetail}
+								tabValue={tabValue}
+								tabFilter={tabFilter}
+								alignmentFilterData={alignmentFilterData}
+							/>
 						) : (
 							<></>
 						)}

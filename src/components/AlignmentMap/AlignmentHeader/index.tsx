@@ -30,13 +30,14 @@ import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectRepo
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
+import Feedback from '../../Feedback';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<string>('relaxed');
+	const [tabFilter, setTabFilter] = useState<string>('compact');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -365,6 +366,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		}
 	};
 
+	const resetDecline = () => {
+		setFeedback({ type: 0, open: false });
+		setOpenDrawer({ open: false });
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
 	/** handle drawer close */
 	const handleDeclineDrawerClose = async (
 		event: any,
@@ -691,7 +697,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} />
+						{/* <CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} /> */}
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
@@ -846,6 +852,20 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
+				/>
+			)}
+			{feedback.open && (
+				<Feedback
+					feedbackOld={true}
+					openFeedbackType={feedback.reqType}
+					objective={feedback.okr}
+					objId={feedback.goalId}
+					setFeedback={setFeedback}
+					userDetail={userDetail}
+					currentUser={feedback.sourceContributor}
+					sourceDetails={feedback.sourceContributor}
+					resetDecline={resetDecline}
+					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
 

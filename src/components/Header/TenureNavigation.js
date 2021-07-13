@@ -188,6 +188,11 @@ export default function TenureNavigation(props) {
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
 					history.push(HOME);
+				} else if (redirectUrl.url.includes('unlockaccount')) {
+					// handles redirection click from email
+					setLocalStorageItem('unlockUser', true);
+					removeLocalStorageItem('redirectUrl');
+					history.push(HOME);
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('unlock-me')) {
 				setLocalStorageItem('LoginAs', 'user');

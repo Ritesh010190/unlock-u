@@ -4,9 +4,9 @@ import '../../styles/globalComponents.scss';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
-import { getUserName } from '../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
-import { HOME, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 
@@ -43,6 +43,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
+
 	const handleProgressOpen = (event: any) => {
 		event.stopPropagation();
 		event.preventDefault();
@@ -53,7 +54,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
-					onClick={(e) => handleCardClick(e, directData.employeeId)}
+					onClick={(e) => {
+						if (props.panelUsed !== ALIGNMENTMAPS) {
+							handleCardClick(e, directData.employeeId);
+						}
+					}}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
 							? 'okr-tabpanel-compact-card'
@@ -71,7 +76,13 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									src={directData?.imagePath}
 								/>
 							) : (
-								<Avatar className='avatar-default'>
+								<Avatar
+									className='avatar-default'
+									style={{
+										backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+										color: getRandomColor(directData?.colorCode),
+									}}
+								>
 									{getUserName({
 										firstName: directData?.firstName,
 										lastName: directData?.lastName,
@@ -120,7 +131,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									directReports={true}
 									panelUsed={props.panelUsed}
 									t={t}
-									poperPlacement={'bottom-start'}
+									poperPlacement={'bottom-end'}
 									poperContainer={false}
 									showGiveFeedback={1}
 								/>
@@ -136,7 +147,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									) : (
 										<Fragment>
 											{directData?.keyResultCount && directData?.keyResultCount > 0 ? (
-												directData?.lastSevenDaysProgress > 0 ? (
+												directData?.isDeltaVisible &&
+												(directData?.lastSevenDaysProgress > 0 ? (
 													<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 														<ProgressUpArrow />
 														{directData?.lastSevenDaysProgress}% Progress in last 7 Days
@@ -145,7 +157,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 													<Typography variant='body2' className='progress-not-started'>
 														0% Progress in last 7 Days
 													</Typography>
-												)
+												))
 											) : (
 												<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 											)}
@@ -181,13 +193,33 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='direct-reports-bottom'>
 							<Box className='teams-tags'>
 								<Box className='team-tag recruitment-tag'>
-									<Box className='team-tag-text'>
+									<Box
+										className='team-tag-text'
+										style={{
+											backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+											color: getRandomColor(directData?.colorCode),
+										}}
+									>
 										{directData?.organizationName && directData?.organizationName.length > 10 ? (
 											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
-												<Typography variant='body2'>{directData?.organizationName.substring(0, 10)}...</Typography>
+												<Typography
+													variant='body2'
+													style={{
+														color: getRandomColor(directData?.colorCode),
+													}}
+												>
+													{directData?.organizationName.substring(0, 10)}...
+												</Typography>
 											</Tooltip>
 										) : (
-											<Typography variant='body2'>{directData?.organizationName}</Typography>
+											<Typography
+												variant='body2'
+												style={{
+													color: getRandomColor(directData?.colorCode),
+												}}
+											>
+												{directData?.organizationName}
+											</Typography>
 										)}
 									</Box>
 									<Box

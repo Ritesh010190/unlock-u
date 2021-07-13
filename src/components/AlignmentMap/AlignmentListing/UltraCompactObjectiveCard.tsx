@@ -1,6 +1,6 @@
 import { Box, IconButton, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { InfoIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -8,8 +8,13 @@ import { getOkrProgressDetails } from '../../../config/utils';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { getDifferenceBetweenDates } from '../../../config/utils';
+// import { GoalAttributes } from './GoalAttributes';
+import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
+import { Enums } from '../../../config/enums';
 import moment from 'moment';
-import { GoalAttributes } from './GoalAttributes';
+const year = getLocalStorageItem('currentYear') || null;
+const selectedYear = getLocalStorageItem('year') || year;
+const cycleId = getLocalStorageItem('cycleId') || 0;
 
 export interface UltraCompactObjectiveCardProps {}
 
@@ -26,6 +31,8 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		fetchOkr,
 		listOkrResult,
 		currentCycleEndDate,
+		setGoalDetail,
+		isLocked,
 	} = props;
 	const okr = data.data;
 	const { color } = getOkrProgressDetails({
@@ -65,19 +72,51 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		return true;
 	};
 
+	const isTeamArraySame = () => {
+		//This check is here for only 1 team as of now;
+		let isSame = true;
+		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
+			isSame = false;
+		} else if (goalsAttribute.teamOkrRequests.length === 0 && objectiveDetail.teamOkrRequests.length === 0) {
+			isSame = true;
+		} else if (!goalsAttribute.teamOkrRequests[0].id && objectiveDetail.teamOkrRequests[0].id) {
+			isSame = false;
+		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
+			isSame = false;
+		}
+		return isSame;
+	};
+
 	const isGoalAttributeUpdated = () => {
-		return objectiveDetail &&
-			!isSaveDisabled &&
-			((goalsAttribute.objectiveDescription &&
+		let isUpdated =
+			(goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
-				objectiveDetail.name !== goalsAttribute.name ||
-				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
-				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
-				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
-			? false
-			: isSaveDisabled
-			? true
-			: true;
+			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
+			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
+			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
+			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
+			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId) ||
+			(goalsAttribute?.owner && objectiveDetail.owner !== goalsAttribute?.owner);
+		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+			isUpdated =
+				goalsAttribute.goalTypeId !== 1 ||
+				(goalsAttribute.teamOkrRequests !== undefined &&
+					goalsAttribute.teamOkrRequests !== null &&
+					goalsAttribute.teamOkrRequests.length !== 0 &&
+					!isTeamArraySame());
+		} else if (
+			!isUpdated &&
+			goalsAttribute.goalTypeId == 1 &&
+			objectiveDetail.goalTypeId == 1 &&
+			goalsAttribute.teamOkrRequests !== undefined &&
+			objectiveDetail.teamOkrRequests !== undefined
+		) {
+			isUpdated = !isTeamArraySame();
+		}
+		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
+			//isUpdated = true;
+		}
+		return !isUpdated;
 	};
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
@@ -112,7 +151,12 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							// setGoalDetail({});
 							setdataUpdated({});
 							fetchOkr();
-							props.getAlignmentData();
+							if (props.tabValue === 0) {
+								props.getAlignmentData();
+							} else if (props.tabValue === 1) {
+								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								props.fetchTeamsAlignmentMap(data);
+							}
 						}
 					}
 				} else {
@@ -153,18 +197,18 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		} else if (type === 'close') {
 			// setShowKr(false);
 			// setGoalDetail({});
-			if (!isGoalAttributeUpdated()) {
-				setModalProps({
-					open: true,
-					type: 'GoalAttr',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-					details: { id: '' },
-				});
-			} else {
-				setGoalsAttribute({});
-				setOpenObjectAttribute(false);
-			}
+			// if (!isGoalAttributeUpdated()) {
+			// 	setModalProps({
+			// 		open: true,
+			// 		type: 'GoalAttr',
+			// 		message: t('unSavedItemAlert'),
+			// 		module: 'user',
+			// 		details: { id: '' },
+			// 	});
+			// } else {
+			setGoalsAttribute({});
+			setOpenObjectAttribute(false);
+			// }
 		}
 	};
 
@@ -172,6 +216,13 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
 		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 		let getKR = currentORK[0].myGoalsDetails;
+		currentORK[0] = {
+			...currentORK[0],
+			myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
+				...i,
+				contributors: i.contributors.filter((item: any) => !item.isSource && item.employeeId !== userDetail.employeeId),
+			})),
+		};
 		let obj = {
 			kr: getKR,
 			okr: currentORK[0],
@@ -179,12 +230,12 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 			goalDetail: {},
 			showAttributeDrawer: true,
 		};
-		getKR[0] = {
-			...getKR[0],
-			contributors: getKR[0].contributors.filter(
-				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-			),
-		};
+		// getKR[0] = {
+		// 	...getKR[0],
+		// 	contributors: getKR[0].contributors.filter(
+		// 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+		// 	),
+		// };
 		// console.log(getKR, currentORK)
 		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
@@ -197,7 +248,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 			<Box className='alignment-card ultra-compact-view'>
 				<Box className='objective-section'>
 					<Box className='cardHeader'>
-						{okr?.isContributorExist === true && (
+						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
 							</IconButton>
@@ -206,7 +257,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							<IconButton className='connect-icon connect-icon-arrow'>
 								<RightArrowIcon />
 							</IconButton>
-						)}
+						)}*/}
 
 						<Box className='cardHeader-col1'>
 							<Box className='cardFlag'>
@@ -223,24 +274,50 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							<Box className='progressText'>
-								<Typography variant='body1' style={{ color: color }}>
-									{okr?.score}%
-								</Typography>
-							</Box>
-							<OkrPopperMenu
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								type={1}
-								t={t}
-								currentUser={currentUser}
-								handleDeleteOkr={handleDeleteOkr}
-								{...props}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-								alignmentMap={true}
-								openSettingsDrawer={openSettingsDrawer}
-							/>
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+									<Box
+										className={`action-message-wrap action-message-wrap-pending ${
+											okr.okrViewKeyResults &&
+											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
+												? 'with-percentage'
+												: 'no-percentage'
+										}`}
+									>
+										<Box className='action-message'>
+											<InfoIcon />
+										</Box>
+									</Box>
+								)}
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='progressText'>
+										<Typography variant='body1' style={{ color: color }}>
+											{okr?.score}%
+										</Typography>
+									</Box>
+								)}
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<OkrPopperMenu
+										{...props}
+										poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+										okr={okr}
+										type={1}
+										t={t}
+										currentUser={currentUser}
+										handleDeleteOkr={handleDeleteOkr}
+										alignmentMap={true}
+										poperPlacement={'bottom-start'}
+										poperContainer={false}
+										openSettingsDrawer={openSettingsDrawer}
+										dataUpdated={dataUpdated}
+										setdataUpdated={setdataUpdated}
+										goalDetail={goalDetail}
+										setGoalDetail={setGoalDetail}
+										isLocked={isLocked}
+									/>
+								)}
 						</Box>
 					</Box>
 				</Box>

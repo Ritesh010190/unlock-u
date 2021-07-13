@@ -20,7 +20,14 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { RAISED_TYPE_ID, REQUEST_TYPE_KR, REQUEST_TYPE_OKR, REQUEST_TYPE_TEAMS } from '../../config/constant';
-import { createUUID, getTime, getUserDetails, getUserName } from '../../config/utils';
+import {
+	createUUID,
+	getTime,
+	getUserDetails,
+	getUserName,
+	getRandomBackgroundColor,
+	getRandomColor,
+} from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
 
@@ -81,9 +88,9 @@ export default function AskFeedback(props) {
 				setFormData({
 					...formData,
 					message: type === 'teamsOkrCard' ? t('askFeedBackTeams') : '',
-					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
-					submit: isTeamOkr ? true : false, // set submit true if teamsokr
-					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
+					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr card
+					submit: isTeamOkr ? true : false, // set submit true if teamsokr card
+					employeeIds: isTeamOkr ? [objective.leaderEmployeeId] : [], // set employeeIds array if teamsokr card
 				});
 			} else {
 				//Default user dispplay if teams okr
@@ -100,11 +107,15 @@ export default function AskFeedback(props) {
 				setFormData({
 					...formData,
 					message:
-						type === 'okr' || feedbackOnTypeId === 1
-							? objective.assignmentTypeId !== 1
-								? t('askFeedbackOkr')
+						(type === 'okr' || type === 'kr') && !objective.teamId > 0 //condition if it is teams okr
+							? type === 'okr' || feedbackOnTypeId === 1
+								? objective.assignmentTypeId !== 1
+									? t('askFeedbackOkr')
+									: t('askFeedbackKr')
 								: t('askFeedbackKr')
-							: t('askFeedbackKr'),
+							: type === 'okr'
+							? t('teamsObjectiveMsg', { objectiveType: 'Objective' })
+							: t('teamsObjectiveMsg', { objectiveType: 'KR' }),
 					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
 					submit: isTeamOkr ? true : false, // set submit true if teamsokr
 					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
@@ -123,7 +134,7 @@ export default function AskFeedback(props) {
 		if (type === 'teamsOkrCardGiveFeedBack') {
 			setFormData({
 				...formData,
-				message: t('askFeedBackTeams'),
+				message: t('giveFeedBackTeams'),
 			});
 		}
 	}, [type]);
@@ -395,7 +406,30 @@ export default function AskFeedback(props) {
 								{!objective.objectiveType && !objective.assignmentTypeId && objective.objectiveName}
 
 								{/* This is for Teams */}
-								{isTeamsFeedback && objective && objective.teamName}
+								{isTeamsFeedback && objective && objective.teamName && (
+									<Box className='okr-tabpanel-card feedbackDrawer'>
+										<Box className='okr-tabpanel-card-top'>
+											<Box className='user-info-details'>
+												{objective?.teamLogo ? (
+													<Avatar alt={`${objective?.firstName} ${objective?.lastName}`} src={objective?.teamLogo} />
+												) : (
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(objective?.backGroundColorCode),
+															color: getRandomColor(objective?.colorCode),
+														}}
+													>
+														{getUserName({ firstName: '', lastName: '', fullName: objective?.teamName })}
+													</Avatar>
+												)}
+												<Box className='user-info-text'>
+													<Typography variant='h4'>{objective?.teamName}</Typography>
+													<Typography variant='body2'>{`${objective?.teamEmployeeCount} Members`}</Typography>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								)}
 							</Typography>
 						</div>
 						<div className='okr-keys key-result'>
@@ -455,9 +489,16 @@ export default function AskFeedback(props) {
 														formData.selectedUser.map((item) => (
 															<ListItem key={`assign_contributor_${item.employeeId}`}>
 																{item.imagePath ? (
-																	<Avatar src={item.imagePath} />
+																	<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
 																) : (
-																	<Avatar>{getUserName(item)}</Avatar>
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																	>
+																		{getUserName(item)}
+																	</Avatar>
 																)}
 																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
 																<Button className='cancel-btn' onClick={() => removeUser(item)}>

@@ -10,6 +10,7 @@ import {
 	fetchDirectsReportsMap,
 	addAlignmentFilter,
 	addOrganisationFilter,
+	addTeamOkrFilter,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -25,6 +26,7 @@ import {
 	getOkrDetail,
 	updateKrProgressValue,
 	getUserTeamsData,
+	getOwnerTeamsData,
 	updateGoalAttributes,
 	updateNudgeTeams,
 	updateNudgePerson,
@@ -35,6 +37,11 @@ import {
 	getKrContributors,
 	updateKrAttributes,
 	resetObjective,
+	fetchObjectiveList,
+	becomeContributor,
+	getMyTeamDetails,
+	getLinkOwnerData,
+	getLinkObjectiveData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -81,6 +88,7 @@ const mapStateToProps = (state) => {
 
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
 		organisationFilterData: state.alignReducer.organisationFilterData,
+		teamOkrFilterData: state.alignReducer.teamOkrFilterData,
 
 		peopleAlignmentMap: false,
 	};
@@ -127,6 +135,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchFeedback,
 			fetchTeamsAlignmentMap,
 			getUserTeamsData,
+			getOwnerTeamsData,
 			resetObjective,
 			updateGoalAttributes,
 			updateNudgeTeams,
@@ -139,6 +148,12 @@ const mapDispatchToProps = (dispatch) =>
 			getKrContributors,
 			updateKrAttributes,
 			addOrganisationFilter,
+			fetchObjectiveList,
+			becomeContributor,
+			getMyTeamDetails,
+			addTeamOkrFilter,
+			getLinkOwnerData,
+			getLinkObjectiveData,
 		},
 		dispatch
 	);

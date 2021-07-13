@@ -86,6 +86,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
+	const [currentObjective, setCurrentObjective] = useState<any>({});
 
 	useEffect(() => {
 		setMyGoalList(teamOKRData);
@@ -277,6 +278,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 		setAddContributorOpen(true);
 		setBecomeAContributor(false);
+		setCurrentObjective(krDetails);
 	};
 	const handleBecomeAContributorClick = async (event: any, krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
@@ -309,6 +311,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				...selectedUser,
 				goalObjectiveId: goalId,
 				goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+				goalTypeId: okrDetails?.goalTypeId,
 				krStatusId: Enums.TWO,
 				krStatusName: 'Pending',
 				assignmentTypeId: assignmentTypeId || Enums.TWO,
@@ -902,6 +905,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 						...selectedContributorDetails,
 						...selectedUser,
 						goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+						goalTypeId: okrDetails?.goalTypeId,
 						krStatusId: Enums.ONE,
 						krStatusName: 'Pending',
 						assignmentTypeId: assignmentTypeId || Enums.TWO,
@@ -1065,6 +1069,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					isCustomStyle={customStyle}
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
+					currentObjective={currentObjective}
 				/>
 			) : (
 				<></>

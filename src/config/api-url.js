@@ -114,6 +114,7 @@ export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResu
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 export const GLOBAL_SEARCH_WITH_TEAM = `${UserManagement}/User/GlobalSearch`;
+export const SEARCH_IN_TEAM = `${UserManagement}/User/SearchTeamEmployee`;
 
 /** Feedback */
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Provide`;
@@ -128,6 +129,7 @@ export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycl
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_USER_TEAMS = `${UserManagement}/Organisation/TeamDetails`;
+export const GET_OWNER_TEAMS = `${UserManagement}/Organisation/TeamDetailsById`;
 
 /** Personal Feedback */
 export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;
