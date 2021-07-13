@@ -707,6 +707,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										userDetail.employeeId === okr.employeeId && [
 											!isLocked &&
 												goalType === 'okr' &&
+												!currentUser &&
 												okr.objectiveType === 1 &&
 												((okr.teamId && okr.owner === userDetail.employeeId) ||
 													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
@@ -758,6 +759,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											goalType === 'kr' &&
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
+												!currentUser &&
 												((kr.teamId && kr.owner === userDetail.employeeId) ||
 													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
@@ -1049,6 +1051,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					keyAttribute={keyAttribute}
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
+					objectiveDetail={okr}
 					{...props}
 				/>
 			)}

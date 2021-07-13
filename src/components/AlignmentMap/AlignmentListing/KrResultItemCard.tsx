@@ -12,7 +12,8 @@ import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { GoalAttributes } from './GoalAttributes';
+// import { GoalAttributes } from './GoalAttributes';
+import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
@@ -420,19 +421,51 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		// setGoalDetail({ ...goalDetail, actionType: 'editGoal', showAttributeDrawer: true });
 	}, []);
 
+	const isTeamArraySame = () => {
+		//This check is here for only 1 team as of now;
+		let isSame = true;
+		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
+			isSame = false;
+		} else if (goalsAttribute.teamOkrRequests.length === 0 && objectiveDetail.teamOkrRequests.length === 0) {
+			isSame = true;
+		} else if (!goalsAttribute.teamOkrRequests[0].id && objectiveDetail.teamOkrRequests[0].id) {
+			isSame = false;
+		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
+			isSame = false;
+		}
+		return isSame;
+	};
+
 	const isGoalAttributeUpdated = () => {
-		return objectiveDetail &&
-			!isSaveDisabled &&
-			((goalsAttribute.objectiveDescription &&
+		let isUpdated =
+			(goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
-				objectiveDetail.name !== goalsAttribute.name ||
-				objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
-				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
-				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
-			? false
-			: isSaveDisabled
-			? true
-			: true;
+			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
+			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
+			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
+			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
+			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId) ||
+			(goalsAttribute?.owner && objectiveDetail.owner !== goalsAttribute?.owner);
+		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+			isUpdated =
+				goalsAttribute.goalTypeId !== 1 ||
+				(goalsAttribute.teamOkrRequests !== undefined &&
+					goalsAttribute.teamOkrRequests !== null &&
+					goalsAttribute.teamOkrRequests.length !== 0 &&
+					!isTeamArraySame());
+		} else if (
+			!isUpdated &&
+			goalsAttribute.goalTypeId == 1 &&
+			objectiveDetail.goalTypeId == 1 &&
+			goalsAttribute.teamOkrRequests !== undefined &&
+			objectiveDetail.teamOkrRequests !== undefined
+		) {
+			isUpdated = !isTeamArraySame();
+		}
+		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
+			//isUpdated = true;
+		}
+		return !isUpdated;
 	};
 
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
