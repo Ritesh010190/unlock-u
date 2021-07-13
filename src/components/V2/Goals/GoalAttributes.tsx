@@ -220,12 +220,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				setGoalAttributeModalProps({
 					open: true,
 					type: 'owner',
-					message: t('ownerChangePrompt',
-						{
-							ownerName: newOwnerName,
-							currentOwnerName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName
-						}
-					),
+					message: t('ownerChangePrompt', {
+						ownerName: newOwnerName,
+						currentOwnerName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
+					}),
 					module: 'goalAttribute',
 					date: '',
 				});
