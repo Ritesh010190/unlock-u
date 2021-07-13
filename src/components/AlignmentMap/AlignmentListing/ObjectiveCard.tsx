@@ -524,7 +524,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			showAttributeDrawer: true,
 		};
 
-		console.log(getKR, currentORK[0].myGoalsDetails);
+		// console.log(getKR, currentORK[0].myGoalsDetails);
 		setGoalsAttribute(currentORK[0]);
 		setOpenObjectAttribute(true);
 		setdataUpdated(obj);
