@@ -42,6 +42,7 @@ import {
 	GET_LINK_OWNER_DATA,
 	ALIGNMENT_DIRECT_REPORTS_LIST,
 	GET_LINK_OBJECTIVE_DATA,
+	OWNER_CHANGE_DATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -99,3 +100,4 @@ export const resetObjectiveApi = (data) => putRequest(`${RESET_OBJECTIVE}?${data
 export const getLinkOwnerDataApi = (data) => getRequest(`${GET_LINK_OWNER_DATA}?${data}`, data);
 
 export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTIVE_DATA}/${data}`, data);
+export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${data}`, data);
