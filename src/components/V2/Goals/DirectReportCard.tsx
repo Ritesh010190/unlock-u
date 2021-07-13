@@ -82,9 +82,15 @@ export const DirectReportCard: React.FC<any> = (props) => {
 
 		let getAttentionData = filteredCardsData.filter((item: any) => item.progress === 1 || item.progress === 2);
 		setAttentionCount(getAttentionData.length);
-		setfilters(filterdata);
+		// setfilters(filterdata);
 		setAllSelected(false);
 		setOrganizations(filteredCardsData);
+		const copy = [...filters];
+		const index = filters.indexOf(item);
+		const selected = filters[index];
+		copy.splice(index, 1);
+		copy.unshift(selected);
+		setfilters(copy);
 	};
 
 	const handleGiveFeedBack = () => {

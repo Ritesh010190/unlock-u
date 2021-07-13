@@ -1987,44 +1987,6 @@
 		}
 	}
 }
-.teams-listing {
-	.avatarColor-1 {
-		background-color: #dcc7ff;
-		color: #3d1086;
-	}
-	.avatarColor-2 {
-		background-color: #ffd25f;
-		color: #8a6403;
-	}
-	.avatarColor-3 {
-		background-color: #d5ffb5;
-		color: #3f6f19;
-	}
-	.avatarColor-4 {
-		background-color: #abe7e6;
-		color: #2a7d7c;
-	}
-	.avatarColor-5 {
-		background-color: #ffd25f;
-		color: #8a6403;
-	}
-	.avatarColor-6 {
-		background-color: #d5ffb5;
-		color: #3f6f19;
-	}
-	.avatarColor-7 {
-		background-color: #ffd25f;
-		color: #8a6403;
-	}
-	.avatarColor-8 {
-		background-color: #d5ffb5;
-		color: #3f6f19;
-	}
-	.avatarColor-9 {
-		background-color: #abe7e6;
-		color: #2a7d7c;
-	}
-}
 .tree-view-popover {
 	width: 635px;
 	.search-btn {
@@ -2960,7 +2922,7 @@ span.text-name {
 	}
 }
 .linking-objective {
-	.left-content{
+	.left-content {
 		cursor: pointer;
 	}
 	.link_objective_desc {
@@ -2975,13 +2937,13 @@ span.text-name {
 		width: 90%;
 		li {
 			cursor: default;
-			display:flex;
+			display: flex;
 			p {
 				font-weight: 500;
 			}
 			span.virtualdeleteicon {
 				float: right;
-				cursor:pointer;
+				cursor: pointer;
 			}
 			.objective-chips {
 				font-size: 10px;
@@ -3114,23 +3076,21 @@ span.text-name {
 }
 
 .kr-btn-group {
-	&.assignment-btns{
-	  .Mui-disabled  {
-		 .MuiButton-label{
-			opacity: 1;
-			color:$color2Light1;
-	   }
+	&.assignment-btns {
+		.Mui-disabled {
+			.MuiButton-label {
+				opacity: 1;
+				color: $color2Light1;
+			}
+		}
+		.active.Mui-disabled {
+			.MuiButton-label {
+				color: #292929;
+			}
+		}
 	}
-	   .active.Mui-disabled  {
-		 .MuiButton-label{
-			color:#292929;
-	  }
-    }
-  
- }
 }
 
-
-.kr-assign-contributor .assign-contributor-label .no-pointer{
+.kr-assign-contributor .assign-contributor-label .no-pointer {
 	cursor: default;
 }
