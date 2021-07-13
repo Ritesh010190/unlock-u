@@ -617,7 +617,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Box>
 								)}
 							{!isLocked &&
-								((okr.teamId && okr.owner === userDetail.employeeId) ||
+								!currentUser &&
+								((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
 									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 								okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
