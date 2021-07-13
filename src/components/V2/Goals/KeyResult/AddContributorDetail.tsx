@@ -22,6 +22,7 @@ import { formatDate, getMonthDate, getUserDetails } from '../../../../config/uti
 import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -686,8 +687,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 													  ''
 											}
 											onChange={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+												// event.preventDefault();
+												// event.stopPropagation();
+												
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, startValue: checkNumber(value) });
 												type === 1 &&
@@ -701,6 +703,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (
@@ -739,8 +742,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 													  ''
 											}
 											onChange={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+												// event.preventDefault();
+												// event.stopPropagation();
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
 												setKRAttrDateError(defaultKRDateError);
@@ -755,6 +758,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (
