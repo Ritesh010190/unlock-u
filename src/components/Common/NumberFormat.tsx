@@ -20,4 +20,4 @@ export const NumberFormatComponent = (props: any) => {
 			isNumericString
 		/>
 	);
-}
+};

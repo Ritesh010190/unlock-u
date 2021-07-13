@@ -689,7 +689,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											onChange={(event: any) => {
 												// event.preventDefault();
 												// event.stopPropagation();
-												
+
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, startValue: checkNumber(value) });
 												type === 1 &&

@@ -214,17 +214,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-						let SvgIcon: any = `${item.name}Icon`;
-						let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
-						item.Component = Icon[SvgIcon];
-						item.activeButton = '';
-						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-							item.activeButton = Enums.ACTIVE;
-							item.isDisabled = true;
-							updateKeyAttrDetail('metricId', item.metricId);
-						}
-						return item;
-					})
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+								item.isDisabled = true;
+								updateKeyAttrDetail('metricId', item.metricId);
+							}
+							return item;
+					  })
 					: [];
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
@@ -289,13 +289,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-					item.activeButton = '';
-					item.isDisabled = false;
-					if (item.metricId === data.metricId) {
-						item.activeButton = 'active';
-					}
-					return item;
-				})
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
 				: [];
 
 		if (data.metricId === 2) {
@@ -370,17 +370,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const formatNumber = (num:any) => {
-		return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1,")
-	}
+	const formatNumber = (num: any) => {
+		return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
+	};
 
-	const [values, setValues] = useState('')
+	const [values, setValues] = useState('');
 
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'startValue');
-		// let format = value.toLocaleString()	
-		setValues(value)
+		// let format = value.toLocaleString()
+		setValues(value);
 		// updateKeyAttrDetail('startValue', formatNumber(value));
 		setIsUpdated(true);
 		setIsStartValueUpdated(true);
@@ -569,17 +569,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				startValue: keyAttribute.startValue
 					? keyAttribute.startValue
 					: isStartValueUpdated
+					? keyAttribute.startValue
 						? keyAttribute.startValue
-							? keyAttribute.startValue
-							: ''
-						: keyData.startValue || '',
+						: ''
+					: keyData.startValue || '',
 				targetValue: keyAttribute.targetValue
 					? keyAttribute.targetValue
 					: isTargetValueUpdated
+					? keyAttribute.targetValue
 						? keyAttribute.targetValue
-							? keyAttribute.targetValue
-							: ''
-						: keyData.targetValue || '',
+						: ''
+					: keyData.targetValue || '',
 			});
 		} else {
 			setSelectedContributorDetails({
@@ -605,11 +605,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? isExist
 						? contributorDetails.map((item: any) => {
-							if (isExist && item.employeeId === contributorDetail.employeeId) {
-								item = contributorDetail;
-							}
-							return item;
-						})
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
@@ -1299,8 +1299,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Popper>
 								</Box>
 								{selectedMetricDetail?.selectedMetric &&
-									(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
-										selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
+								(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
+									selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
 									<Box className='msg'>{t('trackingProgress')}</Box>
 								) : (
 									<></>
@@ -1315,10 +1315,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.startValue
 													? keyAttribute.startValue
 													: isStartValueUpdated
+													? keyAttribute.startValue
 														? keyAttribute.startValue
-															? keyAttribute.startValue
-															: ''
-														: keyData.startValue || ''
+														: ''
+													: keyData.startValue || ''
 											}
 											className='current-value'
 											label={'Current'}
@@ -1359,10 +1359,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.targetValue
 													? keyAttribute.targetValue
 													: isTargetValueUpdated
+													? keyAttribute.targetValue
 														? keyAttribute.targetValue
-															? keyAttribute.targetValue
-															: ''
-														: keyData.targetValue || ''
+														: ''
+													: keyData.targetValue || ''
 											}
 											className='target-value'
 											label={'Target'}
@@ -1418,7 +1418,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<OKRButton
 													className={`add-btn2 ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-														}`}
+													}`}
 													icon={<AddIconSvg />}
 													color='primary'
 													handleClick={onHandleAddUserClick}
@@ -1434,7 +1434,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<OKRButton
 													className={`${isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'} ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-														}`}
+													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
@@ -1444,11 +1444,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<OKRButton
 													className={`expand-btn collapse disabled ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-														}`}
+													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-												// handleClick={onHandleShowAllContributors}
+													// handleClick={onHandleShowAllContributors}
 												/>
 											)}
 										</Box>

@@ -13,7 +13,7 @@ import {
 	TextField,
 	Typography,
 	withStyles,
-	Tooltip
+	Tooltip,
 } from '@material-ui/core';
 import './../V2/Goals/OkrListing/style.scss';
 import {
@@ -125,7 +125,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
-		if(parseInt(newValue) < 1){
+		if (parseInt(newValue) < 1) {
 			return false;
 		}
 		let assignmentTypeId = okr.assignmentTypeId;
@@ -691,13 +691,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
-									${type === 'krAlignmentMap' ? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue) : formatNumberWithCommas(okr.startValue)}
+									$
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
+										: formatNumberWithCommas(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
 								<Typography variant='body1'>
-									${type === 'krAlignmentMap' ? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue) : formatNumberWithCommas(okr.targetValue)}
+									$
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
+										: formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -708,13 +714,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
-									#{type === 'krAlignmentMap' ? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue) : formatNumberWithCommas(okr.startValue)}
+									#
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
+										: formatNumberWithCommas(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
 								<Typography variant='body1'>
-									#{type === 'krAlignmentMap' ? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue) : formatNumberWithCommas(okr.targetValue)}
+									#
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
+										: formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
