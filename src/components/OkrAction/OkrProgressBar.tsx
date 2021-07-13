@@ -13,19 +13,23 @@ import {
 	TextField,
 	Typography,
 	withStyles,
+	Tooltip,
 } from '@material-ui/core';
 import './../V2/Goals/OkrListing/style.scss';
 import {
+	abbreviateNumber,
 	getCurrencyIcon,
 	getOkrProgressDetails,
 	getQuarterStartEnd,
 	getTime,
 	getUserDetails,
+	formatNumberWithCommas,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 import CircularProgress from './CircularProgress';
+import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData, createKr } = props;
@@ -121,6 +125,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
+		if (parseInt(newValue) < 1) {
+			return false;
+		}
 		let assignmentTypeId = okr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
@@ -411,6 +418,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									handleFieldChange(e.target.value);
 								}}
 								InputProps={{
+									inputComponent: NumberFormatComponent,
 									startAdornment: (
 										<InputAdornment position='start'>
 											{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
@@ -420,7 +428,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{formatNumberWithCommas(okr.startValue)} to {formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -566,7 +574,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Typography variant='body2'>(</Typography>
 											<Typography className='hover-currency-icon' variant='body2'>
 												{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-												<Typography variant='body2'>{okr.currentValue})</Typography>
+												<Typography variant='body2'>{formatNumberWithCommas(okr.currentValue)})</Typography>
 											</Typography>
 										</Typography>
 									</Fragment>
@@ -587,7 +595,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return (
 									<Fragment>
 										<Typography variant='h4'>{okr.score}%</Typography>
-										<Typography variant='body2'>({okr.currentValue})</Typography>
+										<Typography variant='body2'>({formatNumberWithCommas(okr.currentValue)})</Typography>
 									</Fragment>
 								);
 							}}
@@ -683,13 +691,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
-									${type === 'krAlignmentMap' ? okr.startValue || okr.krStartValue : okr.startValue}
+									$
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
+										: formatNumberWithCommas(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
 								<Typography variant='body1'>
-									${type === 'krAlignmentMap' ? okr.targetValue || okr.krTargetValue : okr.targetValue}
+									$
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
+										: formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -700,13 +714,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
-									#{type === 'krAlignmentMap' ? okr.startValue || okr.krStartValue : okr.startValue}
+									#
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
+										: formatNumberWithCommas(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
 								<Typography variant='body1'>
-									#{type === 'krAlignmentMap' ? okr.targetValue || okr.krTargetValue : okr.targetValue}
+									#
+									{type === 'krAlignmentMap'
+										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
+										: formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -771,7 +791,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											<Typography variant='body2'>(</Typography>
 											<Typography className='hover-currency-icon' variant='body2'>
 												{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-												<Typography variant='body2'>{okr.currentValue})</Typography>
+												<Typography variant='body2'>{formatNumberWithCommas(okr.currentValue)})</Typography>
 											</Typography>
 										</Typography>
 									</Fragment>
@@ -792,7 +812,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return (
 									<Fragment>
 										<Typography variant='h4'>{okr.score}%</Typography>
-										<Typography variant='body2'>{okr.currentValue}</Typography>
+										<Typography variant='body2'>{abbreviateNumber(okr.currentValue)}</Typography>
 									</Fragment>
 								);
 							}}
@@ -854,19 +874,28 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>
-							{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-							{okr.startValue}
-						</Typography>
-						<Typography variant='body2'>
-							{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-							{okr.targetValue}
-						</Typography>
+						<Tooltip arrow title={formatNumberWithCommas(okr.startValue)}>
+							<Typography variant='body2'>
+								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+								{/* {okr.startValue} */}
+								{abbreviateNumber(okr.startValue)}
+							</Typography>
+						</Tooltip>
+						<Tooltip arrow title={formatNumberWithCommas(okr.targetValue)}>
+							<Typography variant='body2'>
+								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+								{abbreviateNumber(okr.targetValue)}
+							</Typography>
+						</Tooltip>
 					</Box>
 				) : okr.metricId === 3 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>#{okr.startValue}</Typography>
-						<Typography variant='body2'>#{okr.targetValue}</Typography>
+						<Tooltip arrow title={`#${formatNumberWithCommas(okr.startValue)}`}>
+							<Typography variant='body2'>#{abbreviateNumber(okr.startValue)}</Typography>
+						</Tooltip>
+						<Tooltip arrow title={`#${formatNumberWithCommas(okr.targetValue)}`}>
+							<Typography variant='body2'>#{abbreviateNumber(okr.targetValue)}</Typography>
+						</Tooltip>
 					</Box>
 				) : okr.metricId === 4 ? (
 					<Box className='kr-settings-value'>
