@@ -171,7 +171,9 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					props.showLoader(false);
-					updateTeamData();
+					if (!teamDetails) {
+						updateTeamData();
+					}
 					const { data } = response;
 					setTeamsOKR(teamDetails);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
@@ -295,6 +297,14 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		}
+		if (teamDetails && teamDetails.length) {
+			const copy = [...teamDetails];
+			const index = teamDetails.indexOf(selectedTeamDetails);
+			const selected = teamDetails[index];
+			copy.splice(index, 1);
+			copy.unshift(selected);
+			setTeamDetails(copy);
+		}
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
 		if (menuName === 'viewOKR') {
@@ -385,21 +395,39 @@ export const OkrCard: React.FC<any> = (props) => {
 				<Box className='teams-filter'>
 					<Box className='teams-filter-btns'>
 						{showTeamsBar && teamDetails && teamDetails?.length >= 2 ? (
-							[0, 1].map((team: any) => (
-								<OKRButton
-									key={teamDetails[team]?.teamId}
-									className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
-									text={teamDetails[team].teamName}
-									handleClick={(event: any) =>
-										viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
-									}
-									percentage={teamDetails[team]}
-									style={{
-										backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
-										color: getRandomColor(teamDetails[team]?.colorCode),
-									}}
-								/>
-							))
+							[0, 1].map((team: any) =>
+								teamDetails[team].teamName && teamDetails[team].teamName.length > 12 ? (
+									<Tooltip title={teamDetails[team].teamName} arrow>
+										<OKRButton
+											key={teamDetails[team]?.teamId}
+											className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+											text={teamDetails[team].teamName.substring(0, 12) + '...'}
+											handleClick={(event: any) =>
+												viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+											}
+											percentage={teamDetails[team]}
+											style={{
+												backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
+												color: getRandomColor(teamDetails[team]?.colorCode),
+											}}
+										/>
+									</Tooltip>
+								) : (
+									<OKRButton
+										key={teamDetails[team]?.teamId}
+										className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+										text={teamDetails[team].teamName}
+										handleClick={(event: any) =>
+											viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+										}
+										percentage={teamDetails[team]}
+										style={{
+											backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
+											color: getRandomColor(teamDetails[team]?.colorCode),
+										}}
+									/>
+								)
+							)
 						) : (
 							<></>
 						)}
