@@ -1,6 +1,6 @@
 import { Box, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, InfoIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -10,6 +10,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 // import { GoalAttributes } from './GoalAttributes';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
+import { Enums } from '../../../config/enums';
 import moment from 'moment';
 // const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 const year = getLocalStorageItem('currentYear') || null;
@@ -313,6 +314,15 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 								<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
 							</ListItem>
 						</List>
+						{okr.okrViewKeyResults &&
+							okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+								<Box className='action-message-wrap'>
+									<Box className='action-message'>
+										<InfoIcon />
+										<Typography variant='body2'>Action Required</Typography>
+									</Box>
+								</Box>
+							)}
 					</Box>
 				</Box>
 				<GoalAttributes

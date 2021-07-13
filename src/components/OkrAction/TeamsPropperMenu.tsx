@@ -11,13 +11,10 @@ import {
 } from '@material-ui/core';
 import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
-import AlertDialog from '../Common/Dialog';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import { HOME } from '../../config/app-url';
-import Home from '../../containers/Home';
-// import { getUserDetails } from '../../../config/utils';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const { t, isLocked, currentUser, team, type, poperPlacement } = props;
@@ -27,8 +24,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const year = getLocalStorageItem('currentYear') || null;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
-
-	// const userDetail: any = getUserDetails();
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();

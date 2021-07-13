@@ -652,7 +652,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Paper>
 				<Box className='progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
-						{t('wantsContribution', { name: okr.ownerFirstName ? okr.ownerFirstName + ' ' + okr.ownerLastName : '' })}
+						{t('wantsContribution', {
+							name: okr.ownerFirstName
+								? okr.ownerFirstName + ' ' + okr.ownerLastName
+								: okr.okrOwner
+								? okr.okrOwner
+								: '',
+						})}
 					</Typography>
 					{okr.metricId === 1 ? (
 						//=== Percentage

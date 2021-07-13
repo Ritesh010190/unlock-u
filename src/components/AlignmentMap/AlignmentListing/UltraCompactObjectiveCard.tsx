@@ -1,6 +1,6 @@
 import { Box, IconButton, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { InfoIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -8,10 +8,10 @@ import { getOkrProgressDetails } from '../../../config/utils';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { getDifferenceBetweenDates } from '../../../config/utils';
-import moment from 'moment';
 // import { GoalAttributes } from './GoalAttributes';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
-
+import { Enums } from '../../../config/enums';
+import moment from 'moment';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -274,11 +274,29 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
-							<Box className='progressText'>
-								<Typography variant='body1' style={{ color: color }}>
-									{okr?.score}%
-								</Typography>
-							</Box>
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+									<Box
+										className={`action-message-wrap action-message-wrap-pending ${
+											okr.okrViewKeyResults &&
+											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
+												? 'with-percentage'
+												: 'no-percentage'
+										}`}
+									>
+										<Box className='action-message'>
+											<InfoIcon />
+										</Box>
+									</Box>
+								)}
+							{okr.okrViewKeyResults &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='progressText'>
+										<Typography variant='body1' style={{ color: color }}>
+											{okr?.score}%
+										</Typography>
+									</Box>
+								)}
 							{okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<OkrPopperMenu

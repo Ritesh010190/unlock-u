@@ -868,6 +868,10 @@
 		}
 		.card-key-result {
 			margin-top: -2.1875em;
+			width: 30%;
+		}
+		.action-message-wrap {
+			margin-top: -2.1875em;
 		}
 	}
 
@@ -936,6 +940,18 @@
 				.MuiTypography-body1 {
 					font-weight: $fontWeightBold;
 					line-height: 25px;
+				}
+			}
+			.action-message-wrap-pending {
+				margin-right: 26px;
+				//margin-top: 4px;
+
+				.action-message {
+					@include flex;
+					align-items: center;
+				}
+				&.with-percentage {
+					margin-right: 10px;
 				}
 			}
 		}
@@ -1545,6 +1561,9 @@
 	.no-kabab {
 		margin-right: 30px;
 	}
+	[id*='topDistNode_'] {
+		cursor: pointer;
+	}
 }
 
 .overview-diaparent {
@@ -1566,11 +1585,12 @@
 	background: #f3f8fc;
 	border: 1px solid #d3d3d3;
 }
-.alignmentmap-contributorPopup {
-	min-width: 336px;
-}
 .contributor-details-popover {
 	&.alignmentmap-contributorPopup {
-		min-width: 336px !important;
+		min-width: 300px !important;
+		max-width: 300px !important;
 	}
+}
+.alignment-popper-progress-bar {
+	margin-top: 20px;
 }
