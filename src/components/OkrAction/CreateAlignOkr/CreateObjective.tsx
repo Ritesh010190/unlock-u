@@ -339,7 +339,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
-			console.log('called Here',goalsAttribute.owner, objectiveDetail.owner);
+			console.log('called Here', goalsAttribute.owner, objectiveDetail.owner);
 			setSnackbarProps({});
 			const datesDifferenceInDays = moment(
 				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())

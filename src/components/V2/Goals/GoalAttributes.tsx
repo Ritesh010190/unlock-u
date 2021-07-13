@@ -42,33 +42,35 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		message: '',
 		module: '',
 		date: '',
-		isCancel: false
+		isCancel: false,
 	});
 	const { enqueueSnackbar } = useSnackbar();
 
 	const changeOwnerApi = async () => {
-		const apiRes: any = await props.changeOwnerData('?goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&newOwner=' +goalsAttribute.owner);
+		const apiRes: any = await props.changeOwnerData(
+			'?goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&newOwner=' + goalsAttribute.owner
+		);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 			enqueueSnackbar('Owner updated successfully', {
 				variant: 'success',
 				autoHideDuration: 5000,
-			})
-			handleDrawerClose({}, 'save')
+			});
+			handleDrawerClose({}, 'save');
 		}
-	}
+	};
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
 		console.log('handleCloseGoalAttributeModal', type);
 		if (type === 1) {
 			console.log(goalAttributeModalProps);
-			if(goalAttributeModalProps.type == 'owner') { 
+			if (goalAttributeModalProps.type == 'owner') {
 				changeOwnerApi();
 			} else {
 				updateDueDate(goalAttributeModalProps.date);
 			}
 		}
-		if(goalAttributeModalProps.type != 'owner' || type !== 1) {
+		if (goalAttributeModalProps.type != 'owner' || type !== 1) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
@@ -211,16 +213,27 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const checkIfOwnerChanged = (event: any) => {
-		console.log('called',goalsAttribute.owner, objectiveDetail.owner, goalsAttribute.goalStatusId, Enums.GOAL_STATUS_DRAFT)
-		if(!goalsAttribute.goalObjectiveId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT){
-			handleDrawerClose(event, 'save')
-		} else{
-			if(goalsAttribute.owner !== objectiveDetail.owner) {
-				setGoalAttributeModalProps({ open: true, type: 'owner', message: 'Owner Changed', module: 'goalAttribute', date: '' });
+		console.log(
+			'called',
+			goalsAttribute.owner,
+			objectiveDetail.owner,
+			goalsAttribute.goalStatusId,
+			Enums.GOAL_STATUS_DRAFT
+		);
+		if (!goalsAttribute.goalObjectiveId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
+			handleDrawerClose(event, 'save');
+		} else {
+			if (goalsAttribute.owner !== objectiveDetail.owner) {
+				setGoalAttributeModalProps({
+					open: true,
+					type: 'owner',
+					message: 'Owner Changed',
+					module: 'goalAttribute',
+					date: '',
+				});
 			}
 		}
-
-	}
+	};
 
 	return (
 		<Fragment>
