@@ -4,7 +4,7 @@ import './style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate } from '../../../config/utils';
+import { formatDate, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 
@@ -45,6 +45,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		isCancel: false,
 	});
 	const { enqueueSnackbar } = useSnackbar();
+	const loggedInUserDetail = getUserDetails();
 
 	const changeOwnerApi = async () => {
 		const apiRes: any = await props.changeOwnerData(
@@ -52,7 +53,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
-			enqueueSnackbar('Owner updated successfully', {
+			enqueueSnackbar(t('ownerChangeSuccess'), {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
@@ -61,9 +62,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
-		console.log('handleCloseGoalAttributeModal', type);
 		if (type === 1) {
-			console.log(goalAttributeModalProps);
 			if (goalAttributeModalProps.type == 'owner') {
 				changeOwnerApi();
 			} else {
@@ -213,21 +212,20 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const checkIfOwnerChanged = (event: any) => {
-		console.log(
-			'called',
-			goalsAttribute.owner,
-			objectiveDetail.owner,
-			goalsAttribute.goalStatusId,
-			Enums.GOAL_STATUS_DRAFT
-		);
 		if (!goalsAttribute.goalObjectiveId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			handleDrawerClose(event, 'save');
 		} else {
 			if (goalsAttribute.owner !== objectiveDetail.owner) {
+				let newOwnerName: string = goalsAttribute.ownerFirstName + ' ' + goalsAttribute.ownerLastName;
 				setGoalAttributeModalProps({
 					open: true,
 					type: 'owner',
-					message: 'Owner Changed',
+					message: t('ownerChangePrompt',
+						{
+							ownerName: newOwnerName,
+							currentOwnerName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName
+						}
+					),
 					module: 'goalAttribute',
 					date: '',
 				});

@@ -657,5 +657,7 @@
 	"teamsObjectiveMsg": "It would be really appreciated if you could share your constructive feedback on this team's {{objectiveType}}. Thank you in advance!",
 	"alignedAsContributor": "Aligned as Contributor",
 	"deleteContributorFromTeam": "This action will delete the unchecked contributors and progess from contributor list.",
-	"changeOwnerMessage": "Your action will delete the new owner and owner's progress as contibutor. Do You wish to continue?"
+	"changeOwnerMessage": "Your action will delete the new owner and owner's progress as contibutor. Do You wish to continue?",
+	"ownerChangePrompt": "{{currentOwnerName}}, This action will transfer all your rights related to the selected OKR to \"{{ownerName}}\". You will be able to track its progress only on Teams OKR dashboard. Do you want to proceed?",
+	"ownerChangeSuccess": "OKR Owner changed successfully."
 }

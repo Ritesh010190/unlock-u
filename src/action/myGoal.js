@@ -526,7 +526,6 @@ export const getLinkObjectiveData = (data) => {
 	};
 };
 export const changeOwnerData = (data) => {
-	console.log(data);
 	return () => {
 		return changeOwnerDataApi(data);
 	};
