@@ -82,14 +82,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
 						/>
 					) : (
-						<Avatar
-							className='contributor-owner'
-							key={`user-icon-${loginUserAvatar.employeeId}`}
-							// style={{
-							// 	backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
-							// 	color: getRandomColor(loginUserAvatar.colorCode),
-							// }}
-						>
+						<Avatar className='contributor-owner' key={`user-icon-${loginUserAvatar.employeeId}`}>
 							{getUserName({
 								firstName: loginUserAvatar.firstName || '',
 								lastName: loginUserAvatar.lastName || '',
@@ -115,10 +108,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 									<Avatar
 										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
 										key={`user-icon-${item.employeeId}`}
-										// style={{
-										// 	backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
-										// 	color: getRandomColor(loginUserAvatar.colorCode),
-										// }}
 									>
 										{getUserName({
 											firstName: item.firstName || '',
