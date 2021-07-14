@@ -224,7 +224,9 @@
 			}
 		}
 		#diagramcontent {
-			@include horizontal-custom-scrollbar;
+			@include horizontal-custom-scrollbar-width-zero;
+			scrollbar-width: none;
+			scrollbar-color: transparent;
 		}
 		#diagram_diagramPorts_svg {
 			rect {
