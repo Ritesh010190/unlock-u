@@ -378,8 +378,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			// 		details: { id: '' },
 			// 	});
 			// } else {
-				setGoalsAttribute({});
-				setOpenObjectAttribute(false);
+			setGoalsAttribute({});
+			setOpenObjectAttribute(false);
 			// }
 		}
 	};
