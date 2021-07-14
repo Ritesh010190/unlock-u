@@ -62,6 +62,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
+		// console.log('type', type, goalAttributeModalProps);
+		// if (type === 1) {
+		// 	updateDueDate(goalAttributeModalProps.date);
+		// }
+
 		if (type === 1) {
 			if (goalAttributeModalProps.type == 'owner') {
 				changeOwnerApi();
@@ -112,7 +117,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			if (updatedData) {
 				setGoalAttributeModalProps({
 					open: true,
-					type: '',
+					type: '2',
 					message: t('goalDueDateUpdate'),
 					module: '',
 					date,
@@ -181,8 +186,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			if (updatedData) {
 				setGoalAttributeModalProps({
 					open: true,
-					type: '',
-					message: t('goalDueDateUpdate'),
+					type: '1',
+					message: t('goalStartDateUpdate'),
 					module: '',
 					date,
 				});
@@ -199,7 +204,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGaolAttrDateError({});
 
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isBefore(
+			const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isBefore(
 				new Date(formatDate(date) || new Date()),
 				'days'
 			);
