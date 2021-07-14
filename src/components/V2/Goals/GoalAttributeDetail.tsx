@@ -301,6 +301,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			isParent: true,
 			backGroundColorCode: orgData.backGroundColorCode,
 			colorCode: orgData.colorCode,
+			parentTeamBackGroundColorCode: orgData.parentTeamBackGroundColorCode,
+			parentTeamColorCode: orgData.parentTeamColorCode,
 		};
 	};
 	const prepareTeamData = (data: any) => {
@@ -387,6 +389,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			let userExists = false;
 			apiRes?.data?.entity?.teamEmployees.map((teamItem: any) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
+				teamItem.backGroundColorCode = apiRes.data.entity.backGroundColorCode;
+				teamItem.colorCode = apiRes.data.entity.colorCode;
 				if (teamItem?.employeeId == loggedInUserDetail?.employeeId) {
 					userExists = true;
 				}
@@ -401,6 +405,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					imagePath: loggedInUserDetail.imagePath,
 					organisationId: loggedInUserDetail.organisationId,
 					organisationName: loggedInUserDetail.organisationName,
+					backGroundColorCode: loggedInUserDetail.backGroundColorCode,
+					colorCode: loggedInUserDetail.colorCode,
 					self: true,
 				};
 				apiRes?.data?.entity?.teamEmployees.unshift(userData);
@@ -1059,8 +1065,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														{goalsAttribute.linkedObjective.teamName != '' && (
 															<Tooltip arrow title={goalsAttribute.linkedObjective.teamName}>
 																<span
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(
+																			goalsAttribute.linkedObjective?.backGroundColorCode
+																		),
+																		color: getRandomColor(goalsAttribute.linkedObjective?.colorCode),
+																	}}
 																	className='objective-chip performance-chip'
-																	// title={goalsAttribute.linkedObjective.teamName}
 																>
 																	{' '}
 																	{goalsAttribute.linkedObjective.teamName}

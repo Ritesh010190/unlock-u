@@ -299,7 +299,13 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
 															{item.teamName && (
 																<Tooltip title={item.teamName} arrow>
-																	<span className='objective-chip performance-chip' title={item.teamName}>
+																	<span
+																		className='objective-chip performance-chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																	>
 																		{' '}
 																		{item.teamName}
 																	</span>
