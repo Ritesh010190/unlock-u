@@ -83,7 +83,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			event.preventDefault();
 			event.stopPropagation();
 		}
-		setProgressValue(0);
+		// setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
 	};
@@ -125,9 +125,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
-		if (parseInt(newValue) < 1) {
-			return false;
-		}
+
 		let assignmentTypeId = okr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
@@ -890,10 +888,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				) : okr.metricId === 3 ? (
 					<Box className='kr-settings-value'>
-						<Tooltip arrow title={`#${formatNumberWithCommas(okr.startValue)}`}>
+						<Tooltip arrow title={`${formatNumberWithCommas(okr.startValue)}`}>
 							<Typography variant='body2'>#{abbreviateNumber(okr.startValue)}</Typography>
 						</Tooltip>
-						<Tooltip arrow title={`#${formatNumberWithCommas(okr.targetValue)}`}>
+						<Tooltip arrow title={`${formatNumberWithCommas(okr.targetValue)}`}>
 							<Typography variant='body2'>#{abbreviateNumber(okr.targetValue)}</Typography>
 						</Tooltip>
 					</Box>
