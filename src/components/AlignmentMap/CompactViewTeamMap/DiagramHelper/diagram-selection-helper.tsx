@@ -460,7 +460,9 @@ export class DiagramSelectionHelper {
 		let parentNodeId = krNode.data.diagramParentNodeId;
 		//let parentNode = this.GetNode(parentNodeId);
 		let krInText: string = krData.inValue?.toString();
-		krInText = krData.metricId === 4 && krData.inValue > 0 ? 'True' : 'False';
+		if (krData.metricId === 4) {
+			krInText = krData.inValue > 0 ? 'True' : 'False';
+		}
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -512,7 +514,9 @@ export class DiagramSelectionHelper {
 	}
 	CreateTargetHelperNode(nodeId: string, krNode: any, krData: any) {
 		let krOutText: string = krData.outValue?.toString();
-		krOutText = krData.metricId === 4 && krData.outValue > 0 ? 'True' : 'False';
+		if (krData.metricId === 4) {
+			krOutText = krData.outValue > 0 ? 'True' : 'False';
+		}
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
