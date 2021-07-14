@@ -564,6 +564,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
+									tabValue={props.tabValue}
 								/>
 
 								{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
