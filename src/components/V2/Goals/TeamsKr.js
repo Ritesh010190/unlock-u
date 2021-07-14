@@ -6,7 +6,7 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { TreeViewComponent } from '@syncfusion/ej2-react-navigations';
 import { Box, Typography, InputBase, Button, TextField, InputAdornment } from '@material-ui/core';
 import DatePicker from '../../../components/Common/DatePicker';
-import { getUserName, formatDate } from '../../../config/utils';
+import { getUserName, formatDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
 import { BooleanIcon, CurrencyIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { ClickAwayListener } from '@material-ui/core';
@@ -809,7 +809,6 @@ export const PageFormSection = (props) => {
 export const UserInfo = (props) => {
 	let kr = props.userInfo;
 	let index = parseInt(kr.id) % 4;
-	let avatarIndex = parseInt(kr.id) % 9;
 	return (
 		<div className='teams-listing'>
 			<div className='MuiListItemAvatar-root'>
@@ -819,7 +818,11 @@ export const UserInfo = (props) => {
 					</div>
 				) : (
 					<div
-						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault avatarColor-${avatarIndex} `}
+						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault`}
+						style={{
+							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
+							color: getRandomColor(kr.colorCode),
+						}}
 					>
 						{getUserName({
 							firstName: '',
@@ -830,12 +833,18 @@ export const UserInfo = (props) => {
 				)}
 			</div>
 			<div className='contributor-info'>
-				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline colorTextSecondary-${index} `}>
+				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline`}>
 					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
 						{kr.fullName}
 					</span>
 					{kr.isParent ? (
-						<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
+						<p
+							className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'
+							style={{
+								backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
+								color: getRandomColor(kr.colorCode),
+							}}
+						>
 							{kr.secondaryText}
 						</p>
 					) : (

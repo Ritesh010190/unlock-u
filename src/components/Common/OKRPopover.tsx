@@ -2,7 +2,7 @@ import React from 'react';
 import Popover from '@material-ui/core/Popover';
 import { Box, makeStyles, createStyles } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { SearchIcon } from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
 const useStyles = makeStyles(() =>
 	createStyles({
@@ -66,7 +66,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 		>
 			<Box className={popperInnerClass || ''}>
 				{isButtonVisible ? (
-					<OKRButton className={addButtonClassName || ''} icon={<AddIconSvg />} color='primary' />
+					<OKRButton className={addButtonClassName || ''} icon={<SearchIcon />} color='primary' />
 				) : (
 					<></>
 				)}
