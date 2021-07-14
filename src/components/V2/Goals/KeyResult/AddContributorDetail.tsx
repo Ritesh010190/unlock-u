@@ -704,8 +704,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
 												...(selectedMetric.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (

@@ -301,8 +301,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
 												...(orphanKRData?.metricName !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{orphanKRData?.metricName === 'Percentage' ? (
