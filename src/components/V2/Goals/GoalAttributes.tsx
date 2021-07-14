@@ -232,6 +232,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					module: 'goalAttribute',
 					date: '',
 				});
+			} else {
+				handleDrawerClose(event, 'save');
 			}
 		}
 	};
