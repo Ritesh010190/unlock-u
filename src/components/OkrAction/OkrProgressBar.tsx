@@ -32,7 +32,18 @@ import CircularProgress from './CircularProgress';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr, type, t, updateProgress, showEditLoader, parentOkr, currentUser, okrMasterData, createKr } = props;
+	const {
+		okr,
+		type,
+		t,
+		updateProgress,
+		showEditLoader,
+		parentOkr,
+		currentUser,
+		okrMasterData,
+		createKr,
+		tabValue,
+	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
@@ -973,7 +984,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<ClickAwayListener onClickAway={handleClose}>
 									{okr.krStatusId === Enums.KR_STATUS_PENDING
 										? getNonActionableProgressBar()
-										: (okr.teamId && okr.owner === userDetail.employeeId) ||
+										: tabValue === 0 ||
+										  (okr.teamId && okr.owner === userDetail.employeeId) ||
 										  (!okr.teamId && okr.employeeId === userDetail.employeeId)
 										? getActionableAlignmentMapPB()
 										: getNonActionableProgressBar()}
