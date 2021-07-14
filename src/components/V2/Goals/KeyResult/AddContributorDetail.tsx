@@ -703,7 +703,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(selectedMetric.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (
@@ -758,7 +760,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(selectedMetric.name !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (

@@ -124,17 +124,19 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 							)}
 
 							{props.panelUsed && (
-								<OkrPopperMenu
-									poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-									{...props}
-									okr={directData}
-									directReports={true}
-									panelUsed={props.panelUsed}
-									t={t}
-									poperPlacement={'bottom-end'}
-									poperContainer={false}
-									showGiveFeedback={1}
-								/>
+								<Box onClick={(e:any) => {e.stopPropagation()}}>
+									<OkrPopperMenu
+										poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+										{...props}
+										okr={directData}
+										directReports={true}
+										panelUsed={props.panelUsed}
+										t={t}
+										poperPlacement={'bottom-end'}
+										poperContainer={false}
+										showGiveFeedback={1}
+									/>
+								</Box>
 							)}
 						</Box>
 					</Box>
