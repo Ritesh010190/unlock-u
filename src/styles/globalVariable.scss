@@ -178,6 +178,22 @@ $lineHeightSmall2: 14px;
 		border-radius: 30px;
 	}
 }
+@mixin horizontal-custom-scrollbar-width-zero {
+	&::-webkit-scrollbar-track {
+		background-color: transparent;
+		border-radius: 6px;
+	}
+	&::-webkit-scrollbar {
+		width: 0px;
+		height: 0px;
+		background-color: transparent;
+		border-radius: 30px;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: transparent;
+		border-radius: 30px;
+	}
+}
 @keyframes slide-down {
 	from {
 		opacity: 0;
