@@ -969,7 +969,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 											key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 											draggableId={`draggable_${okr.goalObjectiveId}`}
 											index={index}
-											isDragDisabled={currentUser ? true : false}
+											// isDragDisabled={currentUser ? true : false}
+											isDragDisabled={true}
 										>
 											{(provided: any, snapshot: any) => (
 												<Fragment>

@@ -1336,7 +1336,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(selectedMetricDetail &&
+													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1380,7 +1383,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(selectedMetricDetail &&
+													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
