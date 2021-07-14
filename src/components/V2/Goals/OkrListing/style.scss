@@ -2202,65 +2202,6 @@
 .MuiTreeItem-root.Mui-selected:focus > .MuiTreeItem-content .MuiTreeItem-label {
 	background-color: unset !important;
 }
-
-// .obj-progress {
-// 	.MuiLinearProgress-root {
-// 		height: 15px;
-// 		border-radius: 15px;
-// 	}
-// 	.MuiLinearProgress-colorPrimary .MuiLinearProgress-barColorPrimary {
-// 		border-radius: 15px;
-// 	}
-// 	.MuiLinearProgress-colorPrimary {
-// 		background-color: #dcdbdc;
-// 		&.green {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #60a917;
-// 			}
-// 		}
-// 		&.red {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #ff2200;
-// 			}
-// 		}
-// 		&.yellow {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #ffc200;
-// 			}
-// 		}
-// 		&.grey {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #bdbdbd;
-// 			}
-// 		}
-// 	}
-// 	.progress-text {
-// 		&.green {
-// 			color: #60a917;
-// 		}
-// 		&.grey {
-// 			color: #bdbdbd;
-// 		}
-// 		&.yellow {
-// 			color: #ffc200;
-// 		}
-// 		&.red {
-// 			color: #ff2200;
-// 		}
-// 	}
-// 	.disp-flex {
-// 		display: flex;
-// 	}
-// 	.progress-text {
-// 		width: 85%;
-// 	}
-// 	.text-percentage {
-// 		width: 15%;
-// 		font-weight: bold;
-// 		font-size: 20px;
-// 		line-height: 22px;
-// 	}
-// }
 .teams-okr-btns {
 	display: flex;
 	justify-content: flex-end;
@@ -2278,22 +2219,6 @@
 		}
 	}
 }
-// .no-teams {
-// 	padding-top: 2em;
-// 	padding-bottom: 2em;
-// 	img {
-// 		max-width: 50%;
-// 	}
-// 	.MuiTypography-h2 {
-// 		font-size: 1.5em;
-// 		line-height: 1.2;
-// 	}
-// 	.MuiTypography-h3 {
-// 		font-size: $textSize1;
-// 		color: $color2;
-// 		line-height: 1.2;
-// 	}
-// }
 .select-all .e-checkbox-wrapper:hover .e-label,
 .select-all .e-css.e-checkbox-wrapper:hover .e-label {
 	color: #39a3fa;
@@ -2922,8 +2847,8 @@ span.text-name {
 	}
 }
 .linking-objective {
-	cursor:default;
-	.left-content{
+	cursor: default;
+	.left-content {
 		cursor: pointer;
 	}
 	.link_objective_desc {
