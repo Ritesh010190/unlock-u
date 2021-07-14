@@ -613,7 +613,7 @@ export const abbreviateNumber = (num) => {
 			e = d + ['', 'K', 'M', 'B', 'T'][k]; // append power
 		return e;
 	}
-	return num
+	return num;
 };
 //format amount in comma separated
 export const formatNumberWithCommas = (num) => {

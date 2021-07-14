@@ -125,7 +125,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
 	};
 	const handleFieldChange = (newValue: any) => {
-
 		let assignmentTypeId = okr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
