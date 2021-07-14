@@ -135,10 +135,10 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 																<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 															) : (
 																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
-																		color: getRandomColor(option?.colorCode),
-																	}}
+																// style={{
+																// 	backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+																// 	color: getRandomColor(option?.colorCode),
+																// }}
 																>
 																	{getUserName(option)}
 																</Avatar>

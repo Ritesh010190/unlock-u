@@ -37,6 +37,7 @@ import {
 	resetObjectiveApi,
 	getLinkOwnerDataApi,
 	getLinkObjectivedDataApi,
+	changeOwnerDataApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -522,5 +523,10 @@ export const getLinkOwnerData = (data) => {
 export const getLinkObjectiveData = (data) => {
 	return () => {
 		return getLinkObjectivedDataApi(data);
+	};
+};
+export const changeOwnerData = (data) => {
+	return () => {
+		return changeOwnerDataApi(data);
 	};
 };

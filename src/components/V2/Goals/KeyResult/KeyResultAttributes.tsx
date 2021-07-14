@@ -571,15 +571,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					: isStartValueUpdated
 					? keyAttribute.startValue
 						? keyAttribute.startValue
-						: ''
-					: keyData.startValue || '',
+						: 0
+					: keyData.startValue || 0,
 				targetValue: keyAttribute.targetValue
 					? keyAttribute.targetValue
 					: isTargetValueUpdated
 					? keyAttribute.targetValue
 						? keyAttribute.targetValue
-						: ''
-					: keyData.targetValue || '',
+						: 0
+					: keyData.targetValue || 0,
 			});
 		} else {
 			setSelectedContributorDetails({
@@ -886,6 +886,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				id: orgData.organisationId,
 				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
+				backGroundColorCode: orgData.backGroundColorCode,
+				colorCode: orgData.colorCode,
 				canHaveForm: true,
 				children: [
 					{
@@ -941,6 +943,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					membersCount: childData.membersCount,
 					secondaryText: childData.designation,
 					imagePath: childData.imagePath,
+					backGroundColorCode: childData.backGroundColorCode,
+					colorCode: childData.colorCode,
 					canHaveForm: true,
 					isParent: false,
 					parentID: orgData.organisationId,

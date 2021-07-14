@@ -138,7 +138,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const getUserName = (data: any) => {
 		if (data.searchType === 2) {
-			return data.organisationName ? data.organisationName.substring(0, 2) : '';
+			const orgName = data.organisationName.split(' ');
+			return `${orgName[0].charAt(0).toUpperCase()}${orgName[1] ? orgName[1].charAt(0).toUpperCase() : ''}`;
 		} else {
 			const { firstName, lastName } = data;
 			if (firstName && lastName) {
