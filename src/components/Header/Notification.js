@@ -528,7 +528,7 @@ export default function Notification(props) {
 															color='primary'
 															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
 														>
-															{t('rejectLabel')}
+															{t('decline')}
 														</Button>
 													</Box>
 												</ListItemText>
@@ -548,7 +548,7 @@ export default function Notification(props) {
 															color='primary'
 															onClick={() => requestKrAssignment(item, 'decline')}
 														>
-															{t('rejectLabel')}
+															{t('decline')}
 														</Button>
 													</Box>
 													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
