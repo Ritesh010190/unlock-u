@@ -220,8 +220,9 @@ const GlobalSearch = (props) => {
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
 
-		if (getLocalStorageItem('globalBackUrl')) {
-			setLocalStorageItem('backUrl', getLocalStorageItem('globalBackUrl'));
+		const backUrl = getLocalStorageItem('globalBackUrl') || getLocalStorageItem('backUrl');
+		if (backUrl) {
+			setLocalStorageItem('backUrl', backUrl);
 			removeLocalStorageItem('globalBackUrl');
 		}
 
