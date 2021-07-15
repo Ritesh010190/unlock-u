@@ -219,7 +219,7 @@ export default class TeamMap extends SampleBase {
 		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
 			return (
 				<>
-					{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) ? (
+					{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) || teamStatus === '' ? (
 						<Box display='flex' justifyContent='center'>
 							<Box className='no-record-message' textAlign='center'>
 								<Typography variant='h2' component='h2'>
