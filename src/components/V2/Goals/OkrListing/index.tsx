@@ -1691,7 +1691,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.resetAlignment();
 		}
 		window.scrollTo({
-			top: 0
+			top: 0,
 		});
 	};
 
