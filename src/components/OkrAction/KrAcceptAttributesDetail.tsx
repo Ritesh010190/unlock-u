@@ -56,6 +56,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
 				goal.goalStatusId === Enums.GOAL_STATUS_PUBLIC &&
 				goal.assignmentTypeId !== Enums.ONE &&
+				goal.goalTypeId !== Enums.ONE &&
 				!goal.isPrivate
 		);
 
@@ -81,6 +82,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 			setOrphanKRData({
 				...orphanKRData,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				metricDescription: selectedMetric && selectedMetric?.description ? selectedMetric?.description : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 		}
@@ -272,7 +274,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 										<></>
 									)
 								}
-								text={orphanKRData?.metricName || ''}
+								text={orphanKRData?.metricDescription || ''}
 								disabled={true}
 							/>
 							{orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
@@ -300,7 +302,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(orphanKRData?.metricName !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{orphanKRData?.metricName === 'Percentage' ? (
@@ -337,7 +341,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(orphanKRData?.metricName !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{orphanKRData?.metricName === 'Percentage' ? (

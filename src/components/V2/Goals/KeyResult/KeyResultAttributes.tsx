@@ -370,25 +370,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const formatNumber = (num: any) => {
-		return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
-	};
-
-	const [values, setValues] = useState('');
-
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'startValue');
-		// let format = value.toLocaleString()
-		setValues(value);
-		// updateKeyAttrDetail('startValue', formatNumber(value));
 		setIsUpdated(true);
 		setIsStartValueUpdated(true);
 	};
 	const handelTargetValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'targetValue');
-		// updateKeyAttrDetail('startValue', formatNumber(value));
 		setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
@@ -638,6 +628,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			if (!selectedTeam.isParent) {
 				idVal = selectedTeam.id.split('_')[1];
 			}
+			let existingContributor = [];
+			if (!selectedTeam.isParent) {
+				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+			}
 			let contData = {
 				employeeId: selectedTeam.isParent ? 0 : idVal,
 				assignmentTypeId: 2,
@@ -645,6 +639,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
+				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
 				score: 0,
 				startDate: selectedTeam.startDate,
 				dueDate: selectedTeam.dueDate,
@@ -1336,7 +1332,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(selectedMetricDetail &&
+													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1380,7 +1379,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
-												inputComponent: NumberFormatComponent,
+												...(selectedMetricDetail &&
+													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (

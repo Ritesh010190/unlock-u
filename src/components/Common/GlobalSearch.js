@@ -76,7 +76,7 @@ const GlobalSearch = (props) => {
 		const resp = await props.searchEmployee(query, page, 6);
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
-		if (props.module === 'feedback' || props.module === 'myGoal') {
+		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {
 			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
 		}
 		if (list) {

@@ -201,6 +201,7 @@ export default function AppRoutes(props) {
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
+		let isValidUrl = true;
 		if (props.location.search) {
 			const windowUrl = window.location.href;
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
@@ -231,15 +232,19 @@ export default function AppRoutes(props) {
 				Boolean(empId) &&
 				parseInt(userDetail.employeeId) !== parseInt(empId)
 			) {
-				clearLocalStorage();
-
+				// clearLocalStorage();
+				isValidUrl = true;
 				setRedirectDetails(redirectUrl, empId);
 			} else {
 				clearLocalStorage();
 			}
 		}
 
-		url = url.replace('/', '');
+		if (!isValidUrl) {
+			url = url.replace('/', 'forbidden');
+		} else {
+			url = url.replace('/', '');
+		}
 		checkForAuthorization(url);
 		return (
 			<Fragment>
