@@ -29,7 +29,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const getStatusName = (code: any, statusName: any) => {
 		return (
 			<Fragment>
-				<Typography variant='body2'>{listOkrResult.code}</Typography>
+				<Typography variant='body2'>{listOkrResult[code]}</Typography>
 				<Typography>{statusName}</Typography>
 			</Fragment>
 		);
@@ -42,7 +42,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						alt=''
 						src={currentUser.imagePath}
 						className='view-people-img'
-						//onClick={handleAvatarOpen}
+					//onClick={handleAvatarOpen}
 					/>
 				) : (
 					<Avatar

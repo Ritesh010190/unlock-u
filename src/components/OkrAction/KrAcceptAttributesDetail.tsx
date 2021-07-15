@@ -56,6 +56,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
 				goal.goalStatusId === Enums.GOAL_STATUS_PUBLIC &&
 				goal.assignmentTypeId !== Enums.ONE &&
+				goal.goalTypeId !== Enums.ONE &&
 				!goal.isPrivate
 		);
 
@@ -432,9 +433,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											<Box className='kr-short-info'>
 												<OKRButton
 													className='btn-grey-border'
-													text={`${
-														selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
-													} Key Result`}
+													text={`${selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
+														} Key Result`}
 												/>
 												<Typography variant='body2'>
 													{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
@@ -447,8 +447,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 													contributorDetails={
 														selectedGoalData.contributors && selectedGoalData.contributors.length
 															? selectedGoalData.contributors.filter(
-																	(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
-															  )
+																(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
+															)
 															: []
 													}
 													avatarClassName='contributor-people-img'

@@ -76,7 +76,7 @@ const GlobalSearch = (props) => {
 		const resp = await props.searchEmployee(query, page, 6);
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
-		if (props.module === 'feedback' || props.module === 'myGoal') {
+		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {
 			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
 		}
 		if (list) {
@@ -165,7 +165,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (err) {}
+				} catch (err) { }
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -188,7 +188,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (err) {}
+			} catch (err) { }
 		}
 	};
 
@@ -209,7 +209,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -228,7 +228,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (err) {}
+		} catch (err) { }
 		if (type === 1) {
 			props.resetAlignment();
 			props.resetOkr();
