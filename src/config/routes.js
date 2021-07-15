@@ -240,9 +240,9 @@ export default function AppRoutes(props) {
 			}
 		}
 
-		if(!isValidUrl){
+		if (!isValidUrl) {
 			url = url.replace('/', 'forbidden');
-		}else{
+		} else {
 			url = url.replace('/', '');
 		}
 		checkForAuthorization(url);
