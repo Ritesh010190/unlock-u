@@ -218,7 +218,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
 								teamsOKRDetails?.isDeltaVisible &&
 								(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
-									<Typography variant='body2' className='progress-started'>
+									<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 										<ProgressUpArrow />
 										{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
 									</Typography>
