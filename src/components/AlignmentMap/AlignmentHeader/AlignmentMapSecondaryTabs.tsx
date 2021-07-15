@@ -5,6 +5,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { getUserName } from '../../../config/utils';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 	const {
@@ -142,6 +143,14 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								setTabFilter('peoplecompact');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
+
+								setLocalStorageItem(
+									'globalBackUrl',
+									JSON.stringify({
+										url: ALIGNMENTMAPS,
+										tabToOpen: 'peopleView',
+									})
+								);
 							}}
 						/>
 					</ButtonGroup>
