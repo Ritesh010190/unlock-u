@@ -154,7 +154,7 @@ export class DiagramLayoutHelper {
 			diagramInstance.zoomTo(zoomOutOptions);
 
 			diagramInstance.scrollSettings = {
-				verticalOffset: 0,
+				verticalOffset: myOkrData.length < 4 ? 80 : 0,
 			};
 			diagramInstance.dataBind();
 		}
