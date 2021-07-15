@@ -958,7 +958,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<DragDropContext onDragEnd={onDragEnd}>
+			<Box className='teamOkrListing'>
+				<DragDropContext onDragEnd={onDragEnd}>
 				<Droppable droppableId='list'>
 					{(provided: any) => (
 						<div ref={provided.innerRef} {...provided.droppableProps}>
@@ -1052,6 +1053,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					)}
 				</Droppable>
 			</DragDropContext>
+			</Box>
 			{objectiveModalProps.open && (
 				<AlertDialog
 					module={objectiveModalProps.module ? objectiveModalProps.module : 'goals'}

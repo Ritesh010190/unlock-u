@@ -1652,6 +1652,19 @@
 		}
 	}
 }
+
+.teamOkrListing{
+	.my-obj-listing {
+		.my-obj-listing-content {
+			.my-obj-listing-inner{
+				.okr-head > svg{
+					display: none;
+				}
+			} 
+		}
+	}
+}
+
 .okr-description-popup {
 	z-index: 9999;
 	background: $backgroundColor1;
