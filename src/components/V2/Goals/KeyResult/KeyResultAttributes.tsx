@@ -628,6 +628,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			if (!selectedTeam.isParent) {
 				idVal = selectedTeam.id.split('_')[1];
 			}
+			let existingContributor = [];
+			if (!selectedTeam.isParent) {
+				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+			}
 			let contData = {
 				employeeId: selectedTeam.isParent ? 0 : idVal,
 				assignmentTypeId: 2,
@@ -635,6 +639,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
+				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
 				score: 0,
 				startDate: selectedTeam.startDate,
 				dueDate: selectedTeam.dueDate,
