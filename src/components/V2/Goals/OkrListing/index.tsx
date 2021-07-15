@@ -1690,6 +1690,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else if (newValue === 2) {
 			props.resetAlignment();
 		}
+		window.scrollTo({
+			top: 0
+		});
 	};
 
 	// based on save action type calling okrTeamDetails api
