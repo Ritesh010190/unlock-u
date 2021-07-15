@@ -301,21 +301,27 @@ export default class TeamsOkr extends Component {
 								if (index < 4) {
 									if (!this.props.editEnabled) {
 										return (
-											<Tooltip title={element.fullname} arrow>
-												<Chip
-													label={element.fullname}
-													className={`selected-t1 assigned-${index} `}
-													onDelete={() => {
-														this.handleDelete(element.id);
-													}}
-													deleteIcon={<CloseIcon />}
-													title={element.fullname}
-													style={{
-														backgroundColor: getRandomBackgroundColor(this.getColor(element.id, 'backGroundColorCode')),
-														color: getRandomColor(this.getColor(element.id, 'colorCode')),
-													}}
-												/>
-											</Tooltip>
+											<>
+												{getRandomColor(this.getColor(element.id, 'colorCode')) !== '' && (
+													<Tooltip title={element.fullname} arrow>
+														<Chip
+															label={element.fullname}
+															className={`selected-t1 assigned-${index} `}
+															onDelete={() => {
+																this.handleDelete(element.id);
+															}}
+															deleteIcon={<CloseIcon />}
+															title={element.fullname}
+															style={{
+																backgroundColor: getRandomBackgroundColor(
+																	this.getColor(element.id, 'backGroundColorCode')
+																),
+																color: getRandomColor(this.getColor(element.id, 'colorCode')),
+															}}
+														/>
+													</Tooltip>
+												)}
+											</>
 										);
 									} else {
 										return (
