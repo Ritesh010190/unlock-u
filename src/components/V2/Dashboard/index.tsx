@@ -60,7 +60,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					)}
 					<Typography variant='h3'>{cardName}</Typography>
 					{cardData[0] && cardData[0].score === 0 && (
-						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
+						<Typography variant='h5'>{cardData[0] && cardData[0].description}</Typography>
 					)}
 				</Box>
 				<Box className='progress-card-bottom'>

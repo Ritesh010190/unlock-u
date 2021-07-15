@@ -3,6 +3,13 @@ import NumberFormat from 'react-number-format';
 
 export const NumberFormatComponent = (props: any) => {
 	const { inputRef, onChange, ...other } = props;
+	const handleValue = (values: any, value: any) => {
+		if (value === '0' || value === '') {
+			return value;
+		} else {
+			return values.floatValue;
+		}
+	};
 	return (
 		<NumberFormat
 			{...other}
@@ -12,12 +19,13 @@ export const NumberFormatComponent = (props: any) => {
 				onChange({
 					target: {
 						name: props.name,
-						value: values.value,
+						value: handleValue(values, values.value),
 					},
 				});
 			}}
 			thousandSeparator
 			isNumericString
+			allowLeadingZeros={true}
 		/>
 	);
 };
