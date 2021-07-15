@@ -233,18 +233,20 @@ export default function AppRoutes(props) {
 				parseInt(userDetail.employeeId) !== parseInt(empId)
 			) {
 				// clearLocalStorage();
-				isValidUrl = true;
-				setRedirectDetails(redirectUrl, empId);
+				// history.push('forbidden');
+				isValidUrl = false;
+				removeLocalStorageItem('redirectUrl');
+				history.push('/forbidden')
 			} else {
 				clearLocalStorage();
 			}
 		}
-
-		if (!isValidUrl) {
+		if(!isValidUrl){
 			url = url.replace('/', 'forbidden');
-		} else {
+		}else{
 			url = url.replace('/', '');
 		}
+		
 		checkForAuthorization(url);
 		return (
 			<Fragment>
