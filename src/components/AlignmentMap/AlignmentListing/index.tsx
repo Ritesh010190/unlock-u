@@ -160,10 +160,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
-			const data = `empId=${
-				userDetail && userDetail.employeeId
-			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
-			props.fetchTeamsAlignmentMap(data);
+			if (teamFilter !== '') {
+				const data = `empId=${
+					userDetail && userDetail.employeeId
+				}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
+				props.fetchTeamsAlignmentMap(data);
+			}
 		}
 	};
 
@@ -725,7 +727,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										<Typography>Loading...</Typography>
 									</Box>
 								</Box>
-							) : teamStatus === 'success' ? (
+							) : teamStatus === 'success' || teamStatus === '' ? (
 								<Fragment>
 									{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) ? (
 										<Box display='flex' justifyContent='center'>
