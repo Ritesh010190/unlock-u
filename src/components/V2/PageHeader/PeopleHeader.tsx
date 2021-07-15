@@ -42,7 +42,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						alt=''
 						src={currentUser.imagePath}
 						className='view-people-img'
-					//onClick={handleAvatarOpen}
+						//onClick={handleAvatarOpen}
 					/>
 				) : (
 					<Avatar
