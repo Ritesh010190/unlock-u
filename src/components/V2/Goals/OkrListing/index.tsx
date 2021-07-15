@@ -176,8 +176,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
-			}else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
-				setTabValue(2); 
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+				setTabValue(2);
 			}
 		}
 	};
@@ -1686,8 +1686,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else if (newValue === 2) {
 			props.resetAlignment();
 		}
-		const tabToOpen =
-			newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0;
+		const tabToOpen = newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0;
 		setLocalStorageItem(
 			'globalBackUrl',
 			JSON.stringify({
