@@ -35,6 +35,7 @@ import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
+import { HOME } from '../../../../config/app-url';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -161,10 +162,8 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
-		if (props.listOkrResult && props.listOkrResult.myGoalOkrResponses) {
-			backUrlNavigation();
-		}
-	}, [props.listOkrResult]);
+		backUrlNavigation();
+	}, []);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -177,12 +176,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
-				removeLocalStorageItem('backUrl');
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+				setTabValue(2);
 			}
-		}
-		if (backUrl.tabToOpen === 'directReport') {
-			setLoader(true);
-			setTabValue(2);
 		}
 	};
 
@@ -1690,6 +1686,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else if (newValue === 2) {
 			props.resetAlignment();
 		}
+		const tabToOpen = newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0;
+		setLocalStorageItem(
+			'globalBackUrl',
+			JSON.stringify({
+				url: HOME,
+				tabToOpen,
+			})
+		);
 		window.scrollTo({
 			top: 0,
 		});
