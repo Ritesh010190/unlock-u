@@ -3,10 +3,10 @@ import NumberFormat from 'react-number-format';
 
 export const NumberFormatComponent = (props: any) => {
 	const { inputRef, onChange, ...other } = props;
-	const handleValue = (values:any, value: any) => {
+	const handleValue = (values: any, value: any) => {
 		if (value === '0' || value === '') {
 			return value;
-		}else{
+		} else {
 			return values.floatValue;
 		}
 	};
@@ -15,8 +15,7 @@ export const NumberFormatComponent = (props: any) => {
 			{...other}
 			getInputRef={inputRef}
 			decimalScale={0}
-			onValueChange={
-				(values) => {
+			onValueChange={(values) => {
 				onChange({
 					target: {
 						name: props.name,

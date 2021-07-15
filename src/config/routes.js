@@ -236,17 +236,17 @@ export default function AppRoutes(props) {
 				// history.push('forbidden');
 				isValidUrl = false;
 				removeLocalStorageItem('redirectUrl');
-				history.push('/forbidden')
+				history.push('/forbidden');
 			} else {
 				clearLocalStorage();
 			}
 		}
-		if(!isValidUrl){
+		if (!isValidUrl) {
 			url = url.replace('/', 'forbidden');
-		}else{
+		} else {
 			url = url.replace('/', '');
 		}
-		
+
 		checkForAuthorization(url);
 		return (
 			<Fragment>
