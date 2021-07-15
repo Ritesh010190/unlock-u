@@ -152,9 +152,8 @@ export class DiagramLayoutHelper {
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 			diagramInstance.zoomTo(zoomOutOptions);
-
 			diagramInstance.scrollSettings = {
-				verticalOffset: 0,
+				verticalOffset: myOkrData.length < 4 ? 80 : 0,
 			};
 			diagramInstance.dataBind();
 		}

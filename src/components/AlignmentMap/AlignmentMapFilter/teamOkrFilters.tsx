@@ -20,7 +20,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
 import ProgressLabel from '../../Common/ProgressLabel';
-import { setYear } from 'date-fns/esm';
+// import { useSnackbar } from 'notistack';
 // const year = getLocalStorageItem('currentYear' || 'year') || null;
 // const cycleId = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
 // const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
@@ -28,6 +28,7 @@ import { setYear } from 'date-fns/esm';
 
 const TeamOkrFilters: React.FC<any> = (props) => {
 	const { getMyTeamDetails, addTeamOkrFilter, teamOkrFilterData, userDetail } = props;
+	// const { enqueueSnackbar } = useSnackbar();
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [organisations, setOrganisations] = useState<any[]>([]);
@@ -47,6 +48,19 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 		}
 	}, [cycleId]);
 
+	useEffect(() => {
+		if (organisations.length > 0 && (!teamOkrFilterData || !teamOkrFilterData.length)) {
+			addTeamOkrFilter([organisations[0]]);
+		}
+	}, [organisations, teamOkrFilterData]);
+
+	// const showApiMsgs = (msg: any, variant: any) => {
+	// 	enqueueSnackbar(msg, {
+	// 		variant: variant,
+	// 		autoHideDuration: 2000,
+	// 	});
+	// };
+
 	const getTeamDetails = () => {
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`)
 			.then((response: any) => {
@@ -65,6 +79,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 				}
 			})
 			.catch((_error: any) => {
+				// showApiMsgs('There is no Team OKR for the particular user.', 'error');
 				setOrganisations([]);
 			});
 	};
