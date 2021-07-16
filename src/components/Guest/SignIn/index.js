@@ -51,8 +51,7 @@ export default function Login(props) {
 			instance.loginPopup(loginRequest).then((res)=>{
 				setLocalStorageItem('signInStatus', 200);
 				setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
-				const data = {};
-				props.azureSignInAction(data);
+				props.azureSignInAction({});
 			}).catch((e) => {
 				console.log(e);
 			});
@@ -62,7 +61,7 @@ export default function Login(props) {
 			});
 		}
 	};
-
+	
 	const handleLogout = (logoutType) => {
 		if (logoutType === 'popup') {
 			instance.logoutPopup({
@@ -116,6 +115,10 @@ export default function Login(props) {
 		console.log(isAuthenticated);
 		if (props.signInStatus !== 200) {
 			handleLogin('popup');
+		}
+		else
+		{
+			props.azureSignInAction({});
 		}
 
 		if (props.signInStatus === 200) {
@@ -198,6 +201,7 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
+			<div>loading...</div>
 			{/* <div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
