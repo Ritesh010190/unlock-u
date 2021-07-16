@@ -359,7 +359,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
-							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							if (event && event.ownerChanged === true) {
+								setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
+							} else {
+								setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							}
 							setLoader(false);
 							setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);

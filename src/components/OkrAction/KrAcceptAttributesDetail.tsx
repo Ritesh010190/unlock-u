@@ -56,6 +56,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
 				goal.goalStatusId === Enums.GOAL_STATUS_PUBLIC &&
 				goal.assignmentTypeId !== Enums.ONE &&
+				goal.goalTypeId !== Enums.ONE &&
 				!goal.isPrivate
 		);
 

@@ -53,11 +53,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
-			enqueueSnackbar(t('ownerChangeSuccess'), {
+			/*enqueueSnackbar(t('ownerChangeSuccess'), {
 				variant: 'success',
 				autoHideDuration: 5000,
-			});
-			handleDrawerClose({}, 'save');
+			});*/
+			handleDrawerClose({ ownerChanged: true }, 'save');
 		}
 	};
 
