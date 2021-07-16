@@ -152,7 +152,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (newKeyList && newKeyList.length > 0) {
-			if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
+			let isError: boolean = false;
+			if(okr.myGoalsDetails && okr.myGoalsDetails.length>0){
+				isError = false;
+			} else if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
+				isError = true;
+			}
+			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else {
 				const newList =
