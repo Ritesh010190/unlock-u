@@ -480,7 +480,12 @@ export default function AskFeedback(props) {
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
-											<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} fetchCycleUsers = {true} {...props} />
+											<GlobalSearch
+												module={'myGoal'}
+												onSelectedUser={onSelectedUser}
+												fetchCycleUsers={true}
+												{...props}
+											/>
 											<div className='contributors-chip'>
 												<List>
 													{formData &&
