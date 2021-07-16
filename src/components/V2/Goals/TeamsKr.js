@@ -128,8 +128,8 @@ export default class TeamsOkr extends Component {
 		}
 		let childData = [];
 		if (this.props.completeOrgData && this.props.completeOrgData.length > 0) {
-			let  hasParent = false;
-			if(this.state.selectedTeamIds.indexOf(this.props.completeOrgData[0].id.toString()) !== -1) {
+			let hasParent = false;
+			if (this.state.selectedTeamIds.indexOf(this.props.completeOrgData[0].id.toString()) !== -1) {
 				element.expanded = true;
 				element.isChecked = true;
 				this.props.completeOrgData[0].expanded = true;
@@ -155,7 +155,7 @@ export default class TeamsOkr extends Component {
 					childData[key].hasForm = false;
 				}
 			});
-			if(hasParent === false) {
+			if (hasParent === false) {
 				element.expanded = true;
 				element.isChecked = false;
 			}
@@ -225,7 +225,7 @@ export default class TeamsOkr extends Component {
 						}
 					}
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
-					if(refreshParent === true) {
+					if (refreshParent === true) {
 						let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
 						parentNodeData[0].isChecked = false;
 						parentNodeData[0].hasForm = false;

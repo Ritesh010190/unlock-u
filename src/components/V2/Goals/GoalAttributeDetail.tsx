@@ -1085,7 +1085,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													<span
 														className='virtualdeleteicon'
 														onClick={(e) => {
-															linkSelected({objectiveId:0});
+															linkSelected({ objectiveId: 0 });
 														}}
 													>
 														<VirtualDeleteIcon />

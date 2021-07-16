@@ -153,7 +153,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (newKeyList && newKeyList.length > 0) {
 			let isError: boolean = false;
-			if(okr.myGoalsDetails && okr.myGoalsDetails.length>0){
+			if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
 				isError = false;
 			} else if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				isError = true;

@@ -66,7 +66,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				changeOwnerApi();
 			} else if (goalAttributeModalProps.type === 'KRAttr') {
 				handleDrawerClose({}, 'close');
-			} else{
+			} else {
 				updateDueDate(goalAttributeModalProps.date);
 			}
 		}
@@ -244,17 +244,17 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				date: '',
 			});
 		} else {
-			handleDrawerClose(event, 'close')
+			handleDrawerClose(event, 'close');
 		}
 	};
 
-	const closeCalled = (event: any) =>{
+	const closeCalled = (event: any) => {
 		if (!goalsAttribute.goalObjectiveId) {
-			handleDrawerClose(event, 'close')
+			handleDrawerClose(event, 'close');
 		} else {
 			isOKRUpdated(event);
 		}
-	}
+	};
 	return (
 		<Fragment>
 			<OKRDrawer

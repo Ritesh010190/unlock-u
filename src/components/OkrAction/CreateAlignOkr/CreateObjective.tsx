@@ -274,28 +274,29 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const isGoalAttributeUpdated = (isPopup: boolean = false) => {
 		let goalPrev = goalsAttribute;
 		let goalNew = objectiveDetail;
-		if(isPopup === true) {
-			goalNew =  goalDetail.okr;
-			if(goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length>0) {
+		if (isPopup === true) {
+			goalNew = goalDetail.okr;
+			if (goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
 		let isUpdated =
-			(goalPrev.objectiveDescription &&
-				goalNew.objectiveDescription !== goalPrev.objectiveDescription) ||
+			(goalPrev.objectiveDescription && goalNew.objectiveDescription !== goalPrev.objectiveDescription) ||
 			goalNew.objectiveName !== goalPrev.objectiveName ||
 			goalNew.isPrivate !== goalPrev?.isPrivate ||
 			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner);
-		
-		if(!isUpdated){
-			if(isPopup === true) {
-				isUpdated = goalNew?.linkedObjective?.objectiveId  !== goalPrev?.linkedObjective?.objectiveId ||
-				(goalPrev.startDate && formatDate(goalPrev.startDate) !== formatDate(goalNew.startDate)) ||
-				(goalPrev.endDate && formatDate(goalPrev.endDate) !== formatDate(goalNew.endDate))
+
+		if (!isUpdated) {
+			if (isPopup === true) {
+				isUpdated =
+					goalNew?.linkedObjective?.objectiveId !== goalPrev?.linkedObjective?.objectiveId ||
+					(goalPrev.startDate && formatDate(goalPrev.startDate) !== formatDate(goalNew.startDate)) ||
+					(goalPrev.endDate && formatDate(goalPrev.endDate) !== formatDate(goalNew.endDate));
 			} else {
-				isUpdated = goalPrev?.linkedObjective && goalNew.linkedObjectiveId !== goalPrev?.linkedObjectiveId ||
-				(goalPrev.startDate && goalNew.startDate !== goalPrev.startDate) ||
-				(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
+				isUpdated =
+					(goalPrev?.linkedObjective && goalNew.linkedObjectiveId !== goalPrev?.linkedObjectiveId) ||
+					(goalPrev.startDate && goalNew.startDate !== goalPrev.startDate) ||
+					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
 			}
 		}
 		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
@@ -319,7 +320,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return !isUpdated;
 	};
-	const isTeamArraySame = (goal: any, objective:any) => {
+	const isTeamArraySame = (goal: any, objective: any) => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
 		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {

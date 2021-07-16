@@ -147,7 +147,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
-			if(contributorDefaultData.goalTypeId === 2) {
+			if (contributorDefaultData.goalTypeId === 2) {
 				setKRContributorDetail({
 					...contributorDefaultData,
 					...myObj,
@@ -155,7 +155,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 				});
-			} else{
+			} else {
 				setKRContributorDetail({
 					...contributorDefaultData,
 					...myObj,
