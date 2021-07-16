@@ -37,6 +37,7 @@ export class DiagramSelectionHelper {
 	OnDiagramMouseClick(e: any, diagramIns: any, diagramLayoutHelper: any, diagramOkrHelper: any) {
 		this.SetHelpers(diagramIns, diagramLayoutHelper, diagramOkrHelper);
 		this.RemoveAllSelection();
+		this.RefreshLayout();
 		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
@@ -436,7 +437,12 @@ export class DiagramSelectionHelper {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					let targetKrData = this.GetKrData(targetKrNode);
-
+					let parentIcon: HTMLElement = document.querySelector(
+						`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
+					) as HTMLElement;
+					if (parentIcon) {
+						parentIcon.setAttribute('style', 'visiblity: hidden');
+					}
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode);
 					}
