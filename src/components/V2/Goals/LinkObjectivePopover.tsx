@@ -19,7 +19,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		linkSelected,
 		selectedLink,
 		t,
-		searchEmployee,
+		globalSearchAPIWithTeam,
 		scrollTo,
 		loggedInUserDetail,
 		setIsLinkObjectiveInitiated,
@@ -101,7 +101,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setInitial({ ...initial, isLoading: true, selected: null });
-		const resp = await searchEmployee(query, page, 6);
+		const resp = await globalSearchAPIWithTeam(query, page, 6, 1);
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (list) {
