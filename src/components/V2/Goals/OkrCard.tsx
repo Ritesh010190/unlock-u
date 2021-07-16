@@ -332,9 +332,10 @@ export const OkrCard: React.FC<any> = (props) => {
 						if (modalProps?.actionType === 'teamsOKR') {
 							getMyTeamOKR(modalProps?.details);
 							localStorage.setItem('teamId', JSON.stringify(modalProps?.details));
-						} else {
-							getTeamDetails();
 						}
+						// else {
+						// 	getTeamDetails();
+						// }
 					} else {
 						const { messageList } = response?.data;
 						if (messageList) {

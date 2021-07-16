@@ -7,8 +7,8 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
-import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
-import { isModulePermission, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
+import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
 
@@ -219,6 +219,13 @@ const GlobalSearch = (props) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
+
+		const backUrl = getLocalStorageItem('globalBackUrl') || getLocalStorageItem('backUrl');
+		if (backUrl) {
+			setLocalStorageItem('backUrl', backUrl);
+			removeLocalStorageItem('globalBackUrl');
+		}
+
 		try {
 			ref.current.blur();
 			setInitial({
@@ -299,11 +306,6 @@ const GlobalSearch = (props) => {
 
 										{module === 'global' && (
 											<div className='search-action'>
-												{/* {isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
-													<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-														{t('goalsMap')}
-													</Button>
-												)} */}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 													{t('goals')}
 												</Button>

@@ -36,8 +36,8 @@
           window.showCollectorDialog = showCollectorDialog;
       },
       fieldValues: {
-        fullname : userDetail.firstName+" "+userDetail.lastName,
-        email: userDetail.emailId
+        fullname : userDetail && userDetail.firstName+" "+userDetail.lastName,
+        email: userDetail && userDetail.emailId
       }
     }
 

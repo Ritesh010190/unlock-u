@@ -4,7 +4,7 @@ import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } fr
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
-import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
+import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../../config/app-url';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -15,7 +15,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
-		if (props.prevRoute) {
+		if (props.prevRoute && props.prevRoute !== USER_VIEW) {
 			props.history.push(props.prevRoute);
 			props.updateRoute(props.prevRoute);
 		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {

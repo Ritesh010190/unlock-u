@@ -319,6 +319,11 @@ export default function Notification(props) {
 				setLocalStorageItem('goalType', objId > 0 ? 1 : 2);
 				handleNotificationClose();
 				history.push(HOME);
+			} else if (item.url && item.url.includes('unlockaccount')) {
+				// handles redirection click from email
+				setLocalStorageItem('unlockUser', true);
+				removeLocalStorageItem('redirectUrl');
+				history.push(HOME);
 			}
 		} catch (err) {}
 	};
