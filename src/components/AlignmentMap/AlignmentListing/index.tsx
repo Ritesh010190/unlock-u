@@ -708,7 +708,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										<Box display='flex' justifyContent='center'>
 											<Box className='no-record-message' textAlign='center'>
 												<Typography variant='h2' component='h2'>
-													{t('CommonOOPS')}
+													{t('NoRecord')}
 												</Typography>
 												<Typography variant='h3'>{t('allDone')}</Typography>
 												<Typography>{t('noOkr')}</Typography>
@@ -766,7 +766,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										<Box display='flex' justifyContent='center'>
 											<Box className='no-record-message' textAlign='center'>
 												<Typography variant='h2' component='h2'>
-													{t('CommonOOPS')}
+													{t('NoRecord')}
 												</Typography>
 												<Typography variant='h3'>{t('allDone')}</Typography>
 												<Typography>{t('noOkr')}</Typography>
@@ -818,7 +818,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										<Box display='flex' justifyContent='center'>
 											<Box className='no-record-message' textAlign='center'>
 												<Typography variant='h2' component='h2'>
-													{t('CommonOOPS')}
+													{t('NoRecord')}
 												</Typography>
 												<Typography variant='h3'>{t('allDone')}</Typography>
 												<Typography>{t('noOkr')}</Typography>
