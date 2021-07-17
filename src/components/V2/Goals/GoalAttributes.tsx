@@ -6,7 +6,6 @@ import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { useSnackbar } from 'notistack';
 
 interface GoalAttributeModalProps {
 	open: boolean;
@@ -44,7 +43,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		date: '',
 		isCancel: false,
 	});
-	const { enqueueSnackbar } = useSnackbar();
 	const loggedInUserDetail = getUserDetails();
 
 	const changeOwnerApi = async () => {
@@ -53,10 +51,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
-			/*enqueueSnackbar(t('ownerChangeSuccess'), {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});*/
 			handleDrawerClose({ ownerChanged: true }, 'save');
 		}
 	};
@@ -70,6 +64,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (goalAttributeModalProps.type == 'owner') {
 				changeOwnerApi();
+			} else if (goalAttributeModalProps.type === 'KRAttr') {
+				handleDrawerClose({}, 'close');
 			} else {
 				updateDueDate(goalAttributeModalProps.date);
 			}
@@ -238,6 +234,27 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		}
 	};
 
+	const isOKRUpdated = (event: any) => {
+		if (isGoalAttributeUpdated(true) === false) {
+			setGoalAttributeModalProps({
+				open: true,
+				type: 'KRAttr',
+				message: t('unSavedItemAlert'),
+				module: 'user',
+				date: '',
+			});
+		} else {
+			handleDrawerClose(event, 'close');
+		}
+	};
+
+	const closeCalled = (event: any) => {
+		if (!goalsAttribute.goalObjectiveId) {
+			handleDrawerClose(event, 'close');
+		} else {
+			isOKRUpdated(event);
+		}
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -264,7 +281,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => closeCalled(event)}
 				handleSaveClick={(event: any) => checkIfOwnerChanged(event)}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}

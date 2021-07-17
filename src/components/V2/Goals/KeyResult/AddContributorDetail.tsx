@@ -147,12 +147,22 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
-			setKRContributorDetail({
-				...contributorDefaultData,
-				...myObj,
-				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
-				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
-			});
+			if (contributorDefaultData.goalTypeId === 2) {
+				setKRContributorDetail({
+					...contributorDefaultData,
+					...myObj,
+					assignmentTypeId: Enums.ONE,
+					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				});
+			} else {
+				setKRContributorDetail({
+					...contributorDefaultData,
+					...myObj,
+					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				});
+			}
 		} else {
 			setKRContributorDetail({
 				...contributorDefaultData,
