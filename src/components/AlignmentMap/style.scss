@@ -224,7 +224,9 @@
 			}
 		}
 		#diagramcontent {
-			@include horizontal-custom-scrollbar;
+			@include horizontal-custom-scrollbar-width-zero;
+			scrollbar-width: none;
+			scrollbar-color: transparent;
 		}
 		#diagram_diagramPorts_svg {
 			rect {
@@ -1539,7 +1541,7 @@
 	[id*='_targetNode_link_helper_groupElement'] {
 		transform: none;
 		g[id*='_targetNode_link_helper_'] {
-			transform: translate(-5px, 1.5px);
+			transform: translate(-10px, 1.5px);
 		}
 	}
 	g[id*='_targetNode_link_helper_groupElement'] {
@@ -1593,4 +1595,7 @@
 }
 .alignment-popper-progress-bar {
 	margin-top: 20px;
+}
+.alignment-tab-panel {
+	padding-bottom: 10px;
 }

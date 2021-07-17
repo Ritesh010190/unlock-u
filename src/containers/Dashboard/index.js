@@ -44,6 +44,7 @@ import {
 	getLinkOwnerData,
 	updateNudgePerson,
 	getLinkObjectiveData,
+	changeOwnerData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { Goals } from '../../components/V2/Goals';
@@ -193,6 +194,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateNudgePerson,
 			getLinkObjectiveData,
 			resetAlignment,
+			changeOwnerData,
 		},
 		dispatch
 	);

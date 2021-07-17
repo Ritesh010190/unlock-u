@@ -301,21 +301,27 @@ export default class TeamsOkr extends Component {
 								if (index < 4) {
 									if (!this.props.editEnabled) {
 										return (
-											<Tooltip title={element.fullname} arrow>
-												<Chip
-													label={element.fullname}
-													className={`selected-t1 assigned-${index} `}
-													onDelete={() => {
-														this.handleDelete(element.id);
-													}}
-													deleteIcon={<CloseIcon />}
-													title={element.fullname}
-													style={{
-														backgroundColor: getRandomBackgroundColor(this.getColor(element.id, 'backGroundColorCode')),
-														color: getRandomColor(this.getColor(element.id, 'colorCode')),
-													}}
-												/>
-											</Tooltip>
+											<>
+												{getRandomColor(this.getColor(element.id, 'colorCode')) !== '' && (
+													<Tooltip title={element.fullname} arrow>
+														<Chip
+															label={element.fullname}
+															className={`selected-t1 assigned-${index} `}
+															onDelete={() => {
+																this.handleDelete(element.id);
+															}}
+															deleteIcon={<CloseIcon />}
+															title={element.fullname}
+															style={{
+																backgroundColor: getRandomBackgroundColor(
+																	this.getColor(element.id, 'backGroundColorCode')
+																),
+																color: getRandomColor(this.getColor(element.id, 'colorCode')),
+															}}
+														/>
+													</Tooltip>
+												)}
+											</>
 										);
 									} else {
 										return (
@@ -440,8 +446,6 @@ export default class TeamsOkr extends Component {
 
 export const UserInfo = (props) => {
 	let kr = props.userInfo;
-	let index = parseInt(kr.id) % 4;
-	let avatarIndex = parseInt(kr.id) % 9;
 	return (
 		<div className='teams-listing'>
 			<div className='MuiListItemAvatar-root'>
@@ -466,12 +470,18 @@ export const UserInfo = (props) => {
 				)}
 			</div>
 			<div className='contributor-info'>
-				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline colorTextSecondary-${index} `}>
+				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline`}>
 					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
 						{kr.fullname}
 					</span>
 					{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
-						<p className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'>
+						<p
+							className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'
+							style={{
+								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+								color: getRandomColor(kr.parentTeamColorCode),
+							}}
+						>
 							{kr.secondaryText}
 						</p>
 					) : (
@@ -493,7 +503,13 @@ export const UserInfo = (props) => {
 						)}
 					</p>
 				) : (
-					<p className='MuiTypography-root MuiTypography-body2'>
+					<p
+						className='MuiTypography-root MuiTypography-body2'
+						style={{
+							backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+							color: getRandomColor(kr.parentTeamColorCode),
+						}}
+					>
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</p>
 				)}

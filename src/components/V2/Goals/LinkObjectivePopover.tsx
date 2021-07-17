@@ -19,7 +19,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		linkSelected,
 		selectedLink,
 		t,
-		searchEmployee,
+		globalSearchAPIWithTeam,
 		scrollTo,
 		loggedInUserDetail,
 		setIsLinkObjectiveInitiated,
@@ -101,7 +101,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setInitial({ ...initial, isLoading: true, selected: null });
-		const resp = await searchEmployee(query, page, 6);
+		const resp = await globalSearchAPIWithTeam(query, page, 6, 1);
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (list) {
@@ -113,17 +113,19 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	};
 
 	const _handleSearch = async (query: any) => {
-		setsearchValue(query);
-		const resp = await makeAndHandleRequest(query);
-		resp.options = resp.options.filter((user: any) => user.employeeId !== loggedInUserDetail.employeeId);
-		setInitial({
-			...initial,
-			isLoading: false,
-			options: resp.options,
-			totalCount: resp.totalCount,
-			selected: null,
-		});
-		setHideList(false);
+		if (query.trim() !== '') {
+			setsearchValue(query);
+			const resp = await makeAndHandleRequest(query.trim());
+			resp.options = resp.options.filter((user: any) => user.employeeId !== loggedInUserDetail.employeeId);
+			setInitial({
+				...initial,
+				isLoading: false,
+				options: resp.options,
+				totalCount: resp.totalCount,
+				selected: null,
+			});
+			setHideList(false);
+		}
 	};
 	const clearSearch = () => {
 		setsearchValue('');
@@ -220,14 +222,16 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												onChange={(e) => handleInputThrottled(e.target.value)}
 												value={searchValue}
 											/>
-											<span
-												onClick={(e) => {
-													clearSearch();
-													setHideList(true);
-												}}
-											>
-												<LinkDeleteIcon />
-											</span>
+											{searchValue && searchValue.trim().length > 0 && (
+												<span
+													onClick={(e) => {
+														clearSearch();
+														setHideList(true);
+													}}
+												>
+													<LinkDeleteIcon />
+												</span>
+											)}
 										</div>
 									</Box>
 								)}
@@ -295,7 +299,13 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
 															{item.teamName && (
 																<Tooltip title={item.teamName} arrow>
-																	<span className='objective-chip performance-chip' title={item.teamName}>
+																	<span
+																		className='objective-chip performance-chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																	>
 																		{' '}
 																		{item.teamName}
 																	</span>

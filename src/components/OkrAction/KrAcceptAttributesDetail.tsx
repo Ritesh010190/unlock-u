@@ -28,6 +28,7 @@ import {
 } from '../../config/utils';
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
+import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -55,6 +56,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
 				goal.goalStatusId === Enums.GOAL_STATUS_PUBLIC &&
 				goal.assignmentTypeId !== Enums.ONE &&
+				goal.goalTypeId !== Enums.ONE &&
 				!goal.isPrivate
 		);
 
@@ -80,6 +82,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 			setOrphanKRData({
 				...orphanKRData,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				metricDescription: selectedMetric && selectedMetric?.description ? selectedMetric?.description : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 		}
@@ -271,7 +274,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 										<></>
 									)
 								}
-								text={orphanKRData?.metricName || ''}
+								text={orphanKRData?.metricDescription || ''}
 								disabled={true}
 							/>
 							{orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
@@ -282,8 +285,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 										<TextField
 											value={orphanKRData.startValue || '0'}
 											onChange={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+												// event.preventDefault();
+												// event.stopPropagation();
 												const { value } = event?.target;
 												setOrphanKRData({ ...orphanKRData, startValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
@@ -299,6 +302,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												...(orphanKRData?.metricName !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{orphanKRData?.metricName === 'Percentage' ? (
@@ -318,8 +324,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 										<TextField
 											value={orphanKRData.targetValue || '0'}
 											onChange={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+												// event.preventDefault();
+												// event.stopPropagation();
 												const { value } = event?.target;
 												setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
@@ -335,6 +341,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												...(orphanKRData?.metricName !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{orphanKRData?.metricName === 'Percentage' ? (

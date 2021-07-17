@@ -141,8 +141,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											className='contributor-name'
 											primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
 											secondary={
-												Boolean(loginUserAvatar.userType) || loginUserAvatar?.userType === '' ? (
-													loginUserAvatar.userType
+												Boolean(loginUserAvatar.userType) ||
+												loginUserAvatar?.userType === '' ||
+												loginUserAvatar?.userType === null ? (
+													loginUserAvatar.userType === null ? (
+														''
+													) : (
+														loginUserAvatar.userType
+													)
 												) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
 													'Owner'
 												) : (
@@ -200,8 +206,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														className='contributor-name'
 														primary={`${item.firstName} ${item.lastName}`}
 														secondary={`${
-															Boolean(item?.userType) || item?.userType === ''
-																? item.userType
+															Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																? item.userType === null
+																	? ''
+																	: item.userType
 																: item.employeeId === loggedInUserDetail.employeeId
 																? 'Owner'
 																: ''
@@ -214,7 +222,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													) : (
 														<Typography variant='body2'>{item?.designation}</Typography>
 													)}
-													{/* <Typography variant='body2'>{item.designation ? item.designation : ''}</Typography> */}
 												</Box>
 											</Box>
 											{getScoreDetails(item)}
