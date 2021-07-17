@@ -503,7 +503,8 @@ export default class TeamsOkr extends Component {
 		this.handleClose();
 	};
 
-	handleNext = () => {
+	handleNext = async () => {
+		await this.handleInput('');
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		let nodes = this.getSelectedNodes(selectedT);
 		let selectedIDs = nodes.map((field) => field.id);
