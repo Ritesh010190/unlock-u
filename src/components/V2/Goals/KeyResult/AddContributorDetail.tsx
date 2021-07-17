@@ -696,7 +696,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												type === 1 &&
 													setKRContributorDetailDashboard({
 														...krContributorDetailDashboard,
-														startValue: value
+														startValue: value,
 													});
 											}}
 											InputLabelProps={{
