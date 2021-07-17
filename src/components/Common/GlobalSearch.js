@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass } = props;
+	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass, fetchCycleUsers } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -73,7 +73,12 @@ const GlobalSearch = (props) => {
 		if (!query) {
 			query = ref.current.getInput().value;
 		}
-		const resp = await props.searchEmployee(query, page, 6);
+		let resp;
+		if (fetchCycleUsers === true) {
+			resp = await props.globalSearchAPIWithTeam(query, page, 6, 1);
+		} else {
+			resp = await props.searchEmployee(query, page, 6);
+		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {

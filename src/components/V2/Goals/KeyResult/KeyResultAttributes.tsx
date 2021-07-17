@@ -360,12 +360,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (Boolean(selectedCurrency)) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
-				updateKeyAttrDetail(keyName, parseFloat(!Boolean(value) ? 0 : value));
+				updateKeyAttrDetail(keyName, value);
 			}
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
-				updateKeyAttrDetail(keyName, parseInt(!Boolean(value) ? 0 : value));
+				updateKeyAttrDetail(keyName, value);
 			}
 		}
 	};

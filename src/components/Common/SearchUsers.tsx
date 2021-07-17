@@ -117,9 +117,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 			// resp = await globalSearchAPIWithTeam(query, page, 6);
 			resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
-			resp = await globalSearchAPIWithTeam(query, page, 6);
+			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
 		} else {
-			resp = await searchEmployee(query, page, 6);
+			//resp = await searchEmployee(query, page, 6);
+			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
 		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;

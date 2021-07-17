@@ -749,6 +749,7 @@ const GivePersonalFeedback = (props) => {
 											module={'feedback'}
 											onSelectedUser={onSelectedUser}
 											{...props}
+											fetchCycleUsers={true}
 											customClass={'rbt-input-main-personal-feedback'}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (

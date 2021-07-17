@@ -46,21 +46,22 @@ export const Dashboard: React.FC<any> = (props) => {
 							<Typography className='bold-text' variant='h3'>
 								{`${cardData[0].score}%`}
 							</Typography>
-							{cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
-								<Typography variant='body2' className='progress-started'>
-									<ProgressUpArrow />
-									{`${cardData[0].lastSevenDaysProgress}%`}
-								</Typography>
-							) : (
-								<></>
-							)}
+							{cardData[0]?.isDeltaVisible &&
+								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
+									<Typography variant='body2' className='progress-started'>
+										<ProgressUpArrow />
+										{`${cardData[0].lastSevenDaysProgress}%`}
+									</Typography>
+								) : (
+									<></>
+								))}
 						</Box>
 					) : (
 						<></>
 					)}
 					<Typography variant='h3'>{cardName}</Typography>
 					{cardData[0] && cardData[0].score === 0 && (
-						<Typography variant='h5'>Quickly Start to achieve your Objective(s)</Typography>
+						<Typography variant='h5'>{cardData[0] && cardData[0].description}</Typography>
 					)}
 				</Box>
 				<Box className='progress-card-bottom'>
