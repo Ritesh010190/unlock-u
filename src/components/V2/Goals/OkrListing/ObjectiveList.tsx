@@ -161,9 +161,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else {
+				let newKeyListFiltered = newKeyList.filter((keyL:any) => keyL.keyDescription?.trim() !== '');
 				const newList =
-					newKeyList && newKeyList.length > 0
-						? newKeyList.map((element: any, index: number) => {
+				newKeyListFiltered && newKeyListFiltered.length > 0
+						? newKeyListFiltered.map((element: any, index: number) => {
 								element.contributors.map((ele: any) => {
 									ele.krStatusId = Enums.KR_STATUS_PENDING;
 									return ele;
