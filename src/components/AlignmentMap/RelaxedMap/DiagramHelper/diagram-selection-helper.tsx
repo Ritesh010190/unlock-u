@@ -170,7 +170,7 @@ export class DiagramSelectionHelper {
 			}
 			else {
 				let krItemNode = this.GetKrResultItem(actualObject);
-				if (krItemNode && krItemNode.data) {
+				if (krItemNode && krItemNode.data && krItemNode.data.objectiveType !== 2) {
 					let rootKrNode = this.GetRootKrNode(krItemNode);
 					if (rootKrNode && rootKrNode.data) {
 						this.SelectKrResult(rootKrNode);
@@ -508,7 +508,7 @@ export class DiagramSelectionHelper {
 			visible: false,
 		};
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
-		helperNode.offsetY = krNode.offsetY;		
+		helperNode.offsetY = krNode.offsetY;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
 		}
