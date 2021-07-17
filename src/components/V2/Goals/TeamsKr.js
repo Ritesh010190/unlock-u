@@ -94,6 +94,15 @@ export default class TeamsOkr extends Component {
 				this.treeObj.expandAll(expandedNodes);
 				this.treeObj.checkAll(prevS.selectedTeamIds);
 			}
+			if (
+				this.props.treeNodesData &&
+				this.props.treeNodesData.length > 0 &&
+				this.treeObj &&
+				this.props.selectedValues.length > 0 &&
+				this.state.selectedTeamIds.length === 0
+			) {
+				this.setState({ selectedTeamIds: this.props.selectedValues });
+			}
 		}
 	}
 	setModalProps(val) {
