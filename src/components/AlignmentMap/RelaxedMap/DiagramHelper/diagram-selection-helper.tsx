@@ -21,6 +21,7 @@ export class DiagramSelectionHelper {
 	diagramLayoutHelper: any;
 	allKrHelperLink: any = [];
 	allKrHelperNodes: any = [];
+	stahiddenicons :any = [];
 	reachedMyOkr = true;
 	helperNodeModel: any;
 	laterVisibleObj: any = [];
@@ -511,6 +512,12 @@ export class DiagramSelectionHelper {
 		helperNode.offsetY = krNode.offsetY;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+			var krsourceid = 'sta-'+ krNode.data.krUniqueId + '_sourceIcon'
+			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krsourceid);
+			if(srcNode){
+				srcNode.visible = false;
+				this.stahiddenicons.push(krsourceid);
+			}
 		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
@@ -567,6 +574,12 @@ export class DiagramSelectionHelper {
 		helperNode.offsetY = krNode.offsetY;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+			var krcontributorid = 'sta-'+ krNode.data.krUniqueId + '_contributorIcon'
+			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krcontributorid);
+			if(srcNode){
+				srcNode.visible = false;
+				this.stahiddenicons.push(krcontributorid);
+			}
 		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
@@ -587,6 +600,7 @@ export class DiagramSelectionHelper {
 	}
 	RemoveAllSelection() {
 		this.RemoveClass(['.kr-item', '.orphan-card'], 'selected');
+		this.RevertStaCardIconVisibility();
 		for (let i = 0; i < this.allKrHelperNodes.length; i++) {
 			this.diagramIns.remove(this.allKrHelperNodes[i]);
 			//this.GetNode(this.allKrHelperNodes[i].id).visible = false;
@@ -596,6 +610,15 @@ export class DiagramSelectionHelper {
 			//this.GetConnector(this.allKrHelperLink[i].id).visible = false;
 		}
 		this.ToggleParentConnectorStyle(parentConnectorDefaultStyle);
+	}
+	RevertStaCardIconVisibility(){
+		for(let i=0;i<this.stahiddenicons.length;i++)
+		{
+          let iconnode = this.diagramIns.nodes.find((n: any) => n.id === this.stahiddenicons[i]);
+		  iconnode.visible = true;
+		  this.diagramIns.dataBind();
+		}
+        this.stahiddenicons = [];
 	}
 	ToggleParentConnectorStyle(style: any) {
 		let ins = this;
