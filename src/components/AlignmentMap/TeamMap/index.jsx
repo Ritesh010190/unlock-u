@@ -219,11 +219,11 @@ export default class TeamMap extends SampleBase {
 		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
 			return (
 				<>
-					{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) ? (
+					{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) || teamStatus === '' ? (
 						<Box display='flex' justifyContent='center'>
 							<Box className='no-record-message' textAlign='center'>
 								<Typography variant='h2' component='h2'>
-									{t('CommonOOPS')}
+									{t('NoRecord')}
 								</Typography>
 								<Typography variant='h3'>{t('allDone')}</Typography>
 								<Typography>{t('noOkr')}</Typography>
@@ -321,7 +321,7 @@ export default class TeamMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 222px)'}
+							height={'calc(100vh - 232px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							//configures data source settings
@@ -433,6 +433,8 @@ function onAfterDiagramCreated() {
 			n.style.strokeColor = '#9CD3FF';
 			n.style.fill = 'white';
 		}
+		diagramInstance.reset();
+		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramInstance.dataBind();
 		console.log('Dynamic creation done');
 	}

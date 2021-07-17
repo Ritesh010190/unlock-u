@@ -4,8 +4,8 @@ import { GLOBAL_SEARCH, GLOBAL_SEARCH_WITH_TEAM, SEARCH_IN_TEAM } from '../confi
 export const globalSearchAPI = (data, page, pageSize) =>
 	getRequest(`${GLOBAL_SEARCH}?finder=${data}&page=${page}&pagesize=${pageSize}`, data);
 
-export const globalSearchAPIWithTeamAPI = (data, page, pageSize) =>
-	getRequest(`${GLOBAL_SEARCH_WITH_TEAM}?finder=${data}&page=${page}&pagesize=${pageSize}`, data);
+export const globalSearchAPIWithTeamAPI = (data, page, pageSize, type = 1) =>
+	getRequest(`${GLOBAL_SEARCH_WITH_TEAM}?finder=${data}&page=${page}&pagesize=${pageSize}&searchType=${type}`, data);
 
 export const searchTeamEmployeeAPI = (data, teamId, page, pageSize) =>
 	getRequest(`${SEARCH_IN_TEAM}?finder=${data}&teamId=${teamId}&page=${page}&pagesize=${pageSize}`, data);

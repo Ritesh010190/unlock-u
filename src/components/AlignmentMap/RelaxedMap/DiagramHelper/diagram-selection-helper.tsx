@@ -37,6 +37,7 @@ export class DiagramSelectionHelper {
 	OnDiagramMouseClick(e: any, diagramIns: any, diagramLayoutHelper: any, diagramOkrHelper: any) {
 		this.SetHelpers(diagramIns, diagramLayoutHelper, diagramOkrHelper);
 		this.RemoveAllSelection();
+		this.RefreshLayout();
 		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
@@ -436,7 +437,12 @@ export class DiagramSelectionHelper {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					let targetKrData = this.GetKrData(targetKrNode);
-
+					let parentIcon: HTMLElement = document.querySelector(
+						`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
+					) as HTMLElement;
+					if (parentIcon) {
+						parentIcon.setAttribute('style', 'visiblity: hidden');
+					}
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode);
 					}
@@ -459,7 +465,10 @@ export class DiagramSelectionHelper {
 	CreateSourceHelperNode(nodeId: string, krNode: any, krData: any) {
 		let parentNodeId = krNode.data.diagramParentNodeId;
 		//let parentNode = this.GetNode(parentNodeId);
-		let krOutText: string = krData.inValue?.toString();
+		let krInText: string = krData.inValue?.toString();
+		if (krData.metricId === 4) {
+			krInText = krData.inValue > 0 ? 'True' : 'False';
+		}
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -476,7 +485,7 @@ export class DiagramSelectionHelper {
 						color: 'white',
 						opacity: 1,
 					},
-					content: krOutText,
+					content: krInText,
 				},
 			],
 			// pivot: { x: 0, y: 0 },
@@ -510,7 +519,10 @@ export class DiagramSelectionHelper {
 		return { x: node.offsetX - node.pivot.x * node.width, y: node.offsetY - node.pivot.y * node.height };
 	}
 	CreateTargetHelperNode(nodeId: string, krNode: any, krData: any) {
-		let krInText: string = krData.outValue?.toString();
+		let krOutText: string = krData.outValue?.toString();
+		if (krData.metricId === 4) {
+			krOutText = krData.outValue > 0 ? 'True' : 'False';
+		}
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -534,7 +546,7 @@ export class DiagramSelectionHelper {
 						textAlign: 'Right',
 					},
 					horizontalAlignment: 'Left',
-					content: krInText,
+					content: krOutText,
 				},
 			],
 			ports: [

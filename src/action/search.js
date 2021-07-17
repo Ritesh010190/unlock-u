@@ -19,10 +19,10 @@ export const searchEmployee = (searchStr, page, pageSize) => {
 	};
 };
 
-export const globalSearchAPIWithTeam = (searchStr, page, pageSize) => {
+export const globalSearchAPIWithTeam = (searchStr, page, pageSize, type) => {
 	return (dispatch) => {
 		dispatch(searchPending());
-		return globalSearchAPIWithTeamAPI(searchStr, page, pageSize);
+		return globalSearchAPIWithTeamAPI(searchStr, page, pageSize, type);
 	};
 };
 

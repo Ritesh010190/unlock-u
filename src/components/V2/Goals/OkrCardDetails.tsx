@@ -51,14 +51,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							<Typography className='bold-text' variant='h3'>
 								{`${cardData[0].score}%`}
 							</Typography>
-							{cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
-								<Typography variant='body2' className='progress-started'>
-									<ProgressUpArrow />
-									{`${cardData[0].lastSevenDaysProgress}%`}
-								</Typography>
-							) : (
-								<></>
-							)}
+							{cardData[0]?.isDeltaVisible &&
+								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
+									<Typography variant='body2' className='progress-started'>
+										<ProgressUpArrow />
+										{`${cardData[0].lastSevenDaysProgress}%`}
+									</Typography>
+								) : (
+									<></>
+								))}
 						</Box>
 					) : (
 						<></>
@@ -218,7 +219,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
 								teamsOKRDetails?.isDeltaVisible &&
 								(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
-									<Typography variant='body2' className='progress-started'>
+									<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 										<ProgressUpArrow />
 										{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
 									</Typography>

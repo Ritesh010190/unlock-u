@@ -117,9 +117,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 			// resp = await globalSearchAPIWithTeam(query, page, 6);
 			resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
-			resp = await globalSearchAPIWithTeam(query, page, 6);
+			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
 		} else {
-			resp = await searchEmployee(query, page, 6);
+			//resp = await searchEmployee(query, page, 6);
+			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
 		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
@@ -138,7 +139,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const getUserName = (data: any) => {
 		if (data.searchType === 2) {
-			return data.organisationName ? data.organisationName.substring(0, 2) : '';
+			const orgName = data.organisationName.split(' ');
+			return `${orgName[0].charAt(0).toUpperCase()}${orgName[1] ? orgName[1].charAt(0).toUpperCase() : ''}`;
 		} else {
 			const { firstName, lastName } = data;
 			if (firstName && lastName) {

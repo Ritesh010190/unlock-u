@@ -189,6 +189,16 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setTabValue(newValue);
 		setIsTabChanged(true);
 		removeLocalStorageItem('currentUser');
+
+		const tabToOpen =
+			newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOteKR' : newValue === 0 ? tabButtonFilter : '';
+		setLocalStorageItem(
+			'globalBackUrl',
+			JSON.stringify({
+				url: ALIGNMENTMAPS,
+				tabToOpen,
+			})
+		);
 	};
 
 	const goBack = () => {

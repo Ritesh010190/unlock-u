@@ -1652,6 +1652,19 @@
 		}
 	}
 }
+
+.teamOkrListing{
+	.my-obj-listing {
+		.my-obj-listing-content {
+			.my-obj-listing-inner{
+				.okr-head > svg{
+					display: none;
+				}
+			} 
+		}
+	}
+}
+
 .okr-description-popup {
 	z-index: 9999;
 	background: $backgroundColor1;
@@ -1948,34 +1961,6 @@
 			.MuiTypography-root {
 				font-size: 14px;
 			}
-			&.colorTextSecondary-0 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #abe7e6 !important;
-					color: #2a7d7c !important;
-					font-weight: 700 !important;
-				}
-			}
-			&.colorTextSecondary-1 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #dcc7ff !important;
-					color: #502695 !important;
-					font-weight: 700 !important;
-				}
-			}
-			&.colorTextSecondary-2 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #abe7e6 !important;
-					color: #2a7d7c !important;
-					font-weight: 700 !important;
-				}
-			}
-			&.colorTextSecondary-3 {
-				p.MuiTypography-colorTextSecondary {
-					background-color: #ffbcbc !important;
-					color: #b80202 !important;
-					font-weight: 700 !important;
-				}
-			}
 			.MuiTypography-body2 {
 				padding: 0 0.625em;
 				background: #e3e5e5;
@@ -2099,20 +2084,6 @@
 	display: flex;
 	align-items: center;
 }
-.contributor-details-list.k-treeview
-	p.MuiTypography-root.MuiListItemText-secondary.MuiTypography-body2.MuiTypography-colorTextSecondary.MuiTypography-displayBlock {
-	padding: 0 0.625em 0 0.625em;
-	color: #626262;
-	background: rgba(98, 98, 98, 0.1);
-	font-size: 10px;
-	line-height: 16px;
-	font-weight: 500;
-	border-radius: 0.3em;
-	margin-left: 0.625em;
-	letter-spacing: 0.1px;
-	display: flex;
-	align-items: center;
-}
 
 .teams-list .MuiCollapse-wrapperInner li::before {
 	content: '';
@@ -2202,65 +2173,6 @@
 .MuiTreeItem-root.Mui-selected:focus > .MuiTreeItem-content .MuiTreeItem-label {
 	background-color: unset !important;
 }
-
-// .obj-progress {
-// 	.MuiLinearProgress-root {
-// 		height: 15px;
-// 		border-radius: 15px;
-// 	}
-// 	.MuiLinearProgress-colorPrimary .MuiLinearProgress-barColorPrimary {
-// 		border-radius: 15px;
-// 	}
-// 	.MuiLinearProgress-colorPrimary {
-// 		background-color: #dcdbdc;
-// 		&.green {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #60a917;
-// 			}
-// 		}
-// 		&.red {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #ff2200;
-// 			}
-// 		}
-// 		&.yellow {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #ffc200;
-// 			}
-// 		}
-// 		&.grey {
-// 			.MuiLinearProgress-barColorPrimary {
-// 				background-color: #bdbdbd;
-// 			}
-// 		}
-// 	}
-// 	.progress-text {
-// 		&.green {
-// 			color: #60a917;
-// 		}
-// 		&.grey {
-// 			color: #bdbdbd;
-// 		}
-// 		&.yellow {
-// 			color: #ffc200;
-// 		}
-// 		&.red {
-// 			color: #ff2200;
-// 		}
-// 	}
-// 	.disp-flex {
-// 		display: flex;
-// 	}
-// 	.progress-text {
-// 		width: 85%;
-// 	}
-// 	.text-percentage {
-// 		width: 15%;
-// 		font-weight: bold;
-// 		font-size: 20px;
-// 		line-height: 22px;
-// 	}
-// }
 .teams-okr-btns {
 	display: flex;
 	justify-content: flex-end;
@@ -2278,22 +2190,6 @@
 		}
 	}
 }
-// .no-teams {
-// 	padding-top: 2em;
-// 	padding-bottom: 2em;
-// 	img {
-// 		max-width: 50%;
-// 	}
-// 	.MuiTypography-h2 {
-// 		font-size: 1.5em;
-// 		line-height: 1.2;
-// 	}
-// 	.MuiTypography-h3 {
-// 		font-size: $textSize1;
-// 		color: $color2;
-// 		line-height: 1.2;
-// 	}
-// }
 .select-all .e-checkbox-wrapper:hover .e-label,
 .select-all .e-css.e-checkbox-wrapper:hover .e-label {
 	color: #39a3fa;
@@ -2393,26 +2289,6 @@ span.text-name {
 		margin-right: 0.6em;
 		padding-right: 0.3em;
 		max-width: 130px;
-	}
-	.assigned-0,
-	.assigned-0:focus {
-		background-color: #ffd25f;
-		color: #785e1c;
-	}
-	.assigned-1,
-	.assigned-1:focus {
-		background-color: #d5ffb5;
-		color: #3f6f19;
-	}
-	.assigned-2,
-	.assigned-2:focus {
-		background-color: #d0f1f8;
-		color: #195865;
-	}
-	.assigned-3,
-	.assigned-3:focus {
-		background-color: #f8d0f4;
-		color: #763668;
 	}
 	.MuiChip-deletable {
 		height: 20px;
@@ -2747,6 +2623,8 @@ span.text-name {
 	min-width: 636px;
 	max-height: 400px;
 	border-radius: 6px;
+	max-height: unset;
+	overflow-y: unset;
 	.link_objective_main {
 		position: relative;
 		background-color: #fff;
@@ -2808,7 +2686,7 @@ span.text-name {
 			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 			width: 100%;
 			z-index: -1;
-			top: 3.5em;
+			top: 3em;
 			.blur-list {
 				opacity: 0.7;
 			}
@@ -2831,6 +2709,11 @@ span.text-name {
 				font-weight: 500;
 				max-height: 17em;
 				overflow: auto;
+				ul {
+					max-height: 360px;
+					overflow-y: auto;
+					@include custom-scrollbar;
+				}
 				ul li {
 					border-bottom: 1.4px solid #efefef;
 					padding: 0.9em 0.8em 0.9em 1.5em;
@@ -2852,10 +2735,6 @@ span.text-name {
 						.quarter-chip {
 							background: #e3e5e5;
 							color: #626262;
-						}
-						.performance-chip {
-							background: #fde1cd;
-							color: #e1630b;
 						}
 						.management-chip {
 							background: #e5eabe;
@@ -2902,8 +2781,8 @@ span.text-name {
 		border-bottom: 1.4px solid #efefef;
 	}
 	.search-user-close-icon {
-		margin-top: 1.3em;
-		margin-right: 1em;
+		margin-top: 1.18em;
+		margin-right: 0.8em;
 	}
 	.info-details {
 		display: flex;
@@ -2922,6 +2801,7 @@ span.text-name {
 	}
 }
 .linking-objective {
+	cursor: default;
 	.left-content {
 		cursor: pointer;
 	}
@@ -2964,10 +2844,6 @@ span.text-name {
 				.quarter-chip {
 					background: #e3e5e5;
 					color: #626262;
-				}
-				.performance-chip {
-					background: #fde1cd;
-					color: #e1630b;
 				}
 				.management-chip {
 					background: #e5eabe;

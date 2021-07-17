@@ -459,7 +459,10 @@ export class DiagramSelectionHelper {
 	CreateSourceHelperNode(nodeId: string, krNode: any, krData: any) {
 		let parentNodeId = krNode.data.diagramParentNodeId;
 		//let parentNode = this.GetNode(parentNodeId);
-		let krOutText: string = krData.inValue?.toString();
+		let krInText: string = krData.inValue?.toString();
+		if (krData.metricId === 4) {
+			krInText = krData.inValue > 0 ? 'True' : 'False';
+		}
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -476,7 +479,7 @@ export class DiagramSelectionHelper {
 						color: 'white',
 						opacity: 1,
 					},
-					content: krOutText,
+					content: krInText,
 				},
 			],
 			// pivot: { x: 0, y: 0 },
@@ -510,7 +513,10 @@ export class DiagramSelectionHelper {
 		return { x: node.offsetX - node.pivot.x * node.width, y: node.offsetY - node.pivot.y * node.height };
 	}
 	CreateTargetHelperNode(nodeId: string, krNode: any, krData: any) {
-		let krInText: string = krData.outValue?.toString();
+		let krOutText: string = krData.outValue?.toString();
+		if (krData.metricId === 4) {
+			krOutText = krData.outValue > 0 ? 'True' : 'False';
+		}
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -534,7 +540,7 @@ export class DiagramSelectionHelper {
 						textAlign: 'Right',
 					},
 					horizontalAlignment: 'Left',
-					content: krInText,
+					content: krOutText,
 				},
 			],
 			ports: [

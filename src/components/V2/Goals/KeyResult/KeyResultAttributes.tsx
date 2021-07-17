@@ -46,6 +46,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import TeamsKr from '../../../V2/Goals/TeamsKr';
+import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -359,15 +360,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (Boolean(selectedCurrency)) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
-				updateKeyAttrDetail(keyName, parseFloat(!Boolean(value) ? 0 : value));
+				updateKeyAttrDetail(keyName, value);
 			}
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
-				updateKeyAttrDetail(keyName, parseInt(!Boolean(value) ? 0 : value));
+				updateKeyAttrDetail(keyName, value);
 			}
 		}
 	};
+
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'startValue');
@@ -559,15 +561,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					: isStartValueUpdated
 					? keyAttribute.startValue
 						? keyAttribute.startValue
-						: ''
-					: keyData.startValue || '',
+						: 0
+					: keyData.startValue || 0,
 				targetValue: keyAttribute.targetValue
 					? keyAttribute.targetValue
 					: isTargetValueUpdated
 					? keyAttribute.targetValue
 						? keyAttribute.targetValue
-						: ''
-					: keyData.targetValue || '',
+						: 0
+					: keyData.targetValue || 0,
 			});
 		} else {
 			setSelectedContributorDetails({
@@ -626,6 +628,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			if (!selectedTeam.isParent) {
 				idVal = selectedTeam.id.split('_')[1];
 			}
+			let existingContributor = [];
+			if (!selectedTeam.isParent) {
+				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+			}
 			let contData = {
 				employeeId: selectedTeam.isParent ? 0 : idVal,
 				assignmentTypeId: 2,
@@ -633,6 +639,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
+				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
 				score: 0,
 				startDate: selectedTeam.startDate,
 				dueDate: selectedTeam.dueDate,
@@ -874,6 +882,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				id: orgData.organisationId,
 				fullName: orgData.organisationName,
 				membersCount: orgData.membersCount,
+				backGroundColorCode: orgData.backGroundColorCode,
+				colorCode: orgData.colorCode,
 				canHaveForm: true,
 				children: [
 					{
@@ -929,6 +939,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					membersCount: childData.membersCount,
 					secondaryText: childData.designation,
 					imagePath: childData.imagePath,
+					backGroundColorCode: childData.backGroundColorCode,
+					colorCode: childData.colorCode,
 					canHaveForm: true,
 					isParent: false,
 					parentID: orgData.organisationId,
@@ -1320,6 +1332,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												...(selectedMetricDetail &&
+													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1363,6 +1379,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												...(selectedMetricDetail &&
+													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+														inputComponent: NumberFormatComponent,
+													}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (

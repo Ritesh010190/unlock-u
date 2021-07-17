@@ -150,7 +150,7 @@ export default class PeopleMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 222px)'}
+							height={'calc(100vh - 232px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'
@@ -209,32 +209,34 @@ export default class PeopleMap extends SampleBase {
 //sets default value for Node.
 function nodeDefaults(obj, diagram, tab) {
 	//obj.backgroundColor = obj.data.color;
-	obj.style = {
-		fill: 'none',
-		strokeColor: 'none',
-		color: 'white',
-		borderCorner: '30',
-	};
-	obj.expandIcon = {
-		height: 24,
-		width: 24,
-		shape: '',
-		fill: 'white',
-		fillOpacity: 0.1,
-		offset: { x: 0.49, y: 1.015 },
-		borderColor: '#39a3fa',
-	};
-	obj.expandIcon.verticalAlignment = 'Center';
-	obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.offset = { x: 0.49, y: 1.015 };
-	obj.collapseIcon.verticalAlignment = 'Center';
-	obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-	obj.collapseIcon.height = 24;
-	obj.collapseIcon.width = 24;
-	obj.collapseIcon.shape = '';
-	obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-	obj.collapseIcon.fill = 'white';
-	obj.collapseIcon.borderColor = '#39a3fa';
+	if (obj.data && obj.data.actionLevel < 1) {
+		obj.style = {
+			fill: 'none',
+			strokeColor: 'none',
+			color: 'white',
+			borderCorner: '30',
+		};
+		obj.expandIcon = {
+			height: 24,
+			width: 24,
+			shape: '',
+			fill: 'white',
+			fillOpacity: 0.1,
+			offset: { x: 0.49, y: 1.015 },
+			borderColor: '#39a3fa',
+		};
+		obj.expandIcon.verticalAlignment = 'Center';
+		obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+		obj.collapseIcon.offset = { x: 0.49, y: 1.015 };
+		obj.collapseIcon.verticalAlignment = 'Center';
+		obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+		obj.collapseIcon.height = 24;
+		obj.collapseIcon.width = 24;
+		obj.collapseIcon.shape = '';
+		obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
+		obj.collapseIcon.fill = 'white';
+		obj.collapseIcon.borderColor = '#39a3fa';
+	}
 	if (tab === 'peoplerelaxed') {
 		obj.width = 500;
 		obj.height = 180;

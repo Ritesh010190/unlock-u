@@ -71,6 +71,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 			setOrphanKRData({
 				...orphanKRData,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				metricDescription: selectedMetric && selectedMetric?.description ? selectedMetric?.description : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 		}
@@ -210,7 +211,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 										<></>
 									)
 								}
-								text={orphanKRData?.metricName || ''}
+								text={orphanKRData?.metricDescription || ''}
 								disabled={true}
 							/>
 							{/*orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (

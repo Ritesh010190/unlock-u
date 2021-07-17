@@ -319,6 +319,11 @@ export default function Notification(props) {
 				setLocalStorageItem('goalType', objId > 0 ? 1 : 2);
 				handleNotificationClose();
 				history.push(HOME);
+			} else if (item.url && item.url.includes('unlockaccount')) {
+				// handles redirection click from email
+				setLocalStorageItem('unlockUser', true);
+				removeLocalStorageItem('redirectUrl');
+				history.push(HOME);
 			}
 		} catch (err) {}
 	};
@@ -528,7 +533,7 @@ export default function Notification(props) {
 															color='primary'
 															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
 														>
-															{t('rejectLabel')}
+															{t('decline')}
 														</Button>
 													</Box>
 												</ListItemText>
@@ -548,7 +553,7 @@ export default function Notification(props) {
 															color='primary'
 															onClick={() => requestKrAssignment(item, 'decline')}
 														>
-															{t('rejectLabel')}
+															{t('decline')}
 														</Button>
 													</Box>
 													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>

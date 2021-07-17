@@ -22,6 +22,7 @@ import { formatDate, getMonthDate, getUserDetails } from '../../../../config/uti
 import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -144,13 +145,24 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
+			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
-			setKRContributorDetail({
-				...contributorDefaultData,
-				...myObj,
-				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
-				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
-			});
+			if (contributorDefaultData.goalTypeId === 2) {
+				setKRContributorDetail({
+					...contributorDefaultData,
+					...myObj,
+					assignmentTypeId: Enums.ONE,
+					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				});
+			} else {
+				setKRContributorDetail({
+					...contributorDefaultData,
+					...myObj,
+					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				});
+			}
 		} else {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -686,8 +698,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 													  ''
 											}
 											onChange={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+												// event.preventDefault();
+												// event.stopPropagation();
+
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, startValue: checkNumber(value) });
 												type === 1 &&
@@ -701,6 +714,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												...(selectedMetric.name !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (
@@ -739,8 +755,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 													  ''
 											}
 											onChange={(event: any) => {
-												event.preventDefault();
-												event.stopPropagation();
+												// event.preventDefault();
+												// event.stopPropagation();
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
 												setKRAttrDateError(defaultKRDateError);
@@ -755,6 +771,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
+												...(selectedMetric.name !== 'Percentage' && {
+													inputComponent: NumberFormatComponent,
+												}),
 												startAdornment: (
 													<InputAdornment position='start'>
 														{selectedMetric.name === 'Percentage' ? (
