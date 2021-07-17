@@ -252,7 +252,7 @@ export class DiagramSelectionHelper {
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
-				let krId = kr[DiagramJsonHelper.bindProps.krId];
+				let krId = this.GetKrId(kr);
 				this.SetElementVisibility('krResItem_' + krId, visibility);
 			}
 		}
@@ -335,12 +335,17 @@ export class DiagramSelectionHelper {
 			let krData = this.GetKrData(parentNode);
 			let parentKrNode;
 			if (krData.objectiveType === 2) {
-				parentKrNode = this.GetKrNodeById(krData[this.bindProps.staKrParent]);
+				let krParentId = krData[this.bindProps.staKrParent];
+				let tempParentKrNode = this.GetKrNodeById(staIdPrefix + ':' + krParentId);
+				if (tempParentKrNode !== null && tempParentKrNode !== undefined) {
+					krParentId = staIdPrefix + ':' + krParentId;
+				}
+				parentKrNode = this.GetKrNodeById(krParentId);
 			}
 			else {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
 			}
-			if (parentKrNode && parentKrNode.data && parentKrNode.visible && parentKrNode.data.krItemId) {
+			if (parentKrNode && parentKrNode.data && parentKrNode.visible) {
 				parentNode = parentKrNode;
 			} else {
 				isParentKrFound = false;
@@ -393,8 +398,13 @@ export class DiagramSelectionHelper {
 		node[name] = value;
 	}
 	GetKrId(krData: any) {
-		if (krData.objectiveType === 2)
-			return krData[this.bindProps.okrId];
+		if (krData.objectiveType === 2) {
+			let krId = krData[this.bindProps.krId];
+			if (krId.indexOf(staIdPrefix + ':') < 0) {
+				krId = staIdPrefix + ':' + krId;
+			}
+			return krId;
+		}
 		return krData[this.bindProps.krId];
 	}
 	GetKrNodeById(krId: string) {
@@ -498,9 +508,9 @@ export class DiagramSelectionHelper {
 			visible: false,
 		};
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
-		helperNode.offsetY = krNode.offsetY;
+		helperNode.offsetY = krNode.offsetY;		
 		if (krData.objectiveType && krData.objectiveType === 2) {
-			helperNode.offsetY! = helperNode.offsetY! - helperNode.height! / 2 + helperNode.height! / 4;
+			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
 		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
@@ -622,7 +632,7 @@ export class DiagramSelectionHelper {
 	SelectKrResult(krNode: any) {
 		if (krNode.visible) {
 			let krData = this.GetKrData(krNode);
-			this.AddClassToElement(krData[this.bindProps.krId], 'selected');
+			this.AddClassToElement(this.GetKrId(krData), 'selected');
 			if (krData && krData.childOkrs) {
 				let ins = this;
 				krData.childOkrs.forEach((childId: string) => {
