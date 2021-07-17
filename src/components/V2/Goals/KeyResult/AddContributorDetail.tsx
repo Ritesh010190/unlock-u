@@ -672,7 +672,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											value={krContributorDetail.startValue || ''}
 											className='current-value'
 											label={t('current')}
-											placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
 												type === 2 || type === 3
@@ -692,11 +692,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												// event.stopPropagation();
 
 												const { value } = event?.target;
-												setKRContributorDetail({ ...krContributorDetail, startValue: checkNumber(value) });
+												setKRContributorDetail({ ...krContributorDetail, startValue: value });
 												type === 1 &&
 													setKRContributorDetailDashboard({
 														...krContributorDetailDashboard,
-														startValue: checkNumber(value),
+														startValue: value
 													});
 											}}
 											InputLabelProps={{
@@ -728,7 +728,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											value={krContributorDetail.targetValue || ''}
 											className='target-value'
 											label={'Target'}
-											placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
 												type === 2 || type === 3
@@ -748,12 +748,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												// event.preventDefault();
 												// event.stopPropagation();
 												const { value } = event?.target;
-												setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
+												setKRContributorDetail({ ...krContributorDetail, targetValue: value });
 												setKRAttrDateError(defaultKRDateError);
 												type === 1 &&
 													setKRContributorDetailDashboard({
 														...krContributorDetailDashboard,
-														targetValue: checkNumber(value),
+														targetValue: value,
 													});
 											}}
 											InputLabelProps={{

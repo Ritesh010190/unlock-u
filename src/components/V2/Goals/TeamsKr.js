@@ -15,6 +15,7 @@ import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
+import { NumberFormatComponent } from '../../Common/NumberFormat';
 
 //enableRipple(true);
 
@@ -287,18 +288,18 @@ export default class TeamsOkr extends Component {
 			}
 		} else {
 			treeData[0][field] = this.checkNumber(value, treeData[0][field]);
-			if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
-				if (treeData[0]['invalid']) {
-					treeData[0]['invalid'][field] = 'This field is required';
-				} else {
-					treeData[0]['invalid'] = {};
-					treeData[0]['invalid'][field] = 'This field is required';
-				}
-			} else {
-				if (treeData[0]['invalid']) {
-					delete treeData[0]['invalid'][field];
-				}
-			}
+			// if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
+			// 	if (treeData[0]['invalid']) {
+			// 		treeData[0]['invalid'][field] = 'This field is required';
+			// 	} else {
+			// 		treeData[0]['invalid'] = {};
+			// 		treeData[0]['invalid'][field] = 'This field is required';
+			// 	}
+			// } else {
+			// 	if (treeData[0]['invalid']) {
+			// 		delete treeData[0]['invalid'][field];
+			// 	}
+			// }
 			if (
 				treeData[0]['targetValue'] &&
 				treeData[0]['startValue'] &&
@@ -731,14 +732,17 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='current-value'
 							label={'Current'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['startValue'] ? props.data['startValue'] : ''}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+							defaultValue={props.data['startValue']}
 							fullWidth
 							onChange={(e) => {
 								valueChanged(e.target.value, 'startValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
+								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
+									inputComponent: NumberFormatComponent,
+								}),
 								startAdornment: (
 									<InputAdornment position='start'>
 										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
@@ -766,14 +770,17 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='target-value'
 							label={'Target'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+							defaultValue={props.data['targetValue']}
 							fullWidth
 							onChange={(e) => {
 								valueChanged(e.target.value, 'targetValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
+								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
+									inputComponent: NumberFormatComponent,
+								}),
 								startAdornment: (
 									<InputAdornment position='start'>
 										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
