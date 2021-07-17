@@ -97,7 +97,7 @@ export default class TeamsOkr extends Component {
 			if (
 				this.props.treeNodesData &&
 				this.props.treeNodesData.length > 0 &&
-				this.treeObj && 
+				this.treeObj &&
 				this.props.selectedValues.length > 0 &&
 				this.state.selectedTeamIds.length === 0
 			) {
