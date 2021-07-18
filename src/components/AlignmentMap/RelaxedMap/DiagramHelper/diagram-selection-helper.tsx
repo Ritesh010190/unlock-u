@@ -468,6 +468,8 @@ export class DiagramSelectionHelper {
 		let krInText: string = krData.inValue?.toString();
 		if (krData.metricId === 4) {
 			krInText = krData.inValue > 0 ? 'True' : 'False';
+		} else if (krData.metricId === 2) {
+			krInText = krData.currencyInValue;
 		}
 		let helperNode: NodeModel = {
 			id: nodeId,
@@ -522,6 +524,8 @@ export class DiagramSelectionHelper {
 		let krOutText: string = krData.outValue?.toString();
 		if (krData.metricId === 4) {
 			krOutText = krData.outValue > 0 ? 'True' : 'False';
+		} else if (krData.metricId === 2) {
+			krOutText = krData.currencyOutValue;
 		}
 		let helperNode: NodeModel = {
 			id: nodeId,
