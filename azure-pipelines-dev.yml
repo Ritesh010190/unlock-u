@@ -27,7 +27,7 @@ steps:
   workingDirectory: .
  
 - script: 
-    set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:dev
+    set "REACT_APP_STAGE=$(stage)" && npm cache verify && npm install -g env-cmd && npm run build:dev
   displayName: 'npm build'
   workingDirectory: .
  
