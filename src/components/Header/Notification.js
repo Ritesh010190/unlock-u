@@ -238,7 +238,7 @@ export default function Notification(props) {
 						//if request one to one Done on other's OKR
 						setLocalStorageItem('goalType', goalType);
 						setLocalStorageItem('highlightGoal', id);
-						handleNotificationClose();
+						handleNotificationClose();	
 						history.push(HOME);
 					} else {
 						//if request one to one Done on self OKR
@@ -324,7 +324,8 @@ export default function Notification(props) {
 				// handles redirection click from email
 				setLocalStorageItem('unlockUser', true);
 				removeLocalStorageItem('redirectUrl');
-				history.push(HOME);
+				// history.push(HOME);
+				window.history.replaceState(null, "", "unlock-me"); //added this because page is getting refreshed twice
 			}
 		} catch (err) {}
 	};

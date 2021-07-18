@@ -192,7 +192,8 @@ export default function TenureNavigation(props) {
 					// handles redirection click from email
 					setLocalStorageItem('unlockUser', true);
 					removeLocalStorageItem('redirectUrl');
-					history.push(HOME);
+					// history.push(HOME);
+					window.history.replaceState(null, "", "unlock-me"); //added this because page is getting refreshed twice
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('unlock-me')) {
 				setLocalStorageItem('LoginAs', 'user');
