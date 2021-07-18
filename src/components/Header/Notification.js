@@ -252,6 +252,7 @@ export default function Notification(props) {
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
 							handleNotificationClose();
+							props.resetOkr();
 							history.push(USER_VIEW);
 						}
 					}
