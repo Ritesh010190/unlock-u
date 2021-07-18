@@ -45,7 +45,7 @@ export default function Login(props) {
 		if (props.signInStatus !== 200) {
 			handleLogin('popup');
 		} else {
-			props.azureSignInAction({});
+			// props.azureSignInAction({});
 		}
 
 		if (props.signInStatus === 200) {
