@@ -24,7 +24,7 @@ const App = (props) => {
 	});
 	const { t } = useTranslation();
 	return (
-		<Fragment>		
+		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
 					<AppRoutes {...props} t={t} />
@@ -45,7 +45,7 @@ const App = (props) => {
 						</Typography>
 					</div>
 				</ThemeProvider>
-			</MsalProvider>	
+			</MsalProvider>
 		</Fragment>
 	);
 };

@@ -333,7 +333,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					paginate
 					ref={ref}
 					delay={100}
-					minLength={showTeamsUsersOnly ? 0 : 1}
+					minLength={showTeamsUsersOnly ? 0 : 3}
 					maxResults={5}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
