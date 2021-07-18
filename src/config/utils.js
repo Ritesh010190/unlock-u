@@ -572,7 +572,6 @@ export const abbreviateNumber = (num) => {
 			d = c < 0 ? c : Math.abs(c), // enforce -0 is 0
 			e = d + ['', 'K', 'M', 'B', 'T'][k]; // append power
 		return e;
-		
 	}
 	return num;
 };
