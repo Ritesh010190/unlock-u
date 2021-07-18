@@ -48,20 +48,23 @@ export default function Login(props) {
 	//AAD login
 	const handleLogin = (loginType) => {
 		if (loginType === 'popup') {
-			instance.loginPopup(loginRequest).then((res)=>{
-				setLocalStorageItem('signInStatus', 200);
-				setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
-				props.azureSignInAction({});
-			}).catch((e) => {
-				console.log(e);
-			});
+			instance
+				.loginPopup(loginRequest)
+				.then((res) => {
+					setLocalStorageItem('signInStatus', 200);
+					setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
+					props.azureSignInAction({});
+				})
+				.catch((e) => {
+					console.log(e);
+				});
 		} else if (loginType === 'redirect') {
 			instance.loginRedirect(loginRequest).catch((e) => {
 				console.log(e);
 			});
 		}
 	};
-	
+
 	const handleLogout = (logoutType) => {
 		if (logoutType === 'popup') {
 			instance.logoutPopup({
@@ -74,7 +77,7 @@ export default function Login(props) {
 			});
 		}
 	};
-	
+
 	const handleChange = (prop) => (event) => {
 		setIsFormSubmit(false);
 		const value = event.target.value;
@@ -115,9 +118,7 @@ export default function Login(props) {
 		console.log(isAuthenticated);
 		if (props.signInStatus !== 200) {
 			handleLogin('popup');
-		}
-		else
-		{
+		} else {
 			props.azureSignInAction({});
 		}
 
