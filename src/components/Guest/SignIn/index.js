@@ -41,11 +41,9 @@ export default function Login(props) {
 	};
 
 	useEffect(() => {
-		console.log(isAuthenticated);
-		if (props.signInStatus !== 200) {
+		const loginRequired = getLocalStorageItem('signInStatus');
+		if (loginRequired !== '200') {
 			handleLogin('popup');
-		} else {
-			// props.azureSignInAction({});
 		}
 
 		if (props.signInStatus === 200) {
