@@ -268,7 +268,7 @@ const GlobalSearch = (props) => {
 					paginate
 					ref={ref}
 					delay={100}
-					minLength={1}
+					minLength={3}
 					maxResults={5}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
