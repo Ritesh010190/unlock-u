@@ -820,7 +820,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return (
 									<Fragment>
 										<Typography variant='h4'>{okr.score}%</Typography>
-										<Typography variant='body2'>{abbreviateNumber(okr.currentValue)}</Typography>
+										<Typography variant='body2'>({abbreviateNumber(okr.currentValue)})</Typography>
 									</Fragment>
 								);
 							}}
