@@ -64,6 +64,7 @@
 		"d3": "3.5.17",
 		"date-fns": "^2.11.1",
 		"deep-equal": "^1.0.1",
+		"file-saver": "^2.0.5",
 		"globby": "^8.0.2",
 		"highcharts": "^8.2.0",
 		"highcharts-react-official": "^3.0.0",
@@ -71,6 +72,7 @@
 		"humps": "^2.0.0",
 		"i18next": "^19.4.5",
 		"json-digger": "^1.1.5",
+		"jspdf": "^2.3.1",
 		"jwt-decode": "^3.1.2",
 		"lodash": "^4.17.21",
 		"moment": "^2.26.0",
@@ -159,6 +161,9 @@
 				"statements": 1
 			}
 		}
+	},
+	"resolutions": {
+		"jspdf/file-saver": "file-saver"
 	},
 	"browserslist": [
 		">0.2%",
