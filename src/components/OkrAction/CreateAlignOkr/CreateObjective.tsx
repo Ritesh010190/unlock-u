@@ -372,11 +372,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 				});
 			} else {
 				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-					if(goalsAttribute.goalTypeId === 1){ //checking if teams button is selected and no team is chosen
-						if(goalsAttribute.teamId === 0 || goalsAttribute.teamId === null){
-							return false
+					if (goalsAttribute.goalTypeId === 1) {
+						//checking if teams button is selected and no team is chosen
+						if (goalsAttribute.teamId === 0 || goalsAttribute.teamId === null) {
+							return false;
 						}
-					};
+					}
 					if (validGoalAttributeForm(goalsAttribute)) {
 						setLoader(true);
 						const data = { ...goalsAttribute };
