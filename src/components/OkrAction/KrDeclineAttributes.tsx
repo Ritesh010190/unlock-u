@@ -85,7 +85,7 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 						declineMessage,
 						okr,
 						kr,
-						goalId,
+						keyData.goalKeyId,
 						'kr',
 						sourceContributor
 					);
