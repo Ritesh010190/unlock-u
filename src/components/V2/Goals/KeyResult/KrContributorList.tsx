@@ -133,7 +133,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 								{'/'}
 							</Box>
 							<TextField
-								value={expandContributor?.targetValue || ''}
+								value={expandContributor?.targetValue || 0}
 								className='target-value'
 								label={'Target'}
 								disabled={true}
