@@ -171,7 +171,7 @@ export class DiagramSelectionHelper {
 			}
 			else {
 				let krItemNode = this.GetKrResultItem(actualObject);
-				if (krItemNode && krItemNode.data && krItemNode.data.objectiveType !== 2) {
+				if (krItemNode && krItemNode.data) {
 					let rootKrNode = this.GetRootKrNode(krItemNode);
 					if (rootKrNode && rootKrNode.data) {
 						this.SelectKrResult(rootKrNode);
