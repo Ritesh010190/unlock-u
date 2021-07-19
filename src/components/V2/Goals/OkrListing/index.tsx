@@ -1681,6 +1681,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setIsTabChanged(true);
 		showAddGoalForm(false);
 		if (newValue === 0) {
+			fetchOkr();
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
 			props.updateGoalType('team');
