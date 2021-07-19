@@ -124,6 +124,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					});
 				}
 			}
+		} else {
+			setGoalsAttribute({ ...goalsAttribute, teamId: 0 });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -225,6 +227,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
 				setGoalsAttribute({
 					...goalsAttribute,
+					score: 0,
 					goalTypeId: item.goalTypeId,
 					owner: loggedInUserDetail.employeeId,
 					ownerDesignation: loggedInUserDetail.designation,
@@ -252,6 +255,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					goalTypeId: item.goalTypeId,
 					teamId: 0,
 					teamName: '',
+					score: 0,
 					teamOkrRequests: [],
 					owner: loggedInUserDetail.employeeId,
 					ownerDesignation: loggedInUserDetail.designation,
