@@ -95,9 +95,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
-		}
-
-		if (props.listOkrResult) {
+		} else if (props.listOkrResult) {
 			getMyTeamOKR(teamData);
 		}
 	}, [saveActionType, props.listOkrResult]);
@@ -164,6 +162,21 @@ export const OkrCard: React.FC<any> = (props) => {
 				props.showLoader(false);
 			});
 	};
+
+	const [alreadyAlignedShown, setAlreadyAlignedShown] = useState(false);
+	useEffect(() => {
+		setAlreadyAlignedShown(false);
+	}, [props.tabValue]);
+	useEffect(() => {
+		if (!alreadyAlignedShown) {
+			setAlreadyAlignedShown(true);
+			enqueueSnackbar(t('alreadyAlignedToTeam'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+		}
+	}, [alreadyAlignedShown]);
+
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId) {
@@ -194,16 +207,14 @@ export const OkrCard: React.FC<any> = (props) => {
 					}
 					if (teamDetails.teamFound) {
 						if (teamDetails.teamFound === 'yes') {
-							enqueueSnackbar(t('alreadyAlignedToTeam'), {
-								variant: 'success',
-								autoHideDuration: 5000,
-							});
+							if (!alreadyAlignedShown) {
+								setAlreadyAlignedShown(true);
+							}
 						} else if (teamDetails.teamFound === 'no') {
 							if (data?.entity?.myGoalOkrResponses?.length > 0) {
-								enqueueSnackbar(t('alreadyAlignedToTeam'), {
-									variant: 'success',
-									autoHideDuration: 5000,
-								});
+								if (!alreadyAlignedShown) {
+									setAlreadyAlignedShown(true);
+								}
 							} else {
 								enqueueSnackbar(t('notAlignedToTeam'), {
 									variant: 'error',
