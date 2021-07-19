@@ -524,7 +524,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<>
 										<PeopleMap
 											{...props}
@@ -576,7 +576,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peoplecompact' ? (
 							<Box className='people-compact-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -626,7 +626,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peopleultracompact' ? (
 							<Box className='people-ultracompact-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -754,13 +754,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										goalDetailObject={goalDetailObject}
 									/>
 								</Box>
-							) : teamStatus === 'pending' ? (
+							) : teamStatus === 'pending' || teamStatus === '' ? (
 								<Box className='welcome-content'>
 									<Box textAlign='center'>
 										<Typography>Loading...</Typography>
 									</Box>
 								</Box>
-							) : teamStatus === 'success' || teamStatus === '' ? (
+							) : teamStatus === 'success' ? (
 								<Fragment>
 									{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) ? (
 										<Box display='flex' justifyContent='center'>
