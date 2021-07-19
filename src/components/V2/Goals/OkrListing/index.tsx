@@ -1679,6 +1679,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
 		setIsTabChanged(true);
+		showAddGoalForm(false);
 		if (newValue === 0) {
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
