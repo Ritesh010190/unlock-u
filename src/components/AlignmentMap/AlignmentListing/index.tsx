@@ -754,13 +754,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										goalDetailObject={goalDetailObject}
 									/>
 								</Box>
-							) : teamStatus === 'pending' ? (
+							) : teamStatus === 'pending' || teamStatus === '' ? (
 								<Box className='welcome-content'>
 									<Box textAlign='center'>
 										<Typography>Loading...</Typography>
 									</Box>
 								</Box>
-							) : teamStatus === 'success' || teamStatus === '' ? (
+							) : teamStatus === 'success' ? (
 								<Fragment>
 									{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) ? (
 										<Box display='flex' justifyContent='center'>
