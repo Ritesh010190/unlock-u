@@ -85,10 +85,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			// setShowKr(false);
 		};
 	}, [goalDetail]);
-	useEffect(() => {
-		isTabChanged && isTabChanged === true && handleCloseCreateGoal({});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isTabChanged]);
+	// useEffect(() => {
+	// 	isTabChanged && isTabChanged === true && handleCloseCreateGoal({});
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isTabChanged]);
 
 	/**======= component logical functions =============*/
 	/**
