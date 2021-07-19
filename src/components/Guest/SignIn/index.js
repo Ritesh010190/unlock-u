@@ -1,35 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
-import LoginImage from '../../../images/login-bg.svg';
-import Logo from '../../../images/okr-logo.svg';
-import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { getQuarterStartEnd } from '../../../config/utils';
-import { useHistory } from 'react-router-dom';
+
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
-import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
-import { ClientLogo } from '../../Common/ClientLogo';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
+
+import { loginRequest } from '../../../config/azureAuthConfig';
+import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 
 export default function Login(props) {
-	const { t } = useTranslation();
-	let { currentYear } = getQuarterStartEnd();
+	const { instance } = useMsal();
+	const isAuthenticated = useIsAuthenticated();
 	const { enqueueSnackbar } = useSnackbar();
-	const [isFormSubmit, setIsFormSubmit] = useState(false);
-	const [formData, setFormData] = React.useState({
-		userName: '',
-		password: '',
-		showPassword: false,
-		formValid: false,
-		isEmailValid: false,
-		isPasswordValid: false,
-		messageList: {},
-	});
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (userDetail) {
@@ -37,47 +20,36 @@ export default function Login(props) {
 		props.history.push(HOME);
 	}
 
-	const handleChange = (prop) => (event) => {
-		setIsFormSubmit(false);
-		const value = event.target.value;
-		if (prop === 'userName') {
-			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-			let psdValid = formData.password.length > 0 ? true : false;
-			setFormData({
-				...formData,
-				userName: value.trim(),
-				isEmailValid: emlValid,
-				isPasswordValid: psdValid,
-				formValid: value.trim() && formData.password.trim() && emlValid && psdValid,
+	//AAD login
+	const handleLogin = (loginType) => {
+		if (loginType === 'popup') {
+			instance
+				.loginPopup(loginRequest)
+				.then((res) => {
+					setLocalStorageItem('signInStatus', 200);
+					setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
+					props.azureSignInAction({});
+				})
+				.catch((e) => {
+					console.log(e);
+				});
+		} else if (loginType === 'redirect') {
+			instance.loginRedirect(loginRequest).catch((e) => {
+				console.log(e);
 			});
-		} else if ((prop = 'password')) {
-			let emlValid = formData.userName.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-			let psdValid = value.length > 0 ? true : false;
-			setFormData({
-				...formData,
-				password: value.trim(),
-				isEmailValid: emlValid,
-				isPasswordValid: psdValid,
-				formValid: formData.userName.trim() && value.trim() && emlValid && psdValid,
-			});
-		} else {
-			setFormData({ ...formData, [prop]: event.target.value });
 		}
 	};
 
-	const handleClickShowPassword = () => {
-		setFormData({ ...formData, showPassword: !formData.showPassword });
-	};
-
-	const handleMouseDownPassword = (event) => {
-		event.preventDefault();
-	};
-
 	useEffect(() => {
+		const loginRequired = getLocalStorageItem('signInStatus');
+		if (loginRequired !== '200') {
+			handleLogin('popup');
+		}
+
 		if (props.signInStatus === 200) {
 			setLocalStorageItem('signInStatus', props.signInStatus);
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
-			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
+			//setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
 			setLocalStorageItem('isAbleToDesign', false);
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');
@@ -120,7 +92,7 @@ export default function Login(props) {
 				setLocalStorageItem('LoginAs', 'user');
 				props.history.push(HOME);
 			}
-			window.location.reload();
+			//window.location.reload();
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);
@@ -131,107 +103,9 @@ export default function Login(props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.signInStatus]);
 
-	const submitForm = (e) => {
-		e.preventDefault();
-		setIsFormSubmit(true);
-		if (formData.formValid) {
-			const data = {
-				userName: formData.userName,
-				password: formData.password,
-			};
-			props.sigInAction(data);
-		}
-	};
-
-	/*======= Change Navigation ========*/
-	const history = useHistory();
-	const updateCurrentRoute = (e, route) => {
-		e.preventDefault();
-		props.updateRoute(route);
-		history.push(route);
-	};
-	/*===== Change Navigation END ======*/
-
 	return (
 		<section className='sign-in-area'>
-			<div className='login-screen'>
-				<div className='inner'>
-					<div className='img-inner-wrapper'>
-						<ClientLogo className='client-logo' />
-						<AnimatedIcon className='' width='348' type='image/svg+xml' alt='Login' imagePath={LoginImage} />
-					</div>
-				</div>
-				<div className='inner login-form-area'>
-					<div className='login-inner-wrapper'>
-						<img src={Logo} className='logo' alt='' />
-						<Typography variant='h2'>{t('welcome')}</Typography>
-						<Typography>{t('requestAccount')}</Typography>
-						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.userName}>
-								<Input
-									id='input-with-icon-adornment'
-									value={formData.userName}
-									placeholder={t('emailPlaceholder')}
-									onChange={handleChange('userName')}
-									endAdornment={
-										<InputAdornment position='end'>
-											<ProfileIcon />
-										</InputAdornment>
-									}
-								/>
-								{isFormSubmit && !formData.userName && <FormHelperText>{t('emailRequired')}</FormHelperText>}
-								{isFormSubmit && formData.userName && !formData.isEmailValid && (
-									<FormHelperText>{t('emailInvalid')}</FormHelperText>
-								)}
-							</FormControl>
-							<FormControl
-								variant='outlined'
-								style={{ width: '100%' }}
-								className='pass-txtbox'
-								error={isFormSubmit && !formData.password}
-							>
-								<Input
-									type={formData.showPassword ? 'text' : 'password'}
-									value={formData.password}
-									placeholder={t('passwordPlaceholder')}
-									onChange={handleChange('password')}
-									endAdornment={
-										<InputAdornment position='end'>
-											<IconButton
-												disableRipple='true'
-												aria-label={t('ResetPasswordInputAriaLabel')}
-												onClick={handleClickShowPassword}
-												onMouseDown={handleMouseDownPassword}
-											>
-												{formData.showPassword ? <Visibility /> : <VisibilityOff />}
-											</IconButton>
-										</InputAdornment>
-									}
-								/>
-								{isFormSubmit && !formData.password && <FormHelperText>{t('passwordRequired')}</FormHelperText>}
-								{isFormSubmit && formData.password && !formData.isPasswordValid && (
-									<FormHelperText>{t('passwordInvalid')}</FormHelperText>
-								)}
-							</FormControl>
-							<div className='forget-pass'>
-								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
-							</div>
-							<Button type='submit' className='btn1 login-btn'>
-								{t('logIn')}
-							</Button>
-						</form>
-						<div className='footer-content'>
-							<Typography variant='body2'>
-								&copy; {currentYear} {t('infoproRights')}
-								{' | '}
-								<Link target='_blank' to='/privacy-policy'>
-									{t('privacyPolicy')}
-								</Link>
-							</Typography>
-						</div>
-					</div>
-				</div>
-			</div>
+			<div>loading...</div>
 		</section>
 	);
 }

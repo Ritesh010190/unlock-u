@@ -3,6 +3,8 @@
 	"version": "2.9.1",
 	"private": true,
 	"devDependencies": {
+		"@azure/msal-browser": "^2.14.2",
+		"@azure/msal-react": "^1.0.0",
 		"@types/clone": "^2.1.0",
 		"@types/jest": "^26.0.20",
 		"@types/lodash": "^4.14.168",
@@ -30,7 +32,8 @@
 		"redux-logger": "^3.0.6",
 		"redux-mock-store": "^1.5.4",
 		"sonarqube-scanner": "^2.7.0",
-		"ts-jest": "^26.5.0"
+		"ts-jest": "^26.5.0",
+		"serve": "^12.0.0"
 	},
 	"dependencies": {
 		"@ckeditor/ckeditor5-build-classic": "^26.0.0",
@@ -61,6 +64,7 @@
 		"d3": "3.5.17",
 		"date-fns": "^2.11.1",
 		"deep-equal": "^1.0.1",
+		"file-saver": "^2.0.5",
 		"globby": "^8.0.2",
 		"highcharts": "^8.2.0",
 		"highcharts-react-official": "^3.0.0",
@@ -68,6 +72,8 @@
 		"humps": "^2.0.0",
 		"i18next": "^19.4.5",
 		"json-digger": "^1.1.5",
+		"jspdf": "^2.3.1",
+		"jwt-decode": "^3.1.2",
 		"lodash": "^4.17.21",
 		"moment": "^2.26.0",
 		"node-sass": "^4.14.1",
@@ -107,12 +113,17 @@
 	"scripts": {
 		"start": "react-scripts start",
 		"build": "react-scripts --max_old_space_size=4096 build",
+		"build:dev": "env-cmd -f ./.env.dev npm run-script build",
+		"build:qa": "env-cmd -f ./.env.qa npm run-script build",
+		"build:uat": "env-cmd -f ./.env.uat npm run-script build",
+		"build:prod": "env-cmd -f ./.env.prod npm run-script build",
 		"eject": "react-scripts eject",
 		"test": "react-scripts test",
 		"coverage": "react-scripts test --coverage --watchAll=false",
 		"lint": "eslint src/**/*.{js,jsx,ts,tsx}",
 		"format": "prettier --write --ignore-unknown src/**/*.{js,jsx,ts,tsx}",
-		"pre-commit": "set CI=true && npm run format && npm run lint"
+		"pre-commit": "set CI=true && npm run format && npm run lint",
+		"postbuild": "node webconfig/copyWebConfig.js"
 	},
 	"husky": {
 		"hooks": {
@@ -150,6 +161,9 @@
 				"statements": 1
 			}
 		}
+	},
+	"resolutions": {
+		"jspdf/file-saver": "file-saver"
 	},
 	"browserslist": [
 		">0.2%",

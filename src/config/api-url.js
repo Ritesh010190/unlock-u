@@ -12,6 +12,7 @@ export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
 export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
+export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;

@@ -15,6 +15,7 @@ import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
+import { NumberFormatComponent } from '../../Common/NumberFormat';
 
 //enableRipple(true);
 
@@ -94,6 +95,15 @@ export default class TeamsOkr extends Component {
 				this.treeObj.expandAll(expandedNodes);
 				this.treeObj.checkAll(prevS.selectedTeamIds);
 			}
+			if (
+				this.props.treeNodesData &&
+				this.props.treeNodesData.length > 0 &&
+				this.treeObj &&
+				this.props.selectedValues.length > 0 &&
+				this.state.selectedTeamIds.length === 0
+			) {
+				this.setState({ selectedTeamIds: this.props.selectedValues });
+			}
 		}
 	}
 	setModalProps(val) {
@@ -128,6 +138,14 @@ export default class TeamsOkr extends Component {
 		}
 		let childData = [];
 		if (this.props.completeOrgData && this.props.completeOrgData.length > 0) {
+			let hasParent = false;
+			if (this.state.selectedTeamIds.indexOf(this.props.completeOrgData[0].id.toString()) !== -1) {
+				element.expanded = true;
+				element.isChecked = true;
+				this.props.completeOrgData[0].expanded = true;
+				this.props.completeOrgData[0].isChecked = true;
+				hasParent = true;
+			}
 			this.props.completeOrgData[0].children.forEach((child, key) => {
 				let childIndex = -1;
 				if (element.children) {
@@ -136,15 +154,21 @@ export default class TeamsOkr extends Component {
 				if (childIndex > -1) {
 					childData.push(element.children[childIndex]);
 					element.expanded = true;
-					element.isChecked = false;
 				} else {
 					childData.push(child);
 				}
 				if (this.state.selectedTeamIds.indexOf(childData[key].id.toString()) !== -1) {
 					childData[key].isChecked = true;
 					childData[key].hasForm = true;
+				} else {
+					childData[key].isChecked = false;
+					childData[key].hasForm = false;
 				}
 			});
+			if (hasParent === false) {
+				element.expanded = true;
+				element.isChecked = false;
+			}
 			element.children = childData;
 			objData[0] = element;
 			treeData1.push(element);
@@ -198,17 +222,25 @@ export default class TeamsOkr extends Component {
 					nodeDetails.hasChildren = false;
 				}
 				if (nodeData[0].parentID) {
+					let refreshParent = false;
 					//this.treeObj.uncheckAll([nodeData[0].parentID]);
 					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 						//this.treeObj.checkAll([nodeDetails.id]);
 					} else {
-						//this.treeObj.uncheckAll([nodeDetails.id]);
+						const index = this.state.selectedTeamIds.indexOf(nodeData[0].parentID.toString(), 0);
+						if (index > -1) {
+							refreshParent = true;
+							this.state.selectedTeamIds.splice(index, 1);
+							//this.treeObj.uncheckAll([nodeData[0].parentID]);
+						}
 					}
-					//let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
-					//parentNodeData[0].isChecked = false;
-					//parentNodeData[0].hasForm = false;
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
-					//this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
+					if (refreshParent === true) {
+						let parentNodeData = this.treeObj.getTreeData(nodeData[0].parentID);
+						parentNodeData[0].isChecked = false;
+						parentNodeData[0].hasForm = false;
+						this.treeObj.refreshNode(nodeData[0].parentID, parentNodeData);
+					}
 				} else {
 					this.treeObj.refreshNode(nodeDetails.id, nodeData);
 					let childList = [];
@@ -219,9 +251,12 @@ export default class TeamsOkr extends Component {
 					}
 					if (nodeData[0].canHaveForm && nodeDetails.isChecked === 'true') {
 						this.treeObj.checkAll(childList);
+						childList.push(nodeDetails.id);
+						this.state.selectedTeamIds = childList;
 						//this.treeObj.disableNodes(childList);
 					} else {
 						this.treeObj.uncheckAll(childList);
+						this.state.selectedTeamIds = [];
 					}
 				}
 			}
@@ -287,18 +322,18 @@ export default class TeamsOkr extends Component {
 			}
 		} else {
 			treeData[0][field] = this.checkNumber(value, treeData[0][field]);
-			if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
-				if (treeData[0]['invalid']) {
-					treeData[0]['invalid'][field] = 'This field is required';
-				} else {
-					treeData[0]['invalid'] = {};
-					treeData[0]['invalid'][field] = 'This field is required';
-				}
-			} else {
-				if (treeData[0]['invalid']) {
-					delete treeData[0]['invalid'][field];
-				}
-			}
+			// if (!treeData[0][field] || (treeData[0][field] && treeData[0][field].toString().trim() === '')) {
+			// 	if (treeData[0]['invalid']) {
+			// 		treeData[0]['invalid'][field] = 'This field is required';
+			// 	} else {
+			// 		treeData[0]['invalid'] = {};
+			// 		treeData[0]['invalid'][field] = 'This field is required';
+			// 	}
+			// } else {
+			// 	if (treeData[0]['invalid']) {
+			// 		delete treeData[0]['invalid'][field];
+			// 	}
+			// }
 			if (
 				treeData[0]['targetValue'] &&
 				treeData[0]['startValue'] &&
@@ -468,7 +503,8 @@ export default class TeamsOkr extends Component {
 		this.handleClose();
 	};
 
-	handleNext = () => {
+	handleNext = async () => {
+		await this.handleInput('');
 		const selectedT = this.treeObj.getAllCheckedNodes();
 		let nodes = this.getSelectedNodes(selectedT);
 		let selectedIDs = nodes.map((field) => field.id);
@@ -555,6 +591,7 @@ export default class TeamsOkr extends Component {
 																}}
 																nodeTemplate={this.nodeTemplate.bind(this)}
 																nodeClicked={this.nodeClicked.bind(this)}
+																autoCheck={false}
 															/>
 														</div>
 
@@ -731,14 +768,17 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='current-value'
 							label={'Current'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['startValue'] ? props.data['startValue'] : ''}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+							defaultValue={props.data['startValue']}
 							fullWidth
 							onChange={(e) => {
 								valueChanged(e.target.value, 'startValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
+								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
+									inputComponent: NumberFormatComponent,
+								}),
 								startAdornment: (
 									<InputAdornment position='start'>
 										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
@@ -766,14 +806,17 @@ export const PageFormSection = (props) => {
 						<TextField
 							className='target-value'
 							label={'Target'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0.00' : '0'}
-							defaultValue={props.data['targetValue'] ? props.data['targetValue'] : ''}
+							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+							defaultValue={props.data['targetValue']}
 							fullWidth
 							onChange={(e) => {
 								valueChanged(e.target.value, 'targetValue', 'text');
 							}}
 							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 							InputProps={{
+								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
+									inputComponent: NumberFormatComponent,
+								}),
 								startAdornment: (
 									<InputAdornment position='start'>
 										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (

@@ -252,6 +252,7 @@ export default function Notification(props) {
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
 							handleNotificationClose();
+							props.resetOkr();
 							history.push(USER_VIEW);
 						}
 					}
@@ -323,7 +324,8 @@ export default function Notification(props) {
 				// handles redirection click from email
 				setLocalStorageItem('unlockUser', true);
 				removeLocalStorageItem('redirectUrl');
-				history.push(HOME);
+				// history.push(HOME);
+				window.history.replaceState(null, '', 'unlock-me'); //added this because page is getting refreshed twice
 			}
 		} catch (err) {}
 	};

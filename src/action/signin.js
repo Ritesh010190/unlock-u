@@ -1,5 +1,6 @@
-import { signInAPI, logoutAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI, azureSignInAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
+import { showLoader } from './common';
 
 const signInPending = () => ({
 	type: actionTypes.SIGIN_PENDING,
@@ -40,6 +41,24 @@ export const sigInAction = (data) => {
 			.catch((error) => {
 				dispatch(signInFailed(error));
 			});
+	};
+};
+
+export const azureSignInAction = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		return (
+			azureSignInAPI(data)
+				//return signInAPI(data)
+				.then((response) => {
+					dispatch(signInCompleted(response.data));
+					dispatch(showLoader(false));
+				})
+				.catch((error) => {
+					dispatch(signInFailed(error));
+					dispatch(showLoader(false));
+				})
+		);
 	};
 };
 

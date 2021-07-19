@@ -3,18 +3,6 @@ import moment from 'moment';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import _ from 'lodash';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
-import {
-	amber,
-	blue,
-	blueGrey,
-	brown,
-	cyan,
-	deepOrange,
-	deepPurple,
-	green,
-	grey,
-	indigo,
-} from '@material-ui/core/colors';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -545,20 +533,6 @@ export const getRandomBackgroundColor = (colorCode = null) => {
 		return colorCode;
 	} else {
 		return '#ffe3e3';
-		// const randomIndex = Math.floor(Math.random() * 10);
-		// const colorArr = [
-		// 	amber[300],
-		// 	blue[300],
-		// 	blueGrey[300],
-		// 	brown[300],
-		// 	cyan[300],
-		// 	deepOrange[300],
-		// 	deepPurple[300],
-		// 	green[300],
-		// 	grey[300],
-		// 	indigo[300],
-		// ];
-		//return colorArr[randomIndex];
 	}
 };
 export const getRandomColor = (colorCode = null) => {
@@ -566,20 +540,6 @@ export const getRandomColor = (colorCode = null) => {
 		return colorCode;
 	} else {
 		return '#ec6363';
-		// const randomIndex = Math.floor(Math.random() * 10);
-		// const colorArr = [
-		// 	amber[900],
-		// 	blue[900],
-		// 	blueGrey[900],
-		// 	brown[900],
-		// 	cyan[900],
-		// 	deepOrange[900],
-		// 	deepPurple[900],
-		// 	green[900],
-		// 	grey[900],
-		// 	indigo[900],
-		// ];
-		//return colorArr[randomIndex];
 	}
 };
 
@@ -606,9 +566,9 @@ export const abbreviateNumber = (num) => {
 			return '0';
 		} // terminate early
 		fixed = !fixed || fixed < 0 ? 0 : fixed; // number of decimal places to show
-		var b = num.toPrecision(2).split('e'), // get power
+		var b = Number(num).toPrecision(2).split('e'), // get power
 			k = b.length === 1 ? 0 : Math.floor(Math.min(b[1].slice(1), 14) / 3), // floor at decimals, ceiling at trillions
-			c = k < 1 ? num.toFixed(0 + fixed) : (num / Math.pow(10, k * 3)).toFixed(1 + fixed), // divide by power
+			c = k < 1 ? Number(num).toFixed(0 + fixed) : (num / Math.pow(10, k * 3)).toFixed(1 + fixed), // divide by power
 			d = c < 0 ? c : Math.abs(c), // enforce -0 is 0
 			e = d + ['', 'K', 'M', 'B', 'T'][k]; // append power
 		return e;

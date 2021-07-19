@@ -1,18 +1,20 @@
+export const BaseUrl = process.env.REACT_APP_API_BASEURL;
+
 /** notification */
-export const NOTIFICATION_BASE_URL = 'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
-export const NOTIFICATION_BASE_V2_URL = 'https://okrnotifications-dev.compunnel.com/api/v2/OkrNotifications';
+export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api`; //'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
+export const NOTIFICATION_BASE_V2_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`; //'https://okrnotifications-dev.compunnel.com/api/v2/OkrNotifications';
 
 /** user management  */
-export const UserManagement = 'https://management-dev.compunnel.com/api';
+export const UserManagement = `${BaseUrl}/admin/api`; //'https://management-dev.compunnel.com/api';
 
 /** okr management  */
-export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
+export const OkrManagement = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';
 
 /** report  */
-export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
+export const Reports = 'https://okr-dev-reporting.compunnel.com/api/'; //'https://okr-dev-reporting.compunnel.com/api/';
 
 /** feedback */
-export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api';
+export const FEEDBACK_BASE_URL = `${BaseUrl}/feedback/api`; //'https://feedback-api-dev.compunnel.com/api';
 
 /** alignment */
-export const AlignmentMap = 'https://okrservice-dev.compunnel.com/api';
+export const AlignmentMap = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';

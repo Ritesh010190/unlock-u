@@ -77,7 +77,31 @@ export default function DrawerList(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		props.handleToggle(2);
-		window.showCollectorDialog(e);
+
+		const script = document.createElement('script');
+		const script2 = document.createElement('script');
+
+		script.type = 'text/javascript';
+		script.src =
+			'https://workspace.compunnel.com/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/2.2.4.7/_/download/batch/com.atlassian.plugins.jquery:jquery/com.atlassian.plugins.jquery:jquery.js?collectorId=b7f0e5f9';
+		script.async = true;
+		script2.type = 'text/javascript';
+		script2.src =
+			'https://workspace.compunnel.com/s/56730ade5b3fdaa1e3162b422b430e6d-T/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=b7f0e5f9';
+		script2.async = true;
+
+		document.head.append(script);
+		document.head.append(script2);
+
+		window.ATL_JQ_PAGE_PROPS = {
+			triggerFunction: function (showCollectorDialog) {
+				showCollectorDialog();
+			},
+			fieldValues: {
+				fullname: (userDetail && userDetail.firstName) + ' ' + (userDetail && userDetail.lastName),
+				email: userDetail && userDetail.emailId,
+			},
+		};
 	};
 
 	const openAboutUs = (e, value) => {
