@@ -524,7 +524,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
 									<>
 										<PeopleMap
 											{...props}
@@ -576,7 +576,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peoplecompact' ? (
 							<Box className='people-compact-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
@@ -626,7 +626,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : tabFilter === 'peopleultracompact' ? (
 							<Box className='people-ultracompact-tab'>
-								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 1 ? (
 									<PeopleMap
 										{...props}
 										userDetail={userDetail}
