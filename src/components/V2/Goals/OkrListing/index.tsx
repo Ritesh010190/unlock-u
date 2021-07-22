@@ -1951,6 +1951,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								openTeamDetails={openTeamDetails}
 								saveActionType={saveActionType}
 								setSaveActionType={setSaveActionType}
+								tabValue={tabValue}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
