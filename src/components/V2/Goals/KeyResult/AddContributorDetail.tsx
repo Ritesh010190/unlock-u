@@ -181,11 +181,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 
-		if (type === 2 || type === 1) {
-			contributorDefaultData.assignmentTypeId === Enums.TWO
-				? setIsWithParentObjective(true)
-				: setIsWithParentObjective(false);
-		}
+		// if (type === 2 || type === 1) {
+		// 	contributorDefaultData.assignmentTypeId === Enums.TWO
+		// 		? setIsWithParentObjective(true)
+		// 		: setIsWithParentObjective(false);
+		// }
 
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
