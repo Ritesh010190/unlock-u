@@ -100,6 +100,7 @@ export default class RelaxedMap extends SampleBase {
 					<StandaloneCard
 						{...this.props}
 						data={node}
+						krItemId={node.data.krParentId}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setOpenDrawer={this.props.setOpenDrawer}
