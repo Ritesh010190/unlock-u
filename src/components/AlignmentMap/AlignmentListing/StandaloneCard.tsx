@@ -13,15 +13,8 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { DiagramJsonHelper } from '../RelaxedMap/DiagramHelper/diagram-json-helper';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
-	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr, krItemId } = props;
+	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;
 	const okr = data.data;
-	const getKrItem = (okrObj: any, krId: string): any => {
-		if (okrObj && okrObj.okrViewKeyResults && okrObj.okrViewKeyResults.length > 0) {
-			return okrObj.okrViewKeyResults.find((kr: any) => kr[DiagramJsonHelper.bindProps.krId] === krId);
-		}
-		return null;
-	};
-	const krItem = getKrItem(okr, krItemId);
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
 		if (krDetail.status === 200) {
@@ -47,7 +40,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-card orphan-card ' id={`kr_${krItemId}`} key={`kr_${krItem?.krItemId}`}>
+			<Box className='alignment-card orphan-card '>
 				<Box className='objective-section wrapper-grey'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>

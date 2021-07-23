@@ -674,15 +674,8 @@ export class DiagramSelectionHelper {
 	SelectKrResult(krNode: any, e: any) {
 		if (krNode.visible) {
 			let krData = this.GetKrData(krNode);
-			let kindexId = e.target.id.substr(3);
-			if (e.target.closest('.orphan-card')) {
-				kindexId = e.target.closest('.orphan-card').id.substr(3);
-			}
-
-			//console.log('vo', e.target.closest('.orphan-card').id);
-			console.log('taget', kindexId);
-			console.log('m', 'kr_' + this.GetKrId(krData));
-			if (kindexId == this.GetKrId(krData)) {
+			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon')) {
+			} else {
 				this.AddClassToElement(this.GetKrId(krData), 'selected');
 				if (krData && krData.childOkrs) {
 					let ins = this;
