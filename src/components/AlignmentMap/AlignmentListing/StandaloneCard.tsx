@@ -10,7 +10,6 @@ import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
-import { DiagramJsonHelper } from '../RelaxedMap/DiagramHelper/diagram-json-helper';
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;
