@@ -57,6 +57,8 @@ export class DiagramLayoutHelper {
 			diagramIns.dataBind();
 		}
 		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);
+		if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
+			diagramOkrHelper.ref_overview.current.updateOverview();
 	}
 
 	PositionNodes(

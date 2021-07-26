@@ -29,6 +29,7 @@ import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import okrJsonData from './DiagramHelper/okr_data';
+import DiagramOverview from './DiagramHelper/diagram-overview-component';
 
 let diagramInstance;
 let template;
@@ -37,34 +38,36 @@ let diagramLayoutHelper;
 let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
+let ref_overview;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
 		const { alignResult } = this.props;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
-			mapData: alignResult,
-			loggedInUser: userDetail,
+			overviewProps: { diagramId: 'diagram' }
 		};
 		template = this.diagramTemplate;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
+		ref_overview = React.createRef();
 	}
-
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
 				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomin);
+				this.updateOverview();
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
+				this.updateOverview();
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				layoutDiagram();
+				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -204,8 +207,37 @@ export default class RelaxedMap extends SampleBase {
 		diagramTimer = setTimeout(() => {
 			console.log('onAfterDiagramCreated started');
 			this.toggleDiagramLoading(false);
-			onAfterDiagramCreated();
+			this.onAfterDiagramCreated();
 		}, 10);
+	}
+	onAfterDiagramCreated() {
+		if (diagramInstance && diagramInstance.nodes) {
+			diagramInstance.layout.type = null;
+			diagramSelectionHelper.DoReverseConnection(diagramInstance);
+			diagramOkrHelper.CreateOkrNodes(diagramInstance);
+			this.layoutDiagram();
+			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			for (let i = 0; i < nodes.length; i++) {
+				let n = nodes[i];
+				n.style.strokeColor = '#9CD3FF';
+				n.style.fill = 'white';
+			}
+			diagramInstance.dataBind();
+			console.log('Dynamic creation done');
+		}
+	}
+	layoutDiagram() {
+		if (diagramInstance) {
+			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			diagramOkrHelper['ref_overview'] = ref_overview;
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			//this.updateOverview();
+		}
+	}
+	updateOverview() {
+		if (ref_overview && ref_overview.current)
+			ref_overview.current.updateOverview();
 	}
 	toggleDiagramLoading(isShow) {
 		let wText = document.querySelector('.control-section .welcome-content');
@@ -251,7 +283,7 @@ export default class RelaxedMap extends SampleBase {
 						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
-								clicked={this.onItemClick}
+								clicked={this.onItemClick.bind(this)}
 								items={[
 									{
 										type: 'Button',
@@ -324,13 +356,21 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							scrollChange={() => {
+								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
+									this.updateOverview();
+								}
+							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
+						<DiagramOverview ref={ref_overview}
+							{...this.state.overviewProps}
+						></DiagramOverview>
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
-			</Box>
+			</Box >
 		);
 	}
 }
@@ -398,27 +438,4 @@ function expandAll(isOnLoad = false) {
 		);
 	}
 	// }
-}
-function onAfterDiagramCreated() {
-	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout.type = null;
-		diagramSelectionHelper.DoReverseConnection(diagramInstance);
-		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		layoutDiagram();
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		for (let i = 0; i < nodes.length; i++) {
-			let n = nodes[i];
-			n.style.strokeColor = '#9CD3FF';
-			n.style.fill = 'white';
-		}
-		diagramInstance.dataBind();
-		console.log('Dynamic creation done');
-	}
-}
-function layoutDiagram() {
-	if (diagramInstance) {
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
-	}
 }
