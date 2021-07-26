@@ -1,10 +1,10 @@
-import React, { useEffect} from 'react';
+import React, { useEffect } from 'react';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { loginRequest } from '../../../config/azureAuthConfig';
-import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal ,useIsAuthenticated} from "@azure/msal-react";
+import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 
 export default function Login(props) {
 	const { instance } = useMsal();
@@ -20,31 +20,29 @@ export default function Login(props) {
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
 	const ProfileContent = () => {
-		const { instance, accounts} = useMsal();
+		const { instance, accounts } = useMsal();
 		const isAuthenticated = useIsAuthenticated();
-		if((accounts && accounts[0]) && isAuthenticated)
-		{
+		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
 			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
 			// Silently acquires an access token which is then attached to a request for MS Graph data
-			instance.acquireTokenSilent({
-				...loginRequest,
-				account: accounts[0]
-			}).then((response) => {
-				setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-				const signInStatus = getLocalStorageItem('signInStatus');
-				if(!signInStatus)//avoid multiple calls
-				{
-					props.azureSignInAction({});
-					setLocalStorageItem('signInStatus', 200);
-				}
-			});
+			instance
+				.acquireTokenSilent({
+					...loginRequest,
+					account: accounts[0],
+				})
+				.then((response) => {
+					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					const signInStatus = getLocalStorageItem('signInStatus');
+					if (!signInStatus) {
+						//avoid multiple calls
+						props.azureSignInAction({});
+						setLocalStorageItem('signInStatus', 200);
+					}
+				});
 		}
-		return (
-			<h5 className="card-title">Welcome {accounts[0].name}...</h5>
-		);
+		return <h5 className='card-title'>Welcome {accounts[0].name}...</h5>;
 	};
-
 
 	//AAD login
 	const handleLogin = (loginType) => {
@@ -61,20 +59,23 @@ export default function Login(props) {
 				});
 		} else if (loginType === 'redirect') {
 			// handle auth redired/do all initial setup for msal
-			instance.handleRedirectPromise().then(authResult=>{
-				// Check if user signed in 
-				const accounts =  JSON.parse(getLocalStorageItem('msalAccounts'));
-				const isAuthenticated =  getLocalStorageItem('isAuthenticated');
-				if(!accounts || !isAuthenticated){
-				// redirect anonymous user to login page 
-					instance.loginRedirect(loginRequest).catch((error) => {
-						console.log(error);
-					});
-				}
-			}).catch(err=>{
-				// TODO: Handle errors
-				console.log(err);
-			});
+			instance
+				.handleRedirectPromise()
+				.then((authResult) => {
+					// Check if user signed in
+					const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+					const isAuthenticated = getLocalStorageItem('isAuthenticated');
+					if (!accounts || !isAuthenticated) {
+						// redirect anonymous user to login page
+						instance.loginRedirect(loginRequest).catch((error) => {
+							console.log(error);
+						});
+					}
+				})
+				.catch((err) => {
+					// TODO: Handle errors
+					console.log(err);
+				});
 		}
 	};
 
@@ -142,13 +143,13 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-            <AuthenticatedTemplate>
-                <ProfileContent />
-            </AuthenticatedTemplate>
+			<AuthenticatedTemplate>
+				<ProfileContent />
+			</AuthenticatedTemplate>
 
-            <UnauthenticatedTemplate>
-                <div>loading...</div>
-            </UnauthenticatedTemplate>
+			<UnauthenticatedTemplate>
+				<div>loading...</div>
+			</UnauthenticatedTemplate>
 		</section>
 	);
 }

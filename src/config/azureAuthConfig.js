@@ -16,7 +16,7 @@ export const msalConfig = {
 		client_assertion: process.env.REACT_APP_AZURE_CLIENT_ASSERTION,
 		authority: process.env.REACT_APP_AZURE_AUTHORITY,
 		redirectUri: process.env.REACT_APP_AZURE_REDIRECTURI,
-		postLogoutRedirectUri:process.env.REACT_APP_AZURE_POSTLOGOUTREDIRECTURI, 
+		postLogoutRedirectUri: process.env.REACT_APP_AZURE_POSTLOGOUTREDIRECTURI,
 	},
 	cache: {
 		cacheLocation: 'sessionStorage', // This configures where your cache will be stored

@@ -1,11 +1,11 @@
 import axios from 'axios';
-import { clearLocalStorage, getLocalStorageItem ,setLocalStorageItem} from '../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
 import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
 import { showHideSnackbar } from '../action/common';
 import { checkSessionExpiration } from './utils';
 import jwtDecode from 'jwt-decode';
-import { loginRequest,msalConfig} from '../config/azureAuthConfig';
+import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 
@@ -16,23 +16,25 @@ axios.interceptors.request.use((req) => {
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	
-	var tokenExpTime =  toDate(token.exp); // get current date
-	tokenExpTime.setHours(tokenExpTime.getHours(),tokenExpTime.getMinutes()-5,0,0);	//set token exp time to 5 min before
-	
+
+	var tokenExpTime = toDate(token.exp); // get current date
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
+
 	if (loginRequired && userDetail) {
-		if (token === null || ( tokenExpTime < Date.now())) {
-			msalInstance.acquireTokenSilent({
-				...loginRequest,
-				account: msalAccounts
-			}).then((response) => {
-				setLocalStorageItem('tokenId', JSON.stringify(response.idToken));				
-			})
-			.catch((error) => {
-				console.log(error);	
-				logoutUser();						
-			});			
-		}		
+		if (token === null || tokenExpTime < Date.now()) {
+			msalInstance
+				.acquireTokenSilent({
+					...loginRequest,
+					account: msalAccounts,
+				})
+				.then((response) => {
+					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+				})
+				.catch((error) => {
+					console.log(error);
+					logoutUser();
+				});
+		}
 	}
 	if (
 		loginRequired &&
@@ -57,31 +59,28 @@ axios.interceptors.response.use(null, (error) => {
 });
 
 const logoutUser = () => {
-	if(msalAccounts)
-	{
+	if (msalAccounts) {
 		msalInstance.logoutRedirect({
-			account:msalAccounts,
+			account: msalAccounts,
 			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
 		});
-	}
-	else
-	{
+	} else {
 		msalInstance.logoutRedirect({
 			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
 		});
 	}
 	//props.logoutAction();
-	clearLocalStorage();        
+	clearLocalStorage();
 };
 
-const toDate = (eObj)=>{
-	var currentDate=new Date();
-	var mEpoch = eObj; 
-	if(mEpoch<10000000000) mEpoch *= 1000; // convert to milliseconds (Epoch is usually expressed in seconds, but Javascript uses Milliseconds)
-  
+const toDate = (eObj) => {
+	var currentDate = new Date();
+	var mEpoch = eObj;
+	if (mEpoch < 10000000000) mEpoch *= 1000; // convert to milliseconds (Epoch is usually expressed in seconds, but Javascript uses Milliseconds)
+
 	currentDate.setTime(mEpoch);
 	return currentDate;
-  }
+};
 
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
