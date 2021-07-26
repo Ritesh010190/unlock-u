@@ -22,6 +22,7 @@ import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { useMsal, useIsAuthenticated } from '@azure/msal-react';
+import {PublicClientApplication,AuthenticationResult,AccountInfo,EndSessionRequest,RedirectRequest,PopupRequest,} from "@azure/msal-browser";
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -49,13 +50,24 @@ export default function MyAccount(props) {
 	};
 
 	const { instance } = useMsal();
-	const isAuthenticated = useIsAuthenticated();
-	const logoutUser = async() => {
-		await instance.logoutPopup().then(()=>{}).catch(()=>{});
-		await props.logoutAction();
-		clearLocalStorage();
-		window.location = LOGOUT_INITIATOR_URL;
-	};
+	const logoutUser = () => {
+		const accounts =  JSON.parse(getLocalStorageItem('msalAccounts'));
+		if(accounts)
+		{
+			instance.logoutRedirect({
+				account:accounts,
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			});
+		}
+		else
+		{
+			instance.logoutRedirect({
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			});
+		}
+		props.logoutAction();
+        clearLocalStorage();        
+    };
 
 	const resetPFData = () => {
 		setFeedbackRedirection(false);
@@ -96,7 +108,7 @@ export default function MyAccount(props) {
 											</MaterialLink>
 										</MenuItem>
 									)}
-									{userDetail.loggedInAs &&
+									{(userDetail && userDetail.loggedInAs) &&
 										userDetail.loggedInAs === 'Admin' &&
 										(getLocalStorageItem('LoginAs') === 'admin' ? (
 											<MenuItem className='user-btn' onClick={handleClose}>
