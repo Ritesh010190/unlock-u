@@ -40,7 +40,7 @@ export class DiagramSelectionHelper {
 		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
-			this.OnNodeClick(node);
+			this.OnNodeClick(node, e);
 		}
 	}
 	OnDiagramMouseMove(e: any, diagramIns: any) {
@@ -154,7 +154,7 @@ export class DiagramSelectionHelper {
 	//#endregion
 
 	//#region  - Kr result item selection
-	OnNodeClick(actualObject: any) {
+	OnNodeClick(actualObject: any, e: any) {
 		if (actualObject) {
 			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
 				this.OnOkrIconClick(actualObject, 'contributor');
@@ -167,7 +167,7 @@ export class DiagramSelectionHelper {
 				if (krItemNode && krItemNode.data) {
 					let rootKrNode = this.GetRootKrNode(krItemNode);
 					if (rootKrNode && rootKrNode.data) {
-						this.SelectKrResult(rootKrNode);
+						this.SelectKrResult(rootKrNode, e);
 						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
 					}
 				}
@@ -425,7 +425,7 @@ export class DiagramSelectionHelper {
 			}
 		}
 	}
-	CreateConnections(krNode: any) {
+	CreateConnections(krNode: any, e: any) {
 		let krData = this.GetKrData(krNode);
 		let srcKrId = this.GetKrId(krData);
 		let targetElementIds = krData.childOkrs;
@@ -438,7 +438,7 @@ export class DiagramSelectionHelper {
 					let targetKrData = this.GetKrData(targetKrNode);
 
 					if (targetKrData && targetKrData.childOkrs) {
-						this.SelectKrResult(targetKrNode);
+						this.SelectKrResult(targetKrNode, e);
 					}
 
 					let targetHelperNode = this.GetOrCreateHelperNode(
@@ -629,16 +629,19 @@ export class DiagramSelectionHelper {
 		let connModel = this.diagramIns.connectors.find((c: any) => c.id === connectorId);
 		return connModel;
 	}
-	SelectKrResult(krNode: any) {
+	SelectKrResult(krNode: any, e: any) {
 		if (krNode.visible) {
 			let krData = this.GetKrData(krNode);
-			this.AddClassToElement(krData[this.bindProps.krId], 'selected');
-			if (krData && krData.childOkrs) {
-				let ins = this;
-				krData.childOkrs.forEach((childId: string) => {
-					ins.AddClassToElement(childId, 'selected');
-				});
-				this.CreateConnections(krNode);
+			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon')) {
+			} else {
+				this.AddClassToElement(krData[this.bindProps.krId], 'selected');
+				if (krData && krData.childOkrs) {
+					let ins = this;
+					krData.childOkrs.forEach((childId: string) => {
+						ins.AddClassToElement(childId, 'selected');
+					});
+					this.CreateConnections(krNode, e);
+				}
 			}
 		}
 	}
