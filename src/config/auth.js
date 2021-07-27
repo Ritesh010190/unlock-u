@@ -16,12 +16,10 @@ axios.interceptors.request.use((req) => {
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
-	if (loginRequired && userDetail) {
+   if (loginRequired && userDetail) {
 		if (token === null || token.exp < Date.now() / 1000) {
-			localStorage.clear();
-			clearAllStorage();
-			window.location.href = '/logout';
+			logoutUser();
+			
 		}
 	}
 	if (
@@ -65,7 +63,6 @@ const toDate = (eObj) => {
 	var currentDate = new Date();
 	var mEpoch = eObj;
 	if (mEpoch < 10000000000) mEpoch *= 1000; // convert to milliseconds (Epoch is usually expressed in seconds, but Javascript uses Milliseconds)
-
 	currentDate.setTime(mEpoch);
 	return currentDate;
 };
