@@ -14,6 +14,9 @@ import {
 	Select,
 	MenuItem,
 	FormHelperText,
+	FormControlLabel,
+	Radio,
+	RadioGroup
 } from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
@@ -23,6 +26,8 @@ import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { getAPIErrorResponseMessages, isValidEmail } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { AdUserDomain } from '../../../config/constant';
+
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,6 +57,7 @@ export const AddUser = (props) => {
 		organizationId: currentItem && currentItem.organisationId ? currentItem.organisationId : 0,
 		reportingTo: 0,
 		selectedUser: [],
+		addAdInviteUser:1
 	};
 
 	const onSelectedUser = (selected) => {
@@ -90,7 +96,7 @@ export const AddUser = (props) => {
 			formData.firstName === '' ||
 			formData.lastName === '' ||
 			formData.emailId === '' ||
-			!isValidEmail(formData.emailId) ||
+			(!isValidEmail((formData.addAdInviteUser === 1)? (formData.emailId + AdUserDomain) : formData.emailId)) ||
 			formData.organizationId === 0 ||
 			formData.designation === ''
 		) {
@@ -111,38 +117,42 @@ export const AddUser = (props) => {
 		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			props
-				.addUsers(data)
-				.then((response) => {
-					if (response.data && response.data.status === 200) {
-						setLoader(false);
 
-						if (type === 2) {
-							handleDrawerClose('', 'success');
-						} else if (type === 1) {
-							//this for to show success message imediately
-							handleDrawerClose('', 'success', 1);
-						}
-						if (props.isOrganization) {
-							props.fetchOrganization();
-						}
-						resetData();
-					} else {
-						const responseAPI =
-							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
-						enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
-							variant: 'error',
-							autoHideDuration: 5000,
-						});
+		const addUsersPromise =	(data.addAdInviteUser === 1)?props
+			.addAdUsers(data):props
+			.addAdUsers(data);
+
+			addUsersPromise
+			.then((response) => {
+				if (response.data && response.data.status === 200) {
+					setLoader(false);
+
+					if (type === 2) {
+						handleDrawerClose('', 'success');
+					} else if (type === 1) {
+						//this for to show success message imediately
+						handleDrawerClose('', 'success', 1);
 					}
-				})
-				.catch((error) => {
-					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
+					if (props.isOrganization) {
+						props.fetchOrganization();
+					}
+					resetData();
+				} else {
+					const responseAPI =
+						Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
 					enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
+				}
+			})
+			.catch((error) => {
+				const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
+				enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
+					variant: 'error',
+					autoHideDuration: 5000,
 				});
+			});
 		}
 	};
 
@@ -198,6 +208,11 @@ export const AddUser = (props) => {
 		return true;
 	};
 
+	const handleRadioChange = (e, name) => {
+		const { target } = e;		
+		setFormData({ ...formData, [name]: target.value });		
+	};
+
 	return (
 		<Fragment>
 			<Drawer
@@ -213,7 +228,27 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h3'>{t('addUserLabel')}</Typography>
+					<RadioGroup
+						row
+						aria-label='addAdInviteUser'
+						name='addAdInviteUser'
+						value={`${formData.addAdInviteUser}`}
+						onChange={(e) => handleRadioChange(e, 'addAdInviteUser')}
+						>
+							<FormControlLabel						
+								value={'1'}
+								control={<Radio />}
+								label={t('addUserLabel')}
+							/>
+							<FormControlLabel						
+								value={'2'}
+								control={<Radio />}
+								label={t('inviteUserLabel')}
+							/>
+							
+						</RadioGroup>
+					
+						{/* <Typography variant='h3'>{t('addUserLabel')}</Typography> */}
 						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />
@@ -273,28 +308,35 @@ export const AddUser = (props) => {
 												}}
 												value={formData.employeeCode}
 												onChange={(e) => handleChange(e, 'employeeCode')}
-											/>
+											/>	
+											<div className='users-fields-col2 email-id'>								
 											<TextField
 												required
-												className='users-fields-col2 email-id'
+												className='user-fields-col1 email-id'
 												id='email-id'
-												label={t('emailLabel')}
-												placeholder={t('emailPlaceholder')}
+												label={(`${formData.addAdInviteUser}`=='1') ? t('userNameLabel') : t('emailLabel') }
+												placeholder={(`${formData.addAdInviteUser}`=='1') ? t('userNamePlaceholder') : t('emailPlaceholder') }
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail((`${formData.addAdInviteUser}`=='1')? formData.emailId+AdUserDomain:formData.emailId))}
 												helperText={
-													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
-														? t('emailInvalid')
+													isFormSubmit && formData.emailId !== '' && !isValidEmail((`${formData.addAdInviteUser}`=='1')? formData.emailId+AdUserDomain:formData.emailId)
+														? ((`${formData.addAdInviteUser}`=='1') ? t('userNameInvalid') : t('emailInvalid'))
 														: isFormSubmit && formData.emailId === ''
-														? t('emailRequired')
+														? ((`${formData.addAdInviteUser}`=='1') ? t('userNameRequired') : t('emailRequired'))
 														: ''
 												}
 											/>
+											{(`${formData.addAdInviteUser}`=='1') &&
+												<label >
+													{AdUserDomain}
+												</label>
+											}
+											</div>		
 										</div>
 
 										<div className='users-fields'>
