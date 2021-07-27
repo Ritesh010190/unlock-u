@@ -990,3 +990,14 @@
 		bottom: 9px;
 	}
 }
+
+/** Currency icon for popover*/
+.currencyWrapper{
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	svg {
+		width: 12px;
+		height: 12px;
+	}
+}
