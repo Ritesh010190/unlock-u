@@ -485,6 +485,7 @@ export default function AskFeedback(props) {
 												onSelectedUser={onSelectedUser}
 												fetchCycleUsers={true}
 												{...props}
+												formData={formData}
 											/>
 											<div className='contributors-chip'>
 												<List>
