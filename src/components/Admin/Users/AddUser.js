@@ -117,9 +117,7 @@ export const AddUser = (props) => {
 		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-
-			const addUsersPromise = data.addAdInviteUser === 1 ? props.addAdUsers(data) : props.addAdUsers(data);
-
+			const addUsersPromise = data.addAdInviteUser === 1 ? props.addAdUsers(data) : props.addUsers(data);
 			addUsersPromise
 				.then((response) => {
 					if (response.data && response.data.status === 200) {
@@ -208,7 +206,7 @@ export const AddUser = (props) => {
 
 	const handleRadioChange = (e, name) => {
 		const { target } = e;
-		setFormData({ ...formData, [name]: target.value });
+		setFormData({ ...formData, [name]: target.value,emailId:'' });
 	};
 
 	return (
@@ -301,49 +299,50 @@ export const AddUser = (props) => {
 										</div>
 
 										<div className='users-fields-col12 email-id'>
-												<TextField
-													required
-													className='user-fields-col1 email-id'
-													InputProps={`${formData.addAdInviteUser}` == '1' ? {endAdornment: <InputAdornment position="end">{AdUserDomain}</InputAdornment>} : {}}
-													id='email-id'
-													label={`${formData.addAdInviteUser}` == '1' ? t('userNameLabel') : t('emailLabel')}
-													placeholder={
-														`${formData.addAdInviteUser}` == '1' ? t('userNamePlaceholder') : t('emailPlaceholder')
-													}
-													fullWidth
-													InputLabelProps={{
-														shrink: true,
-													}}
-													value={formData.emailId}
-													onChange={(e) => handleChange(e, 'emailId')}
-													error={
-														isFormSubmit &&
-														(formData.emailId === '' ||
-															!isValidEmail(
-																`${formData.addAdInviteUser}` == '1'
-																	? formData.emailId + AdUserDomain
-																	: formData.emailId
-															))
-													}
-													helperText={
-														isFormSubmit &&
-														formData.emailId !== '' &&
+											<TextField
+												required
+												className='user-fields-col1 email-id'
+												InputProps={
+													`${formData.addAdInviteUser}` == '1'
+														? { endAdornment: <InputAdornment position='end'>{AdUserDomain}</InputAdornment> }
+														: {}
+												}
+												id='email-id'
+												label={`${formData.addAdInviteUser}` == '1' ? t('userNameLabel') : t('emailLabel')}
+												placeholder={
+													`${formData.addAdInviteUser}` == '1' ? t('userNamePlaceholder') : t('emailPlaceholder')
+												}
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.emailId}
+												onChange={(e) => handleChange(e, 'emailId')}
+												error={
+													isFormSubmit &&
+													(formData.emailId === '' ||
 														!isValidEmail(
 															`${formData.addAdInviteUser}` == '1' ? formData.emailId + AdUserDomain : formData.emailId
-														)
-															? `${formData.addAdInviteUser}` == '1'
-																? t('userNameInvalid')
-																: t('emailInvalid')
-															: isFormSubmit && formData.emailId === ''
-															? `${formData.addAdInviteUser}` == '1'
-																? t('userNameRequired')
-																: t('emailRequired')
-															: ''
-													}
-												/>
-												{/* {`${formData.addAdInviteUser}` == '1' && <label>{AdUserDomain}</label>} */}
-											</div>
-										
+														))
+												}
+												helperText={
+													isFormSubmit &&
+													formData.emailId !== '' &&
+													!isValidEmail(
+														`${formData.addAdInviteUser}` == '1' ? formData.emailId + AdUserDomain : formData.emailId
+													)
+														? `${formData.addAdInviteUser}` == '1'
+															? t('userNameInvalid')
+															: t('emailInvalid')
+														: isFormSubmit && formData.emailId === ''
+														? `${formData.addAdInviteUser}` == '1'
+															? t('userNameRequired')
+															: t('emailRequired')
+														: ''
+												}
+											/>
+											{/* {`${formData.addAdInviteUser}` == '1' && <label>{AdUserDomain}</label>} */}
+										</div>
 
 										<div className='users-fields'>
 											<Autocomplete
