@@ -20,7 +20,13 @@ export default function AssignContributor(props) {
 			<InputLabel shrink htmlFor='employee-search'>
 				{fieldLabel ? fieldLabel : t('assignContributor')}
 			</InputLabel>
-			<GlobalSearch formData={goal} module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus} />
+			<GlobalSearch
+				formData={goal}
+				module={'myGoal'}
+				onSelectedUser={onSelectedUser}
+				{...props}
+				defaultFocus={defaultFocus}
+			/>
 			<div className='contributors-chip'>
 				<List>
 					{goal &&
