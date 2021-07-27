@@ -549,15 +549,17 @@ export class DiagramSelectionHelper {
 		} else if (krData.metricId === 2) {
 			krOutText = krData.currencyOutValue;
 		}
+
 		let helperNode: NodeModel = {
 			id: nodeId,
-			width: this.helperNodeModel.width,
+			width: krData && krData.krStatusId !== 1 ? this.helperNodeModel.width : this.helperNodeModel.width - 60,
 			height: this.helperNodeModel.height,
 			// pivot: { x: 0, y: 0 },
 			visible: false,
 			shape: {
 				type: 'Path',
-				data: 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z',
+				data:
+					krData && krData.krStatusId !== 1 ? 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z' : 'M 0 0 L 0 0 L 0 0 L 0 0 L 5 0 z',
 			},
 			style: {
 				strokeColor: nodeSelectedStyle.strokeColor,
@@ -572,7 +574,7 @@ export class DiagramSelectionHelper {
 						textAlign: 'Right',
 					},
 					horizontalAlignment: 'Left',
-					content: krOutText,
+					content: krData && krData.krStatusId !== 1 ? krOutText : '',
 				},
 			],
 			ports: [
@@ -591,7 +593,8 @@ export class DiagramSelectionHelper {
 				},
 			],
 		};
-		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / 2;
+		let helperNodeDiv = krData && krData.krStatusId !== 1 ? 2 : 6;
+		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / helperNodeDiv;
 		helperNode.offsetY = krNode.offsetY;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
@@ -684,8 +687,8 @@ export class DiagramSelectionHelper {
 					return false;
 				});
 			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon')) {
-			} else if (pendingAction) {
-			} else {
+			} /* else if (pendingAction) {
+			}*/ else {
 				this.AddClassToElement(this.GetKrId(krData), 'selected');
 				if (krData && krData.childOkrs) {
 					let ins = this;
