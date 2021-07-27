@@ -16,10 +16,9 @@ axios.interceptors.request.use((req) => {
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-   if (loginRequired && userDetail) {
+	if (loginRequired && userDetail) {
 		if (token === null || token.exp < Date.now() / 1000) {
 			logoutUser();
-			
 		}
 	}
 	if (
