@@ -17,23 +17,11 @@ axios.interceptors.request.use((req) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	var tokenExpTime = toDate(token.exp); // get current date
-	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
-
 	if (loginRequired && userDetail) {
-		if (token === null || tokenExpTime < Date.now()) {
-			msalInstance
-				.acquireTokenSilent({
-					...loginRequest,
-					account: msalAccounts,
-				})
-				.then((response) => {
-					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-				})
-				.catch((error) => {
-					console.log(error);
-					logoutUser();
-				});
+		if (token === null || token.exp < Date.now() / 1000) {
+			localStorage.clear();
+			clearAllStorage();
+			window.location.href = '/logout';
 		}
 	}
 	if (
