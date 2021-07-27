@@ -1,4 +1,5 @@
 import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej2-react-diagrams';
+import { Enums } from '../../../../config/enums';
 import { DiagramHelperUtil } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
@@ -171,7 +172,7 @@ export class DiagramSelectionHelper {
 					let rootKrNode = this.GetRootKrNode(krItemNode);
 
 					if (rootKrNode && rootKrNode.data) {
-						this.SelectKrResult(rootKrNode, e);
+						this.SelectKrResult(rootKrNode, e, krItemNode.data);
 						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
 					}
 				}
@@ -459,7 +460,7 @@ export class DiagramSelectionHelper {
 					// 	parentIcon.setAttribute('style', 'visiblity: hidden');
 					// }
 					if (targetKrData && targetKrData.childOkrs) {
-						this.SelectKrResult(targetKrNode, e);
+						this.SelectKrResult(targetKrNode, e, targetKrNode);
 					}
 
 					let targetHelperNode = this.GetOrCreateHelperNode(
@@ -671,10 +672,19 @@ export class DiagramSelectionHelper {
 		let connModel = this.diagramIns.connectors.find((c: any) => c.id === connectorId);
 		return connModel;
 	}
-	SelectKrResult(krNode: any, e: any) {
-		if (krNode.visible) {
-			let krData = this.GetKrData(krNode);
+	SelectKrResult(krRootNode: any, e: any, krNode: any) {
+		if (krRootNode.visible) {
+			let krData = this.GetKrData(krRootNode);
+			const pendingAction =
+				krNode.okrViewKeyResults &&
+				krNode.okrViewKeyResults.find((item: any) => {
+					if (krData.childOkrs && krData.childOkrs[0]) {
+						return item.krStatusId === Enums.KR_STATUS_PENDING && item.krUniqueId === krData.childOkrs[0];
+					}
+					return false;
+				});
 			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon')) {
+			} else if (pendingAction) {
 			} else {
 				this.AddClassToElement(this.GetKrId(krData), 'selected');
 				if (krData && krData.childOkrs) {
@@ -682,7 +692,7 @@ export class DiagramSelectionHelper {
 					krData.childOkrs.forEach((childId: string) => {
 						ins.AddClassToElement(childId, 'selected');
 					});
-					this.CreateConnections(krNode, e);
+					this.CreateConnections(krRootNode, e);
 				}
 			}
 		}
