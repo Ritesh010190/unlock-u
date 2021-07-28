@@ -72,7 +72,7 @@ export default function MyAccount(props) {
 		props.logoutAction();
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI
+		window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI;
 	};
 
 	const resetPFData = () => {

@@ -5,8 +5,9 @@ import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 export default function Logout() {
 	return (
 		<section className='sign-in-area'>
-			<Typography  style={{ fontSize: '24px'}}>You have successfully logged out.</Typography>
-			<Button style={{ marginTop: '20px'}}
+			<Typography style={{ fontSize: '24px' }}>You have successfully logged out.</Typography>
+			<Button
+				style={{ marginTop: '20px' }}
 				type='button'
 				className='btn1 login-btn'
 				onClick={() => {
@@ -15,7 +16,6 @@ export default function Logout() {
 			>
 				Click here to login
 			</Button>
-			
 		</section>
 	);
 }
