@@ -134,6 +134,7 @@ export const AddUser = (props) => {
 						}
 						resetData();
 					} else {
+						setLoader(false);
 						const responseAPI =
 							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
 						enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
@@ -143,6 +144,7 @@ export const AddUser = (props) => {
 					}
 				})
 				.catch((error) => {
+					setLoader(false);
 					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
 					enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
 						variant: 'error',
@@ -206,7 +208,7 @@ export const AddUser = (props) => {
 
 	const handleRadioChange = (e, name) => {
 		const { target } = e;
-		setFormData({ ...formData, [name]: target.value,emailId:'' });
+		setFormData({ ...formData, [name]: target.value, emailId: '' });
 	};
 
 	return (
@@ -234,14 +236,12 @@ export const AddUser = (props) => {
 							<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
 							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
 						</RadioGroup>
-
-						{/* <Typography variant='h3'>{t('addUserLabel')}</Typography> */}
-						{props.showBulkUpload && (
+						{/* {props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />
 								{t('bulkUserUploadLabel')}
 							</Link>
-						)}
+						)} */}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
