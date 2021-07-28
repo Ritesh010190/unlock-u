@@ -141,6 +141,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [currentObjective, setCurrentObjective] = useState<any>({});
+	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -1352,6 +1353,12 @@ export const OkrListing: React.FC<any> = (props) => {
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
+			if (selectedAssignmentTypeId !== null) {
+				krDetails = { ...krDetails, assignmentTypeId: selectedAssignmentTypeId };
+				if (krDetails && krDetails.contributors.length > 0) {
+					krDetails.contributors[0].assignmentTypeId = selectedAssignmentTypeId;
+				}
+			}
 			const response = await props.updateKrAttributes(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
@@ -1750,6 +1757,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							selectedContributorDetails={selectedContributorDetails}
 							getCurrencyIcon={getCurrencyIcon}
 							objectiveDetail={objectiveKRDetails.okrDetails}
+							setAssignmentTypeId={setAssignmentTypeId}
 							keyAttribute={
 								objectiveKRDetails && objectiveKRDetails.krDetails
 									? objectiveKRDetails.krDetails
