@@ -58,19 +58,21 @@ export default function MyAccount(props) {
 
 	const { instance } = useMsal();
 	const logoutUser = () => {
-		const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-		if (accounts) {
-			instance.logoutRedirect({
-				account: accounts,
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			});
-		} else {
-			instance.logoutRedirect({
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			});
-		}
+		// const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+		// if (accounts) {
+		// 	instance.logoutRedirect({
+		// 		account: accounts,
+		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+		// 	});
+		// } else {
+		// 	instance.logoutRedirect({
+		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+		// 	});
+		// }
 		props.logoutAction();
 		clearLocalStorage();
+		sessionStorage.clear();
+		window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI;
 	};
 
 	const resetPFData = () => {
