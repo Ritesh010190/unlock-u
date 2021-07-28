@@ -1,24 +1,39 @@
 import axios from 'axios';
-import { clearLocalStorage, getLocalStorageItem } from '../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
 import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
 import { showHideSnackbar } from '../action/common';
 import { checkSessionExpiration } from './utils';
 import jwtDecode from 'jwt-decode';
+import { loginRequest, msalConfig } from '../config/azureAuthConfig';
+import { PublicClientApplication } from '@azure/msal-browser';
+import { LOGOUT_INITIATOR_URL } from '../config/app-url';
+
+const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	// var token = jwtDecode(
-	// 	'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6Im5PbzNaRHJPRFhFSzFqS1doWHNsSFJfS1hFZyJ9.eyJhdWQiOiJkNzA3Yzk5ZS03MzcyLTQ4MjktODE1NS01MjViNjFiOWM1ZmIiLCJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vZTY0ODYyOGYtZjY1Yy00MGNjLThhMjgtYzYwMWRhZjI2YTg5L3YyLjAiLCJpYXQiOjE2MjY1MTY4MzAsIm5iZiI6MTYyNjUxNjgzMCwiZXhwIjoxNjI2NTIwNzMwLCJhaW8iOiJBVVFBdS84VEFBQUEvOUp0Ly9Pa25sNGtLbUQ0MjMxcTFvTzFBSnViaWhOSjY1M3JWSzY1S293eUxxQjNDZXZBM1drVWJhTVZvbVhaVmJXd1hsdXU1cEtJblRDSFkyL01Fdz09IiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvMGY4YTVkYjAtNmI2MC00Y2E4LTlmYzktOGIyYWUxY2I4MDllLyIsIm5hbWUiOiJTaGl2IEt1bWFyIChDRC1JTikiLCJub25jZSI6IjUzZTI4MTE5LTYyOWMtNDYwOC04Y2M2LWNjY2FjMDRlNGQwMiIsIm9pZCI6IjIyNGRhNjJiLTk1ZTYtNDI1NC05MmFkLTdkNjEyYTA3MTY0ZSIsInByZWZlcnJlZF91c2VybmFtZSI6InNoaXYua3VtYXJAY29tcHVubmVsZGlnaXRhbC5jb20iLCJyaCI6IjAuQVNnQWoySkk1bHoyekVDS0tNWUIydkpxaVo3SkI5ZHljeWxJZ1ZWU1cyRzV4ZnNvQUhFLiIsInN1YiI6Inl3QmRMaFlJSUpybGFIclRwUzJJS3dyNnQxeDMtQVRvVWRSRDBpc0JpZGMiLCJ0aWQiOiJlNjQ4NjI4Zi1mNjVjLTQwY2MtOGEyOC1jNjAxZGFmMjZhODkiLCJ1dGkiOiJqRV9ZLWtUMGtVdVRSVzE5TW1aYkFBIiwidmVyIjoiMi4wIn0.ZLidZa0BvvF9nXKGnhB9RlQkxjtci5YSAujJ10lYQCqD7LcNx9cua9ugl7vAX801yYOs3gOhSRePlW1qXVThRwYHuu5f1Ixgv-abMMmS9huLZRN9ZX026_HFHXISMg7420527CZlT9KpsxhtcTk7_cymEmVgyXjwpRH3IUqGYI0WMxGXsM-hmzP9a6sDcrEOMh2H6UkAmY1qyiSRDIkJQ9lcQf4XjQ9jhhaB7eVzMjNjtz-fXmVvw7CxUHOAk3nkUaLLmurkN3Ndy_6fuMUpyLFmkZp3pCRkHljyR6hc2AhszkO0U7gJ8PTrPjnVA2x7R_1owRwKEegO2ZBGmIBtWQ'
-	// );
+	var tokenExpTime = toDate(token.exp); // get current date
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
+
 	if (loginRequired && userDetail) {
-		if (token === null || token.exp < Date.now() / 1000) {
-			localStorage.clear();
-			clearAllStorage();
-			window.location.href = '/logout';
+		if (token === null || tokenExpTime < Date.now()) {
+			msalInstance
+				.acquireTokenSilent({
+					...loginRequest,
+					account: msalAccounts,
+				})
+				.then((response) => {
+					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+				})
+				.catch((error) => {
+					console.log(error);
+					logoutUser();
+				});
 		}
 	}
 	if (
@@ -42,6 +57,34 @@ axios.interceptors.response.use(null, (error) => {
 	showErrorDialog(error.response);
 	return Promise.reject(error);
 });
+
+const logoutUser = () => {
+	// if (msalAccounts) {
+	// 	msalInstance.logoutRedirect({
+	// 		account: msalAccounts,
+	// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+	// 	});
+	// } else {
+	// 	msalInstance.logoutRedirect({
+	// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+	// 	});
+	// }
+	// //props.logoutAction();
+	// clearLocalStorage();
+	//props.logoutAction();
+	clearLocalStorage();
+	sessionStorage.clear();
+	window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI;
+};
+
+const toDate = (eObj) => {
+	var currentDate = new Date();
+	var mEpoch = eObj;
+	if (mEpoch < 10000000000) mEpoch *= 1000; // convert to milliseconds (Epoch is usually expressed in seconds, but Javascript uses Milliseconds)
+
+	currentDate.setTime(mEpoch);
+	return currentDate;
+};
 
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
