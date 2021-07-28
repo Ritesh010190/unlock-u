@@ -392,6 +392,8 @@
 	"okr": "OKR",
 	"someErrorOccurred": "An error occurred",
 	"deleteConfirmationForAlignment": "Are you sure you want to delete the {{type}}?",
+	"deleteConfirmationWithOkr": "Are you sure you want to delete the OKR with contributor?",
+	"deleteConfirmationWithKr": "Are you sure you want to delete the KR with contributor?",
 	"deletedMessage": "{{message}} deleted successfully",
 	"deletedMessageFail": "Problem while deleting {{message}}",
 
