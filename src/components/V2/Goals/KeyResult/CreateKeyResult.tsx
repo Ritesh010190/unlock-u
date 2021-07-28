@@ -52,6 +52,7 @@ interface CreateKeyResultProps {
 	autoSaveData?: any;
 	isAutoSaving?: any;
 	okrMasterData?: any;
+	placeHolderTxt?:any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -70,6 +71,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		goalFormError,
 		setShowKr,
 		isAutoSaving,
+		placeHolderTxt
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -308,7 +310,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
 										}
 										rows={2}
-										placeholder={t('TypeKeyResultName')}
+										placeholder={placeHolderTxt}
 										InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 										disabled={
 											(!objectiveDetail?.objectiveName &&
