@@ -606,6 +606,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
 			setIsButtonDisable(false);
+			contributorObject.objectiveName = selectedContributorDetails.objectiveName;
 			setSelectedContributorDetails(contributorObject);
 			setIsContributorUpdated(true);
 		}
