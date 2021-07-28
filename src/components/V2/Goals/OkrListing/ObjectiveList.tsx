@@ -241,6 +241,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	/**
+	 * Check if teams Objective
+	 * @param objective Object //Can be OKR or KR
+	 * @returns 
+	 */
+	const checkIfTeam = (objective:any) => {
+		if(objective.teamId > 0){
+			if(objective.owner === userDetail.employeeId){
+				return true
+			}
+			return false;
+		}
+		return true;
+	}
+
 	return (
 		<Fragment>
 			<Box
@@ -537,7 +552,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!showArchiveList &&
 															!okr.isPrivate &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED 
-															// && kr.owner === userDetail.employeeId
+															&& checkIfTeam(kr)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -637,11 +652,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<Box className='key-result-action'>
 							{!showArchiveList &&
 								!isLocked &&
-								!currentUser &&
-								(okr?.owner === userDetail?.employeeId ||
-									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-										okr.teamId !== Enums.ZERO &&
-										okr?.createdBy === userDetail?.employeeId)) && (
+								!currentUser && 
+								checkIfTeam(okr) && (
 									<Fragment>
 										<OKRButton
 											className='add-key-btn'
