@@ -1171,7 +1171,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-            const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
+			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
 				objectiveKRDetails && objectiveKRDetails.krDetails
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
@@ -1353,9 +1353,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
-			if(selectedAssignmentTypeId !== null) {
+			if (selectedAssignmentTypeId !== null) {
 				krDetails = { ...krDetails, assignmentTypeId: selectedAssignmentTypeId };
-				if(krDetails && krDetails.contributors.length>0){
+				if (krDetails && krDetails.contributors.length > 0) {
 					krDetails.contributors[0].assignmentTypeId = selectedAssignmentTypeId;
 				}
 			}

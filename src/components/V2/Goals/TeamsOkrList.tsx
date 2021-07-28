@@ -751,9 +751,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
-			if(selectedAssignmentTypeId !== null) {
+			if (selectedAssignmentTypeId !== null) {
 				krDetails = { ...krDetails, assignmentTypeId: selectedAssignmentTypeId };
-				if(krDetails && krDetails.contributors.length>0){
+				if (krDetails && krDetails.contributors.length > 0) {
 					krDetails.contributors[0].assignmentTypeId = selectedAssignmentTypeId;
 				}
 			}

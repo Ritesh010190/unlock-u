@@ -412,8 +412,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 			});
 
-		type === 1 && 
-			setAssignmentTypeId(item?.assignmentTypeId ? item?.assignmentTypeId : null);
+		type === 1 && setAssignmentTypeId(item?.assignmentTypeId ? item?.assignmentTypeId : null);
 
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
