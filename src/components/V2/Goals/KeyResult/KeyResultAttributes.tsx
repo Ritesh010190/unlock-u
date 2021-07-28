@@ -47,6 +47,7 @@ import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import TeamsKr from '../../../V2/Goals/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import { TeamsKrK } from '../TeamsKrK';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -919,7 +920,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
-			orgEmpData.forEach((childData: any) => {
+			orgEmpData?.forEach((childData: any) => {
 				let childKey = orgData.organisationId + '_' + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
 				let parentExists = false;
@@ -1475,7 +1476,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Box>
 
-									<TeamsKr
+									<TeamsKrK
 										{...props}
 										selectedValues={selectedValues}
 										setSelectedValues={setSelectedValues}
@@ -1483,6 +1484,32 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										searchNode={searchNode}
 										setTreeNodesData={setTreeNodesData}
 										open={showTeamsOkr}
+										setOpen={setShowTeamsOkr}
+										teamsLoading={teamsLoading}
+										setDataUpdated={setDataUpdated}
+										setIsSaveDisabled={setIsSaveDisabled}
+										totalCount={totalCount}
+										t={t}
+										selectedContributorDetails={selectedContributorDetails}
+										keyAttribute={keyAttribute}
+										okrMasterData={okrMasterData}
+										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
+										getCurrencyIcon={getCurrencyIcon}
+										selectedMetricDetail={selectedMetricDetail}
+										keyData={keyData}
+										completeOrgData={completeOrgData}
+										disabledNodes={disabledNodes}
+										deleteContributor={deleteContributorFromKR}
+										contributorDetails={contributorDetails}
+									></TeamsKrK>
+									<TeamsKr
+										{...props}
+										selectedValues={selectedValues}
+										setSelectedValues={setSelectedValues}
+										treeNodesData={treeNodesData}
+										searchNode={searchNode}
+										setTreeNodesData={setTreeNodesData}
+										open={false}
 										setOpen={setShowTeamsOkr}
 										teamsLoading={teamsLoading}
 										setDataUpdated={setDataUpdated}
