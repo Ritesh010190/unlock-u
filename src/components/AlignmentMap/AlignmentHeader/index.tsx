@@ -231,10 +231,15 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		const keyData = type === 2 ? kr : okr;
 		const id = type === 1 || type === 5 ? okr.objectiveId : keyData.krId;
 		let goalType = type === 1 || type === 5 ? 1 : 2;
-
 		let message = t('deleteConfirmationForAlignment', {
 			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
 		});
+
+		if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
+			message = t('deleteConfirmationWithKr');
+		} else if (okr && okr.contributorCount && okr.contributorCount > 0) {
+			message = t('deleteConfirmationWithOkr');
+		}
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.okrViewKeyResults ? okr.okrViewKeyResults?.length : 0;
