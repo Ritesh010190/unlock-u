@@ -248,8 +248,19 @@ export const TeamsKrK: React.FC<any> = (props) => {
 		setIsParentOpen(!isParentOpen);
 	};
 
-	const parentSelected = () => {
+	const parentSelected = (item: any, e: any) => {
+		item.hasForm = !item.hasForm;
 		setIsParentChecked(!isParentChecked);
+		console.log(item, e.target.checked);
+		let selectedIds: any[] = [];
+		if (isParentChecked === true) {
+			item.children.forEach((child: any) => {});
+		}
+		setSelectedTeamIds(selectedIds);
+	};
+
+	const childSelected = (item: any, e: any) => {
+		console.log(e);
 	};
 
 	return (
@@ -288,8 +299,8 @@ export const TeamsKrK: React.FC<any> = (props) => {
 																<Checkbox
 																	edge='end'
 																	size='medium'
-																	onClick={() => {
-																		parentSelected();
+																	onChange={(e) => {
+																		parentSelected(item, e);
 																	}}
 																/>
 															</ListItemIcon>
@@ -319,7 +330,14 @@ export const TeamsKrK: React.FC<any> = (props) => {
 																<List component='div' disablePadding>
 																	<ListItem>
 																		<ListItemIcon>
-																			<Checkbox edge='end' checked={isParentChecked && isParentChecked} />
+																			<Checkbox
+																				edge='end'
+																				size='medium'
+																				checked={isParentChecked && isParentChecked}
+																				onChange={(e) => {
+																					childSelected(item, e);
+																				}}
+																			/>
 																		</ListItemIcon>
 																		<ListItemText>
 																			<UserInfo userInfo={child} chartProps={props} />
