@@ -80,7 +80,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		imagePath: '',
 		krStatusId: 1,
 		krStatusName: 'Pending',
-		assignmentTypeId: 1,
+		assignmentTypeId: 0,
 		keyResult: '',
 		score: 0,
 		startDate: '',
@@ -1170,7 +1170,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { startDate, dueDate, keyDescription, score, startValue, targetValue } =
+            const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
 				objectiveKRDetails && objectiveKRDetails.krDetails
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
@@ -1220,7 +1220,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						goalTypeId: okrDetails?.goalTypeId,
 						krStatusId: Enums.ONE,
 						krStatusName: 'Pending',
-						// assignmentTypeId: assignmentTypeId || Enums.TWO,
+						assignmentTypeId: assignmentTypeId || Enums.TWO,
 						keyResult: keyDescription || '',
 						score: score || Enums.ZERO,
 						startDate: startDate || '',

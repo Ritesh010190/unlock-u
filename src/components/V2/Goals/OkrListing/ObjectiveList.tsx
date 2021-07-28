@@ -536,7 +536,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!isLocked &&
 															!showArchiveList &&
 															!okr.isPrivate &&
-															kr.krStatusId === Enums.KR_STATUS_ACCEPTED
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED 
+															// && kr.owner === userDetail.employeeId
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
