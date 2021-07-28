@@ -244,17 +244,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	/**
 	 * Check if teams Objective
 	 * @param objective Object //Can be OKR or KR
-	 * @returns 
+	 * @returns
 	 */
-	const checkIfTeam = (objective:any) => {
-		if(objective.teamId > 0){
-			if(objective.owner === userDetail.employeeId){
-				return true
+	const checkIfTeam = (objective: any) => {
+		if (objective.teamId > 0) {
+			if (objective.owner === userDetail.employeeId) {
+				return true;
 			}
 			return false;
 		}
 		return true;
-	}
+	};
 
 	return (
 		<Fragment>
@@ -551,8 +551,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!isLocked &&
 															!showArchiveList &&
 															!okr.isPrivate &&
-															kr.krStatusId === Enums.KR_STATUS_ACCEPTED 
-															&& checkIfTeam(kr)
+															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+															checkIfTeam(kr)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -650,19 +650,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList &&
-								!isLocked &&
-								!currentUser && 
-								checkIfTeam(okr) && (
-									<Fragment>
-										<OKRButton
-											className='add-key-btn'
-											handleClick={(e: any) => addNewKeyResult(e, okr)}
-											icon={<AddIconSvg />}
-											text={'Add Key Result'}
-										/>
-									</Fragment>
-								)}
+							{!showArchiveList && !isLocked && !currentUser && checkIfTeam(okr) && (
+								<Fragment>
+									<OKRButton
+										className='add-key-btn'
+										handleClick={(e: any) => addNewKeyResult(e, okr)}
+										icon={<AddIconSvg />}
+										text={'Add Key Result'}
+									/>
+								</Fragment>
+							)}
 						</Box>
 					</Collapse>
 					{okr.expand && (
