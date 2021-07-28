@@ -2,6 +2,7 @@ import * as actionTypes from './actionTypes';
 import {
 	getUsersListAPI,
 	addUsersAPI,
+	addAdUsersAPI,
 	editUsersAPI,
 	uploadUserAPI,
 	downloadUserSampleAPI,
@@ -89,6 +90,12 @@ export const getSearchUsersList = (data) => {
 export const addUsers = (data) => {
 	return () => {
 		return addUsersAPI(data);
+	};
+};
+
+export const addAdUsers = (data) => {
+	return () => {
+		return addAdUsersAPI(data);
 	};
 };
 

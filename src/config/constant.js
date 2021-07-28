@@ -70,3 +70,4 @@ export const labels = {
  * false -> to render V1 components
  */
 export const version2Flag = true;
+export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
