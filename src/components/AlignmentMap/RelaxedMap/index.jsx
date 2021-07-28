@@ -40,16 +40,59 @@ let alignmentData = [];
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		this.state = {
-			mapData: alignResult,
-			loggedInUser: userDetail,
-		};
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// this.state = {
+		// 	mapData: alignResult,
+		// 	loggedInUser: userDetail,
+		// };
 		template = this.diagramTemplate;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
+	}
+
+	shouldComponentUpdate(nextProps, nextState) {
+		console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+		if (
+			diagramInstance &&
+			diagramInstance.nodes &&
+			nextProps.alignmentMapAction.value &&
+			nextProps.alignmentMapAction.value.length
+		) {
+			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			// console.log('nodeds', nodes);
+			nodes.forEach((node) => {
+				nextProps.alignmentMapAction.value.forEach((item) => {
+					if (item.objectiveId === node.data.objectiveId) {
+						node.data.name = 'test 33.34';
+						node.data.score = 33.34;
+						node.data.okrViewKeyResults[0].krName = 'satish';
+					}
+				});
+			});
+			// diagramInstance.refresh();
+			// diagramInstance.clear();
+			diagramInstance.dataBind();
+			diagramInstance.doLayout();
+			// onAfterDiagramCreated();
+
+			/* diagramInstance.nodes.forEach((node) => {
+				console.log('node', node.data);
+				nextProps.alignmentMapAction.value.forEach((item) => {
+					if (node.data && node.data.objectiveId && item.objectiveId === node.data.objectiveId) {
+						node.data.score = 33.34;
+						node.properties.data.name = '--- test ---';
+					}
+				});
+			});
+			diagramInstance.dataBind(); */
+		}
+		// return true;
+		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+			return true;
+		}
+		return false;
 	}
 
 	onItemClick(args) {

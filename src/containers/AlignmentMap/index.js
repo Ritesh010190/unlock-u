@@ -11,6 +11,7 @@ import {
 	addAlignmentFilter,
 	addOrganisationFilter,
 	addTeamOkrFilter,
+	setAlignmentMapAction,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -92,6 +93,8 @@ const mapStateToProps = (state) => {
 		teamOkrFilterData: state.alignReducer.teamOkrFilterData,
 
 		peopleAlignmentMap: false,
+
+		alignmentMapAction: state.alignReducer.alignmentMapAction,
 	};
 };
 
@@ -156,6 +159,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLinkOwnerData,
 			getLinkObjectiveData,
 			changeOwnerData,
+			setAlignmentMapAction,
 		},
 		dispatch
 	);

@@ -340,18 +340,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.krScore || okr.score || 0}%</Typography>
+						{/* <Typography>{okr.krScore || okr.score || 0}%</Typography> */}
+						<Typography>{progressValue || 0}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
-								value={okr.currentValue || okr.krCurrentValue}
+								// value={okr.currentValue || okr.krCurrentValue}
+								value={progressValue}
 								min={0}
 								max={100}
 								valueLabelDisplay='off'
 								marks={false}
 								step={10}
 								onChangeCommitted={handleSliderChange}
+								onChange={(e, val) => setProgressValue(val)}
 							/>
 						</Box>
 

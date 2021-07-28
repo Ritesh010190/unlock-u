@@ -105,17 +105,30 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	};
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
-		setShowEditLoader({ status: 'pending', id: goalKeyId });
+		// setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			props.getAlignmentData();
-			getPeopleData();
-			fetchTeamsAlignmentMap();
-			fetchDirectsReportsMap();
-		} else {
-			setShowEditLoader({ status: '', id: 0 });
+			const alignmentMapAction = {
+				actionType: 'UPDATE_PROGRESS',
+				value: [
+					{
+						objectiveId: 9057,
+						krId: 9867,
+						score: Math.random(),
+					},
+				],
+			};
+			props.setAlignmentMapAction(alignmentMapAction);
+
+			// props.getAlignmentData();
+			// getPeopleData();
+			// fetchTeamsAlignmentMap();
+			// fetchDirectsReportsMap();
 		}
+		// else {
+		// 	setShowEditLoader({ status: '', id: 0 });
+		// }
 	};
 
 	useEffect(() => {
