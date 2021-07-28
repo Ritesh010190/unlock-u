@@ -155,7 +155,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 				});
-				
+				//Do not set assignment in case of team objective
 			} else {
 				setKRContributorDetail({
 					...contributorDefaultData,
