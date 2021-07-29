@@ -403,7 +403,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</div>
 									{treeNodesData != null && treeNodesData.length > 0 ? (
 										<Box>
-											<div className='k-widget k-treeview gajjues contributor-details-list teams-list'>
+											<div className='k-widget k-treeview contributor-details-list teams-list'>
 												{treeNodesData.map((item: any) => (
 													<Box>
 														<ListItem>
