@@ -545,17 +545,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
-	let index = parseInt(kr.id) % 4;
 	return (
 		<div className='teams-listing'>
 			<div className='MuiListItemAvatar-root'>
 				{kr && kr.imagePath ? (
-					<div className='MuiAvatar-root MuiAvatar-circle avatar-default'>
-						<img alt={`${kr.fullName}`} src={kr.imagePath} className='MuiAvatar-img' />
-					</div>
+					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
-					<div
-						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault`}
+					<Avatar
 						style={{
 							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
 							color: getRandomColor(kr.colorCode),
@@ -566,30 +562,26 @@ export const UserInfo = (props: any) => {
 							lastName: '',
 							fullName: kr.fullName,
 						})}
-					</div>
+					</Avatar>
 				)}
 			</div>
 			<div className='contributor-info'>
-				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline`}>
-					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
-						{kr.fullName}
-					</span>
-					{kr.isParent ? (
-						<p
-							className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
-								color: getRandomColor(kr.colorCode),
-							}}
-						>
-							{kr.secondaryText}
-						</p>
-					) : (
-						''
+				<ListItemText
+					className={`contributor-name`}
+				>
+					<Typography variant='body1'>{kr.fullName}</Typography>
+					{kr.isParent &&  (<Typography variant='body2'
+						style={{
+							backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+							color: getRandomColor(kr.parentTeamColorCode),
+						}}
+					>
+						{kr.secondaryText}
+					</Typography>
 					)}
-				</div>
+				</ListItemText>
 				{kr.isParent ? (
-					<p className='MuiTypography-root MuiTypography-body2'>
+					<Typography variant='body2'>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -601,11 +593,11 @@ export const UserInfo = (props: any) => {
 						) : (
 							''
 						)}
-					</p>
+					</Typography>
 				) : (
-					<p className='MuiTypography-root MuiTypography-body2'>
+					<Typography variant='body2'>
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</p>
+					</Typography>
 				)}
 			</div>
 		</div>

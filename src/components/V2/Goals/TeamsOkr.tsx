@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { Avatar, Box, Typography, Chip, Menu, Tooltip } from '@material-ui/core';
+import { Avatar, Box, Typography, Chip, Menu, Tooltip, ListItemText } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
@@ -91,8 +91,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									<Box>
 										<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
 											{treeNodesData.map((item: any) => (
-												<Box
-													onClick={() => {
+												<Box className="user-info" onClick={() => {
 														nodeClicked(item);
 													}}
 												>
@@ -277,14 +276,11 @@ export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
 		<div className='teams-listing'>
-			<div className='MuiListItemAvatar-root'>
+			<div>
 				{kr && kr.imagePath ? (
-					<div className='MuiAvatar-root MuiAvatar-circle avatar-default'>
-						<img alt={`${kr.fullname}`} src={kr.imagePath} className='MuiAvatar-img' />
-					</div>
+					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
-					<div
-						className={`MuiAvatar-root MuiAvatar-circle avatar-default MuiAvatar-colorDefault`}
+					<Avatar
 						style={{
 							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
 							color: getRandomColor(kr.colorCode),
@@ -295,53 +291,36 @@ export const UserInfo = (props: any) => {
 							lastName: '',
 							fullName: kr.fullname,
 						})}
-					</div>
+					</Avatar>
 				)}
 			</div>
 			<div className='contributor-info'>
-				<div className={`MuiListItemText-root contributor-name MuiListItemText-multiline`}>
-					<span className='MuiTypography-root MuiListItemText-primary MuiTypography-body1 MuiTypography-displayBlock'>
-						{kr.fullname}
-					</span>
-					{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
-						<p
-							className='MuiTypography-root MuiListItemText-secondary MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-displayBlock'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-								color: getRandomColor(kr.parentTeamColorCode),
-							}}
-						>
-							{kr.secondaryText}
-						</p>
-					) : (
-						''
-					)}
-				</div>
-				{props.chartProps.chartType === 'okr' || (props.chartProps.chartType === 'kr' && kr.isParent) ? (
-					<p className='MuiTypography-root MuiTypography-body2'>
-						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
-						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
-							<span className='secondary-text-span'> | </span>
-						) : (
-							''
-						)}
-						{kr.membersCount != undefined ? (
-							<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
-						) : (
-							''
-						)}
-					</p>
-				) : (
-					<p
-						className='MuiTypography-root MuiTypography-body2'
+				<ListItemText
+					className={`contributor-name`}
+				>
+					<Typography variant='body1'>{kr.fullname}</Typography>
+					<Typography variant='body2'
 						style={{
 							backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 							color: getRandomColor(kr.parentTeamColorCode),
 						}}
 					>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</p>
-				)}
+						{kr.secondaryText}
+					</Typography>
+				</ListItemText>
+				<Typography variant='body2'>
+					{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
+					{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
+						<span className='secondary-text-span'> | </span>
+					) : (
+						''
+					)}
+					{kr.membersCount != undefined ? (
+						<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
+					) : (
+						''
+					)}
+				</Typography>
 			</div>
 		</div>
 	);
