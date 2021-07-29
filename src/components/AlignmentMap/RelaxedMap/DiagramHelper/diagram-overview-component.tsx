@@ -1,4 +1,4 @@
-import { identityMatrix, Rect, scaleMatrix, transformPointByMatrix, translateMatrix } from '@syncfusion/ej2-react-diagrams';
+import { DiagramComponent, identityMatrix, Rect, scaleMatrix, transformPointByMatrix, translateMatrix } from '@syncfusion/ej2-react-diagrams';
 import * as React from 'react';
 import { SampleBase } from "../sample-base";
 
@@ -21,15 +21,57 @@ export default class DiagramOverview extends SampleBase {
     }
     componentDidMount() {
         this.updateOverview();
+        document.addEventListener('mousemove', this.onMouseMove.bind(this));
+        document.addEventListener('mouseup', this.onMouseUp.bind(this));
     }
-    componentDidUpdate(props: any, state: any) {
-        if (this.state.dragging && !state.dragging) {
-            document.addEventListener('mousemove', this.onMouseMove.bind(this))
-            document.addEventListener('mouseup', this.onMouseUp.bind(this))
-        } else if (!this.state.dragging && state.dragging) {
-            document.removeEventListener('mousemove', this.onMouseMove.bind(this))
-            document.removeEventListener('mouseup', this.onMouseUp.bind(this))
+
+    componentWillUnmount() {
+        document.removeEventListener('mousemove', this.onMouseMove.bind(this));
+        document.removeEventListener('mouseup', this.onMouseUp.bind(this));
+    }
+    getTransformObj() {
+        let dIns = this.getDiagramInstance(this.props.diagramId);
+        let parentBounds = this.ref_parent.current.getBoundingClientRect();
+        let s: any = dIns.scroller;
+        let scx = (s.transform.scale / s.diagramWidth) * (parentBounds.width - 2);
+        let scy = (s.transform.scale / s.diagramHeight) * (parentBounds.height - 2);
+        let tx = ((s.transform.tx * s.transform.scale) / s.diagramWidth) * parentBounds.width;
+        let ty = ((s.transform.ty * s.transform.scale) / s.diagramHeight) * parentBounds.height;
+
+        return { tx: tx, ty: ty, scaleX: scx, scaleY: scy };
+    }
+    getClonedElemntHtml(id: string) {
+        let element: any = document.getElementById(id);
+        let clonedElement = element.cloneNode(true);
+
+        let childs: any[] = clonedElement.getElementsByTagName("*");
+        if (childs && childs.length > 0) {
+            for (let i = 0; i < childs.length; i++) {
+                childs[i].style.pointerEvents = 'none';
+                if (childs[i].id)
+                    childs[i].id += '_cloned';
+            }
         }
+        clonedElement.style.pointerEvents = 'none';
+        clonedElement.id += "_cloned";
+        return clonedElement;
+    }
+    cloneDiagramHtml() {
+        let container: any = document.getElementById('diagramHtmlContainer');
+        container.innerHTML = '';
+        let trans = this.getTransformObj();
+
+        let svgElement = this.getClonedElemntHtml(this.props.diagramId + '_diagramLayer_div');
+        let svgTransStyle = 'translate(' + trans.tx + ',' + trans.ty + '), scale(' + trans.scaleX + ',' + trans.scaleY + ')';
+        container.innerHTML += svgElement.outerHTML;
+        let g: any = document.getElementById(this.props.diagramId + '_diagramLayer_cloned');
+        if (g)
+            g.setAttribute('transform', svgTransStyle);
+
+        let htmlElement = this.getClonedElemntHtml(this.props.diagramId + '_htmlLayer_div');
+        let transStyle = 'translate(' + trans.tx + 'px' + ',' + trans.ty + 'px' + ') scale(' + trans.scaleX + ',' + trans.scaleY + ')';
+        htmlElement.style.transform = transStyle;
+        container.innerHTML += htmlElement.outerHTML;
     }
     updateOverview() {
         let parentBounds = this.ref_parent.current.getBoundingClientRect();
@@ -54,6 +96,7 @@ export default class DiagramOverview extends SampleBase {
 
             this.setState({ pos: { x: x, y: y }, width: w, height: h });
         }
+        this.cloneDiagramHtml();
     }
     onMouseDown(e: any) {
         if (e.button !== 0) return;
@@ -122,6 +165,16 @@ export default class DiagramOverview extends SampleBase {
     render() {
         return (
             <div ref={this.ref_parent} className='overview-parent'>
+                <div id='diagramHtmlContainer' style={{
+                    width: '100%', height: '100%', background: '#fffff',
+                    pointerEvents: 'none'
+                }}></div>
+                <div style={{
+                    width: '100%', height: '100%', background: 'transparent',
+                    position: 'relative',
+                    display: 'inline-block',
+                    top: 'calc(-100%)'
+                }}></div>
                 <div onMouseDown={this.onMouseDown.bind(this)}
                     style={{
                         position: 'absolute',
@@ -133,6 +186,7 @@ export default class DiagramOverview extends SampleBase {
                     ref={this.ref_draggbleDiv}
                     draggable='true' className='overview-dragger'>
                 </div>
-            </div>);
+                <div></div>
+            </div >);
     }
 }

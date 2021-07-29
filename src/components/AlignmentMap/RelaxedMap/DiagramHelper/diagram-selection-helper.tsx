@@ -213,6 +213,9 @@ export class DiagramSelectionHelper {
 				while (ins.laterVisibleObj.length > 0) {
 					ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
 				}
+				setTimeout(() => {
+					ins.diagramOkrHelper.updateOverview();
+				}, 20);
 			}, 20);
 		}
 	}
