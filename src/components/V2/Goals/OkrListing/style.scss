@@ -1895,6 +1895,16 @@
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	&.teams-list {
 		max-height: 486px;
+		&.teamsDropdown{
+			padding:1em 0;
+			.teamsRow{
+				padding: 0 24px;
+				cursor: pointer;
+				&:hover{
+					background: #e5f0ff;
+				}
+			}
+		}
 	}
 	ul.k-treeview-lines.k-group {
 		margin: 0;
