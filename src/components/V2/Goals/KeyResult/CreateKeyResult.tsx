@@ -52,7 +52,7 @@ interface CreateKeyResultProps {
 	autoSaveData?: any;
 	isAutoSaving?: any;
 	okrMasterData?: any;
-	placeHolderTxt?:any;
+	placeHolderTxt?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -71,7 +71,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		goalFormError,
 		setShowKr,
 		isAutoSaving,
-		placeHolderTxt
+		placeHolderTxt,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();

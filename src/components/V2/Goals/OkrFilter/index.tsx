@@ -11,6 +11,8 @@ import {
 	FormControlLabel,
 	Button,
 	Link,
+	Switch,
+	Box,
 } from '@material-ui/core';
 import { CancelIcon } from '../../../../config/svg/Action';
 import { FilterIcon } from '../../../../config/svg/CommonSvg';
@@ -20,6 +22,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const anchorRef = useRef(null);
+	const [viewName, setviewName] = useState('okrView');
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -79,12 +82,8 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 				</List>
 			</div>
 			<Popper
-				className='okr-filter'
+				className='okr-filter alignmentmap-filter-list'
 				open={openFilter}
-				// anchorOrigin={{
-				// 	vertical: 'bottom',
-				// 	horizontal: 'left',
-				// }}
 				anchorEl={anchorEl}
 				transition
 				placement='bottom-start'
@@ -98,18 +97,18 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 										<div className='okr-type-filter'>
 											<Typography variant='body2'>{t('byTypeLabel')}:</Typography>
 											<List>
-												{props.filterCondition.type.map((item: any) => (
-													<ListItem key={`typeChk${item.objectiveId}`}>
+												{props.okrMasterData.okrTypes.map((item: any) => (
+													<ListItem key={`typeChk${item.id}`}>
 														<FormControlLabel
 															control={
 																<Checkbox
-																	id={`type${item.objectiveId}`}
+																	id={`type${item.id}`}
 																	checked={item.checked ? true : false}
 																	color='primary'
 																	onClick={(e) => props.filterList(e, 'type', item)}
 																/>
 															}
-															label={item.objectiveName}
+															label={item.statusName}
 														/>
 													</ListItem>
 												))}
@@ -132,9 +131,28 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 														}
 														label={item.statusName}
 													/>
+													<Typography
+														className='color-circle'
+														style={{ backgroundColor: `#${item.color}` }}
+													></Typography>
 												</ListItem>
 											))}
 										</List>
+										{/* {Show this option only for okr view} */}
+										{viewName && viewName === 'okrView' && (
+											<Box className='private-public-filter'>
+												<List>
+													<ListItem>
+														<Typography variant='body2'>View Private OKRs</Typography>
+														<Switch
+															name='checkedB'
+															checked={true}
+															onChange={(e) => props.filterList(e, 'score', {})}
+														/>
+													</ListItem>
+												</List>
+											</Box>
+										)}
 									</div>
 								</Fragment>
 							</Paper>

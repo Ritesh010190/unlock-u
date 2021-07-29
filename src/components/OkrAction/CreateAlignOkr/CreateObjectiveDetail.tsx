@@ -54,44 +54,44 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	 * This method adds placeholder based on its index
 	 * @param key Number
 	 */
-	const getPlaceHolderText = (key:Number) => {
+	const getPlaceHolderText = (key: Number) => {
 		//Checking if first time user
-		if(listOkrResult?.isFirstTimeUser){
-			switch(key){
-				case 0: 
+		if (listOkrResult?.isFirstTimeUser) {
+			switch (key) {
+				case 0:
 					return t('letsAddFirstKR');
 				case 1:
 					return t('letsAddAnotherKR');
-				case 2:	
+				case 2:
 					return t('wantAddAnother');
-				case 3:	
+				case 3:
 					return t('addFourthKey');
-				case 4:	
+				case 4:
 					return t('addFifthKey');
-				case 5:	
+				case 5:
 					return t('specialObjectiveKey');
 				default:
-					return t('specialObjectiveKey')
+					return t('specialObjectiveKey');
 			}
-		}else{
-			switch(key){
-				case 0: 
+		} else {
+			switch (key) {
+				case 0:
 					return t('addKeyRes');
 				case 1:
 					return t('AddAnotherKeyRes');
-				case 2:	
+				case 2:
 					return t('wantAddAnother');
-				case 3:	
+				case 3:
 					return t('addFourthKey');
-				case 4:	
+				case 4:
 					return t('addFifthKey');
-				case 5:	
+				case 5:
 					return t('specialObjectiveKey');
 				default:
-					return t('specialObjectiveKey')
+					return t('specialObjectiveKey');
 			}
 		}
-	}
+	};
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -197,7 +197,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
-					objectiveDetail.myGoalsDetails.map((item: Number, index:Number) => (
+					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
 						<CreateKeyResult
 							placeHolderTxt={getPlaceHolderText(index)}
 							currentCycleEndDate={currentCycleEndDate}
