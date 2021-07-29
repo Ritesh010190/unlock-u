@@ -1486,7 +1486,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										deleteContributor={deleteContributorFromKR}
 										contributorDetails={contributorDetails}
 									></TeamsKr>
-									
+
 									{addContributorOpen ? (
 										<SearchUserPopover
 											{...props}

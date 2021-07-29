@@ -63,7 +63,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
 	const [isParentOpen, setIsParentOpen] = useState<boolean>(true);
-	
+
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
 	}, [selectedValues]);
@@ -93,7 +93,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData[0].children.forEach((child: any) => {
-				if(modalProps.data.selectedT.indexOf(child.id.toString()) !== -1) {
+				if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1) {
 					selectedTeamsData.push(child);
 				}
 			});
@@ -108,7 +108,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	};
 
 	const onSaveContributorDetailClick = (event: any, krContributorDetail: any) => {
-		let missingContributor : any[] = [];
+		let missingContributor: any[] = [];
 		let selectedT: any[] = [];
 		if (selectedValues.length > 0) {
 			selectedValues.forEach((selectedVal: any) => {
@@ -142,14 +142,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData[0].children.forEach((child: any) => {
-				if(selectedT.indexOf(child.id.toString()) !== -1) {
+				if (selectedT.indexOf(child.id.toString()) !== -1) {
 					selectedTeamsData.push(child);
 				}
 			});
 			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData);
 			setNextClicked(false);
 		}
-	}
+	};
 
 	const handleCancel = () => {
 		setNextClicked(false);
@@ -165,11 +165,15 @@ export const TeamsKr: React.FC<any> = (props) => {
 	};
 
 	const delayedQuery = useCallback(
-		_.debounce((searchString, fullTreeData, tNodeData, selectedTeams) => _handleSearch(searchString, fullTreeData, tNodeData, selectedTeams), 500),
+		_.debounce(
+			(searchString, fullTreeData, tNodeData, selectedTeams) =>
+				_handleSearch(searchString, fullTreeData, tNodeData, selectedTeams),
+			500
+		),
 		[]
 	);
-	
-	const _handleSearch = (searchString: any, fullTreeData: any[], tNodeData : any[], selectedTeams: any[]) => {
+
+	const _handleSearch = (searchString: any, fullTreeData: any[], tNodeData: any[], selectedTeams: any[]) => {
 		let filteredData = [];
 		let objData: any[] = Object.assign([], fullTreeData);
 		let treeData1 = [];
@@ -279,14 +283,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setIsParentChecked(completeOrgData[0].children.length === selectedIds.length);
 	};
 
-	
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
-		if (
-			selectedMetricDetail.selectedMetric.metricId &&
-			selectedMetricDetail.selectedMetric.metricId === 2
-		) {
+		if (selectedMetricDetail.selectedMetric.metricId && selectedMetricDetail.selectedMetric.metricId === 2) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
 				return parseFloat(!Boolean(value) ? 0 : value);
@@ -338,11 +338,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			}
 		} else {
 			treeData[field] = checkNumber(value, treeData[field]);
-			if (
-				treeData['targetValue'] &&
-				treeData['startValue'] &&
-				treeData['targetValue'] == treeData['startValue']
-			) {
+			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] == treeData['startValue']) {
 				if (treeData['invalid']) {
 					treeData['invalid']['targetValue'] = 'Current and Target value is same';
 				} else {
@@ -358,7 +354,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			}
 		}
 		return treeData;
-	}
+	};
 	const valueChanged = (field: any, fieldType: any, value: any, treeData: any) => {
 		if (fieldType === 'date') {
 			value = formatDate(value);
@@ -366,22 +362,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 		treeData = getValidField(field, fieldType, value, treeData);
 	};
 	const resetForm = (nodeData: any) => {
-		nodeData['dueDate'] = keyAttribute.dueDate
-			? keyAttribute.dueDate
-			: keyData.dueDate;
-		nodeData['startDate'] = keyAttribute.startDate
-			? keyAttribute.startDate
-			: keyData.startDate;
-		nodeData['startValue'] = keyAttribute.startValue
-			? keyAttribute.startValue
-			: keyData.startValue;
-		nodeData['targetValue'] = keyAttribute.targetValue
-			? keyAttribute.targetValue
-			: keyData.targetValue;
+		nodeData['dueDate'] = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate;
+		nodeData['startDate'] = keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate;
+		nodeData['startValue'] = keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue;
+		nodeData['targetValue'] = keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue;
 		delete nodeData['invalid'];
-		let treeData = Object.assign([], treeNodesData)
+		let treeData = Object.assign([], treeNodesData);
 		treeData[0].children.forEach((element: any) => {
-			if(element.id === nodeData.id) {
+			if (element.id === nodeData.id) {
 				element = nodeData;
 			}
 		});
@@ -437,7 +425,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																<UserInfo userInfo={item} chartProps={props} />
 															</ListItemText>
 														</ListItem>
-														{(isParentChecked) && (
+														{isParentChecked && (
 															<div className='child'>
 																{' '}
 																<PageFormSection
@@ -469,7 +457,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																		</ListItemText>
 																	</ListItem>
 																</List>
-																{(selectedTeamIds.indexOf(child.id) !== -1 && !isParentChecked) && (
+																{selectedTeamIds.indexOf(child.id) !== -1 && !isParentChecked && (
 																	<div className='child'>
 																		{' '}
 																		<PageFormSection
