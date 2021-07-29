@@ -352,12 +352,13 @@ export const Goals: React.FC<any> = (props) => {
 				});
 				setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 			} else if (type === 'type') {
-				const updatedFilterCond = filterCondition.type.map((item: any) => {
-					if (item.objectiveId === obj.objectiveId) {
+				const updatedFilterCond = okrMasterData.okrTypes.map((item: any) => {
+					if (item.id === obj.id) {
 						item.checked = true;
 					}
 					return item;
 				});
+
 				setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 			}
 
@@ -400,16 +401,23 @@ export const Goals: React.FC<any> = (props) => {
 					return false;
 				}
 			}
-			const privateArray = filterCondition.type;
+			const privateArray = okrMasterData.okrTypes;
 			const checkedType = privateArray?.filter((it: any) => it.checked);
 			if (checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
-					if (privateItem.objectiveId === 1) {
-						return item.isPrivate === false;
-					} else if (privateItem.objectiveId === 2) {
-						return item.isPrivate === true;
+					if (privateItem.statusName === 'Assigned') {
+						return item.isAssigned;
 					}
-					return false;
+					if (privateItem.statusName === 'Aligned') {
+						return item.isAssigned;
+					}
+
+					// if (privateItem.objectiveId === 1) {
+					// 	return item.isPrivate === false;
+					// } else if (privateItem.objectiveId === 2) {
+					// 	return item.isPrivate === true;
+					// }
+					// return false;
 				});
 				if (typeof privateObject === 'undefined') {
 					return false;
