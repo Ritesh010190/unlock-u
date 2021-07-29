@@ -186,6 +186,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 									setOpen={setOpen}
 									anchorEl={anchorEl}
 									setAnchorEl={setAnchorEl}
+									okrListKey={data?.data.peopleViewObjectives}
 								/>
 							</Box>
 						</Box>
