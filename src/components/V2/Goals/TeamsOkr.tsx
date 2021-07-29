@@ -91,7 +91,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									<Box>
 										<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
 											{treeNodesData.map((item: any) => (
-												<Box className="user-info" onClick={() => {
+												<Box
+													className='user-info'
+													onClick={() => {
 														nodeClicked(item);
 													}}
 												>
@@ -295,11 +297,10 @@ export const UserInfo = (props: any) => {
 				)}
 			</div>
 			<div className='contributor-info'>
-				<ListItemText
-					className={`contributor-name`}
-				>
+				<ListItemText className={`contributor-name`}>
 					<Typography variant='body1'>{kr.fullname}</Typography>
-					<Typography variant='body2'
+					<Typography
+						variant='body2'
 						style={{
 							backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 							color: getRandomColor(kr.parentTeamColorCode),
@@ -315,11 +316,7 @@ export const UserInfo = (props: any) => {
 					) : (
 						''
 					)}
-					{kr.membersCount != undefined ? (
-						<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
-					) : (
-						''
-					)}
+					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Member(s)</span> : ''}
 				</Typography>
 			</div>
 		</div>

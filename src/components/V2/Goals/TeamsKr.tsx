@@ -566,18 +566,18 @@ export const UserInfo = (props: any) => {
 				)}
 			</div>
 			<div className='contributor-info'>
-				<ListItemText
-					className={`contributor-name`}
-				>
+				<ListItemText className={`contributor-name`}>
 					<Typography variant='body1'>{kr.fullName}</Typography>
-					{kr.isParent &&  (<Typography variant='body2'
-						style={{
-							backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-							color: getRandomColor(kr.parentTeamColorCode),
-						}}
-					>
-						{kr.secondaryText}
-					</Typography>
+					{kr.isParent && (
+						<Typography
+							variant='body2'
+							style={{
+								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+								color: getRandomColor(kr.parentTeamColorCode),
+							}}
+						>
+							{kr.secondaryText}
+						</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
