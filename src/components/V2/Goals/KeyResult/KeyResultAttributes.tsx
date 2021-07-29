@@ -45,9 +45,8 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import TeamsKr from '../../../V2/Goals/TeamsKr';
+import { TeamsKr } from '../../../V2/Goals/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
-import { TeamsKrK } from '../TeamsKrK';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -850,29 +849,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 		contributor.forEach((contributor: any) => {
 			if (contributor.isTeamSelected === true) {
-				//selVal.push(contributor.teamId);
 				selValParent.push(contributor.teamId);
-				//nodesData[contributor.teamId] = contributor;
 			} else {
 				selVal.push(contributor.teamId + '_' + contributor.employeeId);
 				selValChild.push(contributor.teamId + '_' + contributor.employeeId);
 				nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
-				/*if (parentCounter[contributor.teamId]) {
-					parentCounter[contributor.teamId]++;
-				} else {
-					nodesData[contributor.teamId] = contributor;
-					parentCounter[contributor.teamId] = 1;
-				}*/
 			}
 		});
-		/*if (selValParent.length > 0) {
-			data = data.filter((item: any) => item.organisationId == selValParent[0]);
-			setTeamDetails(data);
-		} else if (selValChild.length > 0) {
-			let teamIdToFilter = selValChild[0].split('_')[0];
-			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
-			setTeamDetails(data);
-		}*/
 		let startDate = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
@@ -1477,7 +1460,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Box>
 
-									<TeamsKrK
+									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}
 										setSelectedValues={setSelectedValues}
@@ -1502,34 +1485,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										disabledNodes={disabledNodes}
 										deleteContributor={deleteContributorFromKR}
 										contributorDetails={contributorDetails}
-									></TeamsKrK>
-									<TeamsKr
-										{...props}
-										selectedValues={selectedValues}
-										setSelectedValues={setSelectedValues}
-										treeNodesData={treeNodesData}
-										searchNode={searchNode}
-										setTreeNodesData={setTreeNodesData}
-										open={false}
-										setOpen={setShowTeamsOkr}
-										teamsLoading={teamsLoading}
-										setDataUpdated={setDataUpdated}
-										setIsSaveDisabled={setIsSaveDisabled}
-										totalCount={totalCount}
-										t={t}
-										selectedContributorDetails={selectedContributorDetails}
-										keyAttribute={keyAttribute}
-										okrMasterData={okrMasterData}
-										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
-										getCurrencyIcon={getCurrencyIcon}
-										selectedMetricDetail={selectedMetricDetail}
-										keyData={keyData}
-										completeOrgData={completeOrgData}
-										disabledNodes={disabledNodes}
-										deleteContributor={deleteContributorFromKR}
-										contributorDetails={contributorDetails}
 									></TeamsKr>
-
+									
 									{addContributorOpen ? (
 										<SearchUserPopover
 											{...props}
