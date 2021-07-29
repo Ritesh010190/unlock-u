@@ -89,9 +89,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							<Box className='tree-view-popover contributor-details-popover'>
 								{treeNodesData != null && treeNodesData.length > 0 ? (
 									<Box>
-										<div className='k-widget k-treeview contributor-details-list teams-list' id='custom-scroll'>
+										<div className='k-widget k-treeview contributor-details-list teams-list teamsDropdown' id='custom-scroll'>
 											{treeNodesData.map((item: any) => (
 												<Box
+													className='teamsRow'
 													onClick={() => {
 														nodeClicked(item);
 													}}
