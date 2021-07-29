@@ -405,14 +405,13 @@ export const Goals: React.FC<any> = (props) => {
 			const checkedType = privateArray?.filter((it: any) => it.checked);
 			if (checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
-					if(privateItem.statusName === 'Assigned'){
+					if (privateItem.statusName === 'Assigned') {
 						return item.isAssigned;
 					}
-					if(privateItem.statusName === 'Aligned'){
+					if (privateItem.statusName === 'Aligned') {
 						return item.isAssigned;
 					}
 
-					
 					// if (privateItem.objectiveId === 1) {
 					// 	return item.isPrivate === false;
 					// } else if (privateItem.objectiveId === 2) {

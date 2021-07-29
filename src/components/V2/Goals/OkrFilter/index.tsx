@@ -144,11 +144,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 												<List>
 													<ListItem>
 														<Typography variant='body2'>View Private OKRs</Typography>
-														<Switch
-															name='checkedB'
-															checked={true}
-															onChange={(e) => props.filterList(e, 'score', {})}
-														/>
+														<Switch name='checkedB' checked={true} onChange={(e) => props.filterList(e, 'score', {})} />
 													</ListItem>
 												</List>
 											</Box>
