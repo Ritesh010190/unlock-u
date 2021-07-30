@@ -408,15 +408,23 @@ export const TeamsKr: React.FC<any> = (props) => {
 													<Box>
 														<ListItem>
 															<ListItemIcon>
-																{
-																	isParentOpen ?
-																		<span onClick={() => {
+																{isParentOpen ? (
+																	<span
+																		onClick={() => {
 																			parentOpen();
-																		}}><ExpandArrowIcon /></span> :
-																		<span onClick={() => {
+																		}}
+																	>
+																		<ExpandArrowIcon />
+																	</span>
+																) : (
+																	<span
+																		onClick={() => {
 																			parentOpen();
-																		}}><CrossIconSvg /></span>
-																}
+																		}}
+																	>
+																		<CrossIconSvg />
+																	</span>
+																)}
 																<Checkbox
 																	edge='end'
 																	size='medium'
