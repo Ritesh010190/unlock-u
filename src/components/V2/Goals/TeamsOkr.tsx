@@ -95,7 +95,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										>
 											{treeNodesData.map((item: any) => (
 												<Box
-													className='teamsRow'
+													className={`teamsRow ${(selectedTeams.length > 0  && selectedTeams[0].id ==item.id) ? 'e-active': ''} `}
 													onClick={() => {
 														nodeClicked(item);
 													}}
@@ -300,19 +300,10 @@ export const UserInfo = (props: any) => {
 				)}
 			</div>
 			<div className='contributor-info'>
-				<ListItemText className={`contributor-name`}>
-					<Typography variant='body1'>{kr.fullname}</Typography>
-					<Typography
-						variant='body2'
-						style={{
-							backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-							color: getRandomColor(kr.parentTeamColorCode),
-						}}
-					>
-						{kr.secondaryText}
-					</Typography>
-				</ListItemText>
-				<Typography variant='body2'>
+				<Typography variant='body1'>{kr.fullname}</Typography>
+				<Typography 
+					className='secondary-text-div'
+					variant='body2'>
 					{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
 					{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 						<span className='secondary-text-span'> | </span>
@@ -321,6 +312,16 @@ export const UserInfo = (props: any) => {
 					)}
 					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Member(s)</span> : ''}
 				</Typography>
+				{kr.secondaryText && (<Typography
+					className='team-text-span'
+					variant='body2'
+					style={{
+						backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+						color: getRandomColor(kr.parentTeamColorCode),
+					}}
+				>
+					{kr.secondaryText}
+				</Typography>)}
 			</div>
 		</div>
 	);

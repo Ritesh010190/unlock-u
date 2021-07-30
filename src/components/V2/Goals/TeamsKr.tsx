@@ -19,7 +19,7 @@ import {
 	InputAdornment,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
-import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
+import { EditTreeIcon, CrossIconSvg, ExpandArrowIcon } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
@@ -408,6 +408,15 @@ export const TeamsKr: React.FC<any> = (props) => {
 													<Box>
 														<ListItem>
 															<ListItemIcon>
+																{
+																	isParentOpen ?
+																		<span onClick={() => {
+																			parentOpen();
+																		}}><ExpandArrowIcon /></span> :
+																		<span onClick={() => {
+																			parentOpen();
+																		}}><CrossIconSvg /></span>
+																}
 																<Checkbox
 																	edge='end'
 																	size='medium'
