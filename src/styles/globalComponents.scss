@@ -689,6 +689,9 @@
 			}
 		}
 	}
+	.contribution-text {
+		cursor: pointer;
+	}
 }
 
 /* Search Owner CSS */
@@ -728,8 +731,8 @@
 			background-color: transparent;
 			box-shadow: none;
 			border-top: none;
-			position:static!important;
-			transform: unset!important;
+			position: static !important;
+			transform: unset !important;
 			border-radius: 0;
 			a {
 				.search-result {
@@ -842,6 +845,7 @@
 			border-bottom: 1px solid $color5;
 			padding: 10px;
 			margin-bottom: 0px;
+			cursor: default;
 			&:last-child {
 				margin-bottom: 0px;
 				border-bottom: 0px;
@@ -850,7 +854,7 @@
 				@include flex;
 				justify-content: space-between;
 				padding: 0 0.625em 0.625em;
-				cursor: pointer;
+				cursor: default;
 				.okr-popover-okr-left {
 					width: 78%;
 					@include flex;
@@ -865,6 +869,9 @@
 							white-space: normal;
 							font-size: $textSize3;
 							line-height: 1.42em;
+							&.cursor {
+								cursor: pointer;
+							}
 						}
 					}
 				}
@@ -897,7 +904,7 @@
 			@include flex;
 			justify-content: space-between;
 			padding: 3px 0.625em;
-			cursor: pointer;
+			cursor: default;
 			background: $backgroundColor9 !important;
 			border: 1px solid $backgroundColor12;
 			@include border-radius(6px);
@@ -917,6 +924,9 @@
 						// text-overflow: ellipsis;
 						font-weight: normal;
 						font-size: $textSize3;
+						&.cursor {
+							cursor: pointer;
+						}
 					}
 				}
 			}
@@ -988,5 +998,16 @@
 		position: absolute;
 		right: 0px;
 		bottom: 9px;
+	}
+}
+
+/** Currency icon for popover*/
+.currencyWrapper {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	svg {
+		width: 12px;
+		height: 12px;
 	}
 }
