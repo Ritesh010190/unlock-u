@@ -45,12 +45,6 @@ let alignmentData = [];
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { teamResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		this.state = {
-			mapData: teamResult,
-			loggedInUser: userDetail,
-		};
 		template = this.diagramTemplate;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
@@ -217,48 +211,20 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { teamResult, teamStatus, t } = this.props;
+		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
-			return (
-				<>
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
-							<AnimatedIcon
-								className=''
-								width='519'
-								type='image/svg+xml'
-								alt='WelcomeImage'
-								imagePath={AlignmentImage}
-							/>
-							<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
-							<Typography>{t('teamNoDataMsg2')}</Typography>
-						</Box>
-					</Box>
-				</>
-			);
-		} else if (teamResult && teamResult.length <= 0) {
-			return (
-				<Box className='welcome-content'>
-					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
-					</Box>
-				</Box>
-			);
-		} else {
-			alignmentData = teamResult;
-			alignmentData =
-				alignmentData &&
-				alignmentData.length > 0 &&
-				alignmentData.map((item, i) => {
-					//item.index = i + 1;
-					if (item.parent.length === 0) {
-						item.parent = '';
-					}
-					return item;
-				});
-			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		}
+		alignmentData = teamResult;
+		alignmentData =
+			alignmentData &&
+			alignmentData.length > 0 &&
+			alignmentData.map((item, i) => {
+				//item.index = i + 1;
+				if (item.parent.length === 0) {
+					item.parent = '';
+				}
+				return item;
+			});
+		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>

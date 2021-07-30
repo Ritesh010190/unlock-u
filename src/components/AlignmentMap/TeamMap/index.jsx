@@ -42,12 +42,12 @@ let alignmentData = [];
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { teamResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		this.state = {
-			mapData: teamResult,
-			loggedInUser: userDetail,
-		};
+		// const { teamResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// this.state = {
+		// 	mapData: teamResult,
+		// 	loggedInUser: userDetail,
+		// };
 		template = this.diagramTemplate;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
@@ -214,61 +214,20 @@ export default class TeamMap extends SampleBase {
 		}
 	}
 	render() {
-		const { teamResult, teamStatus, t, teamOkrFilterData, alignmentFilterData } = this.props;
+		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {
-			return (
-				<>
-					{alignmentFilterData.length || (teamOkrFilterData && teamOkrFilterData.length) || teamStatus === '' ? (
-						<Box display='flex' justifyContent='center'>
-							<Box className='no-record-message' textAlign='center'>
-								<Typography variant='h2' component='h2'>
-									{t('NoRecord')}
-								</Typography>
-								<Typography variant='h3'>{t('allDone')}</Typography>
-								<Typography>{t('noOkr')}</Typography>
-								<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-							</Box>
-						</Box>
-					) : (
-						<Box className='welcome-content'>
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='519'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={AlignmentImage}
-								/>
-								<Typography variant='h2'>{t('teamNoDataMsg1')}</Typography>
-								<Typography>{t('teamNoDataMsg2')}</Typography>
-							</Box>
-						</Box>
-					)}
-				</>
-			);
-		} else if (teamResult && teamResult.length <= 0) {
-			return (
-				<Box className='welcome-content'>
-					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
-					</Box>
-				</Box>
-			);
-		} else {
-			alignmentData = teamResult;
-			alignmentData =
-				alignmentData &&
-				alignmentData.length > 0 &&
-				alignmentData.map((item, i) => {
-					//item.index = i + 1;
-					if (item.parent.length === 0) {
-						item.parent = '';
-					}
-					return item;
-				});
-			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		}
+		alignmentData = teamResult;
+		alignmentData =
+			alignmentData &&
+			alignmentData.length > 0 &&
+			alignmentData.map((item, i) => {
+				//item.index = i + 1;
+				if (item.parent.length === 0) {
+					item.parent = '';
+				}
+				return item;
+			});
+		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
