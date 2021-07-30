@@ -88,6 +88,15 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 			<Typography variant='h4'>{item}</Typography>
 		);
 	};
+	const getKrName = (item: any) => {
+		return item.length > 32 ? (
+			<Tooltip arrow title={item}>
+				<Typography variant='h4'>{item.substring(0, 32)}...</Typography>
+			</Tooltip>
+		) : (
+			<Typography variant='h4'>{item}</Typography>
+		);
+	};
 
 	return (
 		<Fragment>
@@ -150,12 +159,12 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														<Box className='okr-popover-okr-left'>
 															<img src={krFlag} alt='kricon' />
 															<Box className='okr-title'>
-																{item.name.length > 32 ? (
-																	<Tooltip arrow title={item.name}>
-																		<Typography variant='h4'>{item.name.substring(0, 32)}...</Typography>
-																	</Tooltip>
+																{Boolean(item.objectiveName) ? (
+																	getKrName(item.objectiveName)
+																) : Boolean(item.name) ? (
+																	getKrName(item.name)
 																) : (
-																	<Typography variant='h4'>{item.name}</Typography>
+																	<></>
 																)}
 															</Box>
 														</Box>
