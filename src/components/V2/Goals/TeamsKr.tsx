@@ -403,13 +403,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</div>
 									{treeNodesData != null && treeNodesData.length > 0 ? (
 										<Box>
-											<div className='k-widget k-treeview contributor-details-list teams-list'>
+											<div className='k-widget k-treeview contributor-details-list teams-list matListTeams'>
 												{treeNodesData.map((item: any) => (
 													<Box>
 														<ListItem>
 															<ListItemIcon>
 																{isParentOpen ? (
 																	<span
+																		className='triggerIcon'
 																		onClick={() => {
 																			parentOpen();
 																		}}
@@ -418,6 +419,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																	</span>
 																) : (
 																	<span
+																		className='triggerIcon'
 																		onClick={() => {
 																			parentOpen();
 																		}}

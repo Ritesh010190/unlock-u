@@ -1921,6 +1921,17 @@
 			}
 		}
 	}
+	&.matListTeams{
+		.MuiListItem-gutters{
+			padding:0 10px;
+			.triggerIcon{
+				line-height: 2.5;
+			}
+		}
+		.tree-child{
+			padding-left: 4rem;
+		}
+	}
 	ul.k-treeview-lines.k-group {
 		margin: 0;
 		padding: 0;
@@ -2118,6 +2129,7 @@
 	width: 15px;
 	height: 1px;
 	background: #a1abb9;
+	display: none;
 }
 .teams-list ul li.Mui-expanded::before {
 	content: '';
