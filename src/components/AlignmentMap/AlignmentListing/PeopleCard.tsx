@@ -134,8 +134,8 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 															<></>
 														)}
 													</>
-												))}{' '}
-											& you are connected through
+												))}
+											&nbsp;& you are connected through
 										</Typography>
 									) : data?.data.actionLevel > 0 ? (
 										<>
@@ -154,8 +154,8 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 																<></>
 															)}
 														</>
-													))}{' '}
-												are connected through
+													))}
+												&nbsp;are connected through
 											</Typography>
 										</>
 									) : (
@@ -186,6 +186,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 									setOpen={setOpen}
 									anchorEl={anchorEl}
 									setAnchorEl={setAnchorEl}
+									okrListKey={data?.data.peopleViewObjectives}
 								/>
 							</Box>
 						</Box>
