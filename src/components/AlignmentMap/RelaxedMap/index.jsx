@@ -47,7 +47,7 @@ export default class RelaxedMap extends SampleBase {
 		this.state = {
 			overviewProps: { diagramId: 'diagram' }
 		};
-		template = this.diagramTemplate;
+		template = this.diagramTemplate.bind(this);
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
@@ -87,22 +87,50 @@ export default class RelaxedMap extends SampleBase {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
 			//diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
-			diagramContainer.addEventListener("click", this.handleDiagramAreaMouseClick);
+			diagramContainer.addEventListener("click", this.handleDiagramAreaMouseClick.bind(this));
 		}
 	}
-	handleDiagramAreaMouseClick(e) {
+	handleDiagramAreaMouseClick(e) {	
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
-	diagramTemplate = (node) => {
+	refreshNodeData(data) {
+		let objectiveUniqueId = data.objectiveUniqueId;
+		if (diagramInstance && objectiveUniqueId) {
+			let templateNodes = diagramInstance.nodes.filter(n => n.reactProps);
+			let nodeToUpdate = templateNodes.find(n => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
+			if (nodeToUpdate) {
+				nodeToUpdate.data = data;
+				let reactProps = nodeToUpdate.reactProps;
+				reactProps.setOkrData({ data: {} });
+				reactProps.setOkrData(nodeToUpdate);
+				if (reactProps.setKrData) {
+					reactProps.setKrData({ data: {} });
+					reactProps.setKrData(nodeToUpdate);
+				}
+			}
+		}
+	}
+	setReactProps(nodeId, propName, propValue) {
+		if (diagramInstance) {
+			let actualNode = diagramInstance.nodes.find(n => n.id === nodeId);
+			if (actualNode) {
+				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : {};
+				actualNode['reactProps'][propName] = propValue;
+			}
+		}
+	}
+	diagramTemplate(node) {
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
 					<StandaloneCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setOpenDrawer={this.props.setOpenDrawer}
@@ -128,10 +156,12 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+				const [nodeObj, setKrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
 				return (
 					<KrResultItemCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						krItemId={node.data.krItemId}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
@@ -162,10 +192,12 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setModalProps={this.props.setModalProps}

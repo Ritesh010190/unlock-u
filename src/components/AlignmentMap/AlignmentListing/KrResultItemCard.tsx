@@ -496,7 +496,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-kr-card relaxed-card'>
 				<Box className='alignment-kr kr-list'>
-					{okr.okrViewKeyResults && krItem && (
+					{okr && okr.okrViewKeyResults && krItem && (
 						<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
 							{/* {okr?.parent !== '' && (
 								<IconButton className='connect-icon connect-icon-link'>
