@@ -37,12 +37,12 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from './LinkObjectivePopover';
 import { useSnackbar } from 'notistack';
+import { TeamsOkr } from './TeamsOkr';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -782,30 +782,23 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							)}
 							<TeamsOkr
 								{...props}
-								setSelectedTeams={checkTeamUpdated}
-								selectedTeams={selectedTeams}
-								selectedValues={selectedValues}
-								setSelectedValues={setSelectedValues}
-								treeNodesData={treeNodesData}
-								searchNode={searchNode}
-								setTreeNodesData={setTreeNodesData}
 								open={showTeamsOkr}
 								setOpen={setShowTeamsOkr}
-								callTreeNodes={callTreeNodes}
+								treeNodesData={treeNodesData}
+								t={t}
+								chartType={'okr'}
+								setSelectedTeams={checkTeamUpdated}
+								selectedTeams={selectedTeams}
 								showChips={showChips}
 								setShowChips={setShowChips}
 								teamsLoading={teamsLoading}
-								setDataUpdated={setDataUpdated}
-								setIsSaveDisabled={setIsSaveDisabled}
 								editEnabled={
 									goalsAttribute.goalObjectiveId &&
 									goalsAttribute?.goalObjectiveId != 0 &&
 									goalsAttribute.createdBy != loggedInUserDetail.employeeId
 								}
-								totalCount={totalCount}
-								t={t}
+								callTreeNodes={callTreeNodes}
 								setDeletedNodes={setDeletedNodes}
-								chartType={'okr'}
 							></TeamsOkr>
 						</Box>
 
@@ -853,7 +846,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</ListItemAvatar>
 																		<Box className='contributor-info'>
 																			<ListItemText
-																				className='contributor-name'
+																				className='contributor-name myself-owner'
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
 																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
