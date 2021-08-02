@@ -44,6 +44,7 @@ import {
 	getLinkOwnerData,
 	getLinkObjectiveData,
 	changeOwnerData,
+	updateProgress,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -160,6 +161,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLinkObjectiveData,
 			changeOwnerData,
 			setAlignmentMapAction,
+			updateProgress,
 		},
 		dispatch
 	);

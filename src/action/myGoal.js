@@ -38,6 +38,7 @@ import {
 	getLinkOwnerDataApi,
 	getLinkObjectivedDataApi,
 	changeOwnerDataApi,
+	updateProgressApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -528,5 +529,10 @@ export const getLinkObjectiveData = (data) => {
 export const changeOwnerData = (data) => {
 	return () => {
 		return changeOwnerDataApi(data);
+	};
+};
+export const updateProgress = (data) => {
+	return () => {
+		return updateProgressApi(data);
 	};
 };
