@@ -2329,3 +2329,19 @@ body {
 	@include flex;
 	align-items: center;
 }
+
+.owner-details {
+	.myself-owner .MuiTypography-body2{
+		padding: 0 0.625em 0 0.625em;
+		color: $color9;
+		background: $color9Light2;
+		font-size: 10px;
+		line-height: 16px;
+		font-weight: $fontWeightMed;
+		border-radius: 0.1875em;
+		margin-left: 0.625em;
+		letter-spacing: 0.1px;
+		@include flex;
+		align-items: center;
+	}
+}

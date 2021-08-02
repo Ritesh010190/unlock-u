@@ -419,12 +419,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 																	</span>
 																) : (
 																	<span
-																		className='triggerIcon'
+																		className='expand_icon triggerIcon'
 																		onClick={() => {
 																			parentOpen();
 																		}}
 																	>
-																		<CrossIconSvg />
+																		<ExpandArrowIcon />
 																	</span>
 																)}
 																<Checkbox

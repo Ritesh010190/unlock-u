@@ -1926,6 +1926,11 @@
 			padding:0 10px;
 			.triggerIcon{
 				line-height: 2.5;
+				cursor: pointer;
+			}
+			.expand_icon{
+				-webkit-transform: rotate(-90deg);
+				cursor: pointer;
 			}
 		}
 		.tree-child{
@@ -2004,6 +2009,9 @@
 			margin-top: .3em;
 			letter-spacing: 0.1px;
 			font-size: $textSize4;
+		}
+		.secondary-text-span{
+			font-size:12px;
 		}
 	}
 }

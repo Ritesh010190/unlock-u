@@ -846,7 +846,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</ListItemAvatar>
 																		<Box className='contributor-info'>
 																			<ListItemText
-																				className='contributor-name'
+																				className='contributor-name myself-owner'
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
 																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
