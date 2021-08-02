@@ -19,7 +19,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData } = props;
+	const { listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData, viewPage } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
@@ -232,7 +232,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
-								<Fragment>
+								<Box className={viewPage && viewPage === 'okrDashboard' ? 'okrDashboard' : ''}>
 									{/* {Show these option only for okr view} */}
 									{viewName && viewName === 'okrView' && (
 										<>
@@ -308,7 +308,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											</List>
 										</Box>
 									)}
-								</Fragment>
+								</Box>
 							</Paper>
 						</ClickAwayListener>
 					</Grow>
