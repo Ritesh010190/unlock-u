@@ -1555,12 +1555,12 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if(tabValue === 0){
+		if (tabValue === 0) {
 			setTabButtonFilter('okrView');
-		}else{
+		} else {
 			setTabButtonFilter('');
 		}
-	}, [tabValue])
+	}, [tabValue]);
 
 	const getFilter = () => (
 		// <GoalOkrFilter
