@@ -36,6 +36,7 @@ import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
+import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1553,14 +1554,15 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getFilter = () => (
-		<GoalOkrFilter
-			{...props}
-			t={t}
-			filterCondition={filterCondition}
-			clearAllFilter={props.clearAllFilter}
-			uncheckFilterCondition={props.uncheckFilterCondition}
-			filterList={props.filterList}
-		/>
+		// <GoalOkrFilter
+		// 	{...props}
+		// 	t={t}
+		// 	filterCondition={filterCondition}
+		// 	clearAllFilter={props.clearAllFilter}
+		// 	uncheckFilterCondition={props.uncheckFilterCondition}
+		// 	filterList={props.filterList}
+		// />
+		<AlignmentMapFilter viewName={'okrView'} {...props} />
 	);
 
 	const getListHeader = () => (
