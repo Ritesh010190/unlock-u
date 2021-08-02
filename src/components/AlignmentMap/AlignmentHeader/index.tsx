@@ -244,8 +244,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 		if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
 			message = t('deleteConfirmationWithKr');
-		} else if (okr && okr.contributorCount && okr.contributorCount > 0) {
+		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 1) {
 			message = t('deleteConfirmationWithOkr');
+		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 2) {
+			message = t('deleteConfirmationWithKr');
 		}
 
 		setObjectiveModalProps({
