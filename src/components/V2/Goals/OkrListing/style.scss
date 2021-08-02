@@ -338,7 +338,7 @@
 								}
 							}
 							&:hover {
-								box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+								box-shadow: 0px 10px 30px $color3Light3;
 							}
 						}
 						&:hover {
@@ -2109,7 +2109,7 @@
 	position: relative;
 }
 .teams-list .MuiTreeItem-content:hover {
-	background: #efefef;
+	background: $color10;
 }
 .teams-list .MuiTreeItem-label:hover {
 	background: none;
@@ -2177,7 +2177,7 @@
 	display: flex;
 	justify-content: flex-end;
 	padding: 1em;
-	background-color: #efefef;
+	background-color: $color10;
 	&.contributorPopup {
 		justify-content: space-between;
 		.backBtn {
@@ -2250,7 +2250,7 @@
 	display: flex;
 	padding: 0.7em;
 	min-width: 200px;
-	border-bottom: 1px solid #efefef;
+	border-bottom: 1px solid $color10;
 	.delete-icon {
 		cursor: pointer;
 	}
@@ -2264,7 +2264,7 @@
 }
 .assigned-list {
 	.MuiPaper-rounded {
-		box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.1);
+		box-shadow: 0px 0px 30px $color3Light4;
 		opacity: 0.1;
 		border-radius: 6px;
 		margin-right: -1em;
@@ -2632,7 +2632,7 @@ span.text-name {
 			display: none;
 		}
 		.search-link-objective {
-			border-bottom: 1px solid #efefef;
+			border-bottom: 1px solid $color10;
 			.no-border {
 				border: none !important;
 				width: 98%;
@@ -2659,12 +2659,12 @@ span.text-name {
 		.link-objective-search-users {
 			width: 100%;
 			background-color: #fff;
-			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			box-shadow: 0px 10px 30px $color3Light3;
 			border-radius: 6px;
 			max-height: 306px;
 			overflow: auto;
 			.search-result:hover {
-				background-color: #efefef;
+				background-color: $color10;
 			}
 			.no-records-users {
 				height: 306px;
@@ -2683,7 +2683,7 @@ span.text-name {
 			position: absolute;
 			background-color: #fff;
 			min-height: 306px;
-			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			box-shadow: 0px 10px 30px $color3Light3;
 			width: 100%;
 			z-index: -1;
 			top: 3em;
@@ -2693,7 +2693,7 @@ span.text-name {
 			.link-objective-tabs {
 				height: 40px;
 				background: rgba(229, 240, 255, 0.5);
-				border-bottom: 1.4px solid #efefef;
+				border-bottom: 1.4px solid $color10;
 				font-size: 14px;
 				font-weight: 400;
 				color: #292929;
@@ -2715,7 +2715,7 @@ span.text-name {
 					@include custom-scrollbar;
 				}
 				ul li {
-					border-bottom: 1.4px solid #efefef;
+					border-bottom: 1.4px solid $color10;
 					padding: 0.9em 0.8em 0.9em 1.5em;
 					cursor: pointer;
 					.objective-chips {
@@ -2746,7 +2746,7 @@ span.text-name {
 					font-weight: 500;
 				}
 				.objective-ul li:hover {
-					background: #efefef;
+					background: $color10;
 				}
 				.objective-ul li.active {
 					background: #e5f0ff;
@@ -2778,7 +2778,7 @@ span.text-name {
 		}
 	}
 	.selected-user-link {
-		border-bottom: 1.4px solid #efefef;
+		border-bottom: 1.4px solid $color10;
 	}
 	.search-user-close-icon {
 		margin-top: 1.18em;

@@ -44,12 +44,12 @@ let alignmentData = [];
 export default class UltraCompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { teamResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		this.state = {
-			mapData: teamResult,
-			loggedInUser: userDetail,
-		};
+		// const { teamResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// this.state = {
+		// 	mapData: teamResult,
+		// 	loggedInUser: userDetail,
+		// };
 		template = this.diagramTemplate;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
