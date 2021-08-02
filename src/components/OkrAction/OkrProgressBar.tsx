@@ -978,7 +978,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom'
-						transition
+						//transition
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
