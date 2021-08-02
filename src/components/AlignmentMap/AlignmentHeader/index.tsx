@@ -235,17 +235,17 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
 		});
 
-		if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
-			message = t('deleteConfirmationWithKr');
-		} else if (okr && okr.contributorCount && okr.contributorCount > 0) {
-			message = t('deleteConfirmationWithOkr');
-		}
-
 		if (goalType === 2) {
 			const findKrLength = okr && okr.okrViewKeyResults ? okr.okrViewKeyResults?.length : 0;
 			if (findKrLength === 1) {
 				message = t('keyAlignedObjective');
 			}
+		}
+
+		if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
+			message = t('deleteConfirmationWithKr');
+		} else if (okr && okr.contributorCount && okr.contributorCount > 0) {
+			message = t('deleteConfirmationWithOkr');
 		}
 
 		setObjectiveModalProps({
