@@ -198,15 +198,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-
 	/**
 	 * Method to stop event bubbling
 	 * @param e HTMLEvent
 	 */
-	const handleUserClickOnCard = (e:any) => {
+	const handleUserClickOnCard = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-	}
+	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
 		e.preventDefault();
@@ -287,8 +286,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				id={`myGoal${okr.goalObjectiveId}`}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 			>
-				<Box className='my-obj-listing-inner' 
-					onClick={(e) => expandKeyResult(e, okr, 'expand')}>
+				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
