@@ -144,6 +144,7 @@ body {
 		border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
 	}
 	.MuiTooltip-tooltip {
+		max-width: 166px;
 		font-size: $textSize2;
 		padding: 0.75em;
 	}
