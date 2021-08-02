@@ -682,6 +682,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{t('objectiveDescLabel')}
 							</Button>
 							{
+								goalsAttribute.goalTypeId !== 1 && 
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>

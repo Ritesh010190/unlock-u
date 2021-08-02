@@ -70,6 +70,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	const handleClose = () => {
 		setOpen(false);
+		setNextClicked(false);
 	};
 
 	const deleteContributorFromKR = async (contributor: any) => {
@@ -359,7 +360,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 		if (fieldType === 'date') {
 			value = formatDate(value);
 		}
-		treeData = getValidField(field, fieldType, value, treeData);
+		let nodeData: any = getValidField(field, fieldType, value, treeData);
+		let treeData1 = Object.assign([], treeNodesData);
+		treeData1[0].children.forEach((element: any) => {
+			if (element.id === nodeData.id) {
+				element = nodeData;
+			}
+		});
+		setTreeNodesData(treeData1);
 	};
 	const resetForm = (nodeData: any) => {
 		nodeData['dueDate'] = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate;
@@ -368,6 +376,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		nodeData['targetValue'] = keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue;
 		delete nodeData['invalid'];
 		let treeData = Object.assign([], treeNodesData);
+		setTreeNodesData(null);
 		treeData[0].children.forEach((element: any) => {
 			if (element.id === nodeData.id) {
 				element = nodeData;
@@ -634,19 +643,12 @@ export const PageFormSection = (props: any) => {
 			setEndDate(formatDate(value));
 			props.valueChanged(field, type, value, props.data);
 		} else {
-			debouncedSave(value, field, type);
+			props.valueChanged(field, type, value, props.data);
 		}
 	};
-	const debouncedSave = useCallback(
-		debounce(async (value: any, field: any, type: any) => {
-			props.valueChanged(field, type, value, props.data);
-		}, 600),
-		[]
-	);
 	const resetForm = () => {
 		props.resetForm(props.data);
 	};
-
 	return (
 		<div className='team-expanded-form'>
 			<Box display='flex' justifyContent='space-between'>
@@ -716,7 +718,7 @@ export const PageFormSection = (props: any) => {
 							className='current-value'
 							label={'Current'}
 							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							defaultValue={props.data['startValue']}
+							value={props.data['startValue']}
 							fullWidth
 							onChange={(e) => {
 								valueChanged(e.target.value, 'startValue', 'text');
@@ -754,7 +756,7 @@ export const PageFormSection = (props: any) => {
 							className='target-value'
 							label={'Target'}
 							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							defaultValue={props.data['targetValue']}
+							value={props.data['targetValue']}
 							fullWidth
 							onChange={(e) => {
 								valueChanged(e.target.value, 'targetValue', 'text');

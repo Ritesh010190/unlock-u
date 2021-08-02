@@ -1962,6 +1962,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								saveActionType={saveActionType}
 								setSaveActionType={setSaveActionType}
 								tabValue={tabValue}
+								isListOkrResult={props.listOkrResult && props.listOkrResult.length>0}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
