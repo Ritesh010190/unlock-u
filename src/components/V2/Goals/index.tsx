@@ -209,13 +209,11 @@ export const Goals: React.FC<any> = (props) => {
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
-
 	useEffect(() => {
 		const filteredArray = originalGoalList.filter((item: any) => {
 			const scoreArray = alignmentFilterData;
 			const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
 			if (checkedProgress.length > 0) {
-
 				let scoreObject = checkedProgress.find((scoreItem: any) => {
 					if (scoreItem.type === 'progress') {
 						return item.okrProgress === scoreItem.code;
@@ -261,7 +259,7 @@ export const Goals: React.FC<any> = (props) => {
 			return true;
 		});
 		setMyGoalList(filteredArray);
-	}, [props.alignmentFilterData])
+	}, [props.alignmentFilterData]);
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {

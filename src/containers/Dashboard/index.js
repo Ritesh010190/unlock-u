@@ -122,7 +122,7 @@ const mapStateToProps = (state) => {
 		directReportResult: state.alignReducer.directReportResult,
 		directReportResultStatus: state.alignReducer.directReportResultStatus,
 		okrFilterData: state.okrReducer.okrFilterData,
-		alignmentFilterData: state.alignReducer.alignmentFilterData
+		alignmentFilterData: state.alignReducer.alignmentFilterData,
 	};
 };
 
@@ -198,7 +198,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLinkObjectiveData,
 			resetAlignment,
 			changeOwnerData,
-			addAlignmentFilter
+			addAlignmentFilter,
 		},
 		dispatch
 	);
