@@ -104,11 +104,15 @@ export default class RelaxedMap extends SampleBase {
 			if (nodeToUpdate) {
 				nodeToUpdate.data = data;
 				let reactProps = nodeToUpdate.reactProps;
-				reactProps.setOkrData({ data: {} });
-				reactProps.setOkrData(nodeToUpdate);
+				reactProps.setOkrData.forEach(f => {
+					f({ data: {} });
+					f(nodeToUpdate);
+				});
 				if (reactProps.setKrData) {
-					reactProps.setKrData({ data: {} });
-					reactProps.setKrData(nodeToUpdate);
+					reactProps.setKrData.forEach(f => {
+						f({ data: {} });
+						f(nodeToUpdate);
+					});
 				}
 			}
 		}
@@ -117,8 +121,9 @@ export default class RelaxedMap extends SampleBase {
 		if (diagramInstance) {
 			let actualNode = diagramInstance.nodes.find(n => n.id === nodeId);
 			if (actualNode) {
-				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : {};
-				actualNode['reactProps'][propName] = propValue;
+				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
+				actualNode['reactProps'][propName] = actualNode['reactProps'][propName] ? actualNode['reactProps'][propName] : [];
+				actualNode['reactProps'][propName].push(propValue);
 			}
 		}
 	}
