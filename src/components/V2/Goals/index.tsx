@@ -223,7 +223,7 @@ export const Goals: React.FC<any> = (props) => {
 							return item.isAssigned;
 						}
 						if (scoreItem.code === 'Aligned') {
-							return item.isAssigned;
+							return item.isAligned;
 						}
 						if (scoreItem.code === 'Standalone') {
 							return item.assignmentTypeId === 1;
@@ -239,22 +239,6 @@ export const Goals: React.FC<any> = (props) => {
 				if (typeof scoreObject === 'undefined') {
 					return false;
 				}
-
-				// const scoreObject = checkedProgress.find((scoreItem: any) => item.okrProgress === scoreItem.code);
-				// if (typeof scoreObject === 'undefined') {
-				// 	return false;
-				// }
-				// const newObject = checkedProgress.find((filterItem:any) => {
-				// 	if (filterItem.code === 'Assigned') {
-				// 		return item.isAssigned;
-				// 	}
-				// 	if (filterItem.code === 'Aligned') {
-				// 		return item.isAssigned;
-				// 	}
-				// });
-				// if (typeof newObject === 'undefined') {
-				// 	return false;
-				// }
 			}
 			return true;
 		});

@@ -1554,6 +1554,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenOkrType(true);
 	};
 
+	useEffect(() => {
+		if(tabValue === 0){
+			setTabButtonFilter('okrView');
+		}else{
+			setTabButtonFilter('');
+		}
+	}, [tabValue])
+
 	const getFilter = () => (
 		// <GoalOkrFilter
 		// 	{...props}
@@ -1564,7 +1572,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		// 	filterList={props.filterList}
 		// />
 		<Box className='goal-okr-filter alignment-map-filter'>
-			<AlignmentMapFilter viewPage={'okrDashboard'} viewName={'okrView'} {...props} />
+			<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
 		</Box>
 	);
 
