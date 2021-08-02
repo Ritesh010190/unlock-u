@@ -1895,6 +1895,47 @@
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	&.teams-list {
 		max-height: 486px;
+		&.teamsDropdown{
+			padding:1em 0;
+			.e-active{
+				background: #e5f0ff;
+			}
+			.teamsRow{
+				padding: 0 24px;
+				cursor: pointer;
+				&:hover{
+					background: #e5f0ff;
+				}
+				.contributor-info{
+					p{
+                        color:#292929;
+						font-weight:500;
+						
+					}
+					p.secondary-text-div{
+						font-size:12px;
+						color:#626262;
+
+					}
+				}
+			}
+		}
+	}
+	&.matListTeams{
+		.MuiListItem-gutters{
+			padding:0 10px;
+			.triggerIcon{
+				line-height: 2.5;
+				cursor: pointer;
+			}
+			.expand_icon{
+				-webkit-transform: rotate(-90deg);
+				cursor: pointer;
+			}
+		}
+		.tree-child{
+			padding-left: 4rem;
+		}
 	}
 	ul.k-treeview-lines.k-group {
 		margin: 0;
@@ -1957,18 +1998,20 @@
 		}
 	}
 	.contributor-info {
-		.contributor-name {
-			.MuiTypography-root {
-				font-size: 14px;
-			}
-			.MuiTypography-body2 {
-				padding: 0 0.625em;
-				background: #e3e5e5;
-				@include border-radius(3px);
-				margin-left: 0.325em;
-				letter-spacing: 0.1px;
-				font-size: $textSize4;
-			}
+		padding-left: 1em;
+		.MuiTypography-root {
+			font-size: 14px;
+		}
+		.team-text-span {
+			padding: 0 0.625em;
+			background: #e3e5e5;
+			@include border-radius(3px);
+			margin-top: .3em;
+			letter-spacing: 0.1px;
+			font-size: $textSize4;
+		}
+		.secondary-text-span{
+			font-size:12px;
 		}
 	}
 }
@@ -2094,6 +2137,7 @@
 	width: 15px;
 	height: 1px;
 	background: #a1abb9;
+	display: none;
 }
 .teams-list ul li.Mui-expanded::before {
 	content: '';
@@ -2574,10 +2618,17 @@ span.text-name {
 	text-align: left;
 	font-weight: 400;
 	line-height: 1.66;
+	position: absolute;
 }
 .teamPopover {
 	.teams-data {
 		.tree-view-popover {
+			width:400px;
+			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+            border-radius: 6px;
+			.k-treeview{
+				min-width:400px;
+			}
 			.disp-none {
 				display: none;
 			}
@@ -2969,4 +3020,8 @@ span.text-name {
 
 .kr-assign-contributor .assign-contributor-label .no-pointer {
 	cursor: default;
+}
+
+.tree-child {
+	padding-left: 2rem;
 }
