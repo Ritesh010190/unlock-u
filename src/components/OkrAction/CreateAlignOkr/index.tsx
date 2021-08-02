@@ -110,7 +110,12 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	return (
 		<React.Fragment>
 			{!isLocked && !currentUser && isCurrentCycle() && (
-				<Button className={(open || addContributorOpen) ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
+				<Button
+					className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
+					color='primary'
+					ref={anchorRef}
+					onClick={handleToggle}
+				>
 					<AddIconSvg />
 				</Button>
 			)}
