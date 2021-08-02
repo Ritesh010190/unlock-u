@@ -22,7 +22,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const Goals: React.FC<any> = (props) => {
-	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
+	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective, alignmentFilterData } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -209,6 +209,58 @@ export const Goals: React.FC<any> = (props) => {
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
+	useEffect(() => {
+		const filteredArray = originalGoalList.filter((item: any) => {
+			const scoreArray = alignmentFilterData;
+			const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
+			if (checkedProgress.length > 0) {
+				let scoreObject = checkedProgress.find((scoreItem: any) => {
+					if (scoreItem.type === 'progress') {
+						return item.okrProgress === scoreItem.code;
+					}
+					if (scoreItem.type === 'type') {
+						if (scoreItem.code === 'Assigned') {
+							return item.isAssigned;
+						}
+						if (scoreItem.code === 'Aligned') {
+							return item.isAssigned;
+						}
+						if (scoreItem.code === 'Standalone') {
+							return item.assignmentTypeId === 1;
+						}
+						if (scoreItem.code === 'Individual') {
+							return item.teamId === 0;
+						}
+					}
+					if (scoreItem.type === 'private') {
+						return item.isPrivate;
+					}
+				});
+				if (typeof scoreObject === 'undefined') {
+					return false;
+				}
+
+				// const scoreObject = checkedProgress.find((scoreItem: any) => item.okrProgress === scoreItem.code);
+				// if (typeof scoreObject === 'undefined') {
+				// 	return false;
+				// }
+				// const newObject = checkedProgress.find((filterItem:any) => {
+				// 	if (filterItem.code === 'Assigned') {
+				// 		return item.isAssigned;
+				// 	}
+				// 	if (filterItem.code === 'Aligned') {
+				// 		return item.isAssigned;
+				// 	}
+				// });
+				// if (typeof newObject === 'undefined') {
+				// 	return false;
+				// }
+			}
+			return true;
+		});
+		setMyGoalList(filteredArray);
+	}, [props.alignmentFilterData]);
+
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
@@ -352,12 +404,13 @@ export const Goals: React.FC<any> = (props) => {
 				});
 				setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 			} else if (type === 'type') {
-				const updatedFilterCond = filterCondition.type.map((item: any) => {
-					if (item.objectiveId === obj.objectiveId) {
+				const updatedFilterCond = okrMasterData.okrTypes.map((item: any) => {
+					if (item.id === obj.id) {
 						item.checked = true;
 					}
 					return item;
 				});
+
 				setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 			}
 
@@ -400,16 +453,23 @@ export const Goals: React.FC<any> = (props) => {
 					return false;
 				}
 			}
-			const privateArray = filterCondition.type;
+			const privateArray = okrMasterData.okrTypes;
 			const checkedType = privateArray?.filter((it: any) => it.checked);
 			if (checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
-					if (privateItem.objectiveId === 1) {
-						return item.isPrivate === false;
-					} else if (privateItem.objectiveId === 2) {
-						return item.isPrivate === true;
+					if (privateItem.statusName === 'Assigned') {
+						return item.isAssigned;
 					}
-					return false;
+					if (privateItem.statusName === 'Aligned') {
+						return item.isAssigned;
+					}
+
+					// if (privateItem.objectiveId === 1) {
+					// 	return item.isPrivate === false;
+					// } else if (privateItem.objectiveId === 2) {
+					// 	return item.isPrivate === true;
+					// }
+					// return false;
 				});
 				if (typeof privateObject === 'undefined') {
 					return false;

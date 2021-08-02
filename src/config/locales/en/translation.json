@@ -662,5 +662,15 @@
 	"deleteContributorFromTeam": "This action will delete the unchecked contributors and progess from contributor list.",
 	"changeOwnerMessage": "Your action will delete the new owner and owner's progress as contibutor. Do You wish to continue?",
 	"ownerChangePrompt": "{{currentOwnerName}}, This action will transfer all your rights related to the selected OKR to \"{{ownerName}}\". You will be able to track its progress only on Teams OKR dashboard. Do you want to proceed?",
-	"ownerChangeSuccess": "OKR Owner changed successfully."
+	"ownerChangeSuccess": "OKR Owner changed successfully.",
+	"AddAnobjective":"Add an objective",
+	"AddFirstObjective": "Let’s add your first objective",
+	"addKeyRes": "Add a key result",
+	"AddAnotherKeyRes":"Add another key result",
+	"wantAddAnother":"Want to add another key result… go ahead",
+	"addFourthKey":"Add your fourth key result. Remember to stay focused though",
+	"addFifthKey":"Five key results can be too much, but add if it is really needed",
+	"specialObjectiveKey":"This must be a special objective if it needs more key results",
+	"letsAddFirstKR":"Let’s add your first key result",
+	"letsAddAnotherKR":"Let’s add another key result"
 }
