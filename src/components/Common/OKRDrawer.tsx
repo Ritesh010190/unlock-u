@@ -83,7 +83,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								<OKRButton
 									disabled={isSaveButtonDisabled || false}
 									className='button-blue-filled'
-									text={saveButtonText || 'Submit'}
+									text={saveButtonText || 'Save'}
 									handleClick={handleSaveClick}
 								/>
 							</Fragment>
