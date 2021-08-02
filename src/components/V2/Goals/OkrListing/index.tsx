@@ -143,6 +143,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [currentObjective, setCurrentObjective] = useState<any>({});
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
+	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -1553,6 +1554,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenOkrType(true);
 	};
 
+	useEffect(() => {
+		if (tabValue === 0) {
+			setTabButtonFilter('okrView');
+		} else {
+			setTabButtonFilter('');
+		}
+	}, [tabValue]);
+
 	const getFilter = () => (
 		// <GoalOkrFilter
 		// 	{...props}
@@ -1562,7 +1571,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		// 	uncheckFilterCondition={props.uncheckFilterCondition}
 		// 	filterList={props.filterList}
 		// />
-		<AlignmentMapFilter viewName={'okrView'} {...props} />
+		<Box className='goal-okr-filter alignment-map-filter'>
+			<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
+		</Box>
 	);
 
 	const getListHeader = () => (
