@@ -136,11 +136,13 @@ export const Goals: React.FC<any> = (props) => {
 			if (props.listOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
-
 				updateCheckedOption(false);
-
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				if (props.listOkrResult.isDeltaVisible) {
+					const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getDeltaScore(data, true);
+				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
@@ -256,7 +258,6 @@ export const Goals: React.FC<any> = (props) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-			props.getDeltaScore(data, isLoader);
 			fetchIfTeamVisible();
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -266,7 +267,6 @@ export const Goals: React.FC<any> = (props) => {
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
 				props.getDashboardDetail(data, isLoader);
-				props.getDeltaScore(data, isLoader);
 				fetchIfTeamVisible();
 			}
 		}
