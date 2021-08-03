@@ -437,9 +437,9 @@ export const Goals: React.FC<any> = (props) => {
 					return false;
 				}
 			}
-			const privateArray = okrMasterData.okrTypes;
+			const privateArray = okrMasterData?.okrTypes;
 			const checkedType = privateArray?.filter((it: any) => it.checked);
-			if (checkedType.length > 0) {
+			if (checkedType && checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
 					if (privateItem.statusName === 'Assigned') {
 						return item.isAssigned;
