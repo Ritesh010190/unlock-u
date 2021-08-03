@@ -209,6 +209,9 @@ export class DiagramSelectionHelper {
 				while (ins.laterVisibleObj.length > 0) {
 					ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
 				}
+				setTimeout(() => {
+					ins.diagramOkrHelper.updateOverview();
+				}, 20);
 			}, 20);
 		}
 	}
@@ -346,7 +349,8 @@ export class DiagramSelectionHelper {
 					krParentId = staIdPrefix + ':' + krParentId;
 				}
 				parentKrNode = this.GetKrNodeById(krParentId);
-			} else {
+			}
+			else {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
 			}
 			if (parentKrNode && parentKrNode.data && parentKrNode.visible) {
@@ -448,7 +452,8 @@ export class DiagramSelectionHelper {
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
-					if (srcHelperNode === null) srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
+					if (srcHelperNode === null)
+						srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
 					let targetKrData = this.GetKrData(targetKrNode);
 					// let parentIcon: HTMLElement = document.querySelector(
 					// 	`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
@@ -525,7 +530,7 @@ export class DiagramSelectionHelper {
 		helperNode.offsetY = krNode.offsetY;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
-			var krsourceid = 'sta-' + krNode.data.krUniqueId + '_contributorIcon';
+			var krsourceid = 'sta-' + krNode.data.krUniqueId + '_contributorIcon'
 			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krsourceid);
 			if (srcNode) {
 				srcNode.visible = false;
@@ -592,7 +597,7 @@ export class DiagramSelectionHelper {
 		helperNode.offsetY = krNode.offsetY;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
-			var krcontributorid = 'sta-' + krNode.data.krUniqueId + '_sourceIcon';
+			var krcontributorid = 'sta-' + krNode.data.krUniqueId + '_sourceIcon'
 			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krcontributorid);
 			if (srcNode) {
 				srcNode.visible = false;

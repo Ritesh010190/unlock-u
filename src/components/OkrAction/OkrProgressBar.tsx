@@ -45,6 +45,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		tabValue,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
+	// console.log('pgggs', okr, parentOkr);
+	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
 	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
 		value: okr.score || okr.krScore,
@@ -53,7 +55,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
-	const [progressValue, setProgressValue] = useState<number | number[]>(0);
+	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
+	// const [progressValue, setProgressValue] = useState<number | number[]>(0);
 	let { currentYear } = getQuarterStartEnd();
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
@@ -83,7 +86,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setProgressValue(okr.currentValue || okr.krCurrentValue);
+		// setProgressValue(okr.currentValue || okr.krCurrentValue);
+		if (okr.metricId === 3) {
+			setProgressValue(okr.krCurrentValue);
+		} else {
+			setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
+		}
+		console.log('----------', anchorEl, e.currentTarget);
 		// if (okr.metricId !== 5) {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
@@ -122,8 +131,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
+		console.log(event, event.currentTarget);
+		// let ele = event.currentTarget.querySelector('.cursor');
+		// console.log('element', ele);
+		// setAnchorEl(null);
 		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
+		// handleClose('');
 	};
 
 	const handleSwitchChange = (event: any) => {

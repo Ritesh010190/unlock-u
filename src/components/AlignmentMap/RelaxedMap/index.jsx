@@ -29,6 +29,7 @@ import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import okrJsonData from './DiagramHelper/okr_data';
+import DiagramOverview from './DiagramHelper/diagram-overview-component';
 
 let diagramInstance;
 let template;
@@ -37,23 +38,24 @@ let diagramLayoutHelper;
 let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
+let ref_overview;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { alignResult } = this.props;
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		// this.state = {
-		// 	mapData: alignResult,
-		// 	loggedInUser: userDetail,
-		// };
-		template = this.diagramTemplate;
+		const { alignResult } = this.props;
+		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		this.state = {
+			overviewProps: { diagramId: 'diagram' },
+		};
+		template = this.diagramTemplate.bind(this);
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
+		ref_overview = React.createRef();
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
-		console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
@@ -64,29 +66,28 @@ export default class RelaxedMap extends SampleBase {
 			// console.log('nodeds', nodes);
 			nodes.forEach((node) => {
 				nextProps.alignmentMapAction.value.forEach((item) => {
-					if (item.objectiveId === node.data.objectiveId) {
-						node.data.name = 'test 33.34';
-						node.data.score = 33.34;
-						node.data.okrViewKeyResults[0].krName = 'satish';
+					if (node.data.objectiveType === 1 && node.data.objectiveId === item.okrId) {
+						// console.log('okr', node.data.objectiveId);
+						node.data.score = item.okrScore;
+						node.data.okrViewKeyResults.forEach((i) => {
+							if (i.krId === item.krId) {
+								i.krScore = item.krScore;
+								// console.log('kr', i.krId, node.data);
+							}
+						});
+						setTimeout(() => {
+							this.refreshNodeData(node.data);
+						}, 0);
+					}
+					if (node.data.objectiveType === 2 && node.data.objectiveId === item.krId) {
+						// console.log('standalone kr', node.data.objectiveId);
+						node.data.score = item.krScore;
+						setTimeout(() => {
+							this.refreshNodeData(node.data);
+						}, 0);
 					}
 				});
 			});
-			// diagramInstance.refresh();
-			// diagramInstance.clear();
-			diagramInstance.dataBind();
-			diagramInstance.doLayout();
-			// onAfterDiagramCreated();
-
-			/* diagramInstance.nodes.forEach((node) => {
-				console.log('node', node.data);
-				nextProps.alignmentMapAction.value.forEach((item) => {
-					if (node.data && node.data.objectiveId && item.objectiveId === node.data.objectiveId) {
-						node.data.score = 33.34;
-						node.properties.data.name = '--- test ---';
-					}
-				});
-			});
-			diagramInstance.dataBind(); */
 		}
 		// return true;
 		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
@@ -100,14 +101,16 @@ export default class RelaxedMap extends SampleBase {
 			case 'Zoom In':
 				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomin);
+				this.updateOverview();
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
+				this.updateOverview();
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				layoutDiagram();
+				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -127,7 +130,7 @@ export default class RelaxedMap extends SampleBase {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
 			//diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
-			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick.bind(this));
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
@@ -136,13 +139,41 @@ export default class RelaxedMap extends SampleBase {
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
-	diagramTemplate = (node) => {
+	refreshNodeData(data) {
+		let objectiveUniqueId = data.objectiveUniqueId;
+		if (diagramInstance && objectiveUniqueId) {
+			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
+			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
+			if (nodeToUpdate) {
+				nodeToUpdate.data = data;
+				let reactProps = nodeToUpdate.reactProps;
+				reactProps.setOkrData({ data: {} });
+				reactProps.setOkrData(nodeToUpdate);
+				if (reactProps.setKrData) {
+					reactProps.setKrData({ data: {} });
+					reactProps.setKrData(nodeToUpdate);
+				}
+			}
+		}
+	}
+	setReactProps(nodeId, propName, propValue) {
+		if (diagramInstance) {
+			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
+			if (actualNode) {
+				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : {};
+				actualNode['reactProps'][propName] = propValue;
+			}
+		}
+	}
+	diagramTemplate(node) {
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
 					<StandaloneCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setOpenDrawer={this.props.setOpenDrawer}
@@ -168,10 +199,12 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+				const [nodeObj, setKrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
 				return (
 					<KrResultItemCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						krItemId={node.data.krItemId}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
@@ -202,10 +235,12 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setModalProps={this.props.setModalProps}
@@ -237,7 +272,7 @@ export default class RelaxedMap extends SampleBase {
 			}
 		}
 		return '';
-	};
+	}
 	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
@@ -245,8 +280,36 @@ export default class RelaxedMap extends SampleBase {
 		}
 		diagramTimer = setTimeout(() => {
 			this.toggleDiagramLoading(false);
-			onAfterDiagramCreated();
+			this.onAfterDiagramCreated();
 		}, 10);
+	}
+	onAfterDiagramCreated() {
+		if (diagramInstance && diagramInstance.nodes) {
+			diagramInstance.layout.type = null;
+			diagramSelectionHelper.DoReverseConnection(diagramInstance);
+			diagramOkrHelper.CreateOkrNodes(diagramInstance);
+			this.layoutDiagram();
+			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			for (let i = 0; i < nodes.length; i++) {
+				let n = nodes[i];
+				n.style.strokeColor = '#9CD3FF';
+				n.style.fill = 'white';
+			}
+			diagramInstance.dataBind();
+			console.log('Dynamic creation done');
+		}
+	}
+	layoutDiagram() {
+		if (diagramInstance) {
+			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			diagramOkrHelper['ref_overview'] = ref_overview;
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			//this.updateOverview();
+		}
+	}
+	updateOverview() {
+		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview();
 	}
 	toggleDiagramLoading(isShow) {
 		let wText = document.querySelector('.control-section .welcome-content');
@@ -288,7 +351,7 @@ export default class RelaxedMap extends SampleBase {
 						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
-								clicked={this.onItemClick}
+								clicked={this.onItemClick.bind(this)}
 								items={[
 									{
 										type: 'Button',
@@ -361,9 +424,15 @@ export default class RelaxedMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							scrollChange={() => {
+								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
+									this.updateOverview();
+								}
+							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
+						<DiagramOverview ref={ref_overview} {...this.state.overviewProps}></DiagramOverview>
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
@@ -434,7 +503,7 @@ function expandAll(isOnLoad = false) {
 	}
 	// }
 }
-function onAfterDiagramCreated() {
+/* function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout.type = null;
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
@@ -458,4 +527,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
+} 
 }
+*/
