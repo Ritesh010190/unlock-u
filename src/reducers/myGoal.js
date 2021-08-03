@@ -21,6 +21,8 @@ const INITIAL_STATE = {
 	alignGoalsStatus: '',
 	listOkrStatusSuccess: '',
 	listOkrStatusResult: [],
+	deltaScoreStatus: '',
+	deltaScoreResult: [],
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -198,6 +200,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				listAlignOkrResult: [],
 				listAlignOkrError: '',
 				listOkrError: '',
+			};
+		}
+		case actionTypes.FETCH_DELTA_SCORE_PENDING: {
+			return {
+				...state,
+				deltaScoreStatus: 'pending',
+				deltaScoreResult: [],
+			};
+		}
+		case actionTypes.FETCH_DELTA_SCORE_SUCCESS: {
+			return {
+				...state,
+				deltaScoreStatus: 'success',
+				deltaScoreResult: action.payload.entity,
+			};
+		}
+		case actionTypes.FETCH_DELTA_SCORE_FAILED: {
+			return {
+				...state,
+				deltaScoreStatus: 'error',
+				deltaScoreResult: [],
 			};
 		}
 		case actionTypes.RESET_OKR: {
