@@ -86,7 +86,7 @@ export const getUserName = ({ firstName, lastName, fullName }) => {
 	if (firstName && lastName) {
 		return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
 	} else if (fullName) {
-		const name = fullName.split(' ');
+		const name = fullName.trim().replace(/\s\s+/g, ' ').split(' ');
 		return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
 	}
 	return firstName ? firstName.slice(2).toUpperCase() : null;
