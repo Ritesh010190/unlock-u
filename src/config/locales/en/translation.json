@@ -379,6 +379,7 @@
 
 	"goalAddedSuccessfully": "Objective added successfully!",
 	"errorwhileAddingGoal": "Error while adding an Objective",
+	"deleteConfirmationWithObjectiveOwner": "It is the only key result aligned to this Objective. If you delete it, the Objective will also be deleted for you. Do you still want to delete this key result?",
 	"objectivesYourManager": "Are you sure you want to send a request for editing the Objectives to your Manager?",
 	"keyAlignedObjective": "It is the only key result aligned to this Objective.  If you delete it, the Objective will also be deleted. Do you still want to delete this key result?",
 	"deleteConfirmationWithKrcontributor": "It is the only key result with a contributor and aligned to this Objective. If you delete it, the Objective will also be deleted. Do you still want to delete this key result?",
@@ -664,14 +665,14 @@
 	"changeOwnerMessage": "Your action will delete the new owner and owner's progress as contibutor. Do You wish to continue?",
 	"ownerChangePrompt": "{{currentOwnerName}}, This action will transfer all your rights related to the selected OKR to \"{{ownerName}}\". You will be able to track its progress only on Teams OKR dashboard. Do you want to proceed?",
 	"ownerChangeSuccess": "OKR Owner changed successfully.",
-	"AddAnobjective":"Add an objective",
+	"AddAnobjective": "Add an objective",
 	"AddFirstObjective": "Let’s add your first objective",
 	"addKeyRes": "Add a key result",
-	"AddAnotherKeyRes":"Add another key result",
-	"wantAddAnother":"Want to add another key result… go ahead",
-	"addFourthKey":"Add your fourth key result. Remember to stay focused though",
-	"addFifthKey":"Five key results can be too much, but add if it is really needed",
-	"specialObjectiveKey":"This must be a special objective if it needs more key results",
-	"letsAddFirstKR":"Let’s add your first key result",
-	"letsAddAnotherKR":"Let’s add another key result"
+	"AddAnotherKeyRes": "Add another key result",
+	"wantAddAnother": "Want to add another key result… go ahead",
+	"addFourthKey": "Add your fourth key result. Remember to stay focused though",
+	"addFifthKey": "Five key results can be too much, but add if it is really needed",
+	"specialObjectiveKey": "This must be a special objective if it needs more key results",
+	"letsAddFirstKR": "Let’s add your first key result",
+	"letsAddAnotherKR": "Let’s add another key result"
 }
