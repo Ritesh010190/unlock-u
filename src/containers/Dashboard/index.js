@@ -17,6 +17,7 @@ import {
 	getOkrStatusList,
 	getEmployeeViewGoals,
 	getDashboardDetail,
+	getDeltaScore,
 	getDashboardUpdatedDetails,
 	checkAlignStatus,
 	downloadPdf,
@@ -123,6 +124,7 @@ const mapStateToProps = (state) => {
 		directReportResultStatus: state.alignReducer.directReportResultStatus,
 		okrFilterData: state.okrReducer.okrFilterData,
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
+		deltaScoreData: state.okrReducer.deltaScoreResult,
 	};
 };
 
@@ -156,6 +158,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeeViewGoals,
 			updateRoute,
 			getDashboardDetail,
+			getDeltaScore,
 			getDashboardUpdatedDetails,
 			updatePrevRoute,
 			checkAlignStatus,

@@ -210,40 +210,42 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	useEffect(() => {
-		const filteredArray = originalGoalList.filter((item: any) => {
-			const scoreArray = alignmentFilterData;
-			const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
-			if (checkedProgress.length > 0) {
-				let scoreObject = checkedProgress.find((scoreItem: any) => {
-					if (scoreItem.type === 'progress') {
-						return item.okrProgress === scoreItem.code;
+		if (alignmentFilterData){
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const scoreArray = alignmentFilterData;
+				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
+				if (checkedProgress.length > 0) {
+					let scoreObject = checkedProgress.find((scoreItem: any) => {
+						if (scoreItem.type === 'progress') {
+							return item.okrProgress === scoreItem.code;
+						}
+						if (scoreItem.type === 'type') {
+							if (scoreItem.code === 'Assigned') {
+								return item.isAssigned;
+							}
+							if (scoreItem.code === 'Aligned') {
+								return item.isAligned;
+							}
+							if (scoreItem.code === 'Standalone') {
+								return item.assignmentTypeId === 1;
+							}
+							if (scoreItem.code === 'Individual') {
+								return item.teamId === 0;
+							}
+						}
+						if (scoreItem.type === 'private') {
+							return item.isPrivate;
+						}
+					});
+					if (typeof scoreObject === 'undefined') {
+						return false;
 					}
-					if (scoreItem.type === 'type') {
-						if (scoreItem.code === 'Assigned') {
-							return item.isAssigned;
-						}
-						if (scoreItem.code === 'Aligned') {
-							return item.isAligned;
-						}
-						if (scoreItem.code === 'Standalone') {
-							return item.assignmentTypeId === 1;
-						}
-						if (scoreItem.code === 'Individual') {
-							return item.teamId === 0;
-						}
-					}
-					if (scoreItem.type === 'private') {
-						return item.isPrivate;
-					}
-				});
-				if (typeof scoreObject === 'undefined') {
-					return false;
 				}
-			}
-			return true;
-		});
-		setMyGoalList(filteredArray);
-	}, [props.alignmentFilterData]);
+				return true;
+			});
+			setMyGoalList(filteredArray);
+		}
+	}, [alignmentFilterData, listOkrResult]);
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
@@ -251,6 +253,7 @@ export const Goals: React.FC<any> = (props) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
+			props.getDeltaScore(data, isLoader);
 			fetchIfTeamVisible();
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -260,6 +263,7 @@ export const Goals: React.FC<any> = (props) => {
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
 				props.getDashboardDetail(data, isLoader);
+				props.getDeltaScore(data, isLoader);
 				fetchIfTeamVisible();
 			}
 		}
