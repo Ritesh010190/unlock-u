@@ -41,6 +41,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		setKRContributorDetailDashboard,
 		krContributorDetailDashboard,
 		defaultKRDashboardDateError,
+		setAssignmentTypeId,
 	} = props;
 
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
@@ -135,7 +136,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
 		}
-
 		if (type === 3) {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -147,7 +147,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
-			if (contributorDefaultData.goalTypeId === 2) {
+			if (contributorDefaultData.goalTypeId === 1) {
+				setKRContributorDetail({
+					...contributorDefaultData,
+					...myObj,
+					assignmentTypeId: Enums.TWO,
+					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				});
+				//Do not set assignment in case of team objective
+			} else {
 				setKRContributorDetail({
 					...contributorDefaultData,
 					...myObj,
@@ -155,13 +164,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 				});
-			} else {
-				setKRContributorDetail({
-					...contributorDefaultData,
-					...myObj,
-					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
-					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
-				});
+				if (type === 1) {
+					setAssignmentTypeId(Enums.ONE);
+				}
 			}
 		} else {
 			setKRContributorDetail({
@@ -409,6 +414,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...krContributorDetailDashboard,
 				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 			});
+
+		type === 1 && setAssignmentTypeId(item?.assignmentTypeId ? item?.assignmentTypeId : null);
+
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
 			const updatedData =

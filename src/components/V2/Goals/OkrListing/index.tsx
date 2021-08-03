@@ -36,6 +36,7 @@ import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
+import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -141,6 +142,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [currentObjective, setCurrentObjective] = useState<any>({});
+	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -948,7 +950,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<Fragment>
-						{!currentUser && <Dashboard {...props} />}
+						{!currentUser && !showArchiveList && <Dashboard {...props} />}
 						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
@@ -1352,6 +1354,12 @@ export const OkrListing: React.FC<any> = (props) => {
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
+			if (selectedAssignmentTypeId !== null) {
+				krDetails = { ...krDetails, assignmentTypeId: selectedAssignmentTypeId };
+				if (krDetails && krDetails.contributors.length > 0) {
+					krDetails.contributors[0].assignmentTypeId = selectedAssignmentTypeId;
+				}
+			}
 			const response = await props.updateKrAttributes(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
@@ -1546,14 +1554,15 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getFilter = () => (
-		<GoalOkrFilter
-			{...props}
-			t={t}
-			filterCondition={filterCondition}
-			clearAllFilter={props.clearAllFilter}
-			uncheckFilterCondition={props.uncheckFilterCondition}
-			filterList={props.filterList}
-		/>
+		// <GoalOkrFilter
+		// 	{...props}
+		// 	t={t}
+		// 	filterCondition={filterCondition}
+		// 	clearAllFilter={props.clearAllFilter}
+		// 	uncheckFilterCondition={props.uncheckFilterCondition}
+		// 	filterList={props.filterList}
+		// />
+		<AlignmentMapFilter viewName={'okrView'} {...props} />
 	);
 
 	const getListHeader = () => (
@@ -1750,6 +1759,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							selectedContributorDetails={selectedContributorDetails}
 							getCurrencyIcon={getCurrencyIcon}
 							objectiveDetail={objectiveKRDetails.okrDetails}
+							setAssignmentTypeId={setAssignmentTypeId}
 							keyAttribute={
 								objectiveKRDetails && objectiveKRDetails.krDetails
 									? objectiveKRDetails.krDetails

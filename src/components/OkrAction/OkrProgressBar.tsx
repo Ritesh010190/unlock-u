@@ -715,8 +715,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>
-									$
+								<Typography variant='body1' className='currencyWrapper'>
+									<Typography className='currencyIcon'>
+										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+									</Typography>
 									{type === 'krAlignmentMap'
 										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
 										: formatNumberWithCommas(okr.startValue)}
@@ -724,8 +726,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
-								<Typography variant='body1'>
-									$
+								<Typography variant='body1' className='currencyWrapper'>
+									<Typography className='currencyIcon'>
+										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+									</Typography>
 									{type === 'krAlignmentMap'
 										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
 										: formatNumberWithCommas(okr.targetValue)}
@@ -991,7 +995,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						open={openProgressDetail}
 						anchorEl={anchorEl}
 						placement='bottom'
-						transition
+						//transition
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -1143,7 +1147,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								step={10}
 								disabled
 							/>
-							{<Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+							{okr.keyProgressTime && <Typography variant='body2'>Updated {getTime(okr.keyProgressTime)}</Typography>}
 						</Box>
 					)}
 				</Fragment>

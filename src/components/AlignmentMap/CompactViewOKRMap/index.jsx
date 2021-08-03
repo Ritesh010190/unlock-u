@@ -42,12 +42,12 @@ let alignmentData = [];
 export default class CompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		this.state = {
-			mapData: alignResult,
-			loggedInUser: userDetail,
-		};
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// this.state = {
+		// 	mapData: alignResult,
+		// 	loggedInUser: userDetail,
+		// };
 		template = this.diagramTemplate;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();

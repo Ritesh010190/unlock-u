@@ -14,7 +14,6 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;
 	const okr = data.data;
-
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
 		if (krDetail.status === 200) {

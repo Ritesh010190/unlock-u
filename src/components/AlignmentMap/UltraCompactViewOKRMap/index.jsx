@@ -216,28 +216,18 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 	render() {
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
-		if (alignResult && alignResult.length <= 0) {
-			return (
-				<Box className='welcome-content'>
-					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
-					</Box>
-				</Box>
-			);
-		} else {
-			alignmentData = alignResult;
-			alignmentData =
-				alignmentData &&
-				alignmentData.length > 0 &&
-				alignmentData.map((item, i) => {
-					//item.index = i + 1;
-					if (item.parent.length === 0) {
-						item.parent = '';
-					}
-					return item;
-				});
-			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
-		}
+		alignmentData = alignResult;
+		alignmentData =
+			alignmentData &&
+			alignmentData.length > 0 &&
+			alignmentData.map((item, i) => {
+				//item.index = i + 1;
+				if (item.parent.length === 0) {
+					item.parent = '';
+				}
+				return item;
+			});
+		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>

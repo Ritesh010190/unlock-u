@@ -9,6 +9,7 @@ import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
 import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
+import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed } = props;
@@ -16,6 +17,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const contributorDetails = directData.contributorsLastSevenDaysProgress;
+	const [okranchorEl, setOkrAnchorEl] = useState<any>(null);
+	const [okropen, okrsetOpen] = useState<boolean>(false);
 	/**
 	 * Method to redirect user to people view when click on card
 	 * @param e eventObject
@@ -50,14 +53,20 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 	};
+	const handleOpen = (event: any) => {
+		setOkrAnchorEl(event.currentTarget);
+		okrsetOpen(true);
+	};
+	const handleClose = () => {
+		okrsetOpen(false);
+		setOkrAnchorEl(null);
+	};
 	return (
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
 					onClick={(e) => {
-						if (props.panelUsed !== ALIGNMENTMAPS) {
-							handleCardClick(e, directData.employeeId);
-						}
+						handleCardClick(e, directData.employeeId);
 					}}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
@@ -96,8 +105,25 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								{props.tabFilter !== 'ultracompact' && (
 									<Typography variant='body2'>{directData?.designation}</Typography>
 								)}
-								<Typography className='contribution-text' variant='body2'>
+								<Typography
+									className='contribution-text'
+									variant='body2'
+									aria-owns={open ? 'mouse-over-popover' : undefined}
+									aria-haspopup='true'
+									onMouseOver={handleOpen}
+									onMouseLeave={handleClose}
+								>
 									<LinkIcon /> {directData?.contributions} Contribution(s)
+									<AlignmentOkrListPopover
+										{...props}
+										data={data?.data}
+										open={okropen}
+										setOpen={okrsetOpen}
+										anchorEl={okranchorEl}
+										setAnchorEl={setOkrAnchorEl}
+										directReportCard={true}
+										okrListKey={directData.directReportsObjectives}
+									/>
 								</Typography>
 							</Box>
 						</Box>
