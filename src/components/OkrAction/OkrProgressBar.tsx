@@ -92,7 +92,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		} else {
 			setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
 		}
-		console.log('----------', anchorEl, e.currentTarget);
+		// console.log('----------', anchorEl, e.currentTarget);
 		// if (okr.metricId !== 5) {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
@@ -131,7 +131,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		console.log(event, event.currentTarget);
+		// console.log(event, event.currentTarget);
 		// let ele = event.currentTarget.querySelector('.cursor');
 		// console.log('element', ele);
 		// setAnchorEl(null);
