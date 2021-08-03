@@ -681,7 +681,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{objDesc ? <DashIcon /> : <AddIconSvg />}
 								{t('objectiveDescLabel')}
 							</Button>
-							{
+							{goalsAttribute.goalTypeId !== 1 && (
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
@@ -709,7 +709,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										<Grid item>{t('privateLabel')}</Grid>
 									</Grid>
 								</Typography>
-							}
+							)}
 						</Box>
 						<Collapse in={objDesc}>
 							<Box className='obj-desc'>
