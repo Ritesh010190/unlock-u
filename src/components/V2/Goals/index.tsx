@@ -210,7 +210,7 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	useEffect(() => {
-		if (alignmentFilterData){
+		if (alignmentFilterData) {
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);

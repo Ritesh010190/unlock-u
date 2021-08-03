@@ -22,7 +22,7 @@ const INITIAL_STATE = {
 	listOkrStatusSuccess: '',
 	listOkrStatusResult: [],
 	deltaScoreStatus: '',
-	deltaScoreResult:[]
+	deltaScoreResult: [],
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -202,21 +202,21 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				listOkrError: '',
 			};
 		}
-		case actionTypes.FETCH_DELTA_SCORE_PENDING : {
+		case actionTypes.FETCH_DELTA_SCORE_PENDING: {
 			return {
 				...state,
 				deltaScoreStatus: 'pending',
 				deltaScoreResult: [],
 			};
 		}
-		case actionTypes.FETCH_DELTA_SCORE_SUCCESS : {
+		case actionTypes.FETCH_DELTA_SCORE_SUCCESS: {
 			return {
 				...state,
 				deltaScoreStatus: 'success',
 				deltaScoreResult: action.payload.entity,
 			};
 		}
-		case actionTypes.FETCH_DELTA_SCORE_FAILED : {
+		case actionTypes.FETCH_DELTA_SCORE_FAILED: {
 			return {
 				...state,
 				deltaScoreStatus: 'error',

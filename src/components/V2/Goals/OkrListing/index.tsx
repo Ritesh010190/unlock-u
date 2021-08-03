@@ -170,8 +170,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, []);
 
 	//Reset filter on unmount
-	useEffect( () => () => addAlignmentFilter([]), [] );
-
+	useEffect(() => () => addAlignmentFilter([]), []);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -1827,7 +1826,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				</OKRDrawer>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
-			<Box className='my-obj-title' id='obj-header' style={{display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none'}}>
+			<Box
+				className='my-obj-title'
+				id='obj-header'
+				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
 						<Select

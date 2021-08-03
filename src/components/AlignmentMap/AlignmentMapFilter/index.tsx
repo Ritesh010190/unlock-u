@@ -177,7 +177,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			clearFilter();
 		}
 	}, [alignmentFilterData]);
-	
+
 	useEffect(() => {
 		//set Scroll if window height less than 600
 		const { innerHeight } = window;

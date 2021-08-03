@@ -42,9 +42,9 @@ export const Dashboard: React.FC<any> = (props) => {
 	 * @param lastProgress Number
 	 * @returns Number
 	 */
-	const displayScore = (avgScore: number, lastProgress: number) =>{
-		return Math.max(0, (avgScore - lastProgress));
-	}
+	const displayScore = (avgScore: number, lastProgress: number) => {
+		return Math.max(0, avgScore - lastProgress);
+	};
 
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName, cardType } = cardDetails;
@@ -119,7 +119,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-bottom'>
 					<Box className='user-progress-text'>
 						{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
-						listOkrResult?.isDeltaVisible &&
+							listOkrResult?.isDeltaVisible &&
 							(deltaScoreData?.lastSevenDaysProgress > 0 ? (
 								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 									<ProgressUpArrow />
