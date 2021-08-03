@@ -73,7 +73,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{open ? (
-				<Box className='contributor-details-popover teamPopover'>
+				<Box className=' teamPopover'>
 					<ClickAwayListener onClickAway={handleClose}>
 						<Box className='contributors contibutor-score teams-data'>
 							<Box className='tree-view-popover contributor-details-popover'>
@@ -83,6 +83,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											className='k-widget k-treeview contributor-details-list teams-list teamsDropdown'
 											id='custom-scroll'
 										>
+											<p className='team-tag-popover'>My Team(s)</p>
 											{treeNodesData.map((item: any) => (
 												<Box
 													className={`teamsRow ${
