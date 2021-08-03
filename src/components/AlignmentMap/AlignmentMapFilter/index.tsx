@@ -13,6 +13,7 @@ import {
 	Link,
 	Box,
 	Switch,
+	Tooltip,
 } from '@material-ui/core';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
@@ -179,9 +180,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	}, [alignmentFilterData]);
 
 	useEffect(() => {
-		//set Scroll if window height less than 600
+		//set Scroll if window height less than 700
 		const { innerHeight } = window;
-		if (innerHeight <= 600) {
+		if (innerHeight <= 700) {
 			setScroll(true);
 		}
 	}, []);
@@ -207,7 +208,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 							<Fragment>
 								{item.isChecked && (
 									<ListItem key={index}>
-										<Typography variant='body2'>{item.statusName}</Typography>
+										<Tooltip arrow title={item.statusName}>
+											<Typography variant='body2'>{item.statusName}</Typography>
+										</Tooltip>
 										<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
 											<CancelIcon />
 										</Button>
