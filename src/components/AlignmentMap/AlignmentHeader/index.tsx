@@ -235,14 +235,15 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
 		});
 
-		if (goalType === 2) {
-			const findKrLength = okr && okr.okrViewKeyResults ? okr.okrViewKeyResults?.length : 0;
-			if (findKrLength === 1) {
-				message = t('keyAlignedObjective');
-			}
-		}
+		const findKrLength = okr && okr.okrViewKeyResults ? okr.okrViewKeyResults?.length : 0;
 
-		if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
+		if (Boolean(kr) && findKrLength === 1 && kr.owner !== kr.employeeId) {
+			message = t('deleteConfirmationWithObjectiveOwner');
+		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount === 0) {
+			message = t('keyAlignedObjective');
+		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount && kr.contributorCount > 0) {
+			message = t('deleteConfirmationWithKrcontributor');
+		} else if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
 			message = t('deleteConfirmationWithKr');
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 1) {
 			message = t('deleteConfirmationWithOkr');
