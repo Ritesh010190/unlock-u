@@ -284,7 +284,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const getUserTeams = async () => {
 		setApiCalled(true);
-		const apiRes = await props.getUserTeamsData('?goalType=1&empId='+ loggedInUserDetail?.employeeId);
+		const apiRes = await props.getUserTeamsData('?goalType=1&empId=' + loggedInUserDetail?.employeeId);
 		setTreeNodesData(null);
 		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {

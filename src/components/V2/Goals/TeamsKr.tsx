@@ -414,7 +414,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</div>
 									{treeNodesData != null && treeNodesData.length > 0 ? (
 										<Box>
-											<div className='k-widget k-treeview contributor-details-list teams-list matListTeams' id='custom-scroll'>
+											<div
+												className='k-widget k-treeview contributor-details-list teams-list matListTeams'
+												id='custom-scroll'
+											>
 												{treeNodesData.map((item: any) => (
 													<Box>
 														<ListItem>
