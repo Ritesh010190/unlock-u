@@ -71,6 +71,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setOpen(false);
 		setNextClicked(false);
+		setIsParentChecked(false);
 	};
 
 	const deleteContributorFromKR = async (contributor: any) => {
@@ -250,6 +251,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	};
 
 	const handleNext = async () => {
+		handleInputThrottled('');
 		setNextClicked(true);
 	};
 
@@ -393,12 +395,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 						className={
 							keyAttribute && !keyAttribute.goalKeyId
 								? 'contributor-details-popover createdPopover'
-								: 'contributor-details-popover'
+								: 'contributor-details-popover teams-section-kr'
 						}
 					>
 						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='contributors contibutor-score teams-data' id='custom-scroll'>
-								<Box className='tree-view-popover contributor-details-popover'>
+							<Box className='contributors contibutor-score teams-data'>
+								<Box className='teams-section-kr tree-view-popover contributor-details-popover'>
 									<div className='search-btn'>
 										<div className='search-icon'>
 											<SearchIcon />
@@ -412,7 +414,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</div>
 									{treeNodesData != null && treeNodesData.length > 0 ? (
 										<Box>
-											<div className='k-widget k-treeview contributor-details-list teams-list matListTeams'>
+											<div className='k-widget k-treeview contributor-details-list teams-list matListTeams' id='custom-scroll'>
 												{treeNodesData.map((item: any) => (
 													<Box>
 														<ListItem>
