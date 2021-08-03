@@ -70,6 +70,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		scrollTo,
 		setHighlightGoalId,
 		isTeamTabVisible,
+		addAlignmentFilter,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -168,11 +169,15 @@ export const OkrListing: React.FC<any> = (props) => {
 		backUrlNavigation();
 	}, []);
 
+	//Reset filter on unmount
+	useEffect(() => () => addAlignmentFilter([]), []);
+
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 		const cUrl = window.location.href.split('/');
 		if (backUrl && backUrl.url && cUrl.indexOf(backUrl.url.substr(1)) > -1) {
 			if (backUrl.tabToOpen && backUrl.tabToOpen === 'TEAMSOKR') {
+				addAlignmentFilter([]);
 				setTabValue(1);
 				// execute when back to teams deatails view
 				const teamDetails = JSON.parse(getLocalStorageItem('teamId') || '{}');
@@ -180,6 +185,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setOpenTeamDetails(teamDetails);
 				}
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+				addAlignmentFilter([]);
 				setTabValue(2);
 			}
 		}
@@ -1698,6 +1704,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
+		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
 		if (newValue === 0) {
@@ -1818,89 +1825,93 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				</OKRDrawer>
 			)}
-			{!currentUser && props.listOkrSuccess === 'success' && (
-				<Box className='my-obj-title' id='obj-header'>
-					<Fragment>
-						<Box className='obj-title-wrap'>
-							<Select
-								className='okr-type-select'
-								displayEmpty={true}
-								value={showArchiveList ? 1 : 0}
-								open={openOkrType}
-								onClose={handleOkrTypeClose}
-								onOpen={handleOkrTypeOpen}
-								onChange={handleOkrTypeChange}
-								MenuProps={{
-									anchorOrigin: {
-										vertical: 'bottom',
-										horizontal: 'left',
-									},
-									transformOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									PopoverClasses: { paper: 'okr-default-dropdown' },
-									getContentAnchorEl: null,
+			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
+			<Box
+				className='my-obj-title'
+				id='obj-header'
+				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+			>
+				<Fragment>
+					<Box className='obj-title-wrap'>
+						<Select
+							className='okr-type-select'
+							displayEmpty={true}
+							value={showArchiveList ? 1 : 0}
+							open={openOkrType}
+							onClose={handleOkrTypeClose}
+							onOpen={handleOkrTypeOpen}
+							onChange={handleOkrTypeChange}
+							MenuProps={{
+								anchorOrigin: {
+									vertical: 'bottom',
+									horizontal: 'left',
+								},
+								transformOrigin: {
+									vertical: 'top',
+									horizontal: 'left',
+								},
+								PopoverClasses: { paper: 'okr-default-dropdown' },
+								getContentAnchorEl: null,
+							}}
+						>
+							<MenuItem
+								value={0}
+								onClick={() => {
+									// setIsExpandAll(false);
+									showHideArchiveList(0);
 								}}
 							>
-								<MenuItem
-									value={0}
-									onClick={() => {
-										// setIsExpandAll(false);
-										showHideArchiveList(0);
-									}}
-								>
-									{t('myGoals')}
-								</MenuItem>
-								<MenuItem
-									value={1}
-									onClick={() => {
-										// setIsExpandAll(false);
-										showHideArchiveList(1);
-										scrollTo();
-									}}
-								>
-									{t('archive')}
-								</MenuItem>
-							</Select>
-							{/* <Typography variant='h3' className='home-title'>
-						{showArchiveList ? t('archive') : t('myGoals')}
-						</Typography> */}
-							<OkrListingTabs
-								handleTabChange={handleTabChange}
-								isTeamTabVisible={isTeamTabVisible}
-								tabValue={tabValue}
-								userDetail={userDetail}
-							/>
-							{!showAddGoal && (
-								<Box className='goal-okr-filter'>
-									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-								</Box>
-							)}
-						</Box>
-						<Box className='my-obj-title-right'>
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
+								{t('myGoals')}
+							</MenuItem>
+							<MenuItem
+								value={1}
+								onClick={() => {
+									// setIsExpandAll(false);
+									showHideArchiveList(1);
+									scrollTo();
+								}}
+							>
+								{t('archive')}
+							</MenuItem>
+						</Select>
+						{/* <Typography variant='h3' className='home-title'>
+					{showArchiveList ? t('archive') : t('myGoals')}
+					</Typography> */}
+						<OkrListingTabs
+							handleTabChange={handleTabChange}
+							isTeamTabVisible={isTeamTabVisible}
+							tabValue={tabValue}
+							userDetail={userDetail}
+						/>
+						{!showAddGoal && (
+							<Box className='goal-okr-filter'>
+								{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+							</Box>
+						)}
+					</Box>
+					<Box className='my-obj-title-right'>
+						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
 
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							<CreateAlignOkr
-								{...props}
-								isTeamSearch={true}
-								showAddGoalForm={showAddGoalForm}
-								currentCycleId={currentCycleId}
-								year={year}
-							/>
-						</Box>
-					</Fragment>
-				</Box>
-			)}
+						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						<CreateAlignOkr
+							{...props}
+							isTeamSearch={true}
+							showAddGoalForm={showAddGoalForm}
+							currentCycleId={currentCycleId}
+							year={year}
+						/>
+					</Box>
+				</Fragment>
+			</Box>
+			{/* )} */}
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (

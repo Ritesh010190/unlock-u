@@ -531,7 +531,7 @@
 			}
 		}
 		.card-toggle {
-			@include flex;
+			@include inline-flex;
 			align-items: center;
 			.btn3 {
 				svg {
