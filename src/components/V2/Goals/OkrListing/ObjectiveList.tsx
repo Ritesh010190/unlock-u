@@ -59,6 +59,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		listOkrResult,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -235,12 +236,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					<InfoIcon />
 					<Typography variant='body2'>Action Required</Typography>
 				</Box>
-				<Box className='draft-action-message'>
-					<InfoIcon />
-					<Typography variant='body2' className='drafted-alert'>
-						{t('savedAsDraft')}
-					</Typography>
-				</Box>
+				<Tooltip
+					title={`This item will be available till ${getMonthDate(
+						listOkrResult.goalSubmitDate
+					)}. Submit it, if you want to keep it.`}
+					arrow
+				>
+					<Box className='draft-action-message'>
+						<InfoIcon />
+						<Typography variant='body2' className='drafted-alert'>
+							{t('savedAsDraft')}
+						</Typography>
+					</Box>
+				</Tooltip>
 			</Box>
 		);
 	};
