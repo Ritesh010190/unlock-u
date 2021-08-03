@@ -139,7 +139,7 @@ export const Goals: React.FC<any> = (props) => {
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
-				if(props.listOkrResult.isDeltaVisible){
+				if (props.listOkrResult.isDeltaVisible) {
 					const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 					props.getDeltaScore(data, true);
 				}
