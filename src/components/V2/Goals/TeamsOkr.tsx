@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { Avatar, Box, Typography, Chip, Menu, Tooltip, ListItemText } from '@material-ui/core';
+import { Avatar, Box, Typography, Chip, Menu, Tooltip } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
@@ -31,7 +31,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 	const handleClose = () => {
 		setOpen(false);
-		//this.setState({ s1: [], selectedTeamIds: [] });
 	};
 	const nodeClicked = (args: any) => {
 		let nodeDetails: any = Object.assign({}, args);
@@ -56,15 +55,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 
 	const handleClose1 = () => {
 		setModalProps({ ...setModalProps, anchorEl: null });
-	};
-
-	const getColor = (id: any, key: any) => {
-		const getSelected =
-			treeNodesData &&
-			treeNodesData.filter((item: any) => {
-				return item.id === parseInt(id);
-			});
-		return getSelected && getSelected.length > 0 && getSelected[0][key];
 	};
 
 	const handleCloseModal = (e: any, action: any) => {
@@ -140,23 +130,21 @@ export const TeamsOkr: React.FC<any> = (props) => {
 								if (!editEnabled) {
 									return (
 										<>
-											{getRandomColor(getColor(element.id, 'colorCode')) !== '' && (
-												<Tooltip title={element.fullname} arrow>
-													<Chip
-														label={element.fullname}
-														className={`selected-t1 assigned-${index} `}
-														onDelete={() => {
-															handleDelete(element.id);
-														}}
-														deleteIcon={<CloseIcon />}
-														title={element.fullname}
-														style={{
-															backgroundColor: getRandomBackgroundColor(getColor(element.id, 'backGroundColorCode')),
-															color: getRandomColor(getColor(element.id, 'colorCode')),
-														}}
-													/>
-												</Tooltip>
-											)}
+											<Tooltip title={element.fullname} arrow>
+												<Chip
+													label={element.fullname}
+													className={`selected-t1 assigned-${index} `}
+													onDelete={() => {
+														handleDelete(element.id);
+													}}
+													deleteIcon={<CloseIcon />}
+													title={element.fullname}
+													style={{
+														backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
+														color: getRandomColor(element.colorCode),
+													}}
+												/>
+											</Tooltip>
 										</>
 									);
 								} else {
