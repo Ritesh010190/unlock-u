@@ -210,6 +210,7 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	useEffect(() => {
+		//check if user update any okrs
 		if (alignmentFilterData.length > 0) {
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
@@ -244,7 +245,7 @@ export const Goals: React.FC<any> = (props) => {
 				return true;
 			});
 			setMyGoalList(filteredArray);
-		}else{
+		} else {
 			setMyGoalList(originalGoalList);
 		}
 	}, [alignmentFilterData, listOkrResult, originalGoalList]);
