@@ -199,3 +199,6 @@ export const UPDATE_GOAT_TYPE = 'UPDATE_GOAT_TYPE';
 export const ADD_ALIGNMENT_FILTER = 'ADD_ALIGNMENT_FILTER';
 export const ADD_ORGANISATION_FILTER = 'ADD_ORGANISATION_FILTER';
 export const ADD_TEAMOKR_FILTER = 'ADD_TEAMOKR_FILTER';
+
+/** ================ Alignment Map Action types =========================*/
+export const ALIGNMENT_MAP_ACTION = 'ALIGNMENT_MAP_ACTION';
