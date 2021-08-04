@@ -53,6 +53,7 @@ interface CreateKeyResultProps {
 	isAutoSaving?: any;
 	okrMasterData?: any;
 	placeHolderTxt?: any;
+	quarterSymbol?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -72,6 +73,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKr,
 		isAutoSaving,
 		placeHolderTxt,
+		quarterSymbol,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -375,6 +377,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														module='add-key'
 													/>
 												</Box>
+												<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
 											</Box>
 										</Box>
 										<Box className='okr-col4'>
