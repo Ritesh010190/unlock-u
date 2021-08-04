@@ -213,7 +213,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		//check if user update any okrs
-		if (alignmentFilterData.length > 0) {
+		if (alignmentFilterData && alignmentFilterData.length > 0) {
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);

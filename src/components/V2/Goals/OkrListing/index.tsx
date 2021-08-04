@@ -170,7 +170,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, []);
 
 	//Reset filter on unmount
-	useEffect(() => () => addAlignmentFilter([]), []);
+	useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -1568,7 +1568,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, [tabValue]);
 
-	const getFilter = () => (
+	const getFilter = () => {
 		// <GoalOkrFilter
 		// 	{...props}
 		// 	t={t}
@@ -1577,10 +1577,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		// 	uncheckFilterCondition={props.uncheckFilterCondition}
 		// 	filterList={props.filterList}
 		// />
-		<Box className='goal-okr-filter alignment-map-filter'>
-			<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
-		</Box>
-	);
+		if (props.alignmentFilterData) {
+			return (
+				<Box className='goal-okr-filter alignment-map-filter'>
+					<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
+				</Box>
+			);
+		}
+	};
 
 	const getListHeader = () => (
 		<OkrListingHead
