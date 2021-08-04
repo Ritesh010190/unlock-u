@@ -500,29 +500,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const openSettingsDrawer = async (okrObj: any) => {
-		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		let getKR = currentORK[0].myGoalsDetails;
-		let obj = {
-			kr: getKR,
-			okr: currentORK[0],
-			actionType: 'editGoal',
-			goalDetail: {},
-			showAttributeDrawer: true,
-		};
-		getKR[0] = {
-			...getKR[0],
-			contributors: getKR[0].contributors.filter(
-				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-			),
-		};
-		setGoalsAttribute(currentORK[0]);
-		setOpenObjectAttribute(true);
-		setdataUpdated(obj);
-		// setGoalDetail(obj);
-	};
-
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
@@ -536,7 +513,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-kr-card relaxed-card'>
 				<Box className='alignment-kr kr-list'>
-					{okr.okrViewKeyResults && krItem && (
+					{okr && okr.okrViewKeyResults && krItem && (
 						<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
 							{/* {okr?.parent !== '' && (
 								<IconButton className='connect-icon connect-icon-link'>

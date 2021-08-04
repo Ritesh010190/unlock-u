@@ -30,8 +30,8 @@ export class DiagramJsonHelper {
 					if (!parentKrData.childOkrs) {
 						parentKrData.childOkrs = [];
 					}
-					if (!parentKrData.childOkrs.find((c: string) => c === 'sta:' + data[this.bindProps.krId]))
-						parentKrData.childOkrs.push('sta:' + data[this.bindProps.krId]);
+					if (!parentKrData.childOkrs.find((c: string) => c === "sta:" + data[this.bindProps.krId]))
+						parentKrData.childOkrs.push("sta:" + data[this.bindProps.krId]);
 				}
 			} else if (data?.okrViewKeyResults && data.okrViewKeyResults?.length > 0) {
 				for (let j = 0; j < data.okrViewKeyResults.length; j++) {
@@ -82,7 +82,8 @@ export class DiagramJsonHelper {
 			if (okr.objectiveType === 2 && okr[this.bindProps.krId] === krId) {
 				okrResult = okr;
 			}
-			if (!okrResult) okrResult = this.GetOkrResultObject(krId, okr);
+			if (!okrResult)
+				okrResult = this.GetOkrResultObject(krId, okr);
 		}
 		if (okrResult) {
 			return okrResult;

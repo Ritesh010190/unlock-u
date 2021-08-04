@@ -39,6 +39,7 @@ let diagramLayoutHelper;
 let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
+let diagramRendered = false;
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -52,6 +53,89 @@ export default class TeamMap extends SampleBase {
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
+	}
+
+	updateNodeData(nextProps) {
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		let okrObj = {};
+		let krObj = {};
+		nextProps.alignmentMapAction.value.forEach((item) => {
+			if (item.okrId) {
+				okrObj[item.okrId] = item;
+			}
+			if (item.krId) {
+				krObj[item.krId] = item;
+			}
+		});
+
+		// console.log('objs', okrObj, krObj);
+
+		let nodeToUpdate = nextProps.alignmentMapAction.value
+			.map((item) =>
+				nodes.find(
+					(node) =>
+						(item.okrId && node.data.objectiveId === item.okrId) || (!item.okrId && node.data.objectiveId === item.krId)
+				)
+			)
+			.filter((i) => i && i.data)
+			.map((i) => ({ ...i.data }))
+			.map((j) => ({
+				...j,
+				score:
+					j.objectiveType === 1
+						? okrObj[j.objectiveId]
+							? okrObj[j.objectiveId].okrScore
+							: j.score
+						: krObj[j.objectiveId]
+						? krObj[j.objectiveId].krScore
+						: j.score,
+				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
+					...kr,
+					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
+				})),
+			}));
+
+		// console.log(nodeToUpdate);
+
+		nodeToUpdate.forEach((item) => {
+			setTimeout(() => {
+				this.refreshNodeData(item);
+			}, 0);
+		});
+	}
+
+	shouldComponentUpdate(nextProps, nextState) {
+		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+		if (
+			diagramInstance &&
+			diagramInstance.nodes &&
+			nextProps.alignmentMapAction.value &&
+			nextProps.alignmentMapAction.value.length &&
+			this.props.alignmentMapAction.value &&
+			this.props.alignmentMapAction.value.length &&
+			nextProps.alignmentMapAction.status &&
+			nextProps.alignmentMapAction.status === 'PENDING'
+		) {
+			let alignmentMapAction = {
+				...nextProps.alignmentMapAction,
+				status: 'PROCESSING',
+			};
+			this.props.setAlignmentMapAction(alignmentMapAction);
+
+			// update node and diagram
+			this.updateNodeData(nextProps);
+
+			alignmentMapAction = {
+				...nextProps.alignmentMapAction,
+				status: 'COMPLETED',
+			};
+			this.props.setAlignmentMapAction(alignmentMapAction);
+		}
+		// return true;
+		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+			return true;
+		}
+		return false;
 	}
 
 	onItemClick(args) {
@@ -95,13 +179,48 @@ export default class TeamMap extends SampleBase {
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
+	refreshNodeData(data) {
+		let objectiveUniqueId = data.objectiveUniqueId;
+		if (diagramInstance && objectiveUniqueId) {
+			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
+			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
+			if (nodeToUpdate) {
+				nodeToUpdate.data = data;
+				let reactProps = nodeToUpdate.reactProps;
+				reactProps.setOkrData.forEach((f) => {
+					f({ data: {} });
+					f(nodeToUpdate);
+				});
+				if (reactProps.setKrData) {
+					reactProps.setKrData.forEach((f) => {
+						f({ data: {} });
+						f(nodeToUpdate);
+					});
+				}
+			}
+		}
+	}
+	setReactProps(nodeId, propName, propValue) {
+		if (diagramInstance && !diagramRendered) {
+			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
+			if (actualNode) {
+				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
+				actualNode['reactProps'][propName] = actualNode['reactProps'][propName]
+					? actualNode['reactProps'][propName]
+					: [];
+				actualNode['reactProps'][propName].push(propValue);
+			}
+		}
+	}
 	diagramTemplate = (node) => {
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
 					<StandaloneCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setOpenDrawer={this.props.setOpenDrawer}
@@ -127,10 +246,12 @@ export default class TeamMap extends SampleBase {
 				);
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+				const [nodeObj, setKrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
 				return (
 					<KrResultItemCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						krItemId={node.data.krItemId}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
@@ -161,10 +282,12 @@ export default class TeamMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
-						data={node}
+						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
 						setModalProps={this.props.setModalProps}

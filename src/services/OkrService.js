@@ -43,6 +43,7 @@ import {
 	ALIGNMENT_DIRECT_REPORTS_LIST,
 	GET_LINK_OBJECTIVE_DATA,
 	OWNER_CHANGE_DATA,
+	UPDATE_PROGRESS,
 	DELTA_SCORE,
 } from '../config/api-url';
 
@@ -103,3 +104,4 @@ export const getLinkOwnerDataApi = (data) => getRequest(`${GET_LINK_OWNER_DATA}?
 
 export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTIVE_DATA}/${data}`, data);
 export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${data}`, data);
+export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
