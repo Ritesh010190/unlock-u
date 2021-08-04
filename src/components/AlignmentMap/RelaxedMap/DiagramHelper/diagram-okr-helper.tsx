@@ -86,8 +86,7 @@ export class DiagramOkrHelper {
 		return pts;
 	}
 	updateOverview() {
-		if (this.ref_overview && this.ref_overview.current)
-			this.ref_overview.current.updateOverview();
+		if (this.ref_overview && this.ref_overview.current) this.ref_overview.current.updateOverview();
 	}
 	//#endregion
 
@@ -255,9 +254,25 @@ export class DiagramOkrHelper {
 		let w = myOkrData[0].width;
 		let hS = 200;
 		let top = 50;
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, (y - h / 2 - top), 100, 'MY OKRs');
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Parent_OKRs', x - (w + hS), (y - h / 2 - top), 130, 'PARENT OKRs');
-		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_Contributor_OKRs', x + (w + hS), (y - h / 2 - top), 180, 'CONTRIBUTER OKRs');
+		this.CreateOkrLabel(diagramIns, myOkrData[0], 'okrlabel_My_OKRs', x, y - h / 2 - top, 100, 'MY OKRs');
+		this.CreateOkrLabel(
+			diagramIns,
+			myOkrData[0],
+			'okrlabel_Parent_OKRs',
+			x - (w + hS),
+			y - h / 2 - top,
+			130,
+			'PARENT OKRs'
+		);
+		this.CreateOkrLabel(
+			diagramIns,
+			myOkrData[0],
+			'okrlabel_Contributor_OKRs',
+			x + (w + hS),
+			y - h / 2 - top,
+			180,
+			'CONTRIBUTER OKRs'
+		);
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
 	}
 

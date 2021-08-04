@@ -107,7 +107,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
-		// const resp = await props.updateKrProgressValue(data); // dashbaord update 
+		// const resp = await props.updateKrProgressValue(data); // dashbaord update
 		const resp = await props.updateProgress(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			const alignmentMapAction = {
