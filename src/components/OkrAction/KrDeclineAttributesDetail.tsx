@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Avatar, Box, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, FormLabel, List, ListItem, TextField, Typography } from '@material-ui/core';
 import DeclineImage from '../../images/decline-img.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { getFullName, getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { clone } from 'lodash';
+import { Enums } from '../../config/enums';
 
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 	const {
@@ -73,6 +74,52 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
 				<form className='okr-attributes-form kr-decline-form' noValidate autoComplete='off'>
+					<Box className='decline-kr-row user-message-info'>
+						{sourceContributor?.imagePath ? (
+							<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} className='user-img' />
+						) : (
+							<Avatar
+								className='user-img'
+								style={{
+									backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
+									color: getRandomColor(sourceContributor?.colorCode),
+								}}
+							>
+								{getUserName(sourceContributor)}
+							</Avatar>
+						)}
+						<Box className='user-info'>
+							<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
+							<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
+						</Box>
+					</Box>
+					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
+						<Box className='decline-kr-row'>
+							<FormLabel component='legend'>Objective</FormLabel>
+							<Typography>{orphanKRData?.objectiveName}</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
+					<Box className='decline-kr-row'>
+						<FormLabel component='legend'>Key Result</FormLabel>
+						<Typography>{orphanKRData?.keyDescription}</Typography>
+					</Box>
+					<Box className='decline-kr-row kr-metrics-fileds'>
+						<Box className='current-value'>
+							<FormLabel component='legend'>Current</FormLabel>
+							<Typography>{orphanKRData?.startDate}</Typography>
+						</Box>
+
+						<Box className='matrics-field-seprator' component='span'>
+							{'/'}
+						</Box>
+
+						<Box className='target-value'>
+							<FormLabel component='legend'>Target</FormLabel>
+							<Typography>{orphanKRData?.dueDate}</Typography>
+						</Box>
+					</Box>
 					<Box className='decline-img-section'>
 						<AnimatedIcon className='' width='358' type='image/svg+xml' alt='Decline' imagePath={DeclineImage} />
 					</Box>
