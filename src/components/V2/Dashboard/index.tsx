@@ -57,7 +57,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							<Typography className='bold-text' variant='h3'>
 								{`${cardData[0].score}%`}
 							</Typography>
-							{cardData[0]?.isDeltaVisible &&
+							{listOkrResult?.isDeltaVisible &&
 								(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
 									<Typography variant='body2' className='progress-started'>
 										<ProgressUpArrow />
