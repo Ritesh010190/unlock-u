@@ -1577,12 +1577,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		// 	uncheckFilterCondition={props.uncheckFilterCondition}
 		// 	filterList={props.filterList}
 		// />
-		if(props.alignmentFilterData){
+		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
 				</Box>
-			)
+			);
 		}
 	};
 
