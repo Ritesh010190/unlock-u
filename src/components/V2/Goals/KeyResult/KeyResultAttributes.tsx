@@ -715,7 +715,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true, showMessage: boolean = true) => {
+	const deleteContributorFromKR = async (
+		contributor: any,
+		updateContributor: boolean = true,
+		showMessage: boolean = true
+	) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
 			if (updateContributor) {

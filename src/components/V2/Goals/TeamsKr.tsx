@@ -92,7 +92,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				let contributorIs = contributorDetails.filter((cont: any) => childId == cont.employeeId);
 				if (contributorIs.length > 0) {
 					counter++;
-					if(total === counter) {
+					if (total === counter) {
 						showMessage = true;
 					}
 					deleteContributorFromKR(contributorIs[0], showMessage);
