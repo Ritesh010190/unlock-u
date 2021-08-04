@@ -107,12 +107,14 @@ export default class CompactViewOKRMap extends SampleBase {
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
-		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+		// console.log('update', nextProps, nextProps.alignmentMapAction, this.props);
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
+			this.props.alignmentMapAction &&
 			this.props.alignmentMapAction.value &&
 			this.props.alignmentMapAction.value.length &&
 			nextProps.alignmentMapAction.status &&
@@ -134,7 +136,10 @@ export default class CompactViewOKRMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+		if (
+			nextProps.alignmentMapAction &&
+			nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType
+		) {
 			return true;
 		}
 		return false;

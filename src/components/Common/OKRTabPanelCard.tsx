@@ -6,7 +6,7 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
-import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, HOME, USER_VIEW, PEOPLEMAPS } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
@@ -41,9 +41,15 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					tabToOpen: 'directReport',
 				})
 			);
-			props.resetOkr();
-			props.history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
+
+			if (panelUsed === '/alignment-maps') {
+				props.history.push(PEOPLEMAPS);
+				props.updateRoute(PEOPLEMAPS);
+			} else {
+				props.resetOkr();
+				props.history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+			}
 		}
 	};
 
