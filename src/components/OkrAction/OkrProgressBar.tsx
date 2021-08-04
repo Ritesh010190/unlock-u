@@ -89,9 +89,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
 
-		if(type === 'kr' || type === 'okr'){
+		if (type === 'kr' || type === 'okr') {
 			setProgressValue(okr.currentValue || okr.krCurrentValue);
-		}else{
+		} else {
 			//For alignment
 			if (okr.metricId === 3 || okr.metricId === 2) {
 				setProgressValue(okr.krCurrentValue);
