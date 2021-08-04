@@ -2091,7 +2091,7 @@
 	}
 }
 .teams-section-kr.contributor-details-popover {
-	max-height: none;
+	max-height: 570px;
 }
 .teams-section-kr {
 	.teams-listing {
@@ -2217,6 +2217,11 @@
 }
 .kr-assign-contributor-attr .kr-field-row.assigned-btn {
 	padding-bottom: 0;
+}
+.kr-assign-contributor{
+	.contributor-details-popover{
+		max-height:570px;
+	}
 }
 .assigned-btn .MuiButton-label span {
 	padding-right: 0.5em;

@@ -715,7 +715,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true) => {
+	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true, showMessage: boolean = true) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
 			if (updateContributor) {
@@ -739,11 +739,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 				}
-
-				enqueueSnackbar(response?.data?.messageList?.Result, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				if (showMessage) {
+					enqueueSnackbar(response?.data?.messageList?.Result, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				}
 				// fetchOkr();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				const errorMessages = Object.values(response?.data?.messageList);

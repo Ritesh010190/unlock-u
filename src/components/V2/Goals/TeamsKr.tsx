@@ -74,8 +74,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setIsParentChecked(false);
 	};
 
-	const deleteContributorFromKR = async (contributor: any) => {
-		await deleteContributor(contributor, false);
+	const deleteContributorFromKR = async (contributor: any, showMessage: boolean) => {
+		await deleteContributor(contributor, false, showMessage);
 	};
 
 	const handleCloseModal = (e: any, action: any) => {
@@ -84,11 +84,18 @@ export const TeamsKr: React.FC<any> = (props) => {
 				...modalProps,
 				open: false,
 			});
+			let showMessage = false;
+			let total = modalProps.data.missingContributor.length;
+			let counter = 0;
 			modalProps.data.missingContributor.forEach((contributor: any) => {
 				let childId = contributor.split('_')[1];
 				let contributorIs = contributorDetails.filter((cont: any) => childId == cont.employeeId);
 				if (contributorIs.length > 0) {
-					deleteContributorFromKR(contributorIs[0]);
+					counter++;
+					if(total === counter) {
+						showMessage = true;
+					}
+					deleteContributorFromKR(contributorIs[0], showMessage);
 				}
 			});
 			setSelectedValues(modalProps.data.selectedT);
@@ -394,7 +401,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 					<Box
 						className={
 							keyAttribute && !keyAttribute.goalKeyId
-								? 'contributor-details-popover createdPopover'
+								? 'createdPopover'
 								: 'contributor-details-popover teams-section-kr'
 						}
 					>
