@@ -203,5 +203,6 @@ export const fetchDirectsReportsMap = (data) => {
 export const setAlignmentMapAction = (actionData) => ({
 	type: actionTypes.ALIGNMENT_MAP_ACTION,
 	actionType: actionData.actionType,
+	status: actionData.status,
 	value: actionData.value,
 });

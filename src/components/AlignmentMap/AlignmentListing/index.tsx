@@ -112,6 +112,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			const alignmentMapAction = {
 				actionType: 'UPDATE_PROGRESS',
+				status: 'PENDING',
 				value: resp.data.entityList,
 			};
 			props.setAlignmentMapAction(alignmentMapAction);

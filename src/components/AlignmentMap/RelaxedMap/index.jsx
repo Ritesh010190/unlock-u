@@ -39,6 +39,7 @@ let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
+let diagramRendered = false;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -54,20 +55,13 @@ export default class RelaxedMap extends SampleBase {
 		ref_overview = React.createRef();
 	}
 
-	shouldComponentUpdate(nextProps, nextState) {
-		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
-		if (
-			diagramInstance &&
-			diagramInstance.nodes &&
-			nextProps.alignmentMapAction.value &&
-			nextProps.alignmentMapAction.value.length
-		) {
-			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-			// console.log('nodeds', nodes);
-			nodes.forEach((node) => {
+	updateNodeData(nextProps) {
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		// console.log('nodeds', nodes);
+		/* nodes.forEach((node) => {
 				nextProps.alignmentMapAction.value.forEach((item) => {
 					if (node.data.objectiveType === 1 && node.data.objectiveId === item.okrId) {
-						// console.log('okr', node.data.objectiveId);
+						console.log('okr', node.data.objectiveId);
 						node.data.score = item.okrScore;
 						node.data.okrViewKeyResults.forEach((i) => {
 							if (i.krId === item.krId) {
@@ -87,7 +81,81 @@ export default class RelaxedMap extends SampleBase {
 						}, 0);
 					}
 				});
-			});
+			}); */
+		let okrObj = {};
+		let krObj = {};
+		nextProps.alignmentMapAction.value.forEach((item) => {
+			if (item.okrId) {
+				okrObj[item.okrId] = item;
+			}
+			if (item.krId) {
+				krObj[item.krId] = item;
+			}
+		});
+
+		// console.log('objs', okrObj, krObj);
+
+		let nodeToUpdate = nextProps.alignmentMapAction.value
+			.map((item) =>
+				nodes.find(
+					(node) =>
+						(item.okrId && node.data.objectiveId === item.okrId) || (!item.okrId && node.data.objectiveId === item.krId)
+				)
+			)
+			.filter((i) => i && i.data)
+			.map((i) => ({ ...i.data }))
+			.map((j) => ({
+				...j,
+				score:
+					j.objectiveType === 1
+						? okrObj[j.objectiveId]
+							? okrObj[j.objectiveId].okrScore
+							: j.score
+						: krObj[j.objectiveId]
+						? krObj[j.objectiveId].krScore
+						: j.score,
+				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
+					...kr,
+					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
+				})),
+			}));
+
+		// console.log(nodeToUpdate);
+
+		nodeToUpdate.forEach((item) => {
+			// console.log('...update heppens here...', item);
+			setTimeout(() => {
+				this.refreshNodeData(item);
+			}, 0);
+		});
+	}
+
+	shouldComponentUpdate(nextProps, nextState) {
+		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+		if (
+			diagramInstance &&
+			diagramInstance.nodes &&
+			nextProps.alignmentMapAction.value &&
+			nextProps.alignmentMapAction.value.length &&
+			this.props.alignmentMapAction.value &&
+			this.props.alignmentMapAction.value.length &&
+			nextProps.alignmentMapAction.status &&
+			nextProps.alignmentMapAction.status === 'PENDING'
+		) {
+			let alignmentMapAction = {
+				...nextProps.alignmentMapAction,
+				status: 'PROCESSING',
+			};
+			this.props.setAlignmentMapAction(alignmentMapAction);
+
+			// update node and diagram
+			this.updateNodeData(nextProps);
+
+			alignmentMapAction = {
+				...nextProps.alignmentMapAction,
+				status: 'COMPLETED',
+			};
+			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
 		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
@@ -147,12 +215,13 @@ export default class RelaxedMap extends SampleBase {
 			if (nodeToUpdate) {
 				nodeToUpdate.data = data;
 				let reactProps = nodeToUpdate.reactProps;
-				reactProps.setOkrData.forEach(f => {
+				reactProps.setOkrData.forEach((f) => {
+					console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});
 				if (reactProps.setKrData) {
-					reactProps.setKrData.forEach(f => {
+					reactProps.setKrData.forEach((f) => {
 						f({ data: {} });
 						f(nodeToUpdate);
 					});
@@ -161,11 +230,13 @@ export default class RelaxedMap extends SampleBase {
 		}
 	}
 	setReactProps(nodeId, propName, propValue) {
-		if (diagramInstance) {
+		if (diagramInstance && !diagramRendered) {
 			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
 			if (actualNode) {
 				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
-				actualNode['reactProps'][propName] = actualNode['reactProps'][propName] ? actualNode['reactProps'][propName] : [];
+				actualNode['reactProps'][propName] = actualNode['reactProps'][propName]
+					? actualNode['reactProps'][propName]
+					: [];
 				actualNode['reactProps'][propName].push(propValue);
 			}
 		}
@@ -286,6 +357,7 @@ export default class RelaxedMap extends SampleBase {
 		diagramTimer = setTimeout(() => {
 			this.toggleDiagramLoading(false);
 			this.onAfterDiagramCreated();
+			diagramRendered = true;
 		}, 10);
 	}
 	onAfterDiagramCreated() {
