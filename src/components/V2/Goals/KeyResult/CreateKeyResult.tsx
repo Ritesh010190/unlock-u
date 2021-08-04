@@ -290,6 +290,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
+	const [krFocus, setKrFocus] = useState(false);
+	const handleKRFocus = () => setKrFocus(true);
+	const handleKRBlur = () => setKrFocus(false);
+
 	return (
 		<Fragment>
 			{keyData && (
@@ -304,6 +308,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										className='add-kr 90899'
 										value={keyData.keyDescription}
 										onChange={handleKRNameChange}
+										onFocus={handleKRFocus}
+										onBlur={handleKRBlur}
 										multiline
 										error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
 										helperText={
@@ -321,7 +327,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										}
 									/>
 								</Box>
-								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
+								(Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar) ? (
 									<Fragment>
 										<Box className='okr-col2 contributors'>
 											<Box className='contributors-avatar-group'>

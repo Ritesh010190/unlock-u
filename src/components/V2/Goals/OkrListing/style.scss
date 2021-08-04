@@ -282,6 +282,7 @@
 	.my-obj-listing-content {
 		padding: 0;
 		margin-bottom: 1em;
+		// cursor: pointer;
 		.my-obj-listing-inner {
 			padding: 0.3125em;
 			position: relative;
@@ -289,7 +290,7 @@
 			background-color: $backgroundColor1;
 			@include border-radius(0.375em);
 			@include box-shadow(0px 0px 5px $color3Light4);
-			cursor: default;
+			cursor: pointer;
 			&:hover,
 			&.active-okr-list {
 				@include box-shadow(0px 10px 30px $color3Light3);
@@ -530,7 +531,7 @@
 			}
 		}
 		.card-toggle {
-			@include flex;
+			@include inline-flex;
 			align-items: center;
 			.btn3 {
 				svg {
@@ -1894,7 +1895,7 @@
 	-webkit-touch-callout: none;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	&.teams-list {
-		max-height: 486px;
+		max-height: 360px;
 		&.teamsDropdown{
 			padding:1em 0;
 			.e-active{
@@ -1934,7 +1935,7 @@
 			}
 		}
 		.tree-child{
-			padding-left: 4rem;
+			padding-left: 3rem;
 		}
 	}
 	ul.k-treeview-lines.k-group {
@@ -1983,6 +1984,9 @@
 	.owner-info {
 		padding-right: 1em;
 		@include flex;
+		.contributor-info{
+			padding-left: 0em;
+		}
 	}
 	&.dropdown-active {
 		.owner-info {
@@ -2009,6 +2013,7 @@
 			margin-top: .3em;
 			letter-spacing: 0.1px;
 			font-size: $textSize4;
+			width: fit-content;
 		}
 		.secondary-text-span{
 			font-size:12px;
@@ -2048,6 +2053,17 @@
 		// background-color: $backgroundColor19;
 		z-index: -999;
 	}
+}
+.teams-section-kr.contributor-details-popover{
+		 max-height:none;
+
+}
+.teams-section-kr{
+	.teams-listing{
+	.contributor-info{
+		padding-left:0em;
+	}
+}
 }
 .k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item {
 	padding: 1em 0 1em 1.3em;
@@ -2211,6 +2227,18 @@
 }
 .owner-detail {
 	padding-bottom: 1.875em;
+	.teams-listing{
+		.contributor-info{
+			padding-left:0em;
+		}
+	}
+}
+.teams-section-kr{
+	.teams-list{
+		.MuiListItemIcon-root{
+           min-width:45px;
+		}
+	}
 }
 
 .MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover,
@@ -2633,6 +2661,22 @@ span.text-name {
 				display: none;
 			}
 			.teams-list {
+				p.team-tag-popover{
+					display: flex;
+					flex-direction: row;
+					font-size: 12px;
+					color:#626262;padding: 0em 0em 1em 2em;
+					&:after{
+						content: "";
+						flex: 1 1;
+						border-bottom:2px solid #EFEFEF;
+						margin:auto;
+						margin-left:0.5em;
+						
+
+					}
+
+				}
 				ul {
 					padding: 1em 0;
 					li {

@@ -202,3 +202,7 @@ export const ADD_TEAMOKR_FILTER = 'ADD_TEAMOKR_FILTER';
 
 /** ================ Alignment Map Action types =========================*/
 export const ALIGNMENT_MAP_ACTION = 'ALIGNMENT_MAP_ACTION';
+/**================= Fetch delta score ================== */
+export const FETCH_DELTA_SCORE_PENDING = 'FETCH_DELTA_SCORE_PENDING';
+export const FETCH_DELTA_SCORE_SUCCESS = 'FETCH_DELTA_SCORE_SUCCESS';
+export const FETCH_DELTA_SCORE_FAILED = 'FETCH_DELTA_SCORE_FAILED';

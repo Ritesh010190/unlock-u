@@ -136,11 +136,13 @@ export const Goals: React.FC<any> = (props) => {
 			if (props.listOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
-
 				updateCheckedOption(false);
-
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				if (props.listOkrResult.isDeltaVisible) {
+					const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getDeltaScore(data, true);
+				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
@@ -210,56 +212,45 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	useEffect(() => {
-		const filteredArray = originalGoalList.filter((item: any) => {
-			const scoreArray = alignmentFilterData;
-			const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
-			if (checkedProgress.length > 0) {
-				let scoreObject = checkedProgress.find((scoreItem: any) => {
-					if (scoreItem.type === 'progress') {
-						return item.okrProgress === scoreItem.code;
+		//check if user update any okrs
+		if (alignmentFilterData.length > 0) {
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const scoreArray = alignmentFilterData;
+				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
+				if (checkedProgress.length > 0) {
+					let scoreObject = checkedProgress.find((scoreItem: any) => {
+						if (scoreItem.type === 'progress') {
+							return item.okrProgress === scoreItem.code;
+						}
+						if (scoreItem.type === 'type') {
+							if (scoreItem.code === 'Assigned') {
+								return item.isAssigned;
+							}
+							if (scoreItem.code === 'Aligned') {
+								return item.isAligned;
+							}
+							if (scoreItem.code === 'Standalone') {
+								return item.assignmentTypeId === 1;
+							}
+							if (scoreItem.code === 'Individual') {
+								return item.teamId === 0;
+							}
+						}
+						if (scoreItem.type === 'private') {
+							return item.isPrivate;
+						}
+					});
+					if (typeof scoreObject === 'undefined') {
+						return false;
 					}
-					if (scoreItem.type === 'type') {
-						if (scoreItem.code === 'Assigned') {
-							return item.isAssigned;
-						}
-						if (scoreItem.code === 'Aligned') {
-							return item.isAssigned;
-						}
-						if (scoreItem.code === 'Standalone') {
-							return item.assignmentTypeId === 1;
-						}
-						if (scoreItem.code === 'Individual') {
-							return item.teamId === 0;
-						}
-					}
-					if (scoreItem.type === 'private') {
-						return item.isPrivate;
-					}
-				});
-				if (typeof scoreObject === 'undefined') {
-					return false;
 				}
-
-				// const scoreObject = checkedProgress.find((scoreItem: any) => item.okrProgress === scoreItem.code);
-				// if (typeof scoreObject === 'undefined') {
-				// 	return false;
-				// }
-				// const newObject = checkedProgress.find((filterItem:any) => {
-				// 	if (filterItem.code === 'Assigned') {
-				// 		return item.isAssigned;
-				// 	}
-				// 	if (filterItem.code === 'Aligned') {
-				// 		return item.isAssigned;
-				// 	}
-				// });
-				// if (typeof newObject === 'undefined') {
-				// 	return false;
-				// }
-			}
-			return true;
-		});
-		setMyGoalList(filteredArray);
-	}, [props.alignmentFilterData]);
+				return true;
+			});
+			setMyGoalList(filteredArray);
+		} else {
+			setMyGoalList(originalGoalList);
+		}
+	}, [alignmentFilterData, listOkrResult, originalGoalList]);
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
@@ -453,9 +444,9 @@ export const Goals: React.FC<any> = (props) => {
 					return false;
 				}
 			}
-			const privateArray = okrMasterData.okrTypes;
+			const privateArray = okrMasterData?.okrTypes;
 			const checkedType = privateArray?.filter((it: any) => it.checked);
-			if (checkedType.length > 0) {
+			if (checkedType && checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
 					if (privateItem.statusName === 'Assigned') {
 						return item.isAssigned;

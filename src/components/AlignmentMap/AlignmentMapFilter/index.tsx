@@ -13,13 +13,14 @@ import {
 	Link,
 	Box,
 	Switch,
+	Tooltip,
 } from '@material-ui/core';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
-	const { listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData } = props;
+	const { listOkrStatusResult, addAlignmentFilter, alignmentFilterData, viewName, okrMasterData, viewPage } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [selectArrayId, setSelectArrayId] = useState<any>([]);
@@ -27,6 +28,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const [filterApplied, setfilterApplied] = useState<boolean>(false);
 	const [filterObjs, setFilterObjs] = useState<any>([]);
 	const [byTypes, setByTypes] = useState<any>([]);
+	const [scroll, setScroll] = useState<any>(false);
 	// this is static filter, object schema is same for fitler
 	const [privateOkr, setPrivateOkr] = useState<any>({
 		id: 100,
@@ -177,6 +179,14 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData]);
 
+	useEffect(() => {
+		//set Scroll if window height less than 700
+		const { innerHeight } = window;
+		if (innerHeight <= 700) {
+			setScroll(true);
+		}
+	}, []);
+
 	const onChangePrivateOkr = (e: any) => {
 		e.preventDefault();
 		setPrivateOkr({ ...privateOkr, isChecked: !privateOkr.isChecked });
@@ -198,7 +208,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 							<Fragment>
 								{item.isChecked && (
 									<ListItem key={index}>
-										<Typography variant='body2'>{item.statusName}</Typography>
+										<Tooltip arrow title={item.statusName}>
+											<Typography variant='body2'>{item.statusName}</Typography>
+										</Tooltip>
 										<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
 											<CancelIcon />
 										</Button>
@@ -232,7 +244,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
-								<Fragment>
+								<Box className={viewPage && scroll && viewPage === 'okrDashboard' ? 'okrDashboard' : ''}>
 									{/* {Show these option only for okr view} */}
 									{viewName && viewName === 'okrView' && (
 										<>
@@ -308,7 +320,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											</List>
 										</Box>
 									)}
-								</Fragment>
+								</Box>
 							</Paper>
 						</ClickAwayListener>
 					</Grow>

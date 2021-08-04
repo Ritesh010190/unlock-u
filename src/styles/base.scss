@@ -144,6 +144,7 @@ body {
 		border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
 	}
 	.MuiTooltip-tooltip {
+		max-width: 166px;
 		font-size: $textSize2;
 		padding: 0.75em;
 	}
@@ -1461,8 +1462,28 @@ body {
 }
 .calender-date {
 	.MuiInputAdornment-positionEnd {
-		position: absolute;
+		// position: absolute;
 		right: -0.5em;
+	}
+	button {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		width: 100%;
+		&:hover{
+			background-color: transparent;
+		}
+		svg {
+			path {
+				fill: $color1;
+			}
+		}
+		.MuiTouchRipple-root{
+			display: none;
+		}
 	}
 }
 
