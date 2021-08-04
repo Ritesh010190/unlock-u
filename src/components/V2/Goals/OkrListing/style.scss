@@ -1159,15 +1159,19 @@
 		}
 	}
 	.decline-kr-row {
-		padding-bottom: 1.25em;
+		padding-bottom: 1.25em !important;
 		.MuiFormLabel-root {
 			font-size: 16px;
 			line-height: 22px;
 			color: #626262;
 			padding-bottom: 0.5em;
 		}
+		.MuiBox-root {
+			padding-bottom: 0px !important;
+			animation: none !important;
+		}
 	}
-	.kr-metrics-fileds {
+	.kr-metrics-fileds-wrap {
 		@include flex;
 		.matrics-field-seprator {
 			display: flex;
@@ -1175,6 +1179,14 @@
 			align-items: flex-end;
 			padding-bottom: 0 !important;
 			color: #626262;
+		}
+		svg {
+			max-width: 0.8em;
+			margin-right: 0.2em;
+		}
+		.currency-icon-wrap {
+			@include flex;
+			align-items: center;
 		}
 	}
 	.user-message-info {

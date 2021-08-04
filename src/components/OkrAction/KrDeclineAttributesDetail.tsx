@@ -120,25 +120,26 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 						<Typography>{orphanKRData?.keyDescription}</Typography>
 					</Box>
 					<Box className='decline-kr-row kr-metrics-fileds'>
-						<Box className='current-value'>
-							<FormLabel component='legend'>Current</FormLabel>
-							<Typography>
-								{orphanKRData?.metricName}
-								{getMetricIcon()}
-								{orphanKRData?.currentValue}
-							</Typography>
-						</Box>
+						<Box className='kr-metrics-fileds-wrap'>
+							<Box className='current-value'>
+								<FormLabel component='legend'>Current</FormLabel>
+								<Box className='currency-icon-wrap'>
+									{getMetricIcon()}
+									<Typography>{orphanKRData?.currentValue}</Typography>
+								</Box>
+							</Box>
 
-						<Box className='matrics-field-seprator' component='span'>
-							{'/'}
-						</Box>
+							<Box className='matrics-field-seprator' component='span'>
+								{'/'}
+							</Box>
 
-						<Box className='target-value'>
-							<FormLabel component='legend'>Target</FormLabel>
-							<Typography>
-								{getMetricIcon()}
-								{orphanKRData?.targetValue}
-							</Typography>
+							<Box className='target-value'>
+								<FormLabel component='legend'>Target</FormLabel>
+								<Box className='currency-icon-wrap'>
+									{getMetricIcon()}
+									<Typography>{orphanKRData?.targetValue}</Typography>
+								</Box>
+							</Box>
 						</Box>
 					</Box>
 					{/* <Box className='decline-img-section'>
