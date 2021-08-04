@@ -1158,6 +1158,44 @@
 			}
 		}
 	}
+	.decline-kr-row {
+		padding-bottom: 1.25em !important;
+		.MuiFormLabel-root {
+			font-size: 16px;
+			line-height: 22px;
+			color: #626262;
+			padding-bottom: 0.5em;
+		}
+		.MuiBox-root {
+			padding-bottom: 0px !important;
+			animation: none !important;
+		}
+	}
+	.kr-metrics-fileds-wrap {
+		@include flex;
+		.matrics-field-seprator {
+			display: flex;
+			margin: 0 2em;
+			align-items: flex-end;
+			padding-bottom: 0 !important;
+			color: #626262;
+		}
+		svg {
+			max-width: 0.8em;
+			margin-right: 0.2em;
+		}
+		.currency-icon-wrap {
+			@include flex;
+			align-items: center;
+		}
+	}
+	.user-message-info {
+		@include flex;
+		align-items: center;
+		.user-img {
+			margin-right: 0.625em;
+		}
+	}
 }
 .popper-progress-bar {
 	z-index: 9990;
@@ -1654,14 +1692,14 @@
 	}
 }
 
-.teamOkrListing{
+.teamOkrListing {
 	.my-obj-listing {
 		.my-obj-listing-content {
-			.my-obj-listing-inner{
-				.okr-head > svg{
+			.my-obj-listing-inner {
+				.okr-head > svg {
 					display: none;
 				}
-			} 
+			}
 		}
 	}
 }
@@ -1901,40 +1939,38 @@
 			.e-active{
 				background: #e5f0ff;
 			}
-			.teamsRow{
+			.teamsRow {
 				padding: 0 24px;
 				cursor: pointer;
-				&:hover{
+				&:hover {
 					background: #e5f0ff;
 				}
-				.contributor-info{
-					p{
-                        color:#292929;
-						font-weight:500;
-						
+				.contributor-info {
+					p {
+						color: #292929;
+						font-weight: 500;
 					}
-					p.secondary-text-div{
-						font-size:12px;
-						color:#626262;
-
+					p.secondary-text-div {
+						font-size: 12px;
+						color: #626262;
 					}
 				}
 			}
 		}
 	}
-	&.matListTeams{
-		.MuiListItem-gutters{
-			padding:0 10px;
-			.triggerIcon{
+	&.matListTeams {
+		.MuiListItem-gutters {
+			padding: 0 10px;
+			.triggerIcon {
 				line-height: 2.5;
 				cursor: pointer;
 			}
-			.expand_icon{
+			.expand_icon {
 				-webkit-transform: rotate(-90deg);
 				cursor: pointer;
 			}
 		}
-		.tree-child{
+		.tree-child {
 			padding-left: 3rem;
 		}
 	}
@@ -1984,7 +2020,7 @@
 	.owner-info {
 		padding-right: 1em;
 		@include flex;
-		.contributor-info{
+		.contributor-info {
 			padding-left: 0em;
 		}
 	}
@@ -2010,13 +2046,13 @@
 			padding: 0 0.625em;
 			background: #e3e5e5;
 			@include border-radius(3px);
-			margin-top: .3em;
+			margin-top: 0.3em;
 			letter-spacing: 0.1px;
 			font-size: $textSize4;
 			width: fit-content;
 		}
-		.secondary-text-span{
-			font-size:12px;
+		.secondary-text-span {
+			font-size: 12px;
 		}
 	}
 }
@@ -2054,16 +2090,15 @@
 		z-index: -999;
 	}
 }
-.teams-section-kr.contributor-details-popover{
-		 max-height:none;
-
+.teams-section-kr.contributor-details-popover {
+	max-height: none;
 }
-.teams-section-kr{
-	.teams-listing{
-	.contributor-info{
-		padding-left:0em;
+.teams-section-kr {
+	.teams-listing {
+		.contributor-info {
+			padding-left: 0em;
+		}
 	}
-}
 }
 .k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item {
 	padding: 1em 0 1em 1.3em;
@@ -2227,16 +2262,16 @@
 }
 .owner-detail {
 	padding-bottom: 1.875em;
-	.teams-listing{
-		.contributor-info{
-			padding-left:0em;
+	.teams-listing {
+		.contributor-info {
+			padding-left: 0em;
 		}
 	}
 }
-.teams-section-kr{
-	.teams-list{
-		.MuiListItemIcon-root{
-           min-width:45px;
+.teams-section-kr {
+	.teams-list {
+		.MuiListItemIcon-root {
+			min-width: 45px;
 		}
 	}
 }
@@ -2651,17 +2686,17 @@ span.text-name {
 .teamPopover {
 	.teams-data {
 		.tree-view-popover {
-			width:400px;
+			width: 400px;
 			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
-            border-radius: 6px;
-			.k-treeview{
-				min-width:400px;
+			border-radius: 6px;
+			.k-treeview {
+				min-width: 400px;
 			}
 			.disp-none {
 				display: none;
 			}
 			.teams-list {
-				p.team-tag-popover{
+				p.team-tag-popover {
 					display: flex;
 					flex-direction: row;
 					font-size: 12px;
@@ -2670,13 +2705,10 @@ span.text-name {
 					&:after{
 						content: "";
 						flex: 1 1;
-						border-bottom:2px solid #EFEFEF;
-						margin:auto;
-						margin-left:0.5em;
-						
-
+						border-bottom: 2px solid #efefef;
+						margin: auto;
+						margin-left: 0.5em;
 					}
-
 				}
 				ul {
 					padding: 1em 0;

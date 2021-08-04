@@ -824,6 +824,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setShowKr={setShowKr}
 					autoSaveData={autoSaveData}
 					isAutoSaving={isAutoSaving}
+					quarterSymbol={quarterSymbol}
 					{...props}
 				/>
 			)}
