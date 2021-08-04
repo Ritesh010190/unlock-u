@@ -86,18 +86,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		// setProgressValue(okr.currentValue || okr.krCurrentValue);
-		// console.log('metric', okr);
-		if (okr.metricId === 3 || okr.metricId === 2) {
-			setProgressValue(okr.krCurrentValue);
-		} else {
-			setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
-		}
-		// console.log('----------', anchorEl, e.currentTarget);
-		// if (okr.metricId !== 5) {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
-		// }
+
+		if(type === 'kr' || type === 'okr'){
+			setProgressValue(okr.currentValue || okr.krCurrentValue);
+		}else{
+			//For alignment
+			if (okr.metricId === 3 || okr.metricId === 2) {
+				setProgressValue(okr.krCurrentValue);
+			} else {
+				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
+			}
+		}
 	};
 	const handleClose = (event: any) => {
 		if (event) {
