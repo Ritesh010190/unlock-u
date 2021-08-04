@@ -3,11 +3,51 @@ import { Avatar, Box, List, ListItem, TextField, Typography } from '@material-ui
 import DeclineImage from '../../images/decline-img.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { getFullName, getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { clone } from 'lodash';
 
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
-	const { declineMessage, setDeclineMessage, okr, kr } = props;
+	const {
+		declineMessage,
+		setDeclineMessage,
+		okr,
+		kr,
+		durationCycleDetail,
+		setOrphanKRData,
+		okrMasterData,
+		orphanKRData,
+		KRType,
+	} = props;
 	const [sourceContributor, setSourceContributor] = useState<any>();
+	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 
+	useEffect(() => {
+		const { metricId } = keyData;
+		if (metricId) {
+			const { metricMasters } = okrMasterData;
+			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+			const selectedCurrencyId = keyData?.currencyId ? keyData.currencyId : keyData?.currencyId;
+			let selectedCurrencyDetail: any = {};
+			const selectedMetric =
+				metricMasters && metricMasters.length
+					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+					: null;
+			if (selectedMetric && selectedMetric?.name === 'Currency') {
+				const { metricDataMaster } = selectedMetric;
+				const selectedCurrency =
+					metricDataMaster && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+						: null;
+				selectedCurrencyDetail = selectedCurrency;
+			}
+			setOrphanKRData({
+				...orphanKRData,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				metricDescription: selectedMetric && selectedMetric?.description ? selectedMetric?.description : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 	useEffect(() => {
 		const { contributors } = kr;
 		if (contributors) {
