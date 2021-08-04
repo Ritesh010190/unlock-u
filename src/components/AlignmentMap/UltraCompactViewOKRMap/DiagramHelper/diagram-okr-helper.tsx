@@ -13,6 +13,7 @@ export class DiagramOkrHelper {
 	bindProps: any;
 	distInfoLineDefaultStyle = DiagramHelperUtil.distInfoLineDefaultStyle;
 	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
+	ref_overview: any = null;
 	constructor() {
 		this.firstRowHeight = 40;
 		this.krHeight = 36;
@@ -84,6 +85,9 @@ export class DiagramOkrHelper {
 		}
 		return pts;
 	}
+	updateOverview() {
+		if (this.ref_overview && this.ref_overview.current) this.ref_overview.current.updateOverview();
+	}
 	//#endregion
 
 	//#region Okr Templated Nodes Creation
@@ -111,7 +115,7 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			// this.CreateKrResultItems(node, diagramIns);
+			//this.CreateKrResultItems(node, diagramIns);
 		}
 		//this.UpdateChildOffsets(node);
 	}
