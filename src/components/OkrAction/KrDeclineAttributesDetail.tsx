@@ -5,19 +5,10 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { getFullName, getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { clone } from 'lodash';
 import { Enums } from '../../config/enums';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
-	const {
-		declineMessage,
-		setDeclineMessage,
-		okr,
-		kr,
-		durationCycleDetail,
-		setOrphanKRData,
-		okrMasterData,
-		orphanKRData,
-		KRType,
-	} = props;
+	const { declineMessage, setDeclineMessage, okr, kr, setOrphanKRData, okrMasterData, orphanKRData, KRType } = props;
 	const [sourceContributor, setSourceContributor] = useState<any>();
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 
@@ -70,14 +61,35 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 		}, 100);
 	}, []);
 
+	const getMetricIcon = () => {
+		return (
+			<>
+				{orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
+					<PercentageIcon />
+				) : orphanKRData && orphanKRData?.metricName === 'Numbers' ? (
+					<NumbersIcon />
+				) : orphanKRData && orphanKRData?.metricName === 'Currency' ? (
+					<CurrencyIcon />
+				) : orphanKRData && orphanKRData?.metricName === 'Boolean' ? (
+					<BooleanIcon />
+				) : orphanKRData && orphanKRData?.metricName === 'NoUnits' ? (
+					<NoUnitsIcon />
+				) : (
+					<></>
+				)}
+			</>
+		);
+	};
+
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
 				<form className='okr-attributes-form kr-decline-form' noValidate autoComplete='off'>
 					<Box className='decline-kr-row user-message-info'>
-						{sourceContributor?.imagePath ? (
+						{console.log('sourceContributor', sourceContributor)}
+						{sourceContributor && sourceContributor?.imagePath ? (
 							<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} className='user-img' />
-						) : (
+						) : sourceContributor ? (
 							<Avatar
 								className='user-img'
 								style={{
@@ -87,9 +99,11 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							>
 								{getUserName(sourceContributor)}
 							</Avatar>
+						) : (
+							<></>
 						)}
 						<Box className='user-info'>
-							<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
+							<Typography variant='h4'>{sourceContributor ? getFullName(sourceContributor) : ''}</Typography>
 							<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
 						</Box>
 					</Box>
@@ -108,7 +122,11 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 					<Box className='decline-kr-row kr-metrics-fileds'>
 						<Box className='current-value'>
 							<FormLabel component='legend'>Current</FormLabel>
-							<Typography>{orphanKRData?.startDate}</Typography>
+							<Typography>
+								{orphanKRData?.metricName}
+								{getMetricIcon()}
+								{orphanKRData?.currentValue}
+							</Typography>
 						</Box>
 
 						<Box className='matrics-field-seprator' component='span'>
@@ -117,12 +135,15 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 
 						<Box className='target-value'>
 							<FormLabel component='legend'>Target</FormLabel>
-							<Typography>{orphanKRData?.dueDate}</Typography>
+							<Typography>
+								{getMetricIcon()}
+								{orphanKRData?.targetValue}
+							</Typography>
 						</Box>
 					</Box>
-					<Box className='decline-img-section'>
+					{/* <Box className='decline-img-section'>
 						<AnimatedIcon className='' width='358' type='image/svg+xml' alt='Decline' imagePath={DeclineImage} />
-					</Box>
+					</Box> */}
 					{sourceContributor && sourceContributor?.krAssignerMessage && (
 						<Box className='message-trail'>
 							<Typography className='message-trail-label'>Message</Typography>
