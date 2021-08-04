@@ -2013,6 +2013,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (
 				<KrDeclineAttributes
+					{...props}
 					loader={loader}
 					goalList={myGoalList}
 					open={openDrawer.open}
