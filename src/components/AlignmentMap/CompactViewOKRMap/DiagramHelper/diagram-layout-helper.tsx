@@ -57,6 +57,8 @@ export class DiagramLayoutHelper {
 			diagramIns.dataBind();
 		}
 		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);
+		if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
+			diagramOkrHelper.ref_overview.current.updateOverview();
 	}
 
 	PositionNodes(
@@ -152,6 +154,7 @@ export class DiagramLayoutHelper {
 			let zoomDiffPercentage = zoomDiff / intialZoom;
 			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 			diagramInstance.zoomTo(zoomOutOptions);
+
 			diagramInstance.scrollSettings = {
 				verticalOffset: myOkrData.length < 4 ? 80 : 0,
 			};
