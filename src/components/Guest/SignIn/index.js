@@ -1,24 +1,48 @@
 import React, { useEffect } from 'react';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
-
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
-
 import { loginRequest } from '../../../config/azureAuthConfig';
-import { useMsal, useIsAuthenticated } from '@azure/msal-react';
+import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 
 export default function Login(props) {
 	const { instance } = useMsal();
-	const isAuthenticated = useIsAuthenticated();
 	const { enqueueSnackbar } = useSnackbar();
-
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
 	if (userDetail) {
 		setLocalStorageItem('LoginAs', 'user');
 		props.history.push(HOME);
 	}
+
+	/**
+	 * Renders information about the signed-in user or a button to retrieve data about the user
+	 */
+	const ProfileContent = () => {
+		const { instance, accounts } = useMsal();
+		const isAuthenticated = useIsAuthenticated();
+		if (accounts && accounts[0] && isAuthenticated) {
+			setLocalStorageItem('isAuthenticated', isAuthenticated);
+			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
+			// Silently acquires an access token which is then attached to a request for MS Graph data
+			instance
+				.acquireTokenSilent({
+					...loginRequest,
+					account: accounts[0],
+				})
+				.then((response) => {
+					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					const signInStatus = getLocalStorageItem('signInStatus');
+					if (!signInStatus) {
+						//avoid multiple calls
+						props.azureSignInAction({});
+						setLocalStorageItem('signInStatus', 200);
+					}
+				});
+		}
+		return <h5 className='card-title'>Welcome {accounts[0].name}...</h5>;
+	};
 
 	//AAD login
 	const handleLogin = (loginType) => {
@@ -34,22 +58,36 @@ export default function Login(props) {
 					console.log(e);
 				});
 		} else if (loginType === 'redirect') {
-			instance.loginRedirect(loginRequest).catch((e) => {
-				console.log(e);
-			});
+			// handle auth redired/do all initial setup for msal
+			instance
+				.handleRedirectPromise()
+				.then((authResult) => {
+					// Check if user signed in
+					const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+					const isAuthenticated = getLocalStorageItem('isAuthenticated');
+					if (!accounts || !isAuthenticated) {
+						// redirect anonymous user to login page
+						instance.loginRedirect(loginRequest).catch((error) => {
+							console.log(error);
+						});
+					}
+				})
+				.catch((err) => {
+					// TODO: Handle errors
+					console.log(err);
+				});
 		}
 	};
 
 	useEffect(() => {
-		const loginRequired = getLocalStorageItem('signInStatus');
-		if (loginRequired !== '200') {
-			handleLogin('popup');
+		const isAuthenticated = getLocalStorageItem('isAuthenticated');
+		if (!isAuthenticated) {
+			handleLogin('redirect');
 		}
 
 		if (props.signInStatus === 200) {
 			setLocalStorageItem('signInStatus', props.signInStatus);
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
-			//setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
 			setLocalStorageItem('isAbleToDesign', false);
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');
@@ -105,7 +143,13 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-			<div>loading...</div>
+			<AuthenticatedTemplate>
+				<ProfileContent />
+			</AuthenticatedTemplate>
+
+			<UnauthenticatedTemplate>
+				<div>loading...</div>
+			</UnauthenticatedTemplate>
 		</section>
 	);
 }
