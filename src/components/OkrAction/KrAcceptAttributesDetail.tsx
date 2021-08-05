@@ -43,6 +43,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		setIsAcceptKRFormUpdated,
 		KRType,
 		kr,
+		t,
 	} = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -472,7 +473,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
 								<MenuItem className='kr-add-objective kr-add-existing-objective'>
 									<MenuList className='kr-add-objective-wrap-list'>
-										{filterGoal &&
+										{filterGoal && filterGoal.length>0 ?
 											filterGoal.map((item: any, index: any) => (
 												<MenuItem
 													className=''
@@ -508,7 +509,14 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 														</ListItemAvatar>
 													</Box>
 												</MenuItem>
-											))}
+											)) :
+											<MenuItem
+													className=''
+													onClick={(event: any) => setAnchorEl(null)}
+												>
+													{t('NoObjCreated')}
+											</MenuItem>
+										}
 									</MenuList>
 									{/* Date-25-02-2020 - Currently Not in scope */}
 									{/* <MenuList>

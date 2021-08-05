@@ -876,43 +876,51 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
 								<MenuItem className='kr-add-objective kr-add-existing-objective'>
 									<MenuList className='kr-add-objective-wrap-list'>
-										{goalList &&
-											goalList.map((item: any, index: any) => (
+										{
+											(goalList && goalList.length > 0) ?
+												goalList.map((item: any, index: any) => (
+													<MenuItem
+														className=''
+														key={item}
+														selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
+														onClick={(event: any) => handleMenuItemClick(event, item)}
+													>
+														<Box className='kr-add-objective-left'>
+															<Box className='obj-head-title'>
+																<Typography variant='h4'>{item.objectiveName}</Typography>
+															</Box>
+															<Box className='kr-short-info'>
+																<OKRButton
+																	className='btn-grey-border'
+																	text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+																/>
+																<Typography variant='body2'>
+																	{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
+																</Typography>
+															</Box>
+														</Box>
+														<Box className='kr-add-objective-right'>
+															<ListItemAvatar>
+																<UserAvatarGroup
+																	contributorDetails={item.contributors}
+																	avatarClassName='contributor-people-img'
+																	isButtonVisible={false}
+																	isButtonDisable={true}
+																	avatarGroupClassName='contributor-user-avatar'
+																	loginUserAvatar={item}
+																	max={3}
+																/>
+															</ListItemAvatar>
+														</Box>
+													</MenuItem>
+												)) :
 												<MenuItem
 													className=''
-													key={item}
-													selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
-													onClick={(event: any) => handleMenuItemClick(event, item)}
+													onClick={(event: any) => setAnchorEl(null)}
 												>
-													<Box className='kr-add-objective-left'>
-														<Box className='obj-head-title'>
-															<Typography variant='h4'>{item.objectiveName}</Typography>
-														</Box>
-														<Box className='kr-short-info'>
-															<OKRButton
-																className='btn-grey-border'
-																text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
-															/>
-															<Typography variant='body2'>
-																{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
-															</Typography>
-														</Box>
-													</Box>
-													<Box className='kr-add-objective-right'>
-														<ListItemAvatar>
-															<UserAvatarGroup
-																contributorDetails={item.contributors}
-																avatarClassName='contributor-people-img'
-																isButtonVisible={false}
-																isButtonDisable={true}
-																avatarGroupClassName='contributor-user-avatar'
-																loginUserAvatar={item}
-																max={3}
-															/>
-														</ListItemAvatar>
-													</Box>
+													{t('NoObjCreated')}
 												</MenuItem>
-											))}
+										}
 									</MenuList>
 								</MenuItem>
 							</Menu>

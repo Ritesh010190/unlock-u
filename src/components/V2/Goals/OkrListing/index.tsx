@@ -1323,7 +1323,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				employeeId: contributorDetail.employeeId,
 				startDate: contributorDetail.startDate,
 				goalStatusId: contributorDetail.goalStatusId,
-				goalTypeId: Enums.TWO,
+				goalTypeId: contributorDetail.goalTypeId ? contributorDetail.goalTypeId : Enums.TWO,
 				score: contributorDetail.score,
 				keyDescription: contributorDetail.keyResult,
 				dueDate: contributorDetail.dueDate,
@@ -1337,7 +1337,6 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
 			};
-
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
