@@ -1029,7 +1029,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
-			{keyRes && (
+
+			{keyRes && keyData && (
 				<KeyResultAttributes
 					open={keyRes}
 					keyData={keyData}

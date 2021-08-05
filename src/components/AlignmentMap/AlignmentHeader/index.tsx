@@ -78,6 +78,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { employeeId }: any = getUserDetails();
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
+	const [deleteTeamOkrKr, setDeleteTeamOkrKr] = useState<boolean>(false);
 	const keyDetailObject = {
 		id: createUUID(),
 		goalKeyId: Enums.ZERO,
@@ -295,6 +296,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
 					getAlignmentData();
+					setDeleteTeamOkrKr(true); // call team-tab api to refresh listing
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
 				} else {
 					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
@@ -306,6 +308,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
 					getAlignmentData();
+					setDeleteTeamOkrKr(true); // call team-tab api to refresh listing
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
 				}
@@ -809,6 +812,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
 								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								deleteTeamOkrKr={deleteTeamOkrKr}
 							/>
 						}
 					</AlignmentMapTabPanel>
@@ -863,6 +867,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (
 				<KrDeclineAttributes
+					{...props}
 					loader={loader}
 					goalList={myGoalList}
 					open={openDrawer.open}
