@@ -43,8 +43,9 @@ let diagramRendered = false;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
@@ -120,7 +121,7 @@ export default class RelaxedMap extends SampleBase {
 				})),
 			}));
 
-		// console.log(nodeToUpdate);
+		// console.log('nodeToUpdate', nodeToUpdate);
 
 		nodeToUpdate.forEach((item) => {
 			// console.log('...update heppens here...', item);
@@ -137,8 +138,8 @@ export default class RelaxedMap extends SampleBase {
 			diagramInstance.nodes &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
-			this.props.alignmentMapAction.value &&
-			this.props.alignmentMapAction.value.length &&
+			// this.props.alignmentMapAction.value &&
+			// this.props.alignmentMapAction.value.length &&
 			nextProps.alignmentMapAction.status &&
 			nextProps.alignmentMapAction.status === 'PENDING'
 		) {
@@ -158,7 +159,10 @@ export default class RelaxedMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+		if (
+			nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+			nextProps.alignmentMapAction.status === 'RELOAD'
+		) {
 			return true;
 		}
 		return false;
