@@ -906,7 +906,6 @@
 		}
 	}
 }
-
 .kr-accept-attributes-form {
 	.kr-field-row {
 		padding-bottom: 1.875em;
@@ -946,6 +945,15 @@
 			@include flex;
 		}
 	}
+}
+.kr-decline-form {
+	.kr-measure-unit{
+		.MuiBox-root {
+			.measure-btn{
+				margin-right: 1.625em !important;
+			}
+		}
+	} 
 }
 .add-objective-dropdown {
 	.add-objective-select {
@@ -1171,22 +1179,24 @@
 			animation: none !important;
 		}
 	}
-	.kr-metrics-fileds-wrap {
-		@include flex;
-		.matrics-field-seprator {
-			display: flex;
-			margin: 0 2em;
-			align-items: flex-end;
-			padding-bottom: 0 !important;
-			color: #626262;
-		}
-		svg {
-			max-width: 0.8em;
-			margin-right: 0.2em;
-		}
-		.currency-icon-wrap {
+	.kr-metrics-fileds{
+		padding-top: 1em;
+		.kr-metrics-fileds-wrap {
 			@include flex;
-			align-items: center;
+			.matrics-field-seprator {
+				display: flex;
+				margin: 0 2em;
+				align-items: flex-end;
+				padding-bottom: 0 !important;
+				color: #626262;
+			}
+			svg {
+				margin-right: 0.375em;
+			}
+			.currency-icon-wrap {
+				@include flex;
+				align-items: center;
+			}
 		}
 	}
 	.user-message-info {
