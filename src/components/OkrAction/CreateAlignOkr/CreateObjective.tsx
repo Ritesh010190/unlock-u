@@ -381,7 +381,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					}
 					if (validGoalAttributeForm(goalsAttribute)) {
 						setLoader(true);
-						if(goalsAttribute.expand){
+						if (goalsAttribute.expand) {
 							setLocalStorageItem('lastSavedGoal', JSON.stringify(goalsAttribute));
 						}
 						const data = { ...goalsAttribute };
