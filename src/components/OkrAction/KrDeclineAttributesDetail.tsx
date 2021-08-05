@@ -1,14 +1,41 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Avatar, Box, FormLabel, List, ListItem, TextField, Typography } from '@material-ui/core';
-import DeclineImage from '../../images/decline-img.svg';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { getFullName, getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import {
+	getFullName,
+	getCurrencyIcon,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserName,
+} from '../../config/utils';
 import { clone } from 'lodash';
 import { Enums } from '../../config/enums';
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
+import {
+	BooleanIcon,
+	CurrencyIcon,
+	DollarIcon,
+	EuroIcon,
+	NoUnitsIcon,
+	NumbersIcon,
+	PercentageIcon,
+	PoundIcon,
+	RupeeIcon,
+	YenIcon,
+} from '../../config/svg/MyGoalSvg';
+import { OKRButton } from '../Common/OKRButton';
 
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
-	const { declineMessage, setDeclineMessage, okr, kr, setOrphanKRData, okrMasterData, orphanKRData, KRType } = props;
+	const {
+		declineMessage,
+		setDeclineMessage,
+		okr,
+		kr,
+		setOrphanKRData,
+		okrMasterData,
+		orphanKRData,
+		KRType,
+		selectedMetricDetail,
+	} = props;
 	const [sourceContributor, setSourceContributor] = useState<any>();
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 
@@ -61,26 +88,6 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 		}, 100);
 	}, []);
 
-	const getMetricIcon = () => {
-		return (
-			<>
-				{orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
-					<PercentageIcon />
-				) : orphanKRData && orphanKRData?.metricName === 'Numbers' ? (
-					<NumbersIcon />
-				) : orphanKRData && orphanKRData?.metricName === 'Currency' ? (
-					<CurrencyIcon />
-				) : orphanKRData && orphanKRData?.metricName === 'Boolean' ? (
-					<BooleanIcon />
-				) : orphanKRData && orphanKRData?.metricName === 'NoUnits' ? (
-					<NoUnitsIcon />
-				) : (
-					<></>
-				)}
-			</>
-		);
-	};
-
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
@@ -119,27 +126,76 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 						<FormLabel component='legend'>Key Result</FormLabel>
 						<Typography>{orphanKRData?.keyDescription}</Typography>
 					</Box>
-					<Box className='decline-kr-row kr-metrics-fileds'>
-						<Box className='kr-metrics-fileds-wrap'>
-							<Box className='current-value'>
-								<FormLabel component='legend'>Current</FormLabel>
-								<Box className='currency-icon-wrap'>
-									{getMetricIcon()}
-									<Typography>{orphanKRData?.currentValue}</Typography>
-								</Box>
-							</Box>
+					<Box className='kr-field-row kr-measure-unit'>
+						<FormLabel component='legend'>Assigned progress</FormLabel>
+						<Box display='flex'>
+							<OKRButton
+								className={`measure-btn`}
+								icon={
+									orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
+										<PercentageIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'Numbers' ? (
+										<NumbersIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'Currency' ? (
+										<CurrencyIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'Boolean' ? (
+										<BooleanIcon />
+									) : orphanKRData && orphanKRData?.metricName === 'NoUnits' ? (
+										<NoUnitsIcon />
+									) : (
+										<></>
+									)
+								}
+								text={orphanKRData?.metricDescription || ''}
+								disabled={true}
+							/>
+							{orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
+								<></>
+							) : (
+								<Box className='kr-metrics-fileds'>
+									<Box className='kr-metrics-fileds-wrap'>
+										<Box className='current-value'>
+											<FormLabel component='legend'>Current</FormLabel>
+											<Box className='currency-icon-wrap'>
+												{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+													<PercentageIcon />
+												) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+													<NumbersIcon />
+												) : (
+													getCurrencyIcon(
+														selectedMetricDetail?.selectedCurrencyDetail?.name
+															? selectedMetricDetail?.selectedCurrencyDetail.name
+															: 'Dollar'
+													)
+												)}
+												<Typography>{orphanKRData?.currentValue}</Typography>
+											</Box>
+										</Box>
 
-							<Box className='matrics-field-seprator' component='span'>
-								{'/'}
-							</Box>
+										<Box className='matrics-field-seprator' component='span'>
+											{'/'}
+										</Box>
 
-							<Box className='target-value'>
-								<FormLabel component='legend'>Target</FormLabel>
-								<Box className='currency-icon-wrap'>
-									{getMetricIcon()}
-									<Typography>{orphanKRData?.targetValue}</Typography>
+										<Box className='target-value'>
+											<FormLabel component='legend'>Target</FormLabel>
+											<Box className='currency-icon-wrap'>
+												{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+													<PercentageIcon />
+												) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+													<NumbersIcon />
+												) : (
+													getCurrencyIcon(
+														selectedMetricDetail?.selectedCurrencyDetail?.name
+															? selectedMetricDetail?.selectedCurrencyDetail.name
+															: 'Dollar'
+													)
+												)}
+												<Typography>{orphanKRData?.targetValue}</Typography>
+											</Box>
+										</Box>
+									</Box>
 								</Box>
-							</Box>
+							)}
 						</Box>
 					</Box>
 					{/* <Box className='decline-img-section'>
