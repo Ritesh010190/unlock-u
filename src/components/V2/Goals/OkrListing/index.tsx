@@ -1715,10 +1715,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			fetchOkr();
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
-			window.scrollTo({top: 0,});
+			window.scrollTo({ top: 0 });
 			props.updateGoalType('team');
 		} else if (newValue === 2) {
-			window.scrollTo({top: 0,});
+			window.scrollTo({ top: 0 });
 			props.resetAlignment();
 		}
 		const tabToOpen = newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0;

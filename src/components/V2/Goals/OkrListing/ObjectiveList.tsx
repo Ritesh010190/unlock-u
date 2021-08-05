@@ -209,7 +209,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		if(e){
+		if (e) {
 			e.preventDefault();
 			e.stopPropagation();
 		}
@@ -226,17 +226,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
 		) {
 			return true;
-		} else if(localStorage.getItem('lastSavedGoal') !== null){
+		} else if (localStorage.getItem('lastSavedGoal') !== null) {
 			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
-			if(currentOpened.goalObjectiveId === goal.goalObjectiveId){
-				expandKeyResult(null, goal, 'expand')
+			if (currentOpened.goalObjectiveId === goal.goalObjectiveId) {
+				expandKeyResult(null, goal, 'expand');
 				setTimeout(() => {
 					removeLocalStorageItem('lastSavedGoal');
 				}, 2000);
 				return true;
 			}
-		} 
-		else {
+		} else {
 			return false;
 		}
 	};
