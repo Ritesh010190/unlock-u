@@ -17,7 +17,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 
@@ -229,6 +229,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
 						setKrLoader(true);
+						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalDetail.okr))
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });

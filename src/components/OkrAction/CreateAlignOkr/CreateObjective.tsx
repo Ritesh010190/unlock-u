@@ -15,6 +15,7 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
 import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../V2/Goals/CommonMessages';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -380,6 +381,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					}
 					if (validGoalAttributeForm(goalsAttribute)) {
 						setLoader(true);
+						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalsAttribute))
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
