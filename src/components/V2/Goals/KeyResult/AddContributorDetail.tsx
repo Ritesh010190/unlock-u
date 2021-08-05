@@ -876,7 +876,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
 								<MenuItem className='kr-add-objective kr-add-existing-objective'>
 									<MenuList className='kr-add-objective-wrap-list'>
-										{goalList &&
+										{goalList && goalList.length > 0 ? (
 											goalList.map((item: any, index: any) => (
 												<MenuItem
 													className=''
@@ -912,7 +912,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 														</ListItemAvatar>
 													</Box>
 												</MenuItem>
-											))}
+											))
+										) : (
+											<MenuItem className='' onClick={(event: any) => setAnchorEl(null)}>
+												{t('NoObjCreated')}
+											</MenuItem>
+										)}
 									</MenuList>
 								</MenuItem>
 							</Menu>
