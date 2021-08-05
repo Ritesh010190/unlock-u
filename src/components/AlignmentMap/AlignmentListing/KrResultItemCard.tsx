@@ -193,6 +193,12 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
 						setKrLoader(true);
+						const alignmentMapAction = {
+							actionType: 'UPDATE_PROGRESS',
+							status: 'RELOAD',
+							value: [],
+						};
+						props.setAlignmentMapAction(alignmentMapAction);
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
@@ -207,6 +213,12 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
+							const alignmentMapAction = {
+								actionType: 'UPDATE_PROGRESS',
+								status: '',
+								value: [],
+							};
+							props.setAlignmentMapAction(alignmentMapAction);
 						} else {
 							setSnackbarProps({
 								show: true,

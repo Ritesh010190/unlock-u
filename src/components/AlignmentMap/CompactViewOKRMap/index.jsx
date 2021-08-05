@@ -41,11 +41,13 @@ let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
+let diagramRendered = false;
 export default class CompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
@@ -196,6 +198,7 @@ export default class CompactViewOKRMap extends SampleBase {
 			if (nodeToUpdate) {
 				nodeToUpdate.data = data;
 				let reactProps = nodeToUpdate.reactProps;
+				console.log('rect props')
 				reactProps.setOkrData.forEach((f) => {
 					f({ data: {} });
 					f(nodeToUpdate);
@@ -210,7 +213,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	setReactProps(nodeId, propName, propValue) {
-		if (diagramInstance) {
+		if (diagramInstance && !diagramRendered) {
 			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
 			if (actualNode) {
 				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
@@ -337,6 +340,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		diagramTimer = setTimeout(() => {
 			this.toggleDiagramLoading(false);
 			this.onAfterDiagramCreated();
+			diagramRendered = true;
 		}, 10);
 	}
 	onAfterDiagramCreated() {
