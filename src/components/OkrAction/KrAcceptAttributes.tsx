@@ -101,6 +101,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 						krAttrDateError={krAttrDateError}
 						setKRAttrDateError={setKRAttrDateError}
 						setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
+						t={t}
 					/>
 				}
 				moreButton={false}
