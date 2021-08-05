@@ -27,7 +27,7 @@ import { Enums } from '../../../../config/enums';
 import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -209,8 +209,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		e.preventDefault();
-		e.stopPropagation();
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		setNewKeyList([]);
 		setIsAddClicked(false);
 		showActionButton(e, okr, expand);
@@ -224,6 +226,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
 		) {
 			return true;
+		} else if (localStorage.getItem('lastSavedGoal') !== null) {
+			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
+			if (currentOpened.goalObjectiveId === goal.goalObjectiveId) {
+				expandKeyResult(null, goal, 'expand');
+				setTimeout(() => {
+					removeLocalStorageItem('lastSavedGoal');
+				}, 2000);
+				return true;
+			}
 		} else {
 			return false;
 		}
