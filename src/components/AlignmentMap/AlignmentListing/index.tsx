@@ -140,6 +140,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	}, [teamOkrFilterData]);
 
+	useEffect(() => {
+		if (props.deleteTeamOkrKr) {
+			fetchTeamsAlignmentMap();
+		}
+	}, [props.deleteTeamOkrKr]);
+
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
