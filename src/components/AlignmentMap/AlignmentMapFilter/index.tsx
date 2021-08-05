@@ -179,6 +179,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData]);
 
+	/**
+	 * Set Filter scroll
+	 */
 	const winHeight = () => {
 		const { innerHeight } = window;
 		if (innerHeight <= 700) {
@@ -190,6 +193,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		//set Scroll if window height less than 700
+		winHeight();
 		window.addEventListener('resize', winHeight, false);
 	}, []);
 
