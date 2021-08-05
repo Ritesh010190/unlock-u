@@ -10,18 +10,7 @@ import {
 } from '../../config/utils';
 import { clone } from 'lodash';
 import { Enums } from '../../config/enums';
-import {
-	BooleanIcon,
-	CurrencyIcon,
-	DollarIcon,
-	EuroIcon,
-	NoUnitsIcon,
-	NumbersIcon,
-	PercentageIcon,
-	PoundIcon,
-	RupeeIcon,
-	YenIcon,
-} from '../../config/svg/MyGoalSvg';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import { OKRButton } from '../Common/OKRButton';
 
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
