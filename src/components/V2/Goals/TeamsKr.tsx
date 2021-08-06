@@ -5,9 +5,6 @@ import {
 	Box,
 	Typography,
 	InputBase,
-	Chip,
-	Menu,
-	Tooltip,
 	Button,
 	ListItem,
 	Checkbox,
@@ -19,18 +16,17 @@ import {
 	InputAdornment,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
-import { EditTreeIcon, CrossIconSvg, ExpandArrowIcon } from '../../../config/svg/CommonSvg';
+import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
-import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
-import _, { debounce } from 'lodash';
+import _ from 'lodash';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import DatePicker from '../../../components/Common/DatePicker';
 import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
-import { BooleanIcon, CurrencyIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 
 export const TeamsKr: React.FC<any> = (props) => {
