@@ -179,12 +179,22 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData]);
 
-	useEffect(() => {
-		//set Scroll if window height less than 700
+	/**
+	 * Set Filter scroll
+	 */
+	const winHeight = () => {
 		const { innerHeight } = window;
 		if (innerHeight <= 700) {
 			setScroll(true);
+		} else {
+			setScroll(false);
 		}
+	};
+
+	useEffect(() => {
+		//set Scroll if window height less than 700
+		winHeight();
+		window.addEventListener('resize', winHeight, false);
 	}, []);
 
 	const onChangePrivateOkr = (e: any) => {

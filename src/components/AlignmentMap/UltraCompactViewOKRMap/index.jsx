@@ -186,6 +186,9 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 			case 'ToggleExpand':
 				expandAll();
 				break;
+			case 'Map':
+				ToggleButton();
+				break;
 			default:
 				break;
 		}
@@ -375,8 +378,10 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 				n.style.strokeColor = '#9CD3FF';
 				n.style.fill = 'white';
 			}
+			diagramInstance.reset();
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			diagramInstance.dataBind();
-			console.log('Dynamic creation done');
+			//console.log('Dynamic creation done');
 		}
 	}
 	layoutDiagram() {
@@ -447,10 +452,15 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 									},
 									{
 										type: 'Button',
+										text: 'Map',
+									},
+									{
+										type: 'Button',
 										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
+
 									/*{
 										type: 'Button',
 										//tooltipText: 'Reset',
@@ -565,6 +575,23 @@ function connectorDefaults(connector, diagram) {
 			strokeColor: '#5B708B',
 		};
 		return connector;
+	}
+}
+function ToggleButton() {
+	let element = document.querySelectorAll("[aria-label^='Map']");
+	let x = document.getElementById('overview-panel');
+	if (x.style.visibility === 'hidden') {
+		x.style.visibility = 'visible';
+		x.style.opacity = 1;
+		element.forEach(function (tile) {
+			tile.classList.add('active');
+		});
+	} else {
+		x.style.visibility = 'hidden';
+		x.style.opacity = 0;
+		element.forEach(function (tile) {
+			tile.classList.remove('active');
+		});
 	}
 }
 function expandAll(isOnLoad = false) {
