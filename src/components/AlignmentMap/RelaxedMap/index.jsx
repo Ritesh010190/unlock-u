@@ -379,8 +379,10 @@ export default class RelaxedMap extends SampleBase {
 				n.style.strokeColor = '#9CD3FF';
 				n.style.fill = 'white';
 			}
+			diagramInstance.reset();
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			diagramInstance.dataBind();
-			console.log('Dynamic creation done');
+			//console.log('Dynamic creation done');
 		}
 	}
 	layoutDiagram() {
