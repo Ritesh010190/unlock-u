@@ -201,7 +201,6 @@ export default class CompactViewOKRMap extends SampleBase {
 			if (nodeToUpdate) {
 				nodeToUpdate.data = data;
 				let reactProps = nodeToUpdate.reactProps;
-				//console.log('rect props');
 				reactProps.setOkrData.forEach((f) => {
 					f({ data: {} });
 					f(nodeToUpdate);
