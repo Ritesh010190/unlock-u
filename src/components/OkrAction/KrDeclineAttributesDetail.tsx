@@ -82,7 +82,6 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 			<Box className='okr-drawer-content-inner'>
 				<form className='okr-attributes-form kr-decline-form' noValidate autoComplete='off'>
 					<Box className='decline-kr-row user-message-info'>
-						{console.log('sourceContributor', sourceContributor)}
 						{sourceContributor && sourceContributor?.imagePath ? (
 							<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} className='user-img' />
 						) : sourceContributor ? (
@@ -146,16 +145,16 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 										<Box className='current-value'>
 											<FormLabel component='legend'>Current</FormLabel>
 											<Box className='currency-icon-wrap'>
-												{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+												{orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
 													<PercentageIcon />
-												) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+												) : orphanKRData && orphanKRData?.metricName === 'Numbers' ? (
 													<NumbersIcon />
-												) : (
+												) : orphanKRData && orphanKRData?.metricName === 'Currency' ? (
 													getCurrencyIcon(
-														selectedMetricDetail?.selectedCurrencyDetail?.name
-															? selectedMetricDetail?.selectedCurrencyDetail.name
-															: 'Dollar'
+														orphanKRData && orphanKRData?.currencyName ? orphanKRData?.currencyName : 'Dollar'
 													)
+												) : (
+													<></>
 												)}
 												<Typography>{orphanKRData?.currentValue}</Typography>
 											</Box>
@@ -168,16 +167,16 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 										<Box className='target-value'>
 											<FormLabel component='legend'>Target</FormLabel>
 											<Box className='currency-icon-wrap'>
-												{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+												{orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
 													<PercentageIcon />
-												) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+												) : orphanKRData && orphanKRData?.metricName === 'Numbers' ? (
 													<NumbersIcon />
-												) : (
+												) : orphanKRData && orphanKRData?.metricName === 'Currency' ? (
 													getCurrencyIcon(
-														selectedMetricDetail?.selectedCurrencyDetail?.name
-															? selectedMetricDetail?.selectedCurrencyDetail.name
-															: 'Dollar'
+														orphanKRData && orphanKRData?.currencyName ? orphanKRData?.currencyName : 'Dollar'
 													)
+												) : (
+													<></>
 												)}
 												<Typography>{orphanKRData?.targetValue}</Typography>
 											</Box>
