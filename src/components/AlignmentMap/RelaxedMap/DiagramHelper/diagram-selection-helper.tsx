@@ -27,9 +27,17 @@ export class DiagramSelectionHelper {
 	helperNodeModel: any;
 	laterVisibleObj: any = [];
 	bindProps = DiagramJsonHelper.bindProps;
+
+	updatedContributions: any = null;
+
 	constructor() {
 		this.helperNodeModel = { top: 0, left: 0, width: 60, height: 20 };
 	}
+
+	updateContributions(data: any) {
+		this.updatedContributions = data;
+	}
+
 	SetHelpers(diagramInstance: any, diagramLayoutHelper?: any, diagramOkrHelper?: any) {
 		this.diagramIns = diagramInstance;
 		if (diagramOkrHelper) this.diagramOkrHelper = diagramOkrHelper;
@@ -158,7 +166,10 @@ export class DiagramSelectionHelper {
 
 	//#region  - Kr result item selection
 	OnNodeClick(actualObject: any, e: any) {
+		console.log('this.updatedContributions', this.updatedContributions);
+
 		if (actualObject) {
+			console.log('actualObject', actualObject);
 			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
 				this.OnOkrIconClick(actualObject, 'contributor');
 			} else if (actualObject.id.indexOf('_sourceIcon') >= 0) {
@@ -166,6 +177,39 @@ export class DiagramSelectionHelper {
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
 				this.OnDistInfoNodeClick(actualObject);
 			} else {
+				/* if (
+					this.updatedContributions &&
+					Object.keys(this.updatedContributions).length &&
+					actualObject &&
+					actualObject.data
+				) {
+					console.log('0990909090909', actualObject.data.objectiveType);
+					if (
+						actualObject.data.okrViewKeyResults &&
+						actualObject.data.okrViewKeyResults.length &&
+						actualObject.data.objectiveType === 1
+					) {
+						actualObject.data.okrViewKeyResults.forEach((kr: any) => {
+							console.log('---------kr--------', kr);
+							if (this.updatedContributions[kr.krId]) {
+								kr.inValue = this.updatedContributions[kr.krId].inValue;
+								kr.outValue = this.updatedContributions[kr.krId].outValue;
+								kr.currencyInValue = this.updatedContributions[kr.krId].currencyInValue;
+								kr.currencyOutValue = this.updatedContributions[kr.krId].currencyOutValue;
+							}
+						});
+					} else {
+						let d = actualObject.data;
+						if (this.updatedContributions[d.krId]) {
+							console.log('this.updatedContributions[d.krId]', this.updatedContributions[d.krId]);
+							actualObject.data.inValue = this.updatedContributions[d.krId].inValue;
+							actualObject.data.outValue = this.updatedContributions[d.krId].outValue;
+							actualObject.data.currencyInValue = this.updatedContributions[d.krId].currencyInValue;
+							actualObject.data.currencyOutValue = this.updatedContributions[d.krId].currencyOutValue;
+						}
+					}
+				} */
+
 				let krItemNode = this.GetKrResultItem(actualObject);
 
 				if (krItemNode && krItemNode.data) {
@@ -403,6 +447,7 @@ export class DiagramSelectionHelper {
 	SetNodeProperty(node: any, name: string, value: any) {
 		let curNode = this.diagramIns.nodes.find((n: any) => n.id == node.id);
 		if (curNode) {
+			console.log('--nodde--', node, name, value);
 			curNode[name] = value;
 		}
 		node[name] = value;
@@ -450,18 +495,18 @@ export class DiagramSelectionHelper {
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetKrNodeById(srcKrId);
 		let srcHelperNode = null;
+		if (this.updatedContributions && this.updatedContributions[krData.krId]) {
+			krData.inValue = this.updatedContributions[krData.krId].inValue;
+			krData.outValue = this.updatedContributions[krData.krId].outValue;
+			krData.currencyInValue = this.updatedContributions[krData.krId].currencyInValue;
+			krData.currencyOutValue = this.updatedContributions[krData.krId].currencyOutValue;
+		}
 		if (this.CanHighlight(srcKrNode)) {
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					if (srcHelperNode === null) srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
 					let targetKrData = this.GetKrData(targetKrNode);
-					// let parentIcon: HTMLElement = document.querySelector(
-					// 	`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
-					// ) as HTMLElement;
-					// if (parentIcon) {
-					// 	parentIcon.setAttribute('style', 'visiblity: hidden');
-					// }
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode, e, targetKrNode);
 					}

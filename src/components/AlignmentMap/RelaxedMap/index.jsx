@@ -58,7 +58,7 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	updateNodeData(nextProps) {
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		let okrObj = {};
 		let krObj = {};
 		nextProps.alignmentMapAction.value.forEach((item) => {
@@ -69,7 +69,7 @@ export default class RelaxedMap extends SampleBase {
 				krObj[item.krId] = item;
 			}
 		});
-
+		diagramSelectionHelper.updateContributions(krObj);
 		// console.log('objs', okrObj, krObj);
 
 		let nodeToUpdate = nextProps.alignmentMapAction.value
@@ -114,13 +114,14 @@ export default class RelaxedMap extends SampleBase {
 		// 	});
 		// });
 
-		// console.log('new ', alignmentData)
+		console.log('updated .........', alignmentData)
 		nodeToUpdate.forEach((item) => {
 			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
 		});
+		// DiagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
@@ -201,6 +202,7 @@ export default class RelaxedMap extends SampleBase {
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
+		console.log('diagramInstance',diagramInstance)
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 	handleDiagramAreaMouseMove(e) {
