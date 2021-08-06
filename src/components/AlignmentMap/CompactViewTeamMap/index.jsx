@@ -52,7 +52,7 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 
 	updateNodeData(nextProps) {
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		// let nodes = alignmentData; // diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		let okrObj = {};
 		let krObj = {};
 		nextProps.alignmentMapAction.value.forEach((item) => {
@@ -68,13 +68,10 @@ export default class CompactViewTeamMap extends SampleBase {
 
 		let nodeToUpdate = nextProps.alignmentMapAction.value
 			.map((item) =>
-				nodes.find(
-					(node) =>
-						(item.okrId && node.data.objectiveId === item.okrId) || (!item.okrId && node.data.objectiveId === item.krId)
+				alignmentData.find(
+					(node) => (item.okrId && node.objectiveId === item.okrId) || (!item.okrId && node.objectiveId === item.krId)
 				)
 			)
-			.filter((i) => i && i.data)
-			.map((i) => ({ ...i.data }))
 			.map((j) => ({
 				...j,
 				score:
@@ -91,10 +88,20 @@ export default class CompactViewTeamMap extends SampleBase {
 				})),
 			}));
 
-		// console.log(nodeToUpdate);
+		// console.log('nodeToUpdate', nodeToUpdate);
 
+		alignmentData.forEach((item) => {
+			nodeToUpdate.forEach((i) => {
+				if (i.objectiveId === item.objectiveId) {
+					item.score = i.score;
+					item.okrViewKeyResults = [...i.okrViewKeyResults];
+				}
+			});
+		});
+
+		// console.log('new ', alignmentData)
 		nodeToUpdate.forEach((item) => {
-			// console.log('...update heppens here...', item);
+			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
