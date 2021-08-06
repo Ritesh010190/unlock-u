@@ -172,7 +172,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length>0) {
+		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length > 0) {
 			setIsListOkrResult(true);
 		}
 	}, [listOkrResult]);
