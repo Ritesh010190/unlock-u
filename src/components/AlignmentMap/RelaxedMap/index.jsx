@@ -227,6 +227,37 @@ export default class RelaxedMap extends SampleBase {
 						f(nodeToUpdate);
 					});
 				}
+				this.refreshKrHelpers(nodeToUpdate.data);
+			}
+		}
+	}
+	refreshKrHelpers(data) {
+		if (data && diagramSelectionHelper && diagramInstance) {
+			let krItems = [];
+			if (data.objectiveType === 2) {
+				krItems = [data];
+			} else {
+				krItems = data.okrViewKeyResults && data.okrViewKeyResults.length > 0 ? data.okrViewKeyResults : [];
+			}
+			let helperNode;
+			let krNodeId = 'krResItem_';
+			for (let i = 0; i < krItems.length; i++) {
+				if (krItems[i].objectiveType === 2) {
+					krNodeId += 'sta:'
+				}
+				krNodeId += krItems[i].krUniqueId;
+				helperNode = diagramInstance.nodes.find(n => n.id === krNodeId + '_srcNode_link_helper');
+				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
+					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
+					diagramInstance.dataBind();
+					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
+				}
+				helperNode = diagramInstance.nodes.find(n => n.id === krNodeId + '_targetNode_link_helper');
+				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
+					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
+					diagramInstance.dataBind();
+					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
+				}
 			}
 		}
 	}
@@ -239,6 +270,10 @@ export default class RelaxedMap extends SampleBase {
 					? actualNode['reactProps'][propName]
 					: [];
 				actualNode['reactProps'][propName].push(propValue);
+				
+				if(!actualNode['refreshMe']) {
+					actualNode['refreshMe'] = this.refreshNodeData.bind(this);
+				}
 			}
 		}
 	}
