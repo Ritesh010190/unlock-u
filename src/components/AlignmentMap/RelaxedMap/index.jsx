@@ -78,6 +78,7 @@ export default class RelaxedMap extends SampleBase {
 					(node) => (item.okrId && node.objectiveId === item.okrId) || (!item.okrId && node.objectiveId === item.krId)
 				)
 			)
+			.filter((i) => i)
 			.map((j) => ({
 				...j,
 				score:
