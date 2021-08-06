@@ -179,6 +179,7 @@ export class DiagramSelectionHelper {
 			}
 		}
 	}
+
 	GetKrResultItem(actualObject: any) {
 		if (
 			actualObject &&
@@ -189,13 +190,16 @@ export class DiagramSelectionHelper {
 		return null;
 	}
 	GetKrData(krItemNode: any) {
-		let okrData = krItemNode.data;
-		if (okrData.objectiveType === 2) {
-			return okrData;
-		} else {
-			let krItemId = krItemNode.data.krItemId;
-			if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-				return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
+		let topNode = this.diagramIns.nodes.find((n: any) => n.id == krItemNode.data.diagramParentNodeId)
+		let okrData = topNode && topNode.data ? topNode.data : krItemNode.data;
+		if (okrData) {
+			if (okrData.objectiveType === 2) {
+				return okrData;
+			} else {
+				let krItemId = krItemNode.data.krItemId;
+				if (okrData && krItemId && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+					return okrData.okrViewKeyResults.find((kr: any) => kr[this.bindProps.krId] === krItemId);
+				}
 			}
 		}
 		return null;
@@ -481,15 +485,30 @@ export class DiagramSelectionHelper {
 			}
 		}
 	}
+	GetKrSelectionText(krData: any, type: string) {
+		let krText: string = '';
+		if (type == 'source') {
+			krText = krData.inValue?.toString();
+			if (krData.metricId === 4) {
+				krText = krData.inValue > 0 ? 'True' : 'False';
+			} else if (krData.metricId === 2) {
+				krText = krData.currencyInValue;
+			}
+		}
+		else if (type == 'target') {
+			krText = krData.outValue?.toString();
+			if (krData.metricId === 4) {
+				krText = krData.outValue > 0 ? 'True' : 'False';
+			} else if (krData.metricId === 2) {
+				krText = krData.currencyOutValue;
+			}
+		}
+		return krText;
+	}
 	CreateSourceHelperNode(nodeId: string, krNode: any, krData: any) {
 		let parentNodeId = krNode.data.diagramParentNodeId;
 		//let parentNode = this.GetNode(parentNodeId);
-		let krInText: string = krData.inValue?.toString();
-		if (krData.metricId === 4) {
-			krInText = krData.inValue > 0 ? 'True' : 'False';
-		} else if (krData.metricId === 2) {
-			krInText = krData.currencyInValue;
-		}
+		let krInText: string = this.GetKrSelectionText(krData, 'source');
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
@@ -546,13 +565,7 @@ export class DiagramSelectionHelper {
 		return { x: node.offsetX - node.pivot.x * node.width, y: node.offsetY - node.pivot.y * node.height };
 	}
 	CreateTargetHelperNode(nodeId: string, krNode: any, krData: any) {
-		let krOutText: string = krData.outValue?.toString();
-		if (krData.metricId === 4) {
-			krOutText = krData.outValue > 0 ? 'True' : 'False';
-		} else if (krData.metricId === 2) {
-			krOutText = krData.currencyOutValue;
-		}
-
+		let krOutText: string = this.GetKrSelectionText(krData, 'target');
 		let helperNode: NodeModel = {
 			id: nodeId,
 			width: krData && krData.krStatusId !== 1 ? this.helperNodeModel.width : this.helperNodeModel.width - 60,
@@ -692,7 +705,7 @@ export class DiagramSelectionHelper {
 			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon') || e.target.closest('.progressChart')) {
 			} /* else if (pendingAction) {
 			}*/ else {
-				this.AddClassToElement(this.GetKrId(krData), 'selected');
+				this.AddSelectionStyleToKr(krData);
 				if (krData && krData.childOkrs) {
 					let ins = this;
 					krData.childOkrs.forEach((childId: string) => {
@@ -702,6 +715,9 @@ export class DiagramSelectionHelper {
 				}
 			}
 		}
+	}
+	AddSelectionStyleToKr(krData: any) {
+		this.AddClassToElement(this.GetKrId(krData), 'selected');
 	}
 	RemoveClass(selectorList: string[], className: string) {
 		for (let i = 0; i < selectorList.length; i++) {
