@@ -45,6 +45,7 @@ export default class RelaxedMap extends SampleBase {
 		super(props);
 		// const { alignResult } = this.props;
 		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// console.log('alignmentData', alignmentData);
 		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
@@ -58,31 +59,6 @@ export default class RelaxedMap extends SampleBase {
 
 	updateNodeData(nextProps) {
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		// console.log('nodeds', nodes);
-		/* nodes.forEach((node) => {
-				nextProps.alignmentMapAction.value.forEach((item) => {
-					if (node.data.objectiveType === 1 && node.data.objectiveId === item.okrId) {
-						console.log('okr', node.data.objectiveId);
-						node.data.score = item.okrScore;
-						node.data.okrViewKeyResults.forEach((i) => {
-							if (i.krId === item.krId) {
-								i.krScore = item.krScore;
-								// console.log('kr', i.krId, node.data);
-							}
-						});
-						setTimeout(() => {
-							this.refreshNodeData(node.data);
-						}, 0);
-					}
-					if (node.data.objectiveType === 2 && node.data.objectiveId === item.krId) {
-						// console.log('standalone kr', node.data.objectiveId);
-						node.data.score = item.krScore;
-						setTimeout(() => {
-							this.refreshNodeData(node.data);
-						}, 0);
-					}
-				});
-			}); */
 		let okrObj = {};
 		let krObj = {};
 		nextProps.alignmentMapAction.value.forEach((item) => {
@@ -98,13 +74,10 @@ export default class RelaxedMap extends SampleBase {
 
 		let nodeToUpdate = nextProps.alignmentMapAction.value
 			.map((item) =>
-				nodes.find(
-					(node) =>
-						(item.okrId && node.data.objectiveId === item.okrId) || (!item.okrId && node.data.objectiveId === item.krId)
+				alignmentData.find(
+					(node) => (item.okrId && node.objectiveId === item.okrId) || (!item.okrId && node.objectiveId === item.krId)
 				)
 			)
-			.filter((i) => i && i.data)
-			.map((i) => ({ ...i.data }))
 			.map((j) => ({
 				...j,
 				score:
@@ -123,8 +96,27 @@ export default class RelaxedMap extends SampleBase {
 
 		// console.log('nodeToUpdate', nodeToUpdate);
 
+		alignmentData.forEach((item) => {
+			nodeToUpdate.forEach((i) => {
+				if (i.objectiveId === item.objectiveId) {
+					item.score = i.score;
+					item.okrViewKeyResults = [...i.okrViewKeyResults];
+				}
+			});
+		});
+
+		// nodes.forEach((item) => {
+		// 	nodeToUpdate.forEach((i) => {
+		// 		if (i.objectiveId === item.data.objectiveId) {
+		// 			item.data.score = i.score;
+		// 			item.data.okrViewKeyResults = [...i.okrViewKeyResults];
+		// 		}
+		// 	});
+		// });
+
+		// console.log('new ', alignmentData)
 		nodeToUpdate.forEach((item) => {
-			// console.log('...update heppens here...', item);
+			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
@@ -410,7 +402,7 @@ export default class RelaxedMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult;
+			alignmentData = alignResult; //!alignmentData.length ? alignResult : alignmentData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
