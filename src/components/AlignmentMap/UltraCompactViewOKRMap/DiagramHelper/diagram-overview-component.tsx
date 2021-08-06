@@ -171,7 +171,12 @@ export default class DiagramOverview extends SampleBase {
 	}
 	render() {
 		return (
-			<div ref={this.ref_parent} className='overview-parent'>
+			<div
+				ref={this.ref_parent}
+				className='overview-parent'
+				id='overview-panel'
+				style={{ visibility: 'hidden', opacity: 0 }}
+			>
 				<div
 					id='diagramHtmlContainer'
 					style={{
