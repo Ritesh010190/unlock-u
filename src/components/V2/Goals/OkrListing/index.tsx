@@ -71,6 +71,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setHighlightGoalId,
 		isTeamTabVisible,
 		addAlignmentFilter,
+		listOkrResult,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -145,6 +146,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [currentObjective, setCurrentObjective] = useState<any>({});
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
+	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -168,6 +170,12 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 	}, []);
+
+	useEffect(() => {
+		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length>0) {
+			setIsListOkrResult(true);
+		}
+	}, [listOkrResult]);
 
 	//Reset filter on unmount
 	useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
@@ -1986,7 +1994,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								saveActionType={saveActionType}
 								setSaveActionType={setSaveActionType}
 								tabValue={tabValue}
-								isListOkrResult={props.listOkrResult && props.listOkrResult.length > 0}
+								isListOkrResult={listOkrResult}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
