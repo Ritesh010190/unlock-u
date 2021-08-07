@@ -458,7 +458,7 @@ export class DiagramSelectionHelper {
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
-					if (srcHelperNode === null) srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
+					if (srcHelperNode === null) srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrId, 'source', srcKrNode, krData);
 					let targetKrData = this.GetKrData(targetKrNode);
 					// let parentIcon: HTMLElement = document.querySelector(
 					// 	`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
