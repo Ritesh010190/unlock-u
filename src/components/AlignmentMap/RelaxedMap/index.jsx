@@ -92,6 +92,10 @@ export default class RelaxedMap extends SampleBase {
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
+					inValue: krObj[kr.krId] ? krObj[kr.krId].inValue : kr.inValue,
+					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
+					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
+					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
 				})),
 			}));
 
@@ -117,11 +121,12 @@ export default class RelaxedMap extends SampleBase {
 
 		// console.log('new ', alignmentData)
 		nodeToUpdate.forEach((item) => {
-			// console.log('...update happens here...', item);
+			console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
 		});
+		console.log('nodeToUpdate', nodeToUpdate);
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
@@ -242,16 +247,16 @@ export default class RelaxedMap extends SampleBase {
 			let krNodeId = 'krResItem_';
 			for (let i = 0; i < krItems.length; i++) {
 				if (krItems[i].objectiveType === 2) {
-					krNodeId += 'sta:'
+					krNodeId += 'sta:';
 				}
 				krNodeId += krItems[i].krUniqueId;
-				helperNode = diagramInstance.nodes.find(n => n.id === krNodeId + '_srcNode_link_helper');
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
 					diagramInstance.dataBind();
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
-				helperNode = diagramInstance.nodes.find(n => n.id === krNodeId + '_targetNode_link_helper');
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
 					diagramInstance.dataBind();
@@ -269,8 +274,8 @@ export default class RelaxedMap extends SampleBase {
 					? actualNode['reactProps'][propName]
 					: [];
 				actualNode['reactProps'][propName].push(propValue);
-				
-				if(!actualNode['refreshMe']) {
+
+				if (!actualNode['refreshMe']) {
 					actualNode['refreshMe'] = this.refreshNodeData.bind(this);
 				}
 			}
