@@ -69,7 +69,6 @@ export default class RelaxedMap extends SampleBase {
 				krObj[item.krId] = item;
 			}
 		});
-		diagramSelectionHelper.updateContributions(krObj);
 		// console.log('objs', okrObj, krObj);
 
 		let nodeToUpdate = nextProps.alignmentMapAction.value
@@ -89,9 +88,19 @@ export default class RelaxedMap extends SampleBase {
 						: krObj[j.objectiveId]
 						? krObj[j.objectiveId].krScore
 						: j.score,
+
+				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
+				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
+				currencyInValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyInValue : j.currencyInValue,
+				currencyOutValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyOutValue : j.currencyOutValue,
+
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
+					inValue: krObj[kr.krId] ? krObj[kr.krId].inValue : kr.inValue,
+					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
+					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
+					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
 				})),
 			}));
 
@@ -101,28 +110,25 @@ export default class RelaxedMap extends SampleBase {
 			nodeToUpdate.forEach((i) => {
 				if (i.objectiveId === item.objectiveId) {
 					item.score = i.score;
+					item.inValue = i.inValue;
+					item.outValue = i.outValue;
+					item.currencyInValue = i.currencyInValue;
+					item.currencyOutValue = i.currencyOutValue;
 					item.okrViewKeyResults = [...i.okrViewKeyResults];
 				}
 			});
 		});
 
-		// nodes.forEach((item) => {
-		// 	nodeToUpdate.forEach((i) => {
-		// 		if (i.objectiveId === item.data.objectiveId) {
-		// 			item.data.score = i.score;
-		// 			item.data.okrViewKeyResults = [...i.okrViewKeyResults];
-		// 		}
-		// 	});
-		// });
+		// console.log('updated .........', alignmentData);
 
-		console.log('updated .........', alignmentData)
 		nodeToUpdate.forEach((item) => {
 			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
 		});
-		// DiagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+
+		// console.log('nodeToUpdate', nodeToUpdate);
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
@@ -203,7 +209,6 @@ export default class RelaxedMap extends SampleBase {
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
-		console.log('diagramInstance',diagramInstance)
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 	}
 	handleDiagramAreaMouseMove(e) {
@@ -244,16 +249,16 @@ export default class RelaxedMap extends SampleBase {
 			let krNodeId = 'krResItem_';
 			for (let i = 0; i < krItems.length; i++) {
 				if (krItems[i].objectiveType === 2) {
-					krNodeId += 'sta:'
+					krNodeId += 'sta:';
 				}
 				krNodeId += krItems[i].krUniqueId;
-				helperNode = diagramInstance.nodes.find(n => n.id === krNodeId + '_srcNode_link_helper');
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
 					diagramInstance.dataBind();
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
-				helperNode = diagramInstance.nodes.find(n => n.id === krNodeId + '_targetNode_link_helper');
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
 					diagramInstance.dataBind();
@@ -271,8 +276,8 @@ export default class RelaxedMap extends SampleBase {
 					? actualNode['reactProps'][propName]
 					: [];
 				actualNode['reactProps'][propName].push(propValue);
-				
-				if(!actualNode['refreshMe']) {
+
+				if (!actualNode['refreshMe']) {
 					actualNode['refreshMe'] = this.refreshNodeData.bind(this);
 				}
 			}
