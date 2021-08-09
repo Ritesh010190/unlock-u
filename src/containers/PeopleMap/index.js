@@ -11,7 +11,7 @@ import {
 	addAlignmentFilter,
 	addOrganisationFilter,
 } from '../../action/alignment';
-import { searchEmployee } from '../../action/search';
+import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
 import {
 	updateStatus,
@@ -115,6 +115,7 @@ const mapDispatchToProps = (dispatch) =>
 			requestOneToOneFeedback,
 			commentFeedback,
 			searchEmployee,
+			globalSearchAPIWithTeam,
 			updatePage,
 			getPreviousCycleDetails,
 			updateRoute,
