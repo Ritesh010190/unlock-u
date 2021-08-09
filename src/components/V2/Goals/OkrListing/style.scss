@@ -1263,6 +1263,10 @@
 		justify-content: space-between;
 		align-items: center;
 		position: relative;
+		border-bottom: 2px solid $color2Light1;
+		&:hover {
+			border-bottom: 2px solid $color1;
+		}
 		.MuiInputAdornment-positionStart {
 			position: absolute;
 			left: 0px;
@@ -1275,7 +1279,7 @@
 		.MuiTextField-root {
 			max-width: 50%;
 			.MuiInputBase-root {
-				border-bottom: 2px solid $color2Light1;
+				border-bottom: none;
 
 				&::before,
 				&::after {
@@ -1289,7 +1293,7 @@
 			}
 			&:hover {
 				.MuiInputBase-root {
-					border-bottom: 2px solid $color1;
+					border-bottom: none;
 				}
 				.MuiInputAdornment-positionStart {
 					svg {
