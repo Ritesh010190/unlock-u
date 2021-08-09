@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { TeamsKr } from '../../../V2/Goals/TeamsKr';
+import TeamsKr from '../../../V2/Goals/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
