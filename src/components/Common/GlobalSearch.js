@@ -83,12 +83,6 @@ const GlobalSearch = (props) => {
 		let list = entityList;
 		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {
 			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
-			//removing selected employees from the list
-			if (list && list.length > 0 && props.formData) {
-				list = entityList.filter(
-					(item) => !props.formData.selectedUser.find(({ employeeId }) => item.employeeId === employeeId)
-				);
-			}
 		}
 		if (list) {
 			const options = list;

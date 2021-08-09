@@ -445,7 +445,6 @@ export default function Feedback(props) {
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					feedbackRequestId={props.feedbackRequestId}
 					setFormDataUpdated={setFormDataUpdated}
-					setOpenAskFeedback={setOpenAskFeedback}
 				/>
 			</Drawer>
 			{/* )} */}
@@ -472,7 +471,6 @@ export default function Feedback(props) {
 					feedbackRequestId={props.feedbackRequestId}
 					setFormDataUpdated={setFormDataUpdated}
 					alignmentMap={props.alignmentMap}
-					setOpenGiveFeedback={setOpenGiveFeedback}
 				/>
 			</Drawer>
 			{/* )} */}

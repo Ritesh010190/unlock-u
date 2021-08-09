@@ -17,7 +17,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 
@@ -52,8 +52,6 @@ interface CreateKeyResultProps {
 	autoSaveData?: any;
 	isAutoSaving?: any;
 	okrMasterData?: any;
-	placeHolderTxt?: any;
-	quarterSymbol?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -72,8 +70,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		goalFormError,
 		setShowKr,
 		isAutoSaving,
-		placeHolderTxt,
-		quarterSymbol,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -229,7 +225,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
 						setKrLoader(true);
-						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalDetail.okr));
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
@@ -293,10 +288,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
-	const [krFocus, setKrFocus] = useState(false);
-	const handleKRFocus = () => setKrFocus(true);
-	const handleKRBlur = () => setKrFocus(false);
-
 	return (
 		<Fragment>
 			{keyData && (
@@ -311,15 +302,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										className='add-kr 90899'
 										value={keyData.keyDescription}
 										onChange={handleKRNameChange}
-										onFocus={handleKRFocus}
-										onBlur={handleKRBlur}
 										multiline
 										error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
 										helperText={
 											(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
 										}
 										rows={2}
-										placeholder={placeHolderTxt}
+										placeholder={t('TypeKeyResultName')}
 										InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 										disabled={
 											(!objectiveDetail?.objectiveName &&
@@ -330,8 +319,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										}
 									/>
 								</Box>
-								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
-								(Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar) ? (
+								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 									<Fragment>
 										<Box className='okr-col2 contributors'>
 											<Box className='contributors-avatar-group'>
@@ -378,7 +366,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														module='add-key'
 													/>
 												</Box>
-												<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
 											</Box>
 										</Box>
 										<Box className='okr-col4'>
