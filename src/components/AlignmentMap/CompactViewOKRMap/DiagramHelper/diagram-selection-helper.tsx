@@ -1,4 +1,5 @@
 import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej2-react-diagrams';
+import { Enums } from '../../../../config/enums';
 import { DiagramHelperUtil } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
@@ -21,6 +22,7 @@ export class DiagramSelectionHelper {
 	diagramLayoutHelper: any;
 	allKrHelperLink: any = [];
 	allKrHelperNodes: any = [];
+	staHiddenIcons: any = [];
 	reachedMyOkr = true;
 	helperNodeModel: any;
 	laterVisibleObj: any = [];
@@ -37,10 +39,11 @@ export class DiagramSelectionHelper {
 	OnDiagramMouseClick(e: any, diagramIns: any, diagramLayoutHelper: any, diagramOkrHelper: any) {
 		this.SetHelpers(diagramIns, diagramLayoutHelper, diagramOkrHelper);
 		this.RemoveAllSelection();
+		// this.RefreshLayout();
 		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
-			this.OnNodeClick(node);
+			this.OnNodeClick(node, e);
 		}
 	}
 	OnDiagramMouseMove(e: any, diagramIns: any) {
@@ -154,7 +157,7 @@ export class DiagramSelectionHelper {
 	//#endregion
 
 	//#region  - Kr result item selection
-	OnNodeClick(actualObject: any) {
+	OnNodeClick(actualObject: any, e: any) {
 		if (actualObject) {
 			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
 				this.OnOkrIconClick(actualObject, 'contributor');
@@ -164,11 +167,13 @@ export class DiagramSelectionHelper {
 				this.OnDistInfoNodeClick(actualObject);
 			} else {
 				let krItemNode = this.GetKrResultItem(actualObject);
+
 				if (krItemNode && krItemNode.data) {
 					let rootKrNode = this.GetRootKrNode(krItemNode);
+
 					if (rootKrNode && rootKrNode.data) {
-						this.SelectKrResult(rootKrNode);
-						this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
+						//this.SelectKrResult(rootKrNode, e, krItemNode.data);
+						//this.ToggleParentConnectorStyle(parentConnectorHiddenStyle);
 					}
 				}
 			}
@@ -207,6 +212,9 @@ export class DiagramSelectionHelper {
 				while (ins.laterVisibleObj.length > 0) {
 					ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
 				}
+				setTimeout(() => {
+					ins.diagramOkrHelper.updateOverview();
+				}, 20);
 			}, 20);
 		}
 	}
@@ -255,7 +263,7 @@ export class DiagramSelectionHelper {
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
-				let krId = kr[DiagramJsonHelper.bindProps.krId];
+				let krId = this.GetKrId(kr);
 				this.SetElementVisibility('krResItem_' + krId, visibility);
 			}
 		}
@@ -338,11 +346,16 @@ export class DiagramSelectionHelper {
 			let krData = this.GetKrData(parentNode);
 			let parentKrNode;
 			if (krData.objectiveType === 2) {
-				parentKrNode = this.GetKrNodeById(krData[this.bindProps.staKrParent]);
+				let krParentId = krData[this.bindProps.staKrParent];
+				let tempParentKrNode = this.GetKrNodeById(staIdPrefix + ':' + krParentId);
+				if (tempParentKrNode !== null && tempParentKrNode !== undefined) {
+					krParentId = staIdPrefix + ':' + krParentId;
+				}
+				parentKrNode = this.GetKrNodeById(krParentId);
 			} else {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
 			}
-			if (parentKrNode && parentKrNode.data && parentKrNode.visible && parentKrNode.data.krItemId) {
+			if (parentKrNode && parentKrNode.data && parentKrNode.visible) {
 				parentNode = parentKrNode;
 			} else {
 				isParentKrFound = false;
@@ -395,7 +408,13 @@ export class DiagramSelectionHelper {
 		node[name] = value;
 	}
 	GetKrId(krData: any) {
-		if (krData.objectiveType === 2) return krData[this.bindProps.okrId];
+		if (krData.objectiveType === 2) {
+			let krId = krData[this.bindProps.krId];
+			if (krId.indexOf(staIdPrefix + ':') < 0) {
+				krId = staIdPrefix + ':' + krId;
+			}
+			return krId;
+		}
 		return krData[this.bindProps.krId];
 	}
 	GetKrNodeById(krId: string) {
@@ -425,20 +444,26 @@ export class DiagramSelectionHelper {
 			}
 		}
 	}
-	CreateConnections(krNode: any) {
+	CreateConnections(krNode: any, e: any) {
 		let krData = this.GetKrData(krNode);
 		let srcKrId = this.GetKrId(krData);
 		let targetElementIds = krData.childOkrs;
 		let srcKrNode = this.GetKrNodeById(srcKrId);
+		let srcHelperNode = null;
 		if (this.CanHighlight(srcKrNode)) {
-			let srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
+					if (srcHelperNode === null) srcHelperNode = this.GetOrCreateHelperNode(srcKrId, 'source', srcKrNode, krData);
 					let targetKrData = this.GetKrData(targetKrNode);
-
+					// let parentIcon: HTMLElement = document.querySelector(
+					// 	`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
+					// ) as HTMLElement;
+					// if (parentIcon) {
+					// 	parentIcon.setAttribute('style', 'visiblity: hidden');
+					// }
 					if (targetKrData && targetKrData.childOkrs) {
-						this.SelectKrResult(targetKrNode);
+						this.SelectKrResult(targetKrNode, e, targetKrNode);
 					}
 
 					let targetHelperNode = this.GetOrCreateHelperNode(
@@ -505,7 +530,13 @@ export class DiagramSelectionHelper {
 		helperNode.offsetX = krNode.offsetX + krNode.width / 2 + this.helperNodeModel.width / 2 - this.helperNodeModel.left;
 		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
-			helperNode.offsetY! = helperNode.offsetY! - helperNode.height! / 2 + helperNode.height! / 4;
+			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+			var krsourceid = 'sta-' + krNode.data.krUniqueId + '_contributorIcon';
+			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krsourceid);
+			if (srcNode) {
+				srcNode.visible = false;
+				this.staHiddenIcons.push(krsourceid);
+			}
 		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
@@ -521,15 +552,17 @@ export class DiagramSelectionHelper {
 		} else if (krData.metricId === 2) {
 			krOutText = krData.currencyOutValue;
 		}
+
 		let helperNode: NodeModel = {
 			id: nodeId,
-			width: this.helperNodeModel.width,
+			width: krData && krData.krStatusId !== 1 ? this.helperNodeModel.width : this.helperNodeModel.width - 60,
 			height: this.helperNodeModel.height,
 			// pivot: { x: 0, y: 0 },
 			visible: false,
 			shape: {
 				type: 'Path',
-				data: 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z',
+				data:
+					krData && krData.krStatusId !== 1 ? 'M 0 5 L 5 0 L 20 0 L 20 10 L 5 10 z' : 'M 0 0 L 0 0 L 0 0 L 0 0 L 5 0 z',
 			},
 			style: {
 				strokeColor: nodeSelectedStyle.strokeColor,
@@ -544,7 +577,7 @@ export class DiagramSelectionHelper {
 						textAlign: 'Right',
 					},
 					horizontalAlignment: 'Left',
-					content: krOutText,
+					content: krData && krData.krStatusId !== 1 ? krOutText : '',
 				},
 			],
 			ports: [
@@ -563,10 +596,17 @@ export class DiagramSelectionHelper {
 				},
 			],
 		};
-		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / 2;
+		let helperNodeDiv = krData && krData.krStatusId !== 1 ? 2 : 6;
+		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / helperNodeDiv;
 		helperNode.offsetY = krNode.offsetY + 1;
 		if (krData.objectiveType && krData.objectiveType === 2) {
 			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+			var krcontributorid = 'sta-' + krNode.data.krUniqueId + '_sourceIcon';
+			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krcontributorid);
+			if (srcNode) {
+				srcNode.visible = false;
+				this.staHiddenIcons.push(krcontributorid);
+			}
 		}
 		this.diagramIns.add(helperNode);
 		this.allKrHelperNodes.push(helperNode);
@@ -587,6 +627,7 @@ export class DiagramSelectionHelper {
 	}
 	RemoveAllSelection() {
 		this.RemoveClass(['.kr-item', '.orphan-card'], 'selected');
+		this.RevertStaCardIconVisibility();
 		for (let i = 0; i < this.allKrHelperNodes.length; i++) {
 			this.diagramIns.remove(this.allKrHelperNodes[i]);
 			//this.GetNode(this.allKrHelperNodes[i].id).visible = false;
@@ -596,6 +637,14 @@ export class DiagramSelectionHelper {
 			//this.GetConnector(this.allKrHelperLink[i].id).visible = false;
 		}
 		this.ToggleParentConnectorStyle(parentConnectorDefaultStyle);
+	}
+	RevertStaCardIconVisibility() {
+		for (let i = 0; i < this.staHiddenIcons.length; i++) {
+			let iconnode = this.diagramIns.nodes.find((n: any) => n.id === this.staHiddenIcons[i]);
+			iconnode.visible = true;
+			this.diagramIns.dataBind();
+		}
+		this.staHiddenIcons = [];
 	}
 	ToggleParentConnectorStyle(style: any) {
 		let ins = this;
@@ -629,16 +678,21 @@ export class DiagramSelectionHelper {
 		let connModel = this.diagramIns.connectors.find((c: any) => c.id === connectorId);
 		return connModel;
 	}
-	SelectKrResult(krNode: any) {
-		if (krNode.visible) {
-			let krData = this.GetKrData(krNode);
-			this.AddClassToElement(krData[this.bindProps.krId], 'selected');
-			if (krData && krData.childOkrs) {
-				let ins = this;
-				krData.childOkrs.forEach((childId: string) => {
-					ins.AddClassToElement(childId, 'selected');
-				});
-				this.CreateConnections(krNode);
+	SelectKrResult(krRootNode: any, e: any, krNode: any) {
+		if (krRootNode.visible) {
+			let krData = this.GetKrData(krRootNode);
+
+			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon') || e.target.closest('.progressChart')) {
+			} /* else if (pendingAction) {
+			}*/ else {
+				this.AddClassToElement(this.GetKrId(krData), 'selected');
+				if (krData && krData.childOkrs) {
+					let ins = this;
+					krData.childOkrs.forEach((childId: string) => {
+						ins.AddClassToElement(childId, 'selected');
+					});
+					this.CreateConnections(krRootNode, e);
+				}
 			}
 		}
 	}

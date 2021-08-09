@@ -45,7 +45,13 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Share your reasons for declining'}
 				children={
-					<KrDeclineAttributesDetail {...props} declineMessage={declineMessage} setDeclineMessage={setDeclineMessage} />
+					<KrDeclineAttributesDetail
+						{...props}
+						setOrphanKRData={setOrphanKRData}
+						orphanKRData={orphanKRData}
+						declineMessage={declineMessage}
+						setDeclineMessage={setDeclineMessage}
+					/>
 				}
 				handleDrawerClose={(event: any) => {
 					event.preventDefault();

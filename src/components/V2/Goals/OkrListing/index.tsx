@@ -36,6 +36,7 @@ import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
+import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -69,6 +70,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		scrollTo,
 		setHighlightGoalId,
 		isTeamTabVisible,
+		addAlignmentFilter,
+		listOkrResult,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -141,6 +144,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [currentObjective, setCurrentObjective] = useState<any>({});
+	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
+	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
+	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -165,11 +171,21 @@ export const OkrListing: React.FC<any> = (props) => {
 		backUrlNavigation();
 	}, []);
 
+	useEffect(() => {
+		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length > 0) {
+			setIsListOkrResult(true);
+		}
+	}, [listOkrResult]);
+
+	//Reset filter on unmount
+	useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
+
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 		const cUrl = window.location.href.split('/');
 		if (backUrl && backUrl.url && cUrl.indexOf(backUrl.url.substr(1)) > -1) {
 			if (backUrl.tabToOpen && backUrl.tabToOpen === 'TEAMSOKR') {
+				addAlignmentFilter([]);
 				setTabValue(1);
 				// execute when back to teams deatails view
 				const teamDetails = JSON.parse(getLocalStorageItem('teamId') || '{}');
@@ -177,6 +193,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setOpenTeamDetails(teamDetails);
 				}
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+				addAlignmentFilter([]);
 				setTabValue(2);
 			}
 		}
@@ -948,7 +965,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<Fragment>
-						{!currentUser && <Dashboard {...props} />}
+						{!currentUser && !showArchiveList && <Dashboard {...props} />}
 						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
@@ -1314,7 +1331,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				employeeId: contributorDetail.employeeId,
 				startDate: contributorDetail.startDate,
 				goalStatusId: contributorDetail.goalStatusId,
-				goalTypeId: Enums.TWO,
+				goalTypeId: contributorDetail.goalTypeId ? contributorDetail.goalTypeId : Enums.TWO,
 				score: contributorDetail.score,
 				keyDescription: contributorDetail.keyResult,
 				dueDate: contributorDetail.dueDate,
@@ -1328,7 +1345,6 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
 			};
-
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -1352,6 +1368,12 @@ export const OkrListing: React.FC<any> = (props) => {
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
+			if (selectedAssignmentTypeId !== null) {
+				krDetails = { ...krDetails, assignmentTypeId: selectedAssignmentTypeId };
+				if (krDetails && krDetails.contributors.length > 0) {
+					krDetails.contributors[0].assignmentTypeId = selectedAssignmentTypeId;
+				}
+			}
 			const response = await props.updateKrAttributes(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
@@ -1545,16 +1567,31 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenOkrType(true);
 	};
 
-	const getFilter = () => (
-		<GoalOkrFilter
-			{...props}
-			t={t}
-			filterCondition={filterCondition}
-			clearAllFilter={props.clearAllFilter}
-			uncheckFilterCondition={props.uncheckFilterCondition}
-			filterList={props.filterList}
-		/>
-	);
+	useEffect(() => {
+		if (tabValue === 0) {
+			setTabButtonFilter('okrView');
+		} else {
+			setTabButtonFilter('');
+		}
+	}, [tabValue]);
+
+	const getFilter = () => {
+		// <GoalOkrFilter
+		// 	{...props}
+		// 	t={t}
+		// 	filterCondition={filterCondition}
+		// 	clearAllFilter={props.clearAllFilter}
+		// 	uncheckFilterCondition={props.uncheckFilterCondition}
+		// 	filterList={props.filterList}
+		// />
+		if (props.alignmentFilterData) {
+			return (
+				<Box className='goal-okr-filter alignment-map-filter'>
+					<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
+				</Box>
+			);
+		}
+	};
 
 	const getListHeader = () => (
 		<OkrListingHead
@@ -1678,14 +1715,17 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
+		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
 		if (newValue === 0) {
 			fetchOkr();
 			props.updateGoalType('goal');
 		} else if (newValue === 1) {
+			window.scrollTo({ top: 0 });
 			props.updateGoalType('team');
 		} else if (newValue === 2) {
+			window.scrollTo({ top: 0 });
 			props.resetAlignment();
 		}
 		const tabToOpen = newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0;
@@ -1696,9 +1736,6 @@ export const OkrListing: React.FC<any> = (props) => {
 				tabToOpen,
 			})
 		);
-		window.scrollTo({
-			top: 0,
-		});
 	};
 
 	// based on save action type calling okrTeamDetails api
@@ -1750,6 +1787,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							selectedContributorDetails={selectedContributorDetails}
 							getCurrencyIcon={getCurrencyIcon}
 							objectiveDetail={objectiveKRDetails.okrDetails}
+							setAssignmentTypeId={setAssignmentTypeId}
 							keyAttribute={
 								objectiveKRDetails && objectiveKRDetails.krDetails
 									? objectiveKRDetails.krDetails
@@ -1797,89 +1835,93 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				</OKRDrawer>
 			)}
-			{!currentUser && props.listOkrSuccess === 'success' && (
-				<Box className='my-obj-title' id='obj-header'>
-					<Fragment>
-						<Box className='obj-title-wrap'>
-							<Select
-								className='okr-type-select'
-								displayEmpty={true}
-								value={showArchiveList ? 1 : 0}
-								open={openOkrType}
-								onClose={handleOkrTypeClose}
-								onOpen={handleOkrTypeOpen}
-								onChange={handleOkrTypeChange}
-								MenuProps={{
-									anchorOrigin: {
-										vertical: 'bottom',
-										horizontal: 'left',
-									},
-									transformOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									PopoverClasses: { paper: 'okr-default-dropdown' },
-									getContentAnchorEl: null,
+			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
+			<Box
+				className='my-obj-title'
+				id='obj-header'
+				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+			>
+				<Fragment>
+					<Box className='obj-title-wrap'>
+						<Select
+							className='okr-type-select'
+							displayEmpty={true}
+							value={showArchiveList ? 1 : 0}
+							open={openOkrType}
+							onClose={handleOkrTypeClose}
+							onOpen={handleOkrTypeOpen}
+							onChange={handleOkrTypeChange}
+							MenuProps={{
+								anchorOrigin: {
+									vertical: 'bottom',
+									horizontal: 'left',
+								},
+								transformOrigin: {
+									vertical: 'top',
+									horizontal: 'left',
+								},
+								PopoverClasses: { paper: 'okr-default-dropdown' },
+								getContentAnchorEl: null,
+							}}
+						>
+							<MenuItem
+								value={0}
+								onClick={() => {
+									// setIsExpandAll(false);
+									showHideArchiveList(0);
 								}}
 							>
-								<MenuItem
-									value={0}
-									onClick={() => {
-										// setIsExpandAll(false);
-										showHideArchiveList(0);
-									}}
-								>
-									{t('myGoals')}
-								</MenuItem>
-								<MenuItem
-									value={1}
-									onClick={() => {
-										// setIsExpandAll(false);
-										showHideArchiveList(1);
-										scrollTo();
-									}}
-								>
-									{t('archive')}
-								</MenuItem>
-							</Select>
-							{/* <Typography variant='h3' className='home-title'>
-						{showArchiveList ? t('archive') : t('myGoals')}
-						</Typography> */}
-							<OkrListingTabs
-								handleTabChange={handleTabChange}
-								isTeamTabVisible={isTeamTabVisible}
-								tabValue={tabValue}
-								userDetail={userDetail}
-							/>
-							{!showAddGoal && (
-								<Box className='goal-okr-filter'>
-									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-								</Box>
-							)}
-						</Box>
-						<Box className='my-obj-title-right'>
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
+								{t('myGoals')}
+							</MenuItem>
+							<MenuItem
+								value={1}
+								onClick={() => {
+									// setIsExpandAll(false);
+									showHideArchiveList(1);
+									scrollTo();
+								}}
+							>
+								{t('archive')}
+							</MenuItem>
+						</Select>
+						{/* <Typography variant='h3' className='home-title'>
+					{showArchiveList ? t('archive') : t('myGoals')}
+					</Typography> */}
+						<OkrListingTabs
+							handleTabChange={handleTabChange}
+							isTeamTabVisible={isTeamTabVisible}
+							tabValue={tabValue}
+							userDetail={userDetail}
+						/>
+						{!showAddGoal && (
+							<Box className='goal-okr-filter'>
+								{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+							</Box>
+						)}
+					</Box>
+					<Box className='my-obj-title-right'>
+						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
 
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							<CreateAlignOkr
-								{...props}
-								isTeamSearch={true}
-								showAddGoalForm={showAddGoalForm}
-								currentCycleId={currentCycleId}
-								year={year}
-							/>
-						</Box>
-					</Fragment>
-				</Box>
-			)}
+						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						<CreateAlignOkr
+							{...props}
+							isTeamSearch={true}
+							showAddGoalForm={showAddGoalForm}
+							currentCycleId={currentCycleId}
+							year={year}
+						/>
+					</Box>
+				</Fragment>
+			</Box>
+			{/* )} */}
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
 					{props.okrMasterData && (
@@ -1952,6 +1994,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								saveActionType={saveActionType}
 								setSaveActionType={setSaveActionType}
 								tabValue={tabValue}
+								isListOkrResult={listOkrResult}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
@@ -1976,6 +2019,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (
 				<KrDeclineAttributes
+					{...props}
 					loader={loader}
 					goalList={myGoalList}
 					open={openDrawer.open}

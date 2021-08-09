@@ -282,6 +282,7 @@
 	.my-obj-listing-content {
 		padding: 0;
 		margin-bottom: 1em;
+		// cursor: pointer;
 		.my-obj-listing-inner {
 			padding: 0.3125em;
 			position: relative;
@@ -289,7 +290,8 @@
 			background-color: $backgroundColor1;
 			@include border-radius(0.375em);
 			@include box-shadow(0px 0px 5px $color3Light4);
-			cursor: default;
+			border: 2px solid transparent;
+			cursor: pointer;
 			&:hover,
 			&.active-okr-list {
 				@include box-shadow(0px 10px 30px $color3Light3);
@@ -338,7 +340,7 @@
 								}
 							}
 							&:hover {
-								box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+								box-shadow: 0px 10px 30px $color3Light3;
 							}
 						}
 						&:hover {
@@ -530,7 +532,7 @@
 			}
 		}
 		.card-toggle {
-			@include flex;
+			@include inline-flex;
 			align-items: center;
 			.btn3 {
 				svg {
@@ -578,6 +580,7 @@
 		&.newly-highlighted {
 			.my-obj-listing-inner {
 				background-color: #fff5ef !important;
+				border: 2px solid #EFD4C4;
 			}
 		}
 	}
@@ -905,7 +908,6 @@
 		}
 	}
 }
-
 .kr-accept-attributes-form {
 	.kr-field-row {
 		padding-bottom: 1.875em;
@@ -945,6 +947,15 @@
 			@include flex;
 		}
 	}
+}
+.kr-decline-form {
+	.kr-measure-unit{
+		.MuiBox-root {
+			.measure-btn{
+				margin-right: 1.625em !important;
+			}
+		}
+	} 
 }
 .add-objective-dropdown {
 	.add-objective-select {
@@ -1155,6 +1166,46 @@
 					border-bottom: 1.4px solid $backgroundColor6;
 				}
 			}
+		}
+	}
+	.decline-kr-row {
+		padding-bottom: 1.25em !important;
+		.MuiFormLabel-root {
+			font-size: 16px;
+			line-height: 22px;
+			color: #626262;
+			padding-bottom: 0.5em;
+		}
+		.MuiBox-root {
+			padding-bottom: 0px !important;
+			animation: none !important;
+		}
+	}
+	.kr-metrics-fileds{
+		padding-top: 1em;
+		.kr-metrics-fileds-wrap {
+			@include flex;
+			.matrics-field-seprator {
+				display: flex;
+				margin: 0 2em;
+				align-items: flex-end;
+				padding-bottom: 0 !important;
+				color: #626262;
+			}
+			svg {
+				margin-right: 0.375em;
+			}
+			.currency-icon-wrap {
+				@include flex;
+				align-items: center;
+			}
+		}
+	}
+	.user-message-info {
+		@include flex;
+		align-items: center;
+		.user-img {
+			margin-right: 0.625em;
 		}
 	}
 }
@@ -1653,14 +1704,14 @@
 	}
 }
 
-.teamOkrListing{
+.teamOkrListing {
 	.my-obj-listing {
 		.my-obj-listing-content {
-			.my-obj-listing-inner{
-				.okr-head > svg{
+			.my-obj-listing-inner {
+				.okr-head > svg {
 					display: none;
 				}
-			} 
+			}
 		}
 	}
 }
@@ -1894,7 +1945,46 @@
 	-webkit-touch-callout: none;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	&.teams-list {
-		max-height: 486px;
+		max-height: 360px;
+		&.teamsDropdown{
+			padding:0.5em 0 1em 0;
+			.e-active{
+				background: #e5f0ff;
+			}
+			.teamsRow {
+				padding: 0 24px;
+				cursor: pointer;
+				&:hover {
+					background: #e5f0ff;
+				}
+				.contributor-info {
+					p {
+						color: #292929;
+						font-weight: 500;
+					}
+					p.secondary-text-div {
+						font-size: 12px;
+						color: #626262;
+					}
+				}
+			}
+		}
+	}
+	&.matListTeams {
+		.MuiListItem-gutters {
+			padding: 0 10px;
+			.triggerIcon {
+				line-height: 2.5;
+				cursor: pointer;
+			}
+			.expand_icon {
+				-webkit-transform: rotate(-90deg);
+				cursor: pointer;
+			}
+		}
+		.tree-child {
+			padding-left: 3rem;
+		}
 	}
 	ul.k-treeview-lines.k-group {
 		margin: 0;
@@ -1942,6 +2032,9 @@
 	.owner-info {
 		padding-right: 1em;
 		@include flex;
+		.contributor-info {
+			padding-left: 0em;
+		}
 	}
 	&.dropdown-active {
 		.owner-info {
@@ -1957,18 +2050,21 @@
 		}
 	}
 	.contributor-info {
-		.contributor-name {
-			.MuiTypography-root {
-				font-size: 14px;
-			}
-			.MuiTypography-body2 {
-				padding: 0 0.625em;
-				background: #e3e5e5;
-				@include border-radius(3px);
-				margin-left: 0.325em;
-				letter-spacing: 0.1px;
-				font-size: $textSize4;
-			}
+		padding-left: 1em;
+		.MuiTypography-root {
+			font-size: 14px;
+		}
+		.team-text-span {
+			padding: 0 0.625em;
+			background: #e3e5e5;
+			@include border-radius(3px);
+			margin-top: 0.3em;
+			letter-spacing: 0.1px;
+			font-size: $textSize4;
+			width: fit-content;
+		}
+		.secondary-text-span {
+			font-size: 12px;
 		}
 	}
 }
@@ -2004,6 +2100,16 @@
 	.e-fullrow {
 		// background-color: $backgroundColor19;
 		z-index: -999;
+	}
+}
+.teams-section-kr.contributor-details-popover {
+	max-height: 570px;
+}
+.teams-section-kr {
+	.teams-listing {
+		.contributor-info {
+			padding-left: 0em;
+		}
 	}
 }
 .k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item {
@@ -2094,6 +2200,7 @@
 	width: 15px;
 	height: 1px;
 	background: #a1abb9;
+	display: none;
 }
 .teams-list ul li.Mui-expanded::before {
 	content: '';
@@ -2109,7 +2216,7 @@
 	position: relative;
 }
 .teams-list .MuiTreeItem-content:hover {
-	background: #efefef;
+	background: $color10;
 }
 .teams-list .MuiTreeItem-label:hover {
 	background: none;
@@ -2122,6 +2229,11 @@
 }
 .kr-assign-contributor-attr .kr-field-row.assigned-btn {
 	padding-bottom: 0;
+}
+.kr-assign-contributor{
+	.contributor-details-popover{
+		max-height:570px;
+	}
 }
 .assigned-btn .MuiButton-label span {
 	padding-right: 0.5em;
@@ -2167,6 +2279,18 @@
 }
 .owner-detail {
 	padding-bottom: 1.875em;
+	.teams-listing {
+		.contributor-info {
+			padding-left: 0em;
+		}
+	}
+}
+.teams-section-kr {
+	.teams-list {
+		.MuiListItemIcon-root {
+			min-width: 45px;
+		}
+	}
 }
 
 .MuiTreeItem-root.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover,
@@ -2177,7 +2301,7 @@
 	display: flex;
 	justify-content: flex-end;
 	padding: 1em;
-	background-color: #efefef;
+	background-color: $color10;
 	&.contributorPopup {
 		justify-content: space-between;
 		.backBtn {
@@ -2250,7 +2374,7 @@
 	display: flex;
 	padding: 0.7em;
 	min-width: 200px;
-	border-bottom: 1px solid #efefef;
+	border-bottom: 1px solid $color10;
 	.delete-icon {
 		cursor: pointer;
 	}
@@ -2264,7 +2388,7 @@
 }
 .assigned-list {
 	.MuiPaper-rounded {
-		box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.1);
+		box-shadow: 0px 0px 30px $color3Light4;
 		opacity: 0.1;
 		border-radius: 6px;
 		margin-right: -1em;
@@ -2574,14 +2698,35 @@ span.text-name {
 	text-align: left;
 	font-weight: 400;
 	line-height: 1.66;
+	position: absolute;
 }
 .teamPopover {
 	.teams-data {
 		.tree-view-popover {
+			width: 400px;
+			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			border-radius: 6px;
+			.k-treeview {
+				min-width: 400px;
+			}
 			.disp-none {
 				display: none;
 			}
 			.teams-list {
+				p.team-tag-popover {
+					display: flex;
+					flex-direction: row;
+					font-size: 12px;
+					font-weight: 500;
+					color:#626262;padding: 0em 0em 0.5em 2em;
+					&:after{
+						content: "";
+						flex: 1 1;
+						border-bottom: 2px solid #efefef;
+						margin: auto;
+						margin-left: 0.5em;
+					}
+				}
 				ul {
 					padding: 1em 0;
 					li {
@@ -2632,7 +2777,7 @@ span.text-name {
 			display: none;
 		}
 		.search-link-objective {
-			border-bottom: 1px solid #efefef;
+			border-bottom: 1px solid $color10;
 			.no-border {
 				border: none !important;
 				width: 98%;
@@ -2659,12 +2804,12 @@ span.text-name {
 		.link-objective-search-users {
 			width: 100%;
 			background-color: #fff;
-			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			box-shadow: 0px 10px 30px $color3Light3;
 			border-radius: 6px;
 			max-height: 306px;
 			overflow: auto;
 			.search-result:hover {
-				background-color: #efefef;
+				background-color: $color10;
 			}
 			.no-records-users {
 				height: 306px;
@@ -2683,7 +2828,7 @@ span.text-name {
 			position: absolute;
 			background-color: #fff;
 			min-height: 306px;
-			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			box-shadow: 0px 10px 30px $color3Light3;
 			width: 100%;
 			z-index: -1;
 			top: 3em;
@@ -2693,7 +2838,7 @@ span.text-name {
 			.link-objective-tabs {
 				height: 40px;
 				background: rgba(229, 240, 255, 0.5);
-				border-bottom: 1.4px solid #efefef;
+				border-bottom: 1.4px solid $color10;
 				font-size: 14px;
 				font-weight: 400;
 				color: #292929;
@@ -2715,7 +2860,7 @@ span.text-name {
 					@include custom-scrollbar;
 				}
 				ul li {
-					border-bottom: 1.4px solid #efefef;
+					border-bottom: 1.4px solid $color10;
 					padding: 0.9em 0.8em 0.9em 1.5em;
 					cursor: pointer;
 					.objective-chips {
@@ -2746,7 +2891,7 @@ span.text-name {
 					font-weight: 500;
 				}
 				.objective-ul li:hover {
-					background: #efefef;
+					background: $color10;
 				}
 				.objective-ul li.active {
 					background: #e5f0ff;
@@ -2778,7 +2923,7 @@ span.text-name {
 		}
 	}
 	.selected-user-link {
-		border-bottom: 1.4px solid #efefef;
+		border-bottom: 1.4px solid $color10;
 	}
 	.search-user-close-icon {
 		margin-top: 1.18em;
@@ -2969,4 +3114,8 @@ span.text-name {
 
 .kr-assign-contributor .assign-contributor-label .no-pointer {
 	cursor: default;
+}
+
+.tree-child {
+	padding-left: 2rem;
 }

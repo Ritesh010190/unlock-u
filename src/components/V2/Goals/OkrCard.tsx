@@ -45,6 +45,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		openTeamDetails,
 		saveActionType,
 		setSaveActionType,
+		isListOkrResult,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -61,6 +62,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [teamsOKRDetails, setTeamsOKRDetails] = useState<any>(null);
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
+	const [apiLoading, setApiLoading] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
@@ -95,10 +97,10 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
-		} else if (props.listOkrResult) {
+		} else if (isListOkrResult) {
 			getMyTeamOKR(teamData);
 		}
-	}, [saveActionType, props.listOkrResult]);
+	}, [saveActionType, isListOkrResult]);
 
 	const getSelectedTeam = (data: any) => {
 		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
@@ -123,6 +125,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			} else {
 				crSrTeam.teamFound = 'yes';
 			}
+			setAlreadyAlignedShown(true);
 		}
 		return crSrTeam;
 	};
@@ -164,23 +167,12 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 
 	const [alreadyAlignedShown, setAlreadyAlignedShown] = useState(false);
-	useEffect(() => {
-		setAlreadyAlignedShown(false);
-	}, [props.tabValue]);
-	useEffect(() => {
-		if (!alreadyAlignedShown) {
-			setAlreadyAlignedShown(true);
-			enqueueSnackbar(t('alreadyAlignedToTeam'), {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
-		}
-	}, [alreadyAlignedShown]);
 
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
-		if (teamId) {
+		if (teamId && !apiLoading) {
 			props.showLoader(true);
+			setApiLoading(true);
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					props.showLoader(false);
@@ -207,14 +199,16 @@ export const OkrCard: React.FC<any> = (props) => {
 					}
 					if (teamDetails.teamFound) {
 						if (teamDetails.teamFound === 'yes') {
-							if (!alreadyAlignedShown) {
-								setAlreadyAlignedShown(true);
-							}
+							enqueueSnackbar(t('alreadyAlignedToTeam'), {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
 						} else if (teamDetails.teamFound === 'no') {
 							if (data?.entity?.myGoalOkrResponses?.length > 0) {
-								if (!alreadyAlignedShown) {
-									setAlreadyAlignedShown(true);
-								}
+								enqueueSnackbar(t('alreadyAlignedToTeam'), {
+									variant: 'success',
+									autoHideDuration: 5000,
+								});
 							} else {
 								enqueueSnackbar(t('notAlignedToTeam'), {
 									variant: 'error',
@@ -223,11 +217,14 @@ export const OkrCard: React.FC<any> = (props) => {
 							}
 						}
 						delete teamDetails.teamFound;
+						setAlreadyAlignedShown(false);
 						localStorage.setItem('teamId', JSON.stringify(teamDetails));
 					}
+					setApiLoading(false);
 				})
 				.catch((_error: any) => {
 					props.showLoader(false);
+					setApiLoading(false);
 					showApiMsgs('There is no Okr for the particular Team.', 'error');
 				});
 		}
