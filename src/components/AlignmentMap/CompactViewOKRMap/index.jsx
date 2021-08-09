@@ -89,7 +89,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						: krObj[j.objectiveId]
 						? krObj[j.objectiveId].krScore
 						: j.score,
-
+				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
 				currencyInValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyInValue : j.currencyInValue,
@@ -97,6 +97,7 @@ export default class CompactViewOKRMap extends SampleBase {
 
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
+					krCurrentValue: krObj[kr.krId] ? krObj[kr.krId].krCurrentValue : kr.krCurrentValue,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
 					inValue: krObj[kr.krId] ? krObj[kr.krId].inValue : kr.inValue,
 					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
@@ -111,6 +112,7 @@ export default class CompactViewOKRMap extends SampleBase {
 			nodeToUpdate.forEach((i) => {
 				if (i.objectiveId === item.objectiveId) {
 					item.score = i.score;
+					item.krCurrentValue = i.krCurrentValue;
 					item.inValue = i.inValue;
 					item.outValue = i.outValue;
 					item.currencyInValue = i.currencyInValue;

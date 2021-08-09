@@ -1088,7 +1088,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/> */}
 								</Box>
 							</Collapse>
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
 								<Box className='kr-field-row assigned-btn'>
 									<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
 									{goalDetail.actionType === 'editKR' && keyAttribute.ownerFirstName ? (
@@ -1108,7 +1108,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<Box className='contributor-info'>
 												<ListItemText
-													className='contributor-name'
+													className='contributor-name myself-owner'
 													primary={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
 													secondary={<Typography variant='body2'></Typography>}
 												/>
@@ -1132,7 +1132,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<Box className='contributor-info'>
 												<ListItemText
-													className='contributor-name'
+													className='contributor-name myself-owner'
 													primary={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
 													secondary={<Typography variant='body2'></Typography>}
 												/>
@@ -1156,7 +1156,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<Box className='contributor-info'>
 												<ListItemText
-													className='contributor-name'
+													className='contributor-name myself-owner'
 													primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
 													secondary={<Typography variant='body2'>Myself</Typography>}
 												/>
