@@ -58,7 +58,7 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	updateNodeData(nextProps) {
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		let okrObj = {};
 		let krObj = {};
 		nextProps.alignmentMapAction.value.forEach((item) => {
@@ -69,7 +69,6 @@ export default class RelaxedMap extends SampleBase {
 				krObj[item.krId] = item;
 			}
 		});
-
 		// console.log('objs', okrObj, krObj);
 
 		let nodeToUpdate = nextProps.alignmentMapAction.value
@@ -89,9 +88,20 @@ export default class RelaxedMap extends SampleBase {
 						: krObj[j.objectiveId]
 						? krObj[j.objectiveId].krScore
 						: j.score,
+				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
+				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
+				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
+				currencyInValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyInValue : j.currencyInValue,
+				currencyOutValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyOutValue : j.currencyOutValue,
+
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
+					krCurrentValue: krObj[kr.krId] ? krObj[kr.krId].krCurrentValue : kr.krCurrentValue,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
+					inValue: krObj[kr.krId] ? krObj[kr.krId].inValue : kr.inValue,
+					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
+					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
+					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
 				})),
 			}));
 
@@ -101,27 +111,26 @@ export default class RelaxedMap extends SampleBase {
 			nodeToUpdate.forEach((i) => {
 				if (i.objectiveId === item.objectiveId) {
 					item.score = i.score;
+					item.krCurrentValue = i.krCurrentValue;
+					item.inValue = i.inValue;
+					item.outValue = i.outValue;
+					item.currencyInValue = i.currencyInValue;
+					item.currencyOutValue = i.currencyOutValue;
 					item.okrViewKeyResults = [...i.okrViewKeyResults];
 				}
 			});
 		});
 
-		// nodes.forEach((item) => {
-		// 	nodeToUpdate.forEach((i) => {
-		// 		if (i.objectiveId === item.data.objectiveId) {
-		// 			item.data.score = i.score;
-		// 			item.data.okrViewKeyResults = [...i.okrViewKeyResults];
-		// 		}
-		// 	});
-		// });
+		// console.log('updated .........', alignmentData);
 
-		// console.log('new ', alignmentData)
 		nodeToUpdate.forEach((item) => {
 			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
 		});
+
+		// console.log('nodeToUpdate', nodeToUpdate);
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
@@ -226,6 +235,37 @@ export default class RelaxedMap extends SampleBase {
 						f(nodeToUpdate);
 					});
 				}
+				this.refreshKrHelpers(nodeToUpdate.data);
+			}
+		}
+	}
+	refreshKrHelpers(data) {
+		if (data && diagramSelectionHelper && diagramInstance) {
+			let krItems = [];
+			if (data.objectiveType === 2) {
+				krItems = [data];
+			} else {
+				krItems = data.okrViewKeyResults && data.okrViewKeyResults.length > 0 ? data.okrViewKeyResults : [];
+			}
+			let helperNode;
+			let krNodeId = 'krResItem_';
+			for (let i = 0; i < krItems.length; i++) {
+				if (krItems[i].objectiveType === 2) {
+					krNodeId += 'sta:';
+				}
+				krNodeId += krItems[i].krUniqueId;
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
+				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
+					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
+					diagramInstance.dataBind();
+					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
+				}
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
+				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
+					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
+					diagramInstance.dataBind();
+					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
+				}
 			}
 		}
 	}
@@ -238,6 +278,10 @@ export default class RelaxedMap extends SampleBase {
 					? actualNode['reactProps'][propName]
 					: [];
 				actualNode['reactProps'][propName].push(propValue);
+
+				if (!actualNode['refreshMe']) {
+					actualNode['refreshMe'] = this.refreshNodeData.bind(this);
+				}
 			}
 		}
 	}
