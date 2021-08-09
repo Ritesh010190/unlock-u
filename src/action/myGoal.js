@@ -38,6 +38,8 @@ import {
 	getLinkOwnerDataApi,
 	getLinkObjectivedDataApi,
 	changeOwnerDataApi,
+	updateProgressApi,
+	getMyDeltaScoreAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -50,6 +52,19 @@ const fetchOkrCompleted = (payload) => ({
 });
 const fetchOkrFailed = (error) => ({
 	type: actionTypes.FETCH_OKR_FAILED,
+	error,
+});
+
+//Fetch delta score
+const fetchDeltaScorePending = () => ({
+	type: actionTypes.FETCH_DELTA_SCORE_PENDING,
+});
+const fetchDeltaScoreCompleted = (payload) => ({
+	type: actionTypes.FETCH_DELTA_SCORE_SUCCESS,
+	payload,
+});
+const fetchDeltaScoreFailed = (error) => ({
+	type: actionTypes.FETCH_DELTA_SCORE_FAILED,
 	error,
 });
 
@@ -92,6 +107,29 @@ export const getDashboardDetail = (data, isLoader) => {
 			})
 			.catch((error) => {
 				dispatch(fetchOkrFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+export const getDeltaScore = (data, isLoader) => {
+	return (dispatch) => {
+		if (isLoader !== false) {
+			dispatch(showLoader(true));
+		}
+		dispatch(fetchDeltaScorePending());
+		return getMyDeltaScoreAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchDeltaScoreCompleted(response.data));
+				} else {
+					dispatch(fetchDeltaScoreFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchDeltaScoreFailed(error));
 				dispatch(showLoader(false));
 			});
 	};
@@ -528,5 +566,10 @@ export const getLinkObjectiveData = (data) => {
 export const changeOwnerData = (data) => {
 	return () => {
 		return changeOwnerDataApi(data);
+	};
+};
+export const updateProgress = (data) => {
+	return () => {
+		return updateProgressApi(data);
 	};
 };

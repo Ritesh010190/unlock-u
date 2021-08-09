@@ -22,7 +22,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const Goals: React.FC<any> = (props) => {
-	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
+	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective, alignmentFilterData } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -136,11 +136,13 @@ export const Goals: React.FC<any> = (props) => {
 			if (props.listOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
-
 				updateCheckedOption(false);
-
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				if (props.listOkrResult.isDeltaVisible) {
+					const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getDeltaScore(data, true);
+				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
@@ -208,6 +210,47 @@ export const Goals: React.FC<any> = (props) => {
 		);
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
+
+	useEffect(() => {
+		//check if user update any okrs
+		if (alignmentFilterData && alignmentFilterData.length > 0) {
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const scoreArray = alignmentFilterData;
+				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
+				if (checkedProgress.length > 0) {
+					let scoreObject = checkedProgress.find((scoreItem: any) => {
+						if (scoreItem.type === 'progress') {
+							return item.okrProgress === scoreItem.code;
+						}
+						if (scoreItem.type === 'type') {
+							if (scoreItem.code === 'Assigned') {
+								return item.isAssigned;
+							}
+							if (scoreItem.code === 'Aligned') {
+								return item.isAligned;
+							}
+							if (scoreItem.code === 'Standalone') {
+								return item.assignmentTypeId === 1;
+							}
+							if (scoreItem.code === 'Individual') {
+								return item.teamId === 0;
+							}
+						}
+						if (scoreItem.type === 'private') {
+							return item.isPrivate;
+						}
+					});
+					if (typeof scoreObject === 'undefined') {
+						return false;
+					}
+				}
+				return true;
+			});
+			setMyGoalList(filteredArray);
+		} else {
+			setMyGoalList(originalGoalList);
+		}
+	}, [alignmentFilterData, listOkrResult, originalGoalList]);
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
@@ -352,12 +395,13 @@ export const Goals: React.FC<any> = (props) => {
 				});
 				setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 			} else if (type === 'type') {
-				const updatedFilterCond = filterCondition.type.map((item: any) => {
-					if (item.objectiveId === obj.objectiveId) {
+				const updatedFilterCond = okrMasterData.okrTypes.map((item: any) => {
+					if (item.id === obj.id) {
 						item.checked = true;
 					}
 					return item;
 				});
+
 				setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 			}
 
@@ -400,16 +444,23 @@ export const Goals: React.FC<any> = (props) => {
 					return false;
 				}
 			}
-			const privateArray = filterCondition.type;
+			const privateArray = okrMasterData?.okrTypes;
 			const checkedType = privateArray?.filter((it: any) => it.checked);
-			if (checkedType.length > 0) {
+			if (checkedType && checkedType.length > 0) {
 				const privateObject = checkedType.find((privateItem: any) => {
-					if (privateItem.objectiveId === 1) {
-						return item.isPrivate === false;
-					} else if (privateItem.objectiveId === 2) {
-						return item.isPrivate === true;
+					if (privateItem.statusName === 'Assigned') {
+						return item.isAssigned;
 					}
-					return false;
+					if (privateItem.statusName === 'Aligned') {
+						return item.isAssigned;
+					}
+
+					// if (privateItem.objectiveId === 1) {
+					// 	return item.isPrivate === false;
+					// } else if (privateItem.objectiveId === 2) {
+					// 	return item.isPrivate === true;
+					// }
+					// return false;
 				});
 				if (typeof privateObject === 'undefined') {
 					return false;

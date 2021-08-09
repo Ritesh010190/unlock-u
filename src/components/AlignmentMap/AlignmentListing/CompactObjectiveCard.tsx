@@ -275,6 +275,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 						<Box className='cardHeader-col2'>
 							<Box
 								className={`progressChart ${
+									okr.okrViewKeyResults &&
 									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
 										? ' '
 										: 'no-kabab'
@@ -308,7 +309,9 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 					<Box className='card-toggle'>
 						<List className='card-key-result'>
 							<ListItem>
-								<Typography variant='body2'>{`${okr.okrViewKeyResults.length || 0} Key Result(s)`}</Typography>
+								<Typography variant='body2'>{`${
+									(okr.okrViewKeyResults && okr.okrViewKeyResults.length) || 0
+								} Key Result(s)`}</Typography>
 							</ListItem>
 							<ListItem>
 								<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
