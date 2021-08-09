@@ -63,9 +63,14 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleKebabClick,
 		directReports,
 		openSettingsDrawer,
+		giveFeedbackStatus,
+		askFeedbackStatus,
+		feedbackOneOnOneStatus,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
+	const year = getLocalStorageItem('currentYear') || null;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const selectedYear = getLocalStorageItem('year') || year;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -78,6 +83,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [modalOpen, setModalOpen] = useState(false);
+
+	useEffect(() => {
+		// if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus === 'success') {
+		// 	console.log('===91=====', giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus);
+		// 	setFeedback({ type: 0, open: false });
+		// 	handleClose('');
+		// 	props.resetFeedback();
+		// }
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -1029,8 +1043,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
-
-			{keyRes && keyData && (
+			{keyRes && (
 				<KeyResultAttributes
 					open={keyRes}
 					keyData={keyData}

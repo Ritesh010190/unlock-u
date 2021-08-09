@@ -45,7 +45,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 // import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { TeamsKr } from '../../../V2/Goals/TeamsKr';
+import TeamsKr from '../../../V2/Goals/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
@@ -606,7 +606,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
 			setIsButtonDisable(false);
-			contributorObject.objectiveName = selectedContributorDetails.objectiveName;
 			setSelectedContributorDetails(contributorObject);
 			setIsContributorUpdated(true);
 		}
@@ -715,11 +714,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const deleteContributorFromKR = async (
-		contributor: any,
-		updateContributor: boolean = true,
-		showMessage: boolean = true
-	) => {
+	const deleteContributorFromKR = async (contributor: any, updateContributor: boolean = true) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (isAddedNew) {
 			if (updateContributor) {
@@ -743,12 +738,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 				}
-				if (showMessage) {
-					enqueueSnackbar(response?.data?.messageList?.Result, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
-				}
+
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
 				// fetchOkr();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				const errorMessages = Object.values(response?.data?.messageList);
@@ -854,13 +848,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 		contributor.forEach((contributor: any) => {
 			if (contributor.isTeamSelected === true) {
+				//selVal.push(contributor.teamId);
 				selValParent.push(contributor.teamId);
+				//nodesData[contributor.teamId] = contributor;
 			} else {
 				selVal.push(contributor.teamId + '_' + contributor.employeeId);
 				selValChild.push(contributor.teamId + '_' + contributor.employeeId);
 				nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
+				/*if (parentCounter[contributor.teamId]) {
+					parentCounter[contributor.teamId]++;
+				} else {
+					nodesData[contributor.teamId] = contributor;
+					parentCounter[contributor.teamId] = 1;
+				}*/
 			}
 		});
+		/*if (selValParent.length > 0) {
+			data = data.filter((item: any) => item.organisationId == selValParent[0]);
+			setTeamDetails(data);
+		} else if (selValChild.length > 0) {
+			let teamIdToFilter = selValChild[0].split('_')[0];
+			data = data.filter((item: any) => item.organisationId == teamIdToFilter);
+			setTeamDetails(data);
+		}*/
 		let startDate = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
@@ -909,7 +919,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
-			orgEmpData?.forEach((childData: any) => {
+			orgEmpData.forEach((childData: any) => {
 				let childKey = orgData.organisationId + '_' + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
 				let parentExists = false;

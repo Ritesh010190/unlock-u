@@ -120,44 +120,9 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 							{props.tabFilter === 'peoplerelaxed' && (
 								<React.Fragment>
 									{data?.data.actionLevel < 0 ? (
-										<Typography variant='body2'>
-											{data?.data.nameList.length > 0 &&
-												data?.data.nameList.map((item: any, index: any) => (
-													<>
-														{data?.data.nameList.length === 1 ? (
-															<> {item}</>
-														) : data?.data.nameList.length > 1 && data?.data.nameList.length - 1 !== index ? (
-															<> {item} ,</>
-														) : data?.data.nameList.length - 1 === index ? (
-															<> {item}</>
-														) : (
-															<></>
-														)}
-													</>
-												))}
-											&nbsp;& you are connected through
-										</Typography>
+										<Typography variant='body2'>{`${data?.data.firstName}`}, & you are connected through</Typography>
 									) : data?.data.actionLevel > 0 ? (
-										<>
-											<Typography variant='body2'>
-												You
-												{data?.data.nameList.length > 0 &&
-													data?.data.nameList.map((item: any, index: any) => (
-														<>
-															{data?.data.nameList.length === 1 ? (
-																<> & {item}</>
-															) : data?.data.nameList.length > 1 && data?.data.nameList.length - 1 !== index ? (
-																<> , {item}</>
-															) : data?.data.nameList.length - 1 === index ? (
-																<> & {item}</>
-															) : (
-																<></>
-															)}
-														</>
-													))}
-												&nbsp;are connected through
-											</Typography>
-										</>
+										<Typography variant='body2'>{`You & ${data?.data.firstName}`} are connected through</Typography>
 									) : (
 										<></>
 									)}
@@ -186,7 +151,6 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 									setOpen={setOpen}
 									anchorEl={anchorEl}
 									setAnchorEl={setAnchorEl}
-									okrListKey={data?.data.peopleViewObjectives}
 								/>
 							</Box>
 						</Box>

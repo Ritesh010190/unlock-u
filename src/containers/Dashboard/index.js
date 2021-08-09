@@ -17,7 +17,6 @@ import {
 	getOkrStatusList,
 	getEmployeeViewGoals,
 	getDashboardDetail,
-	getDeltaScore,
 	getDashboardUpdatedDetails,
 	checkAlignStatus,
 	downloadPdf,
@@ -48,7 +47,6 @@ import {
 	changeOwnerData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-import { addAlignmentFilter } from '../../action/alignment';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -122,9 +120,6 @@ const mapStateToProps = (state) => {
 		okrType: state.commonReducer.okrType,
 		directReportResult: state.alignReducer.directReportResult,
 		directReportResultStatus: state.alignReducer.directReportResultStatus,
-		okrFilterData: state.okrReducer.okrFilterData,
-		alignmentFilterData: state.alignReducer.alignmentFilterData,
-		deltaScoreData: state.okrReducer.deltaScoreResult,
 	};
 };
 
@@ -158,7 +153,6 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeeViewGoals,
 			updateRoute,
 			getDashboardDetail,
-			getDeltaScore,
 			getDashboardUpdatedDetails,
 			updatePrevRoute,
 			checkAlignStatus,
@@ -201,7 +195,6 @@ const mapDispatchToProps = (dispatch) =>
 			getLinkObjectiveData,
 			resetAlignment,
 			changeOwnerData,
-			addAlignmentFilter,
 		},
 		dispatch
 	);

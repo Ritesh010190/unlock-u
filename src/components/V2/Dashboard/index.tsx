@@ -9,13 +9,13 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult, deltaScoreData } = props;
+	const { listOkrResult } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 
-	const contributorDetails = deltaScoreData.contributorsLastSevenDaysProgress;
+	const contributorDetails = listOkrResult.contributorsLastSevenDaysProgress;
 	const userDetail = getUserDetails();
 
 	const getCardColor = (progress: any) => {
@@ -35,19 +35,8 @@ export const Dashboard: React.FC<any> = (props) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 	};
-
-	/**
-	 * Method to display number
-	 * @param avgScore Number
-	 * @param lastProgress Number
-	 * @returns Number
-	 */
-	const displayScore = (avgScore: number, lastProgress: number) => {
-		return Math.max(0, avgScore - lastProgress);
-	};
-
 	const ProgressCard = (cardDetails: any) => {
-		const { cardName, cardData, cardClassName, cardType } = cardDetails;
+		const { cardName, cardData, cardClassName } = cardDetails;
 
 		return (
 			<Box className='progress-card'>
@@ -57,11 +46,11 @@ export const Dashboard: React.FC<any> = (props) => {
 							<Typography className='bold-text' variant='h3'>
 								{`${cardData[0].score}%`}
 							</Typography>
-							{listOkrResult?.isDeltaVisible &&
-								(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
+							{cardData[0]?.isDeltaVisible &&
+								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started'>
 										<ProgressUpArrow />
-										{`${displayScore(cardData[0].score, deltaScoreData[cardType])}%`}
+										{`${cardData[0].lastSevenDaysProgress}%`}
 									</Typography>
 								) : (
 									<></>
@@ -120,10 +109,10 @@ export const Dashboard: React.FC<any> = (props) => {
 					<Box className='user-progress-text'>
 						{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
 							listOkrResult?.isDeltaVisible &&
-							(deltaScoreData?.lastSevenDaysProgress > 0 ? (
+							(listOkrResult?.lastSevenDaysProgress > 0 ? (
 								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 									<ProgressUpArrow />
-									{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% Progress in last 7 Days
+									{listOkrResult.lastSevenDaysProgress}% Progress in last 7 Days
 								</Typography>
 							) : (
 								<Typography variant='body2' className='progress-not-started'>
@@ -146,10 +135,10 @@ export const Dashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
-			<ProgressCard cardName={'On Track'} cardData={onTrack} cardType={'onTrack'} cardClassName={'green'} />
-			<ProgressCard cardName={'Lagging'} cardData={lagging} cardType={'lagging'} cardClassName={'yellow'} />
-			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardType={'atRisk'} cardClassName={'red'} />
-			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardType={'notStarted'} cardClassName={'grey'} />
+			<ProgressCard cardName={'On Track'} cardData={onTrack} cardClassName={'green'} />
+			<ProgressCard cardName={'Lagging'} cardData={lagging} cardClassName={'yellow'} />
+			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardClassName={'red'} />
+			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardClassName={'grey'} />
 			{open && (
 				<ContributorsListPopover
 					{...props}

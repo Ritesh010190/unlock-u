@@ -71,11 +71,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 					response?.data?.entityList.length > 0
 				) {
 					response.data.entityList = response?.data?.entityList.filter((i: any) => i.membersCount > 0);
-					// response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
-					response?.data?.entityList?.sort(
-						(a: any, b: any) =>
-							b.keyCount - a.keyCount || a.teamScore - b.teamScore || a.teamName.localeCompare(b.teamName)
-					);
+					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setOrganisations(entityList);
 				} else {
@@ -107,10 +103,8 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 		const copy = [...organisations];
 		const index = organisations.indexOf(filterItem);
 		const selected = organisations[index];
-		if (index > 1) {
-			copy.splice(index, 1);
-			copy.unshift(selected);
-		}
+		copy.splice(index, 1);
+		copy.unshift(selected);
 		setOrganisations(copy);
 		addTeamOkrFilter([selected]);
 	};

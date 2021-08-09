@@ -21,6 +21,7 @@ import {
 	DashIcon,
 	IndividualIcon,
 	TeamIcon,
+	VirtualLinkCrossIcon,
 	VirtualDeleteIcon,
 	LinkingIcon,
 } from '../../../config/svg/CommonSvg';
@@ -34,13 +35,14 @@ import {
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
+// import { OKRTextEditor } from '../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
+import TeamsOkr from '../../../components/V2/Goals/TeamsOkr';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from './LinkObjectivePopover';
 import { useSnackbar } from 'notistack';
-import { TeamsOkr } from './TeamsOkr';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -91,14 +93,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
-			setSelectedTeams([
-				{
-					id: goalDetail.okr.teamId,
-					fullname: goalDetail.okr.teamName,
-					backGroundColorCode: goalDetail.okr.backGroundColorCode,
-					colorCode: goalDetail.okr.colorCode,
-				},
-			]);
+			setSelectedTeams([{ id: goalDetail.okr.teamId, fullname: goalDetail.okr.teamName }]);
 			setShowChips(true);
 		}
 	}, [goalDetail]);
@@ -112,8 +107,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						teamOkrRequests: selectedTeams,
 						teamId: selectedTeams[0].id,
 						teamName: selectedTeams[0].fullname,
-						selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
-						selectedTeamTextColor: selectedTeams[0].colorCode,
 						owner: loggedInUserDetail.employeeId,
 						ownerDesignation: loggedInUserDetail.designation,
 						ownerEmailId: loggedInUserDetail.employeeId,
@@ -128,8 +121,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						teamOkrRequests: selectedTeams,
 						teamId: selectedTeams[0].id,
 						teamName: selectedTeams[0].fullname,
-						selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
-						selectedTeamTextColor: selectedTeams[0].colorCode,
 					});
 				}
 			}
@@ -293,7 +284,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const getUserTeams = async () => {
 		setApiCalled(true);
-		const apiRes = await props.getUserTeamsData('?goalType=1&empId=' + loggedInUserDetail?.employeeId);
+		const apiRes = await props.getUserTeamsData('?goalType=1');
 		setTreeNodesData(null);
 		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -690,7 +681,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{objDesc ? <DashIcon /> : <AddIconSvg />}
 								{t('objectiveDescLabel')}
 							</Button>
-							{goalsAttribute.goalTypeId !== 1 && (
+							{
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
@@ -718,7 +709,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										<Grid item>{t('privateLabel')}</Grid>
 									</Grid>
 								</Typography>
-							)}
+							}
 						</Box>
 						<Collapse in={objDesc}>
 							<Box className='obj-desc'>
@@ -791,23 +782,30 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							)}
 							<TeamsOkr
 								{...props}
-								open={showTeamsOkr}
-								setOpen={setShowTeamsOkr}
-								treeNodesData={treeNodesData}
-								t={t}
-								chartType={'okr'}
 								setSelectedTeams={checkTeamUpdated}
 								selectedTeams={selectedTeams}
+								selectedValues={selectedValues}
+								setSelectedValues={setSelectedValues}
+								treeNodesData={treeNodesData}
+								searchNode={searchNode}
+								setTreeNodesData={setTreeNodesData}
+								open={showTeamsOkr}
+								setOpen={setShowTeamsOkr}
+								callTreeNodes={callTreeNodes}
 								showChips={showChips}
 								setShowChips={setShowChips}
 								teamsLoading={teamsLoading}
+								setDataUpdated={setDataUpdated}
+								setIsSaveDisabled={setIsSaveDisabled}
 								editEnabled={
 									goalsAttribute.goalObjectiveId &&
 									goalsAttribute?.goalObjectiveId != 0 &&
 									goalsAttribute.createdBy != loggedInUserDetail.employeeId
 								}
-								callTreeNodes={callTreeNodes}
+								totalCount={totalCount}
+								t={t}
 								setDeletedNodes={setDeletedNodes}
+								chartType={'okr'}
 							></TeamsOkr>
 						</Box>
 
@@ -855,7 +853,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</ListItemAvatar>
 																		<Box className='contributor-info'>
 																			<ListItemText
-																				className='contributor-name myself-owner'
+																				className='contributor-name'
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
 																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
@@ -923,7 +921,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</ListItemAvatar>
 																		<Box className='contributor-info'>
 																			<ListItemText
-																				className='contributor-name myself-owner'
+																				className='contributor-name'
 																				primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
 																				secondary={<Typography variant='body2'>Myself</Typography>}
 																			/>

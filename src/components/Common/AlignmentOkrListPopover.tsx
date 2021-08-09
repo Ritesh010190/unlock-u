@@ -17,7 +17,7 @@ interface ContributorDetailsProps {
 }
 
 export const AlignmentOkrListPopover: FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, data, okrListKey } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, data } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -28,8 +28,11 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 			setOpen(false);
 		}
 	};
-	const okrList = okrListKey && okrListKey.filter((item: any) => item.objectiveType === 1);
-	const standAloneKrList = okrListKey && okrListKey.filter((item: any) => item.objectiveType === 2);
+
+	const okrList =
+		data.peopleViewObjectives && data.peopleViewObjectives.filter((item: any) => item.objectiveType === 1);
+	const standAloneKrList =
+		data.peopleViewObjectives && data.peopleViewObjectives.filter((item: any) => item.objectiveType === 2);
 	const getProgessPercentage = (kr: any) => {
 		const { color } = getOkrProgressDetails({
 			value: kr.krScore,
@@ -52,52 +55,6 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 			</Typography>
 		);
 	};
-	const getMenuItem = (item: any) => {
-		return (
-			item &&
-			item.length > 0 &&
-			item.map((kr: any, idx: any) => (
-				<MenuItem>
-					<Box className='okr-popover-okr-left'>
-						<img src={krFlag} alt='kricon' />
-						<Box className='okr-title'>
-							{kr.krName.length > 32 ? (
-								<Tooltip arrow title={kr.krName}>
-									<Typography variant='h4' className='cursor'>
-										{kr.krName.substring(0, 32)}...
-									</Typography>
-								</Tooltip>
-							) : (
-								<Typography variant='h4'>{kr.krName}</Typography>
-							)}
-						</Box>
-					</Box>
-					<Box className='okr-popover-okr-right'>{getProgessPercentage(kr)}</Box>
-				</MenuItem>
-			))
-		);
-	};
-	const getObjName = (item: any) => {
-		return item.length > 75 ? (
-			<Tooltip arrow title={item}>
-				<Typography variant='h4' className='cursor'>
-					{item.substring(0, 75)}...
-				</Typography>
-			</Tooltip>
-		) : (
-			<Typography variant='h4'>{item}</Typography>
-		);
-	};
-	const getKrName = (item: any) => {
-		return item.length > 32 ? (
-			<Tooltip arrow title={item}>
-				<Typography variant='h4'>{item.substring(0, 32)}...</Typography>
-			</Tooltip>
-		) : (
-			<Typography variant='h4'>{item}</Typography>
-		);
-	};
-
 	return (
 		<Fragment>
 			<Popper className='okr-popover-dropdown' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
@@ -114,12 +71,12 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														<Box className='okr-popover-okr-left'>
 															<img src={OKRFlag} alt='okricon' />
 															<Box className='okr-title'>
-																{Boolean(item.objectiveName) ? (
-																	getObjName(item.objectiveName)
-																) : Boolean(item.name) ? (
-																	getObjName(item.name)
+																{item.name.length > 75 ? (
+																	<Tooltip arrow title={item.name}>
+																		<Typography variant='h4'>{item.name.substring(0, 75)}...</Typography>
+																	</Tooltip>
 																) : (
-																	<></>
+																	<Typography variant='h4'>{item.name}</Typography>
 																)}
 															</Box>
 															<Box className='okr-cycle-info'></Box>
@@ -129,19 +86,31 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 																<CircularProgress
 																	percentage={item?.score}
 																	score={item?.score}
-																	dueDate={item?.dueDate || item?.endDate}
+																	dueDate={item?.dueDate}
 																/>
 															</Box>
 														</Box>
 													</Box>
 													<MenuList className='okr-popover-kr-list'>
-														{Boolean(item.peopleViewKeyResults) ? (
-															getMenuItem(item.peopleViewKeyResults)
-														) : Boolean(item.directReportsKeyResults) ? (
-															getMenuItem(item.directReportsKeyResults)
-														) : (
-															<></>
-														)}
+														{item.peopleViewKeyResults &&
+															item.peopleViewKeyResults.length > 0 &&
+															item.peopleViewKeyResults.map((kr: any, idx: any) => (
+																<MenuItem>
+																	<Box className='okr-popover-okr-left'>
+																		<img src={krFlag} alt='kricon' />
+																		<Box className='okr-title'>
+																			{kr.krName.length > 32 ? (
+																				<Tooltip arrow title={kr.krName}>
+																					<Typography variant='h4'>{kr.krName.substring(0, 32)}...</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='h4'>{kr.krName}</Typography>
+																			)}
+																		</Box>
+																	</Box>
+																	<Box className='okr-popover-okr-right'>{getProgessPercentage(kr)}</Box>
+																</MenuItem>
+															))}
 													</MenuList>
 												</MenuItem>
 											))}
@@ -159,12 +128,12 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 														<Box className='okr-popover-okr-left'>
 															<img src={krFlag} alt='kricon' />
 															<Box className='okr-title'>
-																{Boolean(item.objectiveName) ? (
-																	getKrName(item.objectiveName)
-																) : Boolean(item.name) ? (
-																	getKrName(item.name)
+																{item.name.length > 32 ? (
+																	<Tooltip arrow title={item.name}>
+																		<Typography variant='h4'>{item.name.substring(0, 32)}...</Typography>
+																	</Tooltip>
 																) : (
-																	<></>
+																	<Typography variant='h4'>{item.name}</Typography>
 																)}
 															</Box>
 														</Box>

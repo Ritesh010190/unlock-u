@@ -59,18 +59,22 @@ axios.interceptors.response.use(null, (error) => {
 });
 
 const logoutUser = () => {
-	if (msalAccounts) {
-		msalInstance.logoutRedirect({
-			account: msalAccounts,
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		});
-	} else {
-		msalInstance.logoutRedirect({
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		});
-	}
+	// if (msalAccounts) {
+	// 	msalInstance.logoutRedirect({
+	// 		account: msalAccounts,
+	// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+	// 	});
+	// } else {
+	// 	msalInstance.logoutRedirect({
+	// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+	// 	});
+	// }
+	// //props.logoutAction();
+	// clearLocalStorage();
 	//props.logoutAction();
 	clearLocalStorage();
+	sessionStorage.clear();
+	window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI;
 };
 
 const toDate = (eObj) => {

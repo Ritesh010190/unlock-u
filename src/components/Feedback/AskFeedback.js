@@ -69,7 +69,7 @@ export default function AskFeedback(props) {
 				: t('giveFeedbackKr'),
 		submit: false,
 		selectedUser: [],
-		// selectedUser: [],
+		selectedUser: [],
 	});
 
 	useEffect(() => {
@@ -185,7 +185,7 @@ export default function AskFeedback(props) {
 		}
 	};
 
-	const feedbackRequest = async (e) => {
+	const feedbackRequest = (e) => {
 		const feedbackOnTypeId =
 			type === 'okr' ? REQUEST_TYPE_OKR : type === 'teamsOkrCard' ? REQUEST_TYPE_TEAMS : REQUEST_TYPE_KR;
 		const userDetail = getUserDetails();
@@ -226,8 +226,7 @@ export default function AskFeedback(props) {
 						};
 					}
 
-					await props.askFeedback(feedbackAsk);
-					props.setOpenAskFeedback(false);
+					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
@@ -314,8 +313,7 @@ export default function AskFeedback(props) {
 					sharedRemark: formData.message,
 					status: 3,
 				};
-				await props.giveFeedback(giveFeedback);
-				props.setOpenGiveFeedback(false);
+				props.giveFeedback(giveFeedback);
 			} else if (props.teamsGiveFeedBack) {
 				const giveFeedback = {
 					feedbackDetailId: 0,
@@ -487,7 +485,6 @@ export default function AskFeedback(props) {
 												onSelectedUser={onSelectedUser}
 												fetchCycleUsers={true}
 												{...props}
-												formData={formData}
 											/>
 											<div className='contributors-chip'>
 												<List>

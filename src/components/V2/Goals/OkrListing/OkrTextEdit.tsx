@@ -18,20 +18,12 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 					<OKRButton
 						className='edit-okr-cancel'
 						icon={<CancelIcon />}
-						handleClick={(e) => {
-							e.preventDefault();
-							e.stopPropagation();
-							handleClickInputAway(e, okr, goalType, keyData);
-						}}
+						handleClick={(e) => handleClickInputAway(e, okr, goalType, keyData)}
 					/>
 					<OKRButton
 						className='edit-okr-save'
 						icon={<TickIcon />}
-						handleClick={(e) => {
-							e.preventDefault();
-							e.stopPropagation();
-							updateName(e, okr, goalType, keyData, textValue);
-						}}
+						handleClick={(e) => updateName(e, okr, goalType, keyData, textValue)}
 					/>
 				</Box>
 			</Box>

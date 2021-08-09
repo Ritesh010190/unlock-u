@@ -14,6 +14,7 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr } = props;
 	const okr = data.data;
+
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
 		if (krDetail.status === 200) {
@@ -128,9 +129,9 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						<Box className='usersAligned'>
 							<UserAvatarGroup
 								{...props}
-								loginUserAvatar={okr && okr.okrViewContributors && okr.okrViewContributors[0]}
+								loginUserAvatar={okr.okrViewContributors && okr.okrViewContributors[0]}
 								contributorDetails={
-									okr && okr.okrViewContributors && okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
+									okr.okrViewContributors && okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''

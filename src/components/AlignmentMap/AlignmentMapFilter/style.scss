@@ -71,11 +71,6 @@
             transform: rotate(45deg);
         }
 	}
-    .okrDashboard{
-        max-height: 300px;
-        overflow-y: auto;
-        @include custom-scrollbar;
-    }
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
         font-weight: $fontWeightMed;

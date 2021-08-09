@@ -88,13 +88,12 @@ export const RESET_OBJECTIVE = `${OkrManagement}/MyGoals/ResetOkr`;
 export const GET_LINK_OWNER_DATA = `${UserManagement}/Organisation/TeamDetailsById`;
 
 /** ---------- dashboard --------------- */
-export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/AllOkrDashboard`;
+export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 export const MY_GOAL_DETAIL = `${OkrManagement}/Dashboard/GetGoalDetail`;
 export const MY_TEAM_OKR_VIEW = `${OkrManagement}/Dashboard/TeamOkrView`;
 export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
 export const NUDGE_PERSON = `${OkrManagement}/Dashboard/NudgeDirectReporting`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
-export const DELTA_SCORE = `${OkrManagement}/Dashboard/DeltaScore`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
@@ -104,7 +103,6 @@ export const ALIGNMENT_GRAPH_DETAIL = `${OkrManagement}/Alignment/AlignmentGoalM
 export const PEOPLE_MAP_LIST = `${AlignmentMap}/People/PeopleView`;
 export const ALIGNMENT_TEAM_LIST = `${AlignmentMap}/Alignment/TeamsOkr`;
 export const ALIGNMENT_DIRECT_REPORTS_LIST = `${OkrManagement}/Dashboard/DirectReports`;
-export const UPDATE_PROGRESS = `${OkrManagement}/MyGoals/UpdateKrValueAlignmentMap`;
 
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
