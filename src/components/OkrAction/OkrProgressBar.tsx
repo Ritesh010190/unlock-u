@@ -45,6 +45,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		tabValue,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
+	// console.log('pgggs', okr, parentOkr);
+	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
 	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
 		value: okr.score || okr.krScore,
@@ -53,7 +55,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
-	const [progressValue, setProgressValue] = useState<number | number[]>(0);
+	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
+	// const [progressValue, setProgressValue] = useState<number | number[]>(0);
 	let { currentYear } = getQuarterStartEnd();
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
@@ -83,11 +86,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setProgressValue(okr.currentValue || okr.krCurrentValue);
-		// if (okr.metricId !== 5) {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail(anchorEl ? false : true);
-		// }
+
+		if (type === 'kr' || type === 'okr') {
+			setProgressValue(okr.currentValue || okr.krCurrentValue);
+		} else {
+			//For alignment
+			if (okr.metricId === 3 || okr.metricId === 2 || okr.metricId === 1) {
+				setProgressValue(okr.krCurrentValue);
+			} else {
+				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
+			}
+		}
 	};
 	const handleClose = (event: any) => {
 		if (event) {
@@ -122,8 +133,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
+		// console.log(event, event.currentTarget);
+		// let ele = event.currentTarget.querySelector('.cursor');
+		// console.log('element', ele);
+		// setAnchorEl(null);
 		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear);
+		// handleClose('');
 	};
 
 	const handleSwitchChange = (event: any) => {
@@ -340,18 +356,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.krScore || okr.score || 0}%</Typography>
+						{/* <Typography>{okr.krScore || okr.score || 0}%</Typography> */}
+						<Typography>{progressValue || 0}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
-								value={okr.currentValue || okr.krCurrentValue}
+								// value={okr.currentValue || okr.krCurrentValue}
+								value={progressValue}
 								min={0}
 								max={100}
 								valueLabelDisplay='off'
 								marks={false}
 								step={10}
 								onChangeCommitted={handleSliderChange}
+								onChange={(e, val) => setProgressValue(val)}
 							/>
 						</Box>
 
@@ -698,8 +717,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='non-action-matric'>
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
-								<Typography variant='body1'>
-									$
+								<Typography variant='body1' className='currencyWrapper'>
+									<Typography className='currencyIcon'>
+										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+									</Typography>
 									{type === 'krAlignmentMap'
 										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
 										: formatNumberWithCommas(okr.startValue)}
@@ -707,8 +728,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
-								<Typography variant='body1'>
-									$
+								<Typography variant='body1' className='currencyWrapper'>
+									<Typography className='currencyIcon'>
+										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+									</Typography>
 									{type === 'krAlignmentMap'
 										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
 										: formatNumberWithCommas(okr.targetValue)}
@@ -955,7 +978,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</>
-					) : okr.employeeId !== userDetail.employeeId ? (
+					) : okr.employeeId !== userDetail.employeeId || currentUser ? (
 						<Box>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
@@ -972,9 +995,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Popper
 						className='popper-progress-bar alignment-popper-progress-bar'
 						open={openProgressDetail}
-						anchorEl={anchorEl}
+						anchorEl={anchorEl || null}
 						placement='bottom'
-						transition
+						//transition
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -1126,7 +1149,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								step={10}
 								disabled
 							/>
-							{<Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+							{okr.keyProgressTime && <Typography variant='body2'>Updated {getTime(okr.keyProgressTime)}</Typography>}
 						</Box>
 					)}
 				</Fragment>

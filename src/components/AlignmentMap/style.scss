@@ -71,7 +71,7 @@
 				right: 4.5%;
 				position: fixed;
 				top: 10.8em;
-				z-index: 99;
+				z-index: 999;
 				background: none;
 				width: 27px !important;
 				@include flex;
@@ -111,6 +111,9 @@
 					text-align: center;
 					margin: 0 0 5px 0 !important;
 					box-shadow: none !important;
+					&:hover {
+						background: #e1f1fe;
+					}
 					.e-tbar-btn-text {
 						text-indent: -9999px;
 						display: block;
@@ -183,7 +186,7 @@
 							top: 1.33em;
 						}
 						&:before {
-							top: 1.15em;
+							top: 1em;
 						}
 					}
 					&[aria-label='Zoom Out'] {
@@ -206,6 +209,27 @@
 					&[aria-label='Reset'] {
 						.e-tbar-btn-text {
 							background: url(../../images/reset.svg) no-repeat center center;
+							background-size: 15px;
+						}
+						&:hover {
+							&:before,
+							&:after {
+								display: block;
+								opacity: 1;
+							}
+						}
+						&:after,
+						&:before {
+							top: 115px;
+						}
+					}
+					&[aria-label='Map'] {
+						&.active {
+							box-shadow: 0px 10px 30px $color3Light3 !important;
+							background: #e1f1fe;
+						}
+						.e-tbar-btn-text {
+							background: url(../../images/map.svg) no-repeat center center;
 							background-size: 15px;
 						}
 						&:hover {
@@ -1214,6 +1238,7 @@
 
 .alignment-okrlist-hover {
 	display: inline-block;
+	cursor: pointer;
 	.card-key-result {
 		position: relative;
 		.MuiListItem-root {
@@ -1568,7 +1593,7 @@
 	}
 }
 
-.overview-diaparent {
+/*.overview-diaparent {
 	position: absolute;
 	top: 10px;
 	right: 116px;
@@ -1586,7 +1611,7 @@
 	top: 30px;
 	background: #f3f8fc;
 	border: 1px solid #d3d3d3;
-}
+}*/
 .contributor-details-popover {
 	&.alignmentmap-contributorPopup {
 		min-width: 300px !important;
@@ -1599,3 +1624,43 @@
 .alignment-tab-panel {
 	padding-bottom: 10px;
 }
+.overview-parent {
+	position: fixed;
+	top: 10.8em;
+	right: 7%;
+	bottom: 30px;
+	z-index: 99;
+	width: 11.25em;
+	height: 8.125em;
+	background: #e8f5ff;
+	border: 1px solid $backgroundColor13;
+	@include border-radius(6px);
+	box-shadow: 0px 10px 30px $color9Light2;
+}
+
+.overview-dragger {
+	width: 5.25em;
+	height: 2.9375em;
+	border: 1px solid $color9;
+	cursor: move;
+	@include border-radius(3px);
+	background: rgba(255, 255, 255, 0.6);
+}
+/*.overview-parent {
+	position: absolute;
+	top: 5px;
+	right: 100px;
+	bottom: 30px;
+	z-index: 10000;
+	width: 175px;
+	height: 110px;
+	background: transparent;
+	border: 1px solid #b8c7dc;
+	border-radius: 4px;
+}
+
+.overview-dragger {
+	border: 1px solid #abadaf;
+	cursor: move;
+	border-radius: 2px;
+}*/
