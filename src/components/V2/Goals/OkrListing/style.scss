@@ -1259,8 +1259,9 @@
 		color: $color1;
 	}
 	.currency-updated-field {
-		display: flex;
-
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
 		position: relative;
 		.MuiInputAdornment-positionStart {
 			position: absolute;
@@ -1272,7 +1273,7 @@
 			}
 		}
 		.MuiTextField-root {
-			width: 100%;
+			max-width: 50%;
 			.MuiInputBase-root {
 				border-bottom: 2px solid $color2Light1;
 
@@ -1300,9 +1301,8 @@
 			}
 		}
 		.current-traget-value {
-			position: absolute;
-			right: 0;
-			top: 5px;
+			max-width: 50%;
+			text-align: right;
 			.MuiTypography-root {
 				font-size: 14px;
 				color: $color3Light2;
