@@ -382,7 +382,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
 	};
-
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
@@ -425,6 +424,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											goalDetail={goalDetail}
 											setGoalDetail={setGoalDetail}
 											isLocked={isLocked}
+											diagramInstance ={props.diagramInstance}
 										/>
 									)}
 							</Box>

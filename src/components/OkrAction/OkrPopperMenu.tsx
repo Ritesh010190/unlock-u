@@ -87,6 +87,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		if (handleKebabClick) {
 			handleKebabClick(kr, type);
 		}
+		//let diagramInstance = document.getElementById('diagram');
+        //let currentZoomVal = diagramInstance.scrollSettings.currentZoom ;
+		console.log('diagramInstance',props.diagramInstance.scrollSettings.currentZoom);
 	};
 
 	const handleClose = (event: any) => {
@@ -459,7 +462,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			}
 		}
 	};
-
+const h1Styles = {
+  transform: 'scale(1)',
+};
 	return (
 		<Fragment key={props.key}>
 			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
@@ -473,7 +478,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
-						<Paper>
+						<Paper style={h1Styles}>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									{peopleMap && [
