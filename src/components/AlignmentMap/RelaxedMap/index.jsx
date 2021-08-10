@@ -56,7 +56,6 @@ export default class RelaxedMap extends SampleBase {
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
 		ref_overview = React.createRef();
-		
 	}
 
 	updateNodeData(nextProps) {
@@ -178,14 +177,14 @@ export default class RelaxedMap extends SampleBase {
 				diagramInstance.zoomTo(zoomin);
 				this.updateOverview();
 				//console.log('zoom', diagramInstance.scrollSettings.currentZoom);
-				//this.setScaleValuePopper(diagramInstance);			
-                scaleValue = diagramInstance.scrollSettings.currentZoom;				
+				//this.setScaleValuePopper(diagramInstance);
+				scaleValue = diagramInstance.scrollSettings.currentZoom;
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
-				this.updateOverview();				
-                scaleValue = diagramInstance.scrollSettings.currentZoom;
+				this.updateOverview();
+				scaleValue = diagramInstance.scrollSettings.currentZoom;
 				break;
 			case 'Reset':
 				diagramInstance.reset();
@@ -387,9 +386,9 @@ export default class RelaxedMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
-						isLocked={this.props.isLocked}						
-			            scaleValue = {scaleValue}
-						diagramInstance = {diagramInstance}
+						isLocked={this.props.isLocked}
+						scaleValue={scaleValue}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -424,7 +423,7 @@ export default class RelaxedMap extends SampleBase {
 				n.style.fill = 'white';
 			}
 			diagramInstance.reset();
-			diagramLayoutHelper.FocusMyOkrs(diagramInstance);			
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			//setScaleValuePopper(diagramInstance);
 			diagramInstance.dataBind();
 			scaleValue = diagramInstance.scrollSettings.currentZoom;
