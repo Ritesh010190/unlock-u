@@ -202,7 +202,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		);
 	};
 
-	const goBack = () => {
+	const goBackHandle = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -648,6 +648,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		}
 	};
+
 	return (
 		<Fragment>
 			<Box
@@ -669,7 +670,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Fragment>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link className='back-to-main-link' onClick={goBack}>
+											<Link className='back-to-main-link' onClick={goBackHandle}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>
