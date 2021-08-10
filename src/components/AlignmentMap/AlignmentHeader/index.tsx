@@ -65,7 +65,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	 * Start method for Add to Objective
 	 **/
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -605,7 +604,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
-		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
 
