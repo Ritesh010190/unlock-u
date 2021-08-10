@@ -65,7 +65,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	 * Start method for Add to Objective
 	 **/
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -202,7 +201,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		);
 	};
 
-	const goBack = () => {
+	const goBackHandle = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -605,7 +604,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
-		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
 
@@ -648,6 +646,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		}
 	};
+
 	return (
 		<Fragment>
 			<Box
@@ -669,7 +668,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Fragment>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link className='back-to-main-link' onClick={goBack}>
+											<Link className='back-to-main-link' onClick={goBackHandle}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>

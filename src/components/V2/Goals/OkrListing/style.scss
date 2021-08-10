@@ -1259,9 +1259,14 @@
 		color: $color1;
 	}
 	.currency-updated-field {
-		display: flex;
-
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
 		position: relative;
+		border-bottom: 2px solid $color2Light1;
+		&:hover {
+			border-bottom: 2px solid $color1;
+		}
 		.MuiInputAdornment-positionStart {
 			position: absolute;
 			left: 0px;
@@ -1272,9 +1277,9 @@
 			}
 		}
 		.MuiTextField-root {
-			width: 100%;
+			max-width: 50%;
 			.MuiInputBase-root {
-				border-bottom: 2px solid $color2Light1;
+				border-bottom: none;
 
 				&::before,
 				&::after {
@@ -1288,7 +1293,7 @@
 			}
 			&:hover {
 				.MuiInputBase-root {
-					border-bottom: 2px solid $color1;
+					border-bottom: none;
 				}
 				.MuiInputAdornment-positionStart {
 					svg {
@@ -1300,9 +1305,8 @@
 			}
 		}
 		.current-traget-value {
-			position: absolute;
-			right: 0;
-			top: 5px;
+			max-width: 50%;
+			text-align: right;
 			.MuiTypography-root {
 				font-size: 14px;
 				color: $color3Light2;
@@ -2051,9 +2055,6 @@
 	}
 	.contributor-info {
 		padding-left: 1em;
-		.MuiTypography-root {
-			font-size: 14px;
-		}
 		.team-text-span {
 			padding: 0 0.625em;
 			background: #e3e5e5;

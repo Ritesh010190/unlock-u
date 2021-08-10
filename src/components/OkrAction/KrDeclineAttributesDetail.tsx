@@ -156,7 +156,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 												) : (
 													<></>
 												)}
-												<Typography>{orphanKRData?.currentValue}</Typography>
+												<Typography>{orphanKRData?.startValue}</Typography>
 											</Box>
 										</Box>
 
