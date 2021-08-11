@@ -74,6 +74,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 							<OkrPopperMenu
