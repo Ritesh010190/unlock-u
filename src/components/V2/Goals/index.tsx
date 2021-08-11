@@ -119,6 +119,9 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		//== remove ActiveTab for alignment-map
+		removeLocalStorageItem('activeTab');
+
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
