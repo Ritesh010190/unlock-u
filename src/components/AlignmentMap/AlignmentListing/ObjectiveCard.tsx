@@ -70,7 +70,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
-	const validateAddKRForm = (formData: any) => {
+	const validateAddKRForm1 = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
@@ -99,7 +99,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		return true;
 	};
 
-	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
+	const updateFormDetail1 = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {
@@ -143,7 +143,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		// }
 	};
 
-	const isKRAttributeUpdated = () => {
+	const isKRAttributeUpdated1 = () => {
 		if ((dataUpdated && dataUpdated.actionType === 'editKR') || dataUpdated.actionType === 'addNewKr') {
 			const keyDetailsRes = dataUpdated?.okr.assignmentTypeId === 1 ? dataUpdated.okr : dataUpdated.kr;
 			return checkFormValues(keyDetailsRes);
@@ -187,12 +187,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
 						setKrLoader(true);
-						const alignmentMapAction = {
-							actionType: 'UPDATE_PROGRESS',
-							status: 'RELOAD',
-							value: [],
-						};
-						props.setAlignmentMapAction(alignmentMapAction);
 						const data = { ...goalsAttribute };
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
@@ -212,12 +206,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
-							const alignmentMapAction = {
-								actionType: 'UPDATE_PROGRESS',
-								status: '',
-								value: [],
-							};
-							props.setAlignmentMapAction(alignmentMapAction);
 						}
 					}
 				} else {
@@ -248,7 +236,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								? goalsAttribute.teamOkrRequests
 								: objectiveDetail.teamOkrRequests,
 						});
-						setIsSaveDisabled(true);
+						// setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenObjectAttribute(false);
 						setGoalsAttribute({});

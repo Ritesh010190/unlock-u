@@ -214,32 +214,36 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 
 	const openSettingsDrawer = async (okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		let getKR = currentORK[0].myGoalsDetails;
-		currentORK[0] = {
-			...currentORK[0],
-			myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
-				...i,
-				contributors: i.contributors.filter((item: any) => !item.isSource && item.employeeId !== userDetail.employeeId),
-			})),
-		};
-		let obj = {
-			kr: getKR,
-			okr: currentORK[0],
-			actionType: 'editGoal',
-			goalDetail: {},
-			showAttributeDrawer: true,
-		};
-		// getKR[0] = {
-		// 	...getKR[0],
-		// 	contributors: getKR[0].contributors.filter(
-		// 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-		// 	),
-		// };
-		setGoalsAttribute(currentORK[0]);
-		setOpenObjectAttribute(true);
-		setdataUpdated(obj);
-		// setGoalDetail(obj);
+		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
+			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+			let getKR = currentORK[0].myGoalsDetails;
+			currentORK[0] = {
+				...currentORK[0],
+				myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
+					...i,
+					contributors: i.contributors.filter(
+						(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+					),
+				})),
+			};
+			let obj = {
+				kr: getKR,
+				okr: currentORK[0],
+				actionType: 'editGoal',
+				goalDetail: {},
+				showAttributeDrawer: true,
+			};
+			// getKR[0] = {
+			// 	...getKR[0],
+			// 	contributors: getKR[0].contributors.filter(
+			// 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+			// 	),
+			// };
+			setGoalsAttribute(currentORK[0]);
+			setOpenObjectAttribute(true);
+			setdataUpdated(obj);
+			// setGoalDetail(obj);
+		}
 	};
 
 	return (

@@ -174,7 +174,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	};
 
 	const handleDrawerClose = async (_event: any, type: String) => {
-		setShowKr(false);
+		// setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
 			setSnackbarProps({});
@@ -192,20 +192,22 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				if (showAttributeDrawer && actionType === 'editKR') {
 					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
+						/* 
+						// needed when to reload from here
 						setKrLoader(true);
 						const alignmentMapAction = {
 							actionType: 'UPDATE_PROGRESS',
 							status: 'RELOAD',
 							value: [],
 						};
-						props.setAlignmentMapAction(alignmentMapAction);
+						props.setAlignmentMapAction(alignmentMapAction); */
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-							setKrLoader(false);
-							setGoalDetail({});
-							setdataUpdated({});
-							setShowKr(false);
+							// setKrLoader(false);
+							// setGoalDetail({});
+							// setdataUpdated({});
+							// setShowKr(false);
 							props.fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
@@ -213,12 +215,13 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
+							/* 
 							const alignmentMapAction = {
 								actionType: 'UPDATE_PROGRESS',
 								status: '',
 								value: [],
 							};
-							props.setAlignmentMapAction(alignmentMapAction);
+							props.setAlignmentMapAction(alignmentMapAction); */
 						} else {
 							setSnackbarProps({
 								show: true,
@@ -228,8 +231,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
-						setOpenDrawer(false);
-						setKeyAttribute({});
+						// setOpenDrawer(false);
+						// setKeyAttribute({});
 					}
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
@@ -309,7 +312,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		};
 	}, [goalDetail]); */
 
-	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
+	const handleCloseObjectiveAttribute1 = async (event: any, type: String) => {
 		setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
@@ -620,7 +623,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 				{/* {openObjectAttribute && ( */}
-				<GoalAttributes
+				{/* <GoalAttributes
 					currentCycleEndDate={currentCycleEndDate}
 					open={openObjectAttribute}
 					handleDrawerClose={handleCloseObjectiveAttribute}
@@ -637,7 +640,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					setdataUpdated={setdataUpdated}
 					goalDetail={dataUpdated}
 					setGoalDetail={setdataUpdated}
-				/>
+				/> */}
 				{/* )} */}
 			</Box>
 
