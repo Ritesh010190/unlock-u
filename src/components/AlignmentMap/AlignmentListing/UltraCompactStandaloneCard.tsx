@@ -115,6 +115,7 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 								currentUser={currentUser}
 								poperPlacement={'bottom-start'}
 								poperContainer={false}
+								diagramInstance={props.diagramInstance}
 							/>
 						</Box>
 					</Box>

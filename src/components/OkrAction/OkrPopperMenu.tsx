@@ -78,7 +78,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -87,9 +87,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		if (handleKebabClick) {
 			handleKebabClick(kr, type);
 		}
-		//let diagramInstance = document.getElementById('diagram');
-		//let currentZoomVal = diagramInstance.scrollSettings.currentZoom ;
-		console.log('diagramInstance', props.diagramInstance.scrollSettings.currentZoom);
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
+		}
 	};
 
 	const handleClose = (event: any) => {
@@ -462,8 +462,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const h1Styles = {
-		transform: 'scale(1)',
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
 	};
 	return (
 		<Fragment key={props.key}>
@@ -478,7 +478,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
-						<Paper style={h1Styles}>
+						<Paper style={scaleStyle}>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									{peopleMap && [

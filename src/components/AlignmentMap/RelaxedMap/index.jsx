@@ -305,6 +305,7 @@ export default class RelaxedMap extends SampleBase {
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 					/>
 				);
 			}
@@ -351,6 +352,7 @@ export default class RelaxedMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}

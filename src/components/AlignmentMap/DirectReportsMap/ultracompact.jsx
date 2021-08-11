@@ -113,6 +113,8 @@ export default class DirectReportsMapUltra extends SampleBase {
 				data={node}
 				userDetail={this.props.userDetail}
 				t={this.props.t}
+				diagramInstance={diagramInstance}
+				alignmentmapTab={true}
 			/>
 		);
 		/* return (
