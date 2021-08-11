@@ -181,6 +181,17 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				tabToOpen,
 			})
 		);
+
+		setLocalStorageItem(
+			'activeTab',
+			newValue === 2
+				? 'directReport_compact'
+				: newValue === 1
+				? 'teamsOkr_compact'
+				: newValue === 0
+				? 'okr_compact'
+				: ''
+		);
 	};
 
 	const goBackHandle = () => {
