@@ -64,7 +64,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		newValue: 0,
 		currentYear: 0,
 	});
-
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	useEffect(() => {
 		if (showEditLoader.id === 0) {
 			handleClose('');
@@ -98,6 +98,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			} else {
 				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
 			}
+		}
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
 	const handleClose = (event: any) => {
@@ -944,7 +947,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			</Fragment>
 		);
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
@@ -1002,13 +1007,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
-									{okr.krStatusId === Enums.KR_STATUS_PENDING
-										? getNonActionableProgressBar()
-										: tabValue === 0 ||
-										  (okr.teamId && okr.owner === userDetail.employeeId) ||
-										  (!okr.teamId && okr.employeeId === userDetail.employeeId)
-										? getActionableAlignmentMapPB()
-										: getNonActionableProgressBar()}
+									<Box className='popper-inner' style={scaleStyle}>
+										{okr.krStatusId === Enums.KR_STATUS_PENDING
+											? getNonActionableProgressBar()
+											: tabValue === 0 ||
+											  (okr.teamId && okr.owner === userDetail.employeeId) ||
+											  (!okr.teamId && okr.employeeId === userDetail.employeeId)
+											? getActionableAlignmentMapPB()
+											: getNonActionableProgressBar()}
+									</Box>
 								</ClickAwayListener>
 							</Grow>
 						)}

@@ -1268,9 +1268,65 @@
 }
 .alignment-popper-progress-bar {
 	margin-top: 10px;
+	padding: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background-color: transparent;
+	min-width: 270px;
+	max-width: 270px;
+	min-height: auto;
+	&::before,
+	&::after {
+		display: none;
+	}
 	&[x-placement='top'] {
+		//margin-bottom: 10px;
+		//margin-top: 0px;
+	}
+	&[x-placement~='top'] {
 		margin-bottom: 10px;
 		margin-top: 0px;
+		.popper-inner {
+			transform-origin: bottom;
+			&:before {
+				display: none;
+			}
+			&:after {
+				content: '';
+				width: 0px;
+				height: 0px;
+				border-left: 10px solid transparent;
+				border-right: 10px solid transparent;
+				border-top: 10px solid $backgroundColor1;
+				position: absolute;
+				bottom: -10px;
+				left: 50%;
+				margin-left: -11px;
+			}
+		}
+	}
+	.popper-inner {
+		z-index: 9990;
+		padding: 0.625em 0.625em 1.25em;
+		border-radius: 0.375em;
+		box-shadow: 0px 0.625em 1.875em $color3Light3;
+		background-color: $backgroundColor1;
+		min-width: 270px;
+		max-width: 270px;
+		min-height: 102px;
+		transform-origin: top;
+		&:before {
+			content: '';
+			width: 0px;
+			height: 0px;
+			border-left: 10px solid transparent;
+			border-right: 10px solid transparent;
+			border-bottom: 10px solid $backgroundColor1;
+			position: absolute;
+			top: -10px;
+			left: 50%;
+			margin-left: -11px;
+		}
 	}
 }
 .alignment-teams-card {
@@ -1674,7 +1730,7 @@
 	}
 }
 .alignment-popper-progress-bar {
-	margin-top: 20px;
+	//margin-top: 20px;
 }
 .alignment-tab-panel {
 	padding-bottom: 10px;
