@@ -1,4 +1,4 @@
-import React, { useState, Fragment, useEffect, useRef } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
@@ -21,7 +21,6 @@ import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
-import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import { LockIcon } from '../../../config/svg/CommonSvg';
@@ -41,12 +40,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const currentYear: any = getLocalStorageItem('year') || null;
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
 	const currentUser = getCurrentUserDetails();
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
@@ -60,7 +56,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [myGoalList, setMyGoalList] = useState<any>([]);
-	const anchorRef = useRef<HTMLButtonElement>(null);
 	/**
 	 * Start method for Add to Objective
 	 **/
@@ -124,12 +119,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		return () => {
-			closePopup();
-		};
-	}, [props]);
-
-	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
 
@@ -165,6 +154,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					(data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE
 				);
 				setMyGoalList(allObjectiveData);
+				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
@@ -176,14 +166,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 
-	/**
-	 *
-	 */
-	const closePopup = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
-
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabButtonFilter('');
 		setTabValue(newValue);
@@ -191,7 +173,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		removeLocalStorageItem('currentUser');
 
 		const tabToOpen =
-			newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOteKR' : newValue === 0 ? tabButtonFilter : '';
+			newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0 ? tabButtonFilter : '';
 		setLocalStorageItem(
 			'globalBackUrl',
 			JSON.stringify({
