@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, ClickAwayListener, Box, Chip } from '@material-ui/core';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
@@ -9,6 +9,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
 import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
+import _ from 'lodash';
 
 export const SearchUsers: React.FC<any> = (props) => {
 	const {
@@ -35,6 +36,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const ref: any = React.createRef();
 	const [defaultId, setDefaultId] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [searchTyped, setSearchTyped] = useState(false);
 	const [initial, setInitial] = useState<any>({
 		isLoading: false,
 		options: [],
@@ -108,6 +111,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setDefaultId(true);
+		setLoading(true);
 		setInitial({ ...initial, isLoading: true });
 		if (!query) {
 			query = ref.current.getInput().value;
@@ -129,6 +133,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
 		}
+		setLoading(false);
+		setSearchTyped(false);
 		if (list) {
 			const options = list;
 			return { options, totalCount: paggingInfo.totalRecords };
@@ -217,6 +223,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleInputChange = (input: any) => {
+		setSearchTyped(true);
 		onInputChange(input, ref);
 		if (showTeamsUsersOnly === true) {
 			const options = linkObjectiveData;
@@ -243,6 +250,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	const handleInputThrottled = (value: any) => {
+		setSearchTyped(true);
+		delayedQuery(value);
+	}
+	const delayedQuery = useCallback(
+		_.debounce((q) => _handleSearch(q), 500),
+		[]
+	);
 
 	const _handleOnChange = (selected: any) => {
 		if (showTeamsUsersOnly === true) {
@@ -330,6 +346,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					className={Boolean(customClass) ? customClass : ''}
 					id='async-pagination'
 					multiple={multiple}
+					isLoading={loading}
 					paginate
 					ref={ref}
 					delay={100}
@@ -337,13 +354,13 @@ export const SearchUsers: React.FC<any> = (props) => {
 					maxResults={5}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
-					onSearch={_handleSearch}
+					onSearch={handleInputThrottled}
 					onInputChange={_handleInputChange}
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					linkObjectiveData={linkObjectiveData}
 					showTeamsUsersOnly={showTeamsUsersOnly}
 					linkSelectedOwner={linkSelectedOwner}
-					emptyLabel={<NoRecordFound text={''} />}
+					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
 					selected={initial.selected}
 					labelKey={(option: any) => getLabelKey(option)}
 					renderMenuItemChildren={(option: any, props: any) => {

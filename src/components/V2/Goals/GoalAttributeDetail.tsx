@@ -220,7 +220,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
-		if (isReset === false && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
+		if (
+			isReset === false && 
+			goalsAttribute.goalTypeId && 
+			goalsAttribute.goalTypeId != item.goalTypeId
+		) {
 			setIsReset(true);
 			setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
 		} else {
@@ -236,6 +240,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
 				setGoalsAttribute({
 					...goalsAttribute,
+					contributors:[],
 					score: 0,
 					goalTypeId: item.goalTypeId,
 					owner: loggedInUserDetail.employeeId,
@@ -265,6 +270,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					teamId: 0,
 					teamName: '',
 					score: 0,
+					contributors:[],
 					teamOkrRequests: [],
 					owner: loggedInUserDetail.employeeId,
 					ownerDesignation: loggedInUserDetail.designation,
@@ -278,6 +284,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setGoalsAttribute({
 					...goalsAttribute,
 					goalTypeId: item.goalTypeId,
+					contributors:[],
 					teamId: 0,
 					teamName: '',
 					teamOkrRequests: [],
