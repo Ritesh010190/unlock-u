@@ -175,7 +175,7 @@ const GlobalSearch = (props) => {
 	const handleInputThrottled = (value) => {
 		setSearchTyped(true);
 		delayedQuery(value);
-	}
+	};
 	const delayedQuery = useCallback(
 		_.debounce((q) => _handleSearch(q), 500),
 		[]

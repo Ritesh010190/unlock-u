@@ -254,7 +254,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	const handleInputThrottled = (value: any) => {
 		setSearchTyped(true);
 		delayedQuery(value);
-	}
+	};
 	const delayedQuery = useCallback(
 		_.debounce((q) => _handleSearch(q), 500),
 		[]
