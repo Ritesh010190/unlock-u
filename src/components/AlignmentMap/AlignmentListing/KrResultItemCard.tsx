@@ -557,6 +557,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 									tabValue={props.tabValue}
+									diagramInstance={props.diagramInstance}
 								/>
 
 								{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -588,6 +589,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleKebabClick={handleKebabClick}
 										loader={krLoader}
 										showKr={showKr}
+										diagramInstance={props.diagramInstance}
 									/>
 								) : (
 									<OkrPopperMenu
@@ -616,6 +618,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										keyData={dataUpdated.kr}
 										loader={krLoader}
 										handleKebabClick={handleKebabClick}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 							</Box>

@@ -370,7 +370,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
 	};
-
 	return (
 		<React.Fragment>
 			<Box className='alignment-card relaxed-card'>
@@ -413,6 +412,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											goalDetail={goalDetail}
 											setGoalDetail={setGoalDetail}
 											isLocked={isLocked}
+											diagramInstance={props.diagramInstance}
 										/>
 									)}
 							</Box>
@@ -476,6 +476,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								isOnHoverVisible={true}
 								poperContainer={false}
 								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
+								diagramInstance={props.diagramInstance}
 							/>
 						</Box>
 

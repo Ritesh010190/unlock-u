@@ -306,6 +306,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 										goalDetail={goalDetail}
 										setGoalDetail={setGoalDetail}
 										isLocked={isLocked}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 						</Box>
