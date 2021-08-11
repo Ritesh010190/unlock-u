@@ -73,7 +73,6 @@ export default class DirectReportsMap extends SampleBase {
 				break;
 		}
 	}
-
 	diagramTemplate(node) {
 		// console.log('node-----', this.props, node.data);
 
@@ -88,6 +87,8 @@ export default class DirectReportsMap extends SampleBase {
 				data={node}
 				userDetail={this.props.userDetail}
 				t={this.props.t}
+				diagramInstance={diagramInstance}
+				alignmentmapTab={true}
 			/>
 		);
 		/* return (

@@ -32,6 +32,7 @@ interface UserAvatarGroupProps {
 	isOnHoverVisible?: Boolean;
 	poperContainer?: Boolean;
 	contributorClassName?: any;
+	diagramInstance?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -49,13 +50,17 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		showLoginUserAvatar = true,
 		poperContainer,
 		contributorClassName,
+		diagramInstance,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
+		if (diagramInstance) {
+			setScaleValue(scaleValue ? diagramInstance.scrollSettings.currentZoom : 1);
+		}
 	};
 	const handleClose = () => {
 		setOpen(false);
@@ -137,6 +142,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						loginUserAvatar={loginUserAvatar}
 						poperContainer={poperContainer}
 						contributorClassName={contributorClassName}
+						scaleValue={scaleValue}
 					/>
 				)}
 			</Box>

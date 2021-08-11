@@ -585,6 +585,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleKebabClick={handleKebabClick}
 										loader={krLoader}
 										showKr={showKr}
+										diagramInstance={props.diagramInstance}
 									/>
 								) : (
 									<OkrPopperMenu
@@ -613,6 +614,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										keyData={dataUpdated.kr}
 										loader={krLoader}
 										handleKebabClick={handleKebabClick}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 							</Box>
