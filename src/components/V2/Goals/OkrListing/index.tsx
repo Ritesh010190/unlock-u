@@ -676,11 +676,20 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
+	const updateProgress = async (
+		goalKeyId: number,
+		assignmentTypeId: number,
+		value: number,
+		year: number,
+		okr?: any
+	) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			if (okr?.expand) {
+				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+			}
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;
@@ -966,7 +975,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<Fragment>
 						{!currentUser && !showArchiveList && <Dashboard {...props} />}
-						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
+						{showArchiveList && myArchiveGoalList.length > 0
+							? getListHeader()
+							: props.listOkrSuccess === 'success'
+							? getListHeader()
+							: ''}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
 								{(provided: any) => (
@@ -1839,7 +1852,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+				// style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>

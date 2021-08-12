@@ -232,7 +232,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				expandKeyResult(null, goal, 'expand');
 				setTimeout(() => {
 					removeLocalStorageItem('lastSavedGoal');
-				}, 2000);
+				}, 5000);
 				return true;
 			}
 		} else {
