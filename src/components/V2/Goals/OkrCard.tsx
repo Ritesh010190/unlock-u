@@ -218,7 +218,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						updateTeamData();
 					}
 					const { data } = response;
-					setTeamsOKR(teamDetails);
+					
 					//Keep an original copy for filter
 					let originalTeamGoalList = clone(response?.data.entity);
 					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
@@ -230,7 +230,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						return item;
 					});
 					setOriginalGoalList(originalTeamGoalList);
-
+					setTeamsOKR(teamDetails);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(data?.entity);
 					} else {
