@@ -15,7 +15,13 @@ import {
 	Typography,
 	Tooltip,
 } from '@material-ui/core';
-import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor, getOkrProgressDetails } from '../../../config/utils';
+import {
+	getFullName,
+	getUserName,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getOkrProgressDetails,
+} from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
@@ -107,7 +113,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	}, [saveActionType, isListOkrResult]);
 
 	useEffect(() => {
-		if(tabValue === 1){
+		if (tabValue === 1) {
 			if (alignmentFilterData && alignmentFilterData.length > 0) {
 				const filteredArray = originalGoalList.myGoalOkrResponses.filter((item: any) => {
 					const scoreArray = alignmentFilterData;
@@ -126,7 +132,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				});
 				setTeamsOKRDetails({
 					...teamsOKRDetails,
-					myGoalOkrResponses: filteredArray
+					myGoalOkrResponses: filteredArray,
 				});
 			} else {
 				setTeamsOKRDetails(originalGoalList);
@@ -215,7 +221,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					setTeamsOKR(teamDetails);
 					//Keep an original copy for filter
 					let originalTeamGoalList = clone(response?.data.entity);
-					originalTeamGoalList.myGoalOkrResponses.map((item:any) => {
+					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
 						let { okrProgress } = getOkrProgressDetails({
 							value: item.score,
 							dueDate: item.dueDate,
@@ -224,7 +230,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						return item;
 					});
 					setOriginalGoalList(originalTeamGoalList);
-					
+
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(data?.entity);
 					} else {

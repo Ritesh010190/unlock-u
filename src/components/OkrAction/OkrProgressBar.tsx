@@ -63,7 +63,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		assignmentTypeId: 0,
 		newValue: 0,
 		currentYear: 0,
-		parentOkr: parentOkr
+		parentOkr: parentOkr,
 	});
 
 	useEffect(() => {
@@ -79,7 +79,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				fieldProgress.assignmentTypeId,
 				fieldProgress.newValue,
 				fieldProgress.currentYear,
-				parentOkr,
+				parentOkr
 			);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

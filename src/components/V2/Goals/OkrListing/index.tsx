@@ -676,7 +676,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number, okr?:any) => {
+	const updateProgress = async (
+		goalKeyId: number,
+		assignmentTypeId: number,
+		value: number,
+		year: number,
+		okr?: any
+	) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
@@ -969,7 +975,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<Fragment>
 						{!currentUser && !showArchiveList && <Dashboard {...props} />}
-						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : props.listOkrSuccess === 'success' ? getListHeader() : ''}
+						{showArchiveList && myArchiveGoalList.length > 0
+							? getListHeader()
+							: props.listOkrSuccess === 'success'
+							? getListHeader()
+							: ''}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
 								{(provided: any) => (

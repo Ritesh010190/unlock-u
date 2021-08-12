@@ -178,7 +178,13 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 		setMyGoalList(updatedList);
 	};
-	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number, okr?:any) => {
+	const updateProgress = async (
+		goalKeyId: number,
+		assignmentTypeId: number,
+		value: number,
+		year: number,
+		okr?: any
+	) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
