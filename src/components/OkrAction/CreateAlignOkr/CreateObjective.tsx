@@ -224,7 +224,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
 
-	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any, resetContribtor = false) => {
+	const updateFormDetail = (
+		item: any,
+		key: any,
+		value: any,
+		isKeyData: Boolean,
+		keyAttribute: any,
+		resetContribtor = false
+	) => {
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {
@@ -245,7 +252,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
 					element.isNewKey = false;
 				}
-				if(resetContribtor === true){
+				if (resetContribtor === true) {
 					element.contributors = [];
 				}
 				return element;

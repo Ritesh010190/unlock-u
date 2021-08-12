@@ -131,7 +131,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	useEffect(() => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
-	},[keyAttribute]);
+	}, [keyAttribute]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
 		setOpenCalender(false);
