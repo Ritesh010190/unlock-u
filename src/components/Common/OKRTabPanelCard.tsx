@@ -183,7 +183,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 										directReports={true}
 										panelUsed={props.panelUsed}
 										t={t}
-										poperPlacement={alignmentmapTab ? 'bottom-start' : 'bottom-end'}
+										poperPlacement={'bottom-end'}
 										poperContainer={false}
 										showGiveFeedback={1}
 										diagramInstance={props.diagramInstance}
