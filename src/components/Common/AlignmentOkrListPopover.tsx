@@ -14,10 +14,12 @@ interface ContributorDetailsProps {
 	contributorsContribution?: String | Number;
 	updatedOn?: any;
 	isSource?: boolean;
+	scaleValue?: any;
+	popoverClassName?: any;
 }
 
 export const AlignmentOkrListPopover: FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, data, okrListKey } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, data, okrListKey, scaleValue, popoverClassName } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -97,12 +99,20 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 			<Typography variant='h4'>{item}</Typography>
 		);
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Fragment>
-			<Popper className='okr-popover-dropdown' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
+			<Popper
+				className={popoverClassName || 'okr-popover-dropdown'}
+				open={open}
+				anchorEl={anchorEl}
+				transition
+				placement='bottom-start'
+			>
 				<ClickAwayListener onClickAway={handleClose}>
-					<Box className='' onKeyDown={handleListKeyDown}>
+					<Box className='okr-popover-dropdown-wrap' onKeyDown={handleListKeyDown} style={scaleStyle}>
 						<Box className='okr-popover-dropdown-inner'>
 							<Box className='okr-popover-dropdown-shadow'>
 								{okrList.length > 0 && (

@@ -253,10 +253,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
-		// setGoalDetail({});
-		// setShowAlignGoal(false);
-		// setShowAddGoal(show);
-		// setGoalDetail({});
 	};
 
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
