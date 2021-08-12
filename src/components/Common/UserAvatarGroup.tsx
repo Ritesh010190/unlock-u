@@ -33,6 +33,7 @@ interface UserAvatarGroupProps {
 	poperContainer?: Boolean;
 	contributorClassName?: any;
 	diagramInstance?: any;
+	alignmentMapTab?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -51,6 +52,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		poperContainer,
 		contributorClassName,
 		diagramInstance,
+		alignmentMapTab,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -143,6 +145,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						poperContainer={poperContainer}
 						contributorClassName={contributorClassName}
 						scaleValue={scaleValue}
+						alignmentMapPopover={alignmentMapTab ? true : false}
 					/>
 				)}
 			</Box>

@@ -58,7 +58,25 @@
 			}
 		}
 	}
-
+	.alignment-direct-reports-tab,
+	.people-compact-tab,
+	.people-relexed-tab,
+	.people-ultracompact-tab {
+		.diagram-control-pane {
+			.control-panel {
+				.e-toolbar-item {
+					button.e-btn {
+						&[aria-label='Reset'] {
+							&:after,
+							&:before {
+								top: 81px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 	.diagram-control-pane {
 		margin: 0 0px;
 		.e-menu-wrapper,
