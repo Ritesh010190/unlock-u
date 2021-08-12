@@ -554,6 +554,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 									tabValue={props.tabValue}
+									diagramInstance={props.diagramInstance}
 								/>
 
 								{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -569,7 +570,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										alignmentMap={true}
 										handleAcceptDeclineClick={handleAcceptDeclineClick}
 										currentUser={currentUser}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom-start'}
 										poperContainer={false}
 										handleKRClick={handleKRClick}
 										keyAttribute={keyAttribute}
@@ -585,6 +586,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleKebabClick={handleKebabClick}
 										loader={krLoader}
 										showKr={showKr}
+										diagramInstance={props.diagramInstance}
 									/>
 								) : (
 									<OkrPopperMenu
@@ -597,7 +599,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleDeleteOkr={handleDeleteOkr}
 										alignmentMap={true}
 										currentUser={currentUser}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom'}
 										poperContainer={false}
 										handleKRClick={handleKRClick}
 										keyAttribute={keyAttribute}
@@ -613,6 +615,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										keyData={dataUpdated.kr}
 										loader={krLoader}
 										handleKebabClick={handleKebabClick}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 							</Box>
