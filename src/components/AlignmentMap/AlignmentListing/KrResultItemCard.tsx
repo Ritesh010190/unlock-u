@@ -570,7 +570,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										alignmentMap={true}
 										handleAcceptDeclineClick={handleAcceptDeclineClick}
 										currentUser={currentUser}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom-start'}
 										poperContainer={false}
 										handleKRClick={handleKRClick}
 										keyAttribute={keyAttribute}
@@ -599,7 +599,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleDeleteOkr={handleDeleteOkr}
 										alignmentMap={true}
 										currentUser={currentUser}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom'}
 										poperContainer={false}
 										handleKRClick={handleKRClick}
 										keyAttribute={keyAttribute}

@@ -111,7 +111,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 								t={t}
 								currentUser={currentUser}
 								handleDeleteOkr={() => {}}
-								poperPlacement={'bottom-start'}
+								//poperPlacement={'bottom-start'}
 								peopleMap={true}
 								poperContainer={false}
 								diagramInstance={props.diagramInstance}
