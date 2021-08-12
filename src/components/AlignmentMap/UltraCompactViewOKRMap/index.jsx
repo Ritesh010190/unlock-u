@@ -263,6 +263,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 					/>
 				);
 			}
@@ -309,6 +310,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -345,6 +347,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}

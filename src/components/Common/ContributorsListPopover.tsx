@@ -34,6 +34,7 @@ interface ContributorDetailsProps {
 	updatedOn?: any;
 	isSource?: boolean;
 	userType?: String;
+	scaleValue?: any;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -47,6 +48,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		currentUser,
 		poperContainer,
 		contributorClassName,
+		scaleValue,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -95,7 +97,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Popper
 			className={contributorClassName || 'contributor-details-popover'}
@@ -106,7 +110,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			container={poperContainer === true ? anchorEl : document.body}
 		>
 			<ClickAwayListener onClickAway={handleClose}>
-				<Box className='' onKeyDown={handleListKeyDown}>
+				<Box className='contributor-details-inner' onKeyDown={handleListKeyDown} style={scaleStyle}>
 					<MenuList className='contributor-details-list'>
 						{loginUserAvatar && (
 							<MenuItem>
