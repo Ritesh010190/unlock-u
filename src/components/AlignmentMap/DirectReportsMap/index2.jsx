@@ -36,15 +36,11 @@ export default class DirectReportsMap extends SampleBase {
 		const parentNode = dynamicNodes.splice(pIndex, 1);
 		this.alignNodes(dynamicNodes);
 		this.createConnections(dynamicNodes);
-		let rows = Math.ceil(dynamicNodes.length / 3);
 		dynamicNodes.unshift({
 			...parentNode[0],
 			id: 'parent',
 			offsetX: 200,
 			offsetY: 200,
-			// offsetY: 650,
-			// offsetY: ((rows > 4 ? rows : 4) / 2) * 320 + 10,
-			// offsetY: (Math.floor(dynamicNodes.length / 2) * 220) + 210,
 			shape: { type: 'HTML' },
 			data: parentNode[0],
 		});
@@ -74,12 +70,9 @@ export default class DirectReportsMap extends SampleBase {
 		}
 	}
 	diagramTemplate(node) {
-		// console.log('node-----', this.props, node.data);
-
 		if (Number(node.data.employeeId) === Number(this.props.userDetail.employeeId)) {
 			return <PeopleRootNode {...this.props} data={node} userDetail={this.props.userDetail} />;
 		}
-
 		return (
 			<OKRTabPanelCard
 				{...this.props}
@@ -91,72 +84,41 @@ export default class DirectReportsMap extends SampleBase {
 				alignmentmapTab={true}
 			/>
 		);
-		/* return (
-			<div style={{ width: '150px', height: '80px', backgroundColor: '#fff', border: 'solid 1px #ccc' }}>
-				name: 
-				{node.data.firstName}
-			</div>
-		); */
 	}
 
 	createConnections(allNodes) {
-		connectors2 = allNodes
-			// .filter((item, i) => i > 0)
-			.map((item, i) => {
-				return {
-					id: 'Connector' + (i + 1),
-					sourceID: item.id,
-					// sourceID: item.employeeId.toString(),
-					targetID: 'parent',
-				};
-			});
+		connectors2 = allNodes.map((item, i) => {
+			return {
+				id: 'Connector' + (i + 1),
+				sourceID: item.id,
+				targetID: 'parent',
+			};
+		});
 	}
 
 	alignNodes(allNodes) {
 		let x = 200;
 		let y = 100;
-		const totalNodes = allNodes.length;
 		allNodes.forEach((item, i) => {
 			item.data = JSON.parse(JSON.stringify(item));
-			/* if (totalNodes < 13 || i < 12) {
-				if (i % 4 !== 0) {
-					y += 240;
-				} else if (i % 4 === 0) {
-					x += 530;
-					y = 240;
-				}
-			} else {
-				if (i % 3 === 0) {
-					x = 730;
-					y += 240;
-				} else if (i % 3 !== 0) {
-					x += 530;
-				}
-			} */
-
 			if (i % 3 !== 0) {
 				x += 530;
 			} else if (i % 3 === 0) {
 				x = 610;
 				y += 240;
 			}
-
 			item.offsetX = x;
 			item.offsetY = y;
 			item.offsetIndex = i;
 			item.shape = {
 				type: 'HTML',
-				// content: renderNode(item),
 			};
 			item.id = `id_${item.employeeId}`;
 		});
 	}
 
 	rendereComplete() {
-		// console.log('compelte render', diagramInstance)
 		if (diagramInstance) {
-			// diagramInstance.fitToPage({ mode: 'Width' });
-			// diagramInstance.zoomTo({ zoomOut: 0.2 });
 			diagramInstance.fitToPage();
 			diagramInstance.zoomTo({
 				type: 'ZoomOut',
@@ -227,20 +189,13 @@ export default class DirectReportsMap extends SampleBase {
 									nodeTemplate={template.bind(this)}
 									snapSettings={{ constraints: SnapConstraints.None }}
 									constraints={DiagramConstraints.Default | DiagramConstraints.LineRouting}
-									// nodes={nodes}
 									nodes={filteredData}
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									// scrollSettings={{
-									// 	canAutoScroll: true,
-									// 	scrollLimit: 'Infinity',
-									// 	horizontalOffset: 0,
-									// }}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
-								{/*<button onClick={this.forceUpdateHandler}>Click me</button>*/}
 							</div>
 						</div>
 					</div>
@@ -256,18 +211,9 @@ function getNodeDefaults(node, filters, data) {
 	if (node.id === 'parent') {
 		node.width = 120;
 		node.height = 120;
-		// if (filters.length) {
 		setTimeout(() => {
-			// node.offsetY = 652;
 			node.offsetX = 202;
 		}, 0);
-		// }
-		// else {
-		// 	setTimeout(() => {
-		// 		node.offsetY = 652;
-		// 	}, 1000);
-		// }
-
 		if (data.length === 2) {
 			node.offsetY = 340;
 		}

@@ -17,34 +17,7 @@ import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
 import { Box, Typography } from '@material-ui/core';
 
-let SAMPLE_CSS = `.image-pattern-style {
-  background-color: white;
-  background-size: contain;
-  background-repeat: no-repeat;
-  height: 75px;
-  width: calc((100% - 12px) / 3);
-  cursor: pointer;
-  border: 1px solid #D5D5D5;
-  background-position: center;
-  float: left;
-}
-
-.row {
-  margin-left: 0px;
-  margin-right: 0px;
-}
-
-.row-header {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.property-panel-header {
-  color: rgba(0, 0, 0, .7)
-}
-}`;
 let connectors2 = [];
-
 let diagramInstance;
 let template;
 let dynamicNodes;
@@ -135,26 +108,8 @@ export default class DirectReportsMapCompact extends SampleBase {
 	alignNodes(allNodes) {
 		let x = 610;
 		let y = 100;
-		let rows = Math.ceil(allNodes.length / 3);
-		// let rows = rows > 4 ? rows : 4;
-		const totalNodes = allNodes.length;
 		allNodes.forEach((item, i) => {
 			item.data = JSON.parse(JSON.stringify(item));
-
-			/* if (i % 4 !== 0) {
-				y += 160;
-			} else if (i % 4 === 0) {
-				x += 530;
-				y = 160;
-			} */
-
-			/* if (i % rows !== 0) {
-				y += 160;
-			} else if (i % rows === 0) {
-				x += 530;
-				y = 160;
-			} */
-
 			if (i % 3 !== 0) {
 				x += 530;
 			} else if (i % 3 === 0) {
@@ -234,7 +189,6 @@ export default class DirectReportsMapCompact extends SampleBase {
 						</Box>
 					</Box>
 					<div className='control-pane'>
-						<style>{SAMPLE_CSS}</style>
 						<div className='control-section'>
 							<div className='content-wrapper' style={{ width: '100%' }}>
 								<DiagramComponent
