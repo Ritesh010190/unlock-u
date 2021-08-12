@@ -137,6 +137,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 										directReportCard={true}
 										okrListKey={directData.directReportsObjectives}
 										scaleValue={scaleValue}
+										alignmentMapPopover={alignmentmapTab ? true : false}
 										popoverClassName={
 											alignmentmapTab ? 'okr-popover-dropdown scale-popover-dropdown' : 'okr-popover-dropdown'
 										}
@@ -183,7 +184,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 										directReports={true}
 										panelUsed={props.panelUsed}
 										t={t}
-										poperPlacement={alignmentmapTab ? 'bottom-start' : 'bottom-end'}
+										poperPlacement={'bottom-end'}
 										poperContainer={false}
 										showGiveFeedback={1}
 										diagramInstance={props.diagramInstance}
@@ -241,6 +242,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 											? 'contributor-details-popover alignment-direct-contributor'
 											: 'contributor-details-popover'
 									}
+									alignmentMapPopover={alignmentmapTab ? true : false}
 								/>
 							)}
 						</Box>

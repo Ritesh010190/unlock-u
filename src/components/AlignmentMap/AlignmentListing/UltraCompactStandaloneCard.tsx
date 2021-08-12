@@ -113,7 +113,7 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
 								alignmentMap={true}
 								currentUser={currentUser}
-								poperPlacement={'bottom-start'}
+								//poperPlacement={'bottom-start'}
 								poperContainer={false}
 								diagramInstance={props.diagramInstance}
 							/>

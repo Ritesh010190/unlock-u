@@ -622,18 +622,38 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 	}, []);
+	useEffect(() => {
+		handleActiveTab();
+	}, [props.location]);
+
+	const handleActiveTab = () => {
+		const activeTab = getLocalStorageItem('activeTab') || '';
+		const activeTabName = activeTab.split('_');
+		if (activeTabName.length === 2) {
+			const tabValueIndex = activeTabName[0] === 'directReport' ? 2 : activeTabName[0] === 'teamsOkr' ? 1 : 0;
+			setTabValue(tabValueIndex);
+			setTabFilter(activeTabName[1] || 'compact');
+			if (tabValueIndex === 0 && activeTabName[0] === 'people') {
+				setTabButtonFilter('peopleView');
+				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+			}
+		}
+	};
 
 	const backUrlNavigation = () => {
+		const activeTab = getLocalStorageItem('activeTab') || '';
+		const activeTabName = activeTab.split('_');
 		if (!props.peopleAlignmentMap) {
 			const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 			if (backUrl && backUrl.url === ALIGNMENTMAPS) {
 				if (backUrl.tabToOpen && backUrl.tabToOpen === 'peopleView') {
 					setTabValue(0);
 					setTabButtonFilter('peopleView');
-					setTabFilter('peoplerelaxed');
+					setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
 					addAlignmentFilter([]);
 				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 					setTabValue(2);
+					setTabFilter(activeTabName.length === 2 ? activeTabName[1] : 'compact');
 				}
 				removeLocalStorageItem('backUrl');
 			}

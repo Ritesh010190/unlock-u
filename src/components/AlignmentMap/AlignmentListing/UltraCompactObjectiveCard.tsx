@@ -308,7 +308,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 										currentUser={currentUser}
 										handleDeleteOkr={handleDeleteOkr}
 										alignmentMap={true}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom-start'}
 										poperContainer={false}
 										openSettingsDrawer={openSettingsDrawer}
 										dataUpdated={dataUpdated}

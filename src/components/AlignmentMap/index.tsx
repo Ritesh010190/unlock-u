@@ -25,6 +25,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
+		document.body.classList.add('alignment-body-class');
 		props.getOkrMasterData();
 		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
@@ -38,6 +39,7 @@ export const AlignmentMap: React.FC<any> = (props) => {
 		return () => {
 			resetAlignment();
 			updateStatus();
+			document.body.classList.remove('alignment-body-class');
 		};
 	}, [history.location]);
 

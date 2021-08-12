@@ -77,7 +77,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									handleAcceptDeclineClick={handleAcceptDeclineClick}
 									alignmentMap={true}
 									currentUser={currentUser}
-									poperPlacement={'bottom-start'}
+									//poperPlacement={'bottom-start'}
 									poperContainer={false}
 									diagramInstance={props.diagramInstance}
 								/>
@@ -143,6 +143,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								poperContainer={false}
 								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 								diagramInstance={props.diagramInstance}
+								alignmentMapTab={true}
 							/>
 						</Box>
 

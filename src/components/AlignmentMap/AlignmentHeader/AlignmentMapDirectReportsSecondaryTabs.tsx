@@ -28,7 +28,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 							title={'Relaxed'}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
-								setLocalStorageItem('activeTab', 'directReport_relax');
+								setLocalStorageItem('activeTab', 'directReport_relaxed');
 							}}
 						></OKRButton>
 					</ListItem>
