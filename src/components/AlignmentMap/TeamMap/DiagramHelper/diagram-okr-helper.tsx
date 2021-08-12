@@ -13,6 +13,7 @@ export class DiagramOkrHelper {
 	bindProps: any;
 	distInfoLineDefaultStyle = DiagramHelperUtil.distInfoLineDefaultStyle;
 	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
+	ref_overview: any = null;
 	constructor() {
 		this.firstRowHeight = 178;
 		this.krHeight = 36;
@@ -83,6 +84,9 @@ export class DiagramOkrHelper {
 			}
 		}
 		return pts;
+	}
+	updateOverview() {
+		if (this.ref_overview && this.ref_overview.current) this.ref_overview.current.updateOverview();
 	}
 	//#endregion
 
