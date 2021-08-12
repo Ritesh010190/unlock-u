@@ -193,6 +193,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 									okrListKey={data?.data.peopleViewObjectives}
 									scaleValue={scaleValue}
 									popoverClassName={'okr-popover-dropdown scale-popover-dropdown'}
+									alignmentMapPopover={true}
 								/>
 							</Box>
 						</Box>
@@ -219,6 +220,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 							poperContainer={false}
 							contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 							diagramInstance={props.diagramInstance}
+							alignmentMapTab={true}
 						/>
 					</Box>
 				)}

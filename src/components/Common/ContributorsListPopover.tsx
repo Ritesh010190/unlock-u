@@ -35,6 +35,7 @@ interface ContributorDetailsProps {
 	isSource?: boolean;
 	userType?: String;
 	scaleValue?: any;
+	alignmentMapPopover?: any;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -49,6 +50,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		poperContainer,
 		contributorClassName,
 		scaleValue,
+		alignmentMapPopover,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -107,6 +109,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			anchorEl={anchorEl}
 			transition
 			placement='bottom-start'
+			modifiers={{
+				preventOverflow: {
+					enabled: alignmentMapPopover ? false : true,
+					boundariesElement: alignmentMapPopover ? 'window' : 'scrollParent',
+				},
+			}}
 			container={poperContainer === true ? anchorEl : document.body}
 		>
 			<ClickAwayListener onClickAway={handleClose}>
