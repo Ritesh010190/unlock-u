@@ -634,12 +634,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			setTabValue(tabValueIndex);
 			setTabFilter(activeTabName[1] || 'compact');
 			if (tabValueIndex === 0 && activeTabName[0] === 'people') {
+				addAlignmentFilter([]);
 				setTabButtonFilter('peopleView');
 				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
 			}
 		} else if (currentUser && activeTabName.length === 2) {
-			// const tabValueIndex = activeTabName[0] === 'directReport' ? 2 : activeTabName[0] === 'teamsOkr' ? 1 : 0;
-			// setTabValue(tabValueIndex);
+			addAlignmentFilter([]);
+			setTabValue(0);
+			setTabButtonFilter('okrView');
 			setTabFilter(activeTabName[1] || 'compact');
 		}
 	};
@@ -654,10 +656,18 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					setTabValue(0);
 					setTabButtonFilter('peopleView');
 					setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+					setLocalStorageItem(
+						'activeTab',
+						activeTabName.length === 2 ? `people_${activeTabName[1]}` : 'people_compact'
+					);
 					addAlignmentFilter([]);
 				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 					setTabValue(2);
 					setTabFilter(activeTabName.length === 2 ? activeTabName[1] : 'compact');
+					setLocalStorageItem(
+						'activeTab',
+						activeTabName.length === 2 ? `directReport_${activeTabName[1]}` : 'directReport_compact'
+					);
 				}
 				removeLocalStorageItem('backUrl');
 			}
