@@ -740,8 +740,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 									</Typography>
 									{type === 'krAlignmentMap'
-										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
-										: formatNumberWithCommas(okr.startValue)}
+										? abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)
+										: abbreviateNumber(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
@@ -751,8 +751,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 									</Typography>
 									{type === 'krAlignmentMap'
-										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
-										: formatNumberWithCommas(okr.targetValue)}
+										? abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)
+										: abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -765,8 +765,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='body1'>
 									#
 									{type === 'krAlignmentMap'
-										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
-										: formatNumberWithCommas(okr.startValue)}
+										? abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)
+										: abbreviateNumber(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
@@ -774,8 +774,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='body1'>
 									#
 									{type === 'krAlignmentMap'
-										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
-										: formatNumberWithCommas(okr.targetValue)}
+										? abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)
+										: abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
