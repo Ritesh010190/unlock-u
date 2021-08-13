@@ -140,10 +140,12 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps &&
+			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
-			this.props.alignmentMapAction.value &&
-			this.props.alignmentMapAction.value.length &&
+			// this.props.alignmentMapAction.value &&
+			// this.props.alignmentMapAction.value.length &&
 			nextProps.alignmentMapAction.status &&
 			nextProps.alignmentMapAction.status === 'PENDING'
 		) {
@@ -163,7 +165,12 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+		if (
+			nextProps &&
+			nextProps.alignmentMapAction &&
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
+		) {
 			return true;
 		}
 		return false;

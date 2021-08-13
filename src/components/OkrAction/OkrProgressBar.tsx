@@ -740,8 +740,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 									</Typography>
 									{type === 'krAlignmentMap'
-										? abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)
-										: abbreviateNumber(okr.startValue)}
+										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
+										: formatNumberWithCommas(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
@@ -751,8 +751,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 									</Typography>
 									{type === 'krAlignmentMap'
-										? abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)
-										: abbreviateNumber(okr.targetValue)}
+										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
+										: formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -765,8 +765,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='body1'>
 									#
 									{type === 'krAlignmentMap'
-										? abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)
-										: abbreviateNumber(okr.startValue)}
+										? formatNumberWithCommas(okr.startValue) || formatNumberWithCommas(okr.krStartValue)
+										: formatNumberWithCommas(okr.startValue)}
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
@@ -774,8 +774,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='body1'>
 									#
 									{type === 'krAlignmentMap'
-										? abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)
-										: abbreviateNumber(okr.targetValue)}
+										? formatNumberWithCommas(okr.targetValue) || formatNumberWithCommas(okr.krTargetValue)
+										: formatNumberWithCommas(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -918,12 +918,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Fragment>
 				{okr.metricId === 1 ? (
 					<Box className='kr-settings-value'>
-						<Tooltip arrow title={formatNumberWithCommas(okr.startValue)}>
-							<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
-						</Tooltip>
-						<Tooltip arrow title={formatNumberWithCommas(okr.targetValue)}>
-							<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
-						</Tooltip>
+						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
