@@ -918,8 +918,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Fragment>
 				{okr.metricId === 1 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
-						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
+						<Tooltip arrow title={formatNumberWithCommas(okr.startValue)}>
+							<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
+						</Tooltip>
+						<Tooltip arrow title={formatNumberWithCommas(okr.targetValue)}>
+							<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
+						</Tooltip>
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
