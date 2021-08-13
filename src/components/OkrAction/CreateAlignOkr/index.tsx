@@ -88,7 +88,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			let topPos = element!.offsetTop;
 			let finalPos = topPos + eleHeight;
 			//topPos = topPos ? topPos - 50 : 0;
-	
+
 			setTimeout(function () {
 				window.scroll({ top: finalPos - 120, left: 0, behavior: 'smooth' });
 			}, 500);
