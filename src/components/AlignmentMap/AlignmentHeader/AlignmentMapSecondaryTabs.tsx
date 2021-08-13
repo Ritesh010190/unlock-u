@@ -143,6 +143,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								setTabFilter('compact');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
+								setLocalStorageItem('activeTab', 'okr_compact');
 							}}
 						/>
 						<OKRButton
@@ -154,6 +155,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								setTabFilter('peoplecompact');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
+								setLocalStorageItem('activeTab', 'people_compact');
 
 								setLocalStorageItem(
 									'globalBackUrl',

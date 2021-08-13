@@ -16,10 +16,21 @@ interface ContributorDetailsProps {
 	isSource?: boolean;
 	scaleValue?: any;
 	popoverClassName?: any;
+	alignmentMapPopover?: any;
 }
 
 export const AlignmentOkrListPopover: FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, data, okrListKey, scaleValue, popoverClassName } = props;
+	const {
+		open,
+		anchorEl,
+		setOpen,
+		setAnchorEl,
+		data,
+		okrListKey,
+		scaleValue,
+		popoverClassName,
+		alignmentMapPopover,
+	} = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -110,6 +121,12 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 				anchorEl={anchorEl}
 				transition
 				placement='bottom-start'
+				modifiers={{
+					preventOverflow: {
+						enabled: alignmentMapPopover ? false : true,
+						boundariesElement: alignmentMapPopover ? 'window' : 'scrollParent',
+					},
+				}}
 			>
 				<ClickAwayListener onClickAway={handleClose}>
 					<Box className='okr-popover-dropdown-wrap' onKeyDown={handleListKeyDown} style={scaleStyle}>
