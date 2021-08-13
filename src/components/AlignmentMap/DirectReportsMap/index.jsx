@@ -63,6 +63,7 @@ export default class DirectReportsMap extends SampleBase {
 				data={data}
 				userDetail={this.props.userDetail}
 				t={this.props.t}
+				diagramInstance={diagramInstance}
 			/>
 		);
 	};

@@ -29,9 +29,8 @@ import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper
 import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
 import okrJsonData from './DiagramHelper/okr_data';
-import noRecordFound from '../../../images/search-placeholder.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlignmentImage from '../../../images/alignment-bg.svg';
+import DiagramOverview from './DiagramHelper/diagram-overview-component';
+
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -39,21 +38,28 @@ let diagramLayoutHelper;
 let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
+let ref_overview;
 let diagramRendered = false;
+let scaleValue;
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
 		// const { teamResult } = this.props;
 		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// console.log('alignmentData', alignmentData);
 		diagramRendered = false;
-		template = this.diagramTemplate;
+		this.state = {
+			overviewProps: { diagramId: 'diagram' },
+		};
+		template = this.diagramTemplate.bind(this);
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
+		ref_overview = React.createRef();
 	}
 
 	updateNodeData(nextProps) {
-		// let nodes = alignmentData; // diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		let okrObj = {};
 		let krObj = {};
 		nextProps.alignmentMapAction.value.forEach((item) => {
@@ -64,7 +70,6 @@ export default class TeamMap extends SampleBase {
 				krObj[item.krId] = item;
 			}
 		});
-
 		// console.log('objs', okrObj, krObj);
 
 		let nodeToUpdate = nextProps.alignmentMapAction.value
@@ -73,6 +78,7 @@ export default class TeamMap extends SampleBase {
 					(node) => (item.okrId && node.objectiveId === item.okrId) || (!item.okrId && node.objectiveId === item.krId)
 				)
 			)
+			.filter((i) => i)
 			.map((j) => ({
 				...j,
 				score:
@@ -83,9 +89,20 @@ export default class TeamMap extends SampleBase {
 						: krObj[j.objectiveId]
 						? krObj[j.objectiveId].krScore
 						: j.score,
+				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
+				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
+				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
+				currencyInValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyInValue : j.currencyInValue,
+				currencyOutValue: krObj[j.objectiveId] ? krObj[j.objectiveId].currencyOutValue : j.currencyOutValue,
+
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
+					krCurrentValue: krObj[kr.krId] ? krObj[kr.krId].krCurrentValue : kr.krCurrentValue,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
+					inValue: krObj[kr.krId] ? krObj[kr.krId].inValue : kr.inValue,
+					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
+					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
+					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
 				})),
 			}));
 
@@ -95,18 +112,26 @@ export default class TeamMap extends SampleBase {
 			nodeToUpdate.forEach((i) => {
 				if (i.objectiveId === item.objectiveId) {
 					item.score = i.score;
+					item.krCurrentValue = i.krCurrentValue;
+					item.inValue = i.inValue;
+					item.outValue = i.outValue;
+					item.currencyInValue = i.currencyInValue;
+					item.currencyOutValue = i.currencyOutValue;
 					item.okrViewKeyResults = [...i.okrViewKeyResults];
 				}
 			});
 		});
 
-		// console.log('new ', alignmentData)
+		// console.log('updated .........', alignmentData);
+
 		nodeToUpdate.forEach((item) => {
 			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
 		});
+
+		// console.log('nodeToUpdate', nodeToUpdate);
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
@@ -114,6 +139,8 @@ export default class TeamMap extends SampleBase {
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps &&
+			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
 			// this.props.alignmentMapAction.value &&
@@ -138,30 +165,40 @@ export default class TeamMap extends SampleBase {
 		}
 		// return true;
 		if (
-			nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
-			nextProps.alignmentMapAction.status === 'RELOAD'
+			nextProps &&
+			nextProps.alignmentMapAction &&
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
 		) {
 			return true;
 		}
 		return false;
 	}
-
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
 				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomin);
+				this.updateOverview();
+				//console.log('zoom', diagramInstance.scrollSettings.currentZoom);
+				//this.setScaleValuePopper(diagramInstance);
+				scaleValue = diagramInstance.scrollSettings.currentZoom;
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
+				this.updateOverview();
+				scaleValue = diagramInstance.scrollSettings.currentZoom;
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				layoutDiagram();
+				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
+				break;
+			case 'Map':
+				ToggleButton();
 				break;
 			default:
 				break;
@@ -170,15 +207,15 @@ export default class TeamMap extends SampleBase {
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
-			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			//diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
 			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
 		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
-			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
-			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
+			//diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick.bind(this));
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
@@ -196,6 +233,7 @@ export default class TeamMap extends SampleBase {
 				nodeToUpdate.data = data;
 				let reactProps = nodeToUpdate.reactProps;
 				reactProps.setOkrData.forEach((f) => {
+					console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});
@@ -204,6 +242,37 @@ export default class TeamMap extends SampleBase {
 						f({ data: {} });
 						f(nodeToUpdate);
 					});
+				}
+				this.refreshKrHelpers(nodeToUpdate.data);
+			}
+		}
+	}
+	refreshKrHelpers(data) {
+		if (data && diagramSelectionHelper && diagramInstance) {
+			let krItems = [];
+			if (data.objectiveType === 2) {
+				krItems = [data];
+			} else {
+				krItems = data.okrViewKeyResults && data.okrViewKeyResults.length > 0 ? data.okrViewKeyResults : [];
+			}
+			let helperNode;
+			let krNodeId = 'krResItem_';
+			for (let i = 0; i < krItems.length; i++) {
+				if (krItems[i].objectiveType === 2) {
+					krNodeId += 'sta:';
+				}
+				krNodeId += krItems[i].krUniqueId;
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
+				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
+					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
+					diagramInstance.dataBind();
+					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
+				}
+				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
+				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
+					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
+					diagramInstance.dataBind();
+					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 			}
 		}
@@ -217,10 +286,14 @@ export default class TeamMap extends SampleBase {
 					? actualNode['reactProps'][propName]
 					: [];
 				actualNode['reactProps'][propName].push(propValue);
+
+				if (!actualNode['refreshMe']) {
+					actualNode['refreshMe'] = this.refreshNodeData.bind(this);
+				}
 			}
 		}
 	}
-	diagramTemplate = (node) => {
+	diagramTemplate(node) {
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
 				const [nodeObj, setOkrData] = React.useState(node);
@@ -236,6 +309,7 @@ export default class TeamMap extends SampleBase {
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 					/>
 				);
 			}
@@ -282,6 +356,7 @@ export default class TeamMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -318,6 +393,8 @@ export default class TeamMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
+						scaleValue={scaleValue}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -327,7 +404,7 @@ export default class TeamMap extends SampleBase {
 			}
 		}
 		return '';
-	};
+	}
 	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
@@ -335,8 +412,41 @@ export default class TeamMap extends SampleBase {
 		}
 		diagramTimer = setTimeout(() => {
 			this.toggleDiagramLoading(false);
-			onAfterDiagramCreated();
+			this.onAfterDiagramCreated();
+			diagramRendered = true;
 		}, 10);
+	}
+	onAfterDiagramCreated() {
+		if (diagramInstance && diagramInstance.nodes) {
+			diagramInstance.layout.type = null;
+			diagramSelectionHelper.DoReverseConnection(diagramInstance);
+			diagramOkrHelper.CreateOkrNodes(diagramInstance);
+			this.layoutDiagram();
+			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			for (let i = 0; i < nodes.length; i++) {
+				let n = nodes[i];
+				n.style.strokeColor = '#9CD3FF';
+				n.style.fill = 'white';
+			}
+			diagramInstance.reset();
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			//setScaleValuePopper(diagramInstance);
+			diagramInstance.dataBind();
+			scaleValue = diagramInstance.scrollSettings.currentZoom;
+			//console.log('Dynamic creation done');
+		}
+	}
+	layoutDiagram() {
+		if (diagramInstance) {
+			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			diagramOkrHelper['ref_overview'] = ref_overview;
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			//this.updateOverview();
+		}
+	}
+	updateOverview() {
+		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview();
 	}
 	toggleDiagramLoading(isShow) {
 		let wText = document.querySelector('.control-section .welcome-content');
@@ -344,6 +454,7 @@ export default class TeamMap extends SampleBase {
 			wText.style.display = isShow ? '' : 'none';
 		}
 	}
+
 	render() {
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
@@ -368,7 +479,7 @@ export default class TeamMap extends SampleBase {
 						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
-								clicked={this.onItemClick}
+								clicked={this.onItemClick.bind(this)}
 								items={[
 									{
 										type: 'Button',
@@ -384,10 +495,15 @@ export default class TeamMap extends SampleBase {
 									},
 									{
 										type: 'Button',
+										text: 'Map',
+									},
+									{
+										type: 'Button',
 										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
+
 									/*{
 										type: 'Button',
 										//tooltipText: 'Reset',
@@ -441,9 +557,15 @@ export default class TeamMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							scrollChange={() => {
+								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
+									this.updateOverview();
+								}
+							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
+						<DiagramOverview ref={ref_overview} {...this.state.overviewProps}></DiagramOverview>
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
@@ -468,9 +590,12 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
-			obj.id = 'sta-' + obj.data.objectiveUniqueId;
+			if (obj.data.krUniqueId) {
+				obj.id = 'sta-' + obj.data.krUniqueId;
+			} else {
+				obj.id = 'sta-' + obj.data.objectiveUniqueId;
+			}
 		}
-		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -511,7 +636,24 @@ function expandAll(isOnLoad = false) {
 	}
 	// }
 }
-function onAfterDiagramCreated() {
+function ToggleButton() {
+	let element = document.querySelectorAll("[aria-label^='Map']");
+	let x = document.getElementById('overview-panel');
+	if (x.style.visibility === 'hidden') {
+		x.style.visibility = 'visible';
+		x.style.opacity = 1;
+		element.forEach(function (tile) {
+			tile.classList.add('active');
+		});
+	} else {
+		x.style.visibility = 'hidden';
+		x.style.opacity = 0;
+		element.forEach(function (tile) {
+			tile.classList.remove('active');
+		});
+	}
+}
+/* function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout.type = null;
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
@@ -535,4 +677,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
+} 
 }
+*/

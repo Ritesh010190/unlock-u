@@ -65,7 +65,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		currentYear: 0,
 		parentOkr: parentOkr,
 	});
-
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	useEffect(() => {
 		if (showEditLoader.id === 0) {
 			handleClose('');
@@ -95,11 +95,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setProgressValue(okr.currentValue || okr.krCurrentValue);
 		} else {
 			//For alignment
-			if (okr.metricId === 3 || okr.metricId === 2) {
+			if (okr.metricId === 3 || okr.metricId === 2 || okr.metricId === 1) {
 				setProgressValue(okr.krCurrentValue);
 			} else {
 				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
 			}
+		}
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
 	const handleClose = (event: any) => {
@@ -243,8 +246,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+									{abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)} to{' '}
+									{abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)}
 								</Typography>
+								{/* <Typography>
+									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+								</Typography> */}
 							</Box>
 						</Box>
 
@@ -281,7 +288,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+									{abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)} to{' '}
+									{abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -316,7 +324,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+									{abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)} to{' '}
+									{abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -421,7 +430,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{abbreviateNumber(okr.startValue)} to {abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -458,7 +467,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{formatNumberWithCommas(okr.startValue)} to {formatNumberWithCommas(okr.targetValue)}
+									{abbreviateNumber(okr.startValue)} to {abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -491,7 +500,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{abbreviateNumber(okr.startValue)} to {abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -704,13 +713,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
-									{type === 'krAlignmentMap' ? okr.startValue || okr.krStartValue : okr.startValue}%
+									{type === 'krAlignmentMap'
+										? abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)
+										: abbreviateNumber(okr.startValue)}
+									%
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
 								<Typography variant='body1'>
-									{type === 'krAlignmentMap' ? okr.targetValue || okr.krTargetValue : okr.targetValue}%
+									{type === 'krAlignmentMap'
+										? abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)
+										: abbreviateNumber(okr.targetValue)}
+									%
 								</Typography>
 							</Box>
 						</Box>
@@ -903,8 +918,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Fragment>
 				{okr.metricId === 1 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{okr.startValue}%</Typography>
-						<Typography variant='body2'>{okr.targetValue}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
@@ -938,8 +953,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				) : okr.metricId === 5 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{okr.startValue}%</Typography>
-						<Typography variant='body2'>{okr.targetValue}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : (
 					<></>
@@ -947,7 +962,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			</Fragment>
 		);
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
@@ -981,7 +998,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</>
-					) : okr.employeeId !== userDetail.employeeId ? (
+					) : okr.employeeId !== userDetail.employeeId || currentUser ? (
 						<Box>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
@@ -1005,13 +1022,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
-									{okr.krStatusId === Enums.KR_STATUS_PENDING
-										? getNonActionableProgressBar()
-										: tabValue === 0 ||
-										  (okr.teamId && okr.owner === userDetail.employeeId) ||
-										  (!okr.teamId && okr.employeeId === userDetail.employeeId)
-										? getActionableAlignmentMapPB()
-										: getNonActionableProgressBar()}
+									<Box className='popper-inner' style={scaleStyle}>
+										{okr.krStatusId === Enums.KR_STATUS_PENDING
+											? getNonActionableProgressBar()
+											: tabValue === 0 ||
+											  (okr.teamId && okr.owner === userDetail.employeeId) ||
+											  (!okr.teamId && okr.employeeId === userDetail.employeeId)
+											? getActionableAlignmentMapPB()
+											: getNonActionableProgressBar()}
+									</Box>
 								</ClickAwayListener>
 							</Grow>
 						)}

@@ -27,7 +27,6 @@ export const Goals: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
@@ -120,6 +119,11 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		if (!currentUser) {
+			//== remove ActiveTab for alignment-map
+			removeLocalStorageItem('activeTab');
+		}
+
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
@@ -289,7 +293,6 @@ export const Goals: React.FC<any> = (props) => {
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
-		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
 
@@ -626,7 +629,6 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const handleAlignDrawerClose = () => {
-		setShowAlignGoal(false);
 		props.updateStatus();
 	};
 
@@ -654,16 +656,6 @@ export const Goals: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{showAlignGoal && (
-				<CommonAlign
-					fetchOkr={fetchOkr}
-					openDrawer={showAlignGoal}
-					handleDrawerClose={handleAlignDrawerClose}
-					open={showAlignGoal}
-					{...props}
-					isAlign={true}
-				/>
-			)}
 			{currentUser && (
 				<Dialog
 					className='search-dialog'
@@ -694,7 +686,6 @@ export const Goals: React.FC<any> = (props) => {
 				year={year}
 				currentCycleId={currentCycleId}
 				showArchiveList={showArchiveList}
-				setShowAlignGoal={setShowAlignGoal}
 			/>
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
 				{/* {props.listOkrResult &&
@@ -748,7 +739,6 @@ export const Goals: React.FC<any> = (props) => {
 						setArchiveMyGoalList={setArchiveMyGoalList}
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
-						setShowAlignGoal={setShowAlignGoal}
 						isTeamTabVisible={isTeamTabVisible}
 					/>
 				</Box>

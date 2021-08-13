@@ -269,6 +269,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 									alignmentMapDescription={true}
 									characterCount={68}
 									titleClassName={'cardTitle'}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>
@@ -294,7 +295,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 										currentUser={currentUser}
 										handleDeleteOkr={handleDeleteOkr}
 										alignmentMap={true}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom-start'}
 										poperContainer={false}
 										openSettingsDrawer={openSettingsDrawer}
 										dataUpdated={dataUpdated}
@@ -302,6 +303,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 										goalDetail={goalDetail}
 										setGoalDetail={setGoalDetail}
 										isLocked={isLocked}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 						</Box>

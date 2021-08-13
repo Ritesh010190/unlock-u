@@ -98,7 +98,7 @@ export const Dashboard: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='progress-cards'>
+		<Box className='progress-cards' id='dashboard'>
 			<Box className='progress-main-card'>
 				<Box className='progress-card-top'>
 					<Box className='progress-card-title'>

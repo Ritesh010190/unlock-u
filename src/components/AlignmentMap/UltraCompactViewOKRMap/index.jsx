@@ -138,10 +138,12 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps &&
+			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
-			this.props.alignmentMapAction.value &&
-			this.props.alignmentMapAction.value.length &&
+			// this.props.alignmentMapAction.value &&
+			// this.props.alignmentMapAction.value.length &&
 			nextProps.alignmentMapAction.status &&
 			nextProps.alignmentMapAction.status === 'PENDING'
 		) {
@@ -161,7 +163,12 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+		if (
+			nextProps &&
+			nextProps.alignmentMapAction &&
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
+		) {
 			return true;
 		}
 		return false;
@@ -263,6 +270,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 					/>
 				);
 			}
@@ -309,6 +317,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -345,6 +354,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}

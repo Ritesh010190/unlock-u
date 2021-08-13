@@ -34,22 +34,44 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 						<OKRButton
 							icon={<RelaxedIcon />}
 							title={'Relaxed'}
-							handleClick={(e) => setTabFilter('relaxed')}
+							handleClick={(e) => {
+								setTabFilter('relaxed');
+								if (currentUser) {
+									setLocalStorageItem('activeTab', 'peoplemap_relaxed');
+								} else {
+									setLocalStorageItem('activeTab', 'okr_relaxed');
+								}
+							}}
 						></OKRButton>
 					</ListItem>
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
-						<OKRButton icon={<CompactIcon />} title={'Compact'} handleClick={() => setTabFilter('compact')}></OKRButton>
+						<OKRButton
+							icon={<CompactIcon />}
+							title={'Compact'}
+							handleClick={() => {
+								setTabFilter('compact');
+								if (currentUser) {
+									setLocalStorageItem('activeTab', 'peoplemap_compact');
+								} else {
+									setLocalStorageItem('activeTab', 'okr_compact');
+								}
+							}}
+						></OKRButton>
 					</ListItem>
 					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
 							title={'Ultra Compact'}
-							handleClick={() => setTabFilter('ultracompact')}
+							handleClick={() => {
+								setTabFilter('ultracompact');
+								if (currentUser) {
+									setLocalStorageItem('activeTab', 'peoplemap_ultracompact');
+								} else {
+									setLocalStorageItem('activeTab', 'okr_ultracompact');
+								}
+							}}
 						></OKRButton>
 					</ListItem>
-					{/*	<ListItem>
-						<OKRButton icon={<ExpandIcon />} title={'Expand All'}></OKRButton>
-			       </ListItem>*/}
 					<ListItem className='active-color'></ListItem>
 				</List>
 			) : (
@@ -58,37 +80,38 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 						<OKRButton
 							icon={<RelaxedIcon />}
 							title={'Relaxed'}
-							handleClick={(e) => setTabFilter('peoplerelaxed')}
+							handleClick={(e) => {
+								setTabFilter('peoplerelaxed');
+								setLocalStorageItem('activeTab', 'people_relaxed');
+							}}
 						></OKRButton>
 					</ListItem>
 					<ListItem className={tabFilter === 'peoplecompact' ? 'active' : ''} key={'peoplecompact'}>
 						<OKRButton
 							icon={<CompactIcon />}
 							title={'Compact'}
-							handleClick={() => setTabFilter('peoplecompact')}
+							handleClick={() => {
+								setTabFilter('peoplecompact');
+								setLocalStorageItem('activeTab', 'people_compact');
+							}}
 						></OKRButton>
 					</ListItem>
 					<ListItem className={tabFilter === 'peopleultracompact' ? 'active' : ''} key={'peopleultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
 							title={'Ultra Compact'}
-							handleClick={() => setTabFilter('peopleultracompact')}
+							handleClick={() => {
+								setTabFilter('peopleultracompact');
+								setLocalStorageItem('activeTab', 'people_ultracompact');
+							}}
 						></OKRButton>
 					</ListItem>
-					{/*<ListItem>
-						<OKRButton icon={<ExpandIcon />} title={'Expand All'}></OKRButton>
-			       </ListItem>*/}
 					<ListItem className='active-color'></ListItem>
 				</List>
 			)}
 
 			{currentUser ? (
 				<>
-					{/*<Box className='back-link'>
-						<Link onClick={(e: any) => props.handleTabChange(e, 2)}>
-							<LeftArrow />
-						</Link>
-			</Box>*/}
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className='search-people-user-info'>
 							<Box className='display-flex' onClick={handleClick}>
@@ -132,6 +155,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								setTabFilter('compact');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
+								setLocalStorageItem('activeTab', 'okr_compact');
 							}}
 						/>
 						<OKRButton
@@ -143,6 +167,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 								setTabFilter('peoplecompact');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
+								setLocalStorageItem('activeTab', 'people_compact');
 
 								setLocalStorageItem(
 									'globalBackUrl',
