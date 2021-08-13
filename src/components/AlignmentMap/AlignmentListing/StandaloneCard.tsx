@@ -62,6 +62,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										alignmentMapDescription={true}
 										characterCount={92}
 										titleClassName={'cardTitle'}
+										diagramInstance={props.diagramInstance}
 									/>
 								</Box>
 							</Box>
