@@ -34,8 +34,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGaolAttrDateError,
 		loader,
 		goalDetail,
-		keyData,
-		parentKeyAttribute,
 	} = props;
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
@@ -46,9 +44,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		isCancel: false,
 	});
 	const loggedInUserDetail = getUserDetails();
-	const resetContributor = () => {
-		props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
-	};
+
 	const changeOwnerApi = async () => {
 		const apiRes: any = await props.changeOwnerData(
 			'?goalObjectiveId=' + goalsAttribute.goalObjectiveId + '&newOwner=' + goalsAttribute.owner
@@ -281,7 +277,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setGoalAttributeModalProps={setGoalAttributeModalProps}
 						updateGoalDueDate={updateGoalDueDate}
 						updateGoalStartDate={updateGoalStartDate}
-						resetContributor={resetContributor}
 						{...props}
 					/>
 				}

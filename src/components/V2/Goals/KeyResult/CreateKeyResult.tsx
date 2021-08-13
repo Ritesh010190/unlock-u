@@ -54,7 +54,6 @@ interface CreateKeyResultProps {
 	okrMasterData?: any;
 	placeHolderTxt?: any;
 	quarterSymbol?: any;
-	setParentKeyAttribute?: (item: any) => void;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -128,10 +127,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			setOpenDrawer(false);
 		}
 	}, [goalDetail]);
-
-	useEffect(() => {
-		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
-	}, [keyAttribute]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
 		setOpenCalender(false);
