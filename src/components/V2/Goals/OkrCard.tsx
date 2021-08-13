@@ -542,6 +542,20 @@ export const OkrCard: React.FC<any> = (props) => {
 						handleMenuAction={handleMenuAction}
 						getMyTeamOKR={getMyTeamOKR}
 						fetchOkr={fetchOkr}
+						goalDetail={props.goalDetail}
+						showAddGoalForm={props.showAddGoalForm}
+						setGoalDetail={props.setGoalDetail}
+						setIsGoalCreated={props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={props.saveAndEditObjectiveAndKr}
+						setFormSubmit={props.setFormSubmit}
+						formSubmit={props.formSubmit}
+						isGoalCreated={props.isGoalCreated}
+						keyDetailObject={props.keyDetailObject}
+						goalDetailObject={props.goalDetailObject}
+						showApiMsgs={showApiMsgs}
+						isTabChanged={props.isTabChanged}
+						setIsTabChanged={props.setIsTabChanged}
+						addObjectiveCallback={props.addObjectiveCallback}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>

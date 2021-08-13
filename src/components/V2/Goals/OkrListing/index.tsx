@@ -965,7 +965,6 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<Fragment>
-						{!currentUser && !showArchiveList && <Dashboard {...props} />}
 						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
@@ -1867,7 +1866,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							<MenuItem
 								value={0}
 								onClick={() => {
-									// setIsExpandAll(false);
 									showHideArchiveList(0);
 								}}
 							>
@@ -1876,7 +1874,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							<MenuItem
 								value={1}
 								onClick={() => {
-									// setIsExpandAll(false);
 									showHideArchiveList(1);
 									scrollTo();
 								}}
@@ -1884,9 +1881,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								{t('archive')}
 							</MenuItem>
 						</Select>
-						{/* <Typography variant='h3' className='home-title'>
-					{showArchiveList ? t('archive') : t('myGoals')}
-					</Typography> */}
 						<OkrListingTabs
 							handleTabChange={handleTabChange}
 							isTeamTabVisible={isTeamTabVisible}
@@ -1922,7 +1916,14 @@ export const OkrListing: React.FC<any> = (props) => {
 				</Fragment>
 			</Box>
 			{/* )} */}
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				!currentUser &&
+				!showArchiveList &&
+				tabValue === 0 && <Dashboard {...props} />}
+
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
@@ -1995,6 +1996,19 @@ export const OkrListing: React.FC<any> = (props) => {
 								setSaveActionType={setSaveActionType}
 								tabValue={tabValue}
 								isListOkrResult={listOkrResult}
+								goalDetail={goalDetail}
+								showAddGoalForm={showAddGoalForm}
+								setGoalDetail={setGoalDetail}
+								setIsGoalCreated={setIsGoalCreated}
+								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+								setFormSubmit={setFormSubmit}
+								formSubmit={formSubmit}
+								isGoalCreated={isGoalCreated}
+								keyDetailObject={keyDetailObject}
+								goalDetailObject={goalDetailObject}
+								isTabChanged={isTabChanged}
+								setIsTabChanged={setIsTabChanged}
+								addObjectiveCallback={addObjectiveCallback}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
