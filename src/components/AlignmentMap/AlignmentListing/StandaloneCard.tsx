@@ -143,6 +143,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								poperContainer={false}
 								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
 								diagramInstance={props.diagramInstance}
+								alignmentMapTab={true}
 							/>
 						</Box>
 
