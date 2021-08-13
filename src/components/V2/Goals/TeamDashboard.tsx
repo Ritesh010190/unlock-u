@@ -109,7 +109,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className='progress-cards team-progress-cards'>
+		<Box className='progress-cards team-progress-cards' id='dashboard'>
 			<Box className='okr-tabpanel-card'>
 				<Box className='okr-tabpanel-card-top'>
 					<Box className='user-info-details'>
