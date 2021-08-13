@@ -221,28 +221,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (isReset === false && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
-			if (objectiveDetail.isSaveClicked === true) {
-				if (
-					parseInt(item.goalTypeId) === 2 &&
-					(!objectiveDetail.teamOkrRequests || objectiveDetail.teamOkrRequests.length === 0)
-				) {
-					assignmentSetter(item);
-				} else {
-					setIsReset(true);
-					setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
-				}
-			} else if (goalDetail.actionType === 'editGoal') {
-				setIsReset(true);
-				setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
-			} else {
-				assignmentSetter(item);
-			}
+			setIsReset(true);
+			setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
 		} else {
-			if (parseInt(item.goalTypeId) === 1 && (treeNodesData === null || treeNodesData.length === 0)) {
-				assignmentSetter(item);
-			} else if (parseInt(item.goalTypeId) === 1) {
-				setShowTeamsOkr(true);
-			}
+			assignmentSetter(item);
 		}
 	};
 
@@ -250,11 +232,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setCurrentGoalId(item.goalTypeId);
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
 			setShowTeamsOkr(true);
+			getUserTeams();
 			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
-				getUserTeams();
 				setGoalsAttribute({
 					...goalsAttribute,
-					contributors: [],
 					score: 0,
 					goalTypeId: item.goalTypeId,
 					owner: loggedInUserDetail.employeeId,
@@ -265,9 +246,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerImagePath: loggedInUserDetail.imagePath,
 					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
-				if (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal') {
-					resetCon();
-				}
 			} else {
 				setGoalsAttribute({
 					...goalsAttribute,
@@ -287,7 +265,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					teamId: 0,
 					teamName: '',
 					score: 0,
-					contributors: [],
 					teamOkrRequests: [],
 					owner: loggedInUserDetail.employeeId,
 					ownerDesignation: loggedInUserDetail.designation,
@@ -297,9 +274,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerImagePath: loggedInUserDetail.imagePath,
 					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
-				if (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal') {
-					resetCon();
-				}
 			} else {
 				setGoalsAttribute({
 					...goalsAttribute,
@@ -311,9 +285,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const resetCon = async () => {
-		await props.resetContributor();
-	};
+
 	const callTreeNodes = () => {
 		getUserTeams();
 		setShowTeamsOkr(true);
@@ -366,6 +338,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
+	};
+
+	const searchNode = (searchString: any) => {
+		let filteredData: any = [];
+		if (searchString.target.value.length > 3) {
+			for (let kk = 0; kk < teamDetails.length; kk++) {
+				if (completeOrgData[kk].fullname.toLowerCase().indexOf(searchString.target.value.toLowerCase()) > -1) {
+					filteredData.push(completeOrgData[kk]);
+				}
+			}
+			setTreeNodesData(filteredData);
+		} else {
+			setTreeNodesData(completeOrgData);
+		}
 	};
 
 	const setDeletedNodes = (nodes: any) => {
@@ -494,9 +480,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				);
 			}
 			setSelectedTeams(modalProps.data);
-			if (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal') {
-				resetCon();
-			}
 		} else {
 			setIsSaveDisabled(false);
 			if (modalProps.data) {
@@ -526,10 +509,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerImagePath: loggedInUserDetail.imagePath,
 					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
-
-				if (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal') {
-					resetCon();
-				}
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];
@@ -557,9 +536,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerImagePath: loggedInUserDetail.imagePath,
 					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
-				if (objectiveDetail.isSaveClicked === true || goalDetail.actionType === 'editGoal') {
-					resetCon();
-				}
 				setShowChips(false);
 				setSelectedTeams([]);
 				objectiveDetail.teamOkrRequests = [];

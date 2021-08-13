@@ -680,6 +680,5 @@
 	"specialObjectiveKey": "This must be a special objective if it needs more key results",
 	"letsAddFirstKR": "Let’s add your first key result",
 	"letsAddAnotherKR": "Let’s add another key result",
-	"NoObjCreated": "No objective(s) created",
-	"apiLoading": "Searching..."
+	"NoObjCreated": "No objective(s) created"
 }

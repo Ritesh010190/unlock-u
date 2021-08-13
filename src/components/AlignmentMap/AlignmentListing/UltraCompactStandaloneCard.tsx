@@ -70,7 +70,6 @@ const UltraCompactStandaloneCard: React.FC<any> = (props: any) => {
 									alignmentMapDescription={true}
 									characterCount={18}
 									titleClassName={'cardTitle'}
-									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>

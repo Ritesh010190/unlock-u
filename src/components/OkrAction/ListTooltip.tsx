@@ -9,7 +9,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 	const divRef = useRef<any>(null);
 	const divToolRef = useRef<any>(null);
 	const [allowTooltip, setAllowTooltip] = useState(false);
-	const [scaleValue, setScaleValue] = useState<any>(1);
+
 	useEffect(() => {
 		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
 			setAllowTooltip(true);
@@ -32,16 +32,11 @@ export const ListTooltip: React.FC<any> = (props) => {
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		if (props.diagramInstance) {
-			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
-		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const scaleStyle = {
-		transform: `scale(${scaleValue})`,
-	};
+
 	return (
 		<Fragment>
 			{alignmentMapDescription ? (
@@ -72,17 +67,6 @@ export const ListTooltip: React.FC<any> = (props) => {
 						open={open}
 						anchorEl={anchorEl}
 						placement='bottom-start'
-						modifiers={{
-							preventOverflow: {
-								enabled: false,
-								boundariesElement: window,
-							},
-							applyStyle: {
-								enabled: true,
-								gpuAcceleration: false,
-							},
-						}}
-						style={scaleStyle}
 					>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>

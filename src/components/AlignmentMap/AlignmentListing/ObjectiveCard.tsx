@@ -400,7 +400,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										characterCount={86}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
-										diagramInstance={props.diagramInstance}
 									/>
 								</Box>
 							</Box>
