@@ -9,13 +9,14 @@ import {
 	createUUID,
 	getUserDetails,
 	getDifferenceBetweenDates,
+	getEndDateForEveryMonthForQuarter,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
 import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../V2/Goals/CommonMessages';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -26,8 +27,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const {
 		showAddGoal,
 		showAddGoalForm,
-		durationCycleDetail,
-		currentCycleEndDate,
 		t,
 		fetchOkr,
 		goalDetail,
@@ -44,12 +43,26 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addObjectiveCallback,
 	} = props;
 
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
 
 	/** ========= state hooks start ============*/
+
+	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+	useEffect(() => {
+		const durationForQuarter = getEndDateForEveryMonthForQuarter(
+			cycleStartDate,
+			currentCycleEndDate,
+			year,
+			cycleDuration
+		);
+		setDurationCycleDetail(durationForQuarter);
+	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
