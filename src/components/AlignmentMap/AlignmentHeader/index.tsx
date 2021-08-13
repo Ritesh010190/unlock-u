@@ -629,7 +629,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const handleActiveTab = () => {
 		const activeTab = getLocalStorageItem('activeTab') || '';
 		const activeTabName = activeTab.split('_');
-		if (activeTabName.length === 2) {
+		if (!currentUser && activeTabName.length === 2) {
 			const tabValueIndex = activeTabName[0] === 'directReport' ? 2 : activeTabName[0] === 'teamsOkr' ? 1 : 0;
 			setTabValue(tabValueIndex);
 			setTabFilter(activeTabName[1] || 'compact');
@@ -637,6 +637,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				setTabButtonFilter('peopleView');
 				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
 			}
+		} else if (currentUser && activeTabName.length === 2) {
+			// const tabValueIndex = activeTabName[0] === 'directReport' ? 2 : activeTabName[0] === 'teamsOkr' ? 1 : 0;
+			// setTabValue(tabValueIndex);
+			// setTabFilter(activeTabName[1] || 'compact');
 		}
 	};
 
