@@ -60,6 +60,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									alignmentMapDescription={true}
 									characterCount={76}
 									titleClassName={'cardTitle'}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>
