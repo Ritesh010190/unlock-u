@@ -36,7 +36,11 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							title={'Relaxed'}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
-								setLocalStorageItem('activeTab', 'okr_relaxed');
+								if (currentUser) {
+									setLocalStorageItem('activeTab', 'peoplemap_relaxed');
+								} else {
+									setLocalStorageItem('activeTab', 'okr_relaxed');
+								}
 							}}
 						></OKRButton>
 					</ListItem>
@@ -46,7 +50,11 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							title={'Compact'}
 							handleClick={() => {
 								setTabFilter('compact');
-								setLocalStorageItem('activeTab', 'okr_compact');
+								if (currentUser) {
+									setLocalStorageItem('activeTab', 'peoplemap_compact');
+								} else {
+									setLocalStorageItem('activeTab', 'okr_compact');
+								}
 							}}
 						></OKRButton>
 					</ListItem>
@@ -56,7 +64,11 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							title={'Ultra Compact'}
 							handleClick={() => {
 								setTabFilter('ultracompact');
-								setLocalStorageItem('activeTab', 'okr_ultracompact');
+								if (currentUser) {
+									setLocalStorageItem('activeTab', 'peoplemap_ultracompact');
+								} else {
+									setLocalStorageItem('activeTab', 'okr_ultracompact');
+								}
 							}}
 						></OKRButton>
 					</ListItem>
