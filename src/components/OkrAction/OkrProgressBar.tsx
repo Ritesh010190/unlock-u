@@ -246,8 +246,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+									{abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)} to{' '}
+									{abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)}
 								</Typography>
+								{/* <Typography>
+									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+								</Typography> */}
 							</Box>
 						</Box>
 
@@ -284,7 +288,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+									{abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)} to{' '}
+									{abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -319,7 +324,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue || okr.krStartValue} to {okr.targetValue || okr.krTargetValue}
+									{abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)} to{' '}
+									{abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -424,7 +430,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{abbreviateNumber(okr.startValue)} to {abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -461,7 +467,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{formatNumberWithCommas(okr.startValue)} to {formatNumberWithCommas(okr.targetValue)}
+									{abbreviateNumber(okr.startValue)} to {abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -494,7 +500,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='current-traget-value'>
 								<Typography>
-									{okr.startValue} to {okr.targetValue}
+									{abbreviateNumber(okr.startValue)} to {abbreviateNumber(okr.targetValue)}
 								</Typography>
 							</Box>
 						</Box>
@@ -707,13 +713,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
-									{type === 'krAlignmentMap' ? okr.startValue || okr.krStartValue : okr.startValue}%
+									{type === 'krAlignmentMap'
+										? abbreviateNumber(okr.startValue) || abbreviateNumber(okr.krStartValue)
+										: abbreviateNumber(okr.startValue)}
+									%
 								</Typography>
 							</Box>
 							<Box className='non-action-right'>
 								<FormLabel component='legend'>Target</FormLabel>
 								<Typography variant='body1'>
-									{type === 'krAlignmentMap' ? okr.targetValue || okr.krTargetValue : okr.targetValue}%
+									{type === 'krAlignmentMap'
+										? abbreviateNumber(okr.targetValue) || abbreviateNumber(okr.krTargetValue)
+										: abbreviateNumber(okr.targetValue)}
+									%
 								</Typography>
 							</Box>
 						</Box>
@@ -906,8 +918,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Fragment>
 				{okr.metricId === 1 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{okr.startValue}%</Typography>
-						<Typography variant='body2'>{okr.targetValue}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
@@ -941,8 +953,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				) : okr.metricId === 5 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{okr.startValue}%</Typography>
-						<Typography variant='body2'>{okr.targetValue}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : (
 					<></>
