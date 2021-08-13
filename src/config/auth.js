@@ -109,7 +109,6 @@ export const request = async (path, data, method) => {
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
-			Origin: window.location.host,
 			authorization: `Bearer ${tokenId}`,
 			controlerheader: `${tokenId}`,
 			ControllerHeader: `${tokenId}`,
@@ -119,7 +118,6 @@ export const request = async (path, data, method) => {
 	} else {
 		headers = {
 			'Content-Type': 'application/json',
-			Origin: window.location.host,
 			authorization: `Bearer ${tokenId}`,
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
@@ -145,7 +143,6 @@ export const uploadFile = (url, formData) => {
 	let headers = {};
 	headers = {
 		'Content-Type': 'multipart/form-data',
-		Origin: window.location.host,
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};

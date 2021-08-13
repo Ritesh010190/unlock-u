@@ -541,7 +541,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									characterCount={37}
 									titleClassName={'kr-details'}
 									currentUser={currentUser}
-									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 							<Box className='kr-item-col2'>
