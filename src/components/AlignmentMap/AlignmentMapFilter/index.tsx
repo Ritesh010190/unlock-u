@@ -14,6 +14,8 @@ import {
 	Box,
 	Switch,
 	Tooltip,
+	RadioGroup,
+	Radio,
 } from '@material-ui/core';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
@@ -29,6 +31,11 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const [filterObjs, setFilterObjs] = useState<any>([]);
 	const [byTypes, setByTypes] = useState<any>([]);
 	const [scroll, setScroll] = useState<any>(false);
+	const [value, setValue] = React.useState('Most Progress');
+	//this is for radio group
+	const handleChange = (event: any) => {
+		setValue(event.target.value);
+	};
 	// this is static filter, object schema is same for fitler
 	const [privateOkr, setPrivateOkr] = useState<any>({
 		id: 100,
@@ -255,6 +262,42 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Box className={viewPage && scroll && viewPage === 'okrDashboard' ? 'okrDashboard' : ''}>
+									{/*fShow these option for direct report*/}
+									<Box className='okr-sortby-filter'>
+										<Typography variant='body2'>Sort by:</Typography>
+										<RadioGroup aria-label='progress' name='progress' value={value} onChange={handleChange}>
+											<List>
+												<ListItem key={`Chk`}>
+													<FormControlLabel value='Most Progress' control={<Radio />} label='Most Progress' />
+												</ListItem>
+												<ListItem key={`Chk1`}>
+													<FormControlLabel value='Least Updated' control={<Radio />} label='Least Progress' />
+													<Box className='since-days-radio'>
+														<Typography variant='body2'>Since days...</Typography>
+														<RadioGroup aria-label='sincedays' name='sincedays' value={value} onChange={handleChange}>
+															<List>
+																<ListItem key={`Chk`}>
+																	<FormControlLabel value='07' control={<Radio />} label='07' />
+																</ListItem>
+																<ListItem key={`Chk1`}>
+																	<FormControlLabel value='15' control={<Radio />} label='15' />
+																</ListItem>
+																<ListItem key={`Chk2`}>
+																	<FormControlLabel value='30' control={<Radio />} label='30' />
+																</ListItem>
+															</List>
+														</RadioGroup>
+													</Box>
+												</ListItem>
+												<ListItem key={`Chk`}>
+													<FormControlLabel value='Most Contribution' control={<Radio />} label='Most Contribution' />
+												</ListItem>
+												<ListItem key={`Chk`}>
+													<FormControlLabel value='Least Contribution' control={<Radio />} label='Least Contribution' />
+												</ListItem>
+											</List>
+										</RadioGroup>
+									</Box>
 									{/* {Show these option only for okr view} */}
 									{viewName && viewName === 'okrView' && (
 										<>
