@@ -640,7 +640,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		} else if (currentUser && activeTabName.length === 2) {
 			// const tabValueIndex = activeTabName[0] === 'directReport' ? 2 : activeTabName[0] === 'teamsOkr' ? 1 : 0;
 			// setTabValue(tabValueIndex);
-			// setTabFilter(activeTabName[1] || 'compact');
+			setTabFilter(activeTabName[1] || 'compact');
 		}
 	};
 
