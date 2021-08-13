@@ -29,8 +29,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const contributorDetails = teamsOKRDetails.contributorsLastSevenDaysProgress;
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [sortOrder, setSortOrder] = useState<string>('asc');
-
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
+
 	const expandCollapseAll = (type: number) => {
 		if (type === 1) {
 			setIsExpandAll(!isExpandAll);
