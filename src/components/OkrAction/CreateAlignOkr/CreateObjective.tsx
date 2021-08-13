@@ -81,6 +81,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<Boolean>(false);
 	const [autoSaveData, setAutoSaveData] = useState<any>(null);
 	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
+	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 
 	/** ======================================== */
 	useEffect(() => {
@@ -236,12 +237,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
 
-	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
+	const updateFormDetail = (
+		item: any,
+		key: any,
+		value: any,
+		isKeyData: Boolean,
+		keyAttribute: any,
+		resetContribtor = false
+	) => {
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {
 			updatedDetail = myGoalsDetails.map((element: any) => {
-				if (element.id === item.id) {
+				if (item && element.id === item.id) {
 					element.startDate = keyAttribute.startDate ? keyAttribute.startDate : element.startDate;
 					element.dueDate = keyAttribute.dueDate ? keyAttribute.dueDate : element.dueDate;
 					element.startValue = keyAttribute.startValue ? keyAttribute.startValue : element.startValue;
@@ -256,6 +264,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
 					element.isNewKey = false;
+				}
+				if (resetContribtor === true) {
+					element.contributors = [];
 				}
 				return element;
 			});
@@ -329,8 +340,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 		) {
 			isUpdated = !isTeamArraySame(goalPrev, goalNew);
 		}
-		if (goalPrev.goalTypeId == 2 || goalNew.goalTypeId == 2) {
-			//isUpdated = true;
+		if (
+			(isUpdated || isUpdated === undefined) &&
+			!isPopup &&
+			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
+		) {
+			isUpdated = true;
 		}
 		return !isUpdated;
 	};
@@ -422,6 +437,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 						setObjectiveDetail({
 							...objectiveDetail,
+							goalTypeId: goalsAttribute.goalTypeId ? goalsAttribute.goalTypeId : objectiveDetail.goalTypeId,
 							objectiveName: goalsAttribute.objectiveName
 								? goalsAttribute.objectiveName
 								: objectiveDetail.objectiveName,
@@ -819,6 +835,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				goalsAttribute={goalsAttribute}
 				setGaolAttrDateError={setGaolAttrDateError}
 				loader={loader}
+				updateFormDetail={updateFormDetail}
+				keyData={goalDetail.kr}
+				parentKeyAttribute={parentKeyAttribute}
 			/>
 			{/* )} */}
 			{showKr && (
@@ -842,6 +861,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					autoSaveData={autoSaveData}
 					isAutoSaving={isAutoSaving}
 					quarterSymbol={quarterSymbol}
+					setParentKeyAttribute={setParentKeyAttribute}
 					{...props}
 				/>
 			)}
