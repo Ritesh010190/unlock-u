@@ -139,6 +139,8 @@ export default class RelaxedMap extends SampleBase {
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps &&
+			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
 			// this.props.alignmentMapAction.value &&
@@ -163,8 +165,10 @@ export default class RelaxedMap extends SampleBase {
 		}
 		// return true;
 		if (
-			nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
-			nextProps.alignmentMapAction.status === 'RELOAD'
+			nextProps &&
+			nextProps.alignmentMapAction &&
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
 		) {
 			return true;
 		}
