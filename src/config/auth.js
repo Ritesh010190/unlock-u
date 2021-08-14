@@ -106,10 +106,12 @@ export const request = async (path, data, method) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	let headers = {};
+	const originHost =
+		window.location.host.indexOf('localhost') >= 0 ? 'https://dev.unlockokr.com' : window.location.host;
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
-			OriginHost: window.location.host,
+			OriginHost: originHost,
 			authorization: `Bearer ${tokenId}`,
 			controlerheader: `${tokenId}`,
 			ControllerHeader: `${tokenId}`,
@@ -119,7 +121,7 @@ export const request = async (path, data, method) => {
 	} else {
 		headers = {
 			'Content-Type': 'application/json',
-			OriginHost: window.location.host,
+			OriginHost: originHost,
 			authorization: `Bearer ${tokenId}`,
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
@@ -143,9 +145,11 @@ export const putRequest = (path, data) => request(path, data, 'PUT');
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	let headers = {};
+	const originHost =
+		window.location.host.indexOf('localhost') >= 0 ? 'https://dev.unlockokr.com' : window.location.host;
 	headers = {
 		'Content-Type': 'multipart/form-data',
-		Origin: window.location.host,
+		Origin: originHost,
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};
