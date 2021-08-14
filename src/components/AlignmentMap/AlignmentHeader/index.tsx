@@ -1,4 +1,4 @@
-import React, { useState, Fragment, useEffect, useRef } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
@@ -21,7 +21,6 @@ import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
-import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import { LockIcon } from '../../../config/svg/CommonSvg';
@@ -41,12 +40,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const currentYear: any = getLocalStorageItem('year') || null;
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [open, setOpen] = useState<boolean>(false);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('okrView');
 	const currentUser = getCurrentUserDetails();
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
@@ -60,12 +56,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [myGoalList, setMyGoalList] = useState<any>([]);
-	const anchorRef = useRef<HTMLButtonElement>(null);
 	/**
 	 * Start method for Add to Objective
 	 **/
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
-	const [showAlignGoal, setShowAlignGoal] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -125,12 +119,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		return () => {
-			closePopup();
-		};
-	}, [props]);
-
-	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
 
@@ -166,6 +154,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					(data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE
 				);
 				setMyGoalList(allObjectiveData);
+				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
@@ -177,14 +166,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 
-	/**
-	 *
-	 */
-	const closePopup = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
-
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabButtonFilter('');
 		setTabValue(newValue);
@@ -192,7 +173,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		removeLocalStorageItem('currentUser');
 
 		const tabToOpen =
-			newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOteKR' : newValue === 0 ? tabButtonFilter : '';
+			newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0 ? tabButtonFilter : '';
 		setLocalStorageItem(
 			'globalBackUrl',
 			JSON.stringify({
@@ -200,9 +181,20 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				tabToOpen,
 			})
 		);
+
+		setLocalStorageItem(
+			'activeTab',
+			newValue === 2
+				? 'directReport_compact'
+				: newValue === 1
+				? 'teamsOkr_compact'
+				: newValue === 0
+				? 'okr_compact'
+				: ''
+		);
 	};
 
-	const goBack = () => {
+	const goBackHandle = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -605,7 +597,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
-		setShowAlignGoal(false);
 		setShowAddGoal(show);
 	};
 
@@ -631,23 +622,58 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 	}, []);
+	useEffect(() => {
+		handleActiveTab();
+	}, [props.location]);
+
+	const handleActiveTab = () => {
+		const activeTab = getLocalStorageItem('activeTab') || '';
+		const activeTabName = activeTab.split('_');
+		if (!currentUser && activeTabName.length === 2) {
+			const tabValueIndex = activeTabName[0] === 'directReport' ? 2 : activeTabName[0] === 'teamsOkr' ? 1 : 0;
+			setTabValue(tabValueIndex);
+			setTabFilter(activeTabName[1] || 'compact');
+			if (tabValueIndex === 0 && activeTabName[0] === 'people') {
+				addAlignmentFilter([]);
+				setTabButtonFilter('peopleView');
+				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+			}
+		} else if (currentUser && activeTabName.length === 2) {
+			addAlignmentFilter([]);
+			setTabValue(0);
+			setTabButtonFilter('okrView');
+			setTabFilter(activeTabName[1] || 'compact');
+		}
+	};
 
 	const backUrlNavigation = () => {
+		const activeTab = getLocalStorageItem('activeTab') || '';
+		const activeTabName = activeTab.split('_');
 		if (!props.peopleAlignmentMap) {
 			const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 			if (backUrl && backUrl.url === ALIGNMENTMAPS) {
 				if (backUrl.tabToOpen && backUrl.tabToOpen === 'peopleView') {
 					setTabValue(0);
 					setTabButtonFilter('peopleView');
-					setTabFilter('peoplerelaxed');
+					setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+					setLocalStorageItem(
+						'activeTab',
+						activeTabName.length === 2 ? `people_${activeTabName[1]}` : 'people_compact'
+					);
 					addAlignmentFilter([]);
 				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 					setTabValue(2);
+					setTabFilter(activeTabName.length === 2 ? activeTabName[1] : 'compact');
+					setLocalStorageItem(
+						'activeTab',
+						activeTabName.length === 2 ? `directReport_${activeTabName[1]}` : 'directReport_compact'
+					);
 				}
 				removeLocalStorageItem('backUrl');
 			}
 		}
 	};
+
 	return (
 		<Fragment>
 			<Box
@@ -669,7 +695,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<Fragment>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link className='back-to-main-link' onClick={goBack}>
+											<Link className='back-to-main-link' onClick={goBackHandle}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>

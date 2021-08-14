@@ -64,7 +64,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		newValue: 0,
 		currentYear: 0,
 	});
-
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	useEffect(() => {
 		if (showEditLoader.id === 0) {
 			handleClose('');
@@ -93,11 +93,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setProgressValue(okr.currentValue || okr.krCurrentValue);
 		} else {
 			//For alignment
-			if (okr.metricId === 3 || okr.metricId === 2) {
+			if (okr.metricId === 3 || okr.metricId === 2 || okr.metricId === 1) {
 				setProgressValue(okr.krCurrentValue);
 			} else {
 				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
 			}
+		}
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
 	const handleClose = (event: any) => {
@@ -944,7 +947,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			</Fragment>
 		);
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
@@ -978,7 +983,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</>
-					) : okr.employeeId !== userDetail.employeeId ? (
+					) : okr.employeeId !== userDetail.employeeId || currentUser ? (
 						<Box>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
@@ -1002,13 +1007,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
-									{okr.krStatusId === Enums.KR_STATUS_PENDING
-										? getNonActionableProgressBar()
-										: tabValue === 0 ||
-										  (okr.teamId && okr.owner === userDetail.employeeId) ||
-										  (!okr.teamId && okr.employeeId === userDetail.employeeId)
-										? getActionableAlignmentMapPB()
-										: getNonActionableProgressBar()}
+									<Box className='popper-inner' style={scaleStyle}>
+										{okr.krStatusId === Enums.KR_STATUS_PENDING
+											? getNonActionableProgressBar()
+											: tabValue === 0 ||
+											  (okr.teamId && okr.owner === userDetail.employeeId) ||
+											  (!okr.teamId && okr.employeeId === userDetail.employeeId)
+											? getActionableAlignmentMapPB()
+											: getNonActionableProgressBar()}
+									</Box>
 								</ClickAwayListener>
 							</Grow>
 						)}

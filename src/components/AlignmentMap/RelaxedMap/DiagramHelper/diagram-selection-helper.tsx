@@ -27,9 +27,11 @@ export class DiagramSelectionHelper {
 	helperNodeModel: any;
 	laterVisibleObj: any = [];
 	bindProps = DiagramJsonHelper.bindProps;
+
 	constructor() {
 		this.helperNodeModel = { top: 0, left: 0, width: 60, height: 20 };
 	}
+
 	SetHelpers(diagramInstance: any, diagramLayoutHelper?: any, diagramOkrHelper?: any) {
 		this.diagramIns = diagramInstance;
 		if (diagramOkrHelper) this.diagramOkrHelper = diagramOkrHelper;
@@ -190,7 +192,7 @@ export class DiagramSelectionHelper {
 		return null;
 	}
 	GetKrData(krItemNode: any) {
-		let topNode = this.diagramIns.nodes.find((n: any) => n.id == krItemNode.data.diagramParentNodeId)
+		let topNode = this.diagramIns.nodes.find((n: any) => n.id == krItemNode.data.diagramParentNodeId);
 		let okrData = topNode && topNode.data ? topNode.data : krItemNode.data;
 		if (okrData) {
 			if (okrData.objectiveType === 2) {
@@ -458,14 +460,9 @@ export class DiagramSelectionHelper {
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
-					if (srcHelperNode === null) srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrId, 'source', srcKrNode, krData);
+					if (srcHelperNode === null)
+						srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrId, 'source', srcKrNode, krData);
 					let targetKrData = this.GetKrData(targetKrNode);
-					// let parentIcon: HTMLElement = document.querySelector(
-					// 	`#sta-${targetElementIds[i].split(':')[1]}_sourceIcon_content_html_element`
-					// ) as HTMLElement;
-					// if (parentIcon) {
-					// 	parentIcon.setAttribute('style', 'visiblity: hidden');
-					// }
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode, e, targetKrNode);
 					}
@@ -494,8 +491,7 @@ export class DiagramSelectionHelper {
 			} else if (krData.metricId === 2) {
 				krText = krData.currencyInValue;
 			}
-		}
-		else if (type == 'target') {
+		} else if (type == 'target') {
 			krText = krData.outValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.outValue > 0 ? 'True' : 'False';

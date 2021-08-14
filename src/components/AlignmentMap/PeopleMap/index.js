@@ -71,6 +71,7 @@ export default class PeopleMap extends SampleBase {
 					setModalProps={this.props.setModalProps}
 					updateProgress={this.props.updateProgress}
 					showEditLoader={this.props.showEditLoader}
+					diagramInstance={diagramInstance}
 				/>
 			);
 		}
