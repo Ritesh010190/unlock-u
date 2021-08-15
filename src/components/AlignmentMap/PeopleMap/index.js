@@ -18,7 +18,7 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleCard from '../AlignmentListing/PeopleCard';
-import { DiagramHelperUtil } from '../RelaxedMap/DiagramHelper/diagram-helper-util';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -31,6 +31,7 @@ export default class PeopleMap extends SampleBase {
 			hSpace: 200,
 			vSpace: 30,
 		};
+		DiagramHelperUtil.MapType = MapTypes.Relax;
 	}
 
 	onItemClick(args) {
@@ -195,10 +196,10 @@ export default class PeopleMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-						//   created={() => {
-						//     //fits the diagram content within the viewport
-						//     diagramInstance.fitToPage();
-						//   }}
+							//   created={() => {
+							//     //fits the diagram content within the viewport
+							//     diagramInstance.fitToPage();
+							//   }}
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
@@ -210,7 +211,6 @@ export default class PeopleMap extends SampleBase {
 
 	onAfterDiagramCreated() {
 		if (diagramInstance) {
-			debugger;
 			this.createHeaderLabels();
 			diagramInstance.dataBind();
 		}
@@ -228,13 +228,14 @@ export default class PeopleMap extends SampleBase {
 		}, 10);
 	}
 	getRootNodes(diagramIns) {
-		if (diagramIns && diagramIns.nodes)
-			return diagramIns.nodes.filter(n => n.data.actionLevel === 0);
+		if (diagramIns && diagramIns.nodes) return diagramIns.nodes.filter((n) => n.data.actionLevel === 0);
 		return null;
 	}
 	getContributorNodes(diagramIns, centerNode) {
 		if (diagramIns && diagramIns.nodes)
-			return diagramIns.nodes.filter(n => n.data.actionLevel !== 0 && n.offsetX > centerNode.offsetX + centerNode.width);
+			return diagramIns.nodes.filter(
+				(n) => n.data.actionLevel !== 0 && n.offsetX > centerNode.offsetX + centerNode.width
+			);
 		return null;
 	}
 	createHeaderLabels() {
@@ -254,8 +255,9 @@ export default class PeopleMap extends SampleBase {
 		let contributorNode = this.getContributorNodes(diagramIns, centerNode)[0];
 		if (!contributorNode) {
 			contributorNode = {
-				width: 500, offsetX: x + w / 2 + hSpace + 500 / 2
-			}
+				width: 500,
+				offsetX: x + w / 2 + hSpace + 500 / 2,
+			};
 		}
 
 		this.CreateOkrLabel(
@@ -301,14 +303,14 @@ export default class PeopleMap extends SampleBase {
 			width: w,
 			style: {
 				strokeColor: 'none',
-				fill: 'none'
+				fill: 'none',
 			},
 			annotations: [
 				{
 					content: label,
 					style: {
-						color: '#626262'
-					}
+						color: '#626262',
+					},
 				},
 			],
 			excludeFromLayout: true,

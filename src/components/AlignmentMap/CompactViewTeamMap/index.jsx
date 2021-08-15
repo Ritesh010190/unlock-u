@@ -24,17 +24,18 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
-import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import okrJsonData from './DiagramHelper/okr_data';
-import DiagramOverview from './DiagramHelper/diagram-overview-component';
+import okrJsonData from '../DiagramHelper/okr_data';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -54,6 +55,7 @@ export default class CompactViewTeamMap extends SampleBase {
 			overviewProps: { diagramId: 'diagram' },
 		};
 		template = this.diagramTemplate.bind(this);
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
@@ -451,6 +453,7 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 	}
 	render() {
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
 		if (teamResult.length <= 0) {

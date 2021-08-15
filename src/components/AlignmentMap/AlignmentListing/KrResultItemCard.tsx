@@ -20,7 +20,7 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
-import { DiagramJsonHelper } from '../RelaxedMap/DiagramHelper/diagram-json-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
