@@ -159,12 +159,12 @@ export default class DirectReportsMap extends SampleBase {
 				// this.createLayout(filteredData);
 			}
 
-			if (this.props.directReportSortBy) {
+			/* if (this.props.directReportSortBy) {
 				this.sortData(filteredData, this.props.directReportSortBy);
 				// console.log('filteredData', filteredData);
-			}
+			} */
 			this.createLayout(filteredData);
-			
+
 			return (
 				<Box className='diagram-control-pane'>
 					<Box className='control-panel'>
