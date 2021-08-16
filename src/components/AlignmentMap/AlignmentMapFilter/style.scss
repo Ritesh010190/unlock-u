@@ -79,19 +79,20 @@
 		padding-bottom: 0em;
 		font-weight: $fontWeightMed;
 	}
-	.okr-type-filter {
-		label.MuiFormControlLabel-root {
-			width: 100%;
-			margin-right: 0;
-		}
-	}
 	ul {
 		li {
-			padding: 0 1.125em 0 1.125em;
+			padding: 0;
 			.MuiFormControlLabel-root {
 				.MuiTypography-body1 {
 					font-size: $textSize3;
 				}
+			}
+			label {
+				width: 100%;
+				margin: 0;
+				padding: 0 1.125em 0 0.5em;
+				position: relative;
+				z-index: 9;
 			}
 		}
 	}
@@ -106,6 +107,8 @@
 					@include border-radius(50px);
 					background: $color2;
 					margin-right: 4px;
+					position: absolute;
+					right: 1.125em;
 					&.not-started-circle {
 						background: $color2;
 					}
@@ -126,8 +129,9 @@
 		ul {
 			li {
 				justify-content: space-between;
-				padding-top: 0.6875em;
-				padding-bottom: 0.6875em;
+				//padding-top: 0.6875em;
+				//padding-bottom: 0.6875em;
+				padding: 0.6875em 1.125em !important;
 				.MuiTypography-body2 {
 					padding: 0;
 				}
@@ -154,6 +158,54 @@
 							height: 10px;
 							background: $backgroundColor1;
 						}
+					}
+				}
+			}
+		}
+	}
+	.okr-sortby-filter {
+		ul {
+			li {
+				display: block;
+			}
+		}
+		.since-days-radio {
+			padding-bottom: 0.75em;
+			padding-left: 2.93em;
+			margin-top: -0.1875em;
+			.MuiTypography-body2 {
+				padding: 0px 0 0.416em;
+			}
+			ul {
+				display: flex;
+				li {
+					display: inline-block;
+					width: auto;
+					padding: 0 10px 0 0;
+					border: 0px;
+					.MuiFormControlLabel-root {
+						margin: 0;
+						padding: 0;
+					}
+					.MuiIconButton-root {
+						display: none;
+					}
+					.MuiFormControlLabel-label {
+						padding: 0px 0.4375em;
+						border: 1px solid rgba(161, 171, 185, 0.5);
+						@include border-radius(29px);
+						min-width: 40px;
+						min-height: 20px;
+						text-align: center;
+						background: $backgroundColor1;
+						color: $color3;
+						font-size: $textSize2;
+						font-weight: $fontWeightMed;
+						line-height: 18px;
+					}
+					.Mui-checked + .MuiFormControlLabel-label {
+						background: $backgroundColor2;
+						border: 1px solid $color1;
 					}
 				}
 			}
