@@ -27,6 +27,7 @@ export class DiagramSelectionHelper {
 	helperNodeModel: any;
 	laterVisibleObj: any = [];
 	bindProps = DiagramJsonHelper.bindProps;
+	dynamicKrInfo: any = { krNodes: [], parentNode: null, parentOffsetY: 0, parentHeight: 0 };
 
 	constructor() {
 		this.helperNodeModel = { top: 0, left: 0, width: 60, height: 20 };
@@ -46,6 +47,8 @@ export class DiagramSelectionHelper {
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
 			this.OnNodeClick(node, e);
+		} else {
+			this.ClearDynamicKrResults();
 		}
 	}
 	OnDiagramMouseMove(e: any, diagramIns: any) {
@@ -168,7 +171,9 @@ export class DiagramSelectionHelper {
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
 				this.OnDistInfoNodeClick(actualObject);
 			} else {
-				if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+				if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
+					this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
+				} else if (DiagramHelperUtil.MapType === MapTypes.Relax) {
 					let krItemNode = this.GetKrResultItem(actualObject);
 
 					if (krItemNode && krItemNode.data) {
@@ -183,7 +188,12 @@ export class DiagramSelectionHelper {
 			}
 		}
 	}
-
+	IsOkrNode(node: any) {
+		if (node && node.id && node.id.indexOf('_okrItem') >= 0) {
+			return true;
+		}
+		return false;
+	}
 	GetKrResultItem(actualObject: any) {
 		if (
 			actualObject &&
@@ -747,6 +757,44 @@ export class DiagramSelectionHelper {
 			element.classList.add(className);
 			element.style['border'] = '2px solid ' + nodeSelectedStyle.strokeColor;
 			element.style['box-shadow'] = '0px 10px 30px rgba(41, 41, 41, 0.2)';
+		}
+	}
+	//#endregion
+
+	//#region - Dynamic Kr Toggling
+	ShowDynamicKrResults(actualObject: any, diagramIns: any, diagramOkrHelper: any) {
+		let parentNode = this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
+		if (parentNode !== this.dynamicKrInfo.parentNode) {
+			this.ClearDynamicKrResults(false);
+			this.dynamicKrInfo.parentNode = parentNode;
+			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
+			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
+			this.diagramOkrHelper.firstRowHeight = 90;
+			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject,
+				diagramIns);
+			this.dynamicKrInfo.parentHeight = parentNode.height;
+			this.dynamicKrInfo.parentOffsetY = parentNode.offsetY;
+			parentNode.height += krFullHeight;
+			parentNode.offsetY += krFullHeight / 2;
+			this.diagramIns.dataBind();
+			this.diagramLayoutHelper.DoCustomOkrLayout(diagramIns, diagramOkrHelper, true);
+		}
+	}
+	ClearDynamicKrResults(isLayout: boolean = true) {
+		if (this.dynamicKrInfo.parentNode) {
+			this.dynamicKrInfo.parentNode.height = this.dynamicKrInfo.parentHeight;
+			this.dynamicKrInfo.parentNode.offsetY = this.dynamicKrInfo.parentOffsetY;
+			let dynamicKrNodes = this.dynamicKrInfo.krNodes;
+			if (dynamicKrNodes && dynamicKrNodes.length > 0) {
+				for (let i = 0; i < dynamicKrNodes.length; i++) {
+					this.diagramIns.remove(dynamicKrNodes[i]);
+				}
+			}
+			this.diagramIns.dataBind();
+			if (isLayout) {
+				this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);
+			}
+			this.dynamicKrInfo.parentNode = null;
 		}
 	}
 	//#endregion

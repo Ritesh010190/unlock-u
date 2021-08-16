@@ -208,6 +208,7 @@ export class DiagramOkrHelper {
 	CreateKrResultItems(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let okrData = nodeModel.data;
+		let krNodes = [];
 		let firstRowHeight = this.firstRowHeight; //+ Math.ceil((this.getTextWidth(okrData.name) / 275) - 1) * 12;
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
@@ -231,31 +232,19 @@ export class DiagramOkrHelper {
 					excludeFromLayout: true,
 				};
 				this.AddChildren(nodeModel, krItem, diagramIns);
+				krNodes.push(krItem);
 			}
 		}
+		return krNodes;
 	}
 	UpdateChildOffsets(node: any) {
 		if (this.diagramIns) {
 			let margin = this.margin;
-			let okrData = node.data;
 			let okrFirstRow = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_okrItem');
 			if (okrFirstRow) {
 				okrFirstRow.offsetX = node.offsetX;
 				okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
-
-				if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-					let startY = node.offsetY - node.height / 2 + margin.top + this.firstRowHeight + this.krSpace + 18;
-					for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-						let kr = okrData.okrViewKeyResults[i];
-						let krId = kr[DiagramJsonHelper.bindProps.krId];
-						let krItemNode = this.diagramIns.nodes.find((n: any) => n.id === 'krResItem_' + krId);
-						if (krItemNode) {
-							krItemNode.offsetX = node.offsetX;
-							krItemNode.offsetY = startY;
-							startY += krItemNode.height + this.krSpace;
-						}
-					}
-				}
+				this.UpdateKrResultNodeOffsets(node, this.diagramIns);
 			}
 			let contributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon');
 			if (contributorIcon) {
@@ -276,6 +265,29 @@ export class DiagramOkrHelper {
 					node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			}
 		}
+	}
+	UpdateKrResultNodeOffsets(node: any, diagramIns: any) {
+		let okrData = node.data;
+		let krFullHeight = 0;
+		let krMarginLeft = 0;
+		if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
+			krMarginLeft = -10;
+		}
+		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
+			let startY = node.offsetY - node.height / 2 + this.margin.top + this.firstRowHeight + this.krSpace + 18;
+			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
+				let kr = okrData.okrViewKeyResults[i];
+				let krId = kr[DiagramJsonHelper.bindProps.krId];
+				let krItemNode = diagramIns.nodes.find((n: any) => n.id === 'krResItem_' + krId);
+				if (krItemNode) {
+					krItemNode.offsetX = node.offsetX + krMarginLeft;
+					krItemNode.offsetY = startY;
+					startY += krItemNode.height + this.krSpace;
+					krFullHeight += krItemNode.height + this.krSpace;
+				}
+			}
+		}
+		return krFullHeight;
 	}
 	//#endregion
 
