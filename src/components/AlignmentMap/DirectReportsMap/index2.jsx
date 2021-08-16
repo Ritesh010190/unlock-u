@@ -21,6 +21,16 @@ let connectors2 = [];
 let diagramInstance;
 let template;
 let dynamicNodes;
+const sortMatch = {
+	desc_progress: 'score',
+	asc_progress: 'score',
+	desc_contribution: 'contributions',
+	asc_contribution: 'contributions',
+	leastProgress7days: 'leastProgress7days',
+	leastProgress15days: 'leastProgress15days',
+	leastProgress30days: 'leastProgress30days',
+};
+
 export default class DirectReportsMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -127,6 +137,14 @@ export default class DirectReportsMap extends SampleBase {
 		}
 	}
 
+	sortData(data, sortBy) {
+		if (sortBy.indexOf('desc_') > -1) {
+			data.sort((a, b) => b[sortMatch[sortBy]] - a[sortMatch[sortBy]]);
+		} else {
+			data.sort((a, b) => a[sortMatch[sortBy]] - b[sortMatch[sortBy]]);
+		}
+	}
+
 	render() {
 		let filteredData = JSON.parse(JSON.stringify(dynamicNodes));
 		if (!connectors2.length && !dynamicNodes.length) {
@@ -138,12 +156,15 @@ export default class DirectReportsMap extends SampleBase {
 						item.employeeId === this.props.userDetail.employeeId ||
 						item.organisationId === this.props.organisationFilterData[0].organisationId
 				);
-				this.createLayout(filteredData);
-				// console.log('dynamicNodes', connectors2, filteredData);
-			} else {
-				this.createLayout(filteredData);
-				// console.log('dynamicNodes all', connectors2, filteredData);
+				// this.createLayout(filteredData);
 			}
+
+			if (this.props.directReportSortBy) {
+				this.sortData(filteredData, this.props.directReportSortBy);
+				// console.log('filteredData', filteredData);
+			}
+			this.createLayout(filteredData);
+			
 			return (
 				<Box className='diagram-control-pane'>
 					<Box className='control-panel'>

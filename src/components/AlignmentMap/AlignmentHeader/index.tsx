@@ -690,7 +690,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										{currentUser.firstName}'s {t('alignmentMap')}
 									</Typography>
 									<Box className='goal-okr-filter alignment-map-filter'>
-										<AlignmentMapFilter viewName={tabButtonFilter} {...props} />
+										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
 									</Box>
 								</Fragment>
 							) : (
@@ -709,7 +709,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										{...props}
 									/>
 									<Box className='goal-okr-filter alignment-map-filter'>
-										<AlignmentMapFilter viewName={tabButtonFilter} {...props} />
+										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
 									</Box>
 								</Fragment>
 							)}
