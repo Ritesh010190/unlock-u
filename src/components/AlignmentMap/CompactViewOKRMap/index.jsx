@@ -367,7 +367,7 @@ export default class CompactViewOKRMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
-					<CompactObjectveCard
+					<ObjectiveCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
