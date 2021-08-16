@@ -1851,7 +1851,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				// style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
