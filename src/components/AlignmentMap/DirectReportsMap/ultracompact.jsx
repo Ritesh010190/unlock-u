@@ -188,10 +188,10 @@ export default class DirectReportsMapUltra extends SampleBase {
 				// this.createLayout(filteredData);
 				// console.log('dynamicNodes', connectors2, filteredData);
 			}
-			if (this.props.directReportSortBy) {
+			/* if (this.props.directReportSortBy) {
 				this.sortData(filteredData, this.props.directReportSortBy);
 				// console.log('filteredData', filteredData);
-			}
+			} */
 			this.createLayout(filteredData);
 
 			return (

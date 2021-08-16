@@ -39,7 +39,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const [filterObjs, setFilterObjs] = useState<any>([]);
 	const [byTypes, setByTypes] = useState<any>([]);
 	const [scroll, setScroll] = useState<any>(false);
-	const [sortValue, setSortValue] = useState('Most Progress');
+	const [sortValue, setSortValue] = useState('mostprogress1');
 	// this is static filter, object schema is same for fitler
 	const [privateOkr, setPrivateOkr] = useState<any>({
 		id: 100,
@@ -117,6 +117,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		filters.map((item: any) => (item.isChecked = false));
 		byTypesFilters.map((item: any) => (item.isChecked = false));
 		setPrivateOkr({ ...privateOkr, isChecked: false });
+
+		setSortValue('');
+		addDirectReportSortBy('');
 
 		setByTypes(byTypesFilters);
 		setFilterObjs(filters);
@@ -279,10 +282,10 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											<RadioGroup aria-label='progress' name='progress' value={sortValue} onChange={handleSortChange}>
 												<List>
 													<ListItem key={`Chk`}>
-														<FormControlLabel value='desc_progress' control={<Radio />} label='Most Progress' />
+														<FormControlLabel value='mostprogress' control={<Radio />} label='Most Progress' />
 													</ListItem>
 													<ListItem key={`Chk1`}>
-														<FormControlLabel value='asc_progress' control={<Radio />} label='Least Progress' />
+														<FormControlLabel value='leastprogress' control={<Radio />} label='Least Progress' />
 														<Box className='since-days-radio'>
 															<Typography variant='body2'>Since days...</Typography>
 															<RadioGroup
@@ -306,10 +309,14 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 														</Box>
 													</ListItem>
 													<ListItem key={`Chk5`}>
-														<FormControlLabel value='desc_contribution' control={<Radio />} label='Most Contribution' />
+														<FormControlLabel value='mostcontribution' control={<Radio />} label='Most Contribution' />
 													</ListItem>
 													<ListItem key={`Chk6`}>
-														<FormControlLabel value='asc_contribution' control={<Radio />} label='Least Contribution' />
+														<FormControlLabel
+															value='leastcontribution'
+															control={<Radio />}
+															label='Least Contribution'
+														/>
 													</ListItem>
 												</List>
 											</RadioGroup>
