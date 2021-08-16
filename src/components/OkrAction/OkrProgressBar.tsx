@@ -68,7 +68,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [scaleValue, setScaleValue] = useState<any>(1);
 	useEffect(() => {
 		if (showEditLoader.id === 0) {
-			handleClose('');
+			// handleClose('');
 		}
 	}, [showEditLoader]);
 

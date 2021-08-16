@@ -115,7 +115,6 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		}
 	};
 	React.useEffect(() => {
-		debugger;
 		window.addEventListener('scroll', scrollListHeader);
 	});
 
