@@ -107,7 +107,7 @@ export const request = async (path, data, method) => {
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	let headers = {};
 	const originHost =
-		window.location.host.indexOf('localhost') >= 0 ? 'https://dev.unlockokr.com' : window.location.host;
+		window.location.origin.indexOf('localhost') >= 0 ? 'https://dev.unlockokr.com' : window.location.origin;
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
@@ -146,7 +146,7 @@ export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	let headers = {};
 	const originHost =
-		window.location.host.indexOf('localhost') >= 0 ? 'https://dev.unlockokr.com' : window.location.host;
+		window.location.origin.indexOf('localhost') >= 0 ? 'https://dev.unlockokr.com' : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,
