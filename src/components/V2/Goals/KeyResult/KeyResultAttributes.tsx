@@ -825,8 +825,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setTeamsLoading(false);
 			scrollTo('custom-scroll');
 		}
-		if(scrollerId !== '') {
-			scrollTo('custom-scroll-id-'+teamId +'_'+scrollerId)
+		if (scrollerId !== '') {
+			scrollTo('custom-scroll-id-' + teamId + '_' + scrollerId);
 		}
 	};
 

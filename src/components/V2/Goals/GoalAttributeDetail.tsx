@@ -224,13 +224,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalDetail.actionType === 'editGoal') {
 				setIsReset(true);
 				setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
-			} else{
-				let callReset = resetObjectiveContributor();	
-				if(callReset === false) {
+			} else {
+				let callReset = resetObjectiveContributor();
+				if (callReset === false) {
 					assignmentSetter(item);
 				} else {
 					setIsReset(true);
-					setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '', callReset: callReset });
+					setModalProps({
+						open: true,
+						message: t('resetTeamsOkrAlertMessage'),
+						data: item,
+						type: '',
+						callReset: callReset,
+					});
 				}
 			}
 		} else {
@@ -259,24 +265,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const resetObjectiveContributor = () => {
-		let callReset:boolean = false;
+		let callReset: boolean = false;
 		if (goalsAttribute.goalObjectiveId) {
-			if(goalsAttribute && goalsAttribute.myGoalsDetails) {
+			if (goalsAttribute && goalsAttribute.myGoalsDetails) {
 				goalsAttribute.myGoalsDetails.forEach((kr: any) => {
-					if (kr.contributors && kr.contributors.length > 0 ) {
-						callReset = true
+					if (kr.contributors && kr.contributors.length > 0) {
+						callReset = true;
 					}
 				});
 			}
 		} else if (objectiveDetail && objectiveDetail.myGoalsDetails) {
 			objectiveDetail.myGoalsDetails.forEach((kr: any) => {
-				if (kr.contributors && kr.contributors.length > 0 ) {
-					callReset = true
+				if (kr.contributors && kr.contributors.length > 0) {
+					callReset = true;
 				}
 			});
 		}
 		return callReset;
-	}
+	};
 
 	const assignmentSetter = (item: any, callReset = false) => {
 		setCurrentGoalId(item.goalTypeId);
@@ -602,25 +608,27 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setModalProps({ open: false, data: '', type: '' });
 	};
 	const handleIsPrivate = (event: any) => {
-		if (
-			event.target.checked !== false &&
-			isReset === false
-		) {
+		if (event.target.checked !== false && isReset === false) {
 			if (goalDetail.actionType === 'editGoal') {
 				setIsReset(true);
 				setModalProps({
 					open: true,
 					message: t('resetTeamsOkrAlertMessage'),
 					data: event.target.checked,
-					type: 'private'
+					type: 'private',
 				});
-			} else{
-				let callReset = resetObjectiveContributor();	
-				if(callReset === false) {
+			} else {
+				let callReset = resetObjectiveContributor();
+				if (callReset === false) {
 					setIsSaveDisabled(false);
 					if (event.target.checked) {
 						setCurrentGoalId(2);
-						setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests: [] });
+						setGoalsAttribute({
+							...goalsAttribute,
+							isPrivate: event.target.checked,
+							goalTypeId: 2,
+							teamOkrRequests: [],
+						});
 						setShowChips(false);
 						setSelectedTeams([]);
 						objectiveDetail.teamOkrRequests = [];
@@ -646,7 +654,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						message: t('resetTeamsOkrAlertMessage'),
 						data: event.target.checked,
 						type: 'private',
-						callReset: callReset
+						callReset: callReset,
 					});
 				}
 			}
@@ -727,12 +735,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
 						if (isReset === false && (callReset === true || goalDetail.actionType === 'editGoal')) {
 							setIsReset(true);
-							setModalProps({ 
-								open: true, 
+							setModalProps({
+								open: true,
 								message: t('resetTeamsOkrAlertMessage'),
-								data: teams, 
-								type: 'teams', 
-								callReset: goalDetail.actionType === 'editGoal'? false : callReset 
+								data: teams,
+								type: 'teams',
+								callReset: goalDetail.actionType === 'editGoal' ? false : callReset,
 							});
 						} else {
 							setSelectedTeams(teams);
@@ -746,12 +754,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					if (goalsAttribute.teamOkrRequests[0]['id'] !== teams[0]['id']) {
 						if (isReset === false && (callReset === true || goalDetail.actionType === 'editGoal')) {
 							setIsReset(true);
-							setModalProps({ 
-								open: true, 
-								message: t('resetTeamsOkrAlertMessage'), 
-								data: teams, 
-								type: 'teams', 
-								callReset: goalDetail.actionType === 'editGoal'? false : callReset
+							setModalProps({
+								open: true,
+								message: t('resetTeamsOkrAlertMessage'),
+								data: teams,
+								type: 'teams',
+								callReset: goalDetail.actionType === 'editGoal' ? false : callReset,
 							});
 						} else {
 							setSelectedTeams(teams);

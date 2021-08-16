@@ -437,11 +437,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 						setObjectiveDetail({
 							...objectiveDetail,
-							goalTypeId: goalsAttribute.goalTypeId ? 
-											goalsAttribute.goalTypeId : 
-											objectiveDetail.goalTypeId ? 
-												objectiveDetail.goalTypeId :
-												2,
+							goalTypeId: goalsAttribute.goalTypeId
+								? goalsAttribute.goalTypeId
+								: objectiveDetail.goalTypeId
+								? objectiveDetail.goalTypeId
+								: 2,
 							objectiveName: goalsAttribute.objectiveName
 								? goalsAttribute.objectiveName
 								: objectiveDetail.objectiveName,

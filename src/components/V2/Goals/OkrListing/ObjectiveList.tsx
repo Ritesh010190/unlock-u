@@ -135,7 +135,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const filterKeyList = (id: any) => {
 		let newList = newKeyList.filter((ele: any) => ele.id !== id);
-		if(newList.length === 0) {
+		if (newList.length === 0) {
 			setIsAddClicked(false);
 		}
 		setNewKeyList(newList);
