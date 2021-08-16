@@ -192,6 +192,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			if (okr?.expand) {
 				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
 			}
+			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;
