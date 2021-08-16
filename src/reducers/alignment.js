@@ -12,6 +12,7 @@ const INITIAL_STATE = {
 	directReportResult: [],
 	organisationFilterData: [],
 	teamOkrFilterData: null,
+	directReportSortBy: null,
 	alignmentMapAction: {
 		actionType: 'UPDATE_PROGRESS',
 		status: '',
@@ -108,6 +109,11 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				teamOkrFilterData: action.filter,
+			};
+		case actionTypes.ADD_DIRECTREPORT_SORTBY:
+			return {
+				...state,
+				directReportSortBy: action.sortBy,
 			};
 		case actionTypes.ALIGNMENT_MAP_ACTION:
 			return {

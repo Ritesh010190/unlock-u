@@ -1,75 +1,79 @@
 @import '../../../styles/globalVariable.scss';
-.goal-okr-filter.alignment-map-filter{
-    @include flex;
-    align-items: center;
-    margin-top: 0.3125em;
-    //flex: 1;
-    .filter-chip {
-        ul {          
-            li {
-                padding: 0.25em 0.625em 0.25em 0.625em;             
-                margin: 0 0 0 0.4375em;
-                border:1.4px solid $color2Light1;
-                min-height: 32px;
-                &:before {
-                    display: none;
-                }
-                .MuiTypography-body2{
-                  max-width: 32px;
-                  overflow: hidden;
-                  text-overflow: ellipsis;
-                  white-space: nowrap;
-                  font-weight: $fontWeightMed;
-                }
-                button {
-                    margin-left: 0.4375em;
-                    &:hover {
-                        background: none;
-                    }
-                    .MuiTouchRipple-root {
-                        display: none;
-                    }
-                }
-                &.clear-all {
-                    padding: 0 11px;
-                    @include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));                
-                    a {
-                        font-size: $textSize2;
-                    }
-                }
-                &.more-filter-count{
-                    width:32px;
-                    height: 32px;
-                    @include border-radius(100%);
-                    padding: 0;
-                    justify-content: center;
-                    a{
-                        font-size: $textSize3;
-                        color: $color9;
-                        text-decoration: none;
-                        font-weight: 500;
-                    }
-                }
-                
-            }
-        }
-    }
+.goal-okr-filter.alignment-map-filter {
+	@include flex;
+	align-items: center;
+	margin-top: 0.3125em;
+	//flex: 1;
+	.filter-chip {
+		ul {
+			li {
+				padding: 0.25em 0.625em 0.25em 0.625em;
+				margin: 0 0 0 0.4375em;
+				border: 1.4px solid $color2Light1;
+				min-height: 32px;
+				&:before {
+					display: none;
+				}
+				.MuiTypography-body2 {
+					max-width: 32px;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					font-weight: $fontWeightMed;
+				}
+				button {
+					margin-left: 0.4375em;
+					&:hover {
+						background: none;
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+				&.clear-all {
+					padding: 0 11px;
+					@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
+					a {
+						font-size: $textSize2;
+					}
+				}
+				&.more-filter-count {
+					width: 32px;
+					height: 32px;
+					@include border-radius(100%);
+					padding: 0;
+					justify-content: center;
+					a {
+						font-size: $textSize3;
+						color: $color9;
+						text-decoration: none;
+						font-weight: 500;
+					}
+				}
+			}
+		}
+	}
 }
 .alignmentmap-filter-list {
 	width: 230px;
 	.MuiPaper-elevation1 {
-        @include box-shadow(0px 30px 30px rgba(41, 41, 41, 0.3));
+		@include box-shadow(0px 30px 30px rgba(41, 41, 41, 0.3));
 		@include border-radius(6px);
-        &:before{
-            width: 0.75em;
-            height: 0.75em;
-            content: '';
-            position: absolute;
-            left: 0.6em;
-            top: -0.3em;
-            background: $backgroundColor1;
-            transform: rotate(45deg);
-        }
+		&:before {
+			width: 0.75em;
+			height: 0.75em;
+			content: '';
+			position: absolute;
+			left: 0.6em;
+			top: -0.3em;
+			background: $backgroundColor1;
+			transform: rotate(45deg);
+		}
+	}
+	.okrDashboard {
+		max-height: 300px;
+		overflow-y: auto;
+		@include custom-scrollbar;
 	}
     &.deltaKr{
         @include box-shadow(0 10px 30px rgba(41, 41, 41, 0.3));
@@ -132,14 +136,9 @@
             }
         }
     }
-    .okrDashboard{
-        max-height: 300px;
-        overflow-y: auto;
-        @include custom-scrollbar;
-    }
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
-        font-weight: $fontWeightMed;
+		font-weight: $fontWeightMed;
 	}
     .okr-type-filter{
         label.MuiFormControlLabel-root{
@@ -149,80 +148,127 @@
     }
 	ul {
 		li {
-			padding: 0 1.125em;			
-            .MuiFormControlLabel-root{
-                .MuiTypography-body1{
-                    font-size: $textSize3;
-                }
-            }
-            label{
-                width: 100%;
-                margin-right: 0;
-            }
+			padding: 0 1.125em;
+			.MuiFormControlLabel-root {
+				.MuiTypography-body1 {
+					font-size: $textSize3;
+				}
+			}
+			label{
+				width: 100%;
+				margin-right: 0;
+			}
 		}
 	}
-    .okr-progress-filter{
-        ul{
-            li{
-                @include flex;
-                justify-content: space-between;
-                .color-circle{
-                    width:15px;
-                    height: 15px;
-                    @include border-radius(50px);
-                    background:$color2;
-                    margin-right: 4px;
-                    &.not-started-circle{
-                        background:$color2;
-                    }
-                    &.at-risk-circle{
-                        background:#FA0000;
-                    }
-                    &.in-progress-circle{
-                        background:#FF9C07;
-                    }
-                    &.on-track-circle{
-                        background:#09CC8C;
-                    }
-                }
-            }
-        }
-    }
-    .private-public-filter{
-        ul{
-            li{
-                justify-content: space-between;
-                padding-top: 0.6875em;
-                padding-bottom: 0.6875em;
-                .MuiTypography-body2{
-                    padding: 0;
-                } 
-                .MuiSwitch-root {
-                    width: 24px;
-                    height: 14px;
-                    display: flex;
-                    padding: 0;
-                    margin-right: 4px;
-                    .MuiSwitch-track {
-                        opacity: 1;
-                        background: $color9;
-                    }
-                    .MuiSwitch-switchBase {
-                        padding: 2px;
-                        &.Mui-checked {
-                            transform: translateX(10px);
-                        }
-                        &.Mui-checked + .MuiSwitch-track {
-                            background: $color1;
-                        }
-                        .MuiSwitch-thumb {
-                            width: 10px;
-                            height: 10px;
-                            background: $backgroundColor1;
-                        }
-                    }
-                }
-            }
-        }
-    }
+	.okr-progress-filter {
+		ul {
+			li {
+				@include flex;
+				justify-content: space-between;
+				.color-circle {
+					width: 15px;
+					height: 15px;
+					@include border-radius(50px);
+					background: $color2;
+					margin-right: 4px;
+					&.not-started-circle {
+						background: $color2;
+					}
+					&.at-risk-circle {
+						background: #fa0000;
+					}
+					&.in-progress-circle {
+						background: #ff9c07;
+					}
+					&.on-track-circle {
+						background: #09cc8c;
+					}
+				}
+			}
+		}
+	}
+	.private-public-filter {
+		ul {
+			li {
+				justify-content: space-between;
+				padding-top: 0.6875em;
+				padding-bottom: 0.6875em;
+				.MuiTypography-body2 {
+					padding: 0;
+				}
+				.MuiSwitch-root {
+					width: 24px;
+					height: 14px;
+					display: flex;
+					padding: 0;
+					margin-right: 4px;
+					.MuiSwitch-track {
+						opacity: 1;
+						background: $color9;
+					}
+					.MuiSwitch-switchBase {
+						padding: 2px;
+						&.Mui-checked {
+							transform: translateX(10px);
+						}
+						&.Mui-checked + .MuiSwitch-track {
+							background: $color1;
+						}
+						.MuiSwitch-thumb {
+							width: 10px;
+							height: 10px;
+							background: $backgroundColor1;
+						}
+					}
+				}
+			}
+		}
+	}
+	.okr-sortby-filter {
+		ul {
+			li {
+				display: block;
+			}
+		}
+		.since-days-radio {
+			padding-bottom: 0.75em;
+			padding-left: 1.5625em;
+			margin-top: -0.1875em;
+			.MuiTypography-body2 {
+				padding: 0px 0 0.416em;
+			}
+			ul {
+				display: flex;
+				li {
+					display: inline-block;
+					width: auto;
+					padding: 0 10px 0 0;
+					border: 0px;
+					.MuiFormControlLabel-root {
+						margin: 0;
+					}
+					.MuiIconButton-root {
+						display: none;
+					}
+					.MuiFormControlLabel-label {
+						padding: 0px 0.4375em;
+						border: 1px solid rgba(161, 171, 185, 0.5);
+						@include border-radius(29px);
+						min-width: 40px;
+						min-height: 20px;
+						text-align: center;
+						background: $backgroundColor1;
+						color: $color3;
+						font-size: $textSize2;
+						font-weight: $fontWeightMed;
+						line-height: 18px;
+					}
+					.Mui-checked + .MuiFormControlLabel-label {
+						background: $backgroundColor2;
+						border: 1px solid $color1;
+					}
+				}
+			}
+		}
+	}
 }
