@@ -769,7 +769,7 @@ export class DiagramSelectionHelper {
 			this.dynamicKrInfo.parentNode = parentNode;
 			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
-			this.diagramOkrHelper.firstRowHeight = 90;
+			this.diagramOkrHelper.firstRowHeight = 162;
 			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject,
 				diagramIns);
 			this.dynamicKrInfo.parentHeight = parentNode.height;
