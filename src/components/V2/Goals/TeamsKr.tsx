@@ -59,6 +59,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
 	const [isParentOpen, setIsParentOpen] = useState<boolean>(true);
+	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -272,6 +273,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			});
 		}
 		setSelectedTeamIds(selectedIds);
+		setIsParentCheckboxClicked(isChecked);
 	};
 
 	const childSelected = (item: any, e: any) => {
@@ -287,6 +289,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		}
 		setSelectedTeamIds(selectedIds);
 		setIsParentChecked(completeOrgData[0].children.length === selectedIds.length);
+		//setIsParentCheckboxClicked(completeOrgData[0].children.length === selectedIds.length);
 	};
 
 	const checkNumber = (value: any, oldValue: any) => {
@@ -423,7 +426,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 											>
 												{treeNodesData.map((item: any) => (
 													<Box>
-														<ListItem>
+														<ListItem id={`custom-scroll-id-${item.id}`}>
 															<ListItemIcon>
 																{isParentOpen ? (
 																	<span
@@ -461,7 +464,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																<UserInfo userInfo={item} chartProps={props} />
 															</ListItemText>
 														</ListItem>
-														{isParentChecked && (
+														{isParentCheckboxClicked && (
 															<div className='child'>
 																{' '}
 																<PageFormSection
@@ -476,7 +479,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 														)}
 														{item.children.map((child: any) => (
 															<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
-																<List component='div' disablePadding>
+																<List component='div' id={`custom-scroll-id-${child.id}`} disablePadding>
 																	<ListItem>
 																		<ListItemIcon>
 																			<Checkbox
@@ -493,7 +496,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																		</ListItemText>
 																	</ListItem>
 																</List>
-																{selectedTeamIds.indexOf(child.id) !== -1 && !isParentChecked && (
+																{selectedTeamIds.indexOf(child.id) !== -1 && !isParentCheckboxClicked && (
 																	<div className='child'>
 																		{' '}
 																		<PageFormSection
