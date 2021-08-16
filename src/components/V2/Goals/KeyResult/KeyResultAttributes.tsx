@@ -648,6 +648,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
+				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
 				year: year,
@@ -711,7 +712,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsListEnabled((prev) => !prev);
 				setShowTeamsOkr(true);
 				setTreeNodesData(null);
-				callTreeNodes(event);
+				callTreeNodes(event, contributor.employeeId);
 			}
 		}
 	};
@@ -803,26 +804,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKrDesc((prev) => !prev);
 	};
 
-	const callTreeNodes = (event: any) => {
-		getUserTeams(event);
+	const callTreeNodes = (event: any, scrollerId = '') => {
+		getUserTeams(event, scrollerId);
 	};
 
-	const getUserTeams = async (event: any) => {
-		scrollTo(event);
+	const getUserTeams = async (event: any, scrollerId = '') => {
+		scrollTo('custom-scroll');
+		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
 		if (completeOrgData.length === 0) {
-			let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
 			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
 				setTeamDetails(apiRes?.data?.entity || []);
 				prepareTeamData(apiRes?.data?.entity || []);
-				scrollTo(event);
+				scrollTo('custom-scroll');
 			}
 		} else {
 			prepareTeamData(teamDetails);
 			setTeamsLoading(false);
-			scrollTo(event);
+			scrollTo('custom-scroll');
+		}
+		if(scrollerId !== '') {
+			scrollTo('custom-scroll-id-'+teamId +'_'+scrollerId)
 		}
 	};
 
@@ -1007,7 +1011,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const scrollTo = (e: any) => {
 		setTimeout(function () {
-			let element = document.getElementById('custom-scroll');
+			let element = document.getElementById(e);
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
 			}
