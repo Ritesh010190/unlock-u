@@ -8,7 +8,7 @@ import { DurationCycleDetailProps } from './dataTypes';
 import { ObjectiveList } from './OkrListing/ObjectiveList';
 import { StandaloneKrList } from './OkrListing/StandaloneKrList';
 import { getFullName, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
@@ -178,11 +178,20 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 		setMyGoalList(updatedList);
 	};
-	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
+	const updateProgress = async (
+		goalKeyId: number,
+		assignmentTypeId: number,
+		value: number,
+		year: number,
+		okr?: any
+	) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			if (okr?.expand) {
+				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+			}
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;

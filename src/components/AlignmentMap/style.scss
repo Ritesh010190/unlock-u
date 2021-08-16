@@ -1506,9 +1506,16 @@
 	}
 }
 .alignmentmap-description-popup {
+	transform-origin: top left;
 	&::before,
 	&::after {
 		display: none;
+	}
+	&[x-placement='top-end'] {
+		transform-origin: bottom left;
+	}
+	&[x-placement='top-start'] {
+		transform-origin: bottom left;
 	}
 }
 

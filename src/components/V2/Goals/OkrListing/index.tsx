@@ -676,11 +676,20 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
+	const updateProgress = async (
+		goalKeyId: number,
+		assignmentTypeId: number,
+		value: number,
+		year: number,
+		okr?: any
+	) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			if (okr?.expand) {
+				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+			}
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;
@@ -965,8 +974,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<Fragment>
-						{!currentUser && !showArchiveList && <Dashboard {...props} />}
-						{showArchiveList && myArchiveGoalList.length > 0 ? getListHeader() : getListHeader()}
+						{showArchiveList && myArchiveGoalList.length > 0
+							? getListHeader()
+							: props.listOkrSuccess === 'success'
+							? getListHeader()
+							: ''}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
 								{(provided: any) => (
@@ -1839,7 +1851,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+				// style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
@@ -1867,7 +1879,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							<MenuItem
 								value={0}
 								onClick={() => {
-									// setIsExpandAll(false);
 									showHideArchiveList(0);
 								}}
 							>
@@ -1876,7 +1887,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							<MenuItem
 								value={1}
 								onClick={() => {
-									// setIsExpandAll(false);
 									showHideArchiveList(1);
 									scrollTo();
 								}}
@@ -1884,9 +1894,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								{t('archive')}
 							</MenuItem>
 						</Select>
-						{/* <Typography variant='h3' className='home-title'>
-					{showArchiveList ? t('archive') : t('myGoals')}
-					</Typography> */}
 						<OkrListingTabs
 							handleTabChange={handleTabChange}
 							isTeamTabVisible={isTeamTabVisible}
@@ -1922,7 +1929,14 @@ export const OkrListing: React.FC<any> = (props) => {
 				</Fragment>
 			</Box>
 			{/* )} */}
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				!currentUser &&
+				!showArchiveList &&
+				tabValue === 0 && <Dashboard {...props} />}
+
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
@@ -1995,6 +2009,19 @@ export const OkrListing: React.FC<any> = (props) => {
 								setSaveActionType={setSaveActionType}
 								tabValue={tabValue}
 								isListOkrResult={listOkrResult}
+								goalDetail={goalDetail}
+								showAddGoalForm={showAddGoalForm}
+								setGoalDetail={setGoalDetail}
+								setIsGoalCreated={setIsGoalCreated}
+								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+								setFormSubmit={setFormSubmit}
+								formSubmit={formSubmit}
+								isGoalCreated={isGoalCreated}
+								keyDetailObject={keyDetailObject}
+								goalDetailObject={goalDetailObject}
+								isTabChanged={isTabChanged}
+								setIsTabChanged={setIsTabChanged}
+								addObjectiveCallback={addObjectiveCallback}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
