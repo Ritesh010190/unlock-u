@@ -104,10 +104,24 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setAttentionCount(0);
 	};
 
+	const scrollListHeader = (e: any) => {
+		let listobjelement = document.getElementById('direct-report-list-header');
+		let listtopPos = listobjelement?.offsetTop;
+		listtopPos = listtopPos ? listtopPos - 200 : 0;
+		if (window.pageYOffset > listtopPos) {
+			listobjelement?.classList.add('okr-listing-top-wrap');
+		} else {
+			listobjelement?.classList.remove('okr-listing-top-wrap');
+		}
+	};
+	React.useEffect(() => {
+		window.addEventListener('scroll', scrollListHeader);
+	});
+
 	return (
 		<Fragment>
 			{/* Filters */}
-			<Box className='okr-tabpanel-actions'>
+			<Box className='okr-tabpanel-actions' id='direct-report-list-header'>
 				{filters && filters.length > 0 && (
 					<>
 						<Box className='teams-filter'>
