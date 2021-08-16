@@ -73,6 +73,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
 	const [apiLoading, setApiLoading] = useState<boolean>(false);
 	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
+	const [isProgressUpdate, setIsProgressUpdate] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
@@ -131,7 +132,8 @@ export const OkrCard: React.FC<any> = (props) => {
 					return true;
 				});
 				setTeamsOKRDetails({
-					...teamsOKRDetails,
+					...originalGoalList,
+					// ...teamsOKRDetails,
 					myGoalOkrResponses: filteredArray,
 				});
 			} else {
@@ -214,7 +216,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					props.showLoader(false);
-					if (!teamDetails) {
+					if (!teamDetails || isProgressUpdate) {
 						updateTeamData();
 					}
 					const { data } = response;
@@ -229,8 +231,8 @@ export const OkrCard: React.FC<any> = (props) => {
 						item.okrProgress = okrProgress;
 						return item;
 					});
-					setOriginalGoalList(originalTeamGoalList);
 					setTeamsOKR(teamDetails);
+					setOriginalGoalList(originalTeamGoalList);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(data?.entity);
 					} else {
@@ -293,7 +295,22 @@ export const OkrCard: React.FC<any> = (props) => {
 					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
-					setTeamDetails(entityList);
+					if (isProgressUpdate) {
+						debugger;
+                        const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+                        if (entityList && entityList.length) {
+                            const copy = [...entityList];
+                            // const index = entityList.indexOf(teamData);
+                            const index = copy.findIndex((item: any) => item.teamId === teamData.teamId);
+                            const selected = entityList[index];
+                            copy.splice(index, 1);
+                            copy.unshift(selected);
+                            setTeamDetails(copy);
+                        }
+                        setIsProgressUpdate(false);
+                    } else {
+                        setTeamDetails(entityList);
+                    }
 				} else {
 					setTeamDetails([]);
 				}
@@ -607,6 +624,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						setIsTabChanged={props.setIsTabChanged}
 						addObjectiveCallback={props.addObjectiveCallback}
 						openTeamDetails={openTeamDetails}
+						setIsProgressUpdate={setIsProgressUpdate}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>
