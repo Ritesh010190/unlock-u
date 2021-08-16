@@ -610,13 +610,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
-												{!props.teamsOkr &&
-													<DeltaKrPopper
-														{...props}
-														kr={kr}
-														userDetail={userDetail}
-													/>
-												}
+												{/* {!props.teamsOkr && <DeltaKrPopper {...props} kr={kr} userDetail={userDetail} />} */}
 												<OkrProgressBar
 													parentOkr={okr}
 													okr={kr}
