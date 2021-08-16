@@ -12,6 +12,7 @@ import {
 	addOrganisationFilter,
 	addTeamOkrFilter,
 	setAlignmentMapAction,
+	addDirectReportSortBy,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -92,6 +93,7 @@ const mapStateToProps = (state) => {
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
 		organisationFilterData: state.alignReducer.organisationFilterData,
 		teamOkrFilterData: state.alignReducer.teamOkrFilterData,
+		directReportSortBy: state.alignReducer.directReportSortBy,
 
 		peopleAlignmentMap: false,
 
@@ -162,6 +164,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			setAlignmentMapAction,
 			updateProgress,
+			addDirectReportSortBy,
 		},
 		dispatch
 	);

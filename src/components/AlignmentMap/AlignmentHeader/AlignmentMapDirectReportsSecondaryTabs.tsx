@@ -7,8 +7,12 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter, directReportResult } = props;
+	const { setTabFilter, tabFilter, directReportResult, setTabButtonFilter } = props;
 	const [getCount, setGetCount] = useState<any>(0);
+
+	useEffect(() => {
+		setTabButtonFilter('directReport');
+	}, []);
 
 	useEffect(() => {
 		const filterData = directReportResult.filter((item: any) => item.progress === 1 || item.progress === 2);
