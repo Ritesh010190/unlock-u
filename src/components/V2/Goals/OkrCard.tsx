@@ -296,21 +296,20 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					if (isProgressUpdate) {
-						debugger;
-                        const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
-                        if (entityList && entityList.length) {
-                            const copy = [...entityList];
-                            // const index = entityList.indexOf(teamData);
-                            const index = copy.findIndex((item: any) => item.teamId === teamData.teamId);
-                            const selected = entityList[index];
-                            copy.splice(index, 1);
-                            copy.unshift(selected);
-                            setTeamDetails(copy);
-                        }
-                        setIsProgressUpdate(false);
-                    } else {
-                        setTeamDetails(entityList);
-                    }
+						const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+						if (entityList && entityList.length) {
+							const copy = [...entityList];
+							// const index = entityList.indexOf(teamData);
+							const index = copy.findIndex((item: any) => item.teamId === teamData.teamId);
+							const selected = entityList[index];
+							copy.splice(index, 1);
+							copy.unshift(selected);
+							setTeamDetails(copy);
+						}
+						setIsProgressUpdate(false);
+					} else {
+						setTeamDetails(entityList);
+					}
 				} else {
 					setTeamDetails([]);
 				}
