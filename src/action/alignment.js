@@ -200,6 +200,11 @@ export const fetchDirectsReportsMap = (data) => {
 	};
 };
 
+export const addDirectReportSortBy = (sortBy) => ({
+	type: actionTypes.ADD_DIRECTREPORT_SORTBY,
+	sortBy,
+});
+
 export const setAlignmentMapAction = (actionData) => ({
 	type: actionTypes.ALIGNMENT_MAP_ACTION,
 	actionType: actionData.actionType,
