@@ -135,10 +135,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const filterKeyList = (id: any) => {
-		setNewKeyList((prevList: any) => {
-			const list = [...prevList];
-			return list.filter((ele: any) => ele.id !== id);
-		});
+		let newList = newKeyList.filter((ele: any) => ele.id !== id);
+		if (newList.length === 0) {
+			setIsAddClicked(false);
+		}
+		setNewKeyList(newList);
 	};
 
 	const handleCloseKrModal = (event: any, type: Number) => {
