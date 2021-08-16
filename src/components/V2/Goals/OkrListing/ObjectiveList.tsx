@@ -28,6 +28,7 @@ import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -609,6 +610,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
+												{!props.teamsOkr &&
+													<DeltaKrPopper
+														{...props}
+														kr={kr}
+														userDetail={userDetail}
+													/>
+												}
 												<OkrProgressBar
 													parentOkr={okr}
 													okr={kr}
