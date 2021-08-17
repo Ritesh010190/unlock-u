@@ -140,23 +140,20 @@
 		padding-bottom: 0em;
 		font-weight: $fontWeightMed;
 	}
-    .okr-type-filter{
-        label.MuiFormControlLabel-root{
-            width: 100%;
-            margin-right: 0;
-        }
-    }
 	ul {
 		li {
-			padding: 0 1.125em;
+			padding: 0;
 			.MuiFormControlLabel-root {
 				.MuiTypography-body1 {
 					font-size: $textSize3;
 				}
 			}
-			label{
+			label {
 				width: 100%;
-				margin-right: 0;
+				margin: 0;
+				padding: 0 1.125em 0 0.5em;
+				position: relative;
+				z-index: 9;
 			}
 		}
 	}
@@ -171,6 +168,8 @@
 					@include border-radius(50px);
 					background: $color2;
 					margin-right: 4px;
+					position: absolute;
+					right: 1.125em;
 					&.not-started-circle {
 						background: $color2;
 					}
@@ -191,8 +190,9 @@
 		ul {
 			li {
 				justify-content: space-between;
-				padding-top: 0.6875em;
-				padding-bottom: 0.6875em;
+				//padding-top: 0.6875em;
+				//padding-bottom: 0.6875em;
+				padding: 0.6875em 1.125em !important;
 				.MuiTypography-body2 {
 					padding: 0;
 				}
@@ -232,7 +232,7 @@
 		}
 		.since-days-radio {
 			padding-bottom: 0.75em;
-			padding-left: 1.5625em;
+			padding-left: 2.93em;
 			margin-top: -0.1875em;
 			.MuiTypography-body2 {
 				padding: 0px 0 0.416em;
@@ -246,6 +246,7 @@
 					border: 0px;
 					.MuiFormControlLabel-root {
 						margin: 0;
+						padding: 0;
 					}
 					.MuiIconButton-root {
 						display: none;
