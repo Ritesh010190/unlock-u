@@ -890,22 +890,22 @@
 		margin-top: 0.375em;
 	}
 	.cardHeader {
-		padding: 0;
+		//padding: 0;
 		.cardHeader-col1 {
-			padding-right: 1em;
+			//padding-right: 1em;
 			.cardFlag {
-				margin-right: 0.875em;
+				//margin-right: 0.875em;
 			}
 		}
 		.cardHeader-col2 {
 			@include flex;
 		}
 		.kebab-icon {
-			margin-top: -0.25em;
+			//margin-top: -0.25em;
 		}
 	}
 	.objective-section {
-		padding: 0.5em 0px 0 0.5em;
+		//padding: 0.5em 0px 0 0.5em;
 		min-height: 88px;
 	}
 	.card-toggle {
@@ -975,6 +975,12 @@
 		//min-height: 25px;
 		position: relative;
 		align-items: center;
+		&.pending-header {
+			margin-top: 2px;
+			.cardHeader-col2 {
+				margin-top: -1px;
+			}
+		}
 		.cardHeader-col1 {
 			padding-right: 0.625em;
 			.cardFlag {
