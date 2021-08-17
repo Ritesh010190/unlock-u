@@ -289,9 +289,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 		}
 		setSelectedTeamIds(selectedIds);
 		setIsParentChecked(completeOrgData[0].children.length === selectedIds.length);
-		
-		if(isChecked === false) {
-			setIsParentCheckboxClicked(completeOrgData[0].children.length > selectedIds.length ? false : isParentCheckboxClicked);
+
+		if (isChecked === false) {
+			setIsParentCheckboxClicked(
+				completeOrgData[0].children.length > selectedIds.length ? false : isParentCheckboxClicked
+			);
 		}
 	};
 

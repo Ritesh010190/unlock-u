@@ -173,7 +173,7 @@ export default function CreateChild(props) {
 		if (type === 1) {
 			setIsUpdate(true);
 			setOrgData({ ...orgData, leaderId: modalProps.data[0].employeeId });
-			setLeaderId( modalProps.data[0].employeeId ? parseInt( modalProps.data[0].employeeId) : 0);
+			setLeaderId(modalProps.data[0].employeeId ? parseInt(modalProps.data[0].employeeId) : 0);
 		} else {
 			setIsUpdate(true);
 			setOrgData({ ...orgData, leaderId: leaderId });
@@ -282,13 +282,13 @@ export default function CreateChild(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			if(leaderId !== parseInt(selected[0].employeeId)){
+			if (leaderId !== parseInt(selected[0].employeeId)) {
 				setModalProps({
 					open: true,
 					message: t('changeOrgLeader', {
-						teamName: orgData.childOrganisationName
+						teamName: orgData.childOrganisationName,
 					}),
-					data: selected
+					data: selected,
 				});
 			}
 		} else {

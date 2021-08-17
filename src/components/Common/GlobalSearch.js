@@ -14,7 +14,17 @@ import { AnimatedIcon } from './AnimatedIcon';
 import _ from 'lodash';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass, fetchCycleUsers, updateValue, setUpdateValue } = props;
+	const {
+		module,
+		defaultValue,
+		getUserById,
+		defaultFocus,
+		placeHolderText,
+		customClass,
+		fetchCycleUsers,
+		updateValue,
+		setUpdateValue,
+	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();

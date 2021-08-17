@@ -131,7 +131,7 @@ export default function CreateOrganization(props) {
 		if (type === 1) {
 			setIsUpdate(true);
 			setOrgData({ ...orgData, organisationLeader: modalProps.data[0].employeeId });
-			setLeaderId(modalProps.data[0].employeeId)
+			setLeaderId(modalProps.data[0].employeeId);
 		} else {
 			setIsUpdate(true);
 			setOrgData({ ...orgData, organisationLeader: leaderId });
@@ -341,13 +341,13 @@ export default function CreateOrganization(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			if(leaderId !== selected[0].employeeId){
+			if (leaderId !== selected[0].employeeId) {
 				setModalProps({
 					open: true,
 					message: t('changeOrgLeader', {
-						teamName: orgData.organisationName
+						teamName: orgData.organisationName,
 					}),
-					data: selected
+					data: selected,
 				});
 			}
 		} else {
