@@ -93,7 +93,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				teamsOKR={teamsOKR}
 			/>
 
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && showAddGoal && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
