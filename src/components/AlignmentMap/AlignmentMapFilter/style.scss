@@ -75,6 +75,67 @@
 		overflow-y: auto;
 		@include custom-scrollbar;
 	}
+    &.deltaKr{
+        @include box-shadow(0 10px 30px rgba(41, 41, 41, 0.3));
+        width: 19.8125em;
+        // .MuiPaper-elevation1{
+        // }
+        .recentContrib{
+            line-height: 1.37500em;
+            font-size:$textSize1;
+            padding: 1.25em 5em 0 1.25em;
+        }
+        .MuiPaper-elevation1 {
+            &:before{
+                left: auto;
+                right: 0.6em;
+            }
+        }
+        li{
+            padding:0 16px 0 20px;
+            border-bottom: 0;
+        }
+        .usersList{
+            @include flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 11px;
+            padding-top: 11px;
+            width: 100%;
+            .userDetails{
+                @include flex;
+                .userImage{
+                    max-height: 30px;
+                    max-width: 30px;
+                }
+                .employeeDetail{
+                    margin-left: 9px;
+                    .detail{
+                        line-height: 1;
+                        font-weight: 500;
+                    }
+                    .name{
+                        font-size: 14px;
+                        color: $color3;
+                        padding-bottom: 3px;
+                    }
+                    .designaton{
+                        color: $color9;
+                        font-size: 10px;
+                    }
+                }
+            }
+            .scoreCount{
+                font-size: $textSize2;
+                color: $color1;
+                svg {
+                    path{
+                        // fill: #FA0000;
+                    }
+                }
+            }
+        }
+    }
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
 		font-weight: $fontWeightMed;
