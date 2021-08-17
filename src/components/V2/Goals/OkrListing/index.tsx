@@ -1936,7 +1936,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard {...props} />}
 
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && (
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
