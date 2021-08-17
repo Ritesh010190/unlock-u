@@ -780,10 +780,11 @@ export class DiagramSelectionHelper {
 			this.dynamicKrInfo.parentNode = parentNode;
 			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
-			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject, diagramIns);
 			this.dynamicKrInfo.parentHeight = parentNode.height;
+			this.diagramOkrHelper.firstRowHeight += 69;
+			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject, diagramIns);
 			this.dynamicKrInfo.parentOffsetY = parentNode.offsetY;
-			krFullHeight += 20;
+			krFullHeight += 89;
 			parentNode.height += krFullHeight;
 			this.diagramIns.dataBind();
 			this.diagramLayoutHelper.DoCustomOkrLayout(diagramIns, diagramOkrHelper, true);
@@ -803,6 +804,7 @@ export class DiagramSelectionHelper {
 			if (isLayout) {
 				this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);
 			}
+			this.diagramOkrHelper.firstRowHeight = this.dynamicKrInfo.firstRowHeight;
 			this.dynamicKrInfo.parentNode = null;
 		}
 	}
