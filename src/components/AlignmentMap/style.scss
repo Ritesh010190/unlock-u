@@ -50,6 +50,17 @@
 					font-weight: 500 !important;
 				}
 			}
+			#okrlabel_Parent_OKRs_groupElement {
+				g[id*='okrlabel_Parent_OKRs_'],
+				g[id*='okrlabel_Contributor_OKRs_'] {
+					transform: translateX(5px);
+				}
+			}
+			#okrlabel_Contributor_OKRs_groupElement {
+				g[id*='okrlabel_Contributor_OKRs_'] {
+					transform: translateX(6px);
+				}
+			}
 		}
 	}
 	.ultraCompact-tab {
@@ -66,10 +77,7 @@
 			}
 		}
 	}
-	.alignment-direct-reports-tab,
-	.people-compact-tab,
-	.people-relexed-tab,
-	.people-ultracompact-tab {
+	.alignment-direct-reports-tab {
 		.diagram-control-pane {
 			.control-panel {
 				.e-toolbar-item {
