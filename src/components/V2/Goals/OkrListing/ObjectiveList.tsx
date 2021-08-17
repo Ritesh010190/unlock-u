@@ -28,6 +28,7 @@ import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -134,10 +135,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const filterKeyList = (id: any) => {
-		setNewKeyList((prevList: any) => {
-			const list = [...prevList];
-			return list.filter((ele: any) => ele.id !== id);
-		});
+		let newList = newKeyList.filter((ele: any) => ele.id !== id);
+		if (newList.length === 0) {
+			setIsAddClicked(false);
+		}
+		setNewKeyList(newList);
 	};
 
 	const handleCloseKrModal = (event: any, type: Number) => {
@@ -609,6 +611,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
+												{/* {!props.teamsOkr && <DeltaKrPopper {...props} kr={kr} userDetail={userDetail} />} */}
 												<OkrProgressBar
 													parentOkr={okr}
 													okr={kr}
