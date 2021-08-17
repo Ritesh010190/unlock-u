@@ -160,7 +160,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				setKRContributorDetail({
 					...contributorDefaultData,
 					...myObj,
-					assignmentTypeId: Enums.ONE,
+					//assignmentTypeId: Enums.ONE,
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 				});

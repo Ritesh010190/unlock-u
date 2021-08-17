@@ -1292,9 +1292,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
-								{selectedMetricDetail?.selectedMetric &&
-								(selectedMetricDetail?.selectedMetric?.metricId === 5 ||
-									selectedMetricDetail?.selectedMetric?.metricId === 4) ? (
+								{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
 									<Box className='msg'>{t('trackingProgress')}</Box>
 								) : (
 									<></>
