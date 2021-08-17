@@ -46,20 +46,19 @@ axios.interceptors.response.use(null, (error) => {
 	showErrorDialog(error.response);
 	return Promise.reject(error);
 });
-const refreshToken=()=>{
- msalInstance
-	.acquireTokenSilent({
-		...loginRequest,
-		account: msalAccounts,
-	})
-	.then((response) => {
-		setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-	})
-	.catch((error) => {
-		console.log(error);
-		logoutUser();
-	});
-
+const refreshToken = () => {
+	msalInstance
+		.acquireTokenSilent({
+			...loginRequest,
+			account: msalAccounts,
+		})
+		.then((response) => {
+			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+		})
+		.catch((error) => {
+			console.log(error);
+			logoutUser();
+		});
 };
 const logoutUser = () => {
 	if (msalAccounts) {
@@ -91,7 +90,6 @@ const showErrorDialog = (error) => {
 	if (error && error.status === 401 && loginRequired) {
 		//clearAllStorage();
 		refreshToken();
-
 	} else if (error && error.status === 403 && loginRequired) {
 		window.location = '/forbidden';
 	}
