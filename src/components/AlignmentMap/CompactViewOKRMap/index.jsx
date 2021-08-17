@@ -43,6 +43,7 @@ let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
 let diagramRendered = false;
+let previouseActiveNode = null;
 export default class CompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -218,7 +219,23 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
+		console.log('diagram clicked.............');
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
+		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
+		if (previouseActiveNode && previouseActiveNode.activeNode) {
+			previouseActiveNode.activeNode = false;
+			this.refreshNodeData(previouseActiveNode);
+		}
+
+		if (node) {
+			console.log('NODE', node.data);
+			node.data.activeNode = true;
+			previouseActiveNode = node.data;
+			setTimeout(() => {
+				this.refreshNodeData(node.data);
+			}, 0);
+		}
 	}
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);

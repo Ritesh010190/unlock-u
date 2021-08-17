@@ -171,6 +171,7 @@ export class DiagramSelectionHelper {
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
 				this.OnDistInfoNodeClick(actualObject);
 			} else {
+				console.log('type------', DiagramHelperUtil.MapType, MapTypes.CompactViewOkr, MapTypes.Relax)
 				if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
 					this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
 				} else if (DiagramHelperUtil.MapType === MapTypes.Relax) {
