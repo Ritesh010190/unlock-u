@@ -43,12 +43,16 @@ export default class PeopleMap extends SampleBase {
 			case 'Zoom In':
 				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomin);
-				this.updateOverview();
+				if (this.updateOverview) {
+					this.updateOverview();
+				}
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
-				this.updateOverview();
+				if (this.updateOverview) {
+					this.updateOverview();
+				}
 				break;
 			case 'Reset':
 				diagramInstance.reset();
