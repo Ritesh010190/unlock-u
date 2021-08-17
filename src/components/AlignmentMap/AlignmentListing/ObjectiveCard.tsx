@@ -383,7 +383,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					props.tabFilter === 'compact' && okr?.activeNode !== true
 						? 'compact-view no-active'
 						: props.tabFilter === 'compact' && okr?.activeNode === true
-						? 'relaxed-card-active'
+						? 'relaxed-card relaxed-card-active'
 						: 'relaxed-card'
 				}`}
 			>
