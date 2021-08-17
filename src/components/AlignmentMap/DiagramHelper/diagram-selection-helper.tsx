@@ -776,7 +776,7 @@ export class DiagramSelectionHelper {
 	ShowDynamicKrResults(actualObject: any, diagramIns: any, diagramOkrHelper: any) {
 		let parentNode = this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
 		if (parentNode !== this.dynamicKrInfo.parentNode) {
-			// this.ClearDynamicKrResults(false);
+			this.ClearDynamicKrResults(false);
 			this.dynamicKrInfo.parentNode = parentNode;
 			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
