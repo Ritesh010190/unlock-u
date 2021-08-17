@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { createRef, Fragment, useEffect } from 'react';
 import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
@@ -92,6 +92,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			}
 		}
 	};
+	const inputRef: any = createRef();
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			inputRef.current.focus();
+		}, 100);
+		return () => {
+			clearTimeout(timeout);
+		};
+	}, [inputRef]);
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -110,7 +119,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								rows={2}
 								placeholder={listOkrResult?.isFirstTimeUser ? t('AddFirstObjective') : t('AddAnobjective')}
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
-								autoFocus={true}
+								inputRef={inputRef}
 							/>
 						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
