@@ -384,6 +384,17 @@
 					}
 				}
 			}
+			.okr-keys-listing{
+				.obj-progress{
+					.MuiSlider-root{
+						height: 6px;
+						.MuiSlider-rail,
+						.MuiSlider-track{
+							height: 6px;
+						}
+					}
+				}
+			}
 		}
 		&.no-okr-listing {
 			opacity: 0.3;
@@ -789,6 +800,17 @@
 				color: $color9;
 			}
 		}
+	}
+	.create-kr{
+		.obj-progress{
+			.MuiSlider-root{
+				height: 6px;
+				.MuiSlider-rail,
+				.MuiSlider-track{
+					height: 6px;
+				}
+			}
+		} 
 	}
 }
 .date-settings {
