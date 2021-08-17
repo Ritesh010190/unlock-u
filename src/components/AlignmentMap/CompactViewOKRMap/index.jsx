@@ -219,6 +219,18 @@ export default class CompactViewOKRMap extends SampleBase {
 	}
 	handleDiagramAreaMouseClick(e) {
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
+		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
+		if (node) {
+			alignmentData.forEach((item) => {
+				this.refreshNodeData(item);
+			});
+			console.log('NODE', node.data);
+			node.data.activeNode = true;
+			setTimeout(() => {
+				this.refreshNodeData(node.data);
+			}, 0);
+		}
 	}
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
