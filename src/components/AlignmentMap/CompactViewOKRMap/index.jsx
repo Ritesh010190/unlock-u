@@ -219,22 +219,34 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	handleDiagramAreaMouseClick(e) {
-		console.log('diagram clicked.............', previouseActiveNode)
+		console.log('diagram clicked.............', previouseActiveNode);
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+
 		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
 		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
-		if (previouseActiveNode && previouseActiveNode.activeNode) {
+
+		if (
+			(previouseActiveNode && previouseActiveNode.activeNode) ||
+			(previouseActiveNode &&
+				previouseActiveNode.activeNode &&
+				node &&
+				previouseActiveNode.objectiveId !== node.data.objectiveId)
+		) {
+			console.log('prev', previouseActiveNode);
 			previouseActiveNode.activeNode = false;
 			this.refreshNodeData(previouseActiveNode);
 		}
 
 		if (node) {
-			console.log('NODE', node.data);
-			node.data.activeNode = true;
-			previouseActiveNode = node.data;
-			setTimeout(() => {
-				this.refreshNodeData(node.data);
-			}, 0);
+			let pendingNode =
+				node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+			if (pendingNode) {
+				node.data.activeNode = true;
+				previouseActiveNode = { ...node.data };
+				setTimeout(() => {
+					this.refreshNodeData(node.data);
+				}, 0);
+			}
 		}
 	}
 	handleDiagramAreaMouseMove(e) {

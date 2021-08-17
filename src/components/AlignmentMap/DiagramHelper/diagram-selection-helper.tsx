@@ -46,8 +46,10 @@ export class DiagramSelectionHelper {
 		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
+			console.log('if');
 			this.OnNodeClick(node, e);
 		} else {
+			console.log('elese');
 			this.ClearDynamicKrResults();
 		}
 	}
@@ -171,8 +173,11 @@ export class DiagramSelectionHelper {
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
 				this.OnDistInfoNodeClick(actualObject);
 			} else {
-				console.log('type------', DiagramHelperUtil.MapType, MapTypes.CompactViewOkr, MapTypes.Relax)
-				if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
+				// check if clicked okr has any pending node then enable click
+				let pendingNode =
+					actualObject.data.okrViewKeyResults &&
+					actualObject.data.okrViewKeyResults.find((item: any) => item.krStatusId === 1);
+				if (pendingNode && DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
 					this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
 				} else if (DiagramHelperUtil.MapType === MapTypes.Relax) {
 					let krItemNode = this.GetKrResultItem(actualObject);
@@ -771,8 +776,7 @@ export class DiagramSelectionHelper {
 			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
 			this.diagramOkrHelper.firstRowHeight = 162;
-			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject,
-				diagramIns);
+			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject, diagramIns);
 			this.dynamicKrInfo.parentHeight = parentNode.height;
 			this.dynamicKrInfo.parentOffsetY = parentNode.offsetY;
 			parentNode.height += krFullHeight;
