@@ -86,6 +86,15 @@ export default function CreateChild(props) {
 	const [allUserList, setAllUserList] = useState([]);
 	const [updateData, setUpdateData] = useState(defaultValue);
 	const [isUpdate, setIsUpdate] = useState(false);
+
+	const [leaderId, setLeaderId] = useState(0);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		data: null,
+		message: '',
+	});
+	const [updateValue, setUpdateValue] = useState(false);
+
 	useEffect(() => {
 		fetchUsers();
 	}, []);
@@ -117,6 +126,7 @@ export default function CreateChild(props) {
 							employeeList: updatedList,
 							headParentId: resp.headParentId,
 						});
+						setLeaderId(resp.organisationLeader);
 						const userIds = [...updatedList].map((ids) => ids.value);
 						setAllUserList([...userIds]);
 					}
@@ -156,6 +166,23 @@ export default function CreateChild(props) {
 				}
 			})
 			.catch((err) => {});
+	};
+
+	const handleCloseModal1 = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			setIsUpdate(true);
+			setOrgData({ ...orgData, leaderId: modalProps.data[0].employeeId });
+			setLeaderId( modalProps.data[0].employeeId ? parseInt( modalProps.data[0].employeeId) : 0);
+		} else {
+			setIsUpdate(true);
+			setOrgData({ ...orgData, leaderId: leaderId });
+			setUpdateValue(true);
+		}
+		setModalProps({
+			...modalProps,
+			open: false,
+		});
 	};
 
 	const submitRequest = async (e, type) => {
@@ -255,11 +282,15 @@ export default function CreateChild(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setIsUpdate(true);
-			setOrgData({
-				...orgData,
-				leaderId: selected[0].employeeId ? parseInt(selected[0].employeeId) : 0,
-			});
+			if(leaderId !== parseInt(selected[0].employeeId)){
+				setModalProps({
+					open: true,
+					message: t('changeOrgLeader', {
+						teamName: orgData.childOrganisationName
+					}),
+					data: selected
+				});
+			}
 		} else {
 			setIsUpdate(true);
 			setOrgData({
@@ -375,6 +406,8 @@ export default function CreateChild(props) {
 											{...props}
 											module='organization'
 											defaultValue={createType === 'editChild' ? orgData.leaderId : ''}
+											updateValue={updateValue}
+											setUpdateValue={setUpdateValue}
 										/>
 									</FormControl>
 									<div className='users-fields'>
@@ -428,6 +461,14 @@ export default function CreateChild(props) {
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
+				/>
+			)}
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal1}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>

@@ -14,7 +14,7 @@ import { AnimatedIcon } from './AnimatedIcon';
 import _ from 'lodash';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass, fetchCycleUsers } = props;
+	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass, fetchCycleUsers, updateValue, setUpdateValue } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -32,7 +32,7 @@ const GlobalSearch = (props) => {
 	});
 
 	useEffect(() => {
-		if (defaultValue && !defaultId) {
+		if (defaultValue && (!defaultId || updateValue === true)) {
 			getUserById(`empId=${defaultValue}`).then((resp) => {
 				if (resp && resp.status === 200) {
 					const { data } = resp;
@@ -47,6 +47,7 @@ const GlobalSearch = (props) => {
 					});
 				}
 			});
+			setUpdateValue && setUpdateValue(false);
 		}
 	}, [defaultValue]);
 
