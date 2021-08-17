@@ -18,10 +18,12 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleCard from '../AlignmentListing/PeopleCard';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
+let ref_overview;
 
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
@@ -30,8 +32,10 @@ export default class PeopleMap extends SampleBase {
 		this.state = {
 			hSpace: 200,
 			vSpace: 30,
+			overviewProps: { diagramId: 'diagram' },
 		};
 		DiagramHelperUtil.MapType = MapTypes.Relax;
+		ref_overview = React.createRef();
 	}
 
 	onItemClick(args) {
@@ -39,14 +43,19 @@ export default class PeopleMap extends SampleBase {
 			case 'Zoom In':
 				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomin);
+				this.updateOverview();
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
+				this.updateOverview();
 				break;
 			case 'Reset':
 				diagramInstance.reset();
 				diagramInstance.fitToPage();
+				break;
+			case 'Map':
+				ToggleButton();
 				break;
 			default:
 				break;
@@ -88,7 +97,9 @@ export default class PeopleMap extends SampleBase {
 			});
 		}
 	}
-
+	updateOverview() {
+		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview();
+	}
 	render() {
 		const { peopleResult } = this.props;
 		let peopleData = [];
@@ -135,6 +146,10 @@ export default class PeopleMap extends SampleBase {
 										// tooltipText: 'ZoomOut',
 										text: 'Zoom Out',
 										//prefixIcon: 'e-diagram-icons e-diagram-zoomout',
+									},
+									{
+										type: 'Button',
+										text: 'Map',
 									},
 									{
 										type: 'Button',
@@ -200,9 +215,15 @@ export default class PeopleMap extends SampleBase {
 							//     //fits the diagram content within the viewport
 							//     diagramInstance.fitToPage();
 							//   }}
+							scrollChange={() => {
+								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
+									this.updateOverview();
+								}
+							}}
 						>
 							<Inject services={[DataBinding, LayoutAnimation, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
+						<DiagramOverview ref={ref_overview} {...this.state.overviewProps}></DiagramOverview>
 					</Box>
 				</Box>
 			</Box>
@@ -431,4 +452,21 @@ function connectorDefaults(connector, diagram) {
 		// connector.sourcePoint = { x: -400, y: -500 };
 	}
 	return connector;
+}
+function ToggleButton() {
+	let element = document.querySelectorAll("[aria-label^='Map']");
+	let x = document.getElementById('overview-panel');
+	if (x.style.visibility === 'hidden') {
+		x.style.visibility = 'visible';
+		x.style.opacity = 1;
+		element.forEach(function (tile) {
+			tile.classList.add('active');
+		});
+	} else {
+		x.style.visibility = 'hidden';
+		x.style.opacity = 0;
+		element.forEach(function (tile) {
+			tile.classList.remove('active');
+		});
+	}
 }
