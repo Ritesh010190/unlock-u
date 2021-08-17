@@ -165,18 +165,25 @@ export class DiagramSelectionHelper {
 	OnNodeClick(actualObject: any, e: any) {
 		if (actualObject) {
 			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
+				this.ClearDynamicKrResults();
 				this.OnOkrIconClick(actualObject, 'contributor');
 			} else if (actualObject.id.indexOf('_sourceIcon') >= 0) {
+				this.ClearDynamicKrResults();
 				this.OnOkrIconClick(actualObject, 'source');
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
+				this.ClearDynamicKrResults();
 				this.OnDistInfoNodeClick(actualObject);
 			} else {
 				// check if clicked okr has any pending node then enable click
 				let pendingNode =
 					actualObject.data.okrViewKeyResults &&
 					actualObject.data.okrViewKeyResults.find((item: any) => item.krStatusId === 1);
-				if (pendingNode && DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
-					this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
+				if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
+					if (pendingNode) {
+						this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
+					} else {
+						this.ClearDynamicKrResults();
+					}
 				} else if (DiagramHelperUtil.MapType === MapTypes.Relax) {
 					let krItemNode = this.GetKrResultItem(actualObject);
 
@@ -769,16 +776,15 @@ export class DiagramSelectionHelper {
 	ShowDynamicKrResults(actualObject: any, diagramIns: any, diagramOkrHelper: any) {
 		let parentNode = this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
 		if (parentNode !== this.dynamicKrInfo.parentNode) {
-			this.ClearDynamicKrResults(false);
+			// this.ClearDynamicKrResults(false);
 			this.dynamicKrInfo.parentNode = parentNode;
 			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
-			this.diagramOkrHelper.firstRowHeight = 162;
 			let krFullHeight = this.diagramOkrHelper.UpdateKrResultNodeOffsets(actualObject, diagramIns);
 			this.dynamicKrInfo.parentHeight = parentNode.height;
 			this.dynamicKrInfo.parentOffsetY = parentNode.offsetY;
+			krFullHeight += 20;
 			parentNode.height += krFullHeight;
-			parentNode.offsetY += krFullHeight / 2;
 			this.diagramIns.dataBind();
 			this.diagramLayoutHelper.DoCustomOkrLayout(diagramIns, diagramOkrHelper, true);
 		}

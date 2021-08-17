@@ -124,6 +124,11 @@ export class DiagramOkrHelper {
 			}
 			height += this.margin.bottom;
 		}
+		if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
+			if (node.data && node.data.objectiveType === 2) {
+				height -= 65;
+			}
+		}
 		return height;
 	}
 	CreateOkrNodes(diagramInstance: any) {
