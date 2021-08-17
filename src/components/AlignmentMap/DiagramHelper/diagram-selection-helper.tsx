@@ -46,10 +46,8 @@ export class DiagramSelectionHelper {
 		let nodeId = this.GetNodeIdFromElement(e.target, diagramIns);
 		let node = diagramIns.nodes.find((n: any) => n.id === nodeId);
 		if (node) {
-			console.log('if');
 			this.OnNodeClick(node, e);
 		} else {
-			console.log('elese');
 			this.ClearDynamicKrResults();
 		}
 	}

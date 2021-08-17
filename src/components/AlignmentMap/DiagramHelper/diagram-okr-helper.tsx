@@ -20,9 +20,11 @@ export class DiagramOkrHelper {
 		let iconMarginLeftIn: number = 6;
 		let iconMarginTopIn: number = 6;
 		let portYSpace: number = 22;
-		if (DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
+		if (
+			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
+			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
 		) {
-			this.firstRowHeight = 109;
+			this.firstRowHeight = 178;
 			portYSpace = 20;
 		}
 		if (
