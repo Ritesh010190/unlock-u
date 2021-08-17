@@ -681,5 +681,6 @@
 	"letsAddFirstKR": "Let’s add your first key result",
 	"letsAddAnotherKR": "Let’s add another key result",
 	"NoObjCreated": "No objective(s) created",
-	"apiLoading": "Searching..."
+	"apiLoading": "Searching...",
+	"changeOrgLeader": "You are attempting to change the team leader of \"{{teamName}}\". This will have serious consequences with the OKRs this person has created, is contributing to, or is receiving contributions to"
 }
