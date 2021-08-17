@@ -277,6 +277,20 @@
 					}
 				}
 			}
+			.delta-settings{
+                position: absolute;
+                @include flex;
+                align-items: center;
+                left: -50px;
+                p{
+                    padding-left: 3px;
+                    color: $color1;
+                    sup {
+                        vertical-align: super;
+                        font-size: smaller;
+                    }
+                }
+            }
 		}
 	}
 	.my-obj-listing-content {
