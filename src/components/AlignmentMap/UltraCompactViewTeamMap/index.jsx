@@ -24,18 +24,19 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
-import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 
 import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
-import okrJsonData from './DiagramHelper/okr_data';
-import DiagramOverview from './DiagramHelper/diagram-overview-component';
+import okrJsonData from '../DiagramHelper/okr_data';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -54,6 +55,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			overviewProps: { diagramId: 'diagram' },
 		};
 		template = this.diagramTemplate.bind(this);
+		DiagramHelperUtil.MapType = MapTypes.UltraCompactViewTeam;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
@@ -415,6 +417,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 		}
 	}
 	render() {
+		DiagramHelperUtil.MapType = MapTypes.UltraCompactViewTeam;
 		const { teamResult, teamStatus, t, teamOkrFilterData, alignmentFilterData } = this.props;
 		this.setDiagramTimer();
 		if (teamStatus === 'success' && teamResult && teamResult.length <= 0) {

@@ -18,9 +18,10 @@ import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleCard from '../AlignmentListing/PeopleCard';
-
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
+let diagramTimer;
 
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
@@ -30,6 +31,7 @@ export default class PeopleMap extends SampleBase {
 			hSpace: 200,
 			vSpace: 30,
 		};
+		DiagramHelperUtil.MapType = MapTypes.Relax;
 	}
 
 	onItemClick(args) {
@@ -90,6 +92,7 @@ export default class PeopleMap extends SampleBase {
 	render() {
 		const { peopleResult } = this.props;
 		let peopleData = [];
+		this.setDiagramTimer();
 		if (peopleResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
@@ -205,78 +208,227 @@ export default class PeopleMap extends SampleBase {
 			</Box>
 		);
 	}
+
+	onAfterDiagramCreated() {
+		if (diagramInstance) {
+			this.createHeaderLabels();
+			diagramInstance.dataBind();
+		}
+	}
+	setDiagramTimer() {
+		if (diagramTimer) {
+			clearTimeout(diagramTimer);
+			//this.toggleDiagramLoading(true);
+			console.log('onAfterDiagramCreated cleared');
+		}
+		diagramTimer = setTimeout(() => {
+			console.log('onAfterDiagramCreated started');
+			//this.toggleDiagramLoading(false);
+			this.onAfterDiagramCreated();
+		}, 10);
+	}
+	getRootNodes(diagramIns) {
+		if (diagramIns && diagramIns.nodes) return diagramIns.nodes.filter((n) => n.data.actionLevel === 0);
+		return null;
+	}
+	getContributorNodes(diagramIns, centerNode) {
+		if (diagramIns && diagramIns.nodes)
+			return diagramIns.nodes.filter(
+				(n) => n.data.actionLevel !== 0 && n.offsetX > centerNode.offsetX + centerNode.width
+			);
+		return null;
+	}
+	createHeaderLabels() {
+		let rootNodes = this.getRootNodes(diagramInstance);
+		if (rootNodes && rootNodes.length > 0) {
+			this.CreateOkrLabels(diagramInstance, rootNodes[0]);
+		}
+	}
+	//#region - Okr Labels Creation
+	CreateOkrLabels(diagramIns, centerNode) {
+		let x = centerNode.offsetX;
+		let h = 20;
+		let y = -diagramIns.scroller.transform.ty + h;
+		let w = centerNode.width;
+		let hSpace = 200;
+
+		let contributorNode = this.getContributorNodes(diagramIns, centerNode)[0];
+		if (!contributorNode) {
+			contributorNode = {
+				width: 500,
+				offsetX: x + w / 2 + hSpace + 500 / 2,
+			};
+		}
+
+		this.CreateOkrLabel(
+			diagramIns,
+			contributorNode,
+			'okrlabel_Parent_OKRs',
+			x - w / 2 - hSpace - contributorNode.width / 2,
+			y,
+			98,
+			h,
+			'PARENT OKRs'
+		);
+
+		this.CreateOkrLabel(
+			diagramIns,
+			contributorNode,
+			'okrlabel_Contributor_OKRs',
+			contributorNode.offsetX,
+			y,
+			130,
+			h,
+			'MY CONTRIBUTORS'
+		);
+	}
+
+	ClearIfExist(diagramIns, id, type) {
+		let obj = diagramIns[type].find((n) => n.id === id);
+		if (obj) {
+			diagramIns.remove(obj);
+		}
+	}
+
+	CreateOkrLabel(diagramIns, centerNode, id, x, y, w, h, label) {
+		let node = diagramIns.nodes.find((n) => n.id === id);
+		if (node) {
+			diagramIns.remove(node);
+		}
+		node = {
+			id: id,
+			height: h,
+			offsetX: x,
+			offsetY: y,
+			width: w,
+			style: {
+				strokeColor: 'none',
+				fill: 'none',
+			},
+			annotations: [
+				{
+					content: label,
+					style: {
+						color: '#626262',
+					},
+				},
+			],
+			excludeFromLayout: true,
+		};
+		let leftLineId = node.id + '_link_helper' + '_left _line';
+		this.ClearIfExist(diagramIns, leftLineId, 'connectors');
+		let leftLine = {
+			id: leftLineId,
+			sourcePoint: {
+				x: node.offsetX - centerNode.width / 2 - 30,
+				y: node.offsetY,
+			},
+			targetID: node.id,
+			sourceDecorator: { shape: 'None' },
+			targetDecorator: { shape: 'None' },
+			style: {
+				strokeColor: DiagramHelperUtil.distInfoLineDefaultStyle.strokeColor,
+				strokeWidth: DiagramHelperUtil.distInfoLineDefaultStyle.strokeWidth,
+			},
+		};
+
+		let rightLineId = node.id + '_link_helper' + '_right _line';
+		this.ClearIfExist(diagramIns, rightLineId, 'connectors');
+		let rightLine = {
+			id: rightLineId,
+			sourceID: node.id,
+			targetPoint: {
+				x: node.offsetX + centerNode.width / 2 + 30,
+				y: node.offsetY,
+			},
+			sourceDecorator: { shape: 'None' },
+			targetDecorator: { shape: 'None' },
+			style: {
+				strokeColor: DiagramHelperUtil.distInfoLineDefaultStyle.strokeColor,
+				strokeWidth: DiagramHelperUtil.distInfoLineDefaultStyle.strokeWidth,
+			},
+		};
+
+		diagramIns.add(node);
+		diagramIns.add(leftLine);
+		diagramIns.add(rightLine);
+	}
+	//#endregion
 }
 
 //sets default value for Node.
 function nodeDefaults(obj, diagram, tab) {
 	//obj.backgroundColor = obj.data.color;
-	if (obj.data && obj.data.actionLevel < 1) {
-		obj.style = {
-			fill: 'none',
-			strokeColor: 'none',
-			color: 'white',
-			borderCorner: '30',
-		};
-		obj.expandIcon = {
-			height: 24,
-			width: 24,
-			shape: '',
-			fill: 'white',
-			fillOpacity: 0.1,
-			offset: { x: 0.49, y: 1.015 },
-			borderColor: '#39a3fa',
-		};
-		obj.expandIcon.verticalAlignment = 'Center';
-		obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-		obj.collapseIcon.offset = { x: 0.49, y: 1.015 };
-		obj.collapseIcon.verticalAlignment = 'Center';
-		obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
-		obj.collapseIcon.height = 24;
-		obj.collapseIcon.width = 24;
-		obj.collapseIcon.shape = '';
-		obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
-		obj.collapseIcon.fill = 'white';
-		obj.collapseIcon.borderColor = '#39a3fa';
+	if (!obj.excludeFromLayout) {
+		if (obj.data && obj.data.actionLevel < 1) {
+			obj.style = {
+				fill: 'none',
+				strokeColor: 'none',
+				color: 'white',
+				borderCorner: '30',
+			};
+			obj.expandIcon = {
+				height: 24,
+				width: 24,
+				shape: '',
+				fill: 'white',
+				fillOpacity: 0.1,
+				offset: { x: 0.49, y: 1.015 },
+				borderColor: '#39a3fa',
+			};
+			obj.expandIcon.verticalAlignment = 'Center';
+			obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+			obj.collapseIcon.offset = { x: 0.49, y: 1.015 };
+			obj.collapseIcon.verticalAlignment = 'Center';
+			obj.collapseIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
+			obj.collapseIcon.height = 24;
+			obj.collapseIcon.width = 24;
+			obj.collapseIcon.shape = '';
+			obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
+			obj.collapseIcon.fill = 'white';
+			obj.collapseIcon.borderColor = '#39a3fa';
+		}
+		if (tab === 'peoplerelaxed') {
+			obj.width = 500;
+			obj.height = 180;
+		} else if (tab === 'peoplecompact') {
+			obj.width = 500;
+			obj.height = 118;
+		} else {
+			obj.width = 404;
+			obj.height = 66;
+		}
+		obj.offsetX = 500;
+		// obj.offsetY = obj.data.index * 300;
+		if (obj.data && obj.data.actionLevel === 0) {
+			obj.width = 120;
+			obj.height = 120;
+			obj.expandIcon.offset = { x: 0.5, y: 1.05 };
+			obj.collapseIcon.offset = { x: 0.5, y: 1.05 };
+		}
+		obj.isExpanded = true;
 	}
-	if (tab === 'peoplerelaxed') {
-		obj.width = 500;
-		obj.height = 180;
-	} else if (tab === 'peoplecompact') {
-		obj.width = 500;
-		obj.height = 118;
-	} else {
-		obj.width = 404;
-		obj.height = 66;
-	}
-	obj.offsetX = 500;
-	// obj.offsetY = obj.data.index * 300;
-	if (obj.data && obj.data.actionLevel === 0) {
-		obj.width = 120;
-		obj.height = 120;
-		obj.expandIcon.offset = { x: 0.5, y: 1.05 };
-		obj.collapseIcon.offset = { x: 0.5, y: 1.05 };
-	}
-	obj.isExpanded = true;
 	return obj;
 }
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
-	connector.targetDecorator.shape = 'Arrow';
-	connector.type = 'Orthogonal'; // "Bezier";
-	// connector.type = "Bezier";
-	connector.cornerRadius = 100;
-	connector.targetDecorator.height = 10;
-	connector.targetDecorator.width = 10;
-	connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
-	connector.targetDecorator.style = {
-		fill: '#5B708B',
-		strokeColor: '#5B708B',
-	};
-	// connector.ports = {
-	// 	sourcePoint: { x: 400, y: -500 },
-	// 	targetPoint: { x: 200, y: 400 },
-	// };
-	// connector.sourcePoint = { x: -400, y: -500 };
-
+	if (connector.id.indexOf('_helper') < 0) {
+		connector.targetDecorator.shape = 'Arrow';
+		connector.type = 'Orthogonal'; // "Bezier";
+		// connector.type = "Bezier";
+		connector.cornerRadius = 100;
+		connector.targetDecorator.height = 10;
+		connector.targetDecorator.width = 10;
+		connector.style = { strokeColor: '#5B708B', strokeWidth: 3 };
+		connector.targetDecorator.style = {
+			fill: '#5B708B',
+			strokeColor: '#5B708B',
+		};
+		// connector.ports = {
+		// 	sourcePoint: { x: 400, y: -500 },
+		// 	targetPoint: { x: 200, y: 400 },
+		// };
+		// connector.sourcePoint = { x: -400, y: -500 };
+	}
 	return connector;
 }
