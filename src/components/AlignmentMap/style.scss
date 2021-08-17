@@ -975,6 +975,12 @@
 		//min-height: 25px;
 		position: relative;
 		align-items: center;
+		&.pending-header {
+			margin-top: 2px;
+			.cardHeader-col2 {
+				margin-top: -1px;
+			}
+		}
 		.cardHeader-col1 {
 			padding-right: 0.625em;
 			.cardFlag {
