@@ -911,7 +911,7 @@
 			left: 0;
 		}
 		.card-key-result {
-			margin-top: -2.1875em;
+			margin-top: -0.5em;
 			width: 30%;
 		}
 		.action-message-wrap {
@@ -1817,4 +1817,18 @@
 }
 body.alignment-body-class {
 	overflow: hidden;
+}
+.compact-view.no-active {
+	.card-toggle-relaxed,
+	.alignedRow {
+		display: none;
+	}
+}
+.relaxed-card-active {
+	.alignment-card-top {
+		.progressChart,
+		.card-toggle-compact {
+			display: none;
+		}
+	}
 }

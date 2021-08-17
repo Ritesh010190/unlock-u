@@ -1,4 +1,4 @@
-import { Box, Chip, IconButton, Typography } from '@material-ui/core';
+import { Box, Chip, IconButton, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
@@ -22,7 +22,7 @@ import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
-console.log('card.......', DiagramHelperUtil.MapType, MapTypes.CompactViewOkr)
+console.log('card.......', DiagramHelperUtil.MapType, MapTypes.CompactViewOkr);
 
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
@@ -48,7 +48,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		isLocked,
 	} = props;
 	const okr = data.data;
-	console.log('active', okr?.activeNode)
+	console.log('active', okr?.activeNode);
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
@@ -377,21 +377,29 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	};
 	return (
 		<React.Fragment>
-			<Box className='alignment-card relaxed-card'>
+			{console.log(okr?.activeNode, props.tabFilter)}
+			<Box
+				className={`alignment-card ${
+					props.tabFilter === 'compact' && okr?.activeNode !== true
+						? 'compact-view no-active'
+						: props.tabFilter === 'compact' && okr?.activeNode === true
+						? 'relaxed-card-active'
+						: 'relaxed-card'
+				}`}
+			>
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
 						<Box className='cardHeader'>
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
-									0--{okr?.activeNode}
 								</Box>
 								<Box className='okr-after-edit'>
 									<ListTooltip
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={86}
+										characterCount={props.tabFilter === 'compact' && okr?.activeNode !== true ? 68 : 86}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
 										diagramInstance={props.diagramInstance}
@@ -400,6 +408,18 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='cardHeader-col2'>
+								{props.tabFilter === 'compact' && (
+									<Box
+										className={`progressChart ${
+											okr.okrViewKeyResults &&
+											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
+												? ' '
+												: 'no-kabab'
+										}`}
+									>
+										<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
+									</Box>
+								)}
 								{okr.okrViewKeyResults &&
 									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 										<OkrPopperMenu
@@ -424,7 +444,30 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 							</Box>
 						</Box>
-						<Box className='card-toggle'>
+						{props.tabFilter === 'compact' && (
+							<Box className='card-toggle card-toggle-compact'>
+								<List className='card-key-result'>
+									<ListItem>
+										<Typography variant='body2'>{`${
+											(okr.okrViewKeyResults && okr.okrViewKeyResults.length) || 0
+										} Key Result(s)`}</Typography>
+									</ListItem>
+									<ListItem>
+										<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
+									</ListItem>
+								</List>
+								{okr.okrViewKeyResults &&
+									okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
+										<Box className='action-message-wrap'>
+											<Box className='action-message'>
+												<InfoIcon />
+												<Typography variant='body2'>Action Required</Typography>
+											</Box>
+										</Box>
+									)}
+							</Box>
+						)}
+						<Box className='card-toggle card-toggle-relaxed'>
 							{okr?.teamName && okr?.teamName.length > 0 ? (
 								<Box className='teams-chips'>
 									<Chip
