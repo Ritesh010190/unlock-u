@@ -21,19 +21,8 @@ axios.interceptors.request.use((req) => {
 	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
 
 	if (loginRequired && userDetail) {
-		if (token === null || tokenExpTime < Date.now()) {
-			msalInstance
-				.acquireTokenSilent({
-					...loginRequest,
-					account: msalAccounts,
-				})
-				.then((response) => {
-					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-				})
-				.catch((error) => {
-					console.log(error);
-					logoutUser();
-				});
+		if (token === null || tokenExpTime <= toDate(Date.now())) {
+			refreshToken();
 		}
 	}
 	if (
@@ -57,7 +46,20 @@ axios.interceptors.response.use(null, (error) => {
 	showErrorDialog(error.response);
 	return Promise.reject(error);
 });
-
+const refreshToken = () => {
+	msalInstance
+		.acquireTokenSilent({
+			...loginRequest,
+			account: msalAccounts,
+		})
+		.then((response) => {
+			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+		})
+		.catch((error) => {
+			console.log(error);
+			logoutUser();
+		});
+};
 const logoutUser = () => {
 	if (msalAccounts) {
 		msalInstance.logoutRedirect({
@@ -83,14 +85,17 @@ const toDate = (eObj) => {
 };
 
 const showErrorDialog = (error) => {
+	debugger;
 	const loginRequired = getLocalStorageItem('signInStatus');
 	if (error && error.status === 401 && loginRequired) {
-		clearAllStorage();
+		//clearAllStorage();
+		refreshToken();
 	} else if (error && error.status === 403 && loginRequired) {
 		window.location = '/forbidden';
-	} else if (checkSessionExpiration() && loginRequired) {
-		clearAllStorage();
 	}
+	//  else if (checkSessionExpiration() && loginRequired) {
+	// 	//clearAllStorage();
+	// }
 };
 
 const clearAllStorage = () => {
