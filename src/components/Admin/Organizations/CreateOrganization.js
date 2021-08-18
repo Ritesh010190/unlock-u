@@ -349,7 +349,7 @@ export default function CreateOrganization(props) {
 					}),
 					data: selected,
 				});
-			}else {
+			} else {
 				setIsUpdate(true);
 				setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
 			}

@@ -166,7 +166,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					});
 					setAssignmentTypeId(Enums.ONE);
-				} else{
+				} else {
 					setKRContributorDetail({
 						...contributorDefaultData,
 						...myObj,
