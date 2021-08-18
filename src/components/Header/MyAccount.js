@@ -73,7 +73,10 @@ export default function MyAccount(props) {
 		clearLocalStorage();
 		sessionStorage.clear();
 		//window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI;
-		window.location.href = 'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri='+window.location.origin+'/logout';
+		window.location.href =
+			'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' +
+			window.location.origin +
+			'/logout';
 	};
 
 	const resetPFData = () => {
