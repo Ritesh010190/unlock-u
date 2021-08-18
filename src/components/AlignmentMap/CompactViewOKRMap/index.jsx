@@ -505,7 +505,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane okr-view-relaxed'>
+			<Box className='diagram-control-pane okr-view-relaxed compact-tab'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>

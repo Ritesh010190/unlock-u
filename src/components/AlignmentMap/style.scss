@@ -25,16 +25,6 @@
 			}
 		}
 	}
-	.compact-tab {
-		.diagram-control-pane {
-			[id*='_tarDec_groupElement'] {
-				//@include transform(translate(-20px, -26px));
-			}
-			[id*='_path_groupElement'] {
-				//@include transform(translate(-0px, -26px));
-			}
-		}
-	}
 	.people-relexed-tab,
 	.people-compact-tab,
 	.people-ultracompact-tab {
@@ -1843,7 +1833,9 @@ body.alignment-body-class {
 .compact-view.no-active {
 	.card-toggle-relaxed,
 	.alignedRow {
-		display: none;
+		height: 0px;
+		opacity: 0;
+		overflow: hidden;
 	}
 }
 .relaxed-card-active {
@@ -1853,6 +1845,12 @@ body.alignment-body-class {
 			display: none;
 		}
 	}
+	.alignedRow {
+		transition: height 1s;
+		opacity: 1;
+		height: auto;
+		overflow: inherit;
+	}
 }
 .alignment-kr-card {
 	&.compact-kr-view {
@@ -1860,6 +1858,25 @@ body.alignment-body-class {
 			.kr-item {
 				cursor: default;
 			}
+		}
+	}
+}
+.compact-tab {
+	svg#diagram_diagramLayer_svg {
+		g {
+			rect {
+				transition: height 0.2s;
+			}
+		}
+	}
+	.alignment-kr-card {
+		height: 0px;
+		opacity: 0;
+		&.compact-kr-view {
+			//transition: 1s;
+			@include animation(fade-in 1.5s);
+			opacity: 1;
+			height: auto;
 		}
 	}
 }
