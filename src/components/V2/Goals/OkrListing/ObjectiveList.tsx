@@ -289,6 +289,52 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return true;
 	};
 
+	/**
+	 * added to check if a user can add KR
+	 * @param objective 
+	 * @returns 
+	 */
+	const checkCanAddKr = (objective: any) => {
+		if (objective.teamId > 0) {
+			if (
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId
+			) {
+				return true;
+			} else {
+				let isPending = false;
+				if(objective.myGoalsDetails && objective.myGoalsDetails.length>0){
+					objective.myGoalsDetails.forEach((objectiveKr: any) => {
+						if(objectiveKr.krStatusId === Enums.KR_STATUS_PENDING) {
+							isPending = true;
+						}
+					});
+				}
+				return !isPending;
+			}
+		} else if(
+			objective.goalTypeId === 2 && 
+			(
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId
+			)
+		){
+			return true;
+		} else if(objective.goalTypeId === 2){
+			let isPending = false;
+			if(objective.myGoalsDetails && objective.myGoalsDetails.length>0){
+				objective.myGoalsDetails.forEach((objectiveKr: any) => {
+					if(objectiveKr.krStatusId === Enums.KR_STATUS_PENDING) {
+						isPending = true;
+					}
+				});
+			}
+			return !isPending;
+		}
+		return false;
+	};
+	
+
 	return (
 		<Fragment>
 			<Box
@@ -687,7 +733,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && checkIfTeam(okr) && (
+							{!showArchiveList && !isLocked && !currentUser && checkCanAddKr(okr) && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'

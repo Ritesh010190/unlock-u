@@ -282,7 +282,7 @@ export default function CreateChild(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			if (leaderId !== parseInt(selected[0].employeeId)) {
+			if (leaderId !== 0 && leaderId !== parseInt(selected[0].employeeId)) {
 				setModalProps({
 					open: true,
 					message: t('changeOrgLeader', {
@@ -290,6 +290,9 @@ export default function CreateChild(props) {
 					}),
 					data: selected,
 				});
+			} else {
+				setIsUpdate(true);
+				setOrgData({ ...orgData, leaderId: selected[0].employeeId });
 			}
 		} else {
 			setIsUpdate(true);
