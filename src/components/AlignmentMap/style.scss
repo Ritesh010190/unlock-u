@@ -1837,6 +1837,14 @@
 }
 body.alignment-body-class {
 	overflow: hidden;
+	.okr-tabs {
+		.MuiTab-root {
+			.MuiBadge-anchorOriginTopRightRectangle {
+				top: 1px;
+				right: -2px;
+			}
+		}
+	}
 }
 .compact-view.no-active {
 	.card-toggle-relaxed,
