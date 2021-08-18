@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, createRef } from 'react';
+import React, { Fragment, useEffect, useRef } from 'react';
 import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
@@ -92,7 +92,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const inputRef: any = createRef();
+	const inputRef: any = useRef();
 	useEffect(() => {
 		const timeout = setTimeout(() => {
 			inputRef.current.focus();
@@ -118,7 +118,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 								rows={2}
 								placeholder={listOkrResult?.isFirstTimeUser ? t('AddFirstObjective') : t('AddAnobjective')}
-								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
+								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRef}
 							/>
 						</Box>

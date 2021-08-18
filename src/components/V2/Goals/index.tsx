@@ -196,10 +196,10 @@ export const Goals: React.FC<any> = (props) => {
 				}, 3000);
 			}
 		} else if (props.listOkrSuccess === 'error') {
-			enqueueSnackbar(t('internalServerError'), {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			// enqueueSnackbar(t('internalServerError'), {
+			// 	variant: 'error',
+			// 	autoHideDuration: 3000,
+			// });
 		}
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
