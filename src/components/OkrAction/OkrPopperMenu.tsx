@@ -472,7 +472,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					variant='dot'
 					className='chat-bubble'
 					color='secondary'
-					invisible={(goalType === 'okr' && !okr?.isAnyFeedback) || (goalType === 'kr' && !kr.isAnyFeedback)}
+					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr.isUnreadFeedback)}
 				>
 					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 				</Badge>
@@ -813,7 +813,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<ViewFeedback />
 													</ListItemIcon>
-													<Badge variant='dot' className='chat-bubble' color='secondary'>
+													<Badge
+														variant='dot'
+														className='chat-bubble'
+														color='secondary'
+														invisible={
+															(goalType === 'okr' && !okr?.isUnreadFeedback) ||
+															(goalType === 'kr' && !kr.isUnreadFeedback)
+														}
+													>
 														<ListItemText primary={t('menuItemReadFeedback')} />
 													</Badge>
 												</MenuItem>,
