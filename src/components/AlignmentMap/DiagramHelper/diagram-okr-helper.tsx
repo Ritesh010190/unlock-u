@@ -114,7 +114,7 @@ export class DiagramOkrHelper {
 	//#region Okr Templated Nodes Creation
 	GetOkrHeight(node: any) {
 		let height = this.firstRowHeight;
-		if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+		if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 			if (node.data && node.data.objectiveType === 2) {
 				height += 4;
 			} else if (node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.length > 0) {
@@ -143,7 +143,7 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+			if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 				this.CreateKrResultItems(node, diagramIns);
 			}
 		}
@@ -275,7 +275,10 @@ export class DiagramOkrHelper {
 		let okrData = node.data;
 		let krFullHeight = 0;
 		let krMarginLeft = 0;
-		if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
+		if (
+			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
+		) {
 			krMarginLeft = -10;
 		}
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {

@@ -148,6 +148,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	}, [props.deleteTeamOkrKr]);
 
 	useEffect(() => {
+		if (props.reloadTeam) {
+			fetchTeamsAlignmentMap();
+		}
+	}, [props.reloadTeam]);
+
+	useEffect(() => {
 		if (directReportSortBy) {
 			fetchDirectsReportsMap();
 		}

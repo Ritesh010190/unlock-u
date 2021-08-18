@@ -20,9 +20,6 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
-import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
-
-console.log('card.......', DiagramHelperUtil.MapType, MapTypes.CompactViewOkr);
 
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
@@ -48,7 +45,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		isLocked,
 	} = props;
 	const okr = data.data;
-	console.log('active', okr?.activeNode);
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
@@ -377,7 +373,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	};
 	return (
 		<React.Fragment>
-			{console.log(okr?.activeNode, props.tabFilter)}
 			<Box
 				className={`alignment-card ${
 					props.tabFilter === 'compact' && okr?.activeNode !== true
@@ -393,6 +388,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
+									{okr?.objectiveId}
 								</Box>
 								<Box className='okr-after-edit'>
 									<ListTooltip

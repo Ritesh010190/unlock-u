@@ -47,8 +47,6 @@ let previouseActiveNode = null;
 export default class CompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { alignResult } = this.props;
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
@@ -59,6 +57,16 @@ export default class CompactViewOKRMap extends SampleBase {
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
 		ref_overview = React.createRef();
+		this.resetClick();
+	}
+
+	resetClick() {
+		alignmentData.forEach((item) => {
+			if (item.activeNode) {
+				item.activeNode = false;
+			}
+		});
+		previouseActiveNode = null;
 	}
 
 	updateNodeData(nextProps) {
@@ -128,7 +136,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		// console.log('updated .........', alignmentData);
 
 		nodeToUpdate.forEach((item) => {
-			// console.log('...update happens here...', item);
+			console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
@@ -232,7 +240,15 @@ export default class CompactViewOKRMap extends SampleBase {
 				previouseActiveNode.objectiveId !== node.data.objectiveId)
 		) {
 			previouseActiveNode.activeNode = false;
-			this.refreshNodeData(previouseActiveNode);
+
+			alignmentData.forEach((item) => {
+				if (previouseActiveNode.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+					item.activeNode = false;
+					setTimeout(() => {
+						this.refreshNodeData(item);
+					}, 0);
+				}
+			});
 		}
 
 		if (node) {
@@ -241,9 +257,14 @@ export default class CompactViewOKRMap extends SampleBase {
 			if (pendingNode) {
 				node.data.activeNode = true;
 				previouseActiveNode = { ...node.data };
-				setTimeout(() => {
-					this.refreshNodeData(node.data);
-				}, 0);
+				alignmentData.forEach((item) => {
+					if (node.data.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+						item.activeNode = true;
+						setTimeout(() => {
+							this.refreshNodeData(item);
+						}, 0);
+					}
+				});
 			}
 		}
 	}
@@ -505,7 +526,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane okr-view-relaxed'>
+			<Box className='diagram-control-pane okr-view-relaxed compact-tab'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>

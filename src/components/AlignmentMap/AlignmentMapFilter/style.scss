@@ -75,27 +75,85 @@
 		overflow-y: auto;
 		@include custom-scrollbar;
 	}
+    &.deltaKr{
+        @include box-shadow(0 10px 30px rgba(41, 41, 41, 0.3));
+        width: 19.8125em;
+        // .MuiPaper-elevation1{
+        // }
+        .recentContrib{
+            line-height: 1.37500em;
+            font-size:$textSize1;
+            padding: 1.25em 5em 0 1.25em;
+        }
+        .MuiPaper-elevation1 {
+            &:before{
+                left: auto;
+                right: 0.6em;
+            }
+        }
+        li{
+            padding:0 16px 0 20px;
+            border-bottom: 0;
+        }
+        .usersList{
+            @include flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 11px;
+            padding-top: 11px;
+            width: 100%;
+            .userDetails{
+                @include flex;
+                .userImage{
+                    max-height: 30px;
+                    max-width: 30px;
+                }
+                .employeeDetail{
+                    margin-left: 9px;
+                    .detail{
+                        line-height: 1;
+                        font-weight: 500;
+                    }
+                    .name{
+                        font-size: 14px;
+                        color: $color3;
+                        padding-bottom: 3px;
+                    }
+                    .designaton{
+                        color: $color9;
+                        font-size: 10px;
+                    }
+                }
+            }
+            .scoreCount{
+                font-size: $textSize2;
+                color: $color1;
+                svg {
+                    path{
+                        // fill: #FA0000;
+                    }
+                }
+            }
+        }
+    }
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
 		font-weight: $fontWeightMed;
 	}
-    .okr-type-filter{
-        label.MuiFormControlLabel-root{
-            width: 100%;
-            margin-right: 0;
-        }
-    }
 	ul {
 		li {
-			padding: 0 1.125em;
+			padding: 0;
 			.MuiFormControlLabel-root {
 				.MuiTypography-body1 {
 					font-size: $textSize3;
 				}
 			}
-			label{
+			label {
 				width: 100%;
-				margin-right: 0;
+				margin: 0;
+				padding: 0 1.125em 0 0.5em;
+				position: relative;
+				z-index: 9;
 			}
 		}
 	}
@@ -110,6 +168,8 @@
 					@include border-radius(50px);
 					background: $color2;
 					margin-right: 4px;
+					position: absolute;
+					right: 1.125em;
 					&.not-started-circle {
 						background: $color2;
 					}
@@ -130,8 +190,9 @@
 		ul {
 			li {
 				justify-content: space-between;
-				padding-top: 0.6875em;
-				padding-bottom: 0.6875em;
+				//padding-top: 0.6875em;
+				//padding-bottom: 0.6875em;
+				padding: 0.6875em 1.125em !important;
 				.MuiTypography-body2 {
 					padding: 0;
 				}
@@ -171,7 +232,7 @@
 		}
 		.since-days-radio {
 			padding-bottom: 0.75em;
-			padding-left: 1.5625em;
+			padding-left: 2.93em;
 			margin-top: -0.1875em;
 			.MuiTypography-body2 {
 				padding: 0px 0 0.416em;
@@ -185,6 +246,7 @@
 					border: 0px;
 					.MuiFormControlLabel-root {
 						margin: 0;
+						padding: 0;
 					}
 					.MuiIconButton-root {
 						display: none;
