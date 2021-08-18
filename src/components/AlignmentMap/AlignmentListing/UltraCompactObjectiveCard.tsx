@@ -247,7 +247,14 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-card ultra-compact-view'>
 				<Box className='objective-section'>
-					<Box className='cardHeader'>
+					<Box
+						className={`cardHeader ${
+							okr.okrViewKeyResults &&
+							okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING)
+								? 'pending-header'
+								: ''
+						}`}
+					>
 						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />

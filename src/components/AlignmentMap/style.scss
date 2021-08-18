@@ -25,22 +25,31 @@
 			}
 		}
 	}
-	.compact-tab {
-		.diagram-control-pane {
-			[id*='_tarDec_groupElement'] {
-				//@include transform(translate(-20px, -26px));
-			}
-			[id*='_path_groupElement'] {
-				//@include transform(translate(-0px, -26px));
-			}
-		}
-	}
 	.people-relexed-tab,
 	.people-compact-tab,
 	.people-ultracompact-tab {
 		.diagram-control-pane {
 			[id*='_tarDec_groupElement'] {
 				@include transform(translate(16px, 0px));
+			}
+			[id*='okrlabel_'],
+			[id*='topDistNode_'] {
+				tspan {
+					font-family: $fontFamily !important;
+					fill: $color9Light4 !important;
+					font-weight: 500 !important;
+				}
+			}
+			#okrlabel_Parent_OKRs_groupElement {
+				g[id*='okrlabel_Parent_OKRs_'],
+				g[id*='okrlabel_Contributor_OKRs_'] {
+					transform: translateX(5px);
+				}
+			}
+			#okrlabel_Contributor_OKRs_groupElement {
+				g[id*='okrlabel_Contributor_OKRs_'] {
+					transform: translateX(6px);
+				}
 			}
 		}
 	}
@@ -58,10 +67,7 @@
 			}
 		}
 	}
-	.alignment-direct-reports-tab,
-	.people-compact-tab,
-	.people-relexed-tab,
-	.people-ultracompact-tab {
+	.alignment-direct-reports-tab {
 		.diagram-control-pane {
 			.control-panel {
 				.e-toolbar-item {
@@ -882,22 +888,22 @@
 		margin-top: 0.375em;
 	}
 	.cardHeader {
-		padding: 0;
+		//padding: 0;
 		.cardHeader-col1 {
-			padding-right: 1em;
+			//padding-right: 1em;
 			.cardFlag {
-				margin-right: 0.875em;
+				//margin-right: 0.875em;
 			}
 		}
 		.cardHeader-col2 {
 			@include flex;
 		}
 		.kebab-icon {
-			margin-top: -0.25em;
+			//margin-top: -0.25em;
 		}
 	}
 	.objective-section {
-		padding: 0.5em 0px 0 0.5em;
+		//padding: 0.5em 0px 0 0.5em;
 		min-height: 88px;
 	}
 	.card-toggle {
@@ -911,11 +917,11 @@
 			left: 0;
 		}
 		.card-key-result {
-			margin-top: -2.1875em;
+			margin-top: -1.5em;
 			width: 30%;
 		}
 		.action-message-wrap {
-			margin-top: -2.1875em;
+			margin-top: -1.5em;
 		}
 	}
 
@@ -967,6 +973,12 @@
 		//min-height: 25px;
 		position: relative;
 		align-items: center;
+		&.pending-header {
+			margin-top: 2px;
+			.cardHeader-col2 {
+				margin-top: -1px;
+			}
+		}
 		.cardHeader-col1 {
 			padding-right: 0.625em;
 			.cardFlag {
@@ -1817,4 +1829,54 @@
 }
 body.alignment-body-class {
 	overflow: hidden;
+}
+.compact-view.no-active {
+	.card-toggle-relaxed,
+	.alignedRow {
+		height: 0px;
+		opacity: 0;
+		overflow: hidden;
+	}
+}
+.relaxed-card-active {
+	.alignment-card-top {
+		.progressChart,
+		.card-toggle-compact {
+			display: none;
+		}
+	}
+	.alignedRow {
+		transition: height 1s;
+		opacity: 1;
+		height: auto;
+		overflow: inherit;
+	}
+}
+.alignment-kr-card {
+	&.compact-kr-view {
+		.kr-list {
+			.kr-item {
+				cursor: default;
+			}
+		}
+	}
+}
+.compact-tab {
+	svg#diagram_diagramLayer_svg {
+		g {
+			rect {
+				transition: height 0.2s;
+			}
+		}
+	}
+	.alignment-kr-card {
+		height: 0px;
+		opacity: 0;
+		&.compact-kr-view {
+			//transition: 1s;
+			@include animation(fade-in 1.5s);
+			opacity: 1;
+			height: auto;
+		}
+	}
 }
