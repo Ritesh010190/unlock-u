@@ -178,7 +178,11 @@ export class DiagramSelectionHelper {
 				let pendingNode =
 					actualObject.data.okrViewKeyResults &&
 					actualObject.data.okrViewKeyResults.find((item: any) => item.krStatusId === 1);
-				if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr && this.IsOkrNode(actualObject)) {
+				if (
+					(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+						DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
+					this.IsOkrNode(actualObject)
+				) {
 					if (pendingNode) {
 						this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
 					} else {

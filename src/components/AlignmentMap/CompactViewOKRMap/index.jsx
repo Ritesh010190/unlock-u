@@ -232,7 +232,9 @@ export default class CompactViewOKRMap extends SampleBase {
 				previouseActiveNode.objectiveId !== node.data.objectiveId)
 		) {
 			previouseActiveNode.activeNode = false;
-			this.refreshNodeData(previouseActiveNode);
+			if (!e.target.closest('.kebab-icon')) {
+				this.refreshNodeData(previouseActiveNode);
+			}
 		}
 
 		if (node) {
@@ -242,7 +244,9 @@ export default class CompactViewOKRMap extends SampleBase {
 				node.data.activeNode = true;
 				previouseActiveNode = { ...node.data };
 				setTimeout(() => {
-					this.refreshNodeData(node.data);
+					if (!e.target.closest('.kebab-icon')) {
+						this.refreshNodeData(previouseActiveNode);
+					}
 				}, 0);
 			}
 		}

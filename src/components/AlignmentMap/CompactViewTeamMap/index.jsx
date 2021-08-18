@@ -45,6 +45,7 @@ let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
 let diagramRendered = false;
+let previouseActiveNode = null;
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -219,9 +220,41 @@ export default class CompactViewTeamMap extends SampleBase {
 			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick.bind(this));
 		}
 	}
+
 	handleDiagramAreaMouseClick(e) {
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+
+		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
+		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
+
+		if (
+			(!node && previouseActiveNode && previouseActiveNode.activeNode) ||
+			(node &&
+				previouseActiveNode &&
+				previouseActiveNode.activeNode &&
+				previouseActiveNode.objectiveId !== node.data.objectiveId)
+		) {
+			previouseActiveNode.activeNode = false;
+			if (!e.target.closest('.kebab-icon')) {
+				this.refreshNodeData(previouseActiveNode);
+			}
+		}
+
+		if (node) {
+			let pendingNode =
+				node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+			if (pendingNode) {
+				node.data.activeNode = true;
+				previouseActiveNode = { ...node.data };
+				setTimeout(() => {
+					if (!e.target.closest('.kebab-icon')) {
+						this.refreshNodeData(previouseActiveNode);
+					}
+				}, 0);
+			}
+		}
 	}
+
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
@@ -369,7 +402,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
-					<CompactObjectveCard
+					<ObjectiveCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -685,6 +718,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
-} 
+}
 }
 */

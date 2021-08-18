@@ -275,7 +275,10 @@ export class DiagramOkrHelper {
 		let okrData = node.data;
 		let krFullHeight = 0;
 		let krMarginLeft = 0;
-		if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
+		if (
+			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
+		) {
 			krMarginLeft = -10;
 		}
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {

@@ -37,7 +37,20 @@ export default class PeopleMap extends SampleBase {
 		DiagramHelperUtil.MapType = MapTypes.Relax;
 		ref_overview = React.createRef();
 	}
-
+	componentDidUpdate(prevProps, prevState) {
+		if (prevProps.tabFilter !== this.props.tabFilter) {
+			// this.rendereComplete();
+			ToggleButton(true);
+			if (diagramInstance) {
+				diagramInstance.reset();
+				diagramInstance.fitToPage();
+				// console.log(diagramInstance.scrollSettings.currentZoom)
+				if (diagramInstance.scrollSettings.currentZoom > 0.5) {
+					diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+				}
+			}
+		}
+	}
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
@@ -457,9 +470,17 @@ function connectorDefaults(connector, diagram) {
 	}
 	return connector;
 }
-function ToggleButton() {
+function ToggleButton(shoulddHide = false) {
 	let element = document.querySelectorAll("[aria-label^='Map']");
 	let x = document.getElementById('overview-panel');
+	if (shoulddHide) {
+		x.style.visibility = 'hidden';
+		x.style.opacity = 0;
+		element.forEach(function (tile) {
+			tile.classList.remove('active');
+		});
+		return;
+	}
 	if (x.style.visibility === 'hidden') {
 		x.style.visibility = 'visible';
 		x.style.opacity = 1;
