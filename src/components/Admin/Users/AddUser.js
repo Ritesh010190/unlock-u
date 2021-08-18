@@ -57,7 +57,7 @@ export const AddUser = (props) => {
 		organizationId: currentItem && currentItem.organisationId ? currentItem.organisationId : 0,
 		reportingTo: 0,
 		selectedUser: [],
-		addAdInviteUser: 1,
+		addAdInviteUser: process.env.REACT_APP_ISADDUSER_HIDE === 'false' ? 1 : 2,
 	};
 
 	const onSelectedUser = (selected) => {
@@ -233,9 +233,12 @@ export const AddUser = (props) => {
 							value={`${formData.addAdInviteUser}`}
 							onChange={(e) => handleRadioChange(e, 'addAdInviteUser')}
 						>
-							<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
+							{process.env.REACT_APP_ISADDUSER_HIDE === 'false' && (
+								<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
+							)}
 							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
 						</RadioGroup>
+
 						{/* {props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />
