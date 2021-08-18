@@ -187,7 +187,12 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
-		if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+		if (
+			data.isSourceExist &&
+			(data.isParentOkr || data.isMyOkr) &&
+			data.okrViewKeyResults &&
+			data.okrViewKeyResults.find((item: any) => item.krStatusId !== 1)
+		) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
