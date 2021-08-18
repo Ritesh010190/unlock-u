@@ -183,9 +183,9 @@ export class DiagramSelectionHelper {
 						DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
 					this.IsOkrNode(actualObject)
 				) {
-					if (pendingNode) {
+					if (pendingNode && !e.target.closest('.kebab-icon')) {
 						this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
-					} else {
+					} else if (!e.target.closest('.kebab-icon')) {
 						this.ClearDynamicKrResults();
 					}
 				} else if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
