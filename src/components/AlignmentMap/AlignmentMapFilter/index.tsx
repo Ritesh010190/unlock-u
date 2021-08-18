@@ -119,7 +119,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		setPrivateOkr({ ...privateOkr, isChecked: false });
 
 		setSortValue('');
-		addDirectReportSortBy('');
+		if (addDirectReportSortBy) {
+			addDirectReportSortBy('');
+		}
 
 		setByTypes(byTypesFilters);
 		setFilterObjs(filters);
