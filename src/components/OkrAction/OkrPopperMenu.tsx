@@ -1,5 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import moment from 'moment';
+import React, { Fragment, useState } from 'react';
 import {
 	Badge,
 	ClickAwayListener,
