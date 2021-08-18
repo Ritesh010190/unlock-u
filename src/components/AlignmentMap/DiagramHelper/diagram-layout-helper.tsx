@@ -60,11 +60,7 @@ export class DiagramLayoutHelper {
 			) {
 				vSpace = 15;
 			}
-<<<<<<< HEAD
-			startY = myOkrData[i].offsetY + myOkrData[i].height / 2 + vSpace;
-=======
 			startY = nodes[0].offsetY + nodes[0].height / 2 + vSpace;
->>>>>>> 371fad329970763c192d1cbf530c4c59bf538f91
 			diagramIns.dataBind();
 		}
 		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);

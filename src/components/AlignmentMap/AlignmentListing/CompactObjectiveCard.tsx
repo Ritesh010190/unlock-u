@@ -1,18 +1,14 @@
-import { Box, IconButton, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import React, { useState, useEffect } from 'react';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
 import { IndividualSmallIcon, InfoIcon } from '../../../config/svg/CommonSvg';
 import OKRFlag from '../../../images/okrFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { getDifferenceBetweenDates } from '../../../config/utils';
-// import { GoalAttributes } from './GoalAttributes';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
-// const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -27,7 +23,6 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 		handleDeleteOkr,
 		goalDetailObject,
 		keyDetailObject,
-		setModalProps,
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
