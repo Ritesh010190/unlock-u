@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import moment from 'moment';
 import {
-	Box,
+	Badge,
 	ClickAwayListener,
 	Grow,
 	ListItemIcon,
@@ -467,7 +467,18 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment key={props.key}>
-			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			{alignmentMap ? (
+				<Badge
+					variant='dot'
+					className='chat-bubble'
+					color='secondary'
+					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr.isUnreadFeedback)}
+				>
+					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				</Badge>
+			) : (
+				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			)}
 			<Popper
 				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}
 				open={openMenu}
@@ -802,7 +813,17 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<ViewFeedback />
 													</ListItemIcon>
-													<ListItemText primary={t('menuItemReadFeedback')} />
+													<Badge
+														variant='dot'
+														className='chat-bubble'
+														color='secondary'
+														invisible={
+															(goalType === 'okr' && !okr?.isUnreadFeedback) ||
+															(goalType === 'kr' && !kr.isUnreadFeedback)
+														}
+													>
+														<ListItemText primary={t('menuItemReadFeedback')} />
+													</Badge>
 												</MenuItem>,
 											],
 											<MenuItem
