@@ -188,7 +188,7 @@ export class DiagramSelectionHelper {
 					} else {
 						this.ClearDynamicKrResults();
 					}
-				} else if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+				} else if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 					let krItemNode = this.GetKrResultItem(actualObject);
 
 					if (krItemNode && krItemNode.data) {
