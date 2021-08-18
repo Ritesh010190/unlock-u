@@ -567,6 +567,10 @@
 			}
 		}
 	}
+	.MuiBadge-anchorOriginTopRightRectangle {
+		top: 5px;
+		right: 7px;
+	}
 	.alignment-card-top {
 		.okr-after-edit {
 			padding-top: 1px;
@@ -1550,6 +1554,10 @@
 			}
 		}
 	}
+	.MuiBadge-anchorOriginTopRightRectangle {
+		top: 2px;
+		right: 4px;
+	}
 	.kr-list {
 		margin-top: 0px;
 		.kr-item {
@@ -1829,6 +1837,14 @@
 }
 body.alignment-body-class {
 	overflow: hidden;
+	.okr-tabs {
+		.MuiTab-root {
+			.MuiBadge-anchorOriginTopRightRectangle {
+				top: 1px;
+				right: -2px;
+			}
+		}
+	}
 }
 .compact-view.no-active {
 	.card-toggle-relaxed,
