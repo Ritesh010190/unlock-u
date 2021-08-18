@@ -24,17 +24,18 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
-import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import okrJsonData from './DiagramHelper/okr_data';
-import DiagramOverview from './DiagramHelper/diagram-overview-component';
+import okrJsonData from '../DiagramHelper/okr_data';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -44,6 +45,7 @@ let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
 let diagramRendered = false;
+let previouseActiveNode = null;
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -54,6 +56,7 @@ export default class CompactViewTeamMap extends SampleBase {
 			overviewProps: { diagramId: 'diagram' },
 		};
 		template = this.diagramTemplate.bind(this);
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
@@ -217,9 +220,41 @@ export default class CompactViewTeamMap extends SampleBase {
 			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick.bind(this));
 		}
 	}
+
 	handleDiagramAreaMouseClick(e) {
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+
+		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
+		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
+
+		if (
+			(!node && previouseActiveNode && previouseActiveNode.activeNode) ||
+			(node &&
+				previouseActiveNode &&
+				previouseActiveNode.activeNode &&
+				previouseActiveNode.objectiveId !== node.data.objectiveId)
+		) {
+			previouseActiveNode.activeNode = false;
+			if (!e.target.closest('.kebab-icon')) {
+				this.refreshNodeData(previouseActiveNode);
+			}
+		}
+
+		if (node) {
+			let pendingNode =
+				node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+			if (pendingNode) {
+				node.data.activeNode = true;
+				previouseActiveNode = { ...node.data };
+				setTimeout(() => {
+					if (!e.target.closest('.kebab-icon')) {
+						this.refreshNodeData(previouseActiveNode);
+					}
+				}, 0);
+			}
+		}
 	}
+
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
@@ -367,7 +402,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
-					<CompactObjectveCard
+					<ObjectiveCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -451,6 +486,7 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 	}
 	render() {
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
 		if (teamResult.length <= 0) {
@@ -477,7 +513,7 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane okr-view-relaxed'>
+			<Box className='diagram-control-pane okr-view-relaxed compact-tab'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>
@@ -682,6 +718,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
-} 
+}
 }
 */

@@ -24,12 +24,13 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
-import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
-import okrJsonData from './DiagramHelper/okr_data';
-import DiagramOverview from './DiagramHelper/diagram-overview-component';
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
+import okrJsonData from '../DiagramHelper/okr_data';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
 let diagramInstance;
 let template;
@@ -52,6 +53,7 @@ export default class RelaxedMap extends SampleBase {
 			overviewProps: { diagramId: 'diagram' },
 		};
 		template = this.diagramTemplate.bind(this);
+		DiagramHelperUtil.MapType = MapTypes.Relax;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
@@ -456,6 +458,7 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	render() {
+		DiagramHelperUtil.MapType = MapTypes.Relax;
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
