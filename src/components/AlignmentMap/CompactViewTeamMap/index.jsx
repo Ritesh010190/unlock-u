@@ -235,9 +235,15 @@ export default class CompactViewTeamMap extends SampleBase {
 				previouseActiveNode.objectiveId !== node.data.objectiveId)
 		) {
 			previouseActiveNode.activeNode = false;
-			if (!e.target.closest('.kebab-icon')) {
-				this.refreshNodeData(previouseActiveNode);
-			}
+
+			alignmentData.forEach((item) => {
+				if (previouseActiveNode.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+					item.activeNode = false;
+					setTimeout(() => {
+						this.refreshNodeData(item);
+					}, 0);
+				}
+			});
 		}
 
 		if (node) {
@@ -246,11 +252,14 @@ export default class CompactViewTeamMap extends SampleBase {
 			if (pendingNode) {
 				node.data.activeNode = true;
 				previouseActiveNode = { ...node.data };
-				setTimeout(() => {
-					if (!e.target.closest('.kebab-icon')) {
-						this.refreshNodeData(previouseActiveNode);
+				alignmentData.forEach((item) => {
+					if (node.data.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+						item.activeNode = true;
+						setTimeout(() => {
+							this.refreshNodeData(item);
+						}, 0);
 					}
-				}, 0);
+				});
 			}
 		}
 	}
