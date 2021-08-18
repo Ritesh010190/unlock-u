@@ -24,7 +24,7 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
 		) {
-			this.firstRowHeight = 178;
+			this.firstRowHeight = 109;
 			portYSpace = 20;
 		}
 		if (
@@ -123,6 +123,11 @@ export class DiagramOkrHelper {
 				height += resCount * this.krHeight + (resCount - 1) * this.krSpace + 14;
 			}
 			height += this.margin.bottom;
+		}
+		if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
+			if (node.data && node.data.objectiveType === 2) {
+				height = 113;
+			}
 		}
 		return height;
 	}
