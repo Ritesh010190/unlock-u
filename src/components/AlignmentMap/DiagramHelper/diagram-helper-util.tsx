@@ -1,5 +1,14 @@
+export enum MapTypes {
+	Relax = 0,
+	RelaxTeam = 1,
+	CompactViewOkr = 2,
+	CompactViewTeam = 3,
+	UltraCompactViewOkr = 4,
+	UltraCompactViewTeam = 5,
+}
 export class DiagramHelperUtil {
 	constructor() {}
+	static MapType: MapTypes;
 	static nodeSelectedStyle = {
 		strokeColor: 'rgba(57,158,247,255)',
 		fill: 'white',

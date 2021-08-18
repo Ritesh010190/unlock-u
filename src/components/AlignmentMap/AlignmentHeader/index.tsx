@@ -73,6 +73,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 	const [deleteTeamOkrKr, setDeleteTeamOkrKr] = useState<boolean>(false);
+	const [reloadTeam, setReloadTeam] = useState<boolean>(false);
+
 	const keyDetailObject = {
 		id: createUUID(),
 		goalKeyId: Enums.ZERO,
@@ -360,6 +362,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					autoHideDuration: 5000,
 				});
 				getAlignmentData();
+				setReloadTeam(true);
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				const errorMessages = Object.values(response?.data?.messageList);
 				if (errorMessages && errorMessages.length > 0) {
@@ -839,6 +842,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								getAlignmentData={getAlignmentData}
 								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 								deleteTeamOkrKr={deleteTeamOkrKr}
+								reloadTeam={reloadTeam}
 							/>
 						}
 					</AlignmentMapTabPanel>
