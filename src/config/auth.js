@@ -9,7 +9,6 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 
-const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
@@ -47,6 +46,7 @@ axios.interceptors.response.use(null, (error) => {
 	return Promise.reject(error);
 });
 const refreshToken = () => {
+	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	msalInstance
 		.acquireTokenSilent({
 			...loginRequest,
@@ -61,6 +61,7 @@ const refreshToken = () => {
 		});
 };
 const logoutUser = () => {
+	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	if (msalAccounts) {
 		msalInstance.logoutRedirect({
 			account: msalAccounts,

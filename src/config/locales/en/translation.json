@@ -693,5 +693,6 @@
 	"changeOrgLeader": "You are attempting to change the team leader of \"{{teamName}}\". This will have serious consequences with the OKRs this person has created, is contributing to, or is receiving contributions to",
 	"exitingObjective": "Would you like to move this Key Result in an existing Objective",
 	"leaveItAsIs": "If you are not sure leave it as is.",
-	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	
+	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	,
+	"userNotRegistered":"You are not registered in  \"{{domainName}}\" domain."
 }
