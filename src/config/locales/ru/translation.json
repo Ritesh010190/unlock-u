@@ -587,5 +587,5 @@
 	"AddAnotherGoal": "Add Another Goal",
 	"TypeObjectiveName": "Type Objective name...",
 	"TypeKeyResultName": "Type Key Result name...",
-	"userNotRegistered":"Вы не зарегистрированы в домене \"{{domainName}}\"."
+	"userNotRegistered":"Вы не зарегистрированы в домене \"{{domainName}}\". Просьба согласовать с администратором."
 }
