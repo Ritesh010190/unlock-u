@@ -1,8 +1,13 @@
 import React, { useEffect } from 'react';
-import { clearLocalStorage, getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
-import { HOME, ORGANIZATIONS,LOGOUT_INITIATOR_URL } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
 import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
@@ -25,8 +30,8 @@ export default function Login(props) {
 		const { instance, accounts } = useMsal();
 		const isAuthenticated = useIsAuthenticated();
 		const signInStatus = getLocalStorageItem('signInStatus');
-		const origin=window.location.host.indexOf('localhost') >= 0 ? 'dev.unlockokr.com' : window.location.host;
-		const isUserRegistered=false;
+		const origin = window.location.host.indexOf('localhost') >= 0 ? 'dev.unlockokr.com' : window.location.host;
+		const isUserRegistered = false;
 
 		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
@@ -39,28 +44,36 @@ export default function Login(props) {
 				})
 				.then((response) => {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-                    if (!signInStatus) {
-                        props.tenantAction(`subDomain=${origin}&emailId=${accounts[0] && accounts[0].username}`)
-                        .then(resp=>{ 
-                        //avoid multiple calls
-							if(resp.data.status==200)
-							{							
-							props.azureSignInAction({});
-							setLocalStorageItem('signInStatus', 200);
-							}
-							else
-							{
-								logoutUser();
-							}
-                         }).catch((e) => {
-							console.log(e);
-						});  
-                    }
+					if (!signInStatus) {
+						props
+							.tenantAction(`subDomain=${origin}&emailId=${accounts[0] && accounts[0].username}`)
+							.then((resp) => {
+								//avoid multiple calls
+								if (resp.data.status == 200) {
+									props.azureSignInAction({});
+									setLocalStorageItem('signInStatus', 200);
+								} else {
+									logoutUser();
+								}
+							})
+							.catch((e) => {
+								console.log(e);
+							});
+					}
 				});
 		}
-		return <h5 className='card-title'> `{(signInStatus && isUserRegistered) ? 'Welcome' (accounts[0].name) +'...'
-		: (!signInStatus && !isUserRegistered) ? "Loading..."
-		: t('userNotRegistered', {domainName: origin})}` </h5>;
+		return (
+			<h5 className='card-title'>
+				{' '}
+				`
+				{signInStatus && isUserRegistered
+					? 'Welcome'(accounts[0].name) + '...'
+					: !signInStatus && !isUserRegistered
+					? 'Loading...'
+					: t('userNotRegistered', { domainName: origin })}
+				`{' '}
+			</h5>
+		);
 	};
 
 	const logoutUser = () => {

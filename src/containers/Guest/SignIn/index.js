@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { sigInAction, updateStatus, azureSignInAction,tenantAction } from '../../../action/signin';
+import { sigInAction, updateStatus, azureSignInAction, tenantAction } from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../../action/common';
 

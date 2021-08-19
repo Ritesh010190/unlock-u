@@ -1,4 +1,4 @@
-import { signInAPI, logoutAPI, azureSignInAPI,tenantAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
 
