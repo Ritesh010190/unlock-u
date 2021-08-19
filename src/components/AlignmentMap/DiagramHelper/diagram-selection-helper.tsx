@@ -165,10 +165,10 @@ export class DiagramSelectionHelper {
 	OnNodeClick(actualObject: any, e: any) {
 		if (actualObject) {
 			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
-				this.ClearDynamicKrResults();
+				// this.ClearDynamicKrResults();
 				this.OnOkrIconClick(actualObject, 'contributor');
 			} else if (actualObject.id.indexOf('_sourceIcon') >= 0) {
-				this.ClearDynamicKrResults();
+				// this.ClearDynamicKrResults();
 				this.OnOkrIconClick(actualObject, 'source');
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
 				this.ClearDynamicKrResults();
@@ -183,9 +183,9 @@ export class DiagramSelectionHelper {
 						DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
 					this.IsOkrNode(actualObject)
 				) {
-					if (pendingNode && !e.target.closest('.kebab-icon')) {
+					if (pendingNode && !e.target.closest('.kebab-icon') && !e.target.closest('.connect-icon')) {
 						this.ShowDynamicKrResults(actualObject, this.diagramIns, this.diagramOkrHelper);
-					} else if (!e.target.closest('.kebab-icon')) {
+					} else if (!e.target.closest('.kebab-icon') && !e.target.closest('.connect-icon')) {
 						this.ClearDynamicKrResults();
 					}
 				} else if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
