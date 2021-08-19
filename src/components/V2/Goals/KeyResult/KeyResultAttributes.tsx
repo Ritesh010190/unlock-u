@@ -42,7 +42,6 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-// import { OKRTextEditor } from '../../../Common/OKRTextEditor';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr';
@@ -58,7 +57,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		keyData,
 		objectiveStartDate,
 		objectiveEndDate,
-		isKRAttributeUpdated,
 		setIsUpdated,
 		krAttrDateError,
 		setKeyAttribute,
@@ -336,8 +334,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setModalProps({
 					open: true,
 					type: 'AddKRContributor',
-					message:
-						'All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?',
+					message: t('metricChangeAlert'),
 					module: 'user',
 					event,
 					data,
@@ -889,10 +886,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				secondaryText: orgData.parentName,
 				imagePath: orgData.imagePath,
 				isChecked: false,
-				/*isChecked:
-					selValParent.indexOf(orgData.organisationId) !== -1 ||
-					(parentCounter[orgData.organisationId] &&
-						parentCounter[orgData.organisationId] === orgData.teamEmployees.length),*/
 				hasForm:
 					selValParent.indexOf(orgData.organisationId) !== -1 ||
 					(parentCounter[orgData.organisationId] &&
@@ -1021,7 +1014,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<OKRDrawer
-				headerTitle={'Key Result Attributes'}
+				headerTitle={t('KrAttributeText')}
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
@@ -1037,7 +1030,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
 							<Box className='kr-label-name'>
 								<TextField
-									label={t('keyResultTab')}
+									label={t('keyResult')}
 									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
@@ -1048,7 +1041,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									helperText={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText) || ''}
 									rows={2}
 									placeholder={t('TypeKeyResultName')}
-									InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
+									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 								/>
 							</Box>
 							<Box className='desc-action'>
@@ -1072,24 +1065,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											);
 										}}
 									/>
-									{/* <OKRTextEditor
-									className={'text-editor'}
-									toolbarClassName={'text-editor-toolbar'}
-									editorClassName={'text-editor-textarea'}
-									rootStyle={{}}
-									editorStyle={{}}
-									toolbarStyle={{}}
-									isToolbarVisible={false}
-									label={t('description')}
-									placeholder={t('objectiveDescPlaceholder')}
-									description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
-									handleEditorChange={(value: any) => {
-										updateKeyAttrDetail(
-											'keyNotes',
-											value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
-										);
-									}}
-								/> */}
 								</Box>
 							</Collapse>
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
@@ -1162,7 +1137,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<ListItemText
 													className='contributor-name myself-owner'
 													primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													secondary={<Typography variant='body2'>Myself</Typography>}
+													secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 												/>
 												<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
 											</Box>
@@ -1204,8 +1179,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
 										)
 									}
-									// minDate={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-									// maxDate={new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date())}
 									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
 									format='MMM d, yyyy'
@@ -1262,7 +1235,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box>
 							<Box className='kr-measure-unit'>
-								<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
+								<FormLabel component='legend'>{t('porgressMeasure')}</FormLabel>
 								<Box display='flex'>
 									{metricData.map((item: any) => {
 										const { Component } = item;
@@ -1313,7 +1286,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													: keyData.startValue || ''
 											}
 											className='current-value'
-											label={'Current'}
+											label={t('current')}
 											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
@@ -1360,7 +1333,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													: keyData.targetValue || ''
 											}
 											className='target-value'
-											label={'Target'}
+											label={t('target')}
 											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
@@ -1425,7 +1398,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{!currentUser && <FormLabel component='legend'>Assign Contributor(s)</FormLabel>}
+											{!currentUser && <FormLabel component='legend'>{t('assignContributor')}</FormLabel>}
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
@@ -1446,7 +1419,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
 													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-													// handleClick={onHandleShowAllContributors}
 												/>
 											)}
 										</Box>

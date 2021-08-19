@@ -31,9 +31,6 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
-		// if (anchorRef.current && anchorRef.current.contains(event.target)) {
-		// 	return;
-		// }
 		setOpenFilter(false);
 	};
 
@@ -76,7 +73,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 							props.filterCondition.type &&
 							props.filterCondition.type.filter((item: any) => item.checked).length > 0)) && (
 						<ListItem className='clear-all'>
-							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
+							<Link onClick={() => props.clearAllFilter()}>{t('clearAll')}</Link>
 						</ListItem>
 					)}
 				</List>

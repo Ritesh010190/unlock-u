@@ -187,7 +187,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col5'>
-								<Box className='btn-wrap'>Action</Box>
+								<Box className='btn-wrap'>{t('action')}</Box>
 							</ListItem>
 						</List>
 					</Box>
@@ -293,11 +293,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 											{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
 										</Typography>
 									</ListItem>
-									{/* <ListItem>
-										<Typography variant='body2' className='pending-text'>
-											{expandContributor?.krStatusName}
-										</Typography>
-									</ListItem> */}
 									<ListItem className='edit-row'>
 										<OKRButton
 											disabled={false}
@@ -329,7 +324,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							</Box>
 						)}
 						<Box className='kr-field-row'>
-							<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
+							<FormLabel component='legend'>{t('keyResult')}</FormLabel>
 							<Typography>
 								{expandContributor?.keyResult || keyData?.keyDescription || keyAttribute?.keyDescription || ''}
 							</Typography>

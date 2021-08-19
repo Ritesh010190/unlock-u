@@ -83,7 +83,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 							{listOkrResult.okrCount} {t('objectives')}
 						</ListItem>
 						<ListItem>
-							{listOkrResult.keyCount} {t('KeyResults')}
+							{listOkrResult.keyCount} {t('keyResults')}
 						</ListItem>
 					</List>
 					<List className='view-profile-progress'>

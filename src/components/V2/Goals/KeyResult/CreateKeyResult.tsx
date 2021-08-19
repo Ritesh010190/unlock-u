@@ -383,7 +383,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														module='add-key'
 													/>
 												</Box>
-												<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
+												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 											</Box>
 										</Box>
 										<Box className='okr-col4'>
@@ -439,7 +439,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											<Box className='bounce3'></Box>
 										</Box>
 									) : (
-										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 									)}
 								</Box>
 							) : (
