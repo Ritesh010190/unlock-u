@@ -98,8 +98,8 @@ export default class CompactViewOKRMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -242,7 +242,8 @@ export default class CompactViewOKRMap extends SampleBase {
 				if (
 					previouseActiveNode.objectiveId === item.objectiveId &&
 					!e.target.closest('.kebab-icon') &&
-					!e.target.closest('.connect-icon')
+					// !e.target.closest('.connect-icon')
+					((node && node.id.indexOf('_sourceIcon') < 0) || !node)
 				) {
 					item.activeNode = false;
 					previouseActiveNode.activeNode = false;
@@ -255,23 +256,30 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 
 		if (node) {
-			let pendingNode =
-				node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
-			if (pendingNode) {
-				node.data.activeNode = true;
-				previouseActiveNode = { ...node.data };
-				alignmentData.forEach((item) => {
-					if (
-						node.data.objectiveId === item.objectiveId &&
-						!e.target.closest('.kebab-icon') &&
-						!e.target.closest('.connect-icon')
-					) {
-						item.activeNode = true;
-						setTimeout(() => {
-							this.refreshNodeData(item);
-						}, 0);
-					}
-				});
+			if (
+				(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+					DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
+				diagramSelectionHelper.IsOkrNode(node)
+			) {
+				let pendingNode =
+					node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+				if (pendingNode) {
+					node.data.activeNode = true;
+					previouseActiveNode = { ...node.data };
+					alignmentData.forEach((item) => {
+						if (
+							node.data.objectiveId === item.objectiveId &&
+							!e.target.closest('.kebab-icon') &&
+							// !e.target.closest('.connect-icon')
+							node.id.indexOf('_sourceIcon') < 0
+						) {
+							item.activeNode = true;
+							setTimeout(() => {
+								this.refreshNodeData(item);
+							}, 0);
+						}
+					});
+				}
 			}
 		}
 	}
@@ -415,10 +423,10 @@ export default class CompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -452,10 +460,10 @@ export default class CompactViewOKRMap extends SampleBase {
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}

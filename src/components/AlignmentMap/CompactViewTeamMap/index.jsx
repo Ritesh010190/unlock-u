@@ -250,23 +250,29 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 
 		if (node) {
-			let pendingNode =
-				node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
-			if (pendingNode) {
-				node.data.activeNode = true;
-				previouseActiveNode = { ...node.data };
-				alignmentData.forEach((item) => {
-					if (
-						node.data.objectiveId === item.objectiveId &&
-						!e.target.closest('.kebab-icon') &&
-						!e.target.closest('.connect-icon')
-					) {
-						item.activeNode = true;
-						setTimeout(() => {
-							this.refreshNodeData(item);
-						}, 0);
-					}
-				});
+			if (
+				(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+					DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
+				diagramSelectionHelper.IsOkrNode(node)
+			) {
+				let pendingNode =
+					node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+				if (pendingNode) {
+					node.data.activeNode = true;
+					previouseActiveNode = { ...node.data };
+					alignmentData.forEach((item) => {
+						if (
+							node.data.objectiveId === item.objectiveId &&
+							!e.target.closest('.kebab-icon') &&
+							!e.target.closest('.connect-icon')
+						) {
+							item.activeNode = true;
+							setTimeout(() => {
+								this.refreshNodeData(item);
+							}, 0);
+						}
+					});
+				}
 			}
 		}
 	}
