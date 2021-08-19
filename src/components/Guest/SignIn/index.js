@@ -1,18 +1,22 @@
-import React, { useEffect } from 'react';
+import React, { useEffect,useState } from 'react';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
 	removeLocalStorageItem,
 	setLocalStorageItem,
 } from '../../../services/StorageService';
-import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
 import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
 import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
 
 export default function Login(props) {
+	const staticData = {
+		loadingMessage: 'Loading..'	
+	};
+	const [formData, setFormData] = useState(staticData);
 	const { instance } = useMsal();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -50,10 +54,16 @@ export default function Login(props) {
 							.then((resp) => {
 								//avoid multiple calls
 								if (resp.data.status == 200) {
-									props.azureSignInAction({});
+									setFormData({ ...formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+									setTimeout(() => {
+										props.azureSignInAction({});
+									}, 3000);
 									setLocalStorageItem('signInStatus', 200);
 								} else {
-									logoutUser();
+									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin})});
+									setTimeout(() => {
+										logoutUser();
+									}, 5000);
 								}
 							})
 							.catch((e) => {
@@ -62,18 +72,7 @@ export default function Login(props) {
 					}
 				});
 		}
-		return (
-			<h5 className='card-title'>
-				{' '}
-				`
-				{signInStatus && isUserRegistered
-					? 'Welcome'(accounts[0].name) + '...'
-					: !signInStatus && !isUserRegistered
-					? 'Loading...'
-					: t('userNotRegistered', { domainName: origin })}
-				`{' '}
-			</h5>
-		);
+		return (<h5 className='card-title'>{formData.loadingMessage}</h5>);
 	};
 
 	const logoutUser = () => {
@@ -192,7 +191,7 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<AuthenticatedTemplate>
-				<ProfileContent />
+				<ProfileContent/>
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
