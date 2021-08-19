@@ -1455,7 +1455,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		let goalType = type === 1 || type === 5 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResult')}`,
 		});
 
 		if (goalType === 2) {
@@ -1895,6 +1895,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</MenuItem>
 						</Select>
 						<OkrListingTabs
+							t={t}
 							handleTabChange={handleTabChange}
 							isTeamTabVisible={isTeamTabVisible}
 							tabValue={tabValue}

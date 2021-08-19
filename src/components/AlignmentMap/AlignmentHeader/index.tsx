@@ -227,7 +227,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		const id = type === 1 || type === 5 ? okr.objectiveId : keyData.krId;
 		let goalType = type === 1 || type === 5 ? 1 : 2;
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResult')}`,
 		});
 
 		const findKrLength = okr && okr.okrViewKeyResults ? okr.okrViewKeyResults?.length : 0;
@@ -716,6 +716,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										{t('alignmentMap')}
 									</Typography>
 									<AlignmentMapTabs
+										t={t}
 										tabValue={tabValue}
 										setTabFilter={setTabFilter}
 										tabFilter={tabFilter}

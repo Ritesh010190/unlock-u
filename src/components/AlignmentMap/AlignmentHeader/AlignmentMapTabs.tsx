@@ -34,6 +34,7 @@ function a11yProps(index: number) {
 
 export const AlignmentMapTabs: React.FC<any> = (props) => {
 	const {
+		t,
 		tabValue,
 		handleTabChange,
 		setTabFilter,
@@ -106,7 +107,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 			{userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
-					label='Direct Reports'
+					label={t('DirectReportsLable')}
 					onClick={() => {
 						addTeamOkrFilter(null);
 						addAlignmentFilter([]);

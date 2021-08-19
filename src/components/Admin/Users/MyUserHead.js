@@ -305,7 +305,7 @@ export default function MyUserHead(props) {
 									</ListItem>
 								)}
 								<ListItem className='clear-all'>
-									<Link onClick={() => clearSearch('all')}>{t('UsersHeadClearAll')}</Link>
+									<Link onClick={() => clearSearch('all')}>{t('clearAll')}</Link>
 								</ListItem>
 							</List>
 						</div>

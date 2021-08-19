@@ -541,7 +541,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										  ''
 								}
 								rows={2}
-								label='Objective'
+								label={t('objective')}
 								InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
 								fullWidth
 							/>
@@ -573,7 +573,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
 							}
 							rows={2}
-							label='Key Result'
+							label={t('keyResult')}
 							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
 							fullWidth
 						/>
@@ -752,7 +752,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.targetValue || ''}
 											className='target-value'
-											label={'Target'}
+											label={t('target')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
@@ -829,7 +829,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 					{type === 3 && !isWithParentObjective && (
 						<Box className='kr-field-row add-objective-dropdown'>
-							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
+							<FormLabel component='legend'>{t('exitingObjective')}</FormLabel>
 							<List
 								component='ul'
 								aria-label='Device settings'
@@ -898,7 +898,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 														<Box className='kr-short-info'>
 															<OKRButton
 																className='btn-grey-border'
-																text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+																text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} ${t('keyResult')}`}
 															/>
 															<Typography variant='body2'>
 																{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
@@ -929,7 +929,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								</MenuItem>
 							</Menu>
 							<Typography variant='body1' className='add-objective-short-des'>
-								If you are not sure leave it as is.
+								{t('leaveItAsIs')}
 							</Typography>
 						</Box>
 					)}
