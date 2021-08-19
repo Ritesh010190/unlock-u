@@ -106,6 +106,18 @@ export class DiagramOkrHelper {
 		}
 		return pts;
 	}
+	UpdatePorts(node: any) {
+		if (node && node.ports && node.ports.length > 0) {
+			let pt = this.getPortPoints(node, 'left');
+			node.ports[0].offset.x = pt.x;
+			node.ports[0].offset.y = pt.y;
+			if (node.ports.length > 1) {
+				pt = this.getPortPoints(node, 'right');
+				node.ports[1].offset.x = pt.x;
+				node.ports[1].offset.y = pt.y;
+			}
+		}
+	}
 	updateOverview() {
 		if (this.ref_overview && this.ref_overview.current) this.ref_overview.current.updateOverview();
 	}
