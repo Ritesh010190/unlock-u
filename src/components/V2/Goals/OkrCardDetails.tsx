@@ -86,6 +86,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<TeamsDashboard
+				{...props}
 				handleMenuAction={handleMenuAction}
 				teamsOKRDetails={teamsOKRDetails}
 				setAnchorEl={setAnchorEl}
