@@ -231,7 +231,6 @@ export default class CompactViewOKRMap extends SampleBase {
 
 		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
 		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
-
 		if (
 			(!node && previouseActiveNode && previouseActiveNode.activeNode) ||
 			(node &&
@@ -239,11 +238,15 @@ export default class CompactViewOKRMap extends SampleBase {
 				previouseActiveNode.activeNode &&
 				previouseActiveNode.objectiveId !== node.data.objectiveId)
 		) {
-			previouseActiveNode.activeNode = false;
-
 			alignmentData.forEach((item) => {
-				if (previouseActiveNode.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+				if (
+					previouseActiveNode.objectiveId === item.objectiveId &&
+					!e.target.closest('.kebab-icon') &&
+					!e.target.closest('.connect-icon')
+				) {
 					item.activeNode = false;
+					previouseActiveNode.activeNode = false;
+
 					setTimeout(() => {
 						this.refreshNodeData(item);
 					}, 0);
@@ -258,7 +261,11 @@ export default class CompactViewOKRMap extends SampleBase {
 				node.data.activeNode = true;
 				previouseActiveNode = { ...node.data };
 				alignmentData.forEach((item) => {
-					if (node.data.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+					if (
+						node.data.objectiveId === item.objectiveId &&
+						!e.target.closest('.kebab-icon') &&
+						!e.target.closest('.connect-icon')
+					) {
 						item.activeNode = true;
 						setTimeout(() => {
 							this.refreshNodeData(item);
