@@ -1,4 +1,4 @@
-import { signInAPI, logoutAPI, azureSignInAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
 
@@ -59,6 +59,12 @@ export const azureSignInAction = (data) => {
 					dispatch(showLoader(false));
 				})
 		);
+	};
+};
+
+export const tenantAction = (data) => {
+	return () => {
+		return tenantAPI(data);
 	};
 };
 

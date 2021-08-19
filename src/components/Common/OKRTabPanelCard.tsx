@@ -6,7 +6,7 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
-import { HOME, USER_VIEW, PEOPLEMAPS } from '../../config/app-url';
+import { HOME, USER_VIEW, PEOPLEMAPS, ALIGNMENTMAPS } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
@@ -118,31 +118,38 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								{props.tabFilter !== 'ultracompact' && (
 									<Typography variant='body2'>{directData?.designation}</Typography>
 								)}
-								<Typography
-									className='contribution-text'
-									variant='body2'
-									aria-owns={open ? 'mouse-over-popover' : undefined}
-									aria-haspopup='true'
-									onMouseOver={handleOpen}
-									onMouseLeave={handleClose}
-								>
-									<LinkIcon /> {directData?.contributions} Contribution(s)
-									<AlignmentOkrListPopover
-										{...props}
-										data={data?.data}
-										open={okropen}
-										setOpen={okrsetOpen}
-										anchorEl={okranchorEl}
-										setAnchorEl={setOkrAnchorEl}
-										directReportCard={true}
-										okrListKey={directData.directReportsObjectives}
-										scaleValue={scaleValue}
-										alignmentMapPopover={alignmentmapTab ? true : false}
-										popoverClassName={
-											alignmentmapTab ? 'okr-popover-dropdown scale-popover-dropdown' : 'okr-popover-dropdown'
-										}
-									/>
-								</Typography>
+
+								{props.panelUsed === ALIGNMENTMAPS ? (
+									<Typography
+										className='contribution-text'
+										variant='body2'
+										aria-owns={open ? 'mouse-over-popover' : undefined}
+										aria-haspopup='true'
+										onMouseOver={handleOpen}
+										onMouseLeave={handleClose}
+									>
+										<LinkIcon /> {directData?.contributions} Contribution(s)
+										<AlignmentOkrListPopover
+											{...props}
+											data={data?.data}
+											open={okropen}
+											setOpen={okrsetOpen}
+											anchorEl={okranchorEl}
+											setAnchorEl={setOkrAnchorEl}
+											directReportCard={true}
+											okrListKey={directData.directReportsObjectives}
+											scaleValue={scaleValue}
+											alignmentMapPopover={alignmentmapTab ? true : false}
+											popoverClassName={
+												alignmentmapTab ? 'okr-popover-dropdown scale-popover-dropdown' : 'okr-popover-dropdown'
+											}
+										/>
+									</Typography>
+								) : (
+									<Typography className='contribution-text' variant='body2' aria-haspopup='true'>
+										<LinkIcon /> {directData?.contributions} Contribution(s)
+									</Typography>
+								)}
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
@@ -220,8 +227,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									)}
 									<Box className='tabpanel-okr-counts'>
 										<Box className='okr-counts-text'>
-											<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
-											<Typography variant='body2'>{directData?.keyResultCount} Key Result(s)</Typography>
+											<Typography variant='body2'> {`${directData?.objectivesCount} ${t('objectives')}`}</Typography>
+											<Typography variant='body2'>{`${directData?.keyResultCount} ${t('keyResults')}`}</Typography>
 										</Box>
 									</Box>
 								</Box>

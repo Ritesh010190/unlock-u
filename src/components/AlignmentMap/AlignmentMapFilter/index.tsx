@@ -23,6 +23,7 @@ import { FilterIcon } from '../../../config/svg/CommonSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const {
+		t,
 		listOkrStatusResult,
 		addAlignmentFilter,
 		alignmentFilterData,
@@ -391,7 +392,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 										<Box className='private-public-filter'>
 											<List>
 												<ListItem>
-													<Typography variant='body2'>View Private OKRs</Typography>
+													<Typography variant='body2'>{t('viewPrivateOkrs')}</Typography>
 													<Switch
 														name='checkedB'
 														checked={privateOkr.isChecked}

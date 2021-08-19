@@ -383,9 +383,10 @@
 						}
 					}
 				}
-			}
-			.okr-keys-listing{
 				.obj-progress{
+					@include flex;
+					justify-content: center;
+					flex-direction: column;
 					.MuiSlider-root{
 						height: 6px;
 						.MuiSlider-rail,

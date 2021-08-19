@@ -142,7 +142,7 @@ export default function UpdateProfile(props) {
 						<div className='chip-wrapper'>
 							<Chip label={`${score}${t('percentScore')}`} />
 							<Chip label={`${objectives} ${t('goals')}`} />
-							<Chip label={`${keyResults} ${t('KeyResults')}`} />
+							<Chip label={`${keyResults} ${t('keyResults')}`} />
 						</div>
 					</div>
 				</div>
