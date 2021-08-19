@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -14,7 +14,7 @@ import { useSnackbar } from 'notistack';
 
 export default function Login(props) {
 	const staticData = {
-		loadingMessage: 'Loading..'	
+		loadingMessage: 'Loading..',
 	};
 	const [formData, setFormData] = useState(staticData);
 	const { instance } = useMsal();
@@ -60,7 +60,7 @@ export default function Login(props) {
 									}, 3000);
 									setLocalStorageItem('signInStatus', 200);
 								} else {
-									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin})});
+									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
 									setTimeout(() => {
 										logoutUser();
 									}, 5000);
@@ -72,7 +72,7 @@ export default function Login(props) {
 					}
 				});
 		}
-		return (<h5 className='card-title'>{formData.loadingMessage}</h5>);
+		return <h5 className='card-title'>{formData.loadingMessage}</h5>;
 	};
 
 	const logoutUser = () => {
@@ -191,7 +191,7 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<AuthenticatedTemplate>
-				<ProfileContent/>
+				<ProfileContent />
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
