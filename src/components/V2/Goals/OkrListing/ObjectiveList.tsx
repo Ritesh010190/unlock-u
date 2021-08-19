@@ -299,7 +299,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId) {
 				return true;
 			} else {
-				let isPending = false;
+				/*let isPending = false;
 				if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 					objective.myGoalsDetails.forEach((objectiveKr: any) => {
 						if (objectiveKr.krStatusId === Enums.KR_STATUS_PENDING) {
@@ -307,7 +307,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						}
 					});
 				}
-				return !isPending;
+				return !isPending;*/
 			}
 		} else if (
 			objective.goalTypeId === 2 &&
