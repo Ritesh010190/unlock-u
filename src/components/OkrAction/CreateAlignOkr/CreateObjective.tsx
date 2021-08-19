@@ -700,6 +700,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			apiRequest = updatedRequest;
 			isNew = false;
 		}
+		let currentOwner = apiRequest.owner;
+		apiRequest?.myGoalsDetails?.forEach((goalKrData:any) => {
+			goalKrData.owner = currentOwner;
+		});
 		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
