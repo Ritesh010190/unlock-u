@@ -35,7 +35,6 @@ export default function Login(props) {
 		const isAuthenticated = useIsAuthenticated();
 		const signInStatus = getLocalStorageItem('signInStatus');
 		const origin = window.location.host.indexOf('localhost') >= 0 ? 'dev.unlockokr.com' : window.location.host;
-		const isUserRegistered = false;
 
 		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
