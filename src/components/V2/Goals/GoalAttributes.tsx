@@ -70,9 +70,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				changeOwnerApi();
 			} else if (goalAttributeModalProps.type === 'KRAttr') {
 				handleDrawerClose({}, 'close');
-			} else if (goalAttributeModalProps.type === "1") {
+			} else if (goalAttributeModalProps.type === '1') {
 				updateStartDate(goalAttributeModalProps.date);
-			} else if (goalAttributeModalProps.type === "2") {
+			} else if (goalAttributeModalProps.type === '2') {
 				updateDueDate(goalAttributeModalProps.date);
 			}
 		}
