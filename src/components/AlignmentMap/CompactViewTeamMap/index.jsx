@@ -234,10 +234,13 @@ export default class CompactViewTeamMap extends SampleBase {
 				previouseActiveNode.activeNode &&
 				previouseActiveNode.objectiveId !== node.data.objectiveId)
 		) {
-			previouseActiveNode.activeNode = false;
-
 			alignmentData.forEach((item) => {
-				if (previouseActiveNode.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+				if (
+					previouseActiveNode.objectiveId === item.objectiveId &&
+					!e.target.closest('.kebab-icon') &&
+					!e.target.closest('.connect-icon')
+				) {
+					previouseActiveNode.activeNode = false;
 					item.activeNode = false;
 					setTimeout(() => {
 						this.refreshNodeData(item);
@@ -253,7 +256,11 @@ export default class CompactViewTeamMap extends SampleBase {
 				node.data.activeNode = true;
 				previouseActiveNode = { ...node.data };
 				alignmentData.forEach((item) => {
-					if (node.data.objectiveId === item.objectiveId && !e.target.closest('.kebab-icon')) {
+					if (
+						node.data.objectiveId === item.objectiveId &&
+						!e.target.closest('.kebab-icon') &&
+						!e.target.closest('.connect-icon')
+					) {
 						item.activeNode = true;
 						setTimeout(() => {
 							this.refreshNodeData(item);
