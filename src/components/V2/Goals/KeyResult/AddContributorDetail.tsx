@@ -157,15 +157,22 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				});
 				//Do not set assignment in case of team objective
 			} else {
-				setKRContributorDetail({
-					...contributorDefaultData,
-					...myObj,
-					//assignmentTypeId: Enums.ONE,
-					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
-					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
-				});
 				if (type === 1) {
+					setKRContributorDetail({
+						...contributorDefaultData,
+						...myObj,
+						assignmentTypeId: Enums.ONE,
+						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					});
 					setAssignmentTypeId(Enums.ONE);
+				} else {
+					setKRContributorDetail({
+						...contributorDefaultData,
+						...myObj,
+						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					});
 				}
 			}
 		} else {
