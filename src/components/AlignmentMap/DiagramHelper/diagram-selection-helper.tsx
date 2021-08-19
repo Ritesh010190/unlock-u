@@ -782,7 +782,8 @@ export class DiagramSelectionHelper {
 		if (parentNode !== this.dynamicKrInfo.parentNode) {
 			this.ClearDynamicKrResults(false);
 			this.dynamicKrInfo.parentNode = parentNode;
-			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(actualObject, diagramIns);
+
+			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(parentNode, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
 			this.dynamicKrInfo.parentHeight = parentNode.height;
 			this.diagramOkrHelper.firstRowHeight += 69;
@@ -802,11 +803,11 @@ export class DiagramSelectionHelper {
 			parentNode.offsetY = this.dynamicKrInfo.parentOffsetY;
 			let dynamicKrNodes = this.dynamicKrInfo.krNodes;
 			if (dynamicKrNodes && dynamicKrNodes.length > 0) {
+				parentNode.reactProps['setKrData'] = null;
 				for (let i = 0; i < dynamicKrNodes.length; i++) {
 					this.diagramIns.remove(dynamicKrNodes[i]);
 				}
 			}
-			let pt = this.diagramOkrHelper.getPortPoints(parentNode, 'left');
 			this.diagramOkrHelper.UpdatePorts(parentNode);
 			this.diagramIns.dataBind();
 			if (isLayout) {
@@ -816,6 +817,6 @@ export class DiagramSelectionHelper {
 			this.dynamicKrInfo.parentNode = null;
 		}
 	}
-	
+
 	//#endregion
 }

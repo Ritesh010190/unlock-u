@@ -165,7 +165,7 @@ export class DiagramOkrHelper {
 	CreateOkrTopItem(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let data = nodeModel.data;
-		data.diagramParentNodeId = nodeModel.id + '_okrItem';
+		data.diagramParentNodeId = nodeModel.id;
 		let okrTopItem = {
 			id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,

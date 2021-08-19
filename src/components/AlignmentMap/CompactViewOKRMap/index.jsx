@@ -98,8 +98,8 @@ export default class CompactViewOKRMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -253,7 +253,7 @@ export default class CompactViewOKRMap extends SampleBase {
 
 		if (node) {
 			let pendingNode =
-				node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+				node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
 			if (pendingNode) {
 				node.data.activeNode = true;
 				previouseActiveNode = { ...node.data };
@@ -277,17 +277,21 @@ export default class CompactViewOKRMap extends SampleBase {
 			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
 			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
 			if (nodeToUpdate) {
+				let okrProps = nodeToUpdate.reactProps.setOkrData.map((x) => x);
 				nodeToUpdate.data = data;
-				let reactProps = nodeToUpdate.reactProps;
-				reactProps.setOkrData.forEach((f) => {
+				okrProps.forEach((f) => {
 					console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});
-				if (reactProps.setKrData) {
-					reactProps.setKrData.forEach((f) => {
-						f({ data: {} });
-						f(nodeToUpdate);
+				if (nodeToUpdate.reactProps.setKrData) {
+					let krProps = nodeToUpdate.reactProps.setKrData.map((x) => x);
+					nodeToUpdate.reactProps['setKrData'] = null;
+					krProps.forEach((setFunc) => {
+						setFunc({ data: {} });
+						if (nodeToUpdate.reactProps.setKrData && nodeToUpdate.reactProps.setKrData.length > 0)
+							nodeToUpdate.reactProps.setKrData.pop();
+						setFunc(nodeToUpdate);
 					});
 				}
 				this.refreshKrHelpers(nodeToUpdate.data);
@@ -325,7 +329,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	setReactProps(nodeId, propName, propValue) {
-		if (diagramInstance && !diagramRendered) {
+		if (diagramInstance && (!diagramRendered || propName.indexOf('setKrData') >= 0)) {
 			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
 			if (actualNode) {
 				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
@@ -404,16 +408,16 @@ export default class CompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
 				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -441,10 +445,10 @@ export default class CompactViewOKRMap extends SampleBase {
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -731,6 +735,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
-} 
+}
 }
 */
