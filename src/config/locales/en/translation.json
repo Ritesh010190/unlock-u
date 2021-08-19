@@ -41,6 +41,10 @@
 	"peopleMap": "People Map",
 	"insights": "Insights",
 
+	"AllTabLabel": "ALL",
+	"TeamOkrsLabel": "Team OKRs",
+	"DirectReportsLable": "Direct Reports",
+
 	"nameLabel": "Name",
 	"namePlaceholder": "Type Name...",
 	"firstNameLabel": "First Name",
@@ -250,7 +254,6 @@
 	"errorRaisingRequest": "Error while raising Request 1:1",
 	"clearFilterLabel": "Clear Filter",
 	"myProgressLabel": "My Progress",
-	"objectivesLabel": "Objective(s)",
 
 	"organizations": "Organizations",
 	"roles": "Roles",
@@ -275,7 +278,8 @@
 
 	"notStardedCycle": "Your organization cycle duration hasn't started",
 	"people": "People",
-	"objectives": "Objectives",
+	"objectives": "Objective(s)",
+	"objective": "Objective",
 	"zoomToFit": "Zoom to fit",
 	"viewObjectives": "View Objective(s)",
 	"executionOfYourGoals": "A good team keeps you steady in execution of your Objectives!",
@@ -287,6 +291,7 @@
 	"globalSearchNoRecord": "Try using different search terms?",
 	"NoRecord": "No record found!",
 	"keyResults": "Key Result(s)",
+	"keyResult": "Key Result",
 	"noOkr": "Nothing to see! Now, why don't you spend this time to progress your KRs?",
 	"allDone": "All done here!",
 
@@ -347,6 +352,7 @@
 	"timeToAchieve": "Time to achieve them!",
 	"byTypeLabel": "By Type",
 	"byProgressLabel": "By Progress",
+	"viewPrivateOkrs": "View Private OKRs",
 	"watchingObjective": "You are watching {{name}}'s Objectives",
 	"watchingGoal": "You are watching {{name}}'s OKR Map ",
 
@@ -365,8 +371,6 @@
 	"top3KeyResults": "Top 3 Key Results",
 	"top6KeyResults": "Top 6 Key Results",
 	"top10KeyResults": "Top 10 Key Results",
-	"keyResultTab": "Key Result",
-	"KeyResults": "Key Results",
 	"contributors": "Contributors",
 	"percentage": "%",
 	"back": "Back",
@@ -380,7 +384,6 @@
 	"topKRWeek": "Top {{krweek}} Key Results",
 	"numberofFeedback": "Number of feedback",
 	"total": "Total:",
-	"objective": "Objective",
 
 	"goalAddedSuccessfully": "Objective added successfully!",
 	"errorwhileAddingGoal": "Error while adding an Objective",
@@ -498,7 +501,7 @@
 	"UsersEditUsers": "Edit Users",
 	"UsersEditUsersSelectOrg": "Please enter Organization",
 	"UsersActions": "Actions",
-	"UsersHeadClearAll": "Clear All",
+	"clearAll": "Clear All",
 
 	"commonDueDate": "Due Date",
 	"CommonChangeDate": "change date",
@@ -589,6 +592,7 @@
 	"saveAsDraft": "Save as Draft",
 	"discard": "Discard",
 	"current": "Current",
+	"target": "Target",
 	"manageProgress": "How will you manage progress?",
 	"addMessage": "Add a Message",
 	"addBtn": "Add",
@@ -597,10 +601,13 @@
 	"hideAllContributor": "Hide All Contributor(s)",
 	"currentTarget": "Current/Target",
 	"acceptance": "Acceptance",
+	"action": "Action",
 	"KRAssignmentType": "How would you like to assign this Key Result?",
 	"ObjectiveFor": "Who is this Objective for?",
 	"OKRAssignmentType": "Who would you want to assign to?",
 	"OKROwnerDetails": "Who is the owner?",
+	"mySelfLabel": "Myself",
+	"porgressMeasure": "How would you like to measure the progress?",
 	"linkObjeativeTitle": "Link this Objective to another Objective",
 	"linkObjeativeDescription": "Link to an Objective that this Objective will support. These can be Team Objectives.",
 	"standalone": "Standalone",
@@ -612,6 +619,7 @@
 	"decline": "Decline",
 	"deleteKRContributor": "Are you sure you want to delete this contributor?",
 	"blankValueText": "Please enter value",
+	"saved": "Saved",
 	"draft": "Draft",
 	"savedAsDraft": "Saved as Draft",
 	"archive": "Archive",
@@ -682,5 +690,8 @@
 	"letsAddAnotherKR": "Let’s add another key result",
 	"NoObjCreated": "No objective(s) created",
 	"apiLoading": "Searching...",
-	"changeOrgLeader": "You are attempting to change the team leader of \"{{teamName}}\". This will have serious consequences with the OKRs this person has created, is contributing to, or is receiving contributions to"
+	"changeOrgLeader": "You are attempting to change the team leader of \"{{teamName}}\". This will have serious consequences with the OKRs this person has created, is contributing to, or is receiving contributions to",
+	"exitingObjective": "Would you like to move this Key Result in an existing Objective",
+	"leaveItAsIs": "If you are not sure leave it as is.",
+	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	
 }
