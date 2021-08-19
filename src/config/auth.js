@@ -86,7 +86,6 @@ const toDate = (eObj) => {
 };
 
 const showErrorDialog = (error) => {
-	debugger;
 	const loginRequired = getLocalStorageItem('signInStatus');
 	if (error && error.status === 401 && loginRequired) {
 		//clearAllStorage();
