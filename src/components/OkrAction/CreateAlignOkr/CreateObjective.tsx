@@ -701,7 +701,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			isNew = false;
 		}
 		let currentOwner = apiRequest.owner;
-		apiRequest?.myGoalsDetails?.forEach((goalKrData:any) => {
+		apiRequest?.myGoalsDetails?.forEach((goalKrData: any) => {
 			goalKrData.owner = currentOwner;
 		});
 		if (validateAddContributorForm(apiRequest, type)) {
