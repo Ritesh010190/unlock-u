@@ -47,7 +47,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 	const getProgessStandalonePercentage = (item: any) => {
 		const { color } = getOkrProgressDetails({
 			value: item.score,
-			dueDate: item.dueDate,
+			dueDate: item.dueDate || item.endDate,
 		});
 		return (
 			<Typography className='kr-score' style={{ color: color }}>
