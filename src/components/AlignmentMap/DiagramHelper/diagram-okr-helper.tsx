@@ -106,6 +106,18 @@ export class DiagramOkrHelper {
 		}
 		return pts;
 	}
+	UpdatePorts(node: any) {
+		if (node && node.ports && node.ports.length > 0) {
+			let pt = this.getPortPoints(node, 'left');
+			node.ports[0].offset.x = pt.x;
+			node.ports[0].offset.y = pt.y;
+			if (node.ports.length > 1) {
+				pt = this.getPortPoints(node, 'right');
+				node.ports[1].offset.x = pt.x;
+				node.ports[1].offset.y = pt.y;
+			}
+		}
+	}
 	updateOverview() {
 		if (this.ref_overview && this.ref_overview.current) this.ref_overview.current.updateOverview();
 	}
@@ -153,7 +165,7 @@ export class DiagramOkrHelper {
 	CreateOkrTopItem(nodeModel: any, diagramIns: any) {
 		let margin = this.margin;
 		let data = nodeModel.data;
-		data.diagramParentNodeId = nodeModel.id + '_okrItem';
+		data.diagramParentNodeId = nodeModel.id;
 		let okrTopItem = {
 			id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
 			data: data,
@@ -279,7 +291,7 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
 		) {
-			krMarginLeft = -10;
+			krMarginLeft = 0; //-10;
 		}
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			let startY = node.offsetY - node.height / 2 + this.margin.top + this.firstRowHeight + this.krSpace + 18;
