@@ -66,7 +66,7 @@ export default function Login(props) {
 								}
 								setLocalStorageItem(
 									'TenantId',
-									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenantId : ''
+									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
 								);
 							})
 							.catch((e) => {
