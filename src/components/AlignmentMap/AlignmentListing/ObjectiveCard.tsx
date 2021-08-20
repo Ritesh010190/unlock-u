@@ -388,7 +388,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
-									{okr?.objectiveId}
 								</Box>
 								<Box className='okr-after-edit'>
 									<ListTooltip
