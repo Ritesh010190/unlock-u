@@ -163,6 +163,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			setLocalStorageItem('currentSearchedTeam', '{}');
 		}
 		return () => {
+			const objHeadClass = document.getElementById('obj-header');
+			objHeadClass?.classList.remove('sticky');
 			window.removeEventListener('scroll', scrollList);
 		};
 	});
