@@ -18,9 +18,10 @@ import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
-import { isModulePermission, isPermission, DrawerTransitionSetting } from '../../config/utils';
+import { isModulePermission, isPermission, DrawerTransitionSetting, getUserDetails } from '../../config/utils';
 import '../../styles/feedback.scss';
 import { useSnackbar } from 'notistack';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -197,6 +198,10 @@ export default function Feedback(props) {
 		feedbackOld,
 	} = props;
 	const { t } = useTranslation();
+	const userDetail = getUserDetails();
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
@@ -335,7 +340,6 @@ export default function Feedback(props) {
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		e.stopPropagation();
-		const { userDetail } = props;
 		let requestedTo = [];
 		if (Array.isArray(feedbackDetail.employeeId)) {
 			requestedTo = [...feedbackDetail.employeeId];
@@ -391,6 +395,15 @@ export default function Feedback(props) {
 			setWarningModalOpen(true);
 		} else {
 			handleWaringCloseModal(event, 1);
+		}
+
+		if (props.alignmentMap) {
+			if (props.tabValue === 0) {
+				props.getAlignmentData();
+			} else if (props.tabValue === 1) {
+				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				props.fetchTeamsAlignmentMap(data);
+			}
 		}
 	};
 
