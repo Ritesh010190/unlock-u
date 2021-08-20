@@ -294,36 +294,34 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * @param objective
 	 * @returns
 	 */
+
+	const hasPendingKr = (objective: any) => {
+		let isPending = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if(objectiveKr.contributors && objectiveKr.contributors.length>0){
+					objectiveKr.contributors.forEach((contributor:any) => {
+						if (contributor.employeeId === userDetail.employeeId && contributor.krStatusId === Enums.KR_STATUS_PENDING) {
+							isPending = true;
+						}
+					})
+				}
+			});
+		}
+		return !isPending;
+	}
 	const checkCanAddKr = (objective: any) => {
 		if (objective.teamId > 0) {
 			if (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId) {
-				return true;
-			} else {
-				/*let isPending = false;
-				if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
-					objective.myGoalsDetails.forEach((objectiveKr: any) => {
-						if (objectiveKr.krStatusId === Enums.KR_STATUS_PENDING) {
-							isPending = true;
-						}
-					});
-				}
-				return !isPending;*/
+				return hasPendingKr(objective);
 			}
 		} else if (
 			objective.goalTypeId === 2 &&
 			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 		) {
-			return true;
+			return hasPendingKr(objective);
 		} else if (objective.goalTypeId === 2) {
-			let isPending = false;
-			if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
-				objective.myGoalsDetails.forEach((objectiveKr: any) => {
-					if (objectiveKr.krStatusId === Enums.KR_STATUS_PENDING) {
-						isPending = true;
-					}
-				});
-			}
-			return !isPending;
+			return hasPendingKr(objective);
 		}
 		return false;
 	};
