@@ -242,7 +242,8 @@ export default class CompactViewOKRMap extends SampleBase {
 				if (
 					previouseActiveNode.objectiveId === item.objectiveId &&
 					!e.target.closest('.kebab-icon') &&
-					!e.target.closest('.connect-icon')
+					((node && node.id.indexOf('_sourceIcon') < 0) || !node) &&
+					((node && node.id.indexOf('_contributorIcon') < 0) || !node)
 				) {
 					item.activeNode = false;
 					previouseActiveNode.activeNode = false;
@@ -255,23 +256,29 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 
 		if (node) {
-			let pendingNode =
-				node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
-			if (pendingNode) {
-				node.data.activeNode = true;
-				previouseActiveNode = { ...node.data };
-				alignmentData.forEach((item) => {
-					if (
-						node.data.objectiveId === item.objectiveId &&
-						!e.target.closest('.kebab-icon') &&
-						!e.target.closest('.connect-icon')
-					) {
-						item.activeNode = true;
-						setTimeout(() => {
-							this.refreshNodeData(item);
-						}, 0);
-					}
-				});
+			if (
+				(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+					DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
+				diagramSelectionHelper.IsOkrNode(node)
+			) {
+				let pendingNode =
+					node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+				if (pendingNode) {
+					node.data.activeNode = true;
+					previouseActiveNode = { ...node.data };
+					alignmentData.forEach((item) => {
+						if (
+							node.data.objectiveId === item.objectiveId &&
+							!e.target.closest('.kebab-icon') &&
+							node.id.indexOf('_sourceIcon') < 0
+						) {
+							item.activeNode = true;
+							setTimeout(() => {
+								this.refreshNodeData(item);
+							}, 0);
+						}
+					});
+				}
 			}
 		}
 	}
@@ -284,17 +291,21 @@ export default class CompactViewOKRMap extends SampleBase {
 			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
 			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
 			if (nodeToUpdate) {
+				let okrProps = nodeToUpdate.reactProps.setOkrData.map((x) => x);
 				nodeToUpdate.data = data;
-				let reactProps = nodeToUpdate.reactProps;
-				reactProps.setOkrData.forEach((f) => {
+				okrProps.forEach((f) => {
 					console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});
-				if (reactProps.setKrData) {
-					reactProps.setKrData.forEach((f) => {
-						f({ data: {} });
-						f(nodeToUpdate);
+				if (nodeToUpdate.reactProps.setKrData) {
+					let krProps = nodeToUpdate.reactProps.setKrData.map((x) => x);
+					nodeToUpdate.reactProps['setKrData'] = null;
+					krProps.forEach((setFunc) => {
+						setFunc({ data: {} });
+						if (nodeToUpdate.reactProps.setKrData && nodeToUpdate.reactProps.setKrData.length > 0)
+							nodeToUpdate.reactProps.setKrData.pop();
+						setFunc(nodeToUpdate);
 					});
 				}
 				this.refreshKrHelpers(nodeToUpdate.data);
@@ -332,7 +343,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	setReactProps(nodeId, propName, propValue) {
-		if (diagramInstance && !diagramRendered) {
+		if (diagramInstance && (!diagramRendered || propName.indexOf('setKrData') >= 0)) {
 			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
 			if (actualNode) {
 				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
@@ -420,7 +431,7 @@ export default class CompactViewOKRMap extends SampleBase {
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
 				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
@@ -738,6 +749,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
-} 
+}
 }
 */
