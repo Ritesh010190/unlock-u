@@ -466,7 +466,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment key={props.key}>
-			{alignmentMap && okr.isMyOkr ? (
+			{alignmentMap && okr.isMyOkr && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
 				<Badge
 					variant='dot'
 					className='chat-bubble'

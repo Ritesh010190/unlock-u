@@ -25,16 +25,14 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	 * @param e eventObject
 	 * @param employeeObj Object
 	 */
-	const handleCardClick = async (e: any, employeeId: Number) => {
+	const handleCardClick = async (e: any, directData: any) => {
+		const employeeId = directData.employeeId;
 		e.stopPropagation();
 		e.preventDefault();
 		window.scroll(0, 150);
 		const dataObj = 'empId=' + employeeId;
 		const resp = await props.getUserById(dataObj);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-			if (resp.data.entity) {
-				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-			}
 			setLocalStorageItem(
 				'backUrl',
 				JSON.stringify({
@@ -44,9 +42,13 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			);
 
 			if (panelUsed === '/alignment-maps') {
+				setLocalStorageItem('currentUser', JSON.stringify(directData));
 				props.history.push(PEOPLEMAPS);
 				props.updateRoute(PEOPLEMAPS);
 			} else {
+				if (resp.data.entity) {
+					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+				}
 				props.resetOkr();
 				props.history.push(USER_VIEW);
 				props.updateRoute(USER_VIEW);
@@ -79,7 +81,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
 					onClick={(e) => {
-						handleCardClick(e, directData.employeeId);
+						handleCardClick(e, directData);
 					}}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
