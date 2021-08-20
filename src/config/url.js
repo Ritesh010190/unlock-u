@@ -21,3 +21,4 @@ export const AlignmentMap = `${BaseUrl}/okr/api`; //'https://okrservice-dev.comp
 
 /** tenant */
 export const Tenant = `${BaseUrl}/tenant`; //'https://okrservice-dev.compunnel.com/api';
+
