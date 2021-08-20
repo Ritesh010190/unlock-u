@@ -10,9 +10,12 @@ import { Enums } from '../../../config/enums';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+// import { GoalAttributes } from './GoalAttributes';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
+import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
@@ -385,6 +388,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='cardHeader-col1'>
 								<Box className='cardFlag'>
 									<img src={OKRFlag} alt={'Okr flag'} />
+									{okr?.objectiveId}
 								</Box>
 								<Box className='okr-after-edit'>
 									<ListTooltip
