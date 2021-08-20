@@ -299,17 +299,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		let isPending = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
-				if(objectiveKr.contributors && objectiveKr.contributors.length>0){
-					objectiveKr.contributors.forEach((contributor:any) => {
-						if (contributor.employeeId === userDetail.employeeId && contributor.krStatusId === Enums.KR_STATUS_PENDING) {
+				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
+					objectiveKr.contributors.forEach((contributor: any) => {
+						if (
+							contributor.employeeId === userDetail.employeeId &&
+							contributor.krStatusId === Enums.KR_STATUS_PENDING
+						) {
 							isPending = true;
 						}
-					})
+					});
 				}
 			});
 		}
 		return !isPending;
-	}
+	};
 	const checkCanAddKr = (objective: any) => {
 		if (objective.teamId > 0) {
 			if (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId) {

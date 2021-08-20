@@ -867,11 +867,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		);
 		data = [data];
 		let ownerId = 0;
-        if (goalDetail && goalDetail?.okr?.goalTypeId) {
-            ownerId = goalDetail.okr.owner;
-        } else {
-            ownerId = objectiveDetail.owner;
-        }
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
+			ownerId = goalDetail.okr.owner;
+		} else {
+			ownerId = objectiveDetail.owner;
+		}
 		let tCount = 0;
 		data.forEach((orgData: any) => {
 			let teamObj = {
@@ -912,7 +912,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-				if(ownerId !== childData.employeeId) {
+				if (ownerId !== childData.employeeId) {
 					let childKey = orgData.organisationId + '_' + childData.employeeId;
 					let isExists = selValChild.indexOf(childKey) !== -1;
 					let parentExists = false;
