@@ -58,14 +58,16 @@ export default function Login(props) {
 										props.azureSignInAction({});
 									}, 3000);
 									setLocalStorageItem('signInStatus', 200);
-									
 								} else {
 									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
 									setTimeout(() => {
 										logoutUser();
 									}, 5000);
 								}
-								setLocalStorageItem('TenantId', resp!=null && resp.data!=null && resp.data.entity!=null? resp.data.entity.tenantId:"");
+								setLocalStorageItem(
+									'TenantId',
+									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenantId : ''
+								);
 							})
 							.catch((e) => {
 								console.log(e);
