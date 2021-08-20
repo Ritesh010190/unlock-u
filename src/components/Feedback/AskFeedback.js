@@ -289,6 +289,10 @@ export default function AskFeedback(props) {
 				props.giveFeedback(giveFeedback);
 			} else if (props.alignmentMap) {
 				let feedTypeId = feedbackOnTypeId;
+				if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
+					feedTypeId = REQUEST_TYPE_KR;
+				}
+
 				let feedbackOnId = 0;
 				if (type === 'okr' && props.alignmentMap && objective.objectiveType) {
 					feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
