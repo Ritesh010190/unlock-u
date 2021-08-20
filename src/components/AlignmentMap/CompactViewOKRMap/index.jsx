@@ -248,9 +248,9 @@ export default class CompactViewOKRMap extends SampleBase {
 					item.activeNode = false;
 					previouseActiveNode.activeNode = false;
 
-					setTimeout(() => {
-						this.refreshNodeData(item);
-					}, 0);
+					//setTimeout(() => {
+					this.refreshNodeData(item);
+					//}, 0);
 				}
 			});
 		}
@@ -273,9 +273,9 @@ export default class CompactViewOKRMap extends SampleBase {
 							node.id.indexOf('_sourceIcon') < 0
 						) {
 							item.activeNode = true;
-							setTimeout(() => {
-								this.refreshNodeData(item);
-							}, 0);
+							//setTimeout(() => {
+							this.refreshNodeData(item);
+							//}, 0);
 						}
 					});
 				}
