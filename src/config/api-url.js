@@ -151,4 +151,4 @@ export const GET_LINK_OBJECTIVE_DATA = `${OkrManagement}/MyGoals/LinkObjectiveDe
 export const OWNER_CHANGE_DATA = `${OkrManagement}/MyGoals/ChangeOwner`;
 
 /** Tenant */
-export const TENANT_DATA = `${Tenant}/GetTenant`;
+export const TENANT_DATA = `${Tenant}/Tenant`;
