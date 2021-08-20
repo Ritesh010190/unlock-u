@@ -92,7 +92,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setGoalsAttribute(okr);
 			setObjectiveDetail({
 				...objectiveDetail,
-				owner: okr.owner 
+				owner: okr.owner,
 			});
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
