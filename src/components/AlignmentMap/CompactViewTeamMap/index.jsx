@@ -238,7 +238,8 @@ export default class CompactViewTeamMap extends SampleBase {
 				if (
 					previouseActiveNode.objectiveId === item.objectiveId &&
 					!e.target.closest('.kebab-icon') &&
-					!e.target.closest('.connect-icon')
+					((node && node.id.indexOf('_sourceIcon') < 0) || !node) &&
+					((node && node.id.indexOf('_contributorIcon') < 0) || !node)
 				) {
 					previouseActiveNode.activeNode = false;
 					item.activeNode = false;
@@ -264,7 +265,7 @@ export default class CompactViewTeamMap extends SampleBase {
 						if (
 							node.data.objectiveId === item.objectiveId &&
 							!e.target.closest('.kebab-icon') &&
-							!e.target.closest('.connect-icon')
+							node.id.indexOf('_sourceIcon') < 0
 						) {
 							item.activeNode = true;
 							setTimeout(() => {

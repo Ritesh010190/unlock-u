@@ -242,8 +242,8 @@ export default class CompactViewOKRMap extends SampleBase {
 				if (
 					previouseActiveNode.objectiveId === item.objectiveId &&
 					!e.target.closest('.kebab-icon') &&
-					// !e.target.closest('.connect-icon')
-					((node && node.id.indexOf('_sourceIcon') < 0) || !node)
+					((node && node.id.indexOf('_sourceIcon') < 0) || !node) &&
+					((node && node.id.indexOf('_contributorIcon') < 0) || !node)
 				) {
 					item.activeNode = false;
 					previouseActiveNode.activeNode = false;
@@ -270,7 +270,6 @@ export default class CompactViewOKRMap extends SampleBase {
 						if (
 							node.data.objectiveId === item.objectiveId &&
 							!e.target.closest('.kebab-icon') &&
-							// !e.target.closest('.connect-icon')
 							node.id.indexOf('_sourceIcon') < 0
 						) {
 							item.activeNode = true;

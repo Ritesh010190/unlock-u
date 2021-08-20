@@ -291,7 +291,7 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
 		) {
-			krMarginLeft = -10;
+			krMarginLeft = 0; //-10;
 		}
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
 			let startY = node.offsetY - node.height / 2 + this.margin.top + this.firstRowHeight + this.krSpace + 18;

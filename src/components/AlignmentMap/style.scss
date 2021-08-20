@@ -1846,7 +1846,7 @@ body.alignment-body-class {
 		}
 	}
 	.alignedRow {
-		transition: height 1s;
+		// transition: height 1s;
 		opacity: 1;
 		height: auto;
 		overflow: inherit;
@@ -1865,7 +1865,7 @@ body.alignment-body-class {
 	svg#diagram_diagramLayer_svg {
 		g {
 			rect {
-				transition: height 0.2s;
+				// transition: height 0.2s;
 			}
 		}
 	}
@@ -1874,7 +1874,7 @@ body.alignment-body-class {
 		opacity: 0;
 		&.compact-kr-view {
 			//transition: 1s;
-			@include animation(fade-in 1.5s);
+			// @include animation(fade-in 1.5s);
 			opacity: 1;
 			height: auto;
 		}
