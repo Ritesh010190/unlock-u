@@ -829,7 +829,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
-		let tCount = 0;
 		let selValParent: string[] = [];
 		let selValChild: string[] = [];
 		let selVal: string[] = [];
@@ -867,8 +866,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 		);
 		data = [data];
+		let ownerId = 0;
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
+			ownerId = goalDetail.okr.owner;
+		} else {
+			ownerId = objectiveDetail.owner;
+		}
+		let tCount = 0;
 		data.forEach((orgData: any) => {
-			tCount++;
 			let teamObj = {
 				id: orgData.organisationId,
 				fullName: orgData.organisationName,
@@ -907,60 +912,63 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-				let childKey = orgData.organisationId + '_' + childData.employeeId;
-				let isExists = selValChild.indexOf(childKey) !== -1;
-				let parentExists = false;
-				if (
-					selValParent.indexOf(orgData.organisationId) !== -1 ||
-					(parentCounter[orgData.organisationId] &&
-						parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
-				) {
-					//parentExists = true;
+				if (ownerId !== childData.employeeId) {
+					let childKey = orgData.organisationId + '_' + childData.employeeId;
+					let isExists = selValChild.indexOf(childKey) !== -1;
+					let parentExists = false;
+					if (
+						selValParent.indexOf(orgData.organisationId) !== -1 ||
+						(parentCounter[orgData.organisationId] &&
+							parentCounter[orgData.organisationId] === orgData.teamEmployees.length)
+					) {
+						//parentExists = true;
+					}
+					let childObj = {
+						id: orgData.organisationId + '_' + childData.employeeId,
+						isChecked: isExists || parentExists,
+						employeeId: childData.employeeId,
+						fullName: childData.firstName + ' ' + childData.lastName,
+						teamCount: childData.teamCount,
+						membersCount: childData.membersCount,
+						secondaryText: childData.designation,
+						imagePath: childData.imagePath,
+						backGroundColorCode: childData.backGroundColorCode,
+						colorCode: childData.colorCode,
+						canHaveForm: true,
+						isParent: false,
+						parentID: orgData.organisationId,
+						hasForm: isExists,
+						teamId: orgData.organisationId,
+						startDate: startDate,
+						dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
+					};
+					if (isExists === true) {
+						teamObj.expanded = true;
+					}
+					if (teamObj.isChecked === true) {
+						disabledNodes.push(childObj.id);
+					}
+					if (nodesData[childKey]) {
+						childObj = Object.assign(childObj, {
+							dueDate: nodesData[childKey]['dueDate'],
+							startValue: nodesData[childKey]['startValue'],
+							startDate: nodesData[childKey]['startDate'],
+							targetValue: nodesData[childKey]['targetValue'],
+						});
+						teamObj.expanded = true;
+					} else {
+						childObj = Object.assign(childObj, {
+							dueDate: teamObj['dueDate'],
+							startValue: teamObj['startValue'],
+							startDate: teamObj['startDate'],
+							targetValue: teamObj['targetValue'],
+						});
+					}
+					childrenData.push(childObj);
+					tCount++;
 				}
-				let childObj = {
-					id: orgData.organisationId + '_' + childData.employeeId,
-					isChecked: isExists || parentExists,
-					employeeId: childData.employeeId,
-					fullName: childData.firstName + ' ' + childData.lastName,
-					teamCount: childData.teamCount,
-					membersCount: childData.membersCount,
-					secondaryText: childData.designation,
-					imagePath: childData.imagePath,
-					backGroundColorCode: childData.backGroundColorCode,
-					colorCode: childData.colorCode,
-					canHaveForm: true,
-					isParent: false,
-					parentID: orgData.organisationId,
-					hasForm: isExists,
-					teamId: orgData.organisationId,
-					startDate: startDate,
-					dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				};
-				if (isExists === true) {
-					teamObj.expanded = true;
-				}
-				if (teamObj.isChecked === true) {
-					disabledNodes.push(childObj.id);
-				}
-				if (nodesData[childKey]) {
-					childObj = Object.assign(childObj, {
-						dueDate: nodesData[childKey]['dueDate'],
-						startValue: nodesData[childKey]['startValue'],
-						startDate: nodesData[childKey]['startDate'],
-						targetValue: nodesData[childKey]['targetValue'],
-					});
-					teamObj.expanded = true;
-				} else {
-					childObj = Object.assign(childObj, {
-						dueDate: teamObj['dueDate'],
-						startValue: teamObj['startValue'],
-						startDate: teamObj['startDate'],
-						targetValue: teamObj['targetValue'],
-					});
-				}
-				childrenData.push(childObj);
-				tCount++;
 			});
+			teamObj.membersCount = tCount;
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
