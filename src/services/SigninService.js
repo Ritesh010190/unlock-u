@@ -5,4 +5,4 @@ export const signInAPI = (data) => postRequest(`${SIGN_IN}`, data);
 export const ssoLoginAPI = (data) => postRequest(`${SSO_LOGIN}`, data);
 export const logoutAPI = (data) => postRequest(`${LOGOUT}`, data);
 export const azureSignInAPI = (data) => postRequest(`${AZURE_SIGN_IN}`, data);
-export const tenantAPI = (data) => getRequest(`${TENANT_DATA}?${data}`, data);
+export const tenantAPI = (data) => postRequest(`${TENANT_DATA}`, data);

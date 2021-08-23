@@ -49,7 +49,7 @@ export default function Login(props) {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
 					if (!signInStatus) {
 						props
-							.tenantAction(`subDomain=${origin}&emailId=${accounts[0] && accounts[0].username}`)
+							.tenantAction({ subDomain: origin, emailId: accounts[0] && accounts[0].username })
 							.then((resp) => {
 								//avoid multiple calls
 								if (resp.data.status == 200) {
@@ -64,6 +64,10 @@ export default function Login(props) {
 										logoutUser();
 									}, 5000);
 								}
+								setLocalStorageItem(
+									'TenantId',
+									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+								);
 							})
 							.catch((e) => {
 								console.log(e);

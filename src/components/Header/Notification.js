@@ -326,6 +326,10 @@ export default function Notification(props) {
 				removeLocalStorageItem('redirectUrl');
 				// history.push(HOME);
 				window.history.replaceState(null, '', 'unlock-me'); //added this because page is getting refreshed twice
+			} else if (item.url && item.url.includes('ChangeLeader')) {
+				handleNotificationClose();
+				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 		} catch (err) {}
 	};
