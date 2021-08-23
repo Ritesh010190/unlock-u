@@ -113,6 +113,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 						addAlignmentFilter([]);
 						addOrganisationFilter([]);
 						setTabFilter('compact');
+						setTabButtonFilter('directReport');
 					}}
 					{...a11yProps(2)}
 				/>
