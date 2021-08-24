@@ -62,6 +62,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										alignmentMapDescription={true}
 										characterCount={92}
 										titleClassName={'cardTitle'}
+										diagramInstance={props.diagramInstance}
 									/>
 								</Box>
 							</Box>
@@ -77,8 +78,9 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									handleAcceptDeclineClick={handleAcceptDeclineClick}
 									alignmentMap={true}
 									currentUser={currentUser}
-									poperPlacement={'bottom-start'}
+									//poperPlacement={'bottom-start'}
 									poperContainer={false}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>
@@ -141,6 +143,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								contributorDetailsType={true}
 								poperContainer={false}
 								contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
+								diagramInstance={props.diagramInstance}
+								alignmentMapTab={true}
 							/>
 						</Box>
 
@@ -162,6 +166,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>

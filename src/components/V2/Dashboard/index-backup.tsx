@@ -100,7 +100,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						</div>
 						<div className='okr-details'>
 							<Typography variant='body2'>
-								{t('objectivesLabel')}
+								{t('objectives')}
 								<span className='point'>{details?.objectiveCount || 0}</span>
 							</Typography>
 							{/* <Typography variant='body2' className=''>

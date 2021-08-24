@@ -1,7 +1,6 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import moment from 'moment';
+import React, { Fragment, useState } from 'react';
 import {
-	Box,
+	Badge,
 	ClickAwayListener,
 	Grow,
 	ListItemIcon,
@@ -78,7 +77,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -86,6 +85,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setOpenMenu(anchorEl ? false : true);
 		if (handleKebabClick) {
 			handleKebabClick(kr, type);
+		}
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
 
@@ -459,10 +461,23 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			}
 		}
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Fragment key={props.key}>
-			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			{alignmentMap && okr.isMyOkr && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
+				<Badge
+					variant='dot'
+					className='chat-bubble'
+					color='secondary'
+					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr.isUnreadFeedback)}
+				>
+					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				</Badge>
+			) : (
+				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			)}
 			<Popper
 				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}
 				open={openMenu}
@@ -473,7 +488,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
-						<Paper>
+						<Paper style={scaleStyle}>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									{peopleMap && [
@@ -797,7 +812,17 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<ViewFeedback />
 													</ListItemIcon>
-													<ListItemText primary={t('menuItemReadFeedback')} />
+													<Badge
+														variant='dot'
+														className='chat-bubble'
+														color='secondary'
+														invisible={
+															(goalType === 'okr' && !okr?.isUnreadFeedback) ||
+															(goalType === 'kr' && !kr.isUnreadFeedback)
+														}
+													>
+														<ListItemText primary={t('menuItemReadFeedback')} />
+													</Badge>
 												</MenuItem>,
 											],
 											<MenuItem

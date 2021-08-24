@@ -7,7 +7,7 @@ import {
 	translateMatrix,
 } from '@syncfusion/ej2-react-diagrams';
 import * as React from 'react';
-import { SampleBase } from '../sample-base';
+import { SampleBase } from '../RelaxedMap/sample-base';
 
 export default class DiagramOverview extends SampleBase {
 	ref_draggbleDiv: any;

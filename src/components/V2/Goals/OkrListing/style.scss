@@ -277,6 +277,20 @@
 					}
 				}
 			}
+			.delta-settings{
+                position: absolute;
+                @include flex;
+                align-items: center;
+                left: -50px;
+                p{
+                    padding-left: 3px;
+                    color: $color1;
+                    sup {
+                        vertical-align: super;
+                        font-size: smaller;
+                    }
+                }
+            }
 		}
 	}
 	.my-obj-listing-content {
@@ -366,6 +380,18 @@
 							ul {
 								padding-left: 0px;
 							}
+						}
+					}
+				}
+				.obj-progress{
+					@include flex;
+					justify-content: center;
+					flex-direction: column;
+					.MuiSlider-root{
+						height: 6px;
+						.MuiSlider-rail,
+						.MuiSlider-track{
+							height: 6px;
 						}
 					}
 				}
@@ -775,6 +801,17 @@
 				color: $color9;
 			}
 		}
+	}
+	.create-kr{
+		.obj-progress{
+			.MuiSlider-root{
+				height: 6px;
+				.MuiSlider-rail,
+				.MuiSlider-track{
+					height: 6px;
+				}
+			}
+		} 
 	}
 }
 .date-settings {
@@ -1215,8 +1252,8 @@
 	border-radius: 0.375em;
 	box-shadow: 0px 0.625em 1.875em $color3Light3;
 	background-color: $backgroundColor1;
-	min-width: 270px;
-	max-width: 270px;
+	min-width: 280px;
+	max-width: 280px;
 	min-height: 102px;
 	&:before {
 		content: '';
@@ -1259,9 +1296,14 @@
 		color: $color1;
 	}
 	.currency-updated-field {
-		display: flex;
-
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
 		position: relative;
+		border-bottom: 2px solid $color2Light1;
+		&:hover {
+			border-bottom: 2px solid $color1;
+		}
 		.MuiInputAdornment-positionStart {
 			position: absolute;
 			left: 0px;
@@ -1272,9 +1314,9 @@
 			}
 		}
 		.MuiTextField-root {
-			width: 100%;
+			max-width: 50%;
 			.MuiInputBase-root {
-				border-bottom: 2px solid $color2Light1;
+				border-bottom: none;
 
 				&::before,
 				&::after {
@@ -1288,7 +1330,7 @@
 			}
 			&:hover {
 				.MuiInputBase-root {
-					border-bottom: 2px solid $color1;
+					border-bottom: none;
 				}
 				.MuiInputAdornment-positionStart {
 					svg {
@@ -1300,9 +1342,8 @@
 			}
 		}
 		.current-traget-value {
-			position: absolute;
-			right: 0;
-			top: 5px;
+			max-width: 50%;
+			text-align: right;
 			.MuiTypography-root {
 				font-size: 14px;
 				color: $color3Light2;
@@ -2051,9 +2092,6 @@
 	}
 	.contributor-info {
 		padding-left: 1em;
-		.MuiTypography-root {
-			font-size: 14px;
-		}
 		.team-text-span {
 			padding: 0 0.625em;
 			background: #e3e5e5;

@@ -197,7 +197,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							value={orphanKRData?.startDate}
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
-								setOrphanKRData({ ...orphanKRData, startDate: new Date(formatDate(date) || new Date()) });
+								setOrphanKRData({ ...orphanKRData, startDate: formatDate(date) });
 								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
 							}}
@@ -216,7 +216,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								setOpenCalender(false);
 								setOrphanKRData({
 									...orphanKRData,
-									startDate: new Date(formatDate(detail.endOfMonthDate) || new Date()),
+									startDate: formatDate(detail.endOfMonthDate),
 								});
 								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
@@ -228,7 +228,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							value={orphanKRData?.dueDate}
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
-								setOrphanKRData({ ...orphanKRData, dueDate: new Date(formatDate(date) || new Date()) });
+								setOrphanKRData({ ...orphanKRData, dueDate: formatDate(date) });
 								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);
 							}}
@@ -247,7 +247,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								setOpenCalender(false);
 								setOrphanKRData({
 									...orphanKRData,
-									dueDate: new Date(formatDate(detail.endOfMonthDate) || new Date()),
+									dueDate: formatDate(detail.endOfMonthDate),
 								});
 								krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 								setIsAcceptKRFormUpdated(true);

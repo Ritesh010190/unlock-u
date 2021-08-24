@@ -28,6 +28,7 @@ import { SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -134,10 +135,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const filterKeyList = (id: any) => {
-		setNewKeyList((prevList: any) => {
-			const list = [...prevList];
-			return list.filter((ele: any) => ele.id !== id);
-		});
+		let newList = newKeyList.filter((ele: any) => ele.id !== id);
+		if (newList.length === 0) {
+			setIsAddClicked(false);
+		}
+		setNewKeyList(newList);
 	};
 
 	const handleCloseKrModal = (event: any, type: Number) => {
@@ -232,7 +234,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				expandKeyResult(null, goal, 'expand');
 				setTimeout(() => {
 					removeLocalStorageItem('lastSavedGoal');
-				}, 2000);
+				}, 5000);
 				return true;
 			}
 		} else {
@@ -285,6 +287,46 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			return false;
 		}
 		return true;
+	};
+
+	/**
+	 * added to check if a user can add KR
+	 * @param objective
+	 * @returns
+	 */
+
+	const hasPendingKr = (objective: any) => {
+		let isPending = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
+					objectiveKr.contributors.forEach((contributor: any) => {
+						if (
+							contributor.employeeId === userDetail.employeeId &&
+							contributor.krStatusId === Enums.KR_STATUS_PENDING
+						) {
+							isPending = true;
+						}
+					});
+				}
+			});
+		}
+		return !isPending;
+	};
+	const checkCanAddKr = (objective: any) => {
+		if (objective.teamId > 0) {
+			if (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId) {
+				return hasPendingKr(objective);
+			}
+		} else if (
+			objective.goalTypeId === 2 &&
+			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
+		) {
+			return hasPendingKr(objective);
+		} else if (objective.goalTypeId === 2) {
+			return hasPendingKr(objective);
+		}
+		return false;
 	};
 
 	return (
@@ -609,6 +651,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
+												{/* {!props.teamsOkr && <DeltaKrPopper {...props} kr={kr} userDetail={userDetail} />} */}
 												<OkrProgressBar
 													parentOkr={okr}
 													okr={kr}
@@ -684,7 +727,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && checkIfTeam(okr) && (
+							{!showArchiveList && !isLocked && !currentUser && checkCanAddKr(okr) && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'

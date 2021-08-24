@@ -33,13 +33,13 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { tabValue, handleTabChange, userDetail, isTeamTabVisible } = props;
+	const { t, tabValue, handleTabChange, userDetail, isTeamTabVisible } = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-			<Tab icon={<AllOkrsIcon />} label='All' {...a11yProps(0)} />
-			{isTeamTabVisible === true && <Tab icon={<TeamIcon />} label='Team OKRs' {...a11yProps(1)} />}
+			<Tab icon={<AllOkrsIcon />} label={t('AllTabLabel')} value={0} {...a11yProps(0)} />
+			{isTeamTabVisible === true && <Tab icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />}
 			{userDetail.directReports === true && (
-				<Tab icon={<DirectReportsIcon />} label='Direct Reports' {...a11yProps(2)} />
+				<Tab icon={<DirectReportsIcon />} label={t('DirectReportsLable')} value={2} {...a11yProps(2)} />
 			)}
 		</Tabs>
 	);

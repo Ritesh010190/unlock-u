@@ -247,7 +247,14 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className='alignment-card ultra-compact-view'>
 				<Box className='objective-section'>
-					<Box className='cardHeader'>
+					<Box
+						className={`cardHeader ${
+							okr.okrViewKeyResults &&
+							okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING)
+								? 'pending-header'
+								: ''
+						}`}
+					>
 						{/*{okr?.isContributorExist === true && (
 							<IconButton className='connect-icon connect-icon-first'>
 								<IndividualSmallIcon />
@@ -270,6 +277,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 									alignmentMapDescription={true}
 									characterCount={18}
 									titleClassName={'cardTitle'}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>
@@ -308,7 +316,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 										currentUser={currentUser}
 										handleDeleteOkr={handleDeleteOkr}
 										alignmentMap={true}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom-start'}
 										poperContainer={false}
 										openSettingsDrawer={openSettingsDrawer}
 										dataUpdated={dataUpdated}
@@ -316,6 +324,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 										goalDetail={goalDetail}
 										setGoalDetail={setGoalDetail}
 										isLocked={isLocked}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 						</Box>

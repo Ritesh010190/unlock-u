@@ -24,17 +24,18 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
-import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
-
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import okrJsonData from './DiagramHelper/okr_data';
+import okrJsonData from '../DiagramHelper/okr_data';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -42,15 +43,24 @@ let diagramLayoutHelper;
 let diagramSelectionHelper;
 let diagramOkrHelper;
 let alignmentData = [];
+let ref_overview;
 let diagramRendered = false;
+let previouseActiveNode = null;
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		template = this.diagramTemplate;
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		diagramRendered = false;
+		this.state = {
+			overviewProps: { diagramId: 'diagram' },
+		};
+		template = this.diagramTemplate.bind(this);
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
+		ref_overview = React.createRef();
 	}
 
 	updateNodeData(nextProps) {
@@ -130,14 +140,16 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
-		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+		// console.log('update', nextProps, nextProps.alignmentMapAction, this.props);
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps &&
+			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
-			this.props.alignmentMapAction.value &&
-			this.props.alignmentMapAction.value.length &&
+			// this.props.alignmentMapAction.value &&
+			// this.props.alignmentMapAction.value.length &&
 			nextProps.alignmentMapAction.status &&
 			nextProps.alignmentMapAction.status === 'PENDING'
 		) {
@@ -157,7 +169,12 @@ export default class CompactViewTeamMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType) {
+		if (
+			nextProps &&
+			nextProps.alignmentMapAction &&
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
+		) {
 			return true;
 		}
 		return false;
@@ -168,17 +185,22 @@ export default class CompactViewTeamMap extends SampleBase {
 			case 'Zoom In':
 				let zoomin = { type: 'ZoomIn', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomin);
+				this.updateOverview();
 				break;
 			case 'Zoom Out':
 				let zoomout = { type: 'ZoomOut', zoomFactor: 0.2 };
 				diagramInstance.zoomTo(zoomout);
+				this.updateOverview();
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				layoutDiagram();
+				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
 				expandAll();
+				break;
+			case 'Map':
+				ToggleButton();
 				break;
 			default:
 				break;
@@ -187,130 +209,80 @@ export default class CompactViewTeamMap extends SampleBase {
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
-			diagramContainer.removeEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			//diagramContainer.removeEventListener("mousemove", this.handleDiagramAreaMouseMove);
 			diagramContainer.removeEventListener('click', this.handleDiagramAreaMouseClick);
 		}
 	}
 	componentDidMount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
-			diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
-			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick);
+			//diagramContainer.addEventListener('mousemove', this.handleDiagramAreaMouseMove);
+			diagramContainer.addEventListener('click', this.handleDiagramAreaMouseClick.bind(this));
 		}
 	}
+
 	handleDiagramAreaMouseClick(e) {
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+
+		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
+		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
+
+		if (
+			(!node && previouseActiveNode && previouseActiveNode.activeNode) ||
+			(node &&
+				previouseActiveNode &&
+				previouseActiveNode.activeNode &&
+				previouseActiveNode.objectiveId !== node.data.objectiveId)
+		) {
+			alignmentData.forEach((item) => {
+				if (
+					previouseActiveNode.objectiveId === item.objectiveId &&
+					!e.target.closest('.kebab-icon') &&
+					!e.target.closest('.settings-btn') &&
+					((node && node.id.indexOf('_sourceIcon') < 0) || !node) &&
+					((node && node.id.indexOf('_contributorIcon') < 0) || !node)
+				) {
+					previouseActiveNode.activeNode = false;
+					item.activeNode = false;
+					setTimeout(() => {
+						this.refreshNodeData(item);
+					}, 0);
+				}
+			});
+		}
+
+		if (node) {
+			if (
+				(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+					DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
+				diagramSelectionHelper.IsOkrNode(node)
+			) {
+				let pendingNode =
+					node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+				if (pendingNode) {
+					node.data.activeNode = true;
+					previouseActiveNode = { ...node.data };
+					alignmentData.forEach((item) => {
+						if (
+							node.data.objectiveId === item.objectiveId &&
+							!e.target.closest('.kebab-icon') &&
+							!e.target.closest('.settings-btn') &&
+							node.id.indexOf('_sourceIcon') < 0
+						) {
+							item.activeNode = true;
+							setTimeout(() => {
+								this.refreshNodeData(item);
+							}, 0);
+						}
+					});
+				}
+			}
+		}
 	}
+
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
 	}
-	diagramTemplate = (node) => {
-		if (node.data) {
-			if (node.data.objectiveType === 2) {
-				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
-				return (
-					<CompactStandaloneCard
-						{...this.props}
-						data={nodeObj}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-					/>
-				);
-			}
-			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
-				return (
-					<IconButton className='connect-icon connect-icon-first'>
-						<IndividualSmallIcon />
-					</IconButton>
-				);
-			}
-			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-				);
-			}
-			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
-				return (
-					<KrResultItemCard
-						{...this.props}
-						data={node}
-						krItemId={node.data.krItemId}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						showAddGoalForm={this.props.showAddGoalForm}
-						showAddGoal={this.props.showAddGoal}
-						durationCycleDetail={this.props.durationCycleDetail}
-						currentCycleEndDate={this.props.currentCycleEndDate}
-						currentCycleId={this.props.currentCycleId}
-						year={this.props.year}
-						t={this.props.t}
-						fetchOkr={this.props.fetchOkr}
-						setGoalDetail={this.props.setGoalDetail}
-						setIsGoalCreated={this.props.setIsGoalCreated}
-						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
-						setFormSubmit={this.props.setFormSubmit}
-						formSubmit={this.props.formSubmit}
-						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
-			}
-			if (node.id.indexOf('okrItem') >= 0) {
-				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
-				return (
-					<CompactObjectveCard
-						{...this.props}
-						data={nodeObj}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						showAddGoalForm={this.props.showAddGoalForm}
-						showAddGoal={this.props.showAddGoal}
-						durationCycleDetail={this.props.durationCycleDetail}
-						currentCycleEndDate={this.props.currentCycleEndDate}
-						currentCycleId={this.props.currentCycleId}
-						year={this.props.year}
-						t={this.props.t}
-						fetchOkr={this.props.fetchOkr}
-						setGoalDetail={this.props.setGoalDetail}
-						setIsGoalCreated={this.props.setIsGoalCreated}
-						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
-						setFormSubmit={this.props.setFormSubmit}
-						formSubmit={this.props.formSubmit}
-						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
-						isLocked={this.props.isLocked}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
-			}
-		}
-		return '';
-	};
-
 	refreshNodeData(data) {
 		let objectiveUniqueId = data.objectiveUniqueId;
 		if (diagramInstance && objectiveUniqueId) {
@@ -380,7 +352,117 @@ export default class CompactViewTeamMap extends SampleBase {
 			}
 		}
 	}
-
+	diagramTemplate(node) {
+		if (node.data) {
+			if (node.data.objectiveType === 2) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
+				return (
+					<CompactStandaloneCard
+						{...this.props}
+						data={nodeObj}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
+					/>
+				);
+			}
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
+				return (
+					<IconButton className='connect-icon connect-icon-first'>
+						<IndividualSmallIcon />
+					</IconButton>
+				);
+			}
+			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
+				return (
+					<IconButton className='connect-icon connect-icon-arrow'>
+						<RightArrowIcon />
+					</IconButton>
+				);
+			}
+			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+				const [nodeObj, setKrData] = React.useState(node);
+				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
+				return (
+					<KrResultItemCard
+						{...this.props}
+						data={nodeObj}
+						krItemId={node.data.krItemId}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						showAddGoalForm={this.props.showAddGoalForm}
+						showAddGoal={this.props.showAddGoal}
+						durationCycleDetail={this.props.durationCycleDetail}
+						currentCycleEndDate={this.props.currentCycleEndDate}
+						currentCycleId={this.props.currentCycleId}
+						year={this.props.year}
+						t={this.props.t}
+						fetchOkr={this.props.fetchOkr}
+						setGoalDetail={this.props.setGoalDetail}
+						setIsGoalCreated={this.props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+						setFormSubmit={this.props.setFormSubmit}
+						formSubmit={this.props.formSubmit}
+						isGoalCreated={this.props.isGoalCreated}
+						keyDetailObject={this.props.keyDetailObject}
+						goalDetailObject={this.props.goalDetailObject}
+						diagramInstance={diagramInstance}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+			if (node.id.indexOf('okrItem') >= 0) {
+				const [nodeObj, setOkrData] = React.useState(node);
+				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
+				return (
+					<ObjectiveCard
+						{...this.props}
+						data={nodeObj}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						showAddGoalForm={this.props.showAddGoalForm}
+						showAddGoal={this.props.showAddGoal}
+						durationCycleDetail={this.props.durationCycleDetail}
+						currentCycleEndDate={this.props.currentCycleEndDate}
+						currentCycleId={this.props.currentCycleId}
+						year={this.props.year}
+						t={this.props.t}
+						fetchOkr={this.props.fetchOkr}
+						setGoalDetail={this.props.setGoalDetail}
+						setIsGoalCreated={this.props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
+						setFormSubmit={this.props.setFormSubmit}
+						formSubmit={this.props.formSubmit}
+						isGoalCreated={this.props.isGoalCreated}
+						keyDetailObject={this.props.keyDetailObject}
+						goalDetailObject={this.props.goalDetailObject}
+						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
+					/>
+				);
+			}
+		}
+		return '';
+	}
 	setDiagramTimer() {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
@@ -388,8 +470,39 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 		diagramTimer = setTimeout(() => {
 			this.toggleDiagramLoading(false);
-			onAfterDiagramCreated();
+			this.onAfterDiagramCreated();
+			diagramRendered = true;
 		}, 10);
+	}
+	onAfterDiagramCreated() {
+		if (diagramInstance && diagramInstance.nodes) {
+			diagramInstance.layout.type = null;
+			diagramSelectionHelper.DoReverseConnection(diagramInstance);
+			diagramOkrHelper.CreateOkrNodes(diagramInstance);
+			this.layoutDiagram();
+			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			for (let i = 0; i < nodes.length; i++) {
+				let n = nodes[i];
+				n.style.strokeColor = '#9CD3FF';
+				n.style.fill = 'white';
+			}
+			diagramInstance.reset();
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			diagramInstance.dataBind();
+			//console.log('Dynamic creation done');
+		}
+	}
+	layoutDiagram() {
+		if (diagramInstance) {
+			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			diagramOkrHelper['ref_overview'] = ref_overview;
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			//this.updateOverview();
+		}
+	}
+	updateOverview() {
+		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview();
 	}
 	toggleDiagramLoading(isShow) {
 		let wText = document.querySelector('.control-section .welcome-content');
@@ -398,30 +511,41 @@ export default class CompactViewTeamMap extends SampleBase {
 		}
 	}
 	render() {
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		alignmentData = teamResult;
-		alignmentData =
-			alignmentData &&
-			alignmentData.length > 0 &&
-			alignmentData.map((item, i) => {
-				//item.index = i + 1;
-				if (item.parent.length === 0) {
-					item.parent = '';
-				}
-				return item;
-			});
-		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+		if (teamResult.length <= 0) {
+			return (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography>Loading...</Typography>
+					</Box>
+				</Box>
+			);
+		} else {
+			alignmentData = teamResult;
+			alignmentData =
+				alignmentData &&
+				alignmentData.length > 0 &&
+				alignmentData.map((item, i) => {
+					//item.index = i + 1;
+					if (item.parent.length === 0) {
+						item.parent = '';
+					}
+					return item;
+				});
+			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+		}
 
 		return (
-			<Box className='diagram-control-pane okr-view-relaxed'>
+			<Box className='diagram-control-pane okr-view-relaxed compact-tab'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>
 						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
-								clicked={this.onItemClick}
+								clicked={this.onItemClick.bind(this)}
 								items={[
 									{
 										type: 'Button',
@@ -437,10 +561,15 @@ export default class CompactViewTeamMap extends SampleBase {
 									},
 									{
 										type: 'Button',
+										text: 'Map',
+									},
+									{
+										type: 'Button',
 										//tooltipText: 'Reset',
 										text: 'Reset',
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},
+
 									/*{
 										type: 'Button',
 										//tooltipText: 'Reset',
@@ -494,9 +623,15 @@ export default class CompactViewTeamMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							scrollChange={() => {
+								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
+									this.updateOverview();
+								}
+							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
+						<DiagramOverview ref={ref_overview} {...this.state.overviewProps}></DiagramOverview>
 					</Box>
 				</Box>
 				{/* <button onClick={() => expandAll()}>Expand All</button> */}
@@ -521,9 +656,12 @@ function nodeDefaults(obj, diagram) {
 		};
 		obj.width = 500;
 		if (obj.data.objectiveType === 2) {
-			obj.id = 'sta-' + obj.data.objectiveUniqueId;
+			if (obj.data.krUniqueId) {
+				obj.id = 'sta-' + obj.data.krUniqueId;
+			} else {
+				obj.id = 'sta-' + obj.data.objectiveUniqueId;
+			}
 		}
-		//obj.width = 520;
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
 	}
@@ -548,6 +686,23 @@ function connectorDefaults(connector, diagram) {
 		return connector;
 	}
 }
+function ToggleButton() {
+	let element = document.querySelectorAll("[aria-label^='Map']");
+	let x = document.getElementById('overview-panel');
+	if (x.style.visibility === 'hidden') {
+		x.style.visibility = 'visible';
+		x.style.opacity = 1;
+		element.forEach(function (tile) {
+			tile.classList.add('active');
+		});
+	} else {
+		x.style.visibility = 'hidden';
+		x.style.opacity = 0;
+		element.forEach(function (tile) {
+			tile.classList.remove('active');
+		});
+	}
+}
 function expandAll(isOnLoad = false) {
 	//fits the diagram content within the viewport
 	// if (diagramInstance) {
@@ -564,7 +719,7 @@ function expandAll(isOnLoad = false) {
 	}
 	// }
 }
-function onAfterDiagramCreated() {
+/* function onAfterDiagramCreated() {
 	if (diagramInstance && diagramInstance.nodes) {
 		diagramInstance.layout.type = null;
 		diagramSelectionHelper.DoReverseConnection(diagramInstance);
@@ -589,3 +744,5 @@ function layoutDiagram() {
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
 }
+}
+*/

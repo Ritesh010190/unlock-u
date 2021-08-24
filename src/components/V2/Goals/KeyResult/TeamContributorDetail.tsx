@@ -202,7 +202,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							error={krAttrDateError.type === 'objectiveName' && krAttrDateError?.error}
 							helperText={krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText}
 							rows={2}
-							label='Objective'
+							label={t('objective')}
 							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
 							fullWidth
 						/>
@@ -226,7 +226,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							error={krAttrDateError.type === 'keyResult' && krAttrDateError?.error}
 							helperText={krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText}
 							rows={2}
-							label='Key Result'
+							label={t('keyResult')}
 							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
 							fullWidth
 						/>
@@ -260,10 +260,9 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			<Fragment>
 				<Box className=''>{getBecomeAContributor()}</Box>
 				<Box className='teams-okr-btns contributorPopup'>
-					{/* <span className="backBtn" onClick={handleBack}>back</span> */}
 					<Button className='backBtn' onClick={handleBack}>
 						{<KeyboardBackspaceIcon />}
-						Back
+						{t('back')}
 					</Button>
 					<Box display='flex' justifyContent='flex-end'>
 						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />

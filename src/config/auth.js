@@ -8,11 +8,16 @@ import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
+import {DefaultOrigin} from '../config/constant';
 
-const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
+
+	//set token in header
+	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
+	req.headers['Authorization'] = 'Bearer ' + tokenId;
+
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -21,19 +26,8 @@ axios.interceptors.request.use((req) => {
 	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
 
 	if (loginRequired && userDetail) {
-		if (token === null || tokenExpTime < Date.now()) {
-			msalInstance
-				.acquireTokenSilent({
-					...loginRequest,
-					account: msalAccounts,
-				})
-				.then((response) => {
-					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-				})
-				.catch((error) => {
-					console.log(error);
-					logoutUser();
-				});
+		if (token === null || tokenExpTime <= toDate(Date.now())) {
+			refreshToken();
 		}
 	}
 	if (
@@ -54,11 +48,44 @@ axios.interceptors.request.use((req) => {
 });
 
 axios.interceptors.response.use(null, (error) => {
-	showErrorDialog(error.response);
+	showErrorDialog(error);
 	return Promise.reject(error);
 });
 
+const showErrorDialog = (error) => {
+	const loginRequired = getLocalStorageItem('signInStatus');
+	if (error && error.response && error.response.status === 401 && loginRequired) {
+		//clearAllStorage();
+		refreshToken();		
+		setTimeout(() => {		
+			error.config.__isRetryRequest = true;
+			return axios.request(error.config);
+		}, 3000);
+	} else if (error && error.response.status === 403 && loginRequired) {
+		window.location = '/forbidden';
+	}
+	//  else if (checkSessionExpiration() && loginRequired) {
+	// 	//clearAllStorage();
+	// }
+};
+
+const refreshToken = () => {
+	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+	msalInstance
+		.acquireTokenSilent({
+			...loginRequest,
+			account: msalAccounts,
+		})
+		.then((response) => {
+			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+		})
+		.catch((error) => {
+			console.log(error);
+			//logoutUser();
+		});
+};
 const logoutUser = () => {
+	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	if (msalAccounts) {
 		msalInstance.logoutRedirect({
 			account: msalAccounts,
@@ -82,17 +109,6 @@ const toDate = (eObj) => {
 	return currentDate;
 };
 
-const showErrorDialog = (error) => {
-	const loginRequired = getLocalStorageItem('signInStatus');
-	if (error && error.status === 401 && loginRequired) {
-		clearAllStorage();
-	} else if (error && error.status === 403 && loginRequired) {
-		window.location = '/forbidden';
-	} else if (checkSessionExpiration() && loginRequired) {
-		clearAllStorage();
-	}
-};
-
 const clearAllStorage = () => {
 	store.dispatch(showHideSnackbar(true));
 	setTimeout(() => {
@@ -104,21 +120,23 @@ const clearAllStorage = () => {
 
 export const request = async (path, data, method) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
-	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
+	const originHost =
+		window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
-			authorization: `Bearer ${tokenId}`,
-			controlerheader: `${tokenId}`,
-			ControllerHeader: `${tokenId}`,
+			OriginHost: originHost,
+			TenantId: tenantId,
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
 	} else {
 		headers = {
 			'Content-Type': 'application/json',
-			authorization: `Bearer ${tokenId}`,
+			OriginHost: originHost,
+			TenantId: tenantId,
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -140,9 +158,14 @@ export const putRequest = (path, data) => request(path, data, 'PUT');
 
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
+	const originHost =
+		window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
+		Origin: originHost,
+		TenantId: tenantId,
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};

@@ -1,12 +1,22 @@
-import React, { useEffect } from 'react';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { useSnackbar } from 'notistack';
+import React, { useEffect, useState } from 'react';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../../../services/StorageService';
 import '../../../styles/login.scss';
-import { HOME, ORGANIZATIONS } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
 import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
 
 export default function Login(props) {
+	const staticData = {
+		loadingMessage: 'Loading..',
+	};
+	const [formData, setFormData] = useState(staticData);
 	const { instance } = useMsal();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -20,8 +30,12 @@ export default function Login(props) {
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
 	const ProfileContent = () => {
+		const { t } = useTranslation();
 		const { instance, accounts } = useMsal();
 		const isAuthenticated = useIsAuthenticated();
+		const signInStatus = getLocalStorageItem('signInStatus');
+		const origin = window.location.host.indexOf('localhost') >= 0 ? 'dev.unlockokr.com' : window.location.host;
+
 		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
 			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
@@ -33,15 +47,51 @@ export default function Login(props) {
 				})
 				.then((response) => {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-					const signInStatus = getLocalStorageItem('signInStatus');
 					if (!signInStatus) {
-						//avoid multiple calls
-						props.azureSignInAction({});
 						setLocalStorageItem('signInStatus', 200);
+						props
+							.tenantAction({ subDomain: origin, emailId: accounts[0] && accounts[0].username })
+							.then((resp) => {
+								//avoid multiple calls
+								if (resp.data.status == 200) {
+									setFormData({ ...formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+									setTimeout(() => {
+										props.azureSignInAction({});
+									}, 3000);
+								} else {
+									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
+									setTimeout(() => {
+										logoutUser();
+									}, 5000);
+								}
+								setLocalStorageItem(
+									'TenantId',
+									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+								);
+							})
+							.catch((e) => {
+								console.log(e);
+							});
 					}
 				});
 		}
-		return <h5 className='card-title'>Welcome {accounts[0].name}...</h5>;
+		return <h5 className='card-title'>{formData.loadingMessage}</h5>;
+	};
+
+	const logoutUser = () => {
+		const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+		if (msalAccounts) {
+			instance.logoutRedirect({
+				account: msalAccounts,
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			});
+		} else {
+			instance.logoutRedirect({
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			});
+		}
+		//props.logoutAction();
+		clearLocalStorage();
 	};
 
 	//AAD login

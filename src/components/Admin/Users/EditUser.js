@@ -273,6 +273,7 @@ export const EditUser = (props) => {
 												InputLabelProps={{
 													shrink: true,
 												}}
+												inputProps={{ readOnly: true }}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && formData.emailId === ''}
