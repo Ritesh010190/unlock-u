@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, ClickAwayListener, Button } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
@@ -11,14 +11,27 @@ import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from
 import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
+import _ from 'lodash';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass, fetchCycleUsers } = props;
+	const {
+		module,
+		defaultValue,
+		getUserById,
+		defaultFocus,
+		placeHolderText,
+		customClass,
+		fetchCycleUsers,
+		updateValue,
+		setUpdateValue,
+	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
 	const ref = React.createRef();
 	const [defaultId, setDefaultId] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [searchTyped, setSearchTyped] = useState(true);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -29,7 +42,7 @@ const GlobalSearch = (props) => {
 	});
 
 	useEffect(() => {
-		if (defaultValue && !defaultId) {
+		if (defaultValue && (!defaultId || updateValue === true)) {
 			getUserById(`empId=${defaultValue}`).then((resp) => {
 				if (resp && resp.status === 200) {
 					const { data } = resp;
@@ -44,6 +57,7 @@ const GlobalSearch = (props) => {
 					});
 				}
 			});
+			setUpdateValue && setUpdateValue(false);
 		}
 	}, [defaultValue]);
 
@@ -69,6 +83,7 @@ const GlobalSearch = (props) => {
 
 	const makeAndHandleRequest = async (query, page = 1) => {
 		setDefaultId(true);
+		setLoading(true);
 		setInitial({ ...initial, isLoading: true });
 		if (!query) {
 			query = ref.current.getInput().value;
@@ -90,6 +105,8 @@ const GlobalSearch = (props) => {
 				);
 			}
 		}
+		setLoading(false);
+		setSearchTyped(false);
 		if (list) {
 			const options = list;
 			return { options, totalCount: paggingInfo.totalRecords };
@@ -149,6 +166,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleInputChange = (input) => {
+		setSearchTyped(true);
 		if (input === '') {
 			ref.current.clear();
 			setInitial({
@@ -164,6 +182,15 @@ const GlobalSearch = (props) => {
 			props.updatePage(1);
 		}
 	};
+
+	const handleInputThrottled = (value) => {
+		setSearchTyped(true);
+		delayedQuery(value);
+	};
+	const delayedQuery = useCallback(
+		_.debounce((q) => _handleSearch(q), 500),
+		[]
+	);
 
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
@@ -276,12 +303,13 @@ const GlobalSearch = (props) => {
 					delay={100}
 					minLength={3}
 					maxResults={5}
+					isLoading={loading}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
-					onSearch={_handleSearch}
+					onSearch={handleInputThrottled}
 					onInputChange={_handleInputChange}
+					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
-					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
 					renderMenuItemChildren={(option, props) => {

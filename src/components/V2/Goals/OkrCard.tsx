@@ -15,7 +15,13 @@ import {
 	Typography,
 	Tooltip,
 } from '@material-ui/core';
-import { getFullName, getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import {
+	getFullName,
+	getUserName,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getOkrProgressDetails,
+} from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
@@ -29,6 +35,7 @@ import ProgressLabel from '../../Common/ProgressLabel';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
+import clone from 'clone';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -46,6 +53,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		saveActionType,
 		setSaveActionType,
 		isListOkrResult,
+		alignmentFilterData,
+		tabValue,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -63,6 +72,8 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
 	const [showTeamsBar, setShowTeamsBar] = useState<any>(false);
 	const [apiLoading, setApiLoading] = useState<boolean>(false);
+	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
+	const [isProgressUpdate, setIsProgressUpdate] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	const handleToggle = (e: any) => {
@@ -101,6 +112,35 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(teamData);
 		}
 	}, [saveActionType, isListOkrResult]);
+
+	useEffect(() => {
+		if (tabValue === 1) {
+			if (alignmentFilterData && alignmentFilterData.length > 0) {
+				const filteredArray = originalGoalList.myGoalOkrResponses.filter((item: any) => {
+					const scoreArray = alignmentFilterData;
+					const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
+					if (checkedProgress.length > 0) {
+						let scoreObject = checkedProgress.find((scoreItem: any) => {
+							if (scoreItem.type === 'progress') {
+								return item.okrProgress === scoreItem.code;
+							}
+						});
+						if (typeof scoreObject === 'undefined') {
+							return false;
+						}
+					}
+					return true;
+				});
+				setTeamsOKRDetails({
+					...originalGoalList,
+					// ...teamsOKRDetails,
+					myGoalOkrResponses: filteredArray,
+				});
+			} else {
+				setTeamsOKRDetails(originalGoalList);
+			}
+		}
+	}, [alignmentFilterData, originalGoalList]);
 
 	const getSelectedTeam = (data: any) => {
 		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
@@ -176,11 +216,23 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 				.then((response: any) => {
 					props.showLoader(false);
-					if (!teamDetails) {
+					if (!teamDetails || isProgressUpdate) {
 						updateTeamData();
 					}
 					const { data } = response;
+
+					//Keep an original copy for filter
+					let originalTeamGoalList = clone(response?.data.entity);
+					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
+						let { okrProgress } = getOkrProgressDetails({
+							value: item.score,
+							dueDate: item.dueDate,
+						});
+						item.okrProgress = okrProgress;
+						return item;
+					});
 					setTeamsOKR(teamDetails);
+					setOriginalGoalList(originalTeamGoalList);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(data?.entity);
 					} else {
@@ -243,7 +295,21 @@ export const OkrCard: React.FC<any> = (props) => {
 					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
-					setTeamDetails(entityList);
+					if (isProgressUpdate) {
+						const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+						if (entityList && entityList.length) {
+							const copy = [...entityList];
+							// const index = entityList.indexOf(teamData);
+							const index = copy.findIndex((item: any) => item.teamId === teamData.teamId);
+							const selected = entityList[index];
+							copy.splice(index, 1);
+							copy.unshift(selected);
+							setTeamDetails(copy);
+						}
+						setIsProgressUpdate(false);
+					} else {
+						setTeamDetails(entityList);
+					}
 				} else {
 					setTeamDetails([]);
 				}
@@ -542,6 +608,22 @@ export const OkrCard: React.FC<any> = (props) => {
 						handleMenuAction={handleMenuAction}
 						getMyTeamOKR={getMyTeamOKR}
 						fetchOkr={fetchOkr}
+						goalDetail={props.goalDetail}
+						showAddGoalForm={props.showAddGoalForm}
+						setGoalDetail={props.setGoalDetail}
+						setIsGoalCreated={props.setIsGoalCreated}
+						saveAndEditObjectiveAndKr={props.saveAndEditObjectiveAndKr}
+						setFormSubmit={props.setFormSubmit}
+						formSubmit={props.formSubmit}
+						isGoalCreated={props.isGoalCreated}
+						keyDetailObject={props.keyDetailObject}
+						goalDetailObject={props.goalDetailObject}
+						showApiMsgs={showApiMsgs}
+						isTabChanged={props.isTabChanged}
+						setIsTabChanged={props.setIsTabChanged}
+						addObjectiveCallback={props.addObjectiveCallback}
+						openTeamDetails={openTeamDetails}
+						setIsProgressUpdate={setIsProgressUpdate}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>
@@ -551,8 +633,9 @@ export const OkrCard: React.FC<any> = (props) => {
 			) : (
 				<Box hidden className='okr-card-main'>
 					{teamDetails && teamDetails?.length > 0 ? (
-						teamDetails.map((team: any) => (
+						teamDetails.map((team: any, index: number) => (
 							<Box
+								key={index}
 								className='okr-tabpanel-card'
 								style={{ cursor: 'pointer' }}
 								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}

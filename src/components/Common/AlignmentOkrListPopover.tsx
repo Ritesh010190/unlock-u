@@ -14,10 +14,13 @@ interface ContributorDetailsProps {
 	contributorsContribution?: String | Number;
 	updatedOn?: any;
 	isSource?: boolean;
+	scaleValue?: any;
+	popoverClassName?: any;
+	alignmentMapPopover?: any;
 }
 
 export const AlignmentOkrListPopover: FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, data, okrListKey } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, okrListKey, scaleValue, popoverClassName, alignmentMapPopover } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -44,7 +47,7 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 	const getProgessStandalonePercentage = (item: any) => {
 		const { color } = getOkrProgressDetails({
 			value: item.score,
-			dueDate: item.dueDate,
+			dueDate: item.dueDate || item.endDate,
 		});
 		return (
 			<Typography className='kr-score' style={{ color: color }}>
@@ -97,57 +100,70 @@ export const AlignmentOkrListPopover: FC<any> = (props) => {
 			<Typography variant='h4'>{item}</Typography>
 		);
 	};
-
+	const scaleStyle = {
+		transform: `scale(${scaleValue})`,
+	};
 	return (
 		<Fragment>
-			<Popper className='okr-popover-dropdown' open={open} anchorEl={anchorEl} transition placement='bottom-start'>
+			<Popper
+				className={popoverClassName || 'okr-popover-dropdown'}
+				open={open}
+				anchorEl={anchorEl}
+				transition
+				placement='bottom-start'
+				modifiers={{
+					preventOverflow: {
+						enabled: alignmentMapPopover ? false : true,
+						boundariesElement: alignmentMapPopover ? 'window' : 'scrollParent',
+					},
+				}}
+			>
 				<ClickAwayListener onClickAway={handleClose}>
-					<Box className='' onKeyDown={handleListKeyDown}>
+					<Box className='okr-popover-dropdown-wrap' onKeyDown={handleListKeyDown} style={scaleStyle}>
 						<Box className='okr-popover-dropdown-inner'>
 							<Box className='okr-popover-dropdown-shadow'>
-								{okrList.length > 0 && (
+								{okrList && okrList.length > 0 && (
 									<MenuList className='okr-popover-okr-list'>
-										{okrList.length > 0 &&
-											okrList.map((item: any, index: any) => (
-												<MenuItem>
-													<Box className='okr-popover-okr'>
-														<Box className='okr-popover-okr-left'>
-															<img src={OKRFlag} alt='okricon' />
-															<Box className='okr-title'>
-																{Boolean(item.objectiveName) ? (
-																	getObjName(item.objectiveName)
-																) : Boolean(item.name) ? (
-																	getObjName(item.name)
-																) : (
-																	<></>
-																)}
-															</Box>
-															<Box className='okr-cycle-info'></Box>
+										{okrList.map((item: any, index: any) => (
+											<MenuItem>
+												<Box className='okr-popover-okr'>
+													<Box className='okr-popover-okr-left'>
+														<img src={OKRFlag} alt='okricon' />
+														<Box className='okr-title'>
+															{Boolean(item.objectiveName) ? (
+																getObjName(item.objectiveName)
+															) : Boolean(item.name) ? (
+																getObjName(item.name)
+															) : (
+																<></>
+															)}
 														</Box>
-														<Box className='okr-popover-okr-right'>
-															<Box className='progressChart'>
-																<CircularProgress
-																	percentage={item?.score}
-																	score={item?.score}
-																	dueDate={item?.dueDate || item?.endDate}
-																/>
-															</Box>
+														<Box className='okr-cycle-info'></Box>
+													</Box>
+													<Box className='okr-popover-okr-right'>
+														<Box className='progressChart'>
+															<CircularProgress
+																percentage={item?.score}
+																score={item?.score}
+																dueDate={item?.dueDate || item?.endDate}
+															/>
 														</Box>
 													</Box>
-													<MenuList className='okr-popover-kr-list'>
-														{Boolean(item.peopleViewKeyResults) ? (
-															getMenuItem(item.peopleViewKeyResults)
-														) : Boolean(item.directReportsKeyResults) ? (
-															getMenuItem(item.directReportsKeyResults)
-														) : (
-															<></>
-														)}
-													</MenuList>
-												</MenuItem>
-											))}
+												</Box>
+												<MenuList className='okr-popover-kr-list'>
+													{Boolean(item.peopleViewKeyResults) ? (
+														getMenuItem(item.peopleViewKeyResults)
+													) : Boolean(item.directReportsKeyResults) ? (
+														getMenuItem(item.directReportsKeyResults)
+													) : (
+														<></>
+													)}
+												</MenuList>
+											</MenuItem>
+										))}
 									</MenuList>
 								)}
-								{standAloneKrList.length > 0 && (
+								{standAloneKrList && standAloneKrList.length > 0 && (
 									<Box className='standalone-krlist'>
 										<Typography variant='body2' className='standalone-head'>
 											Standalone Key Result

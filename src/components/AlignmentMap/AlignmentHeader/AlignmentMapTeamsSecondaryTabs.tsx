@@ -5,6 +5,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import TeamOkrFilters from '../AlignmentMapFilter/teamOkrFilters';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
@@ -35,6 +36,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 							title={'Relaxed'}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
+								setLocalStorageItem('activeTab', 'teamsOkr_relaxed');
 								setShowNudgeBar(true);
 							}}
 						></OKRButton>
@@ -45,6 +47,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 							title={'Compact'}
 							handleClick={() => {
 								setTabFilter('compact');
+								setLocalStorageItem('activeTab', 'teamsOkr_compact');
 								setShowNudgeBar(true);
 							}}
 						></OKRButton>
@@ -55,6 +58,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 							title={'Ultra Compact'}
 							handleClick={() => {
 								setTabFilter('ultracompact');
+								setLocalStorageItem('activeTab', 'teamsOkr_ultracompact');
 								setShowNudgeBar(true);
 							}}
 						></OKRButton>

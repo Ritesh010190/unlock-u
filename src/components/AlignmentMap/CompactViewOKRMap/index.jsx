@@ -24,14 +24,15 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
-import { DiagramLayoutHelper } from './DiagramHelper/diagram-layout-helper';
-import { DiagramSelectionHelper } from './DiagramHelper/diagram-selection-helper';
-import { DiagramOkrHelper } from './DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from './DiagramHelper/diagram-json-helper';
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
+import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
+import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
 import CompactObjectveCard from '../AlignmentListing/CompactObjectiveCard';
-import okrJsonData from './DiagramHelper/okr_data';
-import DiagramOverview from './DiagramHelper/diagram-overview-component';
+import okrJsonData from '../DiagramHelper/okr_data';
+import DiagramOverview from '../DiagramHelper/diagram-overview-component';
+import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
 let diagramInstance;
 let template;
@@ -42,20 +43,30 @@ let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
 let diagramRendered = false;
+let previouseActiveNode = null;
 export default class CompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { alignResult } = this.props;
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
 		template = this.diagramTemplate.bind(this);
+		DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper();
 		ref_overview = React.createRef();
+		this.resetClick();
+	}
+
+	resetClick() {
+		alignmentData.forEach((item) => {
+			if (item.activeNode) {
+				item.activeNode = false;
+			}
+		});
+		previouseActiveNode = null;
 	}
 
 	updateNodeData(nextProps) {
@@ -125,7 +136,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		// console.log('updated .........', alignmentData);
 
 		nodeToUpdate.forEach((item) => {
-			// console.log('...update happens here...', item);
+			console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
@@ -139,12 +150,12 @@ export default class CompactViewOKRMap extends SampleBase {
 		if (
 			diagramInstance &&
 			diagramInstance.nodes &&
+			nextProps &&
 			nextProps.alignmentMapAction &&
 			nextProps.alignmentMapAction.value &&
 			nextProps.alignmentMapAction.value.length &&
-			this.props.alignmentMapAction &&
-			this.props.alignmentMapAction.value &&
-			this.props.alignmentMapAction.value.length &&
+			// this.props.alignmentMapAction.value &&
+			// this.props.alignmentMapAction.value.length &&
 			nextProps.alignmentMapAction.status &&
 			nextProps.alignmentMapAction.status === 'PENDING'
 		) {
@@ -165,8 +176,10 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 		// return true;
 		if (
+			nextProps &&
 			nextProps.alignmentMapAction &&
-			nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
 		) {
 			return true;
 		}
@@ -215,6 +228,61 @@ export default class CompactViewOKRMap extends SampleBase {
 	}
 	handleDiagramAreaMouseClick(e) {
 		diagramSelectionHelper.OnDiagramMouseClick(e, diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+
+		let nodeId = diagramSelectionHelper.GetNodeIdFromElement(e.target, diagramInstance);
+		let node = diagramInstance.nodes.find((n) => n.id === nodeId);
+		if (
+			(!node && previouseActiveNode && previouseActiveNode.activeNode) ||
+			(node &&
+				previouseActiveNode &&
+				previouseActiveNode.activeNode &&
+				previouseActiveNode.objectiveId !== node.data.objectiveId)
+		) {
+			alignmentData.forEach((item) => {
+				if (
+					previouseActiveNode.objectiveId === item.objectiveId &&
+					!e.target.closest('.kebab-icon') &&
+					!e.target.closest('.settings-btn') &&
+					((node && node.id.indexOf('_sourceIcon') < 0) || !node) &&
+					((node && node.id.indexOf('_contributorIcon') < 0) || !node)
+				) {
+					item.activeNode = false;
+					previouseActiveNode.activeNode = false;
+
+					//setTimeout(() => {
+					this.refreshNodeData(item);
+					//}, 0);
+				}
+			});
+		}
+
+		if (node) {
+			if (
+				(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+					DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&
+				diagramSelectionHelper.IsOkrNode(node)
+			) {
+				let pendingNode =
+					node.data && node.data.okrViewKeyResults && node.data.okrViewKeyResults.find((item) => item.krStatusId === 1);
+				if (pendingNode) {
+					node.data.activeNode = true;
+					previouseActiveNode = { ...node.data };
+					alignmentData.forEach((item) => {
+						if (
+							node.data.objectiveId === item.objectiveId &&
+							!e.target.closest('.kebab-icon') &&
+							!e.target.closest('.settings-btn') &&
+							node.id.indexOf('_sourceIcon') < 0
+						) {
+							item.activeNode = true;
+							//setTimeout(() => {
+							this.refreshNodeData(item);
+							//}, 0);
+						}
+					});
+				}
+			}
+		}
 	}
 	handleDiagramAreaMouseMove(e) {
 		diagramSelectionHelper.OnDiagramMouseMove(e, diagramInstance);
@@ -225,17 +293,21 @@ export default class CompactViewOKRMap extends SampleBase {
 			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
 			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
 			if (nodeToUpdate) {
+				let okrProps = nodeToUpdate.reactProps.setOkrData.map((x) => x);
 				nodeToUpdate.data = data;
-				let reactProps = nodeToUpdate.reactProps;
-				reactProps.setOkrData.forEach((f) => {
+				okrProps.forEach((f) => {
 					console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});
-				if (reactProps.setKrData) {
-					reactProps.setKrData.forEach((f) => {
-						f({ data: {} });
-						f(nodeToUpdate);
+				if (nodeToUpdate.reactProps.setKrData) {
+					let krProps = nodeToUpdate.reactProps.setKrData.map((x) => x);
+					nodeToUpdate.reactProps['setKrData'] = null;
+					krProps.forEach((setFunc) => {
+						setFunc({ data: {} });
+						if (nodeToUpdate.reactProps.setKrData && nodeToUpdate.reactProps.setKrData.length > 0)
+							nodeToUpdate.reactProps.setKrData.pop();
+						setFunc(nodeToUpdate);
 					});
 				}
 				this.refreshKrHelpers(nodeToUpdate.data);
@@ -273,7 +345,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	setReactProps(nodeId, propName, propValue) {
-		if (diagramInstance && !diagramRendered) {
+		if (diagramInstance && (!diagramRendered || propName.indexOf('setKrData') >= 0)) {
 			let actualNode = diagramInstance.nodes.find((n) => n.id === nodeId);
 			if (actualNode) {
 				actualNode['reactProps'] = actualNode['reactProps'] ? actualNode['reactProps'] : [];
@@ -304,6 +376,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						updateProgress={this.props.updateProgress}
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 					/>
 				);
 			}
@@ -350,6 +423,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -359,9 +433,9 @@ export default class CompactViewOKRMap extends SampleBase {
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
 				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
+				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<CompactObjectveCard
+					<ObjectiveCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -386,6 +460,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
 						// setIsTabChanged={setIsTabChanged}
@@ -444,6 +519,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 	}
 	render() {
+		DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
@@ -470,7 +546,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		}
 
 		return (
-			<Box className='diagram-control-pane okr-view-relaxed'>
+			<Box className='diagram-control-pane okr-view-relaxed compact-tab'>
 				<MenuComponent items={this.menuItems} />
 				<Box className='control-panel'>
 					<Box className='control-section'>
@@ -675,6 +751,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
-} 
+}
 }
 */

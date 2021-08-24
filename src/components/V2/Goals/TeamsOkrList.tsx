@@ -8,7 +8,7 @@ import { DurationCycleDetailProps } from './dataTypes';
 import { ObjectiveList } from './OkrListing/ObjectiveList';
 import { StandaloneKrList } from './OkrListing/StandaloneKrList';
 import { getFullName, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
@@ -178,11 +178,21 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 		setMyGoalList(updatedList);
 	};
-	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
+	const updateProgress = async (
+		goalKeyId: number,
+		assignmentTypeId: number,
+		value: number,
+		year: number,
+		okr?: any
+	) => {
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			if (okr?.expand) {
+				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+			}
+			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;
@@ -374,7 +384,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		let goalType = type === 1 || type === 5 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResult')}`,
 		});
 
 		if (goalType === 2) {

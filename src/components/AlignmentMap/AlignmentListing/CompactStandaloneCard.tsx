@@ -60,6 +60,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									alignmentMapDescription={true}
 									characterCount={76}
 									titleClassName={'cardTitle'}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 						</Box>
@@ -74,6 +75,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 									showEditLoader={props.showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 							<OkrPopperMenu
@@ -87,8 +89,9 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								handleAcceptDeclineClick={handleAcceptDeclineClick}
 								alignmentMap={true}
 								currentUser={currentUser}
-								poperPlacement={'bottom-start'}
+								//poperPlacement={'bottom-start'}
 								poperContainer={false}
+								diagramInstance={props.diagramInstance}
 							/>
 						</Box>
 					</Box>

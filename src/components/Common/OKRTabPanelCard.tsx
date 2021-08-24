@@ -6,34 +6,33 @@ import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
-import { ALIGNMENTMAPS, HOME, USER_VIEW, PEOPLEMAPS } from '../../config/app-url';
+import { HOME, USER_VIEW, PEOPLEMAPS, ALIGNMENTMAPS } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, t, panelUsed } = props;
+	const { data, t, panelUsed, alignmentmapTab } = props;
 	const directData = data.data ? data.data : data;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const contributorDetails = directData.contributorsLastSevenDaysProgress;
 	const [okranchorEl, setOkrAnchorEl] = useState<any>(null);
 	const [okropen, okrsetOpen] = useState<boolean>(false);
+	const [scaleValue, setScaleValue] = React.useState<any>(1);
 	/**
 	 * Method to redirect user to people view when click on card
 	 * @param e eventObject
 	 * @param employeeObj Object
 	 */
-	const handleCardClick = async (e: any, employeeId: Number) => {
+	const handleCardClick = async (e: any, directData: any) => {
+		const employeeId = directData.employeeId;
 		e.stopPropagation();
 		e.preventDefault();
 		window.scroll(0, 150);
 		const dataObj = 'empId=' + employeeId;
 		const resp = await props.getUserById(dataObj);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-			if (resp.data.entity) {
-				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-			}
 			setLocalStorageItem(
 				'backUrl',
 				JSON.stringify({
@@ -43,9 +42,13 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			);
 
 			if (panelUsed === '/alignment-maps') {
+				setLocalStorageItem('currentUser', JSON.stringify(directData));
 				props.history.push(PEOPLEMAPS);
 				props.updateRoute(PEOPLEMAPS);
 			} else {
+				if (resp.data.entity) {
+					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+				}
 				props.resetOkr();
 				props.history.push(USER_VIEW);
 				props.updateRoute(USER_VIEW);
@@ -58,10 +61,16 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		event.preventDefault();
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
+		}
 	};
 	const handleOpen = (event: any) => {
 		setOkrAnchorEl(event.currentTarget);
 		okrsetOpen(true);
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
+		}
 	};
 	const handleClose = () => {
 		okrsetOpen(false);
@@ -72,7 +81,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
 					onClick={(e) => {
-						handleCardClick(e, directData.employeeId);
+						handleCardClick(e, directData);
 					}}
 					className={`okr-tabpanel-card ${
 						props.tabFilter === 'compact'
@@ -111,26 +120,38 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								{props.tabFilter !== 'ultracompact' && (
 									<Typography variant='body2'>{directData?.designation}</Typography>
 								)}
-								<Typography
-									className='contribution-text'
-									variant='body2'
-									aria-owns={open ? 'mouse-over-popover' : undefined}
-									aria-haspopup='true'
-									onMouseOver={handleOpen}
-									onMouseLeave={handleClose}
-								>
-									<LinkIcon /> {directData?.contributions} Contribution(s)
-									<AlignmentOkrListPopover
-										{...props}
-										data={data?.data}
-										open={okropen}
-										setOpen={okrsetOpen}
-										anchorEl={okranchorEl}
-										setAnchorEl={setOkrAnchorEl}
-										directReportCard={true}
-										okrListKey={directData.directReportsObjectives}
-									/>
-								</Typography>
+
+								{props.panelUsed === ALIGNMENTMAPS ? (
+									<Typography
+										className='contribution-text'
+										variant='body2'
+										aria-owns={open ? 'mouse-over-popover' : undefined}
+										aria-haspopup='true'
+										onMouseOver={handleOpen}
+										onMouseLeave={handleClose}
+									>
+										<LinkIcon /> {directData?.contributions} Contribution(s)
+										<AlignmentOkrListPopover
+											{...props}
+											data={data?.data}
+											open={okropen}
+											setOpen={okrsetOpen}
+											anchorEl={okranchorEl}
+											setAnchorEl={setOkrAnchorEl}
+											directReportCard={true}
+											okrListKey={directData.directReportsObjectives}
+											scaleValue={scaleValue}
+											alignmentMapPopover={alignmentmapTab ? true : false}
+											popoverClassName={
+												alignmentmapTab ? 'okr-popover-dropdown scale-popover-dropdown' : 'okr-popover-dropdown'
+											}
+										/>
+									</Typography>
+								) : (
+									<Typography className='contribution-text' variant='body2' aria-haspopup='true'>
+										<LinkIcon /> {directData?.contributions} Contribution(s)
+									</Typography>
+								)}
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
@@ -162,7 +183,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									}}
 								>
 									<OkrPopperMenu
-										poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+										poperClassName={
+											alignmentmapTab
+												? 'alignment-popper-menu popper-menu-list okr-list-popper-menu alignment-direct-menu'
+												: 'alignment-popper-menu popper-menu-list okr-list-popper-menu dashboard-direct-menu'
+										}
 										{...props}
 										okr={directData}
 										directReports={true}
@@ -171,6 +196,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 										poperPlacement={'bottom-end'}
 										poperContainer={false}
 										showGiveFeedback={1}
+										diagramInstance={props.diagramInstance}
 									/>
 								</Box>
 							)}
@@ -203,8 +229,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									)}
 									<Box className='tabpanel-okr-counts'>
 										<Box className='okr-counts-text'>
-											<Typography variant='body2'>{directData?.objectivesCount} Objective(s)</Typography>
-											<Typography variant='body2'>{directData?.keyResultCount} Key Result(s)</Typography>
+											<Typography variant='body2'> {`${directData?.objectivesCount} ${t('objectives')}`}</Typography>
+											<Typography variant='body2'>{`${directData?.keyResultCount} ${t('keyResults')}`}</Typography>
 										</Box>
 									</Box>
 								</Box>
@@ -219,6 +245,13 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									contributorDetails={contributorDetails}
 									loginUserAvatar={false}
 									poperContainer={false}
+									scaleValue={scaleValue}
+									contributorClassName={
+										alignmentmapTab
+											? 'contributor-details-popover alignment-direct-contributor'
+											: 'contributor-details-popover'
+									}
+									alignmentMapPopover={alignmentmapTab ? true : false}
 								/>
 							)}
 						</Box>

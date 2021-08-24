@@ -82,13 +82,16 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
-		let element = document.getElementById('myObjective');
-		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 50 : 0;
+		let element = document.getElementById('dashboard');
 		if (element) {
+			let eleHeight = element!.offsetHeight;
+			let topPos = element!.offsetTop;
+			let finalPos = topPos + eleHeight;
+			//topPos = topPos ? topPos - 50 : 0;
+
 			setTimeout(function () {
-				window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
-			}, 200);
+				window.scroll({ top: finalPos - 120, left: 0, behavior: 'smooth' });
+			}, 500);
 		}
 	};
 

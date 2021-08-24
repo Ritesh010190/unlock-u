@@ -20,7 +20,7 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
-import { DiagramJsonHelper } from '../RelaxedMap/DiagramHelper/diagram-json-helper';
+import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -174,7 +174,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	};
 
 	const handleDrawerClose = async (_event: any, type: String) => {
-		setShowKr(false);
+		// setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
 			setSnackbarProps({});
@@ -192,20 +192,22 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				if (showAttributeDrawer && actionType === 'editKR') {
 					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
+						/* 
+						// needed when to reload from here
 						setKrLoader(true);
 						const alignmentMapAction = {
 							actionType: 'UPDATE_PROGRESS',
 							status: 'RELOAD',
 							value: [],
 						};
-						props.setAlignmentMapAction(alignmentMapAction);
+						props.setAlignmentMapAction(alignmentMapAction); */
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-							setKrLoader(false);
-							setGoalDetail({});
-							setdataUpdated({});
-							setShowKr(false);
+							// setKrLoader(false);
+							// setGoalDetail({});
+							// setdataUpdated({});
+							// setShowKr(false);
 							props.fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
@@ -213,12 +215,13 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
+							/* 
 							const alignmentMapAction = {
 								actionType: 'UPDATE_PROGRESS',
 								status: '',
 								value: [],
 							};
-							props.setAlignmentMapAction(alignmentMapAction);
+							props.setAlignmentMapAction(alignmentMapAction); */
 						} else {
 							setSnackbarProps({
 								show: true,
@@ -228,8 +231,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
-						setOpenDrawer(false);
-						setKeyAttribute({});
+						// setOpenDrawer(false);
+						// setKeyAttribute({});
 					}
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
@@ -309,7 +312,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		};
 	}, [goalDetail]); */
 
-	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
+	const handleCloseObjectiveAttribute1 = async (event: any, type: String) => {
 		setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
@@ -523,7 +526,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 
 	return (
 		<React.Fragment>
-			<Box className='alignment-kr-card relaxed-card'>
+			<Box className={`alignment-kr-card relaxed-card ${props.tabFilter === 'compact' ? 'compact-kr-view' : ''}`}>
 				<Box className='alignment-kr kr-list'>
 					{okr && okr.okrViewKeyResults && krItem && (
 						<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
@@ -541,6 +544,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									characterCount={37}
 									titleClassName={'kr-details'}
 									currentUser={currentUser}
+									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 							<Box className='kr-item-col2'>
@@ -554,6 +558,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									currentUser={currentUser}
 									okrMasterData={props.okrMasterData}
 									tabValue={props.tabValue}
+									diagramInstance={props.diagramInstance}
 								/>
 
 								{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -569,7 +574,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										alignmentMap={true}
 										handleAcceptDeclineClick={handleAcceptDeclineClick}
 										currentUser={currentUser}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom-start'}
 										poperContainer={false}
 										handleKRClick={handleKRClick}
 										keyAttribute={keyAttribute}
@@ -585,6 +590,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleKebabClick={handleKebabClick}
 										loader={krLoader}
 										showKr={showKr}
+										diagramInstance={props.diagramInstance}
 									/>
 								) : (
 									<OkrPopperMenu
@@ -597,7 +603,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										handleDeleteOkr={handleDeleteOkr}
 										alignmentMap={true}
 										currentUser={currentUser}
-										poperPlacement={'bottom-start'}
+										//poperPlacement={'bottom'}
 										poperContainer={false}
 										handleKRClick={handleKRClick}
 										keyAttribute={keyAttribute}
@@ -613,6 +619,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										keyData={dataUpdated.kr}
 										loader={krLoader}
 										handleKebabClick={handleKebabClick}
+										diagramInstance={props.diagramInstance}
 									/>
 								)}
 							</Box>
@@ -620,7 +627,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 				{/* {openObjectAttribute && ( */}
-				<GoalAttributes
+				{/* <GoalAttributes
 					currentCycleEndDate={currentCycleEndDate}
 					open={openObjectAttribute}
 					handleDrawerClose={handleCloseObjectiveAttribute}
@@ -637,7 +644,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					setdataUpdated={setdataUpdated}
 					goalDetail={dataUpdated}
 					setGoalDetail={setdataUpdated}
-				/>
+				/> */}
 				{/* )} */}
 			</Box>
 

@@ -35,6 +35,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		teamStatus,
 		teamResult,
 		teamOkrFilterData,
+		directReportSortBy,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -146,6 +147,18 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	}, [props.deleteTeamOkrKr]);
 
+	useEffect(() => {
+		if (props.reloadTeam) {
+			fetchTeamsAlignmentMap();
+		}
+	}, [props.reloadTeam]);
+
+	useEffect(() => {
+		if (directReportSortBy) {
+			fetchDirectsReportsMap();
+		}
+	}, [directReportSortBy]);
+
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
@@ -187,8 +200,11 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const fetchDirectsReportsMap = () => {
 		if (tabValue === 2) {
-			let filters = makeFilter();
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${filters}`;
+			const filters = makeFilter();
+			const sortBy = directReportSortBy ? `&sortBy=${directReportSortBy}` : '';
+			const data = `empId=${
+				userDetail && userDetail.employeeId
+			}&cycle=${cycleId}&year=${selectedYear}${filters}${sortBy}`;
 			props.fetchDirectsReportsMap(data);
 		}
 	};
@@ -253,10 +269,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const showAddGoalForm = (show: Boolean) => {
 		setFormSubmit(false);
-		// setGoalDetail({});
-		// setShowAlignGoal(false);
-		// setShowAddGoal(show);
-		// setGoalDetail({});
 	};
 
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {

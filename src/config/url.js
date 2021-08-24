@@ -18,3 +18,6 @@ export const FEEDBACK_BASE_URL = `${BaseUrl}/feedback/api`; //'https://feedback-
 
 /** alignment */
 export const AlignmentMap = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';
+
+/** tenant */
+export const Tenant = `${BaseUrl}/tenant`; //'https://okrservice-dev.compunnel.com/api';

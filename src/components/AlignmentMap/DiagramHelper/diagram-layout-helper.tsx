@@ -1,4 +1,4 @@
-import { DiagramHelperUtil, DiagramHelperUtil as Util } from './diagram-helper-util';
+import { DiagramHelperUtil, DiagramHelperUtil as Util, MapTypes } from './diagram-helper-util';
 import { DiagramOkrHelper } from './diagram-okr-helper';
 let diagramIns: any;
 let diagramOkrHelper: DiagramOkrHelper;
@@ -53,10 +53,19 @@ export class DiagramLayoutHelper {
 			let nodes = nodeList.sort(function (n1: any, n2: any) {
 				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 			});
-			startY = nodes[0].offsetY + nodes[0].height / 2 + 30;
+			let vSpace: number = 30;
+			if (
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+			) {
+				vSpace = 15;
+			}
+			startY = nodes[0].offsetY + nodes[0].height / 2 + vSpace;
 			diagramIns.dataBind();
 		}
 		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);
+		if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
+			diagramOkrHelper.ref_overview.current.updateOverview();
 	}
 
 	PositionNodes(
@@ -85,8 +94,17 @@ export class DiagramLayoutHelper {
 		maxheight: number,
 		isparentarrangement: boolean
 	) {
+		let hSpace: number = 200;
+		let vSpace: number = 30;
+		if (
+			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+		) {
+			hSpace = 120;
+			vSpace = 15;
+		}
 		for (let i = 0; i < parentnodes.length; i++) {
-			let sX = isparentarrangement ? startX - parentnodes[i].width - 200 : startX + parentnodes[i].width + 200;
+			let sX = isparentarrangement ? startX - parentnodes[i].width - hSpace : startX + parentnodes[i].width + hSpace;
 			startY = this.PositionNodes(
 				diagramInstance,
 				parentnodes[i],
@@ -96,7 +114,7 @@ export class DiagramLayoutHelper {
 				isparentarrangement
 			);
 			if (parentnodes.length - 1 > i) {
-				startY = startY + parentnodes[i].height + 30;
+				startY = startY + parentnodes[i].height + vSpace;
 			}
 		}
 		return startY;
@@ -144,7 +162,23 @@ export class DiagramLayoutHelper {
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
 			let extraLeftRightSpace = 50;
-			let totalWidth = myOkrData[0].width * 3 + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
+			let len: number = 2;
+			let okrCount: number = 3;
+			if (
+				DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
+			) {
+				len = 4;
+			}
+			if (
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+			) {
+				len = 8;
+				okrCount = 5;
+			}
+
+			let totalWidth = myOkrData[0].width * okrCount + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
@@ -154,7 +188,7 @@ export class DiagramLayoutHelper {
 			diagramInstance.zoomTo(zoomOutOptions);
 
 			diagramInstance.scrollSettings = {
-				verticalOffset: myOkrData.length < 4 ? 80 : 0,
+				verticalOffset: myOkrData.length < len ? 80 : 0,
 			};
 			diagramInstance.dataBind();
 		}

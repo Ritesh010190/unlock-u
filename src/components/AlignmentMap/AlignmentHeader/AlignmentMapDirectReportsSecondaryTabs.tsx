@@ -4,10 +4,15 @@ import { CompactIcon, RelaxedIcon, UltraCompactIcon } from '../../../config/svg/
 import { OKRButton } from '../../Common/OKRButton';
 import OrganisationFilters from '../AlignmentMapFilter/organisationFilters';
 import { CancelIcon } from '../../../config/svg/Action';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter, directReportResult } = props;
+	const { setTabFilter, tabFilter, directReportResult, setTabButtonFilter } = props;
 	const [getCount, setGetCount] = useState<any>(0);
+
+	useEffect(() => {
+		setTabButtonFilter('directReport');
+	}, []);
 
 	useEffect(() => {
 		const filterData = directReportResult.filter((item: any) => item.progress === 1 || item.progress === 2);
@@ -27,6 +32,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 							title={'Relaxed'}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
+								setLocalStorageItem('activeTab', 'directReport_relaxed');
 							}}
 						></OKRButton>
 					</ListItem>
@@ -36,6 +42,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 							title={'Compact'}
 							handleClick={() => {
 								setTabFilter('compact');
+								setLocalStorageItem('activeTab', 'directReport_compact');
 							}}
 						></OKRButton>
 					</ListItem>
@@ -45,6 +52,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 							title={'Ultra Compact'}
 							handleClick={() => {
 								setTabFilter('ultracompact');
+								setLocalStorageItem('activeTab', 'directReport_ultracompact');
 							}}
 						></OKRButton>
 					</ListItem>

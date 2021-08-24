@@ -55,6 +55,13 @@ export default function CreateOrganization(props) {
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [isImageEditor, setIsImageEditor] = useState(false);
 	const [uploadedImage, setUploadedImage] = useState(defaultValue.imagePath || '');
+	const [leaderId, setLeaderId] = useState(0);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		data: null,
+		message: '',
+	});
+	const [updateValue, setUpdateValue] = useState(false);
 
 	useEffect(() => {
 		if (createType === 'editOrg') {
@@ -75,6 +82,7 @@ export default function CreateOrganization(props) {
 							leaderName,
 							logoName,
 						} = response.data.entity;
+						setLeaderId(organisationLeader);
 						setOrgData({
 							organisationName,
 							organisationLeader,
@@ -116,6 +124,23 @@ export default function CreateOrganization(props) {
 			closeSlider();
 		}
 		setModalOpen(false);
+	};
+
+	const handleCloseModal1 = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			setIsUpdate(true);
+			setOrgData({ ...orgData, organisationLeader: modalProps.data[0].employeeId });
+			setLeaderId(modalProps.data[0].employeeId);
+		} else {
+			setIsUpdate(true);
+			setOrgData({ ...orgData, organisationLeader: leaderId });
+			setUpdateValue(true);
+		}
+		setModalProps({
+			...modalProps,
+			open: false,
+		});
 	};
 
 	const checkForUpdate = () => {
@@ -316,8 +341,18 @@ export default function CreateOrganization(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setIsUpdate(true);
-			setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
+			if (leaderId != 0 && leaderId !== selected[0].employeeId) {
+				setModalProps({
+					open: true,
+					message: t('changeOrgLeader', {
+						teamName: orgData.organisationName,
+					}),
+					data: selected,
+				});
+			} else {
+				setIsUpdate(true);
+				setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
+			}
 		} else {
 			setIsUpdate(true);
 			setOrgData({ ...orgData, organisationLeader: 0 });
@@ -392,6 +427,8 @@ export default function CreateOrganization(props) {
 													{...props}
 													module='organization'
 													defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
+													updateValue={updateValue}
+													setUpdateValue={setUpdateValue}
 												/>
 											</FormControl>
 											{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
@@ -563,6 +600,14 @@ export default function CreateOrganization(props) {
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
+				/>
+			)}
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal1}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>
