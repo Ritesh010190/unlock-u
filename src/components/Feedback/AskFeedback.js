@@ -194,10 +194,10 @@ export default function AskFeedback(props) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					let feedbackOnId = 0;
 					if (type === 'okr') {
-						if (objective.assignmentTypeId) {
-							feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
-						} else if (objective.objectiveType) {
+						if (objective.objectiveType) {
 							feedbackOnId = objective.objectiveType === 2 && objective.krId ? objective.krId : objective.objectiveId;
+						} else if (objective.assignmentTypeId) {
+							feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
 						}
 					} else {
 						feedbackOnId = getSelectedKR();

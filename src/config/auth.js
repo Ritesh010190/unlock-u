@@ -8,12 +8,11 @@ import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
-import {DefaultOrigin} from '../config/constant';
+import { DefaultOrigin } from '../config/constant';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
-
 	//set token in header
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	req.headers['Authorization'] = 'Bearer ' + tokenId;
@@ -56,8 +55,8 @@ const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	if (error && error.response && error.response.status === 401 && loginRequired) {
 		//clearAllStorage();
-		refreshToken();		
-		setTimeout(() => {		
+		refreshToken();
+		setTimeout(() => {
 			error.config.__isRetryRequest = true;
 			return axios.request(error.config);
 		}, 3000);
@@ -122,8 +121,7 @@ export const request = async (path, data, method) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
-	const originHost =
-		window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
@@ -160,8 +158,7 @@ export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
-	const originHost =
-		window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,
