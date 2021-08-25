@@ -20,11 +20,13 @@ import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import PeopleCard from '../AlignmentListing/PeopleCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
+import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 let diagramInstance;
+let diagramLayoutHelper;
 let template;
 let diagramTimer;
 let ref_overview;
-
+let layoutedNodes;
 export default class PeopleMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -34,6 +36,7 @@ export default class PeopleMap extends SampleBase {
 			vSpace: 30,
 			overviewProps: { diagramId: 'diagram' },
 		};
+		diagramLayoutHelper = new DiagramLayoutHelper(diagramInstance);
 		DiagramHelperUtil.MapType = MapTypes.Relax;
 		ref_overview = React.createRef();
 	}
@@ -42,12 +45,12 @@ export default class PeopleMap extends SampleBase {
 			// this.rendereComplete();
 			ToggleButton(true);
 			if (diagramInstance) {
-				diagramInstance.reset();
-				diagramInstance.fitToPage();
-				// console.log(diagramInstance.scrollSettings.currentZoom)
-				if (diagramInstance.scrollSettings.currentZoom > 0.5) {
-					diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
-				}
+				// diagramInstance.reset();
+				// diagramInstance.fitToPage();
+				// // console.log(diagramInstance.scrollSettings.currentZoom)
+				// if (diagramInstance.scrollSettings.currentZoom > 0.5) {
+				// 	diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+				// }
 			}
 		}
 	}
@@ -69,7 +72,8 @@ export default class PeopleMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
-				diagramInstance.fitToPage();
+				this.ResetZoom();
+				//diagramInstance.fitToPage();
 				break;
 			case 'Map':
 				ToggleButton();
@@ -106,12 +110,12 @@ export default class PeopleMap extends SampleBase {
 	};
 	rendereComplete() {
 		if (diagramInstance) {
-			diagramInstance.fitToPage();
-			diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
-			window.scrollTo({
-				top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
-				behavior: 'smooth',
-			});
+			//diagramInstance.fitToPage();
+			// diagramInstance.zoomTo({ type: 'ZoomOut', zoomFactor: 0.5 });
+			// window.scrollTo({
+			// 	top: Math.ceil(diagramInstance.scroller.diagramHeight / 2) - 250,
+			// 	behavior: 'smooth',
+			// });
 		}
 	}
 	updateOverview() {
@@ -150,7 +154,7 @@ export default class PeopleMap extends SampleBase {
 						<Box className='content-wrapper'>
 							<ToolbarComponent
 								id='toolbar_diagram'
-								clicked={this.onItemClick}
+								clicked={this.onItemClick.bind(this)}
 								items={[
 									{
 										type: 'Button',
@@ -228,6 +232,24 @@ export default class PeopleMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							// scrollSettings={{
+							// 	canAutoScroll: false,
+							// 	// scrollLimit: 'Infinity',
+							// 	// horizontalOffset: 0,
+							// }}
+							// pageSettings={
+							// 	{
+							// 		// Sets the PageOrientation for the diagram to page
+							// 		orientation: 'Landscape',
+							// 		// Sets the Page Break for diagram
+							// 		showPageBreaks: false,
+							// 		// Defines the background color and image  of diagram
+							// 		background: {
+							// 			color: 'red'
+							// 		},
+							// 		width: '100%'
+							// 	}
+							// }
 							//   created={() => {
 							//     //fits the diagram content within the viewport
 							//     diagramInstance.fitToPage();
@@ -249,9 +271,53 @@ export default class PeopleMap extends SampleBase {
 
 	onAfterDiagramCreated() {
 		if (diagramInstance) {
-			this.createHeaderLabels();
+			console.log('after diagram created called');
+			this.MakeCenterPosition();
+			// diagramInstance.nodes.forEach((n) => {
+			// 	//n.offsetX = n.offsetX - diffx;
+			// 	n.visible = true;
+			// });
+			// diagramInstance.connectors.forEach((c) => {
+			// 	c.visible = true;
+			// });
+			diagramInstance.dataBind();
+			this.CreateHeaderLabels();
 			diagramInstance.dataBind();
 		}
+	}
+	ResetZoom() {
+		let totalWidth = diagramInstance.scroller.diagramWidth;
+		let contNode = this.getAllContributorNodes(diagramInstance)[0];
+		if (contNode) {
+			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
+			let extraLeftRightSpace = 50;
+			totalWidth = contNode.width * 3 + 2 * layoutHSpace + extraLeftRightSpace;
+			console.log('totalwidth' + totalWidth);
+		}
+		let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
+
+		let currentZoom = diagramInstance.scrollSettings.currentZoom;
+		let zoomDiff = currentZoom - intialZoom;
+		let zoomDiffPercentage = zoomDiff / intialZoom;
+		let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
+		diagramInstance.zoomTo(zoomOutOptions);
+
+	}
+	MakeCenterPosition() {
+		let di = diagramInstance;
+		var rootnode = di.nodes.find(x => x.data.actionLevel == 0);
+		var layerbound = di.diagramLayer.getBoundingClientRect();
+		let vw = di.scrollSettings.viewPortWidth;
+		let tx = di.scroller.transform.tx * di.scroller.transform.scale;
+		var centerx = (tx + (vw * di.scroller.transform.scale) / 2);
+		var diffx = rootnode.offsetX - centerx;
+		diagramInstance.nodes.forEach((n) => {
+			n.offsetX = n.offsetX - diffx;
+			n.visible = true;
+		});
+		diagramInstance.connectors.forEach((c) => {
+			c.visible = true;
+		});
 	}
 	setDiagramTimer() {
 		if (diagramTimer) {
@@ -266,17 +332,24 @@ export default class PeopleMap extends SampleBase {
 		}, 10);
 	}
 	getRootNodes(diagramIns) {
-		if (diagramIns && diagramIns.nodes) return diagramIns.nodes.filter((n) => n.data.actionLevel === 0);
+		if (diagramIns && diagramIns.nodes) return diagramIns.nodes.filter((n) => n.data && n.data.actionLevel === 0);
 		return null;
 	}
 	getContributorNodes(diagramIns, centerNode) {
 		if (diagramIns && diagramIns.nodes)
 			return diagramIns.nodes.filter(
-				(n) => n.data.actionLevel !== 0 && n.offsetX > centerNode.offsetX + centerNode.width
+				(n) => n.data && n.data.actionLevel !== 0 && n.offsetX > centerNode.offsetX + centerNode.width
 			);
 		return null;
 	}
-	createHeaderLabels() {
+	getAllContributorNodes(diagramIns) {
+		if (diagramIns && diagramIns.nodes)
+			return diagramIns.nodes.filter(
+				(n) => n.data && n.data.actionLevel !== 0
+			);
+		return null;
+	}
+	CreateHeaderLabels() {
 		let rootNodes = this.getRootNodes(diagramInstance);
 		if (rootNodes && rootNodes.length > 0) {
 			this.CreateOkrLabels(diagramInstance, rootNodes[0]);
@@ -286,7 +359,11 @@ export default class PeopleMap extends SampleBase {
 	CreateOkrLabels(diagramIns, centerNode) {
 		let x = centerNode.offsetX;
 		let h = 20;
-		let y = -diagramIns.scroller.transform.ty + h;
+
+		let lowNode = diagramIns.nodes.sort(function (n1, n2) {
+			return n1.offsetY - n2.offsetY;
+		})[0];
+		let y = lowNode.offsetY - lowNode.height / 2 - 40;
 		let w = centerNode.width;
 		let hSpace = 200;
 
@@ -391,6 +468,7 @@ export default class PeopleMap extends SampleBase {
 		diagramIns.add(leftLine);
 		diagramIns.add(rightLine);
 	}
+
 	//#endregion
 }
 
@@ -398,6 +476,7 @@ export default class PeopleMap extends SampleBase {
 function nodeDefaults(obj, diagram, tab) {
 	//obj.backgroundColor = obj.data.color;
 	if (!obj.excludeFromLayout) {
+		obj.visible = false;
 		if (obj.data && obj.data.actionLevel < 1) {
 			obj.style = {
 				fill: 'none',
@@ -436,7 +515,7 @@ function nodeDefaults(obj, diagram, tab) {
 			obj.width = 404;
 			obj.height = 66;
 		}
-		obj.offsetX = 500;
+		//obj.offsetX = 500;
 		// obj.offsetY = obj.data.index * 300;
 		if (obj.data && obj.data.actionLevel === 0) {
 			obj.width = 120;
@@ -451,6 +530,7 @@ function nodeDefaults(obj, diagram, tab) {
 //sets default value for Connector.
 function connectorDefaults(connector, diagram) {
 	if (connector.id.indexOf('_helper') < 0) {
+		connector.visible = false;
 		connector.targetDecorator.shape = 'Arrow';
 		connector.type = 'Orthogonal'; // "Bezier";
 		// connector.type = "Bezier";
