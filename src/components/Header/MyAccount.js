@@ -22,7 +22,7 @@ import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { useMsal, useIsAuthenticated } from '@azure/msal-react';
-import {AZURE_LOGOUTURI} from '../../config/constant';
+import { AZURE_LOGOUTURI } from '../../config/constant';
 
 import {
 	PublicClientApplication,
