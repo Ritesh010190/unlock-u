@@ -78,6 +78,7 @@
 	"reportingToLabel": "Reporting To",
 	"reportingToRequired": "Please select reporting",
 	"assignYourselfInvalid": "You cannot assign it to yourself",
+	"reportingToInvalid": "You cannot assign to which you already reporting",
 	"designationLabel": "Job Title",
 	"designationRequired": "Please enter the designation",
 	"phoneNumberLabel": "Phone Number",

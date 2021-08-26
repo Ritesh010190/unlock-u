@@ -567,6 +567,16 @@ export default function Notification(props) {
 											) : (
 												<ListItemText onClick={(e) => readNotifications(e, item)}>
 													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+													{item.url.includes('ChangeLeader') &&
+														<Box className='notification-actions'>
+															<Button
+																className='btn1'
+																color='primary'
+															>
+																{t('viewOkr')}
+															</Button>
+														</Box>
+													}
 													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 												</ListItemText>
 											)}
