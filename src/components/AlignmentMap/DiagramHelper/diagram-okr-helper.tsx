@@ -199,12 +199,16 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
-		if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+		if (
+			(data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
+			(!data.isSourceExist && !data.isMyOkr && !data.isParentOkr) ||
+			(data.isSourceExist && !data.isMyOkr && data.isContributor)
+		) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { isSourceExist: true, isParentOkr: data.isParentOkr },
+				data: { isSourceExist: true, isParentOkr: data.isParentOkr, isobjectiveType: data.objectiveType },
 				style: {
 					strokeColor: 'none',
 					fill: 'none',
