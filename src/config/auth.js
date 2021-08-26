@@ -8,12 +8,11 @@ import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
-import {DefaultOrigin} from '../config/constant';
+import { DefaultOrigin } from '../config/constant';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
-
 	//set token in header
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	req.headers['Authorization'] = 'Bearer ' + tokenId;
@@ -47,8 +46,6 @@ axios.interceptors.request.use((req) => {
 	return req;
 });
 
-
-
 // axios.interceptors.response.use(null, (error) => {
 // 	showErrorDialog(error);
 // 	return Promise.reject(error);
@@ -58,75 +55,77 @@ let isRefreshing = false;
 let failedQueue = [];
 
 const processQueue = (error, token = null) => {
-  failedQueue.forEach(prom => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve(token);
-    }
-  })
-  
-  failedQueue = [];
-}
-
-axios.interceptors.response.use(function (response) {
-  return response;
-}, function (error) {
-
-  const originalRequest = error.config;
- if(error.response.status === 403)
- {
-	window.location = '/forbidden';
- }
- else if (error.response.status === 401 && !originalRequest._retry) {
-      
-      if (isRefreshing) {
-        return new Promise(function(resolve, reject) {
-          failedQueue.push({resolve, reject})
-        }).then(token => {
-          originalRequest.headers['Authorization'] = 'Bearer ' + token;
-          return axios(originalRequest);
-        }).catch(err => {
-          return Promise.reject(err);
-        })
-      }
-
-    originalRequest._retry = true;
-    isRefreshing = true;
-	return new Promise(function (resolve, reject) {
-	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-	msalInstance
-		.acquireTokenSilent({
-			...loginRequest,
-			account: msalAccounts,
-		})
-		.then((response) => {
-			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-			axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
-            originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
-            processQueue(null, response.idToken);
-            resolve(axios(originalRequest));
-		})
-		.catch((err) => {
-            processQueue(err, null);
-            reject(err);
-        })
-        .finally(() => { isRefreshing = false })
+	failedQueue.forEach((prom) => {
+		if (error) {
+			prom.reject(error);
+		} else {
+			prom.resolve(token);
+		}
 	});
-    
-  }
 
-  return Promise.reject(error);
-});
+	failedQueue = [];
+};
 
+axios.interceptors.response.use(
+	function (response) {
+		return response;
+	},
+	function (error) {
+		const originalRequest = error.config;
+		if (error.response.status === 403) {
+			window.location = '/forbidden';
+		} else if (error.response.status === 401 && !originalRequest._retry) {
+			if (isRefreshing) {
+				return new Promise(function (resolve, reject) {
+					failedQueue.push({ resolve, reject });
+				})
+					.then((token) => {
+						originalRequest.headers['Authorization'] = 'Bearer ' + token;
+						return axios(originalRequest);
+					})
+					.catch((err) => {
+						logoutUser();
+						return Promise.reject(err);
+					});
+			}
 
+			originalRequest._retry = true;
+			isRefreshing = true;
+			return new Promise(function (resolve, reject) {
+				const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+				msalInstance
+					.acquireTokenSilent({
+						...loginRequest,
+						account: msalAccounts,
+					})
+					.then((response) => {
+						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
+						originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
+						processQueue(null, response.idToken);
+						resolve(axios(originalRequest));
+					})
+					.catch((err) => {
+						processQueue(err, null);
+						reject(err);
+						logoutUser();
+					})
+					.finally(() => {
+						isRefreshing = false;
+					});
+			});
+		}
+
+		return Promise.reject(error);
+	}
+);
 
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	if (error && error.response && error.response.status === 401 && loginRequired) {
 		//clearAllStorage();
-		refreshToken();		
-		setTimeout(() => {		
+		refreshToken();
+		setTimeout(() => {
 			error.config.__isRetryRequest = true;
 			return axios.request(error.config);
 		}, 3000);
@@ -150,7 +149,7 @@ const refreshToken = () => {
 		})
 		.catch((error) => {
 			console.log(error);
-			//logoutUser();
+			logoutUser();
 		});
 };
 const logoutUser = () => {
@@ -165,8 +164,9 @@ const logoutUser = () => {
 			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
 		});
 	}
+	clearAllStorage();
 	//props.logoutAction();
-	clearLocalStorage();
+	//clearLocalStorage();
 };
 
 const toDate = (eObj) => {
@@ -191,8 +191,7 @@ export const request = async (path, data, method) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
-	const originHost =
-		window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
@@ -229,8 +228,7 @@ export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
-	const originHost =
-		window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,

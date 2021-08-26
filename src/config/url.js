@@ -5,9 +5,8 @@ export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api`; //'https://o
 export const NOTIFICATION_BASE_V2_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`; //'https://okrnotifications-dev.compunnel.com/api/v2/OkrNotifications';
 
 /** user management  */
-//export const UserManagement = `${BaseUrl}/admin/api`; //'https://management-dev.compunnel.com/api';
-export const UserManagement = `https://localhost:44332/api`; //'https://management-dev.compunnel.com/api';
-
+export const UserManagement = `${BaseUrl}/admin/api`; //'https://management-dev.compunnel.com/api';
+// export const UserManagement = `https://localhost:44332/api`; //'https://management-dev.compunnel.com/api';
 
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';
