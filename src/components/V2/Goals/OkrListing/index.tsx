@@ -1570,6 +1570,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleOkrTypeChange = (event: any) => {
+		setTabValue(0);
 		setOkrType(event.target.value);
 	};
 
@@ -1898,6 +1899,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Select>
 						<OkrListingTabs
 							t={t}
+							okrType={okrType}
 							handleTabChange={handleTabChange}
 							isTeamTabVisible={isTeamTabVisible}
 							tabValue={tabValue}
