@@ -232,11 +232,11 @@ export default class PeopleMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
-							// scrollSettings={{
-							// 	canAutoScroll: false,
-							// 	// scrollLimit: 'Infinity',
-							// 	// horizontalOffset: 0,
-							// }}
+							scrollSettings={{
+								canAutoScroll: false,
+								scrollLimit: 'Infinity',
+								// horizontalOffset: 0,
+							}}
 							// pageSettings={
 							// 	{
 							// 		// Sets the PageOrientation for the diagram to page
@@ -272,6 +272,7 @@ export default class PeopleMap extends SampleBase {
 	onAfterDiagramCreated() {
 		if (diagramInstance) {
 			console.log('after diagram created called');
+			this.ResetZoom();
 			this.MakeCenterPosition();
 			// diagramInstance.nodes.forEach((n) => {
 			// 	//n.offsetX = n.offsetX - diffx;
