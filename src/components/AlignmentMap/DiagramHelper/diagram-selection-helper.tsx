@@ -1,5 +1,6 @@
 import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { Enums } from '../../../config/enums';
+import { abbreviateNumber } from '../../../config/utils';
 import { DiagramHelperUtil, MapTypes } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
@@ -511,19 +512,23 @@ export class DiagramSelectionHelper {
 	}
 	GetKrSelectionText(krData: any, type: string) {
 		let krText: string = '';
-		if (type == 'source') {
+		if (type === 'source') {
 			krText = krData.inValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.inValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyInValue;
+				krText = abbreviateNumber(krData.currencyInValue.toString());
+			} else if (krData.metricId === 3) {
+				krText = abbreviateNumber(krText);
 			}
-		} else if (type == 'target') {
+		} else if (type === 'target') {
 			krText = krData.outValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.outValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyOutValue;
+				krText = abbreviateNumber(krData.currencyOutValue.toString());
+			} else if (krData.metricId === 3) {
+				krText = abbreviateNumber(krText);
 			}
 		}
 		return krText;
