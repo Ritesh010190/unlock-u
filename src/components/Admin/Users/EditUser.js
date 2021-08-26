@@ -95,7 +95,11 @@ export const EditUser = (props) => {
 			return false;
 		} else if (formData.reportingTo === userDetail.employeeId) {
 			return false;
-		} else if (formData.selectedUser && formData.selectedUser.length && formData.selectedUser[0].reportingTo === userDetail.employeeId){
+		} else if (
+			formData.selectedUser &&
+			formData.selectedUser.length &&
+			formData.selectedUser[0].reportingTo === userDetail.employeeId
+		) {
 			return false;
 		}
 		return true;
@@ -370,9 +374,11 @@ export const EditUser = (props) => {
 													<FormHelperText>{t('assignYourselfInvalid')}</FormHelperText>
 												)}
 
-												{formData.selectedUser && formData.selectedUser.length > 0 && formData.selectedUser[0].reportingTo === userDetail.employeeId && (
-													<FormHelperText>{t('reportingToInvalid')}</FormHelperText>
-												)}
+												{formData.selectedUser &&
+													formData.selectedUser.length > 0 &&
+													formData.selectedUser[0].reportingTo === userDetail.employeeId && (
+														<FormHelperText>{t('reportingToInvalid')}</FormHelperText>
+													)}
 											</FormControl>
 										</div>
 

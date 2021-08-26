@@ -37,9 +37,17 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab icon={<AllOkrsIcon />} label={t('AllTabLabel')} value={0} {...a11yProps(0)} />
-			{isTeamTabVisible === true && <Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />}
+			{isTeamTabVisible === true && (
+				<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
+			)}
 			{userDetail.directReports === true && (
-				<Tab disabled={okrType === 1} icon={<DirectReportsIcon />} label={t('DirectReportsLable')} value={2} {...a11yProps(2)} />
+				<Tab
+					disabled={okrType === 1}
+					icon={<DirectReportsIcon />}
+					label={t('DirectReportsLable')}
+					value={2}
+					{...a11yProps(2)}
+				/>
 			)}
 		</Tabs>
 	);
