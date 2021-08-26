@@ -95,6 +95,12 @@ export const EditUser = (props) => {
 			return false;
 		} else if (formData.reportingTo === userDetail.employeeId) {
 			return false;
+		} else if (
+			formData.selectedUser &&
+			formData.selectedUser.length &&
+			formData.selectedUser[0].reportingTo === userDetail.employeeId
+		) {
+			return false;
 		}
 		return true;
 	};
@@ -107,9 +113,9 @@ export const EditUser = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
-		let data = formData;
-		data = deleteJsonKey(data);
 		if (checkValidation()) {
+			let data = formData;
+			data = deleteJsonKey(data);
 			setLoader(true);
 			setCheckSaveType(type);
 			props.editUsers(data);
@@ -367,6 +373,12 @@ export const EditUser = (props) => {
 												{formData.reportingTo === userDetail.employeeId && (
 													<FormHelperText>{t('assignYourselfInvalid')}</FormHelperText>
 												)}
+
+												{formData.selectedUser &&
+													formData.selectedUser.length > 0 &&
+													formData.selectedUser[0].reportingTo === userDetail.employeeId && (
+														<FormHelperText>{t('reportingToInvalid')}</FormHelperText>
+													)}
 											</FormControl>
 										</div>
 
