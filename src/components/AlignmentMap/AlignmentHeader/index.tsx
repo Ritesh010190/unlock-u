@@ -74,6 +74,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 	const [deleteTeamOkrKr, setDeleteTeamOkrKr] = useState<boolean>(false);
 	const [reloadTeam, setReloadTeam] = useState<boolean>(false);
+	const [isUnreadFeedback, setIsUnreadFeedback] = useState<boolean>(false);
 
 	const keyDetailObject = {
 		id: createUUID(),
@@ -725,6 +726,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										tabButtonFilter={tabButtonFilter}
 										userDetail={userDetail}
 										{...props}
+										isUnreadFeedback={isUnreadFeedback}
 									/>
 									<Box className='goal-okr-filter alignment-map-filter'>
 										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
@@ -816,6 +818,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
 								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
 					</AlignmentMapTabPanel>
@@ -844,6 +847,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 								deleteTeamOkrKr={deleteTeamOkrKr}
 								reloadTeam={reloadTeam}
+								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
 					</AlignmentMapTabPanel>
@@ -868,6 +872,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
 								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
 					</AlignmentMapTabPanel>
