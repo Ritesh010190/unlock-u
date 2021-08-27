@@ -369,16 +369,20 @@ export default class RelaxedMap extends SampleBase {
 					</IconButton>
 				);
 			}
-			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist && node.data.isobjectiveType) {
+			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
 				if (node.data.isobjectiveType === 2) {
 					return (
-						<IconButton className='connect-icon connect-icon-link'>
+						<IconButton
+							className={`connect-icon connect-icon-link ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
 							<LinkIcon />
 						</IconButton>
 					);
 				} else {
 					return (
-						<IconButton className='connect-icon connect-icon-arrow'>
+						<IconButton
+							className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
 							<RightArrowIcon />
 						</IconButton>
 					);

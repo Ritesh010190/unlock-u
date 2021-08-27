@@ -816,6 +816,9 @@
 			}
 		}
 	}
+	&.default-icon {
+		cursor: default;
+	}
 }
 .orphan-card {
 	.wrapper-grey {
@@ -1684,7 +1687,7 @@
 	[id*='_targetNode_link_helper_groupElement'] {
 		transform: none;
 		g[id*='_targetNode_link_helper_'] {
-			transform: translateY(1.5px);
+			transform: translateY(1.2px);
 		}
 	}
 	g[id*='_targetNode_link_helper_groupElement'] {
@@ -1697,6 +1700,11 @@
 	[id*='-left-port_groupElement'] {
 		path {
 			cursor: pointer;
+		}
+	}
+	[id*='-left-con-port_groupElement'] {
+		path {
+			cursor: default;
 		}
 	}
 	.cursorTitle,

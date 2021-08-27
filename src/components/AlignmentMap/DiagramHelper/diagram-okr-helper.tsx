@@ -55,6 +55,7 @@ export class DiagramOkrHelper {
 	//#region - Parent Connector Port Creation
 	getLeftPort(node: any) {
 		let pt = this.getPortPoints(node, 'left');
+		let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 		let leftMidPort = {
 			style: {
 				strokeColor: 'none',
@@ -63,7 +64,7 @@ export class DiagramOkrHelper {
 			width: this.port.width,
 			height: this.port.height,
 			shape: 'Square',
-			id: node.id + '-left-port',
+			id: node.id + actionId,
 			visibility: PortVisibility.Visible,
 			offset: {
 				x: pt.x,
@@ -99,8 +100,11 @@ export class DiagramOkrHelper {
 			if (data && data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
 				pts.x += ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
 			}
-		} else if (type == 'left') {
-			if (data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+		} else if (type === 'left') {
+			if (
+				(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
+				(data && data.isSourceExist && data.actionLevel > 0)
+			) {
 				pts.x = -(pts.x + ((this.port.x + this.port.width / 2) * 100) / node.width / 100);
 			}
 		}
@@ -199,16 +203,17 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
-		if (
-			(data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
-			(!data.isSourceExist && !data.isMyOkr && !data.isParentOkr) ||
-			(data.isSourceExist && !data.isMyOkr && data.isContributor)
-		) {
+		if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr)) || data.actionLevel > 0) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { isSourceExist: true, isParentOkr: data.isParentOkr, isobjectiveType: data.objectiveType },
+				data: {
+					isSourceExist: true,
+					isParentOkr: data.isParentOkr,
+					isobjectiveType: data.objectiveType,
+					isactionLevel: data.actionLevel,
+				},
 				style: {
 					strokeColor: 'none',
 					fill: 'none',
