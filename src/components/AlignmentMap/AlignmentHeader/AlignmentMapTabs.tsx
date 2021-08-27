@@ -43,34 +43,12 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		addAlignmentFilter,
 		addOrganisationFilter,
 		addTeamOkrFilter,
+		isUnreadFeedback,
 	} = props;
 
 	const getTabText = (tab: Number) => {
-		const { alignResult } = props;
-		let myOkr = alignResult && alignResult.length > 0 && alignResult.filter((item: any) => item.isMyOkr);
-		//==== for Team Okr
-		if (tab === 1) {
-			myOkr = myOkr && myOkr.length > 0 && myOkr.filter((item: any) => item.teamId > 0);
-		}
-
-		const unreadFeedback =
-			myOkr &&
-			myOkr.length > 0 &&
-			myOkr.filter((item: any) => {
-				if (item.isUnreadFeedback) {
-					return true;
-				}
-
-				const krList =
-					item.okrViewKeyResults.length > 0 && item.okrViewKeyResults.filter((kr: any) => kr.isUnreadFeedback);
-				if (krList && krList.length > 0) {
-					return true;
-				}
-				return false;
-			});
-
 		const text = tab === 1 ? 'Team OKRs' : 'All';
-		return unreadFeedback && unreadFeedback.length > 0 ? (
+		return isUnreadFeedback ? (
 			<Badge variant='dot' className='chat-bubble' color='secondary'>
 				{text}
 			</Badge>
