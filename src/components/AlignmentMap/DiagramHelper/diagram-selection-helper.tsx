@@ -427,7 +427,7 @@ export class DiagramSelectionHelper {
 		return link;
 	}
 	CanHighlight(krNode: any) {
-		console.log('krNode', krNode)
+		console.log('krNode', krNode);
 		if (krNode && krNode.data && krNode.data.diagramParentNodeId) {
 			let parentNodeId = krNode.data.diagramParentNodeId;
 			let parentNode = this.GetNode(parentNodeId);
@@ -519,7 +519,8 @@ export class DiagramSelectionHelper {
 			if (krData.metricId === 4) {
 				krText = krData.inValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = abbreviateNumber(krData.currencyInValue.toString());
+				let currencySymbol = krData.currencyInValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyInValue.substring(1));
 			} else if (krData.metricId === 3) {
 				krText = abbreviateNumber(krText);
 			}
@@ -528,7 +529,8 @@ export class DiagramSelectionHelper {
 			if (krData.metricId === 4) {
 				krText = krData.outValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = abbreviateNumber(krData.currencyOutValue.toString());
+				let currencySymbol = krData.currencyOutValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyOutValue.substring(1));
 			} else if (krData.metricId === 3) {
 				krText = abbreviateNumber(krText);
 			}
@@ -624,9 +626,9 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						textAlign: 'Right',
+						//textAlign: 'Right',
 					},
-					horizontalAlignment: 'Left',
+					//horizontalAlignment: 'Left',
 					content: krData && krData.krStatusId !== 1 ? krOutText : '',
 				},
 			],
