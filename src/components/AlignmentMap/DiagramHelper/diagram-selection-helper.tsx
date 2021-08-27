@@ -1,5 +1,6 @@
 import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { Enums } from '../../../config/enums';
+import { abbreviateNumber } from '../../../config/utils';
 import { DiagramHelperUtil, MapTypes } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
@@ -393,8 +394,8 @@ export class DiagramSelectionHelper {
 			} else {
 				isParentKrFound = false;
 			}
-			return parentNode;
 		}
+		return parentNode;
 	}
 	IsNullOrUndefined(obj: any) {
 		return obj == null || obj === undefined;
@@ -426,7 +427,6 @@ export class DiagramSelectionHelper {
 		return link;
 	}
 	CanHighlight(krNode: any) {
-		console.log('krNode', krNode)
 		if (krNode && krNode.data && krNode.data.diagramParentNodeId) {
 			let parentNodeId = krNode.data.diagramParentNodeId;
 			let parentNode = this.GetNode(parentNodeId);
@@ -487,7 +487,6 @@ export class DiagramSelectionHelper {
 		if (this.CanHighlight(srcKrNode)) {
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
-				// this.CanHighlight(srcKrNode);
 				if (this.CanHighlight(targetKrNode)) {
 					if (srcHelperNode === null)
 						srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrId, 'source', srcKrNode, krData);
@@ -513,19 +512,25 @@ export class DiagramSelectionHelper {
 	}
 	GetKrSelectionText(krData: any, type: string) {
 		let krText: string = '';
-		if (type == 'source') {
+		if (type === 'source') {
 			krText = krData.inValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.inValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyInValue;
+				let currencySymbol = krData.currencyInValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyInValue.substring(1));
+			} else if (krData.metricId === 3) {
+				krText = abbreviateNumber(krText);
 			}
-		} else if (type == 'target') {
+		} else if (type === 'target') {
 			krText = krData.outValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.outValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyOutValue;
+				let currencySymbol = krData.currencyOutValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyOutValue.substring(1));
+			} else if (krData.metricId === 3) {
+				krText = abbreviateNumber(krText);
 			}
 		}
 		return krText;
@@ -619,9 +624,9 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						textAlign: 'Right',
+						//textAlign: 'Right',
 					},
-					horizontalAlignment: 'Left',
+					//horizontalAlignment: 'Left',
 					content: krData && krData.krStatusId !== 1 ? krOutText : '',
 				},
 			],
