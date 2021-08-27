@@ -57,7 +57,7 @@ export const EditUser = (props) => {
 		if (selected.length > 0) {
 			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
-			setFormData({ ...formData, reportingTo: 0 });
+			setFormData({ ...formData, reportingTo: 0, selectedUser: [] });
 		}
 	};
 
@@ -377,7 +377,7 @@ export const EditUser = (props) => {
 												{formData.selectedUser &&
 													formData.selectedUser.length > 0 &&
 													formData.selectedUser[0].reportingTo === userDetail.employeeId && (
-														<FormHelperText>{t('reportingToInvalid')}</FormHelperText>
+														<FormHelperText>{t('reportingToInvalid', {username: userDetail.firstName })}</FormHelperText>
 													)}
 											</FormControl>
 										</div>
