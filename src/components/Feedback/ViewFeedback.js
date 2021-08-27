@@ -42,7 +42,14 @@ export default function ViewFeedback(props) {
 		submit: false,
 	});
 
-	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
+	const feedbackOnTypeId = keyDetails
+		? objective.feedbackOnTypeId
+		: type === 'okr' && objective.objectiveType && objective.objectiveType === 1
+		? 1
+		: 2;
+	// if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
+	// 	feedbackOnTypeId = REQUEST_TYPE_KR;
+	// }
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId;
 
 	const keysDetail = keyDetails || myGoalsDetails || okrViewKeyResults || [];

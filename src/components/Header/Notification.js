@@ -75,6 +75,7 @@ export default function Notification(props) {
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
 	const { enqueueSnackbar } = useSnackbar();
+	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
@@ -543,7 +544,7 @@ export default function Notification(props) {
 														</Button>
 													</Box>
 												</ListItemText>
-											) : checkKrAssignment(item) ? (
+											) : checkKrAssignment(item) && !isLocked ? (
 												<ListItemText onClick={(e) => readNotifications(e, item)}>
 													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 													<Box className='notification-actions'>

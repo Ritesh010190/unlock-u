@@ -277,7 +277,15 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
-								<Box className={viewPage && scroll && viewPage === 'okrDashboard' ? 'okrDashboard' : ''}>
+								<Box
+									className={
+										viewPage && scroll && viewPage === 'okrDashboard'
+											? 'okrDashboard'
+											: viewName === 'directReport'
+											? 'alignmentFilterDirectWrap'
+											: 'alignmentFilterWrap'
+									}
+								>
 									{/*fShow these option for direct report*/}
 									{viewName === 'directReport' ? (
 										<Box className='okr-sortby-filter'>

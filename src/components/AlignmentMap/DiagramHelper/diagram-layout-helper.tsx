@@ -48,11 +48,9 @@ export class DiagramLayoutHelper {
 		let startY = 0;
 		for (let i = 0; i < myOkrData.length; i++) {
 			startY = startY ? startY : -(myOkrData[i].height / 2) + 60;
-			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true);
-			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false);
-			let nodes = nodeList.sort(function (n1: any, n2: any) {
-				return n2.offsetY + n2.height - (n1.offsetY + n1.height);
-			});
+			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true,false);
+			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false,true);
+			
 			let vSpace: number = 30;
 			if (
 				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
@@ -60,7 +58,7 @@ export class DiagramLayoutHelper {
 			) {
 				vSpace = 15;
 			}
-			startY = nodes[0].offsetY + nodes[0].height / 2 + vSpace;
+			startY = this.GetMaxHeightOFOKR(diagramInstance,myOkrData[i],vSpace);
 			diagramIns.dataBind();
 		}
 		diagramOkrHelper.CreateOkrLabels(diagramInstance, myOkrData);
@@ -74,11 +72,15 @@ export class DiagramLayoutHelper {
 		startX: number,
 		startY: number,
 		maxHeight: number,
-		isParentArrangement: boolean
+		isParentArrangement: boolean,
+		myOkrRendered:boolean
 	) {
-		currentNode.offsetX = startX;
-		currentNode.offsetY = startY + currentNode.height / 2;
-		diagramOkrHelper.UpdateChildOffsets(currentNode);
+		if(!myOkrRendered){
+			currentNode.offsetX = startX;
+			currentNode.offsetY = startY + currentNode.height / 2;
+			diagramOkrHelper.UpdateChildOffsets(currentNode);
+		}
+		
 		let parentnodes = [];
 		if (isParentArrangement) parentnodes = this.GetParentNodes(diagramInstance, currentNode);
 		else parentnodes = this.GetChildNodes(diagramInstance, currentNode);
@@ -111,7 +113,8 @@ export class DiagramLayoutHelper {
 				sX,
 				startY,
 				this.GetMaxHeight(maxheight, parentnodes[i]),
-				isparentarrangement
+				isparentarrangement,
+				false
 			);
 			if (parentnodes.length - 1 > i) {
 				startY = startY + parentnodes[i].height + vSpace;
@@ -151,6 +154,18 @@ export class DiagramLayoutHelper {
 			}
 		}
 		return ns;
+	}
+
+	GetMaxHeightOFOKR(diagramInstance: any, myokr: any, vSpace:any)
+	{
+        var childs = this.GetChildNodes(diagramInstance, myokr);
+		var parents = this.GetParentNodes(diagramInstance, myokr);
+		childs.concat(parents);
+		childs.push(myokr);
+		let nodes = childs.sort(function (n1: any, n2: any) {
+			return n2.offsetY + n2.height - (n1.offsetY + n1.height);
+		});
+		return nodes[0].offsetY + nodes[0].height / 2 + vSpace
 	}
 	//#endregion
 	//#region -- Focus Okr Secion
