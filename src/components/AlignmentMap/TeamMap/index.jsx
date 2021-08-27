@@ -45,9 +45,6 @@ let scaleValue;
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { teamResult } = this.props;
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		// console.log('alignmentData', alignmentData);
 		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
@@ -136,6 +133,51 @@ export default class TeamMap extends SampleBase {
 		// console.log('nodeToUpdate', nodeToUpdate);
 	}
 
+	checkUnreadFeedback(data) {
+		const unreadFeedback =
+			data &&
+			data.length > 0 &&
+			data.filter((item) => {
+				if (item.isMyOkr && item.isUnreadFeedback) {
+					return true;
+				}
+				const krList =
+					item.isMyOkr &&
+					item.okrViewKeyResults.length > 0 &&
+					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
+				if (krList && krList.length > 0) {
+					return true;
+				}
+				return false;
+			});
+
+		// console.log('unreadFeedback99', unreadFeedback);
+		return unreadFeedback && unreadFeedback.length;
+	}
+
+	viewFeedbackUpdate(nextProps) {
+		if (nextProps.alignmentMapAction.value && nextProps.alignmentMapAction.value.length) {
+			let objectiveId = nextProps.alignmentMapAction.value[0].objectiveId;
+			let krId = nextProps.alignmentMapAction.value[0].krId;
+			alignmentData.forEach((item) => {
+				if (item.objectiveId === objectiveId) {
+					if (krId) {
+						item.okrViewKeyResults.forEach((i) => {
+							if (i.krId === krId) {
+								i.isUnreadFeedback = false;
+							}
+							this.refreshNodeData(item);
+						});
+					} else {
+						item.isUnreadFeedback = false;
+						this.refreshNodeData(item);
+					}
+				}
+			});
+			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
+		}
+	}
+
 	shouldComponentUpdate(nextProps, nextState) {
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
@@ -157,7 +199,11 @@ export default class TeamMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 
 			// update node and diagram
-			this.updateNodeData(nextProps);
+			if (nextProps.alignmentMapAction.actionType === 'UPDATE_PROGRESS') {
+				this.updateNodeData(nextProps);
+			} else if (nextProps.alignmentMapAction.actionType === 'VIEW_FEEDBACK') {
+				this.viewFeedbackUpdate(nextProps);
+			}
 
 			alignmentMapAction = {
 				...nextProps.alignmentMapAction,
@@ -473,6 +519,7 @@ export default class TeamMap extends SampleBase {
 				return item;
 			});
 		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+		this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 
 		return (
 			<Box className='diagram-control-pane okr-view-relaxed'>
