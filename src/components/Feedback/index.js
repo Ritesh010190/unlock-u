@@ -397,14 +397,26 @@ export default function Feedback(props) {
 			handleWaringCloseModal(event, 1);
 		}
 
-		if (props.alignmentMap) {
-			if (props.tabValue === 0) {
-				props.getAlignmentData();
-			} else if (props.tabValue === 1) {
-				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-				props.fetchTeamsAlignmentMap(data);
-			}
-		}
+		let obj = {
+			objectiveId: props.objective.objectiveId,
+			krId: props.objective.objectiveId === props.objId ? 0 : props.objId,
+		};
+
+		const alignmentMapAction = {
+			actionType: 'VIEW_FEEDBACK',
+			status: 'PENDING',
+			value: [obj],
+		};
+		props.setAlignmentMapAction(alignmentMapAction);
+
+		// if (props.alignmentMap) {
+		// 	if (props.tabValue === 0) {
+		// 		props.getAlignmentData();
+		// 	} else if (props.tabValue === 1) {
+		// 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		// 		props.fetchTeamsAlignmentMap(data);
+		// 	}
+		// }
 	};
 
 	/** open warning popup */

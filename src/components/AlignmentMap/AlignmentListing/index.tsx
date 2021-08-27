@@ -400,6 +400,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										setIsSaveDisabled={setIsSaveDisabled}
 										showChips={showChips}
 										setShowChips={setShowChips}
+										setIsUnreadFeedback={props.setIsUnreadFeedback}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
