@@ -22,6 +22,8 @@ import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { useMsal, useIsAuthenticated } from '@azure/msal-react';
+import { AZURE_LOGOUTURI } from '../../config/constant';
+
 import {
 	PublicClientApplication,
 	AuthenticationResult,
@@ -72,11 +74,7 @@ export default function MyAccount(props) {
 		props.logoutAction();
 		clearLocalStorage();
 		sessionStorage.clear();
-		//window.location.href = process.env.REACT_APP_AZURE_LOGOUTURI;
-		window.location.href =
-			'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' +
-			window.location.origin +
-			'/logout';
+		window.location.href = AZURE_LOGOUTURI;
 	};
 
 	const resetPFData = () => {

@@ -48,6 +48,7 @@ export default function Login(props) {
 				.then((response) => {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
 					if (!signInStatus) {
+						setLocalStorageItem('signInStatus', 200);
 						props
 							.tenantAction({ subDomain: origin, emailId: accounts[0] && accounts[0].username })
 							.then((resp) => {
@@ -57,7 +58,6 @@ export default function Login(props) {
 									setTimeout(() => {
 										props.azureSignInAction({});
 									}, 3000);
-									setLocalStorageItem('signInStatus', 200);
 								} else {
 									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
 									setTimeout(() => {

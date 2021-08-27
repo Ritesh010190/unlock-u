@@ -6,6 +6,7 @@ export const NOTIFICATION_BASE_V2_URL = `${BaseUrl}/notification/api/v2/OkrNotif
 
 /** user management  */
 export const UserManagement = `${BaseUrl}/admin/api`; //'https://management-dev.compunnel.com/api';
+// export const UserManagement = `https://localhost:44332/api`; //'https://management-dev.compunnel.com/api';
 
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';

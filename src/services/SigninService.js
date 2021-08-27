@@ -1,4 +1,4 @@
-import { postRequest, getRequest } from '../config/auth';
+import { postRequest } from '../config/auth';
 import { SIGN_IN, SSO_LOGIN, LOGOUT, AZURE_SIGN_IN, TENANT_DATA } from '../config/api-url';
 
 export const signInAPI = (data) => postRequest(`${SIGN_IN}`, data);

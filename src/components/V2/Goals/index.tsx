@@ -278,7 +278,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	const fetchIfTeamVisible = () => {
 		props
-			.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}&a=1`)
+			.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				if (response.data?.entityList?.length > 0) {
 					setIsTeamTabVisible(true);
