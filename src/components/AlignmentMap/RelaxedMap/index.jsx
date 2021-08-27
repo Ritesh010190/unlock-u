@@ -15,7 +15,7 @@ import {
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
@@ -370,11 +370,23 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-				);
+				if (node.data.isobjectiveType === 2) {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-link ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<LinkIcon />
+						</IconButton>
+					);
+				} else {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<RightArrowIcon />
+						</IconButton>
+					);
+				}
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				const [nodeObj, setKrData] = React.useState(node);
@@ -678,6 +690,7 @@ function connectorDefaults(connector, diagram) {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
 		};
+		//connector.targetPadding = 10;
 		return connector;
 	}
 }
