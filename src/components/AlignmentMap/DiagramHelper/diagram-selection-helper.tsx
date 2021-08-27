@@ -626,7 +626,7 @@ export class DiagramSelectionHelper {
 						color: nodeSelectedStyle.strokeColor,
 						//textAlign: 'Right',
 					},
-					//horizontalAlignment: 'Left',
+					horizontalAlignment: 'Center',
 					content: krData && krData.krStatusId !== 1 ? krOutText : '',
 				},
 			],
