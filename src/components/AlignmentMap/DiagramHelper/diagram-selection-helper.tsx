@@ -427,6 +427,7 @@ export class DiagramSelectionHelper {
 		return link;
 	}
 	CanHighlight(krNode: any) {
+		console.log('krNode', krNode)
 		if (krNode && krNode.data && krNode.data.diagramParentNodeId) {
 			let parentNodeId = krNode.data.diagramParentNodeId;
 			let parentNode = this.GetNode(parentNodeId);
@@ -487,6 +488,7 @@ export class DiagramSelectionHelper {
 		if (this.CanHighlight(srcKrNode)) {
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
+				// this.CanHighlight(srcKrNode);
 				if (this.CanHighlight(targetKrNode)) {
 					if (srcHelperNode === null)
 						srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrId, 'source', srcKrNode, krData);
