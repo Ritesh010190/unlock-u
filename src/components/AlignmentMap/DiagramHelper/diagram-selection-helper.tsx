@@ -393,8 +393,8 @@ export class DiagramSelectionHelper {
 			} else {
 				isParentKrFound = false;
 			}
-			return parentNode;
 		}
+		return parentNode;
 	}
 	IsNullOrUndefined(obj: any) {
 		return obj == null || obj === undefined;
