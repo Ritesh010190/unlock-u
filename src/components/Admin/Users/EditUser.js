@@ -377,7 +377,9 @@ export const EditUser = (props) => {
 												{formData.selectedUser &&
 													formData.selectedUser.length > 0 &&
 													formData.selectedUser[0].reportingTo === userDetail.employeeId && (
-														<FormHelperText>{t('reportingToInvalid', {username: userDetail.firstName })}</FormHelperText>
+														<FormHelperText>
+															{t('reportingToInvalid', { username: userDetail.firstName })}
+														</FormHelperText>
 													)}
 											</FormControl>
 										</div>

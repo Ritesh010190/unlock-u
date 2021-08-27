@@ -43,14 +43,14 @@ export const ChangeReportingTo = (props) => {
 		if (formData.newReportingToId === 0) {
 			return false;
 		}
-		if(checkedUser.length > 0 ){
+		if (checkedUser.length > 0) {
 			let findInvalid = checkedUser.filter((users) => {
-				if (data.selectedUser[0].reportingTo === users.employeeId ){
+				if (data.selectedUser[0].reportingTo === users.employeeId) {
 					return users;
 				}
 			});
-			if(findInvalid.length){
-				setFormData({...formData, reportingToInvalid: true})
+			if (findInvalid.length) {
+				setFormData({ ...formData, reportingToInvalid: true });
 				return false;
 			}
 		}
@@ -130,8 +130,8 @@ export const ChangeReportingTo = (props) => {
 													<FormHelperText>{t('reportingToRequired')}</FormHelperText>
 												)}
 												{formData.selectedUser && formData.selectedUser.length > 0 && formData.reportingToInvalid && (
-														<FormHelperText>{t('reportingToInvalidList')}</FormHelperText>
-													)}
+													<FormHelperText>{t('reportingToInvalidList')}</FormHelperText>
+												)}
 											</FormControl>
 										</div>
 										<div className='okr-form-action'>
