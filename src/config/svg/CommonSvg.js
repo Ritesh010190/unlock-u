@@ -902,4 +902,11 @@ export const AlignedAsContributor = () => (
 			fill='#626262'
 		/>
 	</svg>
+
+);
+
+export const RecentRedIcon = () => (
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="11" viewBox="0 0 13 11" fill="none">
+<path d="M0.870331 3.35387C0.0131589 1.87629 1.1319 0.0625 2.90044 0.0625H9.68017C11.4913 0.0625 12.6046 1.9556 11.6622 3.43291L8.11148 8.99911C7.18506 10.4514 4.96231 10.4076 4.09937 8.92007L0.870331 3.35387Z" fill="#DB1205"/>
+</svg>
 );
