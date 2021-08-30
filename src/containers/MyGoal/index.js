@@ -100,6 +100,8 @@ const mapStateToProps = (state) => {
 		okrMasterData: state.okrReducer.okrMasterData,
 		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
 		okrType: state.commonReducer.okrType,
+		recentContributorData: state.okrReducer.recentContributorResult,
+		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
 	};
 };
 

@@ -137,7 +137,11 @@ export const OkrCard: React.FC<any> = (props) => {
 					myGoalOkrResponses: filteredArray,
 				});
 			} else {
-				setTeamsOKRDetails(originalGoalList);
+				let updatedValue =
+					originalGoalList && originalGoalList.myGoalOkrResponses
+						? setRecentData(originalGoalList, props.recentContibutorSuccess, props.recentContributorData)
+						: originalGoalList;
+				setTeamsOKRDetails(updatedValue);
 			}
 		}
 	}, [alignmentFilterData, originalGoalList]);
@@ -208,6 +212,26 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const [alreadyAlignedShown, setAlreadyAlignedShown] = useState(false);
 
+	const setRecentData = (list: any, recentContibutorSuccess: boolean, recentContributorData: any) => {
+		let recentL = Object.assign([], list);
+		if (recentContibutorSuccess && recentContibutorSuccess === true && recentContributorData) {
+			let recentContributorList: any = {};
+			recentContributorData.forEach((element: any) => {
+				recentContributorList[element.goalKeyId] = element;
+			});
+			recentL?.myGoalOkrResponses.forEach((element: any) => {
+				if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+					element.myGoalsDetails.forEach((krElement: any) => {
+						if (recentContributorList[krElement.goalKeyId]) {
+							krElement.hasRecent = true;
+							krElement.recentContributorData = recentContributorList[krElement.goalKeyId];
+						}
+					});
+				}
+			});
+		}
+		return recentL;
+	};
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId && !apiLoading) {
@@ -232,9 +256,11 @@ export const OkrCard: React.FC<any> = (props) => {
 						return item;
 					});
 					setTeamsOKR(teamDetails);
-					setOriginalGoalList(originalTeamGoalList);
+					setOriginalGoalList(
+						setRecentData(originalTeamGoalList, props.recentContibutorSuccess, props.recentContributorData)
+					);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
-						setTeamsOKRDetails(data?.entity);
+						setTeamsOKRDetails(setRecentData(data?.entity, props.recentContibutorSuccess, props.recentContributorData));
 					} else {
 						const { messageList, entity } = response?.data;
 						if (messageList) {

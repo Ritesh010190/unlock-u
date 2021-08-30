@@ -96,6 +96,7 @@ export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
 export const NUDGE_PERSON = `${OkrManagement}/Dashboard/NudgeDirectReporting`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
 export const DELTA_SCORE = `${OkrManagement}/Dashboard/DeltaScore`;
+export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContribution`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
