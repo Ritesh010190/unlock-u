@@ -17,7 +17,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 	};
 
 	const handleToggleFilter = (event: any) => {
-		if(recentContribution?.contributorsRecentProgress.length !== 0){
+		if (recentContribution?.contributorsRecentProgress.length !== 0) {
 			setAnchorEl(event.currentTarget);
 			setOpenFilter((prev) => !prev);
 		}
@@ -26,12 +26,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 	return (
 		<Fragment>
 			<Box className='delta-settings' onClick={handleToggleFilter}>
-				{
-					recentContribution?.recentContribution >= 0 ?
-						<ProgressUpArrow />
-					:
-						<RecentRedIcon />
-				}
+				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
 				<Typography variant='body2'>{recentContribution?.recentContribution}%</Typography>
 			</Box>
 			<Popper
@@ -59,13 +54,8 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 													</Box>
 												</Box>
 												<Box className='scoreCount'>
-												{
-													item.contributorsContribution >= 0 ?
-														<ProgressUpArrow />
-													:
-														<RecentRedIcon />
-												}
-												{item.contributorsContribution}%
+													{item.contributorsContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
+													{item.contributorsContribution}%
 												</Box>
 											</Box>
 										</ListItem>

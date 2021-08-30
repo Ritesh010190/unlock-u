@@ -651,7 +651,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
-												 {kr.hasRecent === true && <DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />} 
+												{kr.hasRecent === true && (
+													<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
+												)}
 												<OkrProgressBar
 													parentOkr={okr}
 													okr={kr}

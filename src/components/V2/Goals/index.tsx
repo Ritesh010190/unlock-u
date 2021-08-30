@@ -22,7 +22,15 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const Goals: React.FC<any> = (props) => {
-	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective, alignmentFilterData, recentContributorData, recentContibutorSuccess } = props;
+	const {
+		isDashboard,
+		listOkrResult,
+		okrMasterData,
+		addUpdateObjective,
+		alignmentFilterData,
+		recentContributorData,
+		recentContibutorSuccess,
+	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -142,7 +150,7 @@ export const Goals: React.FC<any> = (props) => {
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
-				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);				
+				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				if (props.listOkrResult.isDeltaVisible) {
 					props.getDeltaScore(data, true);
@@ -271,10 +279,10 @@ export const Goals: React.FC<any> = (props) => {
 			});
 			if (myGoalList) {
 				let recentL = Object.assign([], myGoalList);
-				recentL.forEach((element:any) => {
-					if(element.myGoalsDetails && element.myGoalsDetails.length>0) {
-						element.myGoalsDetails.forEach((krElement:any) => {
-							if(recentContributorList[krElement.goalKeyId]) {
+				recentL.forEach((element: any) => {
+					if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+						element.myGoalsDetails.forEach((krElement: any) => {
+							if (recentContributorList[krElement.goalKeyId]) {
 								krElement.hasRecent = true;
 								krElement.recentContributorData = recentContributorList[krElement.goalKeyId];
 							}
@@ -284,7 +292,7 @@ export const Goals: React.FC<any> = (props) => {
 				setMyGoalList(recentL);
 			}
 		}
-	}
+	};
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
