@@ -40,6 +40,7 @@ import {
 	changeOwnerDataApi,
 	updateProgressApi,
 	getMyDeltaScoreAPI,
+	recentContributorAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -65,6 +66,19 @@ const fetchDeltaScoreCompleted = (payload) => ({
 });
 const fetchDeltaScoreFailed = (error) => ({
 	type: actionTypes.FETCH_DELTA_SCORE_FAILED,
+	error,
+});
+
+//Fetch recent contributor score
+const fetchRecentContributionPending = () => ({
+	type: actionTypes.FETCH_RECENT_CONTRIBUTION_PENDING,
+});
+const fetchRecentContributionCompleted = (payload) => ({
+	type: actionTypes.FETCH_RECENT_CONTRIBUTION__SUCCESS,
+	payload,
+});
+const fetchRecentContributionFailed = (error) => ({
+	type: actionTypes.FETCH_RECENT_CONTRIBUTION__FAILED,
 	error,
 });
 
@@ -107,6 +121,28 @@ export const getDashboardDetail = (data, isLoader) => {
 			})
 			.catch((error) => {
 				dispatch(fetchOkrFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+export const getRecentContributordDetail = (data, isLoader) => {
+	return (dispatch) => {
+		if (isLoader !== false) {
+			dispatch(showLoader(true));
+		}
+		dispatch(fetchRecentContributionPending());
+		return recentContributorAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchRecentContributionCompleted(response.data));
+				} else {
+					dispatch(fetchRecentContributionFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchRecentContributionFailed(error));
 				dispatch(showLoader(false));
 			});
 	};

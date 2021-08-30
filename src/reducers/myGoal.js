@@ -223,6 +223,30 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				deltaScoreResult: [],
 			};
 		}
+		case actionTypes.FETCH_RECENT_CONTRIBUTION_PENDING: {
+			return {
+				...state,
+				recentContributorStatus: 'pending',
+				recentContibutorSuccess: false,
+				recentContributorResult: [],
+			};
+		}
+		case actionTypes.FETCH_RECENT_CONTRIBUTION__SUCCESS: {
+			return {
+				...state,
+				recentContributorStatus: 'success',
+				recentContibutorSuccess: true,
+				recentContributorResult: action.payload.entityList,
+			};
+		}
+		case actionTypes.FETCH_RECENT_CONTRIBUTION__FAILED: {
+			return {
+				...state,
+				recentContributorStatus: 'error',
+				recentContibutorSuccess: false,
+				recentContributorResult: [],
+			};
+		}
 		case actionTypes.RESET_OKR: {
 			return {
 				...INITIAL_STATE,
