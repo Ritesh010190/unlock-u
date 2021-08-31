@@ -155,7 +155,9 @@ export const Goals: React.FC<any> = (props) => {
 				if (props.listOkrResult.isDeltaVisible) {
 					props.getDeltaScore(data, true);
 				}
-				props.getRecentContributordDetail(data, true);
+				if (!getLocalStorageItem('recentCalled')) {
+					props.getRecentContributordDetail(data, true);
+				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
@@ -196,7 +198,7 @@ export const Goals: React.FC<any> = (props) => {
 					}, 5000);
 				}
 
-				setRecentContributor();
+				setRecentContributor(goalListUpdated);
 			}
 
 			if (currentUser && !alreadyShown) {
@@ -271,25 +273,31 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData, listOkrResult, originalGoalList]);
 
-	const setRecentContributor = () => {
-		if (recentContibutorSuccess === true && recentContributorData) {
+	const setRecentContributor = (goalListUpdated:any = null) => {
+		let recentData = recentContributorData ? recentContributorData :  JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
+		if ((recentContibutorSuccess === true || getLocalStorageItem('recentCalled') === 'true') && recentData) {
 			let recentContributorList: any = {};
-			recentContributorData.forEach((element: any) => {
+			recentData.forEach((element: any) => {
 				recentContributorList[element.goalKeyId] = element;
 			});
-			if (myGoalList) {
-				let recentL = Object.assign([], myGoalList);
+			let goalData = goalListUpdated !== null ? goalListUpdated : myGoalList;
+			if (goalData) {
+				let recentL = Object.assign([], goalData);
 				recentL.forEach((element: any) => {
 					if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
 						element.myGoalsDetails.forEach((krElement: any) => {
 							if (recentContributorList[krElement.goalKeyId]) {
-								krElement.hasRecent = true;
+								krElement.hasRecent = recentContributorList[krElement.goalKeyId].recentContribution !== 0;
 								krElement.recentContributorData = recentContributorList[krElement.goalKeyId];
 							}
 						});
 					}
 				});
 				setMyGoalList(recentL);
+			}
+			if(recentContributorData) {
+				setLocalStorageItem('recentCalled', true);
+				setLocalStorageItem('recentContributorData', JSON.stringify(recentContributorData));
 			}
 		}
 	};

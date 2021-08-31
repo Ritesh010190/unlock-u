@@ -139,7 +139,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			} else {
 				let updatedValue =
 					originalGoalList && originalGoalList.myGoalOkrResponses
-						? setRecentData(originalGoalList, props.recentContibutorSuccess, props.recentContributorData)
+						? setRecentData(originalGoalList)
 						: originalGoalList;
 				setTeamsOKRDetails(updatedValue);
 			}
@@ -212,11 +212,12 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const [alreadyAlignedShown, setAlreadyAlignedShown] = useState(false);
 
-	const setRecentData = (list: any, recentContibutorSuccess: boolean, recentContributorData: any) => {
+	const setRecentData = (list: any) => {
 		let recentL = Object.assign([], list);
-		if (recentContibutorSuccess && recentContibutorSuccess === true && recentContributorData) {
+		let recentData = JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
+		if (getLocalStorageItem('recentCalled') === 'true' && recentData) {
 			let recentContributorList: any = {};
-			recentContributorData.forEach((element: any) => {
+			recentData.forEach((element: any) => {
 				recentContributorList[element.goalKeyId] = element;
 			});
 			recentL?.myGoalOkrResponses.forEach((element: any) => {
@@ -257,10 +258,10 @@ export const OkrCard: React.FC<any> = (props) => {
 					});
 					setTeamsOKR(teamDetails);
 					setOriginalGoalList(
-						setRecentData(originalTeamGoalList, props.recentContibutorSuccess, props.recentContributorData)
+						setRecentData(originalTeamGoalList)
 					);
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
-						setTeamsOKRDetails(setRecentData(data?.entity, props.recentContibutorSuccess, props.recentContributorData));
+						setTeamsOKRDetails(setRecentData(data?.entity));
 					} else {
 						const { messageList, entity } = response?.data;
 						if (messageList) {
