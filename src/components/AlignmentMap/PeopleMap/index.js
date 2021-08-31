@@ -274,13 +274,6 @@ export default class PeopleMap extends SampleBase {
 			console.log('after diagram created called');
 			this.ResetZoom();
 			this.MakeCenterPosition();
-			// diagramInstance.nodes.forEach((n) => {
-			// 	//n.offsetX = n.offsetX - diffx;
-			// 	n.visible = true;
-			// });
-			// diagramInstance.connectors.forEach((c) => {
-			// 	c.visible = true;
-			// });
 			diagramInstance.dataBind();
 			this.CreateHeaderLabels();
 			diagramInstance.dataBind();
@@ -293,10 +286,8 @@ export default class PeopleMap extends SampleBase {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
 			let extraLeftRightSpace = 50;
 			totalWidth = contNode.width * 3 + 2 * layoutHSpace + extraLeftRightSpace;
-			console.log('totalwidth' + totalWidth);
 		}
 		let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
-
 		let currentZoom = diagramInstance.scrollSettings.currentZoom;
 		let zoomDiff = currentZoom - intialZoom;
 		let zoomDiffPercentage = zoomDiff / intialZoom;

@@ -216,6 +216,23 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(sourceIcon);
 		}
+		if (data.isVirtualLink && data.isMyOkr) {//isVirtualContributor
+			let vContributorIcon = {
+				id: nodeModel.id + '_contributorIcon_virtual',
+				height: this.iconInfo.width,
+				width: this.iconInfo.height,
+				data: { isVirtualLink: data.isVirtualLink, isMyOkr: data.isMyOkr },
+				style: {
+					strokeColor: 'none',
+					fill: 'none',
+				},
+				shape: {
+					type: 'HTML',
+				},
+				excludeFromLayout: true,
+			};
+			diagramIns.add(vContributorIcon);
+		}
 	}
 	AddChildren(parentNode: any, child: any, diagramIns: any) {
 		diagramIns.add(child);
@@ -275,6 +292,20 @@ export class DiagramOkrHelper {
 				contributorIcon.offsetY =
 					node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			}
+			let vContributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon_virtual');
+			if (vContributorIcon) {
+				vContributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
+				if (
+					DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+					DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+				) {
+					vContributorIcon.offsetX += 1;
+				}
+				vContributorIcon.offsetY =
+					node.offsetY - node.height / 2 + vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+				vContributorIcon.offsetY += vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			}
+
 			let sourceIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_sourceIcon');
 			if (sourceIcon) {
 				sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;

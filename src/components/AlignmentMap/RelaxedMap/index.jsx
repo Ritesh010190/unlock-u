@@ -322,6 +322,13 @@ export default class RelaxedMap extends SampleBase {
 					</IconButton>
 				);
 			}
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isMyOkr && node.data.isVirtualLink) {
+				return (
+					<IconButton className='connect-icon connect-icon-first'>
+						<IndividualSmallIcon />
+					</IconButton>
+				);
+			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
 				return (
 					<IconButton className='connect-icon connect-icon-arrow'>
