@@ -81,6 +81,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<Boolean>(false);
 	const [autoSaveData, setAutoSaveData] = useState<any>(null);
 	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
+	const [isDataSaved, setIsDataSaved] = useState<any>(false);
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 
 	/** ======================================== */
@@ -288,7 +289,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				return element;
 			});
 		}
-
+		setIsDataSaved(true);
 		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		if (key === 'keyDescription' || key === 'dueDate') {
 			getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
@@ -747,6 +748,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const debouncedSave = useCallback(
 		debounce(async (autoSaveNew: any) => {
+			setIsDataSaved(false);
 			await handleSaveObjective({}, 4, autoSaveNew);
 		}, 1200),
 		[]
@@ -830,6 +832,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				{...props}
 				autoSaveData={autoSaveData}
 				isAutoSaving={isAutoSaving}
+				isDataSaved={isDataSaved}
 			/>
 			{/* {openDrawer && ( */}
 			<GoalAttributes
