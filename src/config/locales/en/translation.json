@@ -79,7 +79,7 @@
 	"reportingToRequired": "Please select reporting",
 	"assignYourselfInvalid": "You cannot assign it to yourself",
 	"reportingToInvalid": "Selected user is reporting to {{username}}",
-	"reportingToInvalidList": "Selected user(s) is already reporting to this user",
+	"reportingToInvalidList": "One or more selected user(s) is already reporting to",
 	"designationLabel": "Job Title",
 	"designationRequired": "Please enter the designation",
 	"phoneNumberLabel": "Phone Number",

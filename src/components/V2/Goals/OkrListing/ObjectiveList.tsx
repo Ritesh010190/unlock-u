@@ -651,9 +651,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
-												{kr.hasRecent === true && (
-													<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
-												)}
+												{kr.hasRecent === true &&
+													!isLocked &&
+													!showArchiveList &&
+													!currentUser &&
+													kr.contributors.length > 0 &&
+													(okr?.owner === userDetail?.employeeId ||
+														(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+															okr.teamId !== Enums.ZERO &&
+															okr?.createdBy === userDetail?.employeeId) ||
+														(okr.goalTypeId !== 1 &&
+															okr.myGoalsDetails &&
+															kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+														<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
+													)}
 												<OkrProgressBar
 													parentOkr={okr}
 													okr={kr}

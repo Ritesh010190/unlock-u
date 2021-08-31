@@ -40,10 +40,11 @@ export const ChangeReportingTo = (props) => {
 
 	const checkValidation = () => {
 		let data = formData;
-		if (formData.newReportingToId === 0) {
+		if (!data.selectedUser.length) {
 			return false;
 		}
 		if (checkedUser.length > 0) {
+			//find user who is reporting to checked user
 			let findInvalid = checkedUser.filter((users) => {
 				if (data.selectedUser[0].reportingTo === users.employeeId) {
 					return users;
@@ -53,15 +54,33 @@ export const ChangeReportingTo = (props) => {
 				setFormData({ ...formData, reportingToInvalid: true });
 				return false;
 			}
+			// Find user if assigning to self
+			let findSelf = checkedUser.filter((users) => {
+				if (data.selectedUser[0].employeeId === users.employeeId) {
+					return users;
+				}
+			});
+
+			if (findSelf.length) {
+				setFormData({ ...formData, assigingToSelf: true });
+				return false;
+			}
 		}
 		return true;
 	};
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setFormData({ ...formData, newReportingToId: selected[0].employeeId, selectedUser: selected });
+			setFormData({
+				...formData,
+				newReportingToId: selected[0].employeeId,
+				selectedUser: selected,
+				reportingToInvalid: false,
+				assigingToSelf: false,
+			});
 		} else {
-			setFormData({ ...formData, newReportingToId: '', reportingToInvalid: false });
+			setFormData({ ...formData, newReportingToId: '', reportingToInvalid: false, assigingToSelf: false });
+			setIsFormSubmit(false);
 		}
 	};
 
@@ -126,11 +145,16 @@ export const ChangeReportingTo = (props) => {
 													module='feedback'
 													defaultValue={formData.newReportingToId}
 												/>
-												{isFormSubmit && formData.newReportingToId === 0 && (
+												{isFormSubmit && formData.selectedUser && formData.selectedUser.length === 0 && (
 													<FormHelperText>{t('reportingToRequired')}</FormHelperText>
 												)}
 												{formData.selectedUser && formData.selectedUser.length > 0 && formData.reportingToInvalid && (
-													<FormHelperText>{t('reportingToInvalidList')}</FormHelperText>
+													<FormHelperText>{`${t('reportingToInvalidList')} ${
+														formData.selectedUser[0].firstName
+													}`}</FormHelperText>
+												)}
+												{formData.selectedUser && formData.selectedUser.length > 0 && formData.assigingToSelf && (
+													<FormHelperText>{t('assignYourselfInvalid')}</FormHelperText>
 												)}
 											</FormControl>
 										</div>
