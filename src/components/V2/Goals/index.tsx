@@ -273,8 +273,10 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData, listOkrResult, originalGoalList]);
 
-	const setRecentContributor = (goalListUpdated:any = null) => {
-		let recentData = recentContributorData ? recentContributorData :  JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
+	const setRecentContributor = (goalListUpdated: any = null) => {
+		let recentData = recentContributorData
+			? recentContributorData
+			: JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
 		if ((recentContibutorSuccess === true || getLocalStorageItem('recentCalled') === 'true') && recentData) {
 			let recentContributorList: any = {};
 			recentData.forEach((element: any) => {
@@ -295,7 +297,7 @@ export const Goals: React.FC<any> = (props) => {
 				});
 				setMyGoalList(recentL);
 			}
-			if(recentContributorData) {
+			if (recentContributorData) {
 				setLocalStorageItem('recentCalled', true);
 				setLocalStorageItem('recentContributorData', JSON.stringify(recentContributorData));
 			}

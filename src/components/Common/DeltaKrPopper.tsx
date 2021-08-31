@@ -3,7 +3,7 @@ import * as React from 'react';
 import { Fragment, useState } from 'react';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import { RecentRedIcon } from '../../config/svg/CommonSvg';
-import { getUserName, getRandomColor, getRandomBackgroundColor } from '../../config/utils'
+import { getUserName, getRandomColor, getRandomBackgroundColor } from '../../config/utils';
 
 const DeltaKrPopper: React.FC<any> = (props: any) => {
 	const { kr, recentContribution } = props;
@@ -28,11 +28,11 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 			<Box className='delta-settings' onClick={handleToggleFilter}>
 				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
 				<Typography variant='body2'>
-					{
-						recentContribution.recentContribution >= 0  ? 
-							<span> {recentContribution.recentContribution }% </span> :
-							<span className = 'red-text'> {recentContribution.recentContribution }% </span>
-					}
+					{recentContribution.recentContribution >= 0 ? (
+						<span> {recentContribution.recentContribution}% </span>
+					) : (
+						<span className='red-text'> {recentContribution.recentContribution}% </span>
+					)}
 				</Typography>
 			</Box>
 			<Popper
@@ -53,29 +53,26 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 										<ListItem key={index}>
 											<Box display='flex' alignItems='center' className='usersList'>
 												<Box className='userDetails'>
-													{
-														item.imagePath ? (
-															<Avatar
-																className='avatar-default'
-																alt={`${item.firstName} ${item.lastName}`}
-																src={item.ownerImagePath}
-															/>
-														) : (
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		item.backGroundColorCode
-																	),
-																	color: getRandomColor(item.colorCode),
-																}}
-															>
-																{getUserName({
-																	firstName: item.firstName,
-																	lastName: item.lastName,
-																	fullName: '',
-																})}
-															</Avatar>
-														)}
+													{item.imagePath ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${item.firstName} ${item.lastName}`}
+															src={item.ownerImagePath}
+														/>
+													) : (
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+																color: getRandomColor(item.colorCode),
+															}}
+														>
+															{getUserName({
+																firstName: item.firstName,
+																lastName: item.lastName,
+																fullName: '',
+															})}
+														</Avatar>
+													)}
 													<Box className='employeeDetail'>
 														<Typography className='detail name'>{`${item.firstName} ${item.lastName}`}</Typography>
 														<Typography className='detail designaton'>{`${item.designation}`}</Typography>
@@ -83,11 +80,11 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 												</Box>
 												<Box className='scoreCount'>
 													{item.contributorsContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
-													{
-														item.contributorsContribution >= 0  ? 
-															<span> {item.contributorsContribution }% </span> :
-															<span className = 'red-text'> {item.contributorsContribution }% </span>
-													}
+													{item.contributorsContribution >= 0 ? (
+														<span> {item.contributorsContribution}% </span>
+													) : (
+														<span className='red-text'> {item.contributorsContribution}% </span>
+													)}
 												</Box>
 											</Box>
 										</ListItem>

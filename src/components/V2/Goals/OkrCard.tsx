@@ -138,9 +138,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				});
 			} else {
 				let updatedValue =
-					originalGoalList && originalGoalList.myGoalOkrResponses
-						? setRecentData(originalGoalList)
-						: originalGoalList;
+					originalGoalList && originalGoalList.myGoalOkrResponses ? setRecentData(originalGoalList) : originalGoalList;
 				setTeamsOKRDetails(updatedValue);
 			}
 		}
@@ -257,9 +255,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						return item;
 					});
 					setTeamsOKR(teamDetails);
-					setOriginalGoalList(
-						setRecentData(originalTeamGoalList)
-					);
+					setOriginalGoalList(setRecentData(originalTeamGoalList));
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(setRecentData(data?.entity));
 					} else {
