@@ -70,8 +70,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Typography variant='h3'>{headerTitle || ''}</Typography>
-					{
-						showToggle && 
+					{showToggle && (
 						<Typography>
 							<Grid component='label' container alignItems='center' spacing={1}>
 								<Grid item>{toggleText.mainLabel}:</Grid>
@@ -86,7 +85,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								<Grid item>{toggleText.label}</Grid>
 							</Grid>
 						</Typography>
-					}
+					)}
 				</Box>
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>

@@ -262,10 +262,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const toggleClicked = (event:any) => {
+	const toggleClicked = (event: any) => {
 		let isChecked = event.target.checked;
-		setGoalsAttribute({...goalsAttribute, isCoach:isChecked})
-	}
+		setGoalsAttribute({ ...goalsAttribute, isCoach: isChecked });
+	};
 
 	return (
 		<Fragment>
@@ -276,8 +276,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				loader={loader}
 				showToggle={isModulePermission(1, 'MyGoal', 'Coach')}
 				toggleText={{
-					'mainLabel': t('okrCreation'),
-					'label': t('coach')
+					mainLabel: t('okrCreation'),
+					label: t('coach'),
 				}}
 				toggleClicked={toggleClicked}
 				children={
