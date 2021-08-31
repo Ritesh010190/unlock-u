@@ -575,30 +575,32 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>
 										),
-										<MenuItem
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												setLocalStorageItem(
-													'backUrl',
-													JSON.stringify({
-														url: props.panelUsed,
-														tabToOpen: 'directReport',
-													})
-												);
-												setLocalStorageItem('currentUser', JSON.stringify(okr));
+										!props.peopleAlignmentMap && (
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													setLocalStorageItem(
+														'backUrl',
+														JSON.stringify({
+															url: props.panelUsed,
+															tabToOpen: 'directReport',
+														})
+													);
+													setLocalStorageItem('currentUser', JSON.stringify(okr));
 
-												props.history.push(PEOPLEMAPS);
-												props.updateRoute(PEOPLEMAPS);
-											}}
-										>
-											<ListItemIcon>
-												<AlignmentMapIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('alignmentMap')} />
-										</MenuItem>,
+													props.history.push(PEOPLEMAPS);
+													props.updateRoute(PEOPLEMAPS);
+												}}
+											>
+												<ListItemIcon>
+													<AlignmentMapIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('alignmentMap')} />
+											</MenuItem>
+										),
 										<MenuItem
 											onClick={(e) => {
 												e.preventDefault();
@@ -857,6 +859,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										]}
 
 									{currentUser &&
+										!directReports &&
 										!peopleMap &&
 										!alignmentMap &&
 										userDetail.employeeId !== currentUser.employeeId && [
