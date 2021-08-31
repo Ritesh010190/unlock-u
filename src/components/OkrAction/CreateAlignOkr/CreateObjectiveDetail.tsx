@@ -37,7 +37,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		autoSaveData,
 		isAutoSaving,
 		listOkrResult,
-		isDataSaved
+		isDataSaved,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -270,7 +270,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<OKRButton
 							className='button-blue-filled'
 							text={t('createObjective')}
-							disabled={isDisabled() || isDataSaved || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
+							disabled={
+								isDisabled() ||
+								isDataSaved ||
+								isAutoSaving ||
+								formSubmit ||
+								objectiveDetail?.objectiveName?.trim() === ''
+							}
 							handleClick={(event: any) => handleSaveObjective(event, 2)}
 						/>
 					</Box>
