@@ -15,7 +15,7 @@ import {
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, VirtualLinkContributorIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
@@ -89,8 +89,8 @@ export default class RelaxedMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -315,14 +315,14 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
-			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
+			if (node.id.indexOf('_contributorIcon_virtual') >= 0 && node.data.isMyOkr && node.data.isVirtualLink) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
-						<IndividualSmallIcon />
+						<VirtualLinkContributorIcon />
 					</IconButton>
 				);
 			}
-			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isMyOkr && node.data.isVirtualLink) {
+			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
 						<IndividualSmallIcon />
@@ -366,10 +366,10 @@ export default class RelaxedMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -404,10 +404,10 @@ export default class RelaxedMap extends SampleBase {
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -617,7 +617,10 @@ function nodeDefaults(obj, diagram) {
 			}
 		}
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
-		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
+		obj.ports = [diagramOkrHelper.getLeftPort(obj),
+		diagramOkrHelper.getRightPort(obj),
+		diagramOkrHelper.getVLeftPort(obj),
+		diagramOkrHelper.getVRightPort(obj)];
 	}
 	return obj;
 }
@@ -697,6 +700,6 @@ function layoutDiagram() {
 		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
 	}
-} 
+}
 }
 */
