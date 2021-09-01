@@ -1,4 +1,5 @@
 import { connect } from 'react-redux';
+
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import {
@@ -15,6 +16,8 @@ import {
 	alignMyGoals,
 	getOkrStatusList,
 	getEmployeeViewGoals,
+	getDashboardDetail,
+	getDeltaScore,
 	getDashboardUpdatedDetails,
 	checkAlignStatus,
 	downloadPdf,
@@ -23,16 +26,33 @@ import {
 	updateSequence,
 	getOkrMasterData,
 	addUpdateObjective,
+	getKrContributors,
+	updateGoalAndKrName,
+	updateGoalAttributes,
+	updateKrAttributes,
+	acceptKr,
 	updateKrProgressValue,
 	becomeContributor,
 	fetchObjectiveList,
+	getKrDetail,
+	getOkrDetail,
+	getUserTeamsData,
+	getOwnerTeamsData,
 	getMyTeamDetails,
 	updateNudgeTeams,
 	getMyTeamOKRDetails,
+	resetObjective,
+	getLinkOwnerData,
+	updateNudgePerson,
+	getLinkObjectiveData,
+	changeOwnerData,
+	getRecentContributordDetail,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
+import { addAlignmentFilter } from '../../action/alignment';
 import { Goals } from '../../components/V2/Goals';
-import { searchEmployee } from '../../action/search';
+
+import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
 	getPreviousCycleDetails,
@@ -40,8 +60,8 @@ import {
 	updatePrevRoute,
 	showLoader,
 	updateGoalType,
+	getUserById,
 } from '../../action/common';
-
 import {
 	giveFeedback,
 	askFeedback,
@@ -49,7 +69,6 @@ import {
 	requestOneToOneFeedback,
 	commentFeedback,
 } from '../../action/feedback';
-
 import {
 	requestOneToOnePersonalFeedback,
 	askDetailsPersonalFeedback,
@@ -61,6 +80,8 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
+
+import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
 	return {
@@ -94,7 +115,6 @@ const mapStateToProps = (state) => {
 
 		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
-		prevRoute: state.commonReducer.prevRoute,
 		currentRoute: state.commonReducer.currentRoute,
 		// new reducer state for okr master data
 		okrMasterData: state.okrReducer.okrMasterData,
@@ -108,10 +128,13 @@ const mapStateToProps = (state) => {
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
+			getUserById,
 			getObjectiveList,
 			getAlignObjective,
 			fetchFeedback,
 			searchEmployee,
+			globalSearchAPIWithTeam,
+			searchTeamEmpAPI,
 			giveFeedback,
 			askFeedback,
 			resetFeedback,
@@ -131,6 +154,8 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrStatusList,
 			getEmployeeViewGoals,
 			updateRoute,
+			getDashboardDetail,
+			getDeltaScore,
 			getDashboardUpdatedDetails,
 			updatePrevRoute,
 			checkAlignStatus,
@@ -149,14 +174,32 @@ const mapDispatchToProps = (dispatch) =>
 			updateSequence,
 			getOkrMasterData, //new v2 action for okr master data
 			addUpdateObjective, // V2 API for add edit objective
+			updateGoalAndKrName,
+			getKrContributors,
+			updateGoalAttributes,
+			updateKrAttributes,
+			acceptKr,
 			updateKrProgressValue,
 			becomeContributor,
 			fetchObjectiveList,
+			getKrDetail,
+			getOkrDetail,
+			getUserTeamsData,
+			getOwnerTeamsData,
 			getMyTeamDetails,
 			updateNudgeTeams,
 			getMyTeamOKRDetails,
 			showLoader,
 			updateGoalType,
+			resetObjective,
+			fetchDirectsReportsMap,
+			getLinkOwnerData,
+			updateNudgePerson,
+			getLinkObjectiveData,
+			resetAlignment,
+			changeOwnerData,
+			addAlignmentFilter,
+			getRecentContributordDetail,
 		},
 		dispatch
 	);
