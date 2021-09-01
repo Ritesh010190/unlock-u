@@ -24,7 +24,7 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 const Reports = (props) => {
-	const { showLoader, getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport, getLeastRiskOkrReport } = props;
+	const { showLoader, getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport, getLeastRiskOkrReport, getTeamPerformance } = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);
@@ -59,7 +59,8 @@ const Reports = (props) => {
 			});
 
 			Promise.allSettled([
-				getAvgOkrReport(getUserDetails()),
+				// getAvgOkrReport(getUserDetails()),
+				getTeamPerformance(getUserDetails()),
 				getMostWeeklyKrReport(getUserDetails()),
 				getWeeklyKrGrowthReport(getUserDetails()),
 			]).then((response) => {

@@ -152,9 +152,12 @@ const KRContributors = (props) => {
 										<ListItemText
 											primary={
 												!item.owner ? (
-													<Link href='#' onClick={(event) => onContributorClick(event, item)}>
+													<Typography 
+														// href='#' 
+														// onClick={(event) => onContributorClick(event, item)}
+													>
 														{getFullName(item)}
-													</Link>
+													</Typography>
 												) : (
 													<Typography color='primary' variant='body1'>
 														<Box fontWeight='fontWeightBold'>{getFullName(item)}</Box>
