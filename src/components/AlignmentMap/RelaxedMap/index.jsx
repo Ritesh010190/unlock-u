@@ -241,6 +241,7 @@ export default class RelaxedMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
+				diagramSelectionHelper.RemoveAllSelection();
 				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
