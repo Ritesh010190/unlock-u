@@ -31,6 +31,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		okrMasterData,
 		viewPage,
 		addDirectReportSortBy,
+		directReportResultStatus,
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -293,10 +294,18 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											<RadioGroup aria-label='progress' name='progress' value={sortValue} onChange={handleSortChange}>
 												<List>
 													<ListItem key={`Chk`}>
-														<FormControlLabel value='mostprogress' control={<Radio />} label='Most Progress' />
+														<FormControlLabel
+															value='mostprogress'
+															control={<Radio disabled={directReportResultStatus === 'pending'} />}
+															label='Most Progress'
+														/>
 													</ListItem>
 													<ListItem key={`Chk1`}>
-														<FormControlLabel value='leastprogress' control={<Radio />} label='Least Progress' />
+														<FormControlLabel
+															value='leastprogress'
+															control={<Radio disabled={directReportResultStatus === 'pending'} />}
+															label='Least Progress'
+														/>
 														<Box className='since-days-radio'>
 															<Typography variant='body2'>Since days...</Typography>
 															<RadioGroup
@@ -307,25 +316,41 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															>
 																<List>
 																	<ListItem key={`Chk2`}>
-																		<FormControlLabel value='leastprogress7days' control={<Radio />} label='07' />
+																		<FormControlLabel
+																			value='leastprogress7days'
+																			control={<Radio disabled={directReportResultStatus === 'pending'} />}
+																			label='07'
+																		/>
 																	</ListItem>
 																	<ListItem key={`Chk3`}>
-																		<FormControlLabel value='leastprogress15days' control={<Radio />} label='15' />
+																		<FormControlLabel
+																			value='leastprogress15days'
+																			control={<Radio disabled={directReportResultStatus === 'pending'} />}
+																			label='15'
+																		/>
 																	</ListItem>
 																	<ListItem key={`Chk4`}>
-																		<FormControlLabel value='leastprogress30days' control={<Radio />} label='30' />
+																		<FormControlLabel
+																			value='leastprogress30days'
+																			control={<Radio disabled={directReportResultStatus === 'pending'} />}
+																			label='30'
+																		/>
 																	</ListItem>
 																</List>
 															</RadioGroup>
 														</Box>
 													</ListItem>
 													<ListItem key={`Chk5`}>
-														<FormControlLabel value='mostcontribution' control={<Radio />} label='Most Contribution' />
+														<FormControlLabel
+															value='mostcontribution'
+															control={<Radio disabled={directReportResultStatus === 'pending'} />}
+															label='Most Contribution'
+														/>
 													</ListItem>
 													<ListItem key={`Chk6`}>
 														<FormControlLabel
 															value='leastcontribution'
-															control={<Radio />}
+															control={<Radio disabled={directReportResultStatus === 'pending'} />}
 															label='Least Contribution'
 														/>
 													</ListItem>
@@ -378,6 +403,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															control={
 																<Checkbox
 																	checked={item.isChecked}
+																	disabled={directReportResultStatus === 'pending'}
 																	value={item.id}
 																	onChange={(e) => handleFilterChanged(e, item, index, 'progress')}
 																	name={item.code}
