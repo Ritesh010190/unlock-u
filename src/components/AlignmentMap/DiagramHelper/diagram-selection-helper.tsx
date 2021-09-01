@@ -624,10 +624,17 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						//textAlign: 'Right',
+						textAlign: 'Center',
 					},
-					horizontalAlignment: 'Center',
+					//horizontalAlignment: 'Center',
 					content: krData && krData.krStatusId !== 1 ? krOutText : '',
+					offset: {
+						x: 0.5,
+						y: 0.525,
+					},
+					margin: {
+						left: 5,
+					},
 				},
 			],
 			ports: [
