@@ -247,7 +247,7 @@ export class DiagramSelectionHelper {
 	SwapRightPort(iconNode: any, iconType: string) {
 		let topNode = this.diagramIns.getNodeObject(iconNode.data.diagramParentId);
 		let oEdges = topNode.outEdges;
-		if (topNode.ports && topNode.ports.length > 3 && oEdges && oEdges.length > 0) {
+		if (topNode.ports && topNode.ports.length > 3 && oEdges && oEdges.length > 0 && topNode.data && topNode.data.isContributorExist) {
 			for (let i = 0; i < oEdges.length; i++) {
 				let link = this.GetConnector(oEdges[i]);
 				if (iconType === 'virtualcontributor') {
