@@ -70,13 +70,13 @@ const OkrProgressView = (props) => {
 					}
 					action={
 						<Fragment>
-							<IconButton
+							{/* <IconButton
 								aria-label='settings'
 								className='more-action-btn'
 								onClick={(e) => handleToggle(e, e.currentTarget)}
 							>
 								<KebabIcon />
-							</IconButton>
+							</IconButton> */}
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
 								{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
 									<MenuItem onClick={(e) => handleMenuClick(e, 1)}>{t('viewGoalsMap')}</MenuItem>
@@ -109,7 +109,8 @@ const OkrProgressView = (props) => {
 						</div>
 					)} */}
 					<div className='people-okrs'>
-						{contributorDetails.objCount || 0} {t('objectives')}, {contributorDetails.krCount || 0} {t('KeyResults')}{' '}
+						{/* {contributorDetails.objCount || 0} {t('objectives')},  */}
+						{contributorDetails.krCount || 0} {t('KeyResults')}{' '}
 					</div>
 				</CardContent>
 			</Card>

@@ -36,8 +36,8 @@ const OkrProgressChart = (props) => {
 
 				if (avgOkrReportData && avgOkrReportData.data && avgOkrReportData.data.entity) {
 					const details = avgOkrReportData.data.entity;
-					const { contributorsDotResponses, avgOrganisationalScore, minimumOrganisationThreshold } = details;
-					const scoreReportData = contributorsDotResponses;
+					const { contributorsKrResponse, avgOrganisationalScore, minimumOrganisationThreshold } = details;
+					const scoreReportData = contributorsKrResponse;
 					const chartDetails = scoreReportData;
 					const scoreRangeLowest =
 						chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Lowest');
@@ -48,19 +48,19 @@ const OkrProgressChart = (props) => {
 						scoreRangeLowest &&
 						scoreRangeLowest.length &&
 						scoreRangeLowest.map((item, index) => ({
-							x: item.goalObjectiveId,
+							x: item.goalKeyId,
 							y: item.score,
-							name: item.goalObjectiveId,
-							id: item.goalObjectiveId,
+							name: item.goalKeyId,
+							id: item.goalKeyId,
 						}));
 					const hightRangeData =
 						scoreRangeHighest &&
 						scoreRangeHighest.length &&
 						scoreRangeHighest.map((item, index) => ({
-							x: item.goalObjectiveId,
+							x: item.goalKeyId,
 							y: item.score,
-							name: item.goalObjectiveId,
-							id: item.goalObjectiveId,
+							name: item.goalKeyId,
+							id: item.goalKeyId,
 						}));
 					setAPIDetails(scoreReportData);
 					setHighestSeries(hightRangeData);
@@ -79,8 +79,7 @@ const OkrProgressChart = (props) => {
 	};
 	const openOkrProgressView = (event, category, yAxis) => {
 		const { point } = event;
-		const memberList =
-			apiDetails && apiDetails.length ? apiDetails.find((item) => item.goalObjectiveId === point.id) : [];
+		const memberList = apiDetails && apiDetails.length ? apiDetails.find((item) => item.goalKeyId === point.id) : [];
 		setContributorDetails(memberList);
 		setAnchorEl(event);
 	};

@@ -8,6 +8,7 @@ import {
 	getWeeklyKrGrowthReport,
 	getLeastRiskOkrReport,
 	getLeastRiskKrReport,
+	getTeamPerformance,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
@@ -39,6 +40,7 @@ const mapDispatchToProps = (dispatch) =>
 			requestOneToOneFeedback,
 			showLoader,
 			updatePrevRoute,
+			getTeamPerformance,
 		},
 		dispatch
 	);

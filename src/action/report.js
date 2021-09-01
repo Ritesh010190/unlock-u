@@ -5,6 +5,7 @@ import {
 	getWeeklyKrGrowthReportApi,
 	getLeastRiskOkrReportApi,
 	getLeastRiskKrReportApi,
+	getTeamsPerformanceApi,
 } from '../services/ReportService';
 
 export const getAvgOkrReport = (data) => {
@@ -40,5 +41,11 @@ export const getLeastRiskOkrReport = (data) => {
 export const getLeastRiskKrReport = (data) => {
 	return () => {
 		return getLeastRiskKrReportApi(data);
+	};
+};
+
+export const getTeamPerformance = (data) => {
+	return () => {
+		return getTeamsPerformanceApi(data);
 	};
 };
