@@ -264,7 +264,18 @@ export const GoalAttributes: React.FC<any> = (props) => {
 
 	const toggleClicked = (event: any) => {
 		let isChecked = event.target.checked;
-		setGoalsAttribute({ ...goalsAttribute, isCoach: isChecked });
+		let goalAttributeData = Object.assign({}, goalsAttribute);
+		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
+			kr.contributors = [];
+		});
+		setGoalsAttribute({ 
+			...goalsAttribute, 
+			isCoach: isChecked,
+			teamOkrRequests:[],
+			teamId: 0,
+			teamName: '',
+			myGoalsDetails: goalAttributeData?.myGoalsDetails,
+		});
 	};
 
 	return (
@@ -274,11 +285,12 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Objective Attributes'}
 				loader={loader}
-				showToggle={isModulePermission(1, 'MyGoal', 'Coach')}
+				showToggle={(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) && isModulePermission(1, 'MyGoal', 'Coach')}
 				toggleText={{
 					mainLabel: t('okrCreation'),
 					label: t('coach'),
 				}}
+				toggleValue={goalsAttribute.isCoach}
 				toggleClicked={toggleClicked}
 				children={
 					<GoalAttributeDetail

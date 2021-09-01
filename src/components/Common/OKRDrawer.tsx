@@ -30,6 +30,7 @@ interface OKRDrawerProps {
 	showToggle?: boolean;
 	toggleText?: any;
 	toggleClicked?: (event: any) => void;
+	toggleValue?:any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -54,6 +55,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		showToggle,
 		toggleText,
 		toggleClicked,
+		toggleValue,
 	} = props;
 
 	return (
@@ -71,12 +73,13 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				<Box className='drawer-head'>
 					<Typography variant='h3'>{headerTitle || ''}</Typography>
 					{showToggle && (
-						<Typography>
+						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
 								<Grid item>{toggleText.mainLabel}:</Grid>
 								<Grid item>
 									<Switch
 										name='checkedToggle'
+										checked={toggleValue}
 										onChange={(event) => {
 											toggleClicked && toggleClicked(event);
 										}}
