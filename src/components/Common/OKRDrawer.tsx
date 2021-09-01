@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Drawer, Button, Box, Typography } from '@material-ui/core';
+import { Drawer, Button, Box, Typography, Grid, Switch } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from './Loader';
@@ -27,6 +27,10 @@ interface OKRDrawerProps {
 	cancelBtnClass?: string;
 	cancelBtnIcon?: React.ReactNode;
 	isCancelButtonDisabled?: boolean;
+	showToggle?: boolean;
+	toggleText?: any;
+	toggleClicked?: (event: any) => void;
+	toggleValue?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -48,6 +52,10 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		cancelBtnClass,
 		cancelBtnIcon,
 		isCancelButtonDisabled,
+		showToggle,
+		toggleText,
+		toggleClicked,
+		toggleValue,
 	} = props;
 
 	return (
@@ -64,6 +72,23 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Typography variant='h3'>{headerTitle || ''}</Typography>
+					{showToggle && (
+						<Typography className='coach-toggle'>
+							<Grid component='label' container alignItems='center' spacing={1}>
+								<Grid item>{toggleText.mainLabel}:</Grid>
+								<Grid item>
+									<Switch
+										name='checkedToggle'
+										checked={toggleValue}
+										onChange={(event) => {
+											toggleClicked && toggleClicked(event);
+										}}
+									/>
+								</Grid>
+								<Grid item>{toggleText.label}</Grid>
+							</Grid>
+						</Typography>
+					)}
 				</Box>
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
