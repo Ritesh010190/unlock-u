@@ -1676,7 +1676,7 @@
 
 	[id*='_srcNode_link_helper_groupElement'] {
 		g[id*='_srcNode_link_helper_'] {
-			transform: translateY(1.5px);
+			transform: translateY(1px);
 		}
 	}
 	[id*='_srcNode_link_helper_groupElement'] {
@@ -1687,7 +1687,7 @@
 	[id*='_targetNode_link_helper_groupElement'] {
 		transform: none;
 		g[id*='_targetNode_link_helper_'] {
-			transform: translateY(1.2px);
+			transform: translateY(1px);
 		}
 	}
 	g[id*='_targetNode_link_helper_groupElement'] {
