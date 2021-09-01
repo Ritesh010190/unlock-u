@@ -615,42 +615,44 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('nudgePerson')} />
 										</MenuItem>,
-										<MenuItem
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												openDrawer(e, 'askPersonalFeedback', okr.employeeId);
-											}}
-										>
-											<ListItemIcon>
-												<AskFeedbackIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('askFeedbackPF')} />
-										</MenuItem>,
-										<MenuItem
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												openDrawer(e, 'givePersonalFeedback', okr.employeeId);
-											}}
-										>
-											<ListItemIcon>
-												<GiveFeedbackIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('giveFeedbackPF')} />
-										</MenuItem>,
-										<MenuItem
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
-											}}
-										>
-											<ListItemIcon>
-												<RequestOneOnOneIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('requestOnetoOnePF')} />
-										</MenuItem>,
+										!props.peopleAlignmentMap && [
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													openDrawer(e, 'askPersonalFeedback', okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<AskFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('askFeedbackPF')} />
+											</MenuItem>,
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													openDrawer(e, 'givePersonalFeedback', okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<GiveFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('giveFeedbackPF')} />
+											</MenuItem>,
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestOnetoOnePF')} />
+											</MenuItem>,
+										],
 									]}
 
 									{alignmentMap &&
