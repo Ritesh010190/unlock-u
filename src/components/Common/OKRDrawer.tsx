@@ -30,7 +30,7 @@ interface OKRDrawerProps {
 	showToggle?: boolean;
 	toggleText?: any;
 	toggleClicked?: (event: any) => void;
-	toggleValue?:any;
+	toggleValue?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
