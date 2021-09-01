@@ -519,7 +519,7 @@ export class DiagramSelectionHelper {
 			} else if (krData.metricId === 2) {
 				let currencySymbol = krData.currencyInValue.slice(0, 1);
 				krText = currencySymbol + abbreviateNumber(krData.currencyInValue.substring(1));
-			} else if (krData.metricId === 3) {
+			} else if (krData.metricId === 3 || krData.metricId === 1) {
 				krText = abbreviateNumber(krText);
 			}
 		} else if (type === 'target') {
@@ -529,7 +529,7 @@ export class DiagramSelectionHelper {
 			} else if (krData.metricId === 2) {
 				let currencySymbol = krData.currencyOutValue.slice(0, 1);
 				krText = currencySymbol + abbreviateNumber(krData.currencyOutValue.substring(1));
-			} else if (krData.metricId === 3) {
+			} else if (krData.metricId === 3 || krData.metricId === 1) {
 				krText = abbreviateNumber(krText);
 			}
 		}

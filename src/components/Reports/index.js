@@ -251,7 +251,8 @@ const Reports = (props) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box display='flex' justifyContent='space-between'>
+					{/* KR weekly progression code comment below */}
+					{/* <Box display='flex' justifyContent='space-between'>
 						<Box
 							className={
 								isFullScreen && chartIndex === 4
@@ -324,7 +325,7 @@ const Reports = (props) => {
 								</Box>
 							</Box>
 						</Box>
-					</Box>
+					</Box> */}
 				</div>
 			</div>
 		</div>
