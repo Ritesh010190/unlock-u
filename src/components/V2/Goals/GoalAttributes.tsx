@@ -4,7 +4,7 @@ import './style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 
 interface GoalAttributeModalProps {
@@ -261,6 +261,23 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			isOKRUpdated(event);
 		}
 	};
+
+	const toggleClicked = (event: any) => {
+		let isChecked = event.target.checked;
+		let goalAttributeData = Object.assign({}, goalsAttribute);
+		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
+			kr.contributors = [];
+		});
+		setGoalsAttribute({
+			...goalsAttribute,
+			isCoach: isChecked,
+			teamOkrRequests: [],
+			teamId: 0,
+			teamName: '',
+			myGoalsDetails: goalAttributeData?.myGoalsDetails,
+		});
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -268,6 +285,16 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Objective Attributes'}
 				loader={loader}
+				showToggle={
+					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
+					isModulePermission(1, 'MyGoal', 'Coach')
+				}
+				toggleText={{
+					mainLabel: t('okrCreation'),
+					label: t('coach'),
+				}}
+				toggleValue={goalsAttribute.isCoach}
+				toggleClicked={toggleClicked}
 				children={
 					<GoalAttributeDetail
 						okrMasterData={okrMasterData}

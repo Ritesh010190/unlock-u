@@ -3162,3 +3162,28 @@ span.text-name {
 	color:$backgroundColor6;
 
 }
+.coach-toggle{
+	.MuiSwitch-root{
+		width: 24px;
+    height: 14px;
+    display: flex;
+    padding: 0;
+	}
+	.MuiSwitch-switchBase{
+		padding: 2px;
+		&.Mui-checked {
+			transform: translateX(10px);
+		}
+		&.Mui-checked + .MuiSwitch-track {
+			background: $color1;
+		}
+		.MuiSwitch-thumb {
+			width: 10px;
+			height: 10px;
+			background: $backgroundColor1;
+		}
+	}
+	.MuiSwitch-track{
+		opacity:0.62;
+	}
+}
