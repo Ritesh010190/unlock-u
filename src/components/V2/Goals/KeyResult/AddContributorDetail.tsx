@@ -72,7 +72,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		const response = await props.fetchObjectiveList(data);
 		if (response && response.data.isSuccess) {
 			const goals = response.data?.entity?.myGoalOkrResponses;
-			const filteredGoal = goals.filter(
+			const filteredGoal = goals?.filter(
 				(goal: any) =>
 					(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
 					goal.assignmentTypeId !== 1
