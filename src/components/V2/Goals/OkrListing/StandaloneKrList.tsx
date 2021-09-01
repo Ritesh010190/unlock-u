@@ -42,6 +42,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		showArchiveList,
 	} = props;
 	const userDetail: any = getUserDetails();
 
@@ -144,11 +145,11 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									''
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
+								{!showArchiveList && okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
-											<Typography variant='body2'>Action Required</Typography>
+											<Typography variant='body2'>{t('actionRequired')}</Typography>
 										</Box>
 
 										<Box className='orphen-action-btn'>
@@ -170,6 +171,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									</Box>
 								)}
 								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									!showArchiveList &&
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -229,16 +231,18 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								currentUser={currentUser}
 								okrMasterData={okrMasterData}
 							/>
-							<OkrPopperMenu
-								okr={okr}
-								type={3}
-								t={t}
-								handleDeleteOkr={handleDeleteOkr}
-								KRType={'Standalone'}
-								handleAcceptDeclineClick={handleAcceptDeclineClick}
-								{...props}
-								currentUser={currentUser}
-							/>
+							{!showArchiveList && (
+								<OkrPopperMenu
+									okr={okr}
+									type={3}
+									t={t}
+									handleDeleteOkr={handleDeleteOkr}
+									KRType={'Standalone'}
+									handleAcceptDeclineClick={handleAcceptDeclineClick}
+									{...props}
+									currentUser={currentUser}
+								/>
+							)}
 						</ListItem>
 					</List>
 				</Box>
