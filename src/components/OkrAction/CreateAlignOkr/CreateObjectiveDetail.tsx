@@ -38,7 +38,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		isAutoSaving,
 		listOkrResult,
 		isDataSaved,
-		setIsDataSaved
+		setIsDataSaved,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();

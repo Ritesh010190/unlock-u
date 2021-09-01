@@ -24,7 +24,14 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 const Reports = (props) => {
-	const { showLoader, getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport, getLeastRiskOkrReport, getTeamPerformance } = props;
+	const {
+		showLoader,
+		getAvgOkrReport,
+		getMostWeeklyKrReport,
+		getWeeklyKrGrowthReport,
+		getLeastRiskOkrReport,
+		getTeamPerformance,
+	} = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);

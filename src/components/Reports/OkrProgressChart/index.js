@@ -79,8 +79,7 @@ const OkrProgressChart = (props) => {
 	};
 	const openOkrProgressView = (event, category, yAxis) => {
 		const { point } = event;
-		const memberList =
-			apiDetails && apiDetails.length ? apiDetails.find((item) => item.goalKeyId === point.id) : [];
+		const memberList = apiDetails && apiDetails.length ? apiDetails.find((item) => item.goalKeyId === point.id) : [];
 		setContributorDetails(memberList);
 		setAnchorEl(event);
 	};

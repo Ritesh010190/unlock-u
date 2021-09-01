@@ -76,7 +76,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		isAutoSaving,
 		placeHolderTxt,
 		quarterSymbol,
-		setIsDataSaved
+		setIsDataSaved,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
