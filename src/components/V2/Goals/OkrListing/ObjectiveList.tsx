@@ -247,7 +247,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			<Box className='action-message-wrap'>
 				<Box className='action-message'>
 					<InfoIcon />
-					<Typography variant='body2'>Action Required</Typography>
+					<Typography variant='body2'>{t('actionRequired')}</Typography>
 				</Box>
 				<Tooltip
 					title={`This item will be available till ${getMonthDate(
@@ -378,11 +378,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-										getActionRequiredOkr()
-									) : okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+									{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 										getActionRequiredOkr()
 									) : (
+										// ) : !showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+										// 	getActionRequiredOkr()
 										<></>
 									)}
 									{!showArchiveList &&
@@ -441,21 +441,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									currentUser={currentUser}
 									okrMasterData={okrMasterData}
 								/>
-								<Box onClick={handleUserClickOnCard}>
-									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-										(okr.myGoalsDetails &&
-											okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-										<OkrPopperMenu
-											okr={okr}
-											type={1}
-											t={t}
-											currentUser={currentUser}
-											handleDeleteOkr={handleDeleteOkr}
-											{...props}
-											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-										/>
-									)}
-								</Box>
+								{!showArchiveList && (
+									<Box onClick={handleUserClickOnCard}>
+										{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
+											<OkrPopperMenu
+												okr={okr}
+												type={1}
+												t={t}
+												currentUser={currentUser}
+												handleDeleteOkr={handleDeleteOkr}
+												{...props}
+												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+											/>
+										)}
+									</Box>
+								)}
 							</ListItem>
 						</List>
 					</Box>
@@ -532,11 +534,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														''
 													)}
-													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+													{!showArchiveList && !isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
 																<InfoIcon />
-																<Typography variant='body2'>Action Required</Typography>
+																<Typography variant='body2'>{t('actionRequired')}</Typography>
 															</Box>
 
 															<Box className='orphen-action-btn'>
@@ -676,30 +678,31 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													okrMasterData={okrMasterData}
 													teamsOkr={props.teamsOkr}
 												/>
-												{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
-													<OkrPopperMenu
-														okr={okr}
-														kr={kr}
-														type={4}
-														t={t}
-														handleDeleteOkr={handleDeleteOkr}
-														KRType={'WithParent'}
-														handleAcceptDeclineClick={handleAcceptDeclineClick}
-														{...props}
-														currentUser={currentUser}
-													/>
-												) : (
-													<OkrPopperMenu
-														okr={okr}
-														kr={kr}
-														type={2}
-														t={t}
-														handleDeleteOkr={handleDeleteOkr}
-														{...props}
-														currentUser={currentUser}
-														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-													/>
-												)}
+												{!showArchiveList &&
+													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+														<OkrPopperMenu
+															okr={okr}
+															kr={kr}
+															type={4}
+															t={t}
+															handleDeleteOkr={handleDeleteOkr}
+															KRType={'WithParent'}
+															handleAcceptDeclineClick={handleAcceptDeclineClick}
+															{...props}
+															currentUser={currentUser}
+														/>
+													) : (
+														<OkrPopperMenu
+															okr={okr}
+															kr={kr}
+															type={2}
+															t={t}
+															handleDeleteOkr={handleDeleteOkr}
+															{...props}
+															currentUser={currentUser}
+															isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+														/>
+													))}
 											</ListItem>
 										</List>
 									</Box>
@@ -770,26 +773,27 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											text={'Delete Draft'}
 										/>
 									</Fragment>
-								) : showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
-									<Fragment>
-										<OKRButton
-											className='button-blue-text draft-btn'
-											icon={<SaveAsDraft />}
-											text={t('saveAsDraft')}
-											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
-										/>
-										<OKRButton
-											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
-											className='button-gray-text draft-delete-btn'
-											icon={<DeleteIcon />}
-											text={'Delete Draft'}
-										/>
-									</Fragment>
 								) : (
+									// ) : showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+									// 	<Fragment>
+									// 		<OKRButton
+									// 			className='button-blue-text draft-btn'
+									// 			icon={<SaveAsDraft />}
+									// 			text={t('saveAsDraft')}
+									// 			handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+									// 		/>
+									// 		<OKRButton
+									// 			handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
+									// 			className='button-gray-text draft-delete-btn'
+									// 			icon={<DeleteIcon />}
+									// 			text={'Delete Draft'}
+									// 		/>
+									// 	</Fragment>
 									<></>
 								)}
 							</Box>
-							{!isLocked &&
+							{!showArchiveList &&
+								!isLocked &&
 								(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									isAddClicked ||
 									(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)) && (

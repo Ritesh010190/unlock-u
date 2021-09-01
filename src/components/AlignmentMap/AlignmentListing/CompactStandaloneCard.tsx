@@ -100,7 +100,7 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='action-message-wrap'>
 								<Box className='action-message'>
 									<InfoIcon />
-									<Typography variant='body2'>Action Required</Typography>
+									<Typography variant='body2'>{t('actionRequired')}</Typography>
 								</Box>
 
 								<Box className='orphen-action-btn'>
