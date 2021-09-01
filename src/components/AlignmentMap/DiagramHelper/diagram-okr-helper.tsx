@@ -257,6 +257,7 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
+
 		if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
@@ -274,22 +275,24 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(sourceIcon);
 		}
-		if (data.isVirtualLink && data.isMyOkr) {//isVirtualContributor
-			let vContributorIcon = {
-				id: nodeModel.id + '_contributorIcon_virtual',
-				height: this.iconInfo.width,
-				width: this.iconInfo.height,
-				data: { diagramParentId: nodeModel.id, isContributorExist: data.isContributorExist, isVirtualLink: data.isVirtualLink, isMyOkr: data.isMyOkr },
-				style: {
-					strokeColor: 'none',
-					fill: 'none',
-				},
-				shape: {
-					type: 'HTML',
-				},
-				excludeFromLayout: true,
-			};
-			diagramIns.add(vContributorIcon);
+		if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+			if (data.isVirtualLink && data.isMyOkr) {//isVirtualContributor
+				let vContributorIcon = {
+					id: nodeModel.id + '_contributorIcon_virtual',
+					height: this.iconInfo.width,
+					width: this.iconInfo.height,
+					data: { diagramParentId: nodeModel.id, isContributorExist: data.isContributorExist, isVirtualLink: data.isVirtualLink, isMyOkr: data.isMyOkr },
+					style: {
+						strokeColor: 'none',
+						fill: 'none',
+					},
+					shape: {
+						type: 'HTML',
+					},
+					excludeFromLayout: true,
+				};
+				diagramIns.add(vContributorIcon);
+			}
 		}
 	}
 	AddChildren(parentNode: any, child: any, diagramIns: any) {
