@@ -711,6 +711,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 									{alignmentMap &&
 										okr.employeeId &&
+										okr.isMyOkr &&
 										userDetail.employeeId === okr.employeeId && [
 											!isLocked &&
 												goalType === 'okr' &&
