@@ -56,28 +56,31 @@ export class DiagramOkrHelper {
 	getLeftPort(node: any) {
 		return this.getPort(node, 'left');
 	}
-	getRightPort(node: any) {		
+	getRightPort(node: any) {
 		return this.getPort(node, 'right');
 	}
-	getVRightPort(node: any) {		
+	getVRightPort(node: any) {
 		return this.getPort(node, 'v-right');
 	}
 	getVLeftPort(node: any) {
 		return this.getPort(node, 'v-left');
 	}
 	getPort(node: any, type: string, style?: any) {
-		style = !style ? {
-			strokeColor: 'none',
-			fill: 'none',
-		} : style;
 		let pt = this.getPortPoints(node, type);
+		style = !style
+			? {
+					strokeColor: 'none',
+					fill: 'none',
+			  }
+			: style;
+		//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 		let port = {
 			style: style,
-			width: this.port.width,
-			height: this.port.height,
+			width: pt.width,
+			height: pt.height,
 			shape: 'Square',
 			id: node.id + '_' + type + '-port',
-			visibility: PortVisibility.Visible,
+			visibility: PortVisibility.Hidden,
 			offset: {
 				x: pt.x,
 				y: pt.y,
@@ -87,36 +90,46 @@ export class DiagramOkrHelper {
 	}
 	getPortPoints(node: any, type: string) {
 		let data = node.data;
-		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
-		let ptX = ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
+		let portProp = { x: 0, y: (this.port.y * 100) / node.height / 100, width: 0, height: 0, isVisible: false };
 
+		let ptX = ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
+		let isVisible = false;
 		if (data) {
 			if (type === 'v-right') {
+				portProp.x = 1;
 				if (data.isVirtualLink && data.isMyOkr) {
-					pts.x = 1 + ptX;
-					if (data.isContributorExist) {
-						pts.y *= 2;
-					}
+					portProp.x += ptX;
+					if (data.isContributorExist) portProp.y *= 2;
+					isVisible = true;
 				}
-			}
-			else if (type === 'right') {
-				if ((data.isContributorExist && (!data.isParentOkr || data.isMyOkr))) {
-					pts.x = 1 + ptX;
+			} else if (type === 'right') {
+				portProp.x = 1;
+				if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
+					portProp.x += ptX;
+					isVisible = true;
 				}
-			}
-			else if (type === 'v-left') {
-				if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr))) {
-					pts.x = -ptX;
+			} else if (type === 'v-left') {
+				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+					portProp.x = -ptX;
+					isVisible = true;
 				}
-				pts.y *= 2;
-			}
-			else if (type === 'left') {
-				if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr))) {
-					pts.x = -ptX;
+				portProp.y *= 2;
+			} else if (type === 'left') {
+				if (
+					(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
+					(data && data.isSourceExist && data.actionLevel > 0)
+				) {
+					portProp.x = -ptX;
+					isVisible = true;
 				}
 			}
 		}
-		return pts;
+		if (isVisible) {
+			portProp.width = this.port.width;
+			portProp.height = this.port.height;
+			portProp.isVisible = isVisible;
+		}
+		return portProp;
 	}
 	UpdatePorts(node: any) {
 		if (node && node.ports && node.ports.length > 0) {
