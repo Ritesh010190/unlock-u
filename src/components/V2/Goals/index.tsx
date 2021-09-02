@@ -22,7 +22,15 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const Goals: React.FC<any> = (props) => {
-	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective, alignmentFilterData } = props;
+	const {
+		isDashboard,
+		listOkrResult,
+		okrMasterData,
+		addUpdateObjective,
+		alignmentFilterData,
+		recentContributorData,
+		recentContibutorSuccess,
+	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -143,9 +151,12 @@ export const Goals: React.FC<any> = (props) => {
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				if (props.listOkrResult.isDeltaVisible) {
-					const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 					props.getDeltaScore(data, true);
+				}
+				if (!getLocalStorageItem('recentCalled')) {
+					props.getRecentContributordDetail(data, true);
 				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
@@ -186,6 +197,8 @@ export const Goals: React.FC<any> = (props) => {
 						setMaxObjectiveId(0);
 					}, 5000);
 				}
+
+				setRecentContributor(goalListUpdated);
 			}
 
 			if (currentUser && !alreadyShown) {
@@ -204,6 +217,10 @@ export const Goals: React.FC<any> = (props) => {
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
+
+	useEffect(() => {
+		setRecentContributor();
+	}, [recentContributorData, recentContibutorSuccess]);
 
 	useEffect(() => {
 		const durationForQuarter = getEndDateForEveryMonthForQuarter(
@@ -256,6 +273,36 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	}, [alignmentFilterData, listOkrResult, originalGoalList]);
 
+	const setRecentContributor = (goalListUpdated: any = null) => {
+		let recentData = recentContributorData
+			? recentContributorData
+			: JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
+		if ((recentContibutorSuccess === true || getLocalStorageItem('recentCalled') === 'true') && recentData) {
+			let recentContributorList: any = {};
+			recentData.forEach((element: any) => {
+				recentContributorList[element.goalKeyId] = element;
+			});
+			let goalData = goalListUpdated !== null ? goalListUpdated : myGoalList;
+			if (goalData) {
+				let recentL = Object.assign([], goalData);
+				recentL.forEach((element: any) => {
+					if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+						element.myGoalsDetails.forEach((krElement: any) => {
+							if (recentContributorList[krElement.goalKeyId]) {
+								krElement.hasRecent = recentContributorList[krElement.goalKeyId].recentContribution !== 0;
+								krElement.recentContributorData = recentContributorList[krElement.goalKeyId];
+							}
+						});
+					}
+				});
+				setMyGoalList(recentL);
+			}
+			if (recentContributorData) {
+				setLocalStorageItem('recentCalled', true);
+				setLocalStorageItem('recentContributorData', JSON.stringify(recentContributorData));
+			}
+		}
+	};
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
@@ -278,7 +325,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	const fetchIfTeamVisible = () => {
 		props
-			.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}&a=1`)
+			.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				if (response.data?.entityList?.length > 0) {
 					setIsTeamTabVisible(true);

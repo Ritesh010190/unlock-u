@@ -1,6 +1,6 @@
 import * as React from 'react';
 import {
-	LayoutAnimation,
+	// LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
@@ -15,12 +15,12 @@ import {
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { IndividualSmallIcon, VirtualLinkContributorIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, VirtualLinkContributorIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import { getLocalStorageItem } from '../../../services/StorageService';
+// import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
@@ -28,7 +28,7 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import okrJsonData from '../DiagramHelper/okr_data';
+// import okrJsonData from '../DiagramHelper/okr_data';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
@@ -45,9 +45,6 @@ let scaleValue;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { alignResult } = this.props;
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-		// console.log('alignmentData', alignmentData);
 		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
@@ -89,8 +86,8 @@ export default class RelaxedMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -136,6 +133,52 @@ export default class RelaxedMap extends SampleBase {
 		// console.log('nodeToUpdate', nodeToUpdate);
 	}
 
+	checkUnreadFeedback(data) {
+		const unreadFeedback =
+			data &&
+			data.length > 0 &&
+			data.filter((item) => {
+				if (item.isMyOkr && item.isUnreadFeedback) {
+					return true;
+				}
+				const krList =
+					item.isMyOkr &&
+					item.okrViewKeyResults.length > 0 &&
+					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
+				if (krList && krList.length > 0) {
+					return true;
+				}
+				return false;
+			});
+		// .filter((i) => (this.props.tabValue === 1 && i.teamId > 0) || this.props.tabValue === 0);
+
+		// console.log('unreadFeedback99', unreadFeedback);
+		return unreadFeedback && unreadFeedback.length;
+	}
+
+	viewFeedbackUpdate(nextProps) {
+		if (nextProps.alignmentMapAction.value && nextProps.alignmentMapAction.value.length) {
+			let objectiveId = nextProps.alignmentMapAction.value[0].objectiveId;
+			let krId = nextProps.alignmentMapAction.value[0].krId;
+			alignmentData.forEach((item) => {
+				if (item.objectiveId === objectiveId) {
+					if (krId) {
+						item.okrViewKeyResults.forEach((i) => {
+							if (i.krId === krId) {
+								i.isUnreadFeedback = false;
+							}
+							this.refreshNodeData(item);
+						});
+					} else {
+						item.isUnreadFeedback = false;
+						this.refreshNodeData(item);
+					}
+				}
+			});
+			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
+		}
+	}
+
 	shouldComponentUpdate(nextProps, nextState) {
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
@@ -157,7 +200,11 @@ export default class RelaxedMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 
 			// update node and diagram
-			this.updateNodeData(nextProps);
+			if (nextProps.alignmentMapAction.actionType === 'UPDATE_PROGRESS') {
+				this.updateNodeData(nextProps);
+			} else if (nextProps.alignmentMapAction.actionType === 'VIEW_FEEDBACK') {
+				this.viewFeedbackUpdate(nextProps);
+			}
 
 			alignmentMapAction = {
 				...nextProps.alignmentMapAction,
@@ -166,14 +213,14 @@ export default class RelaxedMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (
+		/* if (
 			nextProps &&
 			nextProps.alignmentMapAction &&
 			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
 				nextProps.alignmentMapAction.status === 'RELOAD')
 		) {
 			return true;
-		}
+		} */
 		return false;
 	}
 	onItemClick(args) {
@@ -194,6 +241,7 @@ export default class RelaxedMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
+				diagramSelectionHelper.RemoveAllSelection();
 				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
@@ -317,7 +365,7 @@ export default class RelaxedMap extends SampleBase {
 			}
 			if (node.id.indexOf('_contributorIcon_virtual') >= 0 && node.data.isMyOkr && node.data.isVirtualLink) {
 				return (
-					<IconButton className='connect-icon connect-icon-first'>
+					<IconButton className='connect-icon connect-icon-first virtual-link-button'>
 						<VirtualLinkContributorIcon />
 					</IconButton>
 				);
@@ -330,11 +378,23 @@ export default class RelaxedMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-				);
+				if (node.data.isobjectiveType === 2) {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-link ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<LinkIcon />
+						</IconButton>
+					);
+				} else {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<RightArrowIcon />
+						</IconButton>
+					);
+				}
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				const [nodeObj, setKrData] = React.useState(node);
@@ -366,10 +426,10 @@ export default class RelaxedMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -404,10 +464,10 @@ export default class RelaxedMap extends SampleBase {
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
+						// showApiMsgs={showApiMsgs}
+						// isTabChanged={isTabChanged}
+						// setIsTabChanged={setIsTabChanged}
+						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -489,6 +549,7 @@ export default class RelaxedMap extends SampleBase {
 					return item;
 				});
 			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 
 		return (
@@ -617,10 +678,12 @@ function nodeDefaults(obj, diagram) {
 			}
 		}
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
-		obj.ports = [diagramOkrHelper.getLeftPort(obj),
-		diagramOkrHelper.getRightPort(obj),
-		diagramOkrHelper.getVLeftPort(obj),
-		diagramOkrHelper.getVRightPort(obj)];
+		obj.ports = [
+			diagramOkrHelper.getLeftPort(obj),
+			diagramOkrHelper.getRightPort(obj),
+			diagramOkrHelper.getVLeftPort(obj),
+			diagramOkrHelper.getVRightPort(obj),
+		];
 	}
 	return obj;
 }
@@ -640,6 +703,7 @@ function connectorDefaults(connector, diagram) {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
 		};
+		//connector.targetPadding = 10;
 		return connector;
 	}
 }
@@ -676,30 +740,3 @@ function ToggleButton() {
 		});
 	}
 }
-/* function onAfterDiagramCreated() {
-	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout.type = null;
-		diagramSelectionHelper.DoReverseConnection(diagramInstance);
-		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		layoutDiagram();
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		for (let i = 0; i < nodes.length; i++) {
-			let n = nodes[i];
-			n.style.strokeColor = '#9CD3FF';
-			n.style.fill = 'white';
-		}
-		diagramInstance.reset();
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramInstance.dataBind();
-		console.log('Dynamic creation done');
-	}
-}
-function layoutDiagram() {
-	if (diagramInstance) {
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
-	}
-}
-}
-*/

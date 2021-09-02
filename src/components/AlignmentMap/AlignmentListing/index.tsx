@@ -189,12 +189,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
-			if (teamFilter !== '') {
-				const data = `empId=${
-					userDetail && userDetail.employeeId
-				}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
-				props.fetchTeamsAlignmentMap(data);
-			}
+			// if (teamFilter !== '') {
+			const data = `empId=${
+				userDetail && userDetail.employeeId
+			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
+			props.fetchTeamsAlignmentMap(data);
+			// }
 		}
 	};
 
@@ -400,6 +400,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										setIsSaveDisabled={setIsSaveDisabled}
 										showChips={showChips}
 										setShowChips={setShowChips}
+										setIsUnreadFeedback={props.setIsUnreadFeedback}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>

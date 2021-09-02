@@ -137,7 +137,9 @@ export const OkrCard: React.FC<any> = (props) => {
 					myGoalOkrResponses: filteredArray,
 				});
 			} else {
-				setTeamsOKRDetails(originalGoalList);
+				let updatedValue =
+					originalGoalList && originalGoalList.myGoalOkrResponses ? setRecentData(originalGoalList) : originalGoalList;
+				setTeamsOKRDetails(updatedValue);
 			}
 		}
 	}, [alignmentFilterData, originalGoalList]);
@@ -208,6 +210,27 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const [alreadyAlignedShown, setAlreadyAlignedShown] = useState(false);
 
+	const setRecentData = (list: any) => {
+		let recentL = Object.assign([], list);
+		let recentData = JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
+		if (getLocalStorageItem('recentCalled') === 'true' && recentData) {
+			let recentContributorList: any = {};
+			recentData.forEach((element: any) => {
+				recentContributorList[element.goalKeyId] = element;
+			});
+			recentL?.myGoalOkrResponses.forEach((element: any) => {
+				if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+					element.myGoalsDetails.forEach((krElement: any) => {
+						if (recentContributorList[krElement.goalKeyId]) {
+							krElement.hasRecent = true;
+							krElement.recentContributorData = recentContributorList[krElement.goalKeyId];
+						}
+					});
+				}
+			});
+		}
+		return recentL;
+	};
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId && !apiLoading) {
@@ -232,9 +255,9 @@ export const OkrCard: React.FC<any> = (props) => {
 						return item;
 					});
 					setTeamsOKR(teamDetails);
-					setOriginalGoalList(originalTeamGoalList);
+					setOriginalGoalList(setRecentData(originalTeamGoalList));
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
-						setTeamsOKRDetails(data?.entity);
+						setTeamsOKRDetails(setRecentData(data?.entity));
 					} else {
 						const { messageList, entity } = response?.data;
 						if (messageList) {

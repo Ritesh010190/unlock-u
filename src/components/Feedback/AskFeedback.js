@@ -186,18 +186,26 @@ export default function AskFeedback(props) {
 	};
 
 	const feedbackRequest = async (e) => {
-		const feedbackOnTypeId =
+		let feedbackOnTypeId =
 			type === 'okr' ? REQUEST_TYPE_OKR : type === 'teamsOkrCard' ? REQUEST_TYPE_TEAMS : REQUEST_TYPE_KR;
 		const userDetail = getUserDetails();
 		if (userDetail) {
 			if (isAskFeedback) {
 				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					let feedbackOnId = 0;
+					if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
+						//=== for alignment-map
+						feedbackOnTypeId = REQUEST_TYPE_KR;
+					} else if (type === 'okr' && objective.assignmentTypeId && objective.assignmentTypeId === 1) {
+						//=== for Dashboard
+						feedbackOnTypeId = REQUEST_TYPE_KR;
+					}
 					if (type === 'okr') {
-						if (objective.assignmentTypeId) {
-							feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
-						} else if (objective.objectiveType) {
+						// for alignmentmap --- objectiveType has value
+						if (objective?.objectiveType) {
 							feedbackOnId = objective.objectiveType === 2 && objective.krId ? objective.krId : objective.objectiveId;
+						} else if (objective.assignmentTypeId) {
+							feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
 						}
 					} else {
 						feedbackOnId = getSelectedKR();

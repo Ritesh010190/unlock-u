@@ -96,6 +96,7 @@ export const NUDGE_TEAM = `${OkrManagement}/Dashboard/NudgeTeam`;
 export const NUDGE_PERSON = `${OkrManagement}/Dashboard/NudgeDirectReporting`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
 export const DELTA_SCORE = `${OkrManagement}/Dashboard/DeltaScore`;
+export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContribution`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
@@ -114,6 +115,7 @@ export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}/Feedback/MostFeedbackR
 export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
+export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;

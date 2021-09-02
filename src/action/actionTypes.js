@@ -209,3 +209,8 @@ export const FETCH_DELTA_SCORE_FAILED = 'FETCH_DELTA_SCORE_FAILED';
 
 /** ================ Direct Report Sort By =========================*/
 export const ADD_DIRECTREPORT_SORTBY = 'ADD_DIRECTREPORT_SORTBY';
+
+/**================= Fetch Recent Contributor score ================== */
+export const FETCH_RECENT_CONTRIBUTION_PENDING = 'FETCH_RECENT_CONTRIBUTION_PENDING';
+export const FETCH_RECENT_CONTRIBUTION__SUCCESS = 'FETCH_RECENT_CONTRIBUTION__SUCCESS';
+export const FETCH_RECENT_CONTRIBUTION__FAILED = 'FETCH_RECENT_CONTRIBUTION__FAILED';

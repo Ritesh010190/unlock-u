@@ -78,6 +78,8 @@
 	"reportingToLabel": "Reporting To",
 	"reportingToRequired": "Please select reporting",
 	"assignYourselfInvalid": "You cannot assign it to yourself",
+	"reportingToInvalid": "Selected user is reporting to {{username}}",
+	"reportingToInvalidList": "One or more selected user(s) is already reporting to",
 	"designationLabel": "Job Title",
 	"designationRequired": "Please enter the designation",
 	"phoneNumberLabel": "Phone Number",
@@ -564,6 +566,7 @@
 	"InsightsChartDragText": "Please drag the cursor and select the area to zoom in on a specific section of the chart",
 	"InsightsHighest": "Highest",
 	"InsightsLowest": "Lowest",
+	"keyResultTab": "Key Results",
 
 	"CustomDomainSignInForgetPassword": "Forget password?",
 
@@ -590,6 +593,7 @@
 	"startDateDueDateError": "Start date should not be greater than due date",
 	"startDateEndDateError": "Start date should not be greater than due date",
 	"saveAsDraft": "Save as Draft",
+	"actionRequired": "Action Required",
 	"discard": "Discard",
 	"current": "Current",
 	"target": "Target",
@@ -694,6 +698,7 @@
 	"exitingObjective": "Would you like to move this Key Result in an existing Objective",
 	"leaveItAsIs": "If you are not sure leave it as is.",
 	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	,
-	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator."
-		
+	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator.",
+	"okrCreation": "OKR Creation",
+	"coach": "Coach"
 }
