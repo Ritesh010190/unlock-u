@@ -111,7 +111,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	}, [updateModalProps]);
 	const resetTeam = async () => {
-		
 		let goalAttributeData = Object.assign({}, goalsAttribute);
 		setUpdateModalProps(false);
 		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
@@ -134,7 +133,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			ownerEmployeeCode: loggedInUserDetail.employeeCode,
 		});
 		await setSelectedTeams([]);
-	}
+	};
 	useEffect(() => {
 		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
 			setSelectedTeams([
@@ -279,7 +278,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		}
-		if (objectiveDetail.isCoach !== undefined && goalsAttribute.isCoach === undefined && objectiveDetail.isCoach !== goalsAttribute.isCoach) {
+		if (
+			objectiveDetail.isCoach !== undefined &&
+			goalsAttribute.isCoach === undefined &&
+			objectiveDetail.isCoach !== goalsAttribute.isCoach
+		) {
 			//goalsAttribute.isCoach = objectiveDetail.isCoach;
 			setGoalsAttribute({
 				...goalsAttribute,
@@ -289,11 +292,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
 
-	useEffect(()=>{
+	useEffect(() => {
 		if (goalDetail.actionType === 'editGoal') {
 			setIsCoachValue(goalsAttribute.isCoach);
 		}
-	},[goalsAttribute.isCoach])
+	}, [goalsAttribute.isCoach]);
 	useEffect(() => {
 		objectiveDetail.objectiveName && objectiveDetail.isCoach
 			? setGoalsAttribute({
@@ -996,7 +999,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 														{goalTypes.map((item: any) =>
 															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
-															(loggedInUserDetail.isTeamLeader === false && goalsAttribute.isCoach !== true && item.goalTypeId === Enums.ONE) ||
+															(loggedInUserDetail.isTeamLeader === false &&
+																goalsAttribute.isCoach !== true &&
+																item.goalTypeId === Enums.ONE) ||
 															(goalsAttribute.isCoach === true && item.goalTypeId === Enums.TWO) ? (
 																''
 															) : (

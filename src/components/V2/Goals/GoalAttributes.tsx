@@ -46,7 +46,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		isCancel: false,
 	});
 	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
-	const [isCoachValue, setIsCoachValue] = useState<boolean>(goalsAttribute && goalsAttribute.isCoach ? goalsAttribute.isCoach : false);
+	const [isCoachValue, setIsCoachValue] = useState<boolean>(
+		goalsAttribute && goalsAttribute.isCoach ? goalsAttribute.isCoach : false
+	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
 		props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
@@ -266,7 +268,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 
 	const toggleClicked = (event: any) => {
 		setUpdateModalProps(true);
-		setIsCoachValue(event.target.checked)
+		setIsCoachValue(event.target.checked);
 	};
 
 	return (
