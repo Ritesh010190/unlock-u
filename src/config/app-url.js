@@ -16,7 +16,7 @@ export const ALIGNMENTMAPS = '/alignment-maps';
 export const PEOPLEMAPS = '/people-maps';
 export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
-export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
+export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden', 'internal-server-error'];
 export const USER_ROUTES = [
 	'unlock-me',
 	'my-goal',
@@ -25,6 +25,7 @@ export const USER_ROUTES = [
 	'goal-map',
 	'insight',
 	'forbidden',
+	'internal-server-error',
 	'goal-map-poc',
 	'privacy-policy',
 	'terms-of-use',
