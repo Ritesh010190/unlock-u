@@ -94,6 +94,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setObjectiveDetail({
 				...objectiveDetail,
 				owner: okr.owner,
+				isCoach: okr.isCoach,
 			});
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
