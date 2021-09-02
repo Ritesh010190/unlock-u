@@ -40,7 +40,7 @@ import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
-import InternalServerError from '../components/InternalServerError';
+import { InternalServerError } from '../components/InternalServerError';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
@@ -303,6 +303,7 @@ export default function AppRoutes(props) {
 	const PrivacyPolicyComponent = () => <PrivacyPolicy {...props} />;
 	const TermsOfUseComponent = () => <TermsOfUse {...props} />;
 	const LogoutComponent = () => <Logout {...props} />;
+	const InternalServerErrorComponent = () => <InternalServerError {...props} />;
 
 	return (
 		<Switch>
@@ -315,6 +316,7 @@ export default function AppRoutes(props) {
 			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 			<Route path={'/logout'} exact component={LogoutComponent} />
+			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
@@ -323,7 +325,6 @@ export default function AppRoutes(props) {
 
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
-				<PrivateRoute path='/internal-server-error' exact component={InternalServerError} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />
 				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
 				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />

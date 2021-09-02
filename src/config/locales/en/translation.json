@@ -289,6 +289,8 @@
 
 	"forbiddenPrimaryMsg": "We have a problem!",
 	"forbiddenSecondaryMsg": "Oops! It seems the page/request you are looking for has either been deleted or cancelled, or is temporarily unavailable",
+	"InternalServerErrorMsg": "Sorry, It's not you. It's us!",
+	"ReloadBtn": "Reload Page",
 
 	"globalSearchNoRecord": "Try using different search terms?",
 	"NoRecord": "No record found!",
