@@ -57,7 +57,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 														<Avatar
 															className='avatar-default'
 															alt={`${item.firstName} ${item.lastName}`}
-															src={item.ownerImagePath}
+															src={item.imagePath}
 														/>
 													) : (
 														<Avatar
