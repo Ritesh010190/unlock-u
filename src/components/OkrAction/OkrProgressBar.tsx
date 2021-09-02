@@ -95,7 +95,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setProgressValue(okr.currentValue || okr.krCurrentValue);
 		} else {
 			//For alignment
-			if (okr.metricId === 3 || okr.metricId === 2 || okr.metricId === 1) {
+			if (okr.metricId === 3 || okr.metricId === 2 || okr.metricId === 1 || okr.metricId === 5) {
 				setProgressValue(okr.krCurrentValue);
 			} else {
 				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
