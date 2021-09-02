@@ -155,7 +155,10 @@ export class DiagramOkrHelper {
 				}
 				pts.y *= 2;
 			} else if (type == 'left') {
-				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+				if (
+					(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
+					(data && data.isSourceExist && data.actionLevel > 0)
+				) {
 					pts.x = -ptX;
 				}
 			}

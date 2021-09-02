@@ -248,18 +248,24 @@ export class DiagramSelectionHelper {
 	SwapRightPort(iconNode: any, iconType: string) {
 		let topNode = this.diagramIns.getNodeObject(iconNode.data.diagramParentId);
 		let oEdges = topNode.outEdges;
-		if (topNode.ports && topNode.ports.length > 3 && oEdges && oEdges.length > 0 && topNode.data && topNode.data.isContributorExist) {
+		if (
+			topNode.ports &&
+			topNode.ports.length > 3 &&
+			oEdges &&
+			oEdges.length > 0 &&
+			topNode.data &&
+			topNode.data.isContributorExist
+		) {
 			for (let i = 0; i < oEdges.length; i++) {
 				let link = this.GetConnector(oEdges[i]);
 				if (iconType === 'virtualcontributor') {
 					link.sourcePortID = topNode.ports[3].id;
-					if (i == 0) {						
+					if (i == 0) {
 						link.targetPortID = this.GetNode(link.targetID).ports[2].id;
 					}
-				}
-				else {
+				} else {
 					link.sourcePortID = topNode.ports[1].id;
-					if (i == 0) {						
+					if (i == 0) {
 						link.targetPortID = this.GetNode(link.targetID).ports[0].id;
 					}
 				}
@@ -281,19 +287,16 @@ export class DiagramSelectionHelper {
 		}
 	}
 	GetToggleValue(diagramIns: any, edges: any, nodeTypeName: string, isVirtual: boolean) {
-
 		for (let i = 0; i < edges.length; i++) {
 			let line = diagramIns.connectors.find((n: any) => n.id === edges[i]);
 			let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
 			if (node.data.isVirtualLink === isVirtual) {
 				return node.visible;
-			}
-			else if (!node.data.isVirtualLink && !isVirtual) {
-				return node.visible
+			} else if (!node.data.isVirtualLink && !isVirtual) {
+				return node.visible;
 			}
 		}
 		return false;
-
 	}
 	ToggleExpand(iconNode: any, type: string) {
 		if (iconNode && iconNode.data) {
@@ -301,8 +304,11 @@ export class DiagramSelectionHelper {
 			var actualNode = this.diagramIns.nodes.find((n: any) => n.id === actualNodeId);
 
 			if (!actualNode || !actualNode.data) return;
-			if (type === 'contributor' && !actualNode.data.isParentOkr &&
-				actualNode.outEdges && actualNode.outEdges.length > 0
+			if (
+				type === 'contributor' &&
+				!actualNode.data.isParentOkr &&
+				actualNode.outEdges &&
+				actualNode.outEdges.length > 0
 			) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', false);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, false, false);
@@ -329,9 +335,7 @@ export class DiagramSelectionHelper {
 		}
 	}
 
-	SwapVirtualAndContributor() {
-
-	}
+	SwapVirtualAndContributor() {}
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
@@ -376,7 +380,13 @@ export class DiagramSelectionHelper {
 			this.laterVisibleObj.push(node);
 		}
 	}
-	ToggleNodeVisibility(node: any, isStartNode: boolean, toggleVisibility: boolean, isParent: boolean, isVirtual: boolean) {
+	ToggleNodeVisibility(
+		node: any,
+		isStartNode: boolean,
+		toggleVisibility: boolean,
+		isParent: boolean,
+		isVirtual: boolean
+	) {
 		let skipEdges = false;
 		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
 			skipEdges = true;
@@ -403,21 +413,17 @@ export class DiagramSelectionHelper {
 			this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent, isVirtual);
 			if (!toggleVisibility) {
 				this.SetElementVisibility(con.id, toggleVisibility);
-			}
-			else {
+			} else {
 				this.laterVisibleObj.push(con);
 			}
-		}
-		else if ((isVirtual && !connectedNode.data.isVirtualLink) || (!isVirtual && connectedNode.data.isVirtualLink)) {
+		} else if ((isVirtual && !connectedNode.data.isVirtualLink) || (!isVirtual && connectedNode.data.isVirtualLink)) {
 			this.ToggleNodeVisibility(connectedNode, false, false, isParent, isVirtual);
 			this.SetElementVisibility(con.id, false);
-		}
-		else if (isVirtual && connectedNode.data.isVirtualLink) {
+		} else if (isVirtual && connectedNode.data.isVirtualLink) {
 			if (!toggleVisibility) {
 				this.SetNodeVisibility(connectedNode, toggleVisibility);
 				this.SetElementVisibility(con.id, toggleVisibility);
-			}
-			else {
+			} else {
 				this.SetNodeVisibility(connectedNode, toggleVisibility);
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
 				con.targetDecorator.height = 0;
@@ -426,9 +432,7 @@ export class DiagramSelectionHelper {
 			}
 		}
 
-
 		//con.visible = toggleVisibility;
-
 	}
 	HideExceptMyOkrs(diagramInstance: any) {
 		this.SetHelpers(diagramInstance);

@@ -784,6 +784,14 @@
 			//stroke:#39A3FA;
 		}
 	}
+	&.virtual-link-button {
+		border: 0px;
+		svg {
+			path {
+				fill: #818181;
+			}
+		}
+	}
 	&.connect-icon-arrow {
 		right: auto;
 		left: -1.375em;
