@@ -175,7 +175,7 @@
 	"assignUser": "Assign User",
 	"editRoleLabel": "Edit Role",
 	"activateUserAlert": "Are you sure you want to activate the user?",
-	"inactivateUserAlert": "Are you sure you want to de-activate the user?",
+	"inactivateUserAlert": "Are you sure you want to de-active the Role?",
 	"roleUpdatedSuccess": "Role updated successfully!",
 	"roleCreatedSuccess": "Role created successfully!",
 	"roleAssignedSuccess": "Role assigned successfully!",
