@@ -7,7 +7,7 @@ export enum MapTypes {
 	UltraCompactViewTeam = 5,
 }
 export class DiagramHelperUtil {
-	constructor() { }
+	constructor() {}
 	static MapType: MapTypes;
 	static nodeSelectedStyle = {
 		strokeColor: 'rgba(57,158,247,255)',
