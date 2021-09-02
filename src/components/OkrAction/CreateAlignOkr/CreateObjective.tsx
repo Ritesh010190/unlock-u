@@ -94,6 +94,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setObjectiveDetail({
 				...objectiveDetail,
 				owner: okr.owner,
+				isCoach: okr.isCoach,
 			});
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
@@ -750,7 +751,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const debouncedSave = useCallback(
 		debounce(async (autoSaveNew: any) => {
 			setIsDataSaved(false);
-			await handleSaveObjective({}, 4, autoSaveNew);
+			//await handleSaveObjective({}, 4, autoSaveNew);
 		}, 1200),
 		[]
 	);
