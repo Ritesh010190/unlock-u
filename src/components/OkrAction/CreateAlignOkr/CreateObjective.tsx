@@ -751,7 +751,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const debouncedSave = useCallback(
 		debounce(async (autoSaveNew: any) => {
 			setIsDataSaved(false);
-			//await handleSaveObjective({}, 4, autoSaveNew);
+			await handleSaveObjective({}, 4, autoSaveNew);
 		}, 1200),
 		[]
 	);
