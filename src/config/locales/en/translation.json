@@ -594,6 +594,7 @@
 	"startDateEndDateError": "Start date should not be greater than due date",
 	"saveAsDraft": "Save as Draft",
 	"actionRequired": "Action Required",
+	"deleteDraft": "Delete Draft",
 	"discard": "Discard",
 	"current": "Current",
 	"target": "Target",
