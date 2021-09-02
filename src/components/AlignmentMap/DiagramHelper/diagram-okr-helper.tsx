@@ -55,6 +55,7 @@ export class DiagramOkrHelper {
 	//#region - Parent Connector Port Creation
 	getLeftPort(node: any) {
 		let pt = this.getPortPoints(node, 'left');
+		let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 		let leftMidPort = {
 			style: {
 				strokeColor: 'none',
@@ -63,7 +64,7 @@ export class DiagramOkrHelper {
 			width: this.port.width,
 			height: this.port.height,
 			shape: 'Square',
-			id: node.id + '-left-port',
+			id: node.id + actionId,
 			visibility: PortVisibility.Visible,
 			offset: {
 				x: pt.x,
@@ -143,21 +144,18 @@ export class DiagramOkrHelper {
 						pts.y *= 2;
 					}
 				}
-			}
-			else if (type === 'right') {
+			} else if (type === 'right') {
 				pts.x += 1;
-				if ((data.isContributorExist && (!data.isParentOkr || data.isMyOkr))) {
+				if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
 					pts.x += ptX;
 				}
-			}
-			else if (type == 'v-left') {
-				if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr))) {
+			} else if (type == 'v-left') {
+				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
 					pts.x = -ptX;
 				}
 				pts.y *= 2;
-			}
-			else if (type == 'left') {
-				if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr))) {
+			} else if (type == 'left') {
+				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
 					pts.x = -ptX;
 				}
 			}
@@ -245,7 +243,12 @@ export class DiagramOkrHelper {
 				id: nodeModel.id + '_contributorIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { diagramParentId: nodeModel.id, isContributorExist: data.isContributorExist, isVirtualLink: data.isVirtualLink, isParentOkr: data.isParentOkr },
+				data: {
+					diagramParentId: nodeModel.id,
+					isContributorExist: data.isContributorExist,
+					isVirtualLink: data.isVirtualLink,
+					isParentOkr: data.isParentOkr,
+				},
 				style: {
 					strokeColor: 'none',
 					fill: 'none',
@@ -257,13 +260,17 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
-
-		if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+		if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr)) || data.actionLevel > 0) {
 			let sourceIcon = {
 				id: nodeModel.id + '_sourceIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { diagramParentId: nodeModel.id, isSourceExist: true, isParentOkr: data.isParentOkr },
+				data: {
+					isSourceExist: true,
+					isParentOkr: data.isParentOkr,
+					isobjectiveType: data.objectiveType,
+					isactionLevel: data.actionLevel,
+				},
 				style: {
 					strokeColor: 'none',
 					fill: 'none',
@@ -276,12 +283,18 @@ export class DiagramOkrHelper {
 			diagramIns.add(sourceIcon);
 		}
 		if (DiagramHelperUtil.MapType === MapTypes.Relax) {
-			if (data.isVirtualLink && data.isMyOkr) {//isVirtualContributor
+			if (data.isVirtualLink && data.isMyOkr) {
+				//isVirtualContributor
 				let vContributorIcon = {
 					id: nodeModel.id + '_contributorIcon_virtual',
 					height: this.iconInfo.width,
 					width: this.iconInfo.height,
-					data: { diagramParentId: nodeModel.id, isContributorExist: data.isContributorExist, isVirtualLink: data.isVirtualLink, isMyOkr: data.isMyOkr },
+					data: {
+						diagramParentId: nodeModel.id,
+						isContributorExist: data.isContributorExist,
+						isVirtualLink: data.isVirtualLink,
+						isMyOkr: data.isMyOkr,
+					},
 					style: {
 						strokeColor: 'none',
 						fill: 'none',

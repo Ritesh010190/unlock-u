@@ -15,12 +15,11 @@ import {
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
@@ -28,7 +27,6 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import okrJsonData from '../DiagramHelper/okr_data';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
@@ -240,6 +238,7 @@ export default class TeamMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
+				diagramSelectionHelper.RemoveAllSelection();
 				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
@@ -369,11 +368,23 @@ export default class TeamMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-				);
+				if (node.data.isobjectiveType === 2) {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-link ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<LinkIcon />
+						</IconButton>
+					);
+				} else {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<RightArrowIcon />
+						</IconButton>
+					);
+				}
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				const [nodeObj, setKrData] = React.useState(node);

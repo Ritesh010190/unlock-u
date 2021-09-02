@@ -293,15 +293,14 @@ export default class PeopleMap extends SampleBase {
 		let zoomDiffPercentage = zoomDiff / intialZoom;
 		let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
 		diagramInstance.zoomTo(zoomOutOptions);
-
 	}
 	MakeCenterPosition() {
 		let di = diagramInstance;
-		var rootnode = di.nodes.find(x => x.data.actionLevel == 0);
+		var rootnode = di.nodes.find((x) => x.data.actionLevel == 0);
 		var layerbound = di.diagramLayer.getBoundingClientRect();
 		let vw = di.scrollSettings.viewPortWidth;
 		let tx = di.scroller.transform.tx * di.scroller.transform.scale;
-		var centerx = (tx + (vw * di.scroller.transform.scale) / 2);
+		var centerx = tx + (vw * di.scroller.transform.scale) / 2;
 		var diffx = rootnode.offsetX - centerx;
 		diagramInstance.nodes.forEach((n) => {
 			n.offsetX = n.offsetX - diffx;
@@ -335,10 +334,7 @@ export default class PeopleMap extends SampleBase {
 		return null;
 	}
 	getAllContributorNodes(diagramIns) {
-		if (diagramIns && diagramIns.nodes)
-			return diagramIns.nodes.filter(
-				(n) => n.data && n.data.actionLevel !== 0
-			);
+		if (diagramIns && diagramIns.nodes) return diagramIns.nodes.filter((n) => n.data && n.data.actionLevel !== 0);
 		return null;
 	}
 	CreateHeaderLabels() {

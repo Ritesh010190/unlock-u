@@ -70,18 +70,17 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				}}
 				{...a11yProps(0)}
 			/>
-			{
-				<Tab
-					icon={<TeamIcon />}
-					label={getTabText(1)}
-					onClick={() => {
-						addTeamOkrFilter(null);
-						addAlignmentFilter([]);
-						setTabFilter('compact');
-					}}
-					{...a11yProps(1)}
-				/>
-			}
+			<Tab
+				icon={<TeamIcon />}
+				label={getTabText(1)}
+				onClick={() => {
+					addTeamOkrFilter(null);
+					addAlignmentFilter([]);
+					setTabFilter('compact');
+				}}
+				{...a11yProps(1)}
+			/>
+
 			{userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}

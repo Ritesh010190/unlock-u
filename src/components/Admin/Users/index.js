@@ -302,6 +302,7 @@ export default function Users(props) {
 					employeeId: user.employeeId,
 					year: user.currentCycleYear,
 					cycle: user.currentCycleId,
+					reportingTo: user.reportingTo,
 				},
 			]);
 		} else {
@@ -327,6 +328,7 @@ export default function Users(props) {
 						employeeId: user.employeeId,
 						year: user.currentCycleYear,
 						cycle: user.currentCycleId,
+						reportingTo: user.reportingTo,
 					}
 			);
 			newList = newList.concat(checkedUser);
