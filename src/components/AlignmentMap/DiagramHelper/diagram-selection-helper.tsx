@@ -363,7 +363,7 @@ export class DiagramSelectionHelper {
 		}
 	}
 
-	SwapVirtualAndContributor() { }
+	SwapVirtualAndContributor() {}
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
