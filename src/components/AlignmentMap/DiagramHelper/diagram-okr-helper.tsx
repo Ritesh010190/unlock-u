@@ -54,111 +54,64 @@ export class DiagramOkrHelper {
 
 	//#region - Parent Connector Port Creation
 	getLeftPort(node: any) {
-		let pt = this.getPortPoints(node, 'left');
-		let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
-		let leftMidPort = {
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
-			width: this.port.width,
-			height: this.port.height,
-			shape: 'Square',
-			id: node.id + actionId,
-			visibility: PortVisibility.Visible,
-			offset: {
-				x: pt.x,
-				y: pt.y,
-			},
-		};
-		return leftMidPort;
+		return this.getPort(node, 'left');
 	}
-	getRightPort(node: any) {
-		let pt = this.getPortPoints(node, 'right');
-		let rightMidPort = {
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
-			width: this.port.width,
-			height: this.port.height,
-			shape: 'Square',
-			id: node.id + '-right-port',
-			visibility: PortVisibility.Visible,
-			offset: {
-				x: pt.x,
-				y: pt.y,
-			},
-		};
-		return rightMidPort;
+	getRightPort(node: any) {		
+		return this.getPort(node, 'right');
 	}
-	getVRightPort(node: any) {
-		let pt = this.getPortPoints(node, 'v-right');
-		let vRightMidPort = {
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
-			width: this.port.width,
-			height: this.port.height,
-			shape: 'Square',
-			id: node.id + '-v-right-port',
-			visibility: PortVisibility.Visible,
-			offset: {
-				x: pt.x,
-				y: pt.y,
-			},
-		};
-		return vRightMidPort;
+	getVRightPort(node: any) {		
+		return this.getPort(node, 'v-right');
 	}
 	getVLeftPort(node: any) {
-		let pt = this.getPortPoints(node, 'v-left');
-		let vLeftMidPort = {
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
+		return this.getPort(node, 'v-left');
+	}
+	getPort(node: any, type: string, style?: any) {
+		style = !style ? {
+			strokeColor: 'none',
+			fill: 'none',
+		} : style;
+		let pt = this.getPortPoints(node, type);
+		let port = {
+			style: style,
 			width: this.port.width,
 			height: this.port.height,
 			shape: 'Square',
-			id: node.id + '-v-left-port',
+			id: node.id + '_' + type + '-port',
 			visibility: PortVisibility.Visible,
 			offset: {
 				x: pt.x,
 				y: pt.y,
 			},
 		};
-		return vLeftMidPort;
+		return port;
 	}
 	getPortPoints(node: any, type: string) {
 		let data = node.data;
 		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
-
 		let ptX = ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
+
 		if (data) {
 			if (type === 'v-right') {
-				pts.x += 1;
 				if (data.isVirtualLink && data.isMyOkr) {
-					pts.x += ptX;
+					pts.x = 1 + ptX;
 					if (data.isContributorExist) {
 						pts.y *= 2;
 					}
 				}
-			} else if (type === 'right') {
-				pts.x += 1;
-				if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
-					pts.x += ptX;
+			}
+			else if (type === 'right') {
+				if ((data.isContributorExist && (!data.isParentOkr || data.isMyOkr))) {
+					pts.x = 1 + ptX;
 				}
-			} else if (type == 'v-left') {
-				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+			}
+			else if (type === 'v-left') {
+				if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr))) {
 					pts.x = -ptX;
 				}
 				pts.y *= 2;
-			} else if (type == 'left') {
-				if (
-					(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
-					(data && data.isSourceExist && data.actionLevel > 0)
-				) {
+			}
+			else if (type === 'left') {
+				if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr))) {
 					pts.x = -ptX;
 				}
 			}
