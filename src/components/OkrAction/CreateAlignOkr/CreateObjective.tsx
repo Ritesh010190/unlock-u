@@ -834,6 +834,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				autoSaveData={autoSaveData}
 				isAutoSaving={isAutoSaving}
 				isDataSaved={isDataSaved}
+				setIsDataSaved={setIsDataSaved}
 			/>
 			{/* {openDrawer && ( */}
 			<GoalAttributes
