@@ -162,7 +162,7 @@ export class DiagramLayoutHelper {
 		childs = childs.concat(parents);
 		childs.push(myokr);
 		let nodes = childs.sort(function (n1: any, n2: any) {
-			return (n2.offsetY + n2.height) - (n1.offsetY + n1.height);
+			return n2.offsetY + n2.height - (n1.offsetY + n1.height);
 		});
 		return nodes[0].offsetY + nodes[0].height / 2 + vSpace;
 	}

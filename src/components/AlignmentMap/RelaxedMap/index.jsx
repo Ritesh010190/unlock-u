@@ -365,7 +365,7 @@ export default class RelaxedMap extends SampleBase {
 			}
 			if (node.id.indexOf('_contributorIcon_virtual') >= 0 && node.data.isMyOkr && node.data.isVirtualLink) {
 				return (
-					<IconButton className='connect-icon connect-icon-first'>
+					<IconButton className='connect-icon connect-icon-first virtual-link-button'>
 						<VirtualLinkContributorIcon />
 					</IconButton>
 				);
