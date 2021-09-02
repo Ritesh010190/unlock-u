@@ -1,5 +1,6 @@
 import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { Enums } from '../../../config/enums';
+import { abbreviateNumber } from '../../../config/utils';
 import { DiagramHelperUtil, MapTypes } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
@@ -247,18 +248,17 @@ export class DiagramSelectionHelper {
 	SwapRightPort(iconNode: any, iconType: string) {
 		let topNode = this.diagramIns.getNodeObject(iconNode.data.diagramParentId);
 		let oEdges = topNode.outEdges;
-		if (topNode.ports && topNode.ports.length > 3 && oEdges && oEdges.length > 0 && topNode.data && topNode.data.isVirtualLink) {
+		if (topNode.ports && topNode.ports.length > 3 && oEdges && oEdges.length > 0 && topNode.data) {
 			for (let i = 0; i < oEdges.length; i++) {
 				let link = this.GetConnector(oEdges[i]);
 				if (iconType === 'virtualcontributor') {
 					link.sourcePortID = topNode.ports[3].id;
-					if (i == 0 && topNode.data.isContributorExist) {						
+					if (i == 0 && topNode.data.isContributorExist) {
 						link.targetPortID = this.GetNode(link.targetID).ports[2].id;
 					}
-				}
-				else {
+				} else {
 					link.sourcePortID = topNode.ports[1].id;
-					if (i == 0) {						
+					if (i == 0) {
 						link.targetPortID = this.GetNode(link.targetID).ports[0].id;
 					}
 				}
@@ -280,19 +280,16 @@ export class DiagramSelectionHelper {
 		}
 	}
 	GetToggleValue(diagramIns: any, edges: any, nodeTypeName: string, isVirtual: boolean) {
-
 		for (let i = 0; i < edges.length; i++) {
 			let line = diagramIns.connectors.find((n: any) => n.id === edges[i]);
 			let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
 			if (node.data.isVirtualLink === isVirtual) {
 				return node.visible;
-			}
-			else if (!node.data.isVirtualLink && !isVirtual) {
-				return node.visible
+			} else if (!node.data.isVirtualLink && !isVirtual) {
+				return node.visible;
 			}
 		}
 		return false;
-
 	}
 	ToggleExpand(iconNode: any, type: string) {
 		if (iconNode && iconNode.data) {
@@ -300,8 +297,11 @@ export class DiagramSelectionHelper {
 			var actualNode = this.diagramIns.nodes.find((n: any) => n.id === actualNodeId);
 
 			if (!actualNode || !actualNode.data) return;
-			if (type === 'contributor' && !actualNode.data.isParentOkr &&
-				actualNode.outEdges && actualNode.outEdges.length > 0
+			if (
+				type === 'contributor' &&
+				!actualNode.data.isParentOkr &&
+				actualNode.outEdges &&
+				actualNode.outEdges.length > 0
 			) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', false);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, false, false);
@@ -328,9 +328,7 @@ export class DiagramSelectionHelper {
 		}
 	}
 
-	SwapVirtualAndContributor() {
-
-	}
+	SwapVirtualAndContributor() { }
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
@@ -375,7 +373,13 @@ export class DiagramSelectionHelper {
 			this.laterVisibleObj.push(node);
 		}
 	}
-	ToggleNodeVisibility(node: any, isStartNode: boolean, toggleVisibility: boolean, isParent: boolean, isVirtual: boolean) {
+	ToggleNodeVisibility(
+		node: any,
+		isStartNode: boolean,
+		toggleVisibility: boolean,
+		isParent: boolean,
+		isVirtual: boolean
+	) {
 		let skipEdges = false;
 		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
 			skipEdges = true;
@@ -402,21 +406,17 @@ export class DiagramSelectionHelper {
 			this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent, isVirtual);
 			if (!toggleVisibility) {
 				this.SetElementVisibility(con.id, toggleVisibility);
-			}
-			else {
+			} else {
 				this.laterVisibleObj.push(con);
 			}
-		}
-		else if ((isVirtual && !connectedNode.data.isVirtualLink) || (!isVirtual && connectedNode.data.isVirtualLink)) {
+		} else if ((isVirtual && !connectedNode.data.isVirtualLink) || (!isVirtual && connectedNode.data.isVirtualLink)) {
 			this.ToggleNodeVisibility(connectedNode, false, false, isParent, isVirtual);
 			this.SetElementVisibility(con.id, false);
-		}
-		else if (isVirtual && connectedNode.data.isVirtualLink) {
+		} else if (isVirtual && connectedNode.data.isVirtualLink) {
 			if (!toggleVisibility) {
 				this.SetNodeVisibility(connectedNode, toggleVisibility);
 				this.SetElementVisibility(con.id, toggleVisibility);
-			}
-			else {
+			} else {
 				this.SetNodeVisibility(connectedNode, toggleVisibility);
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
 				con.targetDecorator.height = 0;
@@ -425,9 +425,7 @@ export class DiagramSelectionHelper {
 			}
 		}
 
-
 		//con.visible = toggleVisibility;
-
 	}
 	HideExceptMyOkrs(diagramInstance: any) {
 		this.SetHelpers(diagramInstance);
@@ -582,19 +580,25 @@ export class DiagramSelectionHelper {
 	}
 	GetKrSelectionText(krData: any, type: string) {
 		let krText: string = '';
-		if (type == 'source') {
+		if (type === 'source') {
 			krText = krData.inValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.inValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyInValue;
+				let currencySymbol = krData.currencyInValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyInValue.substring(1));
+			} else if (krData.metricId === 3 || krData.metricId === 1) {
+				krText = abbreviateNumber(krText);
 			}
-		} else if (type == 'target') {
+		} else if (type === 'target') {
 			krText = krData.outValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.outValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyOutValue;
+				let currencySymbol = krData.currencyOutValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyOutValue.substring(1));
+			} else if (krData.metricId === 3 || krData.metricId === 1) {
+				krText = abbreviateNumber(krText);
 			}
 		}
 		return krText;
@@ -688,10 +692,17 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						textAlign: 'Right',
+						textAlign: 'Center',
 					},
-					horizontalAlignment: 'Left',
+					//horizontalAlignment: 'Center',
 					content: krData && krData.krStatusId !== 1 ? krOutText : '',
+					offset: {
+						x: 0.5,
+						y: 0.525,
+					},
+					margin: {
+						left: 5,
+					},
 				},
 			],
 			ports: [
