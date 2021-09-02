@@ -490,6 +490,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							linkedObjective: goalsAttribute.linkedObjective
 								? goalsAttribute.linkedObjective
 								: objectiveDetail.linkedObjective,
+							isCoach: goalsAttribute.isCoach,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
@@ -833,6 +834,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				autoSaveData={autoSaveData}
 				isAutoSaving={isAutoSaving}
 				isDataSaved={isDataSaved}
+				setIsDataSaved={setIsDataSaved}
 			/>
 			{/* {openDrawer && ( */}
 			<GoalAttributes

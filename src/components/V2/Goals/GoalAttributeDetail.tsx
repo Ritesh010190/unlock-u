@@ -103,34 +103,66 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	}, [goalDetail]);
 
+	const setCoachOwner = (coachTeam: any, selectedTeamData: any) => {
+		setGoalsAttribute({
+			...goalsAttribute,
+			teamOkrRequests: selectedTeamData,
+			teamId: selectedTeamData[0].id,
+			teamName: selectedTeamData[0].fullname,
+			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
+			selectedTeamTextColor: selectedTeamData[0].colorCode,
+			owner: coachTeam[0].organisationHead,
+			ownerDesignation: coachTeam[0].leaderDesignation,
+			ownerFirstName: coachTeam[0].leaderFirstName,
+			ownerLastName: coachTeam[0].leaderLastName,
+			ownerImagePath: coachTeam[0].leaderImagePath,
+			ownerEmployeeCode: coachTeam[0].organisationHead,
+			ownerEmailId: '',
+		});
+	};
+	const setTeamOwner = (selectedTeamData: any) => {
+		setGoalsAttribute({
+			...goalsAttribute,
+			teamOkrRequests: selectedTeamData,
+			teamId: selectedTeamData[0].id,
+			teamName: selectedTeamData[0].fullname,
+			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
+			selectedTeamTextColor: selectedTeamData[0].colorCode,
+			owner: loggedInUserDetail.employeeId,
+			ownerDesignation: loggedInUserDetail.designation,
+			ownerEmailId: loggedInUserDetail.employeeId,
+			ownerFirstName: loggedInUserDetail.firstName,
+			ownerLastName: loggedInUserDetail.lastName,
+			ownerImagePath: loggedInUserDetail.imagePath,
+			ownerEmployeeCode: loggedInUserDetail.employeeCode,
+		});
+	};
 	useEffect(() => {
 		if (selectedTeams && selectedTeams.length > 0) {
+			let coachTeam = [];
+			if (goalsAttribute.isCoach === true && teamDetails) {
+				coachTeam = teamDetails.filter((item: any) => item.organisationId == selectedTeams[0].id);
+			}
 			if (selectedTeams) {
 				if (selectedTeams[0].id != goalsAttribute.teamId && goalsAttribute.teamId) {
-					setGoalsAttribute({
-						...goalsAttribute,
-						teamOkrRequests: selectedTeams,
-						teamId: selectedTeams[0].id,
-						teamName: selectedTeams[0].fullname,
-						selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
-						selectedTeamTextColor: selectedTeams[0].colorCode,
-						owner: loggedInUserDetail.employeeId,
-						ownerDesignation: loggedInUserDetail.designation,
-						ownerEmailId: loggedInUserDetail.employeeId,
-						ownerFirstName: loggedInUserDetail.firstName,
-						ownerLastName: loggedInUserDetail.lastName,
-						ownerImagePath: loggedInUserDetail.imagePath,
-						ownerEmployeeCode: loggedInUserDetail.employeeCode,
-					});
+					if (goalsAttribute.isCoach === true && coachTeam.length > 0) {
+						setCoachOwner(coachTeam, selectedTeams);
+					} else {
+						setTeamOwner(selectedTeams);
+					}
 				} else {
-					setGoalsAttribute({
-						...goalsAttribute,
-						teamOkrRequests: selectedTeams,
-						teamId: selectedTeams[0].id,
-						teamName: selectedTeams[0].fullname,
-						selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
-						selectedTeamTextColor: selectedTeams[0].colorCode,
-					});
+					if (goalsAttribute.isCoach === true && coachTeam.length > 0) {
+						setCoachOwner(coachTeam, selectedTeams);
+					} else {
+						setGoalsAttribute({
+							...goalsAttribute,
+							teamOkrRequests: selectedTeams,
+							teamId: selectedTeams[0].id,
+							teamName: selectedTeams[0].fullname,
+							selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
+							selectedTeamTextColor: selectedTeams[0].colorCode,
+						});
+					}
 				}
 			}
 		} else {
@@ -198,16 +230,39 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		}
+
+		if (goalsAttribute.isCoach !== undefined && objectiveDetail.isCoach !== goalsAttribute.isCoach) {
+			objectiveDetail.isCoach = goalsAttribute.isCoach;
+			if (goalsAttribute.teamId === 0) {
+				setSelectedTeams([]);
+				setGoalsAttribute({
+					...goalsAttribute,
+					owner: loggedInUserDetail.employeeId,
+					ownerDesignation: loggedInUserDetail.designation,
+					ownerEmailId: loggedInUserDetail.employeeId,
+					ownerFirstName: loggedInUserDetail.firstName,
+					ownerLastName: loggedInUserDetail.lastName,
+					ownerImagePath: loggedInUserDetail.imagePath,
+					ownerEmployeeCode: loggedInUserDetail.employeeCode,
+				});
+			}
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
-
 	useEffect(() => {
-		objectiveDetail.objectiveName &&
-			setGoalsAttribute({
-				...goalsAttribute,
-				isPrivate: objectiveDetail.isPrivate,
-				objectiveName: objectiveDetail.objectiveName,
-			});
+		objectiveDetail.objectiveName && objectiveDetail.isCoach
+			? setGoalsAttribute({
+					...goalsAttribute,
+					isPrivate: objectiveDetail.isPrivate,
+					objectiveName: objectiveDetail.objectiveName,
+					isCoach: objectiveDetail.isCoach,
+			  })
+			: objectiveDetail.objectiveName &&
+			  setGoalsAttribute({
+					...goalsAttribute,
+					isPrivate: objectiveDetail.isPrivate,
+					objectiveName: objectiveDetail.objectiveName,
+			  });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
@@ -359,7 +414,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const getUserTeams = async () => {
 		setApiCalled(true);
-		const apiRes = await props.getUserTeamsData('?goalType=1&empId=' + loggedInUserDetail?.employeeId);
+		let isCoach = goalsAttribute.isCoach ? goalsAttribute.isCoach : false;
+		const apiRes = await props.getUserTeamsData(
+			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + isCoach
+		);
 		setTreeNodesData(null);
 		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -803,7 +861,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{objDesc ? <DashIcon /> : <AddIconSvg />}
 								{t('objectiveDescLabel')}
 							</Button>
-							{goalsAttribute.goalTypeId !== 1 && (
+							{goalsAttribute.goalTypeId !== 1 && goalsAttribute.isCoach !== true && (
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
@@ -867,7 +925,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 														{goalTypes.map((item: any) =>
 															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
-															(loggedInUserDetail.isTeamLeader === false && item.goalTypeId === Enums.ONE) ? (
+															(loggedInUserDetail.isTeamLeader === false && item.goalTypeId === Enums.ONE) ||
+															(goalsAttribute.isCoach === true && item.goalTypeId === Enums.TWO) ? (
 																''
 															) : (
 																<OKRButton
@@ -981,7 +1040,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
 																		</Box>
 																	</Box>
-																	{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
+																	{goalsAttribute.goalTypeId === 1 &&
+																	selectedTeams.length > 0 &&
+																	goalsAttribute.isCoach !== true ? (
 																		goalsAttribute.goalObjectiveId &&
 																		goalsAttribute?.goalObjectiveId != 0 &&
 																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ? (
