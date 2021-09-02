@@ -1026,7 +1026,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																		currentUser={currentUser}
 																		highlightGoalId={props.highlightGoalId}
 																		setHighlightGoalId={setHighlightGoalId}
-																		showArchiveList={showArchiveList}
 																	/>
 																) : (
 																	<ObjectiveList
