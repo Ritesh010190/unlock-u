@@ -171,7 +171,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>{t('teamPerformance')}</Typography>
+								<Typography variant='h4'>{t('contributorPerformance')}</Typography>
 								<Tooltip title={t('teamPerformanceTooltip')}>
 									<Icon className='allign-tooltip'>
 										<TipsIcon />
