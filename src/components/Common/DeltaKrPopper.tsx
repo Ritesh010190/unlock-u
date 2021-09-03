@@ -1,4 +1,15 @@
-import { Avatar, Box, ClickAwayListener, Grow, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	Grow,
+	List,
+	ListItem,
+	Paper,
+	Popper,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import * as React from 'react';
 import { Fragment, useState } from 'react';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
@@ -76,12 +87,12 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 													<Box className='employeeDetail'>
 														<Typography className='detail name'>
 															<Tooltip title={`${item.firstName} ${item.lastName}`} arrow>
-																	<span>{`${item.firstName} ${item.lastName}`}</span>
+																<span>{`${item.firstName} ${item.lastName}`}</span>
 															</Tooltip>
 														</Typography>
 														<Typography className='detail designaton'>
 															<Tooltip title={`${item.designation}`} arrow>
-																		<span>{`${item.designation}`}</span>
+																<span>{`${item.designation}`}</span>
 															</Tooltip>
 														</Typography>
 													</Box>

@@ -103,7 +103,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									<div className='teams-loader'>
 										<span>Loading...</span>
 									</div>
-								) : ( teamDetails && teamDetails.length === 0 ? (
+								) : teamDetails && teamDetails.length === 0 ? (
 									<Box className='search-no-record owner-search' display='flex' justifyContent='center'>
 										<Box className='no-record-message' textAlign='center'>
 											<Typography variant='h2' component='h2'>
@@ -127,7 +127,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 										</Box>
 									</Box>
-								))}
+								)}
 							</Box>
 						</Box>
 					</ClickAwayListener>

@@ -231,11 +231,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 										okr.teamId !== Enums.ZERO &&
 										okr?.createdBy === userDetail?.employeeId) ||
-									(okr.goalTypeId !== 1 &&
-										okr.myGoalsDetails &&
-										okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+									(okr.goalTypeId !== 1 && okr.myGoalsDetails && okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
 									<DeltaKrPopper {...props} recentContribution={okr.recentContributorData} kr={okr} />
-							)}
+								)}
 							<OkrProgressBar
 								parentOkr={[]}
 								okr={okr}

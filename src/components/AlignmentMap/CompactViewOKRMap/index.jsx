@@ -729,10 +729,12 @@ function nodeDefaults(obj, diagram) {
 			}
 		}
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
-		obj.ports = [diagramOkrHelper.getLeftPort(obj),
+		obj.ports = [
+			diagramOkrHelper.getLeftPort(obj),
 			diagramOkrHelper.getRightPort(obj),
 			diagramOkrHelper.getVLeftPort(obj),
-			diagramOkrHelper.getVRightPort(obj)];
+			diagramOkrHelper.getVRightPort(obj),
+		];
 	}
 	return obj;
 }
