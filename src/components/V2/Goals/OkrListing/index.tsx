@@ -764,10 +764,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			fetchOkr(true);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
-				enqueueSnackbar(t('booleanProgressUpdated'), {
+				/*enqueueSnackbar(t('booleanProgressUpdated'), {
 					variant: 'success',
 					autoHideDuration: 5000,
-				});
+				});*/
 			}
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
