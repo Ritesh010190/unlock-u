@@ -45,6 +45,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		date: '',
 		isCancel: false,
 	});
+	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
+	const [isCoachValue, setIsCoachValue] = useState<boolean>(
+		goalsAttribute && goalsAttribute.isCoach ? goalsAttribute.isCoach : false
+	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
 		props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
@@ -263,19 +267,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const toggleClicked = (event: any) => {
-		let isChecked = event.target.checked;
-		let goalAttributeData = Object.assign({}, goalsAttribute);
-		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
-			kr.contributors = [];
-		});
-		setGoalsAttribute({
-			...goalsAttribute,
-			isCoach: isChecked,
-			teamOkrRequests: [],
-			teamId: 0,
-			teamName: '',
-			myGoalsDetails: goalAttributeData?.myGoalsDetails,
-		});
+		setUpdateModalProps(true);
+		setIsCoachValue(event.target.checked);
 	};
 
 	return (
@@ -311,6 +304,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						updateGoalDueDate={updateGoalDueDate}
 						updateGoalStartDate={updateGoalStartDate}
 						resetContributor={resetContributor}
+						updateModalProps={updateModalProps}
+						setUpdateModalProps={setUpdateModalProps}
+						isCoachValue={isCoachValue}
+						setIsCoachValue={setIsCoachValue}
 						{...props}
 					/>
 				}

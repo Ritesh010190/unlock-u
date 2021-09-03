@@ -1,4 +1,15 @@
-import { Avatar, Box, ClickAwayListener, Grow, List, ListItem, Paper, Popper, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	Grow,
+	List,
+	ListItem,
+	Paper,
+	Popper,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import * as React from 'react';
 import { Fragment, useState } from 'react';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
@@ -36,7 +47,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 				</Typography>
 			</Box>
 			<Popper
-				className='okr-filter alignmentmap-filter-list deltaKr'
+				className='okr-filter alignmentmap-filter-list deltaKr recent-contribution'
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
@@ -57,7 +68,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 														<Avatar
 															className='avatar-default'
 															alt={`${item.firstName} ${item.lastName}`}
-															src={item.ownerImagePath}
+															src={item.imagePath}
 														/>
 													) : (
 														<Avatar
@@ -74,8 +85,16 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 														</Avatar>
 													)}
 													<Box className='employeeDetail'>
-														<Typography className='detail name'>{`${item.firstName} ${item.lastName}`}</Typography>
-														<Typography className='detail designaton'>{`${item.designation}`}</Typography>
+														<Typography className='detail name'>
+															<Tooltip title={`${item.firstName} ${item.lastName}`} arrow>
+																<span>{`${item.firstName} ${item.lastName}`}</span>
+															</Tooltip>
+														</Typography>
+														<Typography className='detail designaton'>
+															<Tooltip title={`${item.designation}`} arrow>
+																<span>{`${item.designation}`}</span>
+															</Tooltip>
+														</Typography>
 													</Box>
 												</Box>
 												<Box className='scoreCount'>
