@@ -657,7 +657,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			await setGoalsAttribute({
 				...goalsAttribute,
 				isCoach: isCoachValue,
-				goalTypeId: 1,
+				goalTypeId: isCoachValue === true ? 1 : 2,
 				owner: loggedInUserDetail.employeeId,
 				ownerDesignation: loggedInUserDetail.designation,
 				ownerEmailId: loggedInUserDetail.employeeId,
@@ -1339,18 +1339,35 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													</Typography>
 												</Box>
 												<Box className='right-content'>
-													<span
-														className='virtualdeleteicon'
-														onClick={(e) => {
-															linkSelected({ objectiveId: 0 });
-														}}
-													>
-														<VirtualDeleteIcon />
-													</span>
+													{
+														(
+															goalDetail.actionType !== 'editGoal' ||
+															(
+																goalDetail.actionType === 'editGoal' && 
+																(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
+																goalsAttribute.owner == loggedInUserDetail.employeeId)
+															)
+														) && 
+															<span
+																className='virtualdeleteicon'
+																onClick={(e) => {
+																	linkSelected({ objectiveId: 0 });
+																}}
+															>
+																<VirtualDeleteIcon />
+															</span>
+													}
 												</Box>
 											</li>
 										</ul>
 									) : (
+										goalDetail.actionType !== 'editGoal' ||
+										(
+											goalDetail.actionType === 'editGoal' && 
+											(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
+											goalsAttribute.owner == loggedInUserDetail.employeeId)
+										)
+									) && (
 										<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 											<Box className='link-objective-label'>
 												<LinkingIcon />

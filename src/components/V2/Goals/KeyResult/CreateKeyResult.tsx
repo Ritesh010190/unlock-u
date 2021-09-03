@@ -264,14 +264,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setOpenDrawer(false);
 							setKeyAttribute({});
 							setShowKr(false);
-							setIsDataSaved(false);
+							setIsDataSaved && setIsDataSaved(false);
 						} else {
 							updateFormDetail(keyData, '', '', true, keyAttribute);
 							setKRAttrDateError(defaultKRDateError);
 							setOpenDrawer(false);
 							setKeyAttribute({});
 							setShowKr(false);
-							setIsDataSaved(false);
+							setIsDataSaved && setIsDataSaved(false);
 						}
 					}
 				}
