@@ -2887,6 +2887,9 @@ span.text-name {
 				.okr-tabs .MuiTab-root:last-child {
 					color: #39a3fa;
 					cursor: default;
+					.MuiTouchRipple-root {
+						display: none;
+					}
 				}
 			}
 			.link_objective_data {
