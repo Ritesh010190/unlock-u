@@ -45,7 +45,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		tabValue,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
-	// console.log('pgggs', okr, parentOkr);
+	// console.log('pgggs',type, okr, parentOkr);
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
 	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
@@ -66,9 +66,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		parentOkr: parentOkr,
 	});
 	const [scaleValue, setScaleValue] = useState<any>(1);
+
 	useEffect(() => {
-		if (showEditLoader.id === 0) {
-			// handleClose('');
+		if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
+			handleClose('');
 		}
 	}, [showEditLoader]);
 
