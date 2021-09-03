@@ -3162,28 +3162,28 @@ span.text-name {
 	color:$backgroundColor6;
 
 }
-.coach-toggle{
-	.MuiSwitch-root{
-		width: 24px;
-    height: 14px;
-    display: flex;
-    padding: 0;
+
+
+
+.deltaKr.recent-contribution {
+	.userDetails{
+		max-width: 11em;
 	}
-	.MuiSwitch-switchBase{
-		padding: 2px;
-		&.Mui-checked {
-			transform: translateX(10px);
-		}
-		&.Mui-checked + .MuiSwitch-track {
-			background: $color1;
-		}
-		.MuiSwitch-thumb {
-			width: 10px;
-			height: 10px;
-			background: $backgroundColor1;
+	.scoreCount{
+		position: relative;
+		svg{
+			position: absolute;
+			left: -12px;
+			top: 5px;
 		}
 	}
-	.MuiSwitch-track{
-		opacity:0.62;
+	.name span{
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.designaton {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
 	}
 }
