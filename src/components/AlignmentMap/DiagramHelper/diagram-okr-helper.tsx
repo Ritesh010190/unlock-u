@@ -67,10 +67,12 @@ export class DiagramOkrHelper {
 	}
 	getPort(node: any, type: string, style?: any) {
 		let pt = this.getPortPoints(node, type);
-		style = !style ? {
-			strokeColor: 'none',
-			fill: 'none',
-		} : style;
+		style = !style
+			? {
+					strokeColor: 'none',
+					fill: 'none',
+			  }
+			: style;
 		//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 		let port = {
 			style: style,
@@ -119,8 +121,9 @@ export class DiagramOkrHelper {
 				}
 				portProp.y *= 2;
 			} else if (type === 'left') {
-				if ((data && data.isSourceExist && (data.isParentOkr || data.isMyOkr))
-					|| (data && data.isSourceExist && data.actionLevel > 0)
+				if (
+					(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
+					(data && data.isSourceExist && data.actionLevel > 0)
 				) {
 					portProp.x = -ptX;
 					isVisible = true;
@@ -130,7 +133,7 @@ export class DiagramOkrHelper {
 		if (isVisible) {
 			portProp.width = this.port.width;
 			portProp.height = this.port.height;
-			portProp.isVisible = isVisible
+			portProp.isVisible = isVisible;
 		}
 		return portProp;
 	}
@@ -213,8 +216,6 @@ export class DiagramOkrHelper {
 		}
 		this.CreateSourceIcon(nodeModel, diagramIns);
 		this.CreateContributorIcon(nodeModel, diagramIns);
-
-
 	}
 	CreateContributorIcon(node: any, diagramIns: any) {
 		let data = node.data;
@@ -416,7 +417,7 @@ export class DiagramOkrHelper {
 				node.offsetY - node.height / 2 + vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 
 			if (vSourceIcon.data && vSourceIcon.data.isSourceExist)
-				vSourceIcon.offsetY += vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;;
+				vSourceIcon.offsetY += vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 		}
 	}
 	UpdateKrResultNodeOffsets(node: any, diagramIns: any) {
