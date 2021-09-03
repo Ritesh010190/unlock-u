@@ -1056,6 +1056,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}
 								callTreeNodes={callTreeNodes}
 								setDeletedNodes={setDeletedNodes}
+								teamDetails={teamDetails}
 							></TeamsOkr>
 						</Box>
 
