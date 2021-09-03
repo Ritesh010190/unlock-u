@@ -43,7 +43,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
-		showArchiveList,
 	} = props;
 	const userDetail: any = getUserDetails();
 
@@ -146,7 +145,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									''
 								)}
-								{!showArchiveList && okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
+								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
@@ -172,7 +171,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									</Box>
 								)}
 								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-									!showArchiveList &&
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -244,7 +242,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								currentUser={currentUser}
 								okrMasterData={okrMasterData}
 							/>
-							{!showArchiveList && (
+							{!isLocked && (
 								<OkrPopperMenu
 									okr={okr}
 									type={3}
