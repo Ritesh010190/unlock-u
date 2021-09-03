@@ -222,7 +222,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
 					element.myGoalsDetails.forEach((krElement: any) => {
 						if (recentContributorList[krElement.goalKeyId]) {
-							krElement.hasRecent = true;
+							krElement.hasRecent = recentContributorList[krElement.goalKeyId].recentContribution !== 0;
 							krElement.recentContributorData = recentContributorList[krElement.goalKeyId];
 						}
 					});
