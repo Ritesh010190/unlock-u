@@ -80,6 +80,7 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
+import { fetchNotification } from '../../action/notification';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
@@ -200,6 +201,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			addAlignmentFilter,
 			getRecentContributordDetail,
+			fetchNotification,
 		},
 		dispatch
 	);
