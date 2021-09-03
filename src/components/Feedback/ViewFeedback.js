@@ -126,6 +126,7 @@ export default function ViewFeedback(props) {
 				if (response.status === 200 && response.data.entity) {
 					setLoader(false);
 					setFeedbackData(response.data.entity);
+					props.fetchNotification();
 				}
 			})
 			.catch((err) => {
