@@ -247,10 +247,10 @@ export class DiagramSelectionHelper {
 		return null;
 	}
 	OnOkrIconClick(node: any, iconType: string) {
-		if (iconType === 'virtualcontributor' || iconType == "contributor") {
+		if (iconType === 'virtualcontributor' || iconType == 'contributor') {
 			this.SwapRightPort(node, iconType);
 		}
-		if (iconType === 'virtualparent' || iconType == "source") {
+		if (iconType === 'virtualparent' || iconType == 'source') {
 			this.SwapLeftPort(node, iconType);
 		}
 		this.ToggleExpand(node, iconType);
@@ -331,8 +331,11 @@ export class DiagramSelectionHelper {
 			var actualNode = this.diagramIns.nodes.find((n: any) => n.id === actualNodeId);
 
 			if (!actualNode || !actualNode.data) return;
-			if (type === 'contributor' && !actualNode.data.isParentOkr &&
-				actualNode.outEdges && actualNode.outEdges.length > 0
+			if (
+				type === 'contributor' &&
+				!actualNode.data.isParentOkr &&
+				actualNode.outEdges &&
+				actualNode.outEdges.length > 0
 			) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', false);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, false, false);
@@ -340,8 +343,10 @@ export class DiagramSelectionHelper {
 				return;
 			}
 			if (
-				type === 'source' && (actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
-				actualNode.inEdges && actualNode.inEdges.length > 0
+				type === 'source' &&
+				(actualNode.data.isParentOkr || actualNode.data.isMyOkr) &&
+				actualNode.inEdges &&
+				actualNode.inEdges.length > 0
 			) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', false);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, true, false);
@@ -445,7 +450,10 @@ export class DiagramSelectionHelper {
 			} else {
 				this.laterVisibleObj.push(con);
 			}
-		} else if ((isVirtual && !connectedNode.data[virtualPropName]) || (!isVirtual && connectedNode.data[virtualPropName])) {
+		} else if (
+			(isVirtual && !connectedNode.data[virtualPropName]) ||
+			(!isVirtual && connectedNode.data[virtualPropName])
+		) {
 			this.ToggleNodeVisibility(connectedNode, false, false, isParent, isVirtual);
 			this.SetElementVisibility(con.id, false);
 		} else if (isVirtual && connectedNode.data[virtualPropName]) {
