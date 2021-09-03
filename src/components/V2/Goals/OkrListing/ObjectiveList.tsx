@@ -315,7 +315,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 	const checkCanAddKr = (objective: any) => {
 		if (objective.teamId > 0) {
-			if (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId) {
+			if (objective.importedId === 0 && (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)) {
 				return hasPendingKr(objective);
 			}
 		} else if (
