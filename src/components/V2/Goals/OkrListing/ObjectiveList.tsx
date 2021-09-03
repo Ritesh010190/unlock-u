@@ -436,6 +436,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									okr={okr}
 									type={'okr'}
 									t={t}
+									showArchiveList={showArchiveList}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}
@@ -676,6 +677,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													currentUser={currentUser}
 													okrMasterData={okrMasterData}
 													teamsOkr={props.teamsOkr}
+													showArchiveList={showArchiveList}
 												/>
 												{!isLocked &&
 													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
