@@ -17,6 +17,7 @@ import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -221,6 +222,20 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
+							{okr.hasRecent === true &&
+								!isLocked &&
+								!showArchiveList &&
+								!currentUser &&
+								okr.contributors.length > 0 &&
+								(okr?.owner === userDetail?.employeeId ||
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+										okr.teamId !== Enums.ZERO &&
+										okr?.createdBy === userDetail?.employeeId) ||
+									(okr.goalTypeId !== 1 &&
+										okr.myGoalsDetails &&
+										okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+									<DeltaKrPopper {...props} recentContribution={okr.recentContributorData} kr={okr} />
+							)}
 							<OkrProgressBar
 								parentOkr={[]}
 								okr={okr}

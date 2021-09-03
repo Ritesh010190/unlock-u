@@ -286,7 +286,12 @@ export const Goals: React.FC<any> = (props) => {
 			if (goalData) {
 				let recentL = Object.assign([], goalData);
 				recentL.forEach((element: any) => {
-					if (element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+					if(element.goalObjectiveId === 0){
+						if (recentContributorList[element.goalKeyId]) {
+						element.hasRecent = recentContributorList[element.goalKeyId].recentContribution !== 0;
+							element.recentContributorData = recentContributorList[element.goalKeyId];
+						}
+					} else if (element.goalObjectiveId != 0 && element.myGoalsDetails && element.myGoalsDetails.length > 0) {
 						element.myGoalsDetails.forEach((krElement: any) => {
 							if (recentContributorList[krElement.goalKeyId]) {
 								krElement.hasRecent = recentContributorList[krElement.goalKeyId].recentContribution !== 0;
