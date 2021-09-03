@@ -43,6 +43,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		okrMasterData,
 		createKr,
 		tabValue,
+		showArchiveList,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	// console.log('pgggs',type, okr, parentOkr);
@@ -1037,7 +1038,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
-			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList ? (
 				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
@@ -1178,21 +1179,37 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				</Fragment>
 			) : (
 				<Fragment>
-					{getActionableProgressScore()}
-
-					<Popper
-						className='popper-progress-bar'
-						open={openProgressDetail}
-						anchorEl={anchorEl}
-						placement='bottom'
-						transition
-					>
-						{({ TransitionProps }) => (
-							<Grow {...TransitionProps}>
-								<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
-							</Grow>
-						)}
-					</Popper>
+					{showArchiveList ? (
+						<Box className='kr-progress not-accepted-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+							<Typography>{t('notSubmitted')}</Typography>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								valueLabelDisplay='off'
+								marks={false}
+								step={10}
+								disabled
+							/>
+						</Box>
+					) : (
+						<Fragment>
+							{getActionableProgressScore()}
+							<Popper
+								className='popper-progress-bar'
+								open={openProgressDetail}
+								anchorEl={anchorEl}
+								placement='bottom'
+								transition
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+									</Grow>
+								)}
+							</Popper>
+						</Fragment>
+					)}
 				</Fragment>
 			)}
 		</Fragment>
