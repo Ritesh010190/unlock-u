@@ -58,6 +58,8 @@ import {
 	requestOneToOneFeedback,
 	commentFeedback,
 } from '../../action/feedback';
+import { fetchNotification } from '../../action/notification';
+
 const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
@@ -145,6 +147,7 @@ const mapDispatchToProps = (dispatch) =>
 			addOrganisationFilter,
 			fetchObjectiveList,
 			becomeContributor,
+			fetchNotification,
 		},
 		dispatch
 	);

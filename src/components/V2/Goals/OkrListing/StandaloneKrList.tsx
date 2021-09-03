@@ -222,7 +222,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col4'>
 							{okr.hasRecent === true &&
 								!isLocked &&
-								!showArchiveList &&
 								!currentUser &&
 								okr.contributors.length > 0 &&
 								(okr?.owner === userDetail?.employeeId ||

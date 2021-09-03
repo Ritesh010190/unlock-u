@@ -3,11 +3,20 @@ import { Box, Typography } from '@material-ui/core';
 import '../../styles/errors.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { useHistory } from 'react-router-dom';
+import { HOME, ORGANIZATIONS } from '../../config/app-url';
 
 export const InternalServerError: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const refreshPage = () => {
-		window.location.reload(false);
+	const history = useHistory();
+	const reloadPage = () => {
+		removeLocalStorageItem('currentUser');
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			history.push(HOME);
+		} else {
+			history.push(ORGANIZATIONS);
+		}
 	};
 	return (
 		<Fragment>
@@ -15,7 +24,7 @@ export const InternalServerError: React.FC<any> = (props) => {
 				<Box className='inner-area-wrapper'>
 					<Box className='inner'>
 						<Typography variant='h1'>{t('InternalServerErrorMsg')}</Typography>
-						<OKRButton className='button-blue-filled' text={t('ReloadBtn')} handleClick={refreshPage} />
+						<OKRButton className='button-blue-filled' text={t('ReloadBtn')} handleClick={reloadPage} />
 					</Box>
 				</Box>
 			</Box>
