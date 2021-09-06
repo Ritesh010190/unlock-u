@@ -17,6 +17,7 @@ import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -42,7 +43,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
-		showArchiveList,
 	} = props;
 	const userDetail: any = getUserDetails();
 
@@ -145,7 +145,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									''
 								)}
-								{!showArchiveList && okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
+								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
@@ -171,7 +171,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									</Box>
 								)}
 								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-									!showArchiveList &&
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -221,6 +220,17 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
+							{okr.hasRecent === true &&
+								!isLocked &&
+								!currentUser &&
+								okr.contributors.length > 0 &&
+								(okr?.owner === userDetail?.employeeId ||
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+										okr.teamId !== Enums.ZERO &&
+										okr?.createdBy === userDetail?.employeeId) ||
+									(okr.goalTypeId !== 1 && okr.myGoalsDetails && okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+									<DeltaKrPopper {...props} recentContribution={okr.recentContributorData} kr={okr} />
+								)}
 							<OkrProgressBar
 								parentOkr={[]}
 								okr={okr}
@@ -231,7 +241,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								currentUser={currentUser}
 								okrMasterData={okrMasterData}
 							/>
-							{!showArchiveList && (
+							{!isLocked && (
 								<OkrPopperMenu
 									okr={okr}
 									type={3}

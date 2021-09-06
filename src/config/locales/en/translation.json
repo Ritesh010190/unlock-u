@@ -175,7 +175,7 @@
 	"assignUser": "Assign User",
 	"editRoleLabel": "Edit Role",
 	"activateUserAlert": "Are you sure you want to activate the user?",
-	"inactivateUserAlert": "Are you sure you want to de-activate the user?",
+	"inactivateUserAlert": "Are you sure you want to de-active the Role?",
 	"roleUpdatedSuccess": "Role updated successfully!",
 	"roleCreatedSuccess": "Role created successfully!",
 	"roleAssignedSuccess": "Role assigned successfully!",
@@ -289,6 +289,8 @@
 
 	"forbiddenPrimaryMsg": "We have a problem!",
 	"forbiddenSecondaryMsg": "Oops! It seems the page/request you are looking for has either been deleted or cancelled, or is temporarily unavailable",
+	"InternalServerErrorMsg": "Sorry, It's not you. It's us!",
+	"ReloadBtn": "Reload Page",
 
 	"globalSearchNoRecord": "Try using different search terms?",
 	"NoRecord": "No record found!",
@@ -361,6 +363,7 @@
 	"okrstoFocus": "OKRs to Focus",
 	"okrstoFocusTooltip": "A 360-degree hawk eye view of your personal and contributor's OKRs spread across the level of business criticality",
 	"teamPerformance": "Team Performance",
+	"contributorPerformance": "Contributor Performance",
 	"teamPerformanceTooltip": "A distribution of your contributor's progression score with respect to the organizational minimum OKR cut off & the current running OKR average",
 	"organizationalThreshold": "Minimum organizational threshold",
 	"organizationalScore": "Average organizational score",
@@ -594,6 +597,7 @@
 	"startDateEndDateError": "Start date should not be greater than due date",
 	"saveAsDraft": "Save as Draft",
 	"actionRequired": "Action Required",
+	"deleteDraft": "Delete Draft",
 	"discard": "Discard",
 	"current": "Current",
 	"target": "Target",
