@@ -54,67 +54,96 @@ export class DiagramOkrHelper {
 
 	//#region - Parent Connector Port Creation
 	getLeftPort(node: any) {
-		let pt = this.getPortPoints(node, 'left');
-		let leftMidPort = {
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
-			width: this.port.width,
-			height: this.port.height,
-			shape: 'Square',
-			id: node.id + '-left-port',
-			visibility: PortVisibility.Visible,
-			offset: {
-				x: pt.x,
-				y: pt.y,
-			},
-		};
-		return leftMidPort;
+		return this.getPort(node, 'left');
 	}
 	getRightPort(node: any) {
-		let pt = this.getPortPoints(node, 'right');
-		let rightMidPort = {
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
-			width: this.port.width,
-			height: this.port.height,
+		return this.getPort(node, 'right');
+	}
+	getVRightPort(node: any) {
+		return this.getPort(node, 'v-right');
+	}
+	getVLeftPort(node: any) {
+		return this.getPort(node, 'v-left');
+	}
+	getPort(node: any, type: string, style?: any) {
+		let pt = this.getPortPoints(node, type);
+		style = !style
+			? {
+					strokeColor: 'none',
+					fill: 'none',
+			  }
+			: style;
+		//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
+		let port = {
+			style: style,
+			width: pt.width,
+			height: pt.height,
 			shape: 'Square',
-			id: node.id + '-right-port',
-			visibility: PortVisibility.Visible,
+			id: node.id + '_' + type + '-port',
+			visibility: PortVisibility.Hidden,
 			offset: {
 				x: pt.x,
 				y: pt.y,
 			},
 		};
-		return rightMidPort;
+		return port;
 	}
 	getPortPoints(node: any, type: string) {
 		let data = node.data;
-		let pts = { x: 0, y: (this.port.y * 100) / node.height / 100 };
-		if (type === 'right') {
-			pts.x += 1;
-			if (data && data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
-				pts.x += ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
-			}
-		} else if (type == 'left') {
-			if (data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
-				pts.x = -(pts.x + ((this.port.x + this.port.width / 2) * 100) / node.width / 100);
+		let portProp = { x: 0, y: (this.port.y * 100) / node.height / 100, width: 0, height: 0, isVisible: false };
+
+		let ptX = ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
+		let isVisible = false;
+		if (data) {
+			if (type === 'v-right') {
+				portProp.x = 1;
+				if (data.isVirtualLink && data.isMyOkr) {
+					portProp.x += ptX;
+					if (data.isVirtualLink && data.isContributorExist) {
+						portProp.y *= 2;
+					}
+					isVisible = true;
+				}
+				if (data.isParentVirtualLink) {
+					portProp.y *= 2;
+					isVisible = true;
+				}
+			} else if (type === 'right') {
+				portProp.x = 1;
+				if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
+					portProp.x += ptX;
+					isVisible = true;
+				}
+			} else if (type === 'v-left') {
+				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+					portProp.x = -ptX;
+					isVisible = true;
+				}
+				portProp.y *= 2;
+			} else if (type === 'left') {
+				if (
+					(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
+					(data && data.isSourceExist && data.actionLevel > 0)
+				) {
+					portProp.x = -ptX;
+					isVisible = true;
+				}
 			}
 		}
-		return pts;
+		if (isVisible) {
+			portProp.width = this.port.width;
+			portProp.height = this.port.height;
+			portProp.isVisible = isVisible;
+		}
+		return portProp;
 	}
 	UpdatePorts(node: any) {
 		if (node && node.ports && node.ports.length > 0) {
-			let pt = this.getPortPoints(node, 'left');
-			node.ports[0].offset.x = pt.x;
-			node.ports[0].offset.y = pt.y;
-			if (node.ports.length > 1) {
-				pt = this.getPortPoints(node, 'right');
-				node.ports[1].offset.x = pt.x;
-				node.ports[1].offset.y = pt.y;
+			let portTypes = ['left', 'right', 'v-left', 'v-right'];
+			for (let i = 0; i < node.ports.length; i++) {
+				let pt = this.getPortPoints(node, portTypes[i]);
+				node.ports[i].offset.x = pt.x;
+				node.ports[i].offset.y = pt.y;
 			}
 		}
 	}
@@ -181,13 +210,26 @@ export class DiagramOkrHelper {
 		};
 
 		this.AddChildren(nodeModel, okrTopItem, diagramIns);
-
+		if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+			this.CreateVirtualContributorIcon(nodeModel, diagramIns);
+			this.CreateVirtuaSourceIcon(nodeModel, diagramIns);
+		}
+		this.CreateSourceIcon(nodeModel, diagramIns);
+		this.CreateContributorIcon(nodeModel, diagramIns);
+	}
+	CreateContributorIcon(node: any, diagramIns: any) {
+		let data = node.data;
 		if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
 			let contributorIcon = {
-				id: nodeModel.id + '_contributorIcon',
+				id: node.id + '_contributorIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { isContributorExist: data.isContributorExist, isParentOkr: data.isParentOkr },
+				data: {
+					diagramParentId: node.id,
+					isContributorExist: data.isContributorExist,
+					isVirtualLink: data.isVirtualLink,
+					isParentOkr: data.isParentOkr,
+				},
 				style: {
 					strokeColor: 'none',
 					fill: 'none',
@@ -199,12 +241,21 @@ export class DiagramOkrHelper {
 			};
 			diagramIns.add(contributorIcon);
 		}
-		if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+	}
+	CreateSourceIcon(node: any, diagramIns: any) {
+		let data = node.data;
+		if ((data.isSourceExist && (data.isParentOkr || data.isMyOkr)) || data.actionLevel > 0) {
 			let sourceIcon = {
-				id: nodeModel.id + '_sourceIcon',
+				id: node.id + '_sourceIcon',
 				height: this.iconInfo.width,
 				width: this.iconInfo.height,
-				data: { isSourceExist: true, isParentOkr: data.isParentOkr },
+				data: {
+					isSourceExist: true,
+					isParentOkr: data.isParentOkr,
+					isobjectiveType: data.objectiveType,
+					isactionLevel: data.actionLevel,
+					diagramParentId: node.id,
+				},
 				style: {
 					strokeColor: 'none',
 					fill: 'none',
@@ -215,6 +266,57 @@ export class DiagramOkrHelper {
 				excludeFromLayout: true,
 			};
 			diagramIns.add(sourceIcon);
+		}
+	}
+	CreateVirtualContributorIcon(node: any, diagramIns: any) {
+		let data = node.data;
+		if (data.isVirtualLink && data.isMyOkr) {
+			let vContributorIcon = {
+				id: node.id + '_contributorIcon_virtual',
+				height: this.iconInfo.width,
+				width: this.iconInfo.height,
+				data: {
+					diagramParentId: node.id,
+					isContributorExist: data.isContributorExist,
+					isVirtualLink: data.isVirtualLink,
+					isMyOkr: data.isMyOkr,
+				},
+				style: {
+					strokeColor: 'none',
+					fill: 'none',
+				},
+				shape: {
+					type: 'HTML',
+				},
+				excludeFromLayout: true,
+			};
+			diagramIns.add(vContributorIcon);
+		}
+	}
+	CreateVirtuaSourceIcon(node: any, diagramIns: any) {
+		let data = node.data;
+		if (data.isParentVirtualIcon && data.isMyOkr) {
+			let vSourceIcon = {
+				id: node.id + '_sourceIcon_virtual',
+				height: this.iconInfo.width,
+				width: this.iconInfo.height,
+				data: {
+					diagramParentId: node.id,
+					isSourceExist: data.isSourceExist,
+					isParentVirtualIcon: data.isParentVirtualIcon,
+					isParentVirtualLink: data.isParentVirtualLink,
+					isMyOkr: data.isMyOkr,
+				},
+				style: {
+					strokeColor: 'none',
+					fill: 'none',
+				},
+				shape: {
+					type: 'HTML',
+				},
+				excludeFromLayout: true,
+			};
+			diagramIns.add(vSourceIcon);
 		}
 	}
 	AddChildren(parentNode: any, child: any, diagramIns: any) {
@@ -243,7 +345,7 @@ export class DiagramOkrHelper {
 						type: 'HTML',
 					},
 					style: {
-						fill: 'pink',
+						fill: 'none',
 					},
 					//margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
 					excludeFromLayout: true,
@@ -263,24 +365,59 @@ export class DiagramOkrHelper {
 				okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
 				this.UpdateKrResultNodeOffsets(node, this.diagramIns);
 			}
-			let contributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon');
-			if (contributorIcon) {
-				contributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
-				if (
-					DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
-					DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
-				) {
-					contributorIcon.offsetX += 1;
-				}
-				contributorIcon.offsetY =
-					node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			this.UpdateContributorIconOffsets(node, margin);
+			this.UpdateVirtualContributorIconOffsets(node, margin);
+			this.UpdateSourceIconOffsets(node, margin);
+			this.UpdateVirtualSourceIconOffsets(node, margin);
+		}
+	}
+	UpdateContributorIconOffsets(node: any, margin: any) {
+		let contributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon');
+		if (contributorIcon) {
+			contributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
+			if (
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+			) {
+				contributorIcon.offsetX += 1;
 			}
-			let sourceIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_sourceIcon');
-			if (sourceIcon) {
-				sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
-				sourceIcon.offsetY =
-					node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			contributorIcon.offsetY =
+				node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+		}
+	}
+	UpdateVirtualContributorIconOffsets(node: any, margin: any) {
+		let vContributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon_virtual');
+		if (vContributorIcon) {
+			vContributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
+			if (
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+			) {
+				vContributorIcon.offsetX += 1;
 			}
+			vContributorIcon.offsetY =
+				node.offsetY - node.height / 2 + vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			if (vContributorIcon.data && vContributorIcon.data.isContributorExist)
+				vContributorIcon.offsetY += vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+		}
+	}
+	UpdateSourceIconOffsets(node: any, margin: any) {
+		let sourceIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_sourceIcon');
+		if (sourceIcon) {
+			sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
+			sourceIcon.offsetY =
+				node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+		}
+	}
+	UpdateVirtualSourceIconOffsets(node: any, margin: any) {
+		let vSourceIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_sourceIcon_virtual');
+		if (vSourceIcon) {
+			vSourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
+			vSourceIcon.offsetY =
+				node.offsetY - node.height / 2 + vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+
+			if (vSourceIcon.data && vSourceIcon.data.isSourceExist)
+				vSourceIcon.offsetY += vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 		}
 	}
 	UpdateKrResultNodeOffsets(node: any, diagramIns: any) {

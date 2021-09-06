@@ -78,6 +78,8 @@
 	"reportingToLabel": "Reporting To",
 	"reportingToRequired": "Please select reporting",
 	"assignYourselfInvalid": "You cannot assign it to yourself",
+	"reportingToInvalid": "Selected user is reporting to {{username}}",
+	"reportingToInvalidList": "One or more selected user(s) is already reporting to",
 	"designationLabel": "Job Title",
 	"designationRequired": "Please enter the designation",
 	"phoneNumberLabel": "Phone Number",
@@ -173,7 +175,7 @@
 	"assignUser": "Assign User",
 	"editRoleLabel": "Edit Role",
 	"activateUserAlert": "Are you sure you want to activate the user?",
-	"inactivateUserAlert": "Are you sure you want to de-activate the user?",
+	"inactivateUserAlert": "Are you sure you want to de-active the Role?",
 	"roleUpdatedSuccess": "Role updated successfully!",
 	"roleCreatedSuccess": "Role created successfully!",
 	"roleAssignedSuccess": "Role assigned successfully!",
@@ -287,6 +289,8 @@
 
 	"forbiddenPrimaryMsg": "We have a problem!",
 	"forbiddenSecondaryMsg": "Oops! It seems the page/request you are looking for has either been deleted or cancelled, or is temporarily unavailable",
+	"InternalServerErrorMsg": "Sorry, It's not you. It's us!",
+	"ReloadBtn": "Reload Page",
 
 	"globalSearchNoRecord": "Try using different search terms?",
 	"NoRecord": "No record found!",
@@ -359,6 +363,7 @@
 	"okrstoFocus": "OKRs to Focus",
 	"okrstoFocusTooltip": "A 360-degree hawk eye view of your personal and contributor's OKRs spread across the level of business criticality",
 	"teamPerformance": "Team Performance",
+	"contributorPerformance": "Contributor Performance",
 	"teamPerformanceTooltip": "A distribution of your contributor's progression score with respect to the organizational minimum OKR cut off & the current running OKR average",
 	"organizationalThreshold": "Minimum organizational threshold",
 	"organizationalScore": "Average organizational score",
@@ -564,6 +569,7 @@
 	"InsightsChartDragText": "Please drag the cursor and select the area to zoom in on a specific section of the chart",
 	"InsightsHighest": "Highest",
 	"InsightsLowest": "Lowest",
+	"keyResultTab": "Key Results",
 
 	"CustomDomainSignInForgetPassword": "Forget password?",
 
@@ -590,6 +596,8 @@
 	"startDateDueDateError": "Start date should not be greater than due date",
 	"startDateEndDateError": "Start date should not be greater than due date",
 	"saveAsDraft": "Save as Draft",
+	"actionRequired": "Action Required",
+	"deleteDraft": "Delete Draft",
 	"discard": "Discard",
 	"current": "Current",
 	"target": "Target",
@@ -694,6 +702,7 @@
 	"exitingObjective": "Would you like to move this Key Result in an existing Objective",
 	"leaveItAsIs": "If you are not sure leave it as is.",
 	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	,
-	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator."
-		
+	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator.",
+	"okrCreation": "OKR Creation",
+	"coach": "Coach"
 }

@@ -72,4 +72,7 @@ export const labels = {
 export const version2Flag = true;
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
 export const DefaultOrigin = 'https://dev.unlockokr.com';
-export const AZURE_LOGOUTURI = 'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' + window.location.origin + '/logout';
+export const AZURE_LOGOUTURI =
+	'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' +
+	window.location.origin +
+	'/logout';

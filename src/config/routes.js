@@ -31,13 +31,16 @@ import {
 	SECRET_LOGIN,
 	USERS,
 	ROLES,
+	INSIGHT,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
+import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
+import { InternalServerError } from '../components/InternalServerError';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
@@ -300,6 +303,7 @@ export default function AppRoutes(props) {
 	const PrivacyPolicyComponent = () => <PrivacyPolicy {...props} />;
 	const TermsOfUseComponent = () => <TermsOfUse {...props} />;
 	const LogoutComponent = () => <Logout {...props} />;
+	const InternalServerErrorComponent = () => <InternalServerError {...props} />;
 
 	return (
 		<Switch>
@@ -312,6 +316,7 @@ export default function AppRoutes(props) {
 			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 			<Route path={'/logout'} exact component={LogoutComponent} />
+			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
@@ -325,6 +330,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
+				<PrivateRoute path={INSIGHT} exact component={Reports} />
 			</RenderRoute>
 		</Switch>
 	);

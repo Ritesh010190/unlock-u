@@ -416,6 +416,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Box>
 								)}
 								{okr.okrViewKeyResults &&
+									// ((!okr.isMyOkr && !okr.isVirtualLink) || (okr.isMyOkr && okr.isVirtualLink)) &&
 									okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 										<OkrPopperMenu
 											{...props}
@@ -456,7 +457,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										<Box className='action-message-wrap'>
 											<Box className='action-message'>
 												<InfoIcon />
-												<Typography variant='body2'>Action Required</Typography>
+												<Typography variant='body2'>{t('actionRequired')}</Typography>
 											</Box>
 										</Box>
 									)}
@@ -488,7 +489,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
-											<Typography variant='body2'>Action Required</Typography>
+											<Typography variant='body2'>{t('actionRequired')}</Typography>
 										</Box>
 									</Box>
 								)}
@@ -497,6 +498,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
 									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 								okr.okrViewKeyResults &&
+								okr.isMyOkr &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />

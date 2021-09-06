@@ -370,6 +370,7 @@ export default function MyUserHead(props) {
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					checkedUser={checkedUser}
+					userDetail={userDetail}
 					open={drawer.changeReportingTo}
 					{...props}
 				/>

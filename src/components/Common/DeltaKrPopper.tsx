@@ -1,11 +1,23 @@
-import { Avatar, Box, ClickAwayListener, Grow, List, ListItem, Paper, Popper, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	Grow,
+	List,
+	ListItem,
+	Paper,
+	Popper,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import * as React from 'react';
 import { Fragment, useState } from 'react';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { RecentRedIcon } from '../../config/svg/CommonSvg';
+import { getUserName, getRandomColor, getRandomBackgroundColor } from '../../config/utils';
 
 const DeltaKrPopper: React.FC<any> = (props: any) => {
-	const { kr } = props;
+	const { kr, recentContribution } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
@@ -16,18 +28,26 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 	};
 
 	const handleToggleFilter = (event: any) => {
-		setAnchorEl(event.currentTarget);
-		setOpenFilter((prev) => !prev);
+		if (recentContribution?.contributorsRecentProgress.length !== 0) {
+			setAnchorEl(event.currentTarget);
+			setOpenFilter((prev) => !prev);
+		}
 	};
 
 	return (
 		<Fragment>
 			<Box className='delta-settings' onClick={handleToggleFilter}>
-				<ProgressUpArrow />
-				<Typography variant='body2'>{13}%</Typography>
+				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
+				<Typography variant='body2'>
+					{recentContribution.recentContribution >= 0 ? (
+						<span> {recentContribution.recentContribution}% </span>
+					) : (
+						<span className='red-text'> {recentContribution.recentContribution}% </span>
+					)}
+				</Typography>
 			</Box>
 			<Popper
-				className='okr-filter alignmentmap-filter-list deltaKr'
+				className='okr-filter alignmentmap-filter-list deltaKr recent-contribution'
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
@@ -40,18 +60,50 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 							<Paper>
 								<Typography className='recentContrib'>Recent Contributions by your Colleagues</Typography>
 								<List>
-									{[0, 1, 2, 3].map((item: any, index: number) => (
+									{recentContribution?.contributorsRecentProgress.map((item: any, index: number) => (
 										<ListItem key={index}>
 											<Box display='flex' alignItems='center' className='usersList'>
 												<Box className='userDetails'>
-													<Avatar className='userImage' />
+													{item.imagePath ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${item.firstName} ${item.lastName}`}
+															src={item.imagePath}
+														/>
+													) : (
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+																color: getRandomColor(item.colorCode),
+															}}
+														>
+															{getUserName({
+																firstName: item.firstName,
+																lastName: item.lastName,
+																fullName: '',
+															})}
+														</Avatar>
+													)}
 													<Box className='employeeDetail'>
-														<Typography className='detail name'>Aashish Juyal</Typography>
-														<Typography className='detail designaton'>Senior VP (Delivery)</Typography>
+														<Typography className='detail name'>
+															<Tooltip title={`${item.firstName} ${item.lastName}`} arrow>
+																<span>{`${item.firstName} ${item.lastName}`}</span>
+															</Tooltip>
+														</Typography>
+														<Typography className='detail designaton'>
+															<Tooltip title={`${item.designation}`} arrow>
+																<span>{`${item.designation}`}</span>
+															</Tooltip>
+														</Typography>
 													</Box>
 												</Box>
 												<Box className='scoreCount'>
-													<ProgressUpArrow /> {99}%
+													{item.contributorsContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
+													{item.contributorsContribution >= 0 ? (
+														<span> {item.contributorsContribution}% </span>
+													) : (
+														<span className='red-text'> {item.contributorsContribution}% </span>
+													)}
 												</Box>
 											</Box>
 										</ListItem>
