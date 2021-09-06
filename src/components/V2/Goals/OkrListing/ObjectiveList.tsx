@@ -315,7 +315,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 	const checkCanAddKr = (objective: any) => {
 		if (objective.teamId > 0) {
-			if (objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId) {
+			if (
+				objective.importedId === 0 &&
+				(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
+			) {
 				return hasPendingKr(objective);
 			}
 		} else if (
@@ -378,11 +381,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+									{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										getActionRequiredOkr()
+									) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
 										getActionRequiredOkr()
 									) : (
-										// ) : !showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
-										// 	getActionRequiredOkr()
 										<></>
 									)}
 									{!showArchiveList &&
@@ -436,16 +439,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									okr={okr}
 									type={'okr'}
 									t={t}
+									showArchiveList={showArchiveList}
 									updateProgress={updateProgress}
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={okrMasterData}
 								/>
-								{!showArchiveList && (
-									<Box onClick={handleUserClickOnCard}>
-										{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-											(okr.myGoalsDetails &&
-												okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
+								<Box onClick={handleUserClickOnCard}>
+									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+										(okr.myGoalsDetails &&
+											okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) &&
+										!isLocked && (
 											<OkrPopperMenu
 												okr={okr}
 												type={1}
@@ -456,8 +460,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 											/>
 										)}
-									</Box>
-								)}
+								</Box>
 							</ListItem>
 						</List>
 					</Box>
@@ -534,7 +537,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													) : (
 														''
 													)}
-													{!showArchiveList && !isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+													{!isLocked && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<Box className='action-message-wrap'>
 															<Box className='action-message'>
 																<InfoIcon />
@@ -567,9 +570,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 &&
-																okr.myGoalsDetails &&
-																kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+															(okr.goalTypeId !== 1 && checkCanAddKr(okr))) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -677,8 +678,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													currentUser={currentUser}
 													okrMasterData={okrMasterData}
 													teamsOkr={props.teamsOkr}
+													showArchiveList={showArchiveList}
 												/>
-												{!showArchiveList &&
+												{!isLocked &&
 													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 														<OkrPopperMenu
 															okr={okr}
@@ -770,30 +772,32 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
 											className='button-gray-text draft-delete-btn'
 											icon={<DeleteIcon />}
+											text={t('deleteDraft')}
+										/>
+									</Fragment>
+								) : showArchiveList &&
+								  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
+								  okr?.isLastStatusDraft &&
+								  !isLocked ? (
+									<Fragment>
+										<OKRButton
+											className='button-blue-text draft-btn'
+											icon={<SaveAsDraft />}
+											text={t('saveAsDraft')}
+											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+										/>
+										<OKRButton
+											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
+											className='button-gray-text draft-delete-btn'
+											icon={<DeleteIcon />}
 											text={'Delete Draft'}
 										/>
 									</Fragment>
 								) : (
-									// ) : showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
-									// 	<Fragment>
-									// 		<OKRButton
-									// 			className='button-blue-text draft-btn'
-									// 			icon={<SaveAsDraft />}
-									// 			text={t('saveAsDraft')}
-									// 			handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
-									// 		/>
-									// 		<OKRButton
-									// 			handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
-									// 			className='button-gray-text draft-delete-btn'
-									// 			icon={<DeleteIcon />}
-									// 			text={'Delete Draft'}
-									// 		/>
-									// 	</Fragment>
 									<></>
 								)}
 							</Box>
-							{!showArchiveList &&
-								!isLocked &&
+							{!isLocked &&
 								(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									isAddClicked ||
 									(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)) && (

@@ -229,7 +229,9 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									)}
 									<Box className='tabpanel-okr-counts'>
 										<Box className='okr-counts-text'>
-											<Typography variant='body2'> {`${directData?.objectivesCount} ${t('objectives')}`}</Typography>
+											<Typography variant='body2'>
+												{`${directData?.objectivesCount || directData?.objectiveCount} ${t('objectives')}`}
+											</Typography>
 											<Typography variant='body2'>{`${directData?.keyResultCount} ${t('keyResults')}`}</Typography>
 										</Box>
 									</Box>

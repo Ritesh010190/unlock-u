@@ -1,6 +1,6 @@
 import * as React from 'react';
 import {
-	LayoutAnimation,
+	// LayoutAnimation,
 	DataBinding,
 	DiagramComponent,
 	SnapConstraints,
@@ -15,12 +15,12 @@ import {
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, VirtualLinkContributorIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
-import { getLocalStorageItem } from '../../../services/StorageService';
+// import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
@@ -28,7 +28,7 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import okrJsonData from '../DiagramHelper/okr_data';
+// import okrJsonData from '../DiagramHelper/okr_data';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
@@ -363,6 +363,20 @@ export default class RelaxedMap extends SampleBase {
 					/>
 				);
 			}
+			if (node.id.indexOf('_sourceIcon_virtual') >= 0 && node.data.isParentVirtualIcon && node.data.isMyOkr) {
+				return (
+					<IconButton className='connect-icon connect-icon-first virtual-link-button'>
+						<VirtualLinkContributorIcon />
+					</IconButton>
+				);
+			}
+			if (node.id.indexOf('_contributorIcon_virtual') >= 0 && node.data.isMyOkr && node.data.isVirtualLink) {
+				return (
+					<IconButton className='connect-icon connect-icon-first virtual-link-button'>
+						<VirtualLinkContributorIcon />
+					</IconButton>
+				);
+			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
@@ -671,7 +685,12 @@ function nodeDefaults(obj, diagram) {
 			}
 		}
 		obj.height = diagramOkrHelper.GetOkrHeight(obj);
-		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
+		obj.ports = [
+			diagramOkrHelper.getLeftPort(obj),
+			diagramOkrHelper.getRightPort(obj),
+			diagramOkrHelper.getVLeftPort(obj),
+			diagramOkrHelper.getVRightPort(obj),
+		];
 	}
 	return obj;
 }
@@ -728,30 +747,3 @@ function ToggleButton() {
 		});
 	}
 }
-/* function onAfterDiagramCreated() {
-	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout.type = null;
-		diagramSelectionHelper.DoReverseConnection(diagramInstance);
-		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		layoutDiagram();
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		for (let i = 0; i < nodes.length; i++) {
-			let n = nodes[i];
-			n.style.strokeColor = '#9CD3FF';
-			n.style.fill = 'white';
-		}
-		diagramInstance.reset();
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramInstance.dataBind();
-		console.log('Dynamic creation done');
-	}
-}
-function layoutDiagram() {
-	if (diagramInstance) {
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
-	}
-} 
-}
-*/

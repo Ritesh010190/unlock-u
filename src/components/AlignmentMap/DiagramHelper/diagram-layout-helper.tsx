@@ -159,7 +159,7 @@ export class DiagramLayoutHelper {
 	GetMaxHeightOFOKR(diagramInstance: any, myokr: any, vSpace: any) {
 		var childs = this.GetChildNodes(diagramInstance, myokr);
 		var parents = this.GetParentNodes(diagramInstance, myokr);
-		childs.concat(parents);
+		childs = childs.concat(parents);
 		childs.push(myokr);
 		let nodes = childs.sort(function (n1: any, n2: any) {
 			return n2.offsetY + n2.height - (n1.offsetY + n1.height);

@@ -2,6 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { AlignmentMap } from '../../components/AlignmentMap/index';
 import { withRouter } from 'react-router-dom';
+import { fetchNotification } from '../../action/notification';
 import {
 	getAlignmentList,
 	resetAlignment,
@@ -165,6 +166,7 @@ const mapDispatchToProps = (dispatch) =>
 			setAlignmentMapAction,
 			updateProgress,
 			addDirectReportSortBy,
+			fetchNotification,
 		},
 		dispatch
 	);
