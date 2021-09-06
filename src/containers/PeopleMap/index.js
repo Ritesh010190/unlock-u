@@ -10,6 +10,7 @@ import {
 	fetchDirectsReportsMap,
 	addAlignmentFilter,
 	addOrganisationFilter,
+	setAlignmentMapAction,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -148,6 +149,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchObjectiveList,
 			becomeContributor,
 			fetchNotification,
+			setAlignmentMapAction,
 		},
 		dispatch
 	);
