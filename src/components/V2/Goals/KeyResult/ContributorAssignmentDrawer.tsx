@@ -13,15 +13,9 @@ interface GoalAttributeModalProps {
 }
 
 export const ContributorAssignmentDrawer: React.FC<any> = (props) => {
-	const {
-		open,
-		t,
-		
-	} = props;
-	
-	const handleDrawerClose = (event: any, action: string) => {
+	const { open, t } = props;
 
-	}
+	const handleDrawerClose = (event: any, action: string) => {};
 
 	return (
 		<Fragment>
@@ -63,7 +57,6 @@ export const ContributorAssignmentDrawer: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={true}
 				isSaveButtonDisabled={false}
-
 			/>
 		</Fragment>
 	);

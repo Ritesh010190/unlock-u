@@ -256,9 +256,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleNext = async (screenNumber:number) => {
+	const handleNext = async (screenNumber: number) => {
 		handleInputThrottled('');
-		setCurrentScreen(screenNumber)
+		setCurrentScreen(screenNumber);
 	};
 
 	const parentOpen = () => {
@@ -399,55 +399,48 @@ export const TeamsKr: React.FC<any> = (props) => {
 		});
 		setTreeNodesData(treeData);
 	};
-	
-	const handleDrawerClose = (event: any, action: string) => {
 
-	}
+	const handleDrawerClose = (event: any, action: string) => {};
 
 	return (
 		<Fragment>
 			{open ? (
 				<Box
-				className={
-					keyAttribute && !keyAttribute.goalKeyId
-						? 'createdPopover'
-						: 'contributor-details-popover teams-section-kr'
-				}
-			>
-				<OKRDrawer
-					open={open}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={'Objective Attributes'}
-					children={
-						currentScreen === 2 ? (
-							<Box className='contributors contibutor-score teams-data'>
-								<Box className='tree-view-popover contributor-details-popover'>
-									<TeamContributorDetail
-										t={t}
-										selectedContributorDetails={selectedContributorDetails}
-										keyAttribute={keyAttribute}
-										okrMasterData={okrMasterData}
-										onHandleCancelClick={handleCancel}
-										handleBack={handleBack}
-										onSaveContributorDetailClick={onSaveContributorDetailClick}
-									></TeamContributorDetail>
+					className={
+						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
+					}
+				>
+					<OKRDrawer
+						open={open}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={'Objective Attributes'}
+						children={
+							currentScreen === 2 ? (
+								<Box className='contributors contibutor-score teams-data'>
+									<Box className='tree-view-popover contributor-details-popover'>
+										<TeamContributorDetail
+											t={t}
+											selectedContributorDetails={selectedContributorDetails}
+											keyAttribute={keyAttribute}
+											okrMasterData={okrMasterData}
+											onHandleCancelClick={handleCancel}
+											handleBack={handleBack}
+											onSaveContributorDetailClick={onSaveContributorDetailClick}
+										></TeamContributorDetail>
+									</Box>
+									{modalProps && modalProps.open && (
+										<AlertDialog
+											module='organization'
+											message={modalProps.message}
+											handleCloseModal={handleCloseModal}
+											modalOpen={modalProps.open}
+										/>
+									)}
 								</Box>
-								{modalProps && modalProps.open && (
-									<AlertDialog
-										module='organization'
-										message={modalProps.message}
-										handleCloseModal={handleCloseModal}
-										modalOpen={modalProps.open}
-									/>
-								)}
-							</Box>
-								) :
-						currentScreen === 1 ? (
-							<Box className='contributors contibutor-score teams-data'>
-								List here
-							</Box>
-						) : (
-							<Box className='contributors contibutor-score teams-data'>
+							) : currentScreen === 1 ? (
+								<Box className='contributors contibutor-score teams-data'>List here</Box>
+							) : (
+								<Box className='contributors contibutor-score teams-data'>
 									<Box className='teams-section-kr tree-view-popover contributor-details-popover'>
 										<div className='search-btn'>
 											<div className='search-icon'>
@@ -576,29 +569,26 @@ export const TeamsKr: React.FC<any> = (props) => {
 										)}
 									</Box>
 								</Box>
-							
-						)
-					}
-					moreButton={false}
-					handleDrawerClose={handleCancel}
-					handleSaveClick={(event: any) => {
-						if (currentScreen === 2) {
-							handleDrawerClose(event, 'save')
-						} else if(currentScreen === 1) {
-							handleNext(2)
-						} else {
-							handleNext(1)
+							)
 						}
-					}}
-					handleCancelClick={handleCancel}
-					hideDefaultButton={false}
-					isSaveButtonDisabled={false}
-					saveButtonText={'Next'}
-					drawerClassName={'contributor-drawer okr-right-panel'}
-	
-				/>
-			</Box>
-		
+						moreButton={false}
+						handleDrawerClose={handleCancel}
+						handleSaveClick={(event: any) => {
+							if (currentScreen === 2) {
+								handleDrawerClose(event, 'save');
+							} else if (currentScreen === 1) {
+								handleNext(2);
+							} else {
+								handleNext(1);
+							}
+						}}
+						handleCancelClick={handleCancel}
+						hideDefaultButton={false}
+						isSaveButtonDisabled={false}
+						saveButtonText={'Next'}
+						drawerClassName={'contributor-drawer okr-right-panel'}
+					/>
+				</Box>
 			) : (
 				<span></span>
 			)}

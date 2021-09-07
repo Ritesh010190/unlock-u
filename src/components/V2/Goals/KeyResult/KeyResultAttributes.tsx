@@ -1450,9 +1450,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<></>
 										)}
 									</Box>
-                                   <ContributorAssignmentDrawer
-								   {...props}
-								   selectedValues={selectedValues}
+									<ContributorAssignmentDrawer
+										{...props}
+										selectedValues={selectedValues}
 										setSelectedValues={setSelectedValues}
 										treeNodesData={treeNodesData}
 										searchNode={searchNode}
@@ -1475,7 +1475,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										disabledNodes={disabledNodes}
 										deleteContributor={deleteContributorFromKR}
 										contributorDetails={contributorDetails}
-								   />
+									/>
 									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}
