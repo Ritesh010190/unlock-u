@@ -2107,7 +2107,7 @@
 	}
 }
 .tree-view-popover {
-	width: 635px;
+	width: 100%;
 	.search-btn {
 		input {
 			width: 100%;
@@ -2141,7 +2141,7 @@
 	}
 }
 .teams-section-kr.contributor-details-popover {
-	max-height: 570px;
+	width:100%;
 }
 .teams-section-kr {
 	.teams-listing {
@@ -3213,5 +3213,11 @@ span.text-name {
 		overflow: hidden;
 		white-space: nowrap;
 		text-overflow: ellipsis;
+	}
+}
+
+.contributor-drawer.okr-right-panel {
+	.MuiDrawer-paper{
+		width: 700px;
 	}
 }

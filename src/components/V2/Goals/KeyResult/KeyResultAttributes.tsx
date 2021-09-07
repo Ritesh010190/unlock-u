@@ -46,6 +46,7 @@ import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import { ContributorAssignmentDrawer } from './ContributorAssignmentDrawer';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -1449,7 +1450,32 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<></>
 										)}
 									</Box>
-
+                                   <ContributorAssignmentDrawer
+								   {...props}
+								   selectedValues={selectedValues}
+										setSelectedValues={setSelectedValues}
+										treeNodesData={treeNodesData}
+										searchNode={searchNode}
+										setTreeNodesData={setTreeNodesData}
+										open={showTeamsOkr}
+										setOpen={setShowTeamsOkr}
+										teamsLoading={teamsLoading}
+										setDataUpdated={setDataUpdated}
+										setIsSaveDisabled={setIsSaveDisabled}
+										totalCount={totalCount}
+										t={t}
+										selectedContributorDetails={selectedContributorDetails}
+										keyAttribute={keyAttribute}
+										okrMasterData={okrMasterData}
+										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
+										getCurrencyIcon={getCurrencyIcon}
+										selectedMetricDetail={selectedMetricDetail}
+										keyData={keyData}
+										completeOrgData={completeOrgData}
+										disabledNodes={disabledNodes}
+										deleteContributor={deleteContributorFromKR}
+										contributorDetails={contributorDetails}
+								   />
 									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}

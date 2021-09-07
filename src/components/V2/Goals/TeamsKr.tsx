@@ -28,6 +28,7 @@ import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
+import { OKRDrawer } from '../../Common/OKRDrawer';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -60,6 +61,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
 	const [isParentOpen, setIsParentOpen] = useState<boolean>(true);
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
+	const [currentScreen, setCurrentScreen] = useState<number>(0);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -67,7 +69,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	const handleClose = () => {
 		setOpen(false);
-		setNextClicked(false);
+		setCurrentScreen(0);
 		setIsParentChecked(false);
 	};
 
@@ -104,7 +106,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 			onSaveTeamContributorsDetailClick(modalProps.data.event, modalProps.data.krContributorDetail, selectedTeamsData);
-			setNextClicked(false);
+			setCurrentScreen(0);
 		} else {
 			setModalProps({
 				...modalProps,
@@ -153,17 +155,17 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData);
-			setNextClicked(false);
+			setCurrentScreen(0);
 		}
 	};
 
 	const handleCancel = () => {
-		setNextClicked(false);
+		setCurrentScreen(0);
 		handleClose();
 	};
 
 	const handleBack = () => {
-		setNextClicked(false);
+		setCurrentScreen(0);
 	};
 
 	const handleInputThrottled = (value: any) => {
@@ -254,9 +256,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleNext = async () => {
+	const handleNext = async (screenNumber:number) => {
 		handleInputThrottled('');
-		setNextClicked(true);
+		setCurrentScreen(screenNumber)
 	};
 
 	const parentOpen = () => {
@@ -397,189 +399,206 @@ export const TeamsKr: React.FC<any> = (props) => {
 		});
 		setTreeNodesData(treeData);
 	};
+	
+	const handleDrawerClose = (event: any, action: string) => {
+
+	}
 
 	return (
 		<Fragment>
 			{open ? (
-				nextClicked === false ? (
-					<Box
-						className={
-							keyAttribute && !keyAttribute.goalKeyId
-								? 'createdPopover'
-								: 'contributor-details-popover teams-section-kr'
-						}
-					>
-						<ClickAwayListener onClickAway={handleClose}>
+				<Box
+				className={
+					keyAttribute && !keyAttribute.goalKeyId
+						? 'createdPopover'
+						: 'contributor-details-popover teams-section-kr'
+				}
+			>
+				<OKRDrawer
+					open={open}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={'Objective Attributes'}
+					children={
+						currentScreen === 2 ? (
 							<Box className='contributors contibutor-score teams-data'>
-								<Box className='teams-section-kr tree-view-popover contributor-details-popover'>
-									<div className='search-btn'>
-										<div className='search-icon'>
-											<SearchIcon />
-										</div>
-										<InputBase
-											placeholder={t('searchTeamMember')}
-											className='search-area'
-											autoFocus={true}
-											onChange={(e: any) => handleInputThrottled(e.target.value)}
-										/>
-									</div>
-									{treeNodesData != null && treeNodesData.length > 0 ? (
-										<Box>
-											<div
-												className='k-widget k-treeview contributor-details-list teams-list matListTeams'
-												id='custom-scroll'
-											>
-												{treeNodesData.map((item: any) => (
-													<Box>
-														<ListItem id={`custom-scroll-id-${item.id}`}>
-															<ListItemIcon>
-																{isParentOpen ? (
-																	<span
-																		className='triggerIcon'
-																		onClick={() => {
-																			parentOpen();
-																		}}
-																	>
-																		<ExpandArrowIcon />
-																	</span>
-																) : (
-																	<span
-																		className='expand_icon triggerIcon'
-																		onClick={() => {
-																			parentOpen();
-																		}}
-																	>
-																		<ExpandArrowIcon />
-																	</span>
-																)}
-																<Checkbox
-																	edge='end'
-																	size='medium'
-																	onChange={(e) => {
-																		parentSelected(item, e);
-																	}}
-																	checked={isParentChecked}
-																/>
-															</ListItemIcon>
-															<ListItemText
-																onClick={() => {
-																	parentOpen();
-																}}
-															>
-																<UserInfo userInfo={item} chartProps={props} />
-															</ListItemText>
-														</ListItem>
-														{isParentCheckboxClicked && (
-															<div className='child'>
-																{' '}
-																<PageFormSection
-																	keyAttribute={keyAttribute}
-																	selectedMetricDetail={selectedMetricDetail}
-																	data={item}
-																	valueChanged={valueChanged}
-																	resetForm={resetForm}
-																	getCurrencyIcon={getCurrencyIcon}
-																/>
-															</div>
-														)}
-														{item.children.map((child: any) => (
-															<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
-																<List component='div' id={`custom-scroll-id-${child.id}`} disablePadding>
-																	<ListItem>
-																		<ListItemIcon>
-																			<Checkbox
-																				edge='end'
-																				size='medium'
-																				checked={selectedTeamIds.indexOf(child.id) !== -1}
-																				onChange={(e) => {
-																					childSelected(child, e);
-																				}}
-																			/>
-																		</ListItemIcon>
-																		<ListItemText>
-																			<UserInfo userInfo={child} chartProps={props} />
-																		</ListItemText>
-																	</ListItem>
-																</List>
-																{selectedTeamIds.indexOf(child.id) !== -1 && !isParentCheckboxClicked && (
-																	<div className='child'>
-																		{' '}
-																		<PageFormSection
-																			keyAttribute={keyAttribute}
-																			selectedMetricDetail={selectedMetricDetail}
-																			data={child}
-																			valueChanged={valueChanged}
-																			resetForm={resetForm}
-																			getCurrencyIcon={getCurrencyIcon}
-																		/>
-																	</div>
-																)}
-															</Collapse>
-														))}
-													</Box>
-												))}
-											</div>
-
-											<div className='teams-okr-btns'>
-												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleCancel}>
-													Cancel
-												</Button>
-
-												<Button className='button-blue-filled' color='primary' onClick={handleNext}>
-													Next
-												</Button>
-											</div>
-										</Box>
-									) : teamsLoading ? (
-										<div className='teams-loader'>
-											<span>Loading...</span>
-										</div>
-									) : (
-										<Box className='search-no-record ' display='flex' justifyContent='center'>
-											<Box className='no-record-message' textAlign='center'>
-												<Typography variant='h2' component='h2'>
-													{t('CommonOOPS')}
-												</Typography>
-												<Typography variant='h3' component='h3'>
-													{t('globalSearchNoRecord')}
-												</Typography>
-												<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-											</Box>
-										</Box>
-									)}
+								<Box className='tree-view-popover contributor-details-popover'>
+									<TeamContributorDetail
+										t={t}
+										selectedContributorDetails={selectedContributorDetails}
+										keyAttribute={keyAttribute}
+										okrMasterData={okrMasterData}
+										onHandleCancelClick={handleCancel}
+										handleBack={handleBack}
+										onSaveContributorDetailClick={onSaveContributorDetailClick}
+									></TeamContributorDetail>
 								</Box>
+								{modalProps && modalProps.open && (
+									<AlertDialog
+										module='organization'
+										message={modalProps.message}
+										handleCloseModal={handleCloseModal}
+										modalOpen={modalProps.open}
+									/>
+								)}
 							</Box>
-						</ClickAwayListener>
-					</Box>
-				) : (
-					<Box>
-						<Box className='contributor-details-popover'>
-							<ClickAwayListener onClickAway={handleClose}>
-								<Box className='contributors contibutor-score teams-data'>
-									<Box className='tree-view-popover contributor-details-popover'>
-										<TeamContributorDetail
-											t={t}
-											selectedContributorDetails={selectedContributorDetails}
-											keyAttribute={keyAttribute}
-											okrMasterData={okrMasterData}
-											onHandleCancelClick={handleCancel}
-											handleBack={handleBack}
-											onSaveContributorDetailClick={onSaveContributorDetailClick}
-										></TeamContributorDetail>
+								) :
+						currentScreen === 1 ? (
+							<Box className='contributors contibutor-score teams-data'>
+								List here
+							</Box>
+						) : (
+							<Box className='contributors contibutor-score teams-data'>
+									<Box className='teams-section-kr tree-view-popover contributor-details-popover'>
+										<div className='search-btn'>
+											<div className='search-icon'>
+												<SearchIcon />
+											</div>
+											<InputBase
+												placeholder={t('searchTeamMember')}
+												className='search-area'
+												autoFocus={true}
+												onChange={(e: any) => handleInputThrottled(e.target.value)}
+											/>
+										</div>
+										{treeNodesData != null && treeNodesData.length > 0 ? (
+											<Box>
+												<div
+													className='k-widget k-treeview contributor-details-list teams-list matListTeams'
+													id='custom-scroll'
+												>
+													{treeNodesData.map((item: any) => (
+														<Box>
+															<ListItem id={`custom-scroll-id-${item.id}`}>
+																<ListItemIcon>
+																	{isParentOpen ? (
+																		<span
+																			className='triggerIcon'
+																			onClick={() => {
+																				parentOpen();
+																			}}
+																		>
+																			<ExpandArrowIcon />
+																		</span>
+																	) : (
+																		<span
+																			className='expand_icon triggerIcon'
+																			onClick={() => {
+																				parentOpen();
+																			}}
+																		>
+																			<ExpandArrowIcon />
+																		</span>
+																	)}
+																	<Checkbox
+																		edge='end'
+																		size='medium'
+																		onChange={(e) => {
+																			parentSelected(item, e);
+																		}}
+																		checked={isParentChecked}
+																	/>
+																</ListItemIcon>
+																<ListItemText
+																	onClick={() => {
+																		parentOpen();
+																	}}
+																>
+																	<UserInfo userInfo={item} chartProps={props} />
+																</ListItemText>
+															</ListItem>
+															{isParentCheckboxClicked && (
+																<div className='child'>
+																	{' '}
+																	<PageFormSection
+																		keyAttribute={keyAttribute}
+																		selectedMetricDetail={selectedMetricDetail}
+																		data={item}
+																		valueChanged={valueChanged}
+																		resetForm={resetForm}
+																		getCurrencyIcon={getCurrencyIcon}
+																	/>
+																</div>
+															)}
+															{item.children.map((child: any) => (
+																<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
+																	<List component='div' id={`custom-scroll-id-${child.id}`} disablePadding>
+																		<ListItem>
+																			<ListItemIcon>
+																				<Checkbox
+																					edge='end'
+																					size='medium'
+																					checked={selectedTeamIds.indexOf(child.id) !== -1}
+																					onChange={(e) => {
+																						childSelected(child, e);
+																					}}
+																				/>
+																			</ListItemIcon>
+																			<ListItemText>
+																				<UserInfo userInfo={child} chartProps={props} />
+																			</ListItemText>
+																		</ListItem>
+																	</List>
+																	{selectedTeamIds.indexOf(child.id) !== -1 && !isParentCheckboxClicked && (
+																		<div className='child'>
+																			{' '}
+																			<PageFormSection
+																				keyAttribute={keyAttribute}
+																				selectedMetricDetail={selectedMetricDetail}
+																				data={child}
+																				valueChanged={valueChanged}
+																				resetForm={resetForm}
+																				getCurrencyIcon={getCurrencyIcon}
+																			/>
+																		</div>
+																	)}
+																</Collapse>
+															))}
+														</Box>
+													))}
+												</div>
+											</Box>
+										) : teamsLoading ? (
+											<div className='teams-loader'>
+												<span>Loading...</span>
+											</div>
+										) : (
+											<Box className='search-no-record ' display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3' component='h3'>
+														{t('globalSearchNoRecord')}
+													</Typography>
+													<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
+											</Box>
+										)}
 									</Box>
-									{modalProps && modalProps.open && (
-										<AlertDialog
-											module='organization'
-											message={modalProps.message}
-											handleCloseModal={handleCloseModal}
-											modalOpen={modalProps.open}
-										/>
-									)}
 								</Box>
-							</ClickAwayListener>
-						</Box>
-					</Box>
-				)
+							
+						)
+					}
+					moreButton={false}
+					handleDrawerClose={handleCancel}
+					handleSaveClick={(event: any) => {
+						if (currentScreen === 2) {
+							handleDrawerClose(event, 'save')
+						} else if(currentScreen === 1) {
+							handleNext(2)
+						} else {
+							handleNext(1)
+						}
+					}}
+					handleCancelClick={handleCancel}
+					hideDefaultButton={false}
+					isSaveButtonDisabled={false}
+					saveButtonText={'Next'}
+					drawerClassName={'contributor-drawer okr-right-panel'}
+	
+				/>
+			</Box>
+		
 			) : (
 				<span></span>
 			)}
