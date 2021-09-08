@@ -34,9 +34,17 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const showDelta = (event: any) => {
+		if (recentContribution?.contributorsRecentProgress.length !== 0) {
+			console.log('sadasda')
+			setAnchorEl(event.currentTarget);
+			setOpenFilter(true);
+		}
+	};
+
 	return (
 		<Fragment>
-			<Box className='delta-settings' onClick={handleToggleFilter}>
+			<Box className='delta-settings' onMouseOver={showDelta}>
 				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
 				<Typography variant='body2'>
 					{recentContribution.recentContribution >= 0 ? (
@@ -53,9 +61,8 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 				id='filtersPopper'
 				placement='bottom-end'
 			>
-				{({ TransitionProps }) => (
-					<Grow {...TransitionProps}>
-						<ClickAwayListener onClickAway={handleClose}>
+				<Box onMouseLeave={handleClose}>
+					<ClickAwayListener onClickAway={handleClose}>
 							{/* 22027 */}
 							<Paper>
 								<Typography className='recentContrib'>Recent Contributions by your Colleagues</Typography>
@@ -110,9 +117,8 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 									))}
 								</List>
 							</Paper>
-						</ClickAwayListener>
-					</Grow>
-				)}
+							</ClickAwayListener>
+				</Box>
 			</Popper>
 		</Fragment>
 	);
