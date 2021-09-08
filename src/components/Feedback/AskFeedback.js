@@ -46,7 +46,7 @@ export default function AskFeedback(props) {
 		feedbackOneOnOneStatus,
 		feedbackRequestId,
 		isTeamsFeedback,
-		getUserById
+		getUserById,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId, okrViewKeyResults } = objective || {
@@ -63,14 +63,15 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (defaultId === false && requestOneOnOne) {
 			let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
-			setDefaultId(defaultVal); 
-			getUserById && getUserById(`empId=${defaultVal}`).then((resp) => {
-				if (resp && resp.status === 200) {
-					const { data } = resp;
-					const { entity } = data;
-					onSelectedUser( [entity]);
-				}
-			});
+			setDefaultId(defaultVal);
+			getUserById &&
+				getUserById(`empId=${defaultVal}`).then((resp) => {
+					if (resp && resp.status === 200) {
+						const { data } = resp;
+						const { entity } = data;
+						onSelectedUser([entity]);
+					}
+				});
 		}
 	}, [objective.createdBy, objective.owner]);
 
@@ -510,21 +511,25 @@ export default function AskFeedback(props) {
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
-											{ !requestOneOnOne && <GlobalSearch
+											{!requestOneOnOne && (
+												<GlobalSearch
 													module={'myGoal'}
 													onSelectedUser={onSelectedUser}
 													fetchCycleUsers={true}
 													{...props}
 													formData={formData}
 												/>
-											}
+											)}
 											<div className='contributors-chip'>
 												<List>
 													{formData &&
 														formData.selectedUser &&
 														formData.selectedUser.length > 0 &&
 														formData.selectedUser.map((item) => (
-															<ListItem key={`assign_contributor_${item.employeeId}`}  className={`${requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''}`}>
+															<ListItem
+																key={`assign_contributor_${item.employeeId}`}
+																className={`${requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''}`}
+															>
 																{item.imagePath ? (
 																	<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
 																) : (
@@ -538,13 +543,13 @@ export default function AskFeedback(props) {
 																	</Avatar>
 																)}
 																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-																{
-																	requestOneOnOne && defaultId === item.employeeId ?
-																	'' :
+																{requestOneOnOne && defaultId === item.employeeId ? (
+																	''
+																) : (
 																	<Button className='cancel-btn' onClick={() => removeUser(item)}>
 																		<CancelIcon />
 																	</Button>
-																}
+																)}
 															</ListItem>
 														))}
 												</List>
