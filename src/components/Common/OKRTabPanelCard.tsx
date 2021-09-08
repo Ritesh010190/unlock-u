@@ -263,55 +263,51 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					{props.tabFilter === 'compact' || props.tabFilter === 'ultracompact' ? (
 						<></>
 					) : (
-						<>
-							{directData?.teamScore && (
-								<Box className='direct-reports-bottom'>
-									<Box className='teams-tags'>
-										<Box className='team-tag recruitment-tag'>
-											<Box
-												className='team-tag-text'
+						<Box className='direct-reports-bottom'>
+							<Box className='teams-tags'>
+								<Box className='team-tag recruitment-tag'>
+									<Box
+										className='team-tag-text'
+										style={{
+											backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+											color: getRandomColor(directData?.colorCode),
+										}}
+									>
+										{directData?.organizationName && directData?.organizationName.length > 10 ? (
+											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
+												<Typography
+													variant='body2'
+													style={{
+														color: getRandomColor(directData?.colorCode),
+													}}
+												>
+													{directData?.organizationName.substring(0, 10)}...
+												</Typography>
+											</Tooltip>
+										) : (
+											<Typography
+												variant='body2'
 												style={{
-													backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
 													color: getRandomColor(directData?.colorCode),
 												}}
 											>
-												{directData?.organizationName && directData?.organizationName.length > 10 ? (
-													<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
-														<Typography
-															variant='body2'
-															style={{
-																color: getRandomColor(directData?.colorCode),
-															}}
-														>
-															{directData?.organizationName.substring(0, 10)}...
-														</Typography>
-													</Tooltip>
-												) : (
-													<Typography
-														variant='body2'
-														style={{
-															color: getRandomColor(directData?.colorCode),
-														}}
-													>
-														{directData?.organizationName}
-													</Typography>
-												)}
-											</Box>
-											<Box
-												className='team-progress'
-												style={{ background: directData?.teamColorCode ? `#${directData?.teamColorCode}` : '#bdbdbd' }}
-											>
-												<Typography variant='body2'>{directData?.teamScore}%</Typography>
-											</Box>
-										</Box>
+												{directData?.organizationName}
+											</Typography>
+										)}
 									</Box>
-									<Box className='user-count-txt'>
-										<ProfileIcon />
-										<Typography variant='body2'>{directData?.contributorsCount}</Typography>
+									<Box
+										className='team-progress'
+										style={{ background: directData?.teamColorCode ? `#${directData?.teamColorCode}` : '#bdbdbd' }}
+									>
+										<Typography variant='body2'>{directData?.teamScore}%</Typography>
 									</Box>
 								</Box>
-							)}
-						</>
+							</Box>
+							<Box className='user-count-txt'>
+								<ProfileIcon />
+								<Typography variant='body2'>{directData?.contributorsCount}</Typography>
+							</Box>
+						</Box>
 					)}
 				</Box>
 			</Grow>
