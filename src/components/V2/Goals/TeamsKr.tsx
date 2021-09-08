@@ -413,7 +413,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 					<OKRDrawer
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={'Objective Attributes'}
+						headerTitle={t('letsAssignContributor')}
 						children={
 							currentScreen === 2 ? (
 								<Box className='contributors contibutor-score teams-data'>
@@ -586,7 +586,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 						hideDefaultButton={false}
 						isSaveButtonDisabled={false}
 						saveButtonText={'Next'}
-						drawerClassName={'contributor-drawer okr-right-panel'}
+						drawerClassName={'okr-right-panel kr-sub-panel'}
 					/>
 				</Box>
 			) : (

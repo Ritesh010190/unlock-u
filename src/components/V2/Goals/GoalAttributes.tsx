@@ -276,7 +276,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={'Objective Attributes'}
+				headerTitle={t('goalAttributeText')}
 				loader={loader}
 				showToggle={
 					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&

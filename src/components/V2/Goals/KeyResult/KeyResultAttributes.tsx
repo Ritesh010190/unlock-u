@@ -1040,6 +1040,33 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
+							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
+								<Box className='kr-field-row assigned-btn'>
+									<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
+									<Box className='teams-listing'>
+										<ListItemAvatar>
+											<Avatar
+												className='avatar-default'
+												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+												src={loggedInUserDetail.imagePath}
+											>
+												{getUserName({
+													firstName: loggedInUserDetail.firstName,
+													lastName: loggedInUserDetail.lastName,
+													fullName: loggedInUserDetail.fullname,
+												})}
+											</Avatar>
+										</ListItemAvatar>
+										<Box className='contributor-info'>
+											<ListItemText
+												className='contributor-name myself-owner'
+												primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+											/>
+											<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='kr-label-name'>
 								<TextField
 									label={t('keyResult')}
@@ -1298,7 +1325,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													: keyData.startValue || ''
 											}
 											className='current-value'
-											label={t('current')}
+											label={t('start')}
 											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
@@ -1410,7 +1437,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{!currentUser && <FormLabel component='legend'>{t('assignContributor')}</FormLabel>}
+											{!currentUser && <FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>}
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
@@ -1420,7 +1447,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
-													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 													handleClick={onHandleShowAllContributors}
 												/>
 											) : (
