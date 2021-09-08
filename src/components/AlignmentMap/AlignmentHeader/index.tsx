@@ -745,12 +745,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<LockIcon />
 							</Button>
 						)}
+
 						{props.listOkrResult && !currentUser ? (
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						{/* <CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} /> */}
+
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
