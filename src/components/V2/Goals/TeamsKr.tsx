@@ -174,7 +174,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			}
 		});
 		setSelectedUsersData(selectedTeamsData);
-	}
+	};
 
 	const handleCancel = () => {
 		setCurrentScreen(0);
@@ -276,7 +276,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleNext = async (screenNumber: number) => {
 		handleInputThrottled('');
 		setCurrentScreen(screenNumber);
-		if(screenNumber === 1) {
+		if (screenNumber === 1) {
 			prepareContributorList();
 		}
 	};
@@ -460,15 +460,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</Box>
 								) : currentScreen === 1 ? (
 									<Box className='contributors contibutor-score teams-data'>
-										{selectedUsersData.length>0 &&
-											selectedUsersData.map((selectedUser: any)=> (
+										{selectedUsersData.length > 0 &&
+											selectedUsersData.map((selectedUser: any) => (
 												<ListItem button>
 													<ListItemText>
 														<UserInfo userInfo={selectedUser} chartProps={props} />
 													</ListItemText>
 												</ListItem>
-											))
-										}
+											))}
 									</Box>
 								) : (
 									<Box className='contributors contibutor-score teams-data'>
@@ -502,18 +501,19 @@ export const TeamsKr: React.FC<any> = (props) => {
 																		<List component='div' disablePadding>
 																			<ListItem button>
 																				<ListItemIcon>
-																					<Checkbox 
-																						inputProps={{ 'aria-label': 'uncontrolled-checkbox' }} 
+																					<Checkbox
+																						inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
 																						onChange={(e) => {
 																							parentSelected(item, e);
 																						}}
 																						checked={isParentChecked}
-																						indeterminate = {
-																							selectedTeamIds.length === 0 ? 
-																								false :
-																								completeOrgData && completeOrgData[0].children.length > selectedTeamIds.length ?
-																								true : 
-																								false
+																						indeterminate={
+																							selectedTeamIds.length === 0
+																								? false
+																								: completeOrgData &&
+																								  completeOrgData[0].children.length > selectedTeamIds.length
+																								? true
+																								: false
 																						}
 																					/>
 																				</ListItemIcon>
@@ -524,11 +524,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 																			{item.children.map((child: any) => (
 																				<ListItem button>
 																					<ListItemIcon>
-																						<Checkbox inputProps={{ 'aria-label': 'uncontrolled-checkbox' }} 
-																						checked={selectedTeamIds.indexOf(child.id) !== -1}
-																						onChange={(e) => {
-																							childSelected(child, e);
-																						}} />
+																						<Checkbox
+																							inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																							checked={selectedTeamIds.indexOf(child.id) !== -1}
+																							onChange={(e) => {
+																								childSelected(child, e);
+																							}}
+																						/>
 																					</ListItemIcon>
 																					<ListItemText>
 																						<UserInfo userInfo={child} chartProps={props} />
