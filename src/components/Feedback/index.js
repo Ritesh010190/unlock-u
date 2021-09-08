@@ -407,7 +407,7 @@ export default function Feedback(props) {
 			status: 'PENDING',
 			value: [obj],
 		};
-		props.setAlignmentMapAction(alignmentMapAction);
+		props.setAlignmentMapAction && props.setAlignmentMapAction(alignmentMapAction);
 
 		// if (props.alignmentMap) {
 		// 	if (props.tabValue === 0) {
