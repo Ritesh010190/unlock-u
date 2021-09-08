@@ -63,6 +63,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [isParentOpen, setIsParentOpen] = useState<boolean>(true);
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
+	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -159,6 +160,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setCurrentScreen(0);
 		}
 	};
+
+	const prepareContributorList = () => {
+		let selectedT: any[] = [];
+		selectedTeamIds.forEach((existingTeam: any) => {
+			selectedT.push(existingTeam);
+		});
+
+		let selectedTeamsData: any[] = [];
+		treeNodesData[0].children.forEach((child: any) => {
+			if (selectedT.indexOf(child.id.toString()) !== -1) {
+				selectedTeamsData.push(child);
+			}
+		});
+		setSelectedUsersData(selectedTeamsData);
+	}
 
 	const handleCancel = () => {
 		setCurrentScreen(0);
@@ -260,6 +276,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleNext = async (screenNumber: number) => {
 		handleInputThrottled('');
 		setCurrentScreen(screenNumber);
+		if(screenNumber === 1) {
+			prepareContributorList();
+		}
 	};
 
 	const parentOpen = () => {
@@ -417,50 +436,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 						headerTitle={t('letsAssignContributor')}
 						children={
 							<Box className='okr-drawer-content'>
-								<Box className='contributor-search'>
-									<GlobalSearch
-										{...props}
-										module={'myGoal'}
-										fetchCycleUsers={true}
-										placeHolderText={t('SearchTeamOtherColleague')}
-									/>
-								</Box>
-								<Box className='teams-nested-view'>
-									<List component='nav' aria-labelledby='nested-list-subheader'>
-										<ListItem button>
-											<ListItemIcon>
-												{isParentOpen ? (
-													<Checkbox
-														defaultChecked
-														indeterminate
-														inputProps={{ 'aria-label': 'indeterminate checkbox' }}
-													/>
-												) : (
-													<Checkbox inputProps={{ 'aria-label': 'uncontrolled-checkbox' }} />
-												)}
-											</ListItemIcon>
-											<ListItemText primary='Inbox' />
-										</ListItem>
-										<Collapse in={open} timeout='auto' unmountOnExit>
-											{treeNodesData != null && treeNodesData.length > 0 ? (
-												treeNodesData.map((item: any) => (
-													<List component='div' disablePadding>
-														<ListItem button>
-															<ListItemIcon>
-																<Checkbox inputProps={{ 'aria-label': 'uncontrolled-checkbox' }} />
-															</ListItemIcon>
-															<ListItemText>
-																<UserInfo userInfo={item} chartProps={props} />
-															</ListItemText>
-														</ListItem>
-													</List>
-												))
-											) : (
-												<></>
-											)}
-										</Collapse>
-									</List>
-								</Box>
 								{currentScreen === 2 ? (
 									<Box className='contributors contibutor-score teams-data'>
 										<Box className='tree-view-popover'>
@@ -484,7 +459,17 @@ export const TeamsKr: React.FC<any> = (props) => {
 										)}
 									</Box>
 								) : currentScreen === 1 ? (
-									<Box className='contributors contibutor-score teams-data'>List here</Box>
+									<Box className='contributors contibutor-score teams-data'>
+										{selectedUsersData.length>0 &&
+											selectedUsersData.map((selectedUser: any)=> (
+												<ListItem button>
+													<ListItemText>
+														<UserInfo userInfo={selectedUser} chartProps={props} />
+													</ListItemText>
+												</ListItem>
+											))
+										}
+									</Box>
 								) : (
 									<Box className='contributors contibutor-score teams-data'>
 										<Box className='teams-section-kr tree-view-popover '>
@@ -501,100 +486,63 @@ export const TeamsKr: React.FC<any> = (props) => {
 											</div> */}
 											{treeNodesData != null && treeNodesData.length > 0 ? (
 												<Box>
-													<div
-														className='k-widget k-treeview contributor-details-list teams-list matListTeams'
-														id='custom-scroll'
-													>
-														{treeNodesData.map((item: any) => (
-															<Box>
-																<ListItem id={`custom-scroll-id-${item.id}`}>
-																	<ListItemIcon>
-																		{isParentOpen ? (
-																			<span
-																				className='triggerIcon'
-																				onClick={() => {
-																					parentOpen();
-																				}}
-																			>
-																				<ExpandArrowIcon />
-																			</span>
-																		) : (
-																			<span
-																				className='expand_icon triggerIcon'
-																				onClick={() => {
-																					parentOpen();
-																				}}
-																			>
-																				<ExpandArrowIcon />
-																			</span>
-																		)}
-																		<Checkbox
-																			edge='end'
-																			size='medium'
-																			onChange={(e) => {
-																				parentSelected(item, e);
-																			}}
-																			checked={isParentChecked}
-																		/>
-																	</ListItemIcon>
-																	<ListItemText
-																		onClick={() => {
-																			parentOpen();
-																		}}
-																	>
-																		<UserInfo userInfo={item} chartProps={props} />
-																	</ListItemText>
-																</ListItem>
-																{isParentCheckboxClicked && (
-																	<div className='child'>
-																		{' '}
-																		<PageFormSection
-																			keyAttribute={keyAttribute}
-																			selectedMetricDetail={selectedMetricDetail}
-																			data={item}
-																			valueChanged={valueChanged}
-																			resetForm={resetForm}
-																			getCurrencyIcon={getCurrencyIcon}
-																		/>
-																	</div>
-																)}
-																{item.children.map((child: any) => (
-																	<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
-																		<List component='div' id={`custom-scroll-id-${child.id}`} disablePadding>
-																			<ListItem>
+													<Box className='contributor-search'>
+														<GlobalSearch
+															{...props}
+															module={'myGoal'}
+															fetchCycleUsers={true}
+															placeHolderText={t('SearchTeamOtherColleague')}
+														/>
+													</Box>
+													<Box className='teams-nested-view'>
+														<List component='nav' aria-labelledby='nested-list-subheader'>
+															<Collapse in={open} timeout='auto' unmountOnExit>
+																{treeNodesData != null && treeNodesData.length > 0 ? (
+																	treeNodesData.map((item: any) => (
+																		<List component='div' disablePadding>
+																			<ListItem button>
 																				<ListItemIcon>
-																					<Checkbox
-																						edge='end'
-																						size='medium'
-																						checked={selectedTeamIds.indexOf(child.id) !== -1}
+																					<Checkbox 
+																						inputProps={{ 'aria-label': 'uncontrolled-checkbox' }} 
 																						onChange={(e) => {
-																							childSelected(child, e);
+																							parentSelected(item, e);
 																						}}
+																						checked={isParentChecked}
+																						indeterminate = {
+																							selectedTeamIds.length === 0 ? 
+																								false :
+																								completeOrgData && completeOrgData[0].children.length > selectedTeamIds.length ?
+																								true : 
+																								false
+																						}
 																					/>
 																				</ListItemIcon>
 																				<ListItemText>
-																					<UserInfo userInfo={child} chartProps={props} />
+																					<UserInfo userInfo={item} chartProps={props} />
 																				</ListItemText>
 																			</ListItem>
+																			{item.children.map((child: any) => (
+																				<ListItem button>
+																					<ListItemIcon>
+																						<Checkbox inputProps={{ 'aria-label': 'uncontrolled-checkbox' }} 
+																						checked={selectedTeamIds.indexOf(child.id) !== -1}
+																						onChange={(e) => {
+																							childSelected(child, e);
+																						}} />
+																					</ListItemIcon>
+																					<ListItemText>
+																						<UserInfo userInfo={child} chartProps={props} />
+																					</ListItemText>
+																				</ListItem>
+																			))}
 																		</List>
-																		{selectedTeamIds.indexOf(child.id) !== -1 && !isParentCheckboxClicked && (
-																			<div className='child'>
-																				{' '}
-																				<PageFormSection
-																					keyAttribute={keyAttribute}
-																					selectedMetricDetail={selectedMetricDetail}
-																					data={child}
-																					valueChanged={valueChanged}
-																					resetForm={resetForm}
-																					getCurrencyIcon={getCurrencyIcon}
-																				/>
-																			</div>
-																		)}
-																	</Collapse>
-																))}
-															</Box>
-														))}
-													</div>
+																	))
+																) : (
+																	<></>
+																)}
+															</Collapse>
+														</List>
+													</Box>
 												</Box>
 											) : teamsLoading ? (
 												<div className='teams-loader'>
