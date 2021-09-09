@@ -28,7 +28,8 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 			!e.target.closest('.dashboard-direct-menu') &&
 			!e.target.closest('.okr-drawer') &&
 			!e.target.closest('.default-dialog') &&
-			!e.target.closest('.praise-area')
+			!e.target.closest('.MuiRating-label') &&
+			!e.target.closest('.MuiRating-visuallyhidden')
 		) {
 			setOpen(false);
 		}
