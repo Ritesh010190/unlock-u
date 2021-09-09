@@ -66,11 +66,14 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (defaultId === false && requestOneOnOne) {
 			let isPending = false;
-			if((type === 'kr' && kr.krStatusId === Enums.KR_STATUS_PENDING) || (type === 'okr' && objective.krStatusId === Enums.KR_STATUS_PENDING)) {
+			if (
+				(type === 'kr' && kr.krStatusId === Enums.KR_STATUS_PENDING) ||
+				(type === 'okr' && objective.krStatusId === Enums.KR_STATUS_PENDING)
+			) {
 				isPending = true;
 			}
 			setCheckOneOnOne(isPending);
-			if(isPending === true) {
+			if (isPending === true) {
 				let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
 				setDefaultId(defaultVal);
 				getUserById &&
@@ -529,17 +532,18 @@ export default function AskFeedback(props) {
 													{...props}
 													formData={formData}
 												/>
-											) : (requestOneOnOne && checkOneOnOne === false) && 
-													(
-														<GlobalSearch
-															module={'myGoal'}
-															onSelectedUser={onSelectedUser}
-															fetchCycleUsers={true}
-															{...props}
-															formData={formData}
-														/>
-													)
-											}
+											) : (
+												requestOneOnOne &&
+												checkOneOnOne === false && (
+													<GlobalSearch
+														module={'myGoal'}
+														onSelectedUser={onSelectedUser}
+														fetchCycleUsers={true}
+														{...props}
+														formData={formData}
+													/>
+												)
+											)}
 											<div className='contributors-chip'>
 												<List>
 													{formData &&
