@@ -30,6 +30,7 @@ import {
 } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
+import { Enums } from '../../config/enums';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -47,6 +48,7 @@ export default function AskFeedback(props) {
 		feedbackRequestId,
 		isTeamsFeedback,
 		getUserById,
+		kr,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId, okrViewKeyResults } = objective || {
@@ -59,19 +61,27 @@ export default function AskFeedback(props) {
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails || myGoalsDetails || okrViewKeyResults || [];
 	const [defaultId, setDefaultId] = useState(false);
+	const [checkOneOnOne, setCheckOneOnOne] = useState(false);
 
 	useEffect(() => {
 		if (defaultId === false && requestOneOnOne) {
-			let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
-			setDefaultId(defaultVal);
-			getUserById &&
-				getUserById(`empId=${defaultVal}`).then((resp) => {
-					if (resp && resp.status === 200) {
-						const { data } = resp;
-						const { entity } = data;
-						onSelectedUser([entity]);
-					}
-				});
+			let isPending = false;
+			if((type === 'kr' && kr.krStatusId === Enums.KR_STATUS_PENDING) || (type === 'okr' && objective.krStatusId === Enums.KR_STATUS_PENDING)) {
+				isPending = true;
+			}
+			setCheckOneOnOne(isPending);
+			if(isPending === true) {
+				let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
+				setDefaultId(defaultVal);
+				getUserById &&
+					getUserById(`empId=${defaultVal}`).then((resp) => {
+						if (resp && resp.status === 200) {
+							const { data } = resp;
+							const { entity } = data;
+							onSelectedUser([entity]);
+						}
+					});
+			}
 		}
 	}, [objective.createdBy, objective.owner]);
 
@@ -511,7 +521,7 @@ export default function AskFeedback(props) {
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
-											{!requestOneOnOne && (
+											{!requestOneOnOne ? (
 												<GlobalSearch
 													module={'myGoal'}
 													onSelectedUser={onSelectedUser}
@@ -519,7 +529,17 @@ export default function AskFeedback(props) {
 													{...props}
 													formData={formData}
 												/>
-											)}
+											) : (requestOneOnOne && checkOneOnOne === false) && 
+													(
+														<GlobalSearch
+															module={'myGoal'}
+															onSelectedUser={onSelectedUser}
+															fetchCycleUsers={true}
+															{...props}
+															formData={formData}
+														/>
+													)
+											}
 											<div className='contributors-chip'>
 												<List>
 													{formData &&

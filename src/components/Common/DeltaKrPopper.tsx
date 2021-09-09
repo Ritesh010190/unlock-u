@@ -36,7 +36,6 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 
 	const showDelta = (event: any) => {
 		if (recentContribution?.contributorsRecentProgress.length !== 0) {
-			console.log('sadasda');
 			setAnchorEl(event.currentTarget);
 			setOpenFilter(true);
 		}
@@ -44,24 +43,25 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 
 	return (
 		<Fragment>
-			<Box className='delta-settings' onMouseOver={showDelta}>
-				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
-				<Typography variant='body2'>
-					{recentContribution.recentContribution >= 0 ? (
-						<span> {recentContribution.recentContribution}% </span>
-					) : (
-						<span className='red-text'> {recentContribution.recentContribution}% </span>
-					)}
-				</Typography>
-			</Box>
-			<Popper
+			<Box onMouseLeave={handleClose}>
+				<Box className='delta-settings'   onMouseOver={showDelta}>
+					{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
+					<Typography variant='body2'>
+						{recentContribution.recentContribution >= 0 ? (
+							<span> {recentContribution.recentContribution}% </span>
+						) : (
+							<span className='red-text'> {recentContribution.recentContribution}% </span>
+						)}
+					</Typography>
+				</Box>
+				<Popper
 				className='okr-filter alignmentmap-filter-list deltaKr recent-contribution'
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
 				placement='bottom-end'
 			>
-				<Box onMouseLeave={handleClose}>
+				<Box >
 					<ClickAwayListener onClickAway={handleClose}>
 						{/* 22027 */}
 						<Paper>
@@ -120,6 +120,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 					</ClickAwayListener>
 				</Box>
 			</Popper>
+			</Box>
 		</Fragment>
 	);
 };
