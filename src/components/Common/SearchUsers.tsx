@@ -410,7 +410,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													`${option.designation}`
 												)}
 											</Typography>
-											{showTeamsUsersOnly && option?.self !== true && (
+											{showTeamsUsersOnly && option?.self !== true && option.organisationName && (
 												<Box className='teams-chips'>
 													<Chip
 														className='chip'

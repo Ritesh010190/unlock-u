@@ -12,6 +12,7 @@ import {
 	List,
 	TextField,
 	InputAdornment,
+	Button,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
@@ -26,6 +27,7 @@ import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { SearchUsers } from '../../Common/SearchUsers';
+import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -63,6 +65,22 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
+	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
+
+	useEffect(() => {
+		if(completeOrgData && completeOrgData.length>0 && completeOrgData[0].children.length>0) {
+			let users: any[] = [];
+			completeOrgData[0].children.forEach((child:any) => {
+				users.push({
+					...child,
+					firstName: child.fullName,
+					lastName:'',
+					designation: child.secondaryText
+				})
+			})
+			setSearchTeamUsers(users);
+		}
+	}, [completeOrgData]);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -180,8 +198,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 		handleClose();
 	};
 
-	const handleBack = () => {
-		setCurrentScreen(0);
+	const handleBack = (screenNum:number) => {
+		setCurrentScreen(screenNum);
 	};
 
 	const handleInputThrottled = (value: any) => {
@@ -421,6 +439,32 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	const handleDrawerClose = (event: any, action: string) => {};
 
+	const getCurrencyIconSpan = () => {
+		let icon:any = '';
+		if(props.selectedMetricDetail.selectedMetric.name === 'Percentage') {
+			icon = <PercentageIcon />;
+		} else if(props.selectedMetricDetail.selectedMetric.name === 'Numbers') {
+			icon = <NumbersIcon />;
+		} else {
+			icon = props.getCurrencyIcon(
+				props.selectedMetricDetail.selectedCurrencyDetail?.name
+					? props.selectedMetricDetail.selectedCurrencyDetail.name
+					: 'Dollar'
+			)
+		}
+		return <span className='currency-span'>{icon}</span>;
+	}
+
+	const userSelected = (user:any) => {
+		//childSelected(user, {target:{checked:true}})
+		setTimeout(function () {
+			let element = document.getElementById('custom-scroll-id-'+user.id);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
+	}
+
 	return (
 		<Fragment>
 			{open ? (
@@ -482,23 +526,45 @@ export const TeamsKr: React.FC<any> = (props) => {
 																<List component='ul'>
 																	<ListItem className='user-col1'>
 																		<Box display='flex'>
-																			<UserAvatarGroup
-																				avatarClassName=''
-																				avatarGroupClassName='contributor-user-avatar'
-																			/>
+																			{selectedUser && selectedUser.imagePath ? (
+																				<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
+																			) : (
+																				<Avatar
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(selectedUser.backGroundColorCode),
+																						color: getRandomColor(selectedUser.colorCode),
+																					}}
+																				>
+																					{getUserName({
+																						firstName: '',
+																						lastName: '',
+																						fullName: selectedUser.fullName,
+																					})}
+																				</Avatar>
+																			)}
 																			<Box className='contributor-user-info'>
-																				<Typography variant='h4'>Jens Ackermann</Typography>
-																				<Typography variant='body2'>Head Unicorn Wrangler</Typography>
+																				<Typography variant='h4'>{selectedUser.fullName}</Typography>
+																				<Typography variant='body2'>{selectedUser.secondaryText ? <span className='secondary-text-span'>{selectedUser.secondaryText}</span> : ''}</Typography>
 																			</Box>
 																		</Box>
 																	</ListItem>
 																	<ListItem className='user-col2'>
-																		<Typography variant='body1'>$100k / $700k</Typography>
+																		<Typography variant='body1'>
+																			{getCurrencyIconSpan()}{selectedUser.startValue} / {getCurrencyIconSpan()}{selectedUser.targetValue}
+																		</Typography>
 																	</ListItem>
 																	<ListItem className='user-col3'>
 																		<Box className='date-settings'>
-																			<Box className='calender-date'>Jun 15</Box>
-																			<Typography variant='body2'>Cycle: Q2, 2021</Typography>
+																			<Box className='calender-date'>{getMonthDate(selectedUser.dueDate)}
+																			</Box>
+																			<Typography variant='body2'>
+																			{
+																				(props.goalDetail && props.goalDetail?.okr?.goalTypeId) ?
+																					props.goalDetail.okr.dueCycle
+																				:
+																					props.objectiveDetail.dueCycle
+																			}
+																			</Typography>
 																		</Box>
 																	</ListItem>
 																</List>
@@ -527,9 +593,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 													<SearchUsers
 														module={'myGoal'}
 														{...props}
-														onSelectedUser={onSelectedUser}
-														defaultFocus={true}
-														onInputChange={handleSearchUserInputChange}
+														onSelectedUser={()=>{}}
+														onInputChange={()=>{}} 
+														showTeamsUsersOnly={true}
+														linkObjectiveData={searchTeamUsers}
+														linkSelectedOwner = {userSelected}
 														placeHolderText={t('SearchTeamOtherColleague')}
 													/>
 												</Box>
@@ -538,7 +606,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 														{treeNodesData != null && treeNodesData.length > 0 ? (
 															treeNodesData.map((item: any) => (
 																<Fragment>
-																	<ListItem button className='assigned-team'>
+																	<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
 																		<ListItemIcon>
 																			<Checkbox
 																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -563,7 +631,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																	<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 																		<List component='div' disablePadding>
 																			{item.children.map((child: any) => (
-																				<ListItem button>
+																				<ListItem  id={`custom-scroll-id-${child.id}`} button>
 																					<ListItemIcon>
 																						<Checkbox
 																							inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -624,6 +692,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 						hideDefaultButton={false}
 						isSaveButtonDisabled={false}
 						saveButtonText={'Next'}
+						showBackButton={currentScreen !== 0}
+						backButton={
+							<div className='teams-okr-btns.contributorPopup'>
+								<Button className='backBtn' onClick={() => {
+									if (currentScreen === 2) {
+										handleBack(1)
+									} else if (currentScreen === 1) {
+										handleNext(0);
+									}
+								}}>
+									{<KeyboardBackspaceIcon />}
+									{t('back')}
+								</Button>
+							</div>
+						}
 						drawerClassName={'okr-right-panel kr-sub-panel'}
 					/>
 				</Box>
