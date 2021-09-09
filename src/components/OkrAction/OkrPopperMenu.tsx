@@ -661,6 +661,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									{alignmentMap &&
 										okr.employeeId &&
 										userDetail.employeeId !== okr.employeeId && [
+											okr.isVirtualLink && !okr.isMyOkr && (
+												<MenuItem
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														redirectViewOkr(okr.employeeId, 'peopleView');
+													}}
+												>
+													<ListItemIcon>
+														<ViewPeopleOkrIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('viewOkr')} />
+												</MenuItem>
+											),
 											<MenuItem
 												key='menuItemGiveFeedback'
 												onClick={() => {
