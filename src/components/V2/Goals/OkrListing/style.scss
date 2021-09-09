@@ -3215,7 +3215,6 @@ span.text-name {
 		text-overflow: ellipsis;
 	}
 }
-
 .kr-sub-panel.okr-right-panel {
 	.MuiDrawer-paper{
 		width: 700px;
@@ -3243,5 +3242,16 @@ span.text-name {
 				@include border-radius(6px);
 			 }
 		}
+.contributors-chip{
+	.no-background{
+		background-color: $backgroundColor1!important;
+	}
+}
+.okr-filter.deltaKr {
+	 ul li:hover{
+		background: $backgroundColor1;
+	}
+	.employeeDetail{
+	    margin-top:5px;
 	}
 }
