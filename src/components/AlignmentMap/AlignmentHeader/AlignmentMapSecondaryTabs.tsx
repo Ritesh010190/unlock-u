@@ -23,8 +23,15 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 		setOpen((prev) => !prev);
 	};
 
-	const handleClickAway = () => {
-		setOpen(false);
+	const handleClickAway = (e: any) => {
+		if (
+			!e.target.closest('.dashboard-direct-menu') &&
+			!e.target.closest('.okr-drawer') &&
+			!e.target.closest('.default-dialog') &&
+			!e.target.closest('.praise-area')
+		) {
+			setOpen(false);
+		}
 	};
 	return (
 		<Box className='tabs-secondary' id='secondary-tab'>
