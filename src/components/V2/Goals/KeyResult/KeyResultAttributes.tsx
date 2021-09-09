@@ -1457,7 +1457,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
-													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 												/>
 											)}
 										</Box>

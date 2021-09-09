@@ -3245,6 +3245,41 @@ span.text-name {
 
 	}
 }
+.assign-contributor-panel{
+	.teams-nested-list{
+		.assigned-team-list{
+			padding: 0.75em 0;
+			.assigned-team{
+				padding: 0.625em 0;
+			}
+			.MuiListItemIcon-root{
+				min-width: 26px;
+			}
+			.assigned-team-info{
+				@include flex;
+				.MuiListItemAvatar-root{
+					min-width: 40px;
+					.MuiAvatar-root{
+						width: 30px;
+						height: 30px;
+					}
+				}
+				.contributor-info{
+					.contributor-name{
+						.MuiTypography-body1{
+							font-weight: $fontWeightMed;
+						}
+					}
+				}
+			}
+			.assigned-team-members{
+				.MuiListItem-root{
+					padding: 0.75em 2em;
+				}
+			}
+		}
+	}
+}
 .contributors-chip{
 	.no-background{
 		background-color: $backgroundColor1!important;

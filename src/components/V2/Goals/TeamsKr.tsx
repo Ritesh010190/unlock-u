@@ -4,8 +4,6 @@ import {
 	Avatar,
 	Box,
 	Typography,
-	InputBase,
-	Button,
 	ListItem,
 	Checkbox,
 	ListItemIcon,
@@ -16,8 +14,6 @@ import {
 	InputAdornment,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
-import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';
-import { ClickAwayListener } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
@@ -29,7 +25,7 @@ import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
-import GlobalSearch from '../../Common/GlobalSearch';
+import { SearchUsers } from '../../Common/SearchUsers';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -51,6 +47,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		selectedMetricDetail,
 		selectedValues,
 		keyData,
+		onSelectedUser,
+		handleSearchUserInputChange,
+		searchPlaceHolderText,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -459,20 +458,37 @@ export const TeamsKr: React.FC<any> = (props) => {
 										)}
 									</Box>
 								) : currentScreen === 1 ? (
-									<Box className='contributors contibutor-score teams-data'>
+									<Box className='assign-target-panel'>
 										{selectedUsersData.length > 0 &&
 											selectedUsersData.map((selectedUser: any) => (
-												<ListItem button>
-													<ListItemText>
-														<UserInfo userInfo={selectedUser} chartProps={props} />
-													</ListItemText>
-												</ListItem>
+												<Box className='kr-contributor-listing' onClick={() => {}}>
+													<Box className='kr-contributor-list-head'>
+														<List component='ul'>
+															<ListItem className='user-col1'>
+																<Typography variant='body2'>{t('nameLabel')}</Typography>
+															</ListItem>
+															<ListItem className='user-col2'>
+																<Typography variant='body2'>{t('currentTarget')}</Typography>
+															</ListItem>
+															<ListItem className='user-col3'>
+																<Typography variant='body2'>{t('commonDueDate')}</Typography>
+															</ListItem>
+															<ListItem className='user-col4'>
+																<Typography variant='body2' className=''>
+																	{t('acceptance')}
+																</Typography>
+															</ListItem>
+															<ListItem className='user-col5'>
+																<Box className='btn-wrap'>{t('action')}</Box>
+															</ListItem>
+														</List>
+													</Box>
+												</Box>
 											))}
 									</Box>
 								) : (
-									<Box className='contributors contibutor-score teams-data'>
-										<Box className='teams-section-kr tree-view-popover '>
-											{/* <div className='search-btn'>
+									<Box className='assign-contributor-panel'>
+										{/* <div className='search-btn'>
 												<div className='search-icon'>
 													<SearchIcon />
 												</div>
@@ -483,44 +499,47 @@ export const TeamsKr: React.FC<any> = (props) => {
 													onChange={(e: any) => handleInputThrottled(e.target.value)}
 												/>
 											</div> */}
-											{treeNodesData != null && treeNodesData.length > 0 ? (
-												<Box>
-													<Box className='contributor-search'>
-														<GlobalSearch
-															{...props}
-															module={'myGoal'}
-															fetchCycleUsers={true}
-															placeHolderText={t('SearchTeamOtherColleague')}
-														/>
-													</Box>
-													<Box className='teams-nested-view'>
-														<List component='nav' aria-labelledby='nested-list-subheader'>
-															<Collapse in={open} timeout='auto' unmountOnExit>
-																{treeNodesData != null && treeNodesData.length > 0 ? (
-																	treeNodesData.map((item: any) => (
+										{treeNodesData != null && treeNodesData.length > 0 ? (
+											<Fragment>
+												<Box className='contributor-search'>
+													<SearchUsers
+														module={'myGoal'}
+														{...props}
+														onSelectedUser={onSelectedUser}
+														defaultFocus={true}
+														onInputChange={handleSearchUserInputChange}
+														placeHolderText={t('SearchTeamOtherColleague')}
+													/>
+												</Box>
+												<Box className='teams-nested-list'>
+													<List component='div' disablePadding className='assigned-team-list'>
+														{treeNodesData != null && treeNodesData.length > 0 ? (
+															treeNodesData.map((item: any) => (
+																<Fragment>
+																	<ListItem button className='assigned-team'>
+																		<ListItemIcon>
+																			<Checkbox
+																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																				onChange={(e) => {
+																					parentSelected(item, e);
+																				}}
+																				checked={isParentChecked}
+																				indeterminate={
+																					selectedTeamIds.length === 0
+																						? false
+																						: completeOrgData &&
+																						  completeOrgData[0].children.length > selectedTeamIds.length
+																						? true
+																						: false
+																				}
+																			/>
+																		</ListItemIcon>
+																		<ListItemText>
+																			<UserInfo userInfo={item} chartProps={props} />
+																		</ListItemText>
+																	</ListItem>
+																	<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 																		<List component='div' disablePadding>
-																			<ListItem button>
-																				<ListItemIcon>
-																					<Checkbox
-																						inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																						onChange={(e) => {
-																							parentSelected(item, e);
-																						}}
-																						checked={isParentChecked}
-																						indeterminate={
-																							selectedTeamIds.length === 0
-																								? false
-																								: completeOrgData &&
-																								  completeOrgData[0].children.length > selectedTeamIds.length
-																								? true
-																								: false
-																						}
-																					/>
-																				</ListItemIcon>
-																				<ListItemText>
-																					<UserInfo userInfo={item} chartProps={props} />
-																				</ListItemText>
-																			</ListItem>
 																			{item.children.map((child: any) => (
 																				<ListItem button>
 																					<ListItemIcon>
@@ -538,32 +557,32 @@ export const TeamsKr: React.FC<any> = (props) => {
 																				</ListItem>
 																			))}
 																		</List>
-																	))
-																) : (
-																	<></>
-																)}
-															</Collapse>
-														</List>
-													</Box>
+																	</Collapse>
+																</Fragment>
+															))
+														) : (
+															<></>
+														)}
+													</List>
 												</Box>
-											) : teamsLoading ? (
-												<div className='teams-loader'>
-													<span>Loading...</span>
-												</div>
-											) : (
-												<Box className='search-no-record ' display='flex' justifyContent='center'>
-													<Box className='no-record-message' textAlign='center'>
-														<Typography variant='h2' component='h2'>
-															{t('CommonOOPS')}
-														</Typography>
-														<Typography variant='h3' component='h3'>
-															{t('globalSearchNoRecord')}
-														</Typography>
-														<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-													</Box>
+											</Fragment>
+										) : teamsLoading ? (
+											<Box className='teams-loader'>
+												<span>Loading...</span>
+											</Box>
+										) : (
+											<Box className='search-no-record ' display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3' component='h3'>
+														{t('globalSearchNoRecord')}
+													</Typography>
+													<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
-											)}
-										</Box>
+											</Box>
+										)}
 									</Box>
 								)}
 							</Box>
@@ -596,8 +615,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<div className='teams-listing'>
-			<div className='MuiListItemAvatar-root'>
+		<Box className='assigned-team-info'>
+			<Box className='MuiListItemAvatar-root'>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -614,8 +633,8 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
-			</div>
-			<div className='contributor-info'>
+			</Box>
+			<Box className='contributor-info'>
 				<ListItemText className={`contributor-name`}>
 					<Typography variant='body1'>{kr.fullName}</Typography>
 					{kr.isParent && (
@@ -649,8 +668,8 @@ export const UserInfo = (props: any) => {
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</Typography>
 				)}
-			</div>
-		</div>
+			</Box>
+		</Box>
 	);
 };
 
