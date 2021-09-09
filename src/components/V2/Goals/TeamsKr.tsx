@@ -473,14 +473,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 															<ListItem className='user-col3'>
 																<Typography variant='body2'>{t('commonDueDate')}</Typography>
 															</ListItem>
-															<ListItem className='user-col4'>
-																<Typography variant='body2' className=''>
-																	{t('acceptance')}
-																</Typography>
-															</ListItem>
-															<ListItem className='user-col5'>
-																<Box className='btn-wrap'>{t('action')}</Box>
-															</ListItem>
 														</List>
 													</Box>
 												</Box>
