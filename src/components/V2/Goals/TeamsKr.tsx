@@ -13,7 +13,7 @@ import {
 	TextField,
 	InputAdornment,
 } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
@@ -459,24 +459,54 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</Box>
 								) : currentScreen === 1 ? (
 									<Box className='assign-target-panel'>
-										{selectedUsersData.length > 0 &&
-											selectedUsersData.map((selectedUser: any) => (
-												<Box className='kr-contributor-listing' onClick={() => {}}>
-													<Box className='kr-contributor-list-head'>
-														<List component='ul'>
-															<ListItem className='user-col1'>
-																<Typography variant='body2'>{t('nameLabel')}</Typography>
-															</ListItem>
-															<ListItem className='user-col2'>
-																<Typography variant='body2'>{t('currentTarget')}</Typography>
-															</ListItem>
-															<ListItem className='user-col3'>
-																<Typography variant='body2'>{t('commonDueDate')}</Typography>
-															</ListItem>
-														</List>
-													</Box>
-												</Box>
-											))}
+										<Box className='kr-contributor-listing' onClick={() => {}}>
+											<Box className='kr-contributor-list-head'>
+												<List component='ul'>
+													<ListItem className='user-col1'>
+														<Typography variant='body2'>{t('nameLabel')}</Typography>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Typography variant='body2'>{t('currentTarget')}</Typography>
+													</ListItem>
+													<ListItem className='user-col3'>
+														<Typography variant='body2'>{t('commonDueDate')}</Typography>
+													</ListItem>
+												</List>
+											</Box>
+
+											<Box className='kr-contributor-list-content'>
+												{selectedUsersData.length > 0 &&
+													selectedUsersData.map((selectedUser: any) => (
+														<Box className='kr-contributor-list-row'>
+															<Box>
+																<List component='ul'>
+																	<ListItem className='user-col1'>
+																		<Box display='flex'>
+																			<UserAvatarGroup
+																				avatarClassName=''
+																				avatarGroupClassName='contributor-user-avatar'
+																			/>
+																			<Box className='contributor-user-info'>
+																				<Typography variant='h4'>Jens Ackermann</Typography>
+																				<Typography variant='body2'>Head Unicorn Wrangler</Typography>
+																			</Box>
+																		</Box>
+																	</ListItem>
+																	<ListItem className='user-col2'>
+																		<Typography variant='body1'>$100k / $700k</Typography>
+																	</ListItem>
+																	<ListItem className='user-col3'>
+																		<Box className='date-settings'>
+																			<Box className='calender-date'>Jun 15</Box>
+																			<Typography variant='body2'>Cycle: Q2, 2021</Typography>
+																		</Box>
+																	</ListItem>
+																</List>
+															</Box>
+														</Box>
+													))}
+											</Box>
+										</Box>
 									</Box>
 								) : (
 									<Box className='assign-contributor-panel'>

@@ -3280,6 +3280,25 @@ span.text-name {
 		}
 	}
 }
+.assign-target-panel{
+	.kr-contributor-listing{
+		padding-top:0;
+		.kr-contributor-list-head,
+		.kr-contributor-list-content{
+			.MuiList-root {
+				.user-col1{
+					width: 45%;
+				}
+				.user-col2{
+					width: 30%;
+				}
+				.user-col3{
+					width: 25%;
+				}
+			}
+		}
+	}
+}
 .contributors-chip{
 	.no-background{
 		background-color: $backgroundColor1!important;
