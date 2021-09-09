@@ -68,16 +68,16 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
 
 	useEffect(() => {
-		if(completeOrgData && completeOrgData.length>0 && completeOrgData[0].children.length>0) {
+		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
 			let users: any[] = [];
-			completeOrgData[0].children.forEach((child:any) => {
+			completeOrgData[0].children.forEach((child: any) => {
 				users.push({
 					...child,
 					firstName: child.fullName,
-					lastName:'',
-					designation: child.secondaryText
-				})
-			})
+					lastName: '',
+					designation: child.secondaryText,
+				});
+			});
 			setSearchTeamUsers(users);
 		}
 	}, [completeOrgData]);
@@ -198,7 +198,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		handleClose();
 	};
 
-	const handleBack = (screenNum:number) => {
+	const handleBack = (screenNum: number) => {
 		setCurrentScreen(screenNum);
 	};
 
@@ -440,30 +440,30 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: any, action: string) => {};
 
 	const getCurrencyIconSpan = () => {
-		let icon:any = '';
-		if(props.selectedMetricDetail.selectedMetric.name === 'Percentage') {
+		let icon: any = '';
+		if (props.selectedMetricDetail.selectedMetric.name === 'Percentage') {
 			icon = <PercentageIcon />;
-		} else if(props.selectedMetricDetail.selectedMetric.name === 'Numbers') {
+		} else if (props.selectedMetricDetail.selectedMetric.name === 'Numbers') {
 			icon = <NumbersIcon />;
 		} else {
 			icon = props.getCurrencyIcon(
 				props.selectedMetricDetail.selectedCurrencyDetail?.name
 					? props.selectedMetricDetail.selectedCurrencyDetail.name
 					: 'Dollar'
-			)
+			);
 		}
 		return <span className='currency-span'>{icon}</span>;
-	}
+	};
 
-	const userSelected = (user:any) => {
+	const userSelected = (user: any) => {
 		//childSelected(user, {target:{checked:true}})
 		setTimeout(function () {
-			let element = document.getElementById('custom-scroll-id-'+user.id);
+			let element = document.getElementById('custom-scroll-id-' + user.id);
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
 			}
 		}, 100);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -544,26 +544,30 @@ export const TeamsKr: React.FC<any> = (props) => {
 																			)}
 																			<Box className='contributor-user-info'>
 																				<Typography variant='h4'>{selectedUser.fullName}</Typography>
-																				<Typography variant='body2'>{selectedUser.secondaryText ? <span className='secondary-text-span'>{selectedUser.secondaryText}</span> : ''}</Typography>
+																				<Typography variant='body2'>
+																					{selectedUser.secondaryText ? (
+																						<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																					) : (
+																						''
+																					)}
+																				</Typography>
 																			</Box>
 																		</Box>
 																	</ListItem>
 																	<ListItem className='user-col2'>
 																		<Typography variant='body1'>
-																			{getCurrencyIconSpan()}{selectedUser.startValue} / {getCurrencyIconSpan()}{selectedUser.targetValue}
+																			{getCurrencyIconSpan()}
+																			{selectedUser.startValue} / {getCurrencyIconSpan()}
+																			{selectedUser.targetValue}
 																		</Typography>
 																	</ListItem>
 																	<ListItem className='user-col3'>
 																		<Box className='date-settings'>
-																			<Box className='calender-date'>{getMonthDate(selectedUser.dueDate)}
-																			</Box>
+																			<Box className='calender-date'>{getMonthDate(selectedUser.dueDate)}</Box>
 																			<Typography variant='body2'>
-																			{
-																				(props.goalDetail && props.goalDetail?.okr?.goalTypeId) ?
-																					props.goalDetail.okr.dueCycle
-																				:
-																					props.objectiveDetail.dueCycle
-																			}
+																				{props.goalDetail && props.goalDetail?.okr?.goalTypeId
+																					? props.goalDetail.okr.dueCycle
+																					: props.objectiveDetail.dueCycle}
 																			</Typography>
 																		</Box>
 																	</ListItem>
@@ -593,11 +597,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 													<SearchUsers
 														module={'myGoal'}
 														{...props}
-														onSelectedUser={()=>{}}
-														onInputChange={()=>{}} 
+														onSelectedUser={() => {}}
+														onInputChange={() => {}}
 														showTeamsUsersOnly={true}
 														linkObjectiveData={searchTeamUsers}
-														linkSelectedOwner = {userSelected}
+														linkSelectedOwner={userSelected}
 														placeHolderText={t('SearchTeamOtherColleague')}
 													/>
 												</Box>
@@ -631,7 +635,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																	<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 																		<List component='div' disablePadding>
 																			{item.children.map((child: any) => (
-																				<ListItem  id={`custom-scroll-id-${child.id}`} button>
+																				<ListItem id={`custom-scroll-id-${child.id}`} button>
 																					<ListItemIcon>
 																						<Checkbox
 																							inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -695,13 +699,16 @@ export const TeamsKr: React.FC<any> = (props) => {
 						showBackButton={currentScreen !== 0}
 						backButton={
 							<div className='teams-okr-btns.contributorPopup'>
-								<Button className='backBtn' onClick={() => {
-									if (currentScreen === 2) {
-										handleBack(1)
-									} else if (currentScreen === 1) {
-										handleNext(0);
-									}
-								}}>
+								<Button
+									className='backBtn'
+									onClick={() => {
+										if (currentScreen === 2) {
+											handleBack(1);
+										} else if (currentScreen === 1) {
+											handleNext(0);
+										}
+									}}
+								>
 									{<KeyboardBackspaceIcon />}
 									{t('back')}
 								</Button>

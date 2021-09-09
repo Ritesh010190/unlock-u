@@ -59,7 +59,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		toggleClicked,
 		toggleValue,
 		showBackButton,
-		backButton
+		backButton,
 	} = props;
 
 	return (
@@ -99,7 +99,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						{Boolean(showBackButton) && (backButton)}
+						{Boolean(showBackButton) && backButton}
 						{/* Two button will be default */}
 						{!Boolean(hideDefaultButton) ? (
 							<Fragment>
