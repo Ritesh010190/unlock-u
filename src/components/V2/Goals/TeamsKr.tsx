@@ -13,6 +13,7 @@ import {
 	TextField,
 	InputAdornment,
 	Button,
+	Chip,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
@@ -558,6 +559,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 																						''
 																					)}
 																				</Typography>
+																				{console.log(selectedUser)}
+																				<Box className='teams-chips'>
+																					<Chip label={'Team Name'} />
+																				</Box>
 																			</Box>
 																		</Box>
 																	</ListItem>
