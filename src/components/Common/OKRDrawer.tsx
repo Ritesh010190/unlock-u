@@ -102,7 +102,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						{Boolean(showBackButton) && backButton}
 						{/* Two button will be default */}
 						{!Boolean(hideDefaultButton) ? (
-							<Fragment>
+							<Box>
 								<OKRButton
 									icon={cancelBtnIcon}
 									disabled={isCancelButtonDisabled || false}
@@ -116,7 +116,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 									text={saveButtonText || 'Save'}
 									handleClick={handleSaveClick}
 								/>
-							</Fragment>
+							</Box>
 						) : (
 							<></>
 						)}

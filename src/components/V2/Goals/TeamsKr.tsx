@@ -28,6 +28,7 @@ import moment from 'moment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { SearchUsers } from '../../Common/SearchUsers';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
+import { AvatarGroup } from '@material-ui/lab';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -510,7 +511,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 														<Typography variant='body2'>{t('nameLabel')}</Typography>
 													</ListItem>
 													<ListItem className='user-col2'>
-														<Typography variant='body2'>{t('currentTarget')}</Typography>
+														<Typography variant='body2'>{t('startTarget')}</Typography>
 													</ListItem>
 													<ListItem className='user-col3'>
 														<Typography variant='body2'>{t('commonDueDate')}</Typography>
@@ -526,22 +527,28 @@ export const TeamsKr: React.FC<any> = (props) => {
 																<List component='ul'>
 																	<ListItem className='user-col1'>
 																		<Box display='flex'>
-																			{selectedUser && selectedUser.imagePath ? (
-																				<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
-																			) : (
-																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(selectedUser.backGroundColorCode),
-																						color: getRandomColor(selectedUser.colorCode),
-																					}}
-																				>
-																					{getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: selectedUser.fullName,
-																					})}
-																				</Avatar>
-																			)}
+																			<Box className='contributors'>
+																				<AvatarGroup className='contributor-list'>
+																					{selectedUser && selectedUser.imagePath ? (
+																						<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
+																					) : (
+																						<Avatar
+																							style={{
+																								backgroundColor: getRandomBackgroundColor(
+																									selectedUser.backGroundColorCode
+																								),
+																								color: getRandomColor(selectedUser.colorCode),
+																							}}
+																						>
+																							{getUserName({
+																								firstName: '',
+																								lastName: '',
+																								fullName: selectedUser.fullName,
+																							})}
+																						</Avatar>
+																					)}
+																				</AvatarGroup>
+																			</Box>
 																			<Box className='contributor-user-info'>
 																				<Typography variant='h4'>{selectedUser.fullName}</Typography>
 																				<Typography variant='body2'>
@@ -698,21 +705,19 @@ export const TeamsKr: React.FC<any> = (props) => {
 						saveButtonText={'Next'}
 						showBackButton={currentScreen !== 0}
 						backButton={
-							<div className='teams-okr-btns.contributorPopup'>
-								<Button
-									className='backBtn'
-									onClick={() => {
-										if (currentScreen === 2) {
-											handleBack(1);
-										} else if (currentScreen === 1) {
-											handleNext(0);
-										}
-									}}
-								>
-									{<KeyboardBackspaceIcon />}
-									{t('back')}
-								</Button>
-							</div>
+							<Button
+								className='backBtn'
+								onClick={() => {
+									if (currentScreen === 2) {
+										handleBack(1);
+									} else if (currentScreen === 1) {
+										handleNext(0);
+									}
+								}}
+							>
+								{<KeyboardBackspaceIcon />}
+								{t('back')}
+							</Button>
 						}
 						drawerClassName={'okr-right-panel kr-sub-panel'}
 					/>
