@@ -3283,8 +3283,7 @@ span.text-name {
 .assign-target-panel{
 	.kr-contributor-listing{
 		padding-top:0;
-		.kr-contributor-list-head,
-		.kr-contributor-list-content{
+		.kr-contributor-list-head{
 			.MuiList-root {
 				.user-col1{
 					width: 45%;
@@ -3294,6 +3293,21 @@ span.text-name {
 				}
 				.user-col3{
 					width: 25%;
+				}
+			}
+		}
+		.kr-contributor-list-content{
+			.kr-contributor-list-row{
+				.MuiList-root {
+					.user-col1{
+						width: 45%;
+					}
+					.user-col2{
+						width: 30%;
+					}
+					.user-col3{
+						width: 25%;
+					}
 				}
 			}
 		}
