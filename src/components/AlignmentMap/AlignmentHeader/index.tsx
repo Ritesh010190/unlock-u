@@ -672,6 +672,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						'activeTab',
 						activeTabName.length === 2 ? `directReport_${activeTabName[1]}` : 'directReport_compact'
 					);
+				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'okrView') {
+					setTabValue(0);
+					setTabButtonFilter('okrView');
+					setTabFilter(activeTabName.length === 2 ? activeTabName[1] : 'compact');
+					setLocalStorageItem('activeTab', activeTabName.length === 2 ? `okr_${activeTabName[1]}` : 'okr_compact');
 				}
 				removeLocalStorageItem('backUrl');
 			}
@@ -707,9 +712,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									<Typography variant='h3' className='page-title'>
 										{currentUser.firstName}'s {t('alignmentMap')}
 									</Typography>
-									<Box className='goal-okr-filter alignment-map-filter'>
-										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
-									</Box>
+									{/*
+										<Box className='goal-okr-filter alignment-map-filter'>
+											<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
+										</Box>
+									*/}
 								</Fragment>
 							) : (
 								<Fragment>
