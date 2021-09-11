@@ -661,20 +661,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									{alignmentMap &&
 										okr.employeeId &&
 										userDetail.employeeId !== okr.employeeId && [
-											okr.isVirtualLink && !okr.isMyOkr && (
-												<MenuItem
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														redirectViewOkr(okr.employeeId, 'peopleView');
-													}}
-												>
-													<ListItemIcon>
-														<ViewPeopleOkrIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('viewOkr')} />
-												</MenuItem>
-											),
 											<MenuItem
 												key='menuItemGiveFeedback'
 												onClick={() => {
@@ -709,6 +695,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
+											(okr.isVirtualLink || okr.isParentVirtualLink) && !okr.isMyOkr && (
+												<MenuItem
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														redirectViewOkr(okr.employeeId, 'okrView');
+													}}
+												>
+													<ListItemIcon>
+														<ViewPeopleOkrIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('viewOkr')} />
+												</MenuItem>
+											),
 											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && !kr.isContributor && (
 												<MenuItem
 													key={'become-a-contributor'}
