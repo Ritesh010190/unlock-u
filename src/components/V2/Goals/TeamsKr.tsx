@@ -499,18 +499,16 @@ export const TeamsKr: React.FC<any> = (props) => {
 						children={
 							<Box className='okr-drawer-content'>
 								{currentScreen === 2 ? (
-									<Box className='contributors contibutor-score teams-data'>
-										<Box className='tree-view-popover'>
-											<TeamContributorDetail
-												t={t}
-												selectedContributorDetails={selectedContributorDetails}
-												keyAttribute={keyAttribute}
-												okrMasterData={okrMasterData}
-												onHandleCancelClick={handleCancel}
-												handleBack={handleBack}
-												onSaveContributorDetailClick={onSaveContributorDetailClick}
-											></TeamContributorDetail>
-										</Box>
+									<Box className='kr-assign-contributor'>
+										<TeamContributorDetail
+											t={t}
+											selectedContributorDetails={selectedContributorDetails}
+											keyAttribute={keyAttribute}
+											okrMasterData={okrMasterData}
+											onHandleCancelClick={handleCancel}
+											handleBack={handleBack}
+											onSaveContributorDetailClick={onSaveContributorDetailClick}
+										></TeamContributorDetail>
 										{modalProps && modalProps.open && (
 											<AlertDialog
 												module='organization'
