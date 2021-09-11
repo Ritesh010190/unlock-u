@@ -3355,6 +3355,7 @@ span.text-name {
 								}
 							}
 							.edit-btn{
+								display: none;
 								svg{
 									path{
 										fill: $color1;
@@ -3382,10 +3383,29 @@ span.text-name {
 						}
 						.user-col3{
 							width: 20%;
+							.MuiInputLabel-root {
+								display: none;
+							}
+							.MuiInputBase-input{
+								padding:0;
+								width: 4.5em;
+							}
+							button{
+								padding:0;
+							}
 						}
 					}
 					.teams-chips{
 						margin-top: 0.25em;
+					}
+					&:hover{
+						.MuiList-root {
+							.user-col2{
+								.edit-btn{
+									display: block;
+								}
+							}
+						}
 					}
 				}
 			}

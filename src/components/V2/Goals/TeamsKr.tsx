@@ -605,7 +605,20 @@ export const TeamsKr: React.FC<any> = (props) => {
 																	</ListItem>
 																	<ListItem className='user-col3'>
 																		<Box className='date-settings'>
-																			<Box className='calender-date'>{getMonthDate(selectedUser.dueDate)}</Box>
+																			<Box className='calender-date'>
+																				<DatePicker
+																					value={getMonthDate(selectedUser.dueDate)}
+																					name={''}
+																					showLabel={false}
+																					minDate={new Date()}
+																					maxDate={new Date()}
+																					error={''}
+																					helperText={''}
+																					format='MMM d'
+																					disableToolbar={false}
+																					module='goal'
+																				/>
+																			</Box>
 																			<Typography variant='body2'>
 																				{`${t('cycle')}: `}
 																				{props.goalDetail && props.goalDetail?.okr?.goalTypeId

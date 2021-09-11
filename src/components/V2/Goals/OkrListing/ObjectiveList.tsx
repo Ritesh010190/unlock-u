@@ -430,7 +430,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
 									<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
-									<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+									<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col4'>
@@ -650,7 +650,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
 													<Box className='calender-date'>{getMonthDate(kr.dueDate)}</Box>
-													<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+													<Typography variant='body2'>
+														{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
+													</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>

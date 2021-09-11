@@ -152,7 +152,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
 									<Box className='calender-date'>{getMonthDate(okr?.dueDate)} </Box>
-									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+									<Typography variant='body2'>{`${t('cycle')}: ${okr?.cycle}`}</Typography>
 								</Box>
 							</Box>
 
