@@ -14,11 +14,15 @@ import {
 	InputAdornment,
 	Button,
 	Chip,
+	Popper,
+	Grow,
+	ClickAwayListener,
+	FormLabel,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
-import { SearchIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import DatePicker from '../../../components/Common/DatePicker';
@@ -30,6 +34,7 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import { SearchUsers } from '../../Common/SearchUsers';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -68,6 +73,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
+	const [openTarget, setOpenTarget] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
@@ -466,6 +473,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
+	const handleTarget = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		setOpenTarget(anchorEl ? false : true);
+	};
 
 	return (
 		<Fragment>
@@ -572,6 +585,72 @@ export const TeamsKr: React.FC<any> = (props) => {
 																			{selectedUser.startValue} / {getCurrencyIconSpan()}
 																			{selectedUser.targetValue}
 																		</Typography>
+																		<OKRButton
+																			className='target-btn'
+																			disabled={false}
+																			icon={<AddIconSvg />}
+																			text={t('target')}
+																			handleClick={handleTarget}
+																		/>
+																		<Popper
+																			className='popper-progress-bar popper-contributor-progress'
+																			open={openTarget}
+																			anchorEl={anchorEl || null}
+																			placement='bottom'
+																			//transition
+																		>
+																			{({ TransitionProps }) => (
+																				<Grow {...TransitionProps}>
+																					<ClickAwayListener onClickAway={handleClose}>
+																						<Box className='popper-inner'>
+																							<Box className='kr-metrics-fileds'>
+																								<Box className='kr-metrics-fileds-wrap'>
+																									<Box display='flex'>
+																										<TextField
+																											value={'0'}
+																											className='current-value'
+																											label={t('start')}
+																											placeholder='0'
+																											fullWidth
+																											InputLabelProps={{
+																												shrink: true,
+																											}}
+																											InputProps={{
+																												startAdornment: (
+																													<InputAdornment position='start'>
+																														<PercentageIcon />
+																													</InputAdornment>
+																												),
+																											}}
+																										/>
+																										<Box className='matrics-field-seprator' component='span'>
+																											{'/'}
+																										</Box>
+																										<TextField
+																											value={'0'}
+																											className='target-value'
+																											label={t('target')}
+																											placeholder='0'
+																											fullWidth
+																											InputLabelProps={{
+																												shrink: true,
+																											}}
+																											InputProps={{
+																												startAdornment: (
+																													<InputAdornment position='start'>
+																														<PercentageIcon />
+																													</InputAdornment>
+																												),
+																											}}
+																										/>
+																									</Box>
+																								</Box>
+																							</Box>
+																						</Box>
+																					</ClickAwayListener>
+																				</Grow>
+																			)}
+																		</Popper>
 																	</ListItem>
 																	<ListItem className='user-col3'>
 																		<Box className='date-settings'>

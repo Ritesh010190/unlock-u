@@ -3346,6 +3346,21 @@ span.text-name {
 									align-items: center;
 								}
 							}
+							.target-btn{
+								padding:0;
+								color: $color1;
+								.MuiTouchRipple-root{
+									display:none;
+								}
+								svg{
+									path{
+										fill: $color1;
+									}
+								}
+								&:hover{
+									background: transparent;
+								}
+							}
 						}
 						.user-col3{
 							width: 25%;
@@ -3354,6 +3369,40 @@ span.text-name {
 					.teams-chips{
 						margin-top: 0.25em;
 					}
+				}
+			}
+		}
+	}
+}
+.popper-progress-bar{
+    min-width: 442px;
+    max-width: 442px;
+	.kr-metrics-fileds {
+		padding-bottom: 0;
+		max-width: 100%;
+		.MuiFormLabel-root {
+			position: static;
+			transform: unset;
+			font-size: $textSize1;
+			line-height: $lineHeightBody;
+			color: $color9;
+			padding-bottom: 0.5em;
+		}
+		.MuiInput-root {
+			padding: 0;
+			margin: 0;
+			font-size: $textSize1;
+			border-bottom: 0;
+			input {
+				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+				padding: 0 0 0.375em;
+			}
+		}
+		.MuiTextField-root{
+			.MuiInput-underline{
+				&:after,
+				&:before{
+					display:none;
 				}
 			}
 		}

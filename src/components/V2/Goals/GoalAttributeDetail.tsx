@@ -1108,7 +1108,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
 																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
-																						<Typography variant='body2'>Myself</Typography>
+																						<Typography variant='body2'>{t('mySelfLabel')}</Typography>
 																					) : (
 																						<></>
 																					)
@@ -1176,7 +1176,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			<ListItemText
 																				className='contributor-name myself-owner'
 																				primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-																				secondary={<Typography variant='body2'>Myself</Typography>}
+																				secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 																			/>
 																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
 																		</Box>
