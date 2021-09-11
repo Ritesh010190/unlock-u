@@ -596,63 +596,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 																			text={t('target')}
 																			handleClick={handleTarget}
 																		/>
-																		<Popper
-																			className='popper-progress-bar popper-contributor-progress'
-																			open={openTarget}
-																			anchorEl={anchorEl}
-																			placement='bottom'
-																			//transition
-																		>
-																			{({ TransitionProps }) => (
-																				<Grow {...TransitionProps}>
-																					<ClickAwayListener onClickAway={handleTargetClose}>
-																						<Box className='popper-inner'>
-																							<Box className='kr-metrics-fileds'>
-																								<Box className='kr-metrics-fileds-wrap'>
-																									<Box display='flex'>
-																										<TextField
-																											className='current-value'
-																											label={t('start')}
-																											placeholder='0'
-																											fullWidth
-																											InputLabelProps={{
-																												shrink: true,
-																											}}
-																											InputProps={{
-																												startAdornment: (
-																													<InputAdornment position='start'>
-																														<PercentageIcon />
-																													</InputAdornment>
-																												),
-																											}}
-																										/>
-																										<Box className='matrics-field-seprator' component='span'>
-																											{'/'}
-																										</Box>
-																										<TextField
-																											className='target-value'
-																											label={t('target')}
-																											placeholder='0'
-																											fullWidth
-																											InputLabelProps={{
-																												shrink: true,
-																											}}
-																											InputProps={{
-																												startAdornment: (
-																													<InputAdornment position='start'>
-																														<PercentageIcon />
-																													</InputAdornment>
-																												),
-																											}}
-																										/>
-																									</Box>
-																								</Box>
-																							</Box>
-																						</Box>
-																					</ClickAwayListener>
-																				</Grow>
-																			)}
-																		</Popper>
 																	</ListItem>
 																	<ListItem className='user-col3'>
 																		<Box className='date-settings'>
@@ -807,6 +750,63 @@ export const TeamsKr: React.FC<any> = (props) => {
 						}
 						drawerClassName={'okr-right-panel kr-sub-panel'}
 					/>
+					<Popper
+						className='popper-progress-bar popper-contributor-progress'
+						open={openTarget}
+						anchorEl={anchorEl}
+						placement='bottom'
+						//transition
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<ClickAwayListener onClickAway={handleTargetClose}>
+									<Box className='popper-inner'>
+										<Box className='kr-metrics-fileds'>
+											<Box className='kr-metrics-fileds-wrap'>
+												<Box display='flex'>
+													<TextField
+														className='current-value'
+														label={t('start')}
+														placeholder='0'
+														fullWidth
+														InputLabelProps={{
+															shrink: true,
+														}}
+														InputProps={{
+															startAdornment: (
+																<InputAdornment position='start'>
+																	<PercentageIcon />
+																</InputAdornment>
+															),
+														}}
+													/>
+													<Box className='matrics-field-seprator' component='span'>
+														{'/'}
+													</Box>
+													<TextField
+														className='target-value'
+														label={t('target')}
+														placeholder='0'
+														fullWidth
+														InputLabelProps={{
+															shrink: true,
+														}}
+														InputProps={{
+															startAdornment: (
+																<InputAdornment position='start'>
+																	<PercentageIcon />
+																</InputAdornment>
+															),
+														}}
+													/>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								</ClickAwayListener>
+							</Grow>
+						)}
+					</Popper>
 				</Box>
 			) : (
 				<span></span>
