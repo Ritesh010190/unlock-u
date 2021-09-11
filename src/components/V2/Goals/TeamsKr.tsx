@@ -205,6 +205,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleCancel = () => {
 		setCurrentScreen(0);
 		handleClose();
+		setAnchorEl(null);
+		setOpenTarget(false);
 	};
 
 	const handleBack = (screenNum: number) => {
@@ -474,10 +476,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 		}, 100);
 	};
 	const handleTarget = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenTarget(anchorEl ? false : true);
+		setAnchorEl(e.currentTarget);
+		setOpenTarget(true);
+	};
+	const handleTargetClose = (e: any) => {
+		setAnchorEl(null);
+		setOpenTarget(false);
 	};
 
 	return (
@@ -595,19 +599,18 @@ export const TeamsKr: React.FC<any> = (props) => {
 																		<Popper
 																			className='popper-progress-bar popper-contributor-progress'
 																			open={openTarget}
-																			anchorEl={anchorEl || null}
+																			anchorEl={anchorEl}
 																			placement='bottom'
 																			//transition
 																		>
 																			{({ TransitionProps }) => (
 																				<Grow {...TransitionProps}>
-																					<ClickAwayListener onClickAway={handleClose}>
+																					<ClickAwayListener onClickAway={handleTargetClose}>
 																						<Box className='popper-inner'>
 																							<Box className='kr-metrics-fileds'>
 																								<Box className='kr-metrics-fileds-wrap'>
 																									<Box display='flex'>
 																										<TextField
-																											value={'0'}
 																											className='current-value'
 																											label={t('start')}
 																											placeholder='0'
@@ -627,7 +630,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 																											{'/'}
 																										</Box>
 																										<TextField
-																											value={'0'}
 																											className='target-value'
 																											label={t('target')}
 																											placeholder='0'
