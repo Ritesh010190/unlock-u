@@ -9,7 +9,7 @@ import {
 	ListItemIcon,
 	ListItemText,
 	Collapse,
-	List
+	List,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import _ from 'lodash';
@@ -51,7 +51,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	}, [completeOrgData]);
 
 	useEffect(() => {
-		if(selectedTeamIds !== undefined){
+		if (selectedTeamIds !== undefined) {
 			setSelectedTeamIds(selectedTeamIds);
 		}
 	}, [selectedTeamIds]);
@@ -109,94 +109,92 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				children={
 					<Box className='okr-drawer-content'>
 						<Box className='assign-contributor-panel'>
-								{treeNodesData != null && treeNodesData.length > 0 ? (
-									<Fragment>
-										<Box className='contributor-search'>
-											<SearchUsers
-												module={'myGoal'}
-												{...props}
-												onSelectedUser={() => { }}
-												onInputChange={() => { }}
-												showTeamsUsersOnly={true}
-												linkObjectiveData={searchTeamUsers}
-												linkSelectedOwner={userSelected}
-												placeHolderText={t('SearchTeamOtherColleague')}
-											/>
-										</Box>
-										<Box className='teams-nested-list'>
-											<List component='div' disablePadding className='assigned-team-list'>
-												{treeNodesData != null && treeNodesData.length > 0 ? (
-													treeNodesData.map((item: any) => (
-														<Fragment>
-															<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
-																<ListItemIcon>
-																	<Checkbox
-																		inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																		onChange={(e) => {
-																			parentSelected(item, e);
-																		}}
-																		checked={isParentChecked}
-																		indeterminate={
-																			selectedTeamIds.length === 0
-																				? false
-																				: completeOrgData &&
-																					completeOrgData[0].children.length > selectedTeamIds.length
-																					? true
-																					: false
-																		}
-																	/>
-																</ListItemIcon>
-																<ListItemText>
-																	<UserInfo userInfo={item} chartProps={props} />
-																</ListItemText>
-															</ListItem>
-															<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
-																<List component='div' disablePadding>
-																	{item.children.map((child: any) => (
-																		<ListItem id={`custom-scroll-id-${child.id}`} button>
-																			<ListItemIcon>
-																				<Checkbox
-																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																					checked={selectedTeamIds.indexOf(child.id) !== -1}
-																					onChange={(e) => {
-																						childSelected(child, e);
-																					}}
-																				/>
-																			</ListItemIcon>
-																			<ListItemText>
-																				<UserInfo userInfo={child} chartProps={props} />
-																			</ListItemText>
-																		</ListItem>
-																	))}
-																</List>
-															</Collapse>
-														</Fragment>
-													))
-												) : (
-													<></>
-												)}
-											</List>
-										</Box>
-									</Fragment>
-								) : teamsLoading ? (
-									<Box className='teams-loader'>
-										<span>Loading...</span>
+							{treeNodesData != null && treeNodesData.length > 0 ? (
+								<Fragment>
+									<Box className='contributor-search'>
+										<SearchUsers
+											module={'myGoal'}
+											{...props}
+											onSelectedUser={() => {}}
+											onInputChange={() => {}}
+											showTeamsUsersOnly={true}
+											linkObjectiveData={searchTeamUsers}
+											linkSelectedOwner={userSelected}
+											placeHolderText={t('SearchTeamOtherColleague')}
+										/>
 									</Box>
-								) : (
-									<Box className='search-no-record ' display='flex' justifyContent='center'>
-										<Box className='no-record-message' textAlign='center'>
-											<Typography variant='h2' component='h2'>
-												{t('CommonOOPS')}
-											</Typography>
-											<Typography variant='h3' component='h3'>
-												{t('globalSearchNoRecord')}
-											</Typography>
-											<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-										</Box>
+									<Box className='teams-nested-list'>
+										<List component='div' disablePadding className='assigned-team-list'>
+											{treeNodesData != null && treeNodesData.length > 0 ? (
+												treeNodesData.map((item: any) => (
+													<Fragment>
+														<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
+															<ListItemIcon>
+																<Checkbox
+																	inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																	onChange={(e) => {
+																		parentSelected(item, e);
+																	}}
+																	checked={isParentChecked}
+																	indeterminate={
+																		selectedTeamIds.length === 0
+																			? false
+																			: completeOrgData && completeOrgData[0].children.length > selectedTeamIds.length
+																			? true
+																			: false
+																	}
+																/>
+															</ListItemIcon>
+															<ListItemText>
+																<UserInfo userInfo={item} chartProps={props} />
+															</ListItemText>
+														</ListItem>
+														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
+															<List component='div' disablePadding>
+																{item.children.map((child: any) => (
+																	<ListItem id={`custom-scroll-id-${child.id}`} button>
+																		<ListItemIcon>
+																			<Checkbox
+																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																				checked={selectedTeamIds.indexOf(child.id) !== -1}
+																				onChange={(e) => {
+																					childSelected(child, e);
+																				}}
+																			/>
+																		</ListItemIcon>
+																		<ListItemText>
+																			<UserInfo userInfo={child} chartProps={props} />
+																		</ListItemText>
+																	</ListItem>
+																))}
+															</List>
+														</Collapse>
+													</Fragment>
+												))
+											) : (
+												<></>
+											)}
+										</List>
 									</Box>
-								)}
-							</Box>
-						
+								</Fragment>
+							) : teamsLoading ? (
+								<Box className='teams-loader'>
+									<span>Loading...</span>
+								</Box>
+							) : (
+								<Box className='search-no-record ' display='flex' justifyContent='center'>
+									<Box className='no-record-message' textAlign='center'>
+										<Typography variant='h2' component='h2'>
+											{t('CommonOOPS')}
+										</Typography>
+										<Typography variant='h3' component='h3'>
+											{t('globalSearchNoRecord')}
+										</Typography>
+										<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+									</Box>
+								</Box>
+							)}
+						</Box>
 					</Box>
 				}
 				moreButton={false}

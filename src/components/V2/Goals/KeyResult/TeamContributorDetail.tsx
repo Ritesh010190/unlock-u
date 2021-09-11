@@ -293,15 +293,15 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 					</Button>
 				}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
+			/>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
-				{modalProps && modalProps.open && (
-					<AlertDialog
-						module='organization'
-						message={modalProps.message}
-						handleCloseModal={handleCloseModal}
-						modalOpen={modalProps.open}
-					/>
-				)}
+			)}
 		</Fragment>
 	);
 };

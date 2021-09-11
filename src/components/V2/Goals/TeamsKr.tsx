@@ -1,11 +1,6 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import {
-	Avatar,
-	Box,
-	Typography,
-	ListItemText,
-} from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor} from '../../../config/utils';
+import { Avatar, Box, Typography, ListItemText } from '@material-ui/core';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
 import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
@@ -174,40 +169,40 @@ export const TeamsKr: React.FC<any> = (props) => {
 						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
 					}
 				>
-					{
-						currentScreen === 2 ? 
-							<TeamContributorDetail
-								{...props}
-								t={t}
-								selectedContributorDetails={selectedContributorDetails}
-								keyAttribute={keyAttribute}
-								okrMasterData={okrMasterData}
-								onHandleCancelClick={handleCancel}
-								handleBack={handleBack}
-								onSaveContributorDetailClick={onSaveContributorDetailClick}
-								modalProps={modalProps}
-								handleCloseModal={handleCloseModal}
-							/>
-						 : currentScreen === 0 ? 
-							<TeamMembersList
-								{...props}
-								handleBack={handleBack}
-								handleNext={handleNext}
-								handleCancel={handleCancel}
-								setSelectedTeamIds={setSelectedTeamIds}
-								selectedTeamIds={selectedTeamIds}
-								isParentChecked={isParentChecked}
-								setIsParentChecked={setIsParentChecked}
-								prepareContributorList={prepareContributorList}
-							/> :
-							<ContributorList 
-								{...props}
-								handleBack={handleBack}
-								handleNext={handleNext}
-								handleCancel={handleCancel}
-								contributorList={selectedUsersData}
-							/>
-					}
+					{currentScreen === 2 ? (
+						<TeamContributorDetail
+							{...props}
+							t={t}
+							selectedContributorDetails={selectedContributorDetails}
+							keyAttribute={keyAttribute}
+							okrMasterData={okrMasterData}
+							onHandleCancelClick={handleCancel}
+							handleBack={handleBack}
+							onSaveContributorDetailClick={onSaveContributorDetailClick}
+							modalProps={modalProps}
+							handleCloseModal={handleCloseModal}
+						/>
+					) : currentScreen === 0 ? (
+						<TeamMembersList
+							{...props}
+							handleBack={handleBack}
+							handleNext={handleNext}
+							handleCancel={handleCancel}
+							setSelectedTeamIds={setSelectedTeamIds}
+							selectedTeamIds={selectedTeamIds}
+							isParentChecked={isParentChecked}
+							setIsParentChecked={setIsParentChecked}
+							prepareContributorList={prepareContributorList}
+						/>
+					) : (
+						<ContributorList
+							{...props}
+							handleBack={handleBack}
+							handleNext={handleNext}
+							handleCancel={handleCancel}
+							contributorList={selectedUsersData}
+						/>
+					)}
 				</Box>
 			) : (
 				<span></span>

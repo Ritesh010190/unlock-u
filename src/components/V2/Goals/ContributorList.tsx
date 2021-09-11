@@ -52,7 +52,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 	}, [contributorList]);
 
-
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
@@ -165,7 +164,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		setAnchorE2(null);
 		setOpenTarget(false);
 		setOpenId(0);
-	}
+	};
 	return (
 		<Fragment>
 			{open ? (
@@ -181,159 +180,156 @@ export const ContributorList: React.FC<any> = (props) => {
 						children={
 							<Box className='okr-drawer-content'>
 								<Box className='assign-target-panel'>
-										<Box className='kr-contributor-listing' onClick={() => { }}>
-											<Box className='kr-contributor-list-head'>
-												<List component='ul'>
-													<ListItem className='user-col1'>
-														<Typography variant='body2'>{t('nameLabel')}</Typography>
-													</ListItem>
-													<ListItem className='user-col2'>
-														<Typography variant='body2'>{t('startTarget')}</Typography>
-													</ListItem>
-													<ListItem className='user-col3'>
-														<Typography variant='body2'>{t('commonDueDate')}</Typography>
-													</ListItem>
-												</List>
-											</Box>
+									<Box className='kr-contributor-listing' onClick={() => {}}>
+										<Box className='kr-contributor-list-head'>
+											<List component='ul'>
+												<ListItem className='user-col1'>
+													<Typography variant='body2'>{t('nameLabel')}</Typography>
+												</ListItem>
+												<ListItem className='user-col2'>
+													<Typography variant='body2'>{t('startTarget')}</Typography>
+												</ListItem>
+												<ListItem className='user-col3'>
+													<Typography variant='body2'>{t('commonDueDate')}</Typography>
+												</ListItem>
+											</List>
+										</Box>
 
-											<Box className='kr-contributor-list-content'>
-												{selectedUsersData.length > 0 &&
-													selectedUsersData.map((selectedUser: any) => (
-														<Box className='kr-contributor-list-row'>
-															<Box>
-																<List component='ul'>
-																	<ListItem className='user-col1'>
-																		<Box display='flex'>
-																			<Box className='contributors'>
-																				<AvatarGroup className='contributor-list'>
-																					{selectedUser && selectedUser.imagePath ? (
-																						<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
-																					) : (
-																						<Avatar
-																							style={{
-																								backgroundColor: getRandomBackgroundColor(
-																									selectedUser.backGroundColorCode
-																								),
-																								color: getRandomColor(selectedUser.colorCode),
-																							}}
-																						>
-																							{getUserName({
-																								firstName: '',
-																								lastName: '',
-																								fullName: selectedUser.fullName,
-																							})}
-																						</Avatar>
-																					)}
-																				</AvatarGroup>
-																			</Box>
-																			<Box className='contributor-user-info'>
-																				<Typography variant='h4'>{selectedUser.fullName}</Typography>
-																				<Typography variant='body2'>
-																					{selectedUser.secondaryText ? (
-																						<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
-																					) : (
-																						''
-																					)}
-																				</Typography>
-																				<Box className='teams-chips'>
-																					<Chip label={'Team Name'} />
-																				</Box>
+										<Box className='kr-contributor-list-content'>
+											{selectedUsersData.length > 0 &&
+												selectedUsersData.map((selectedUser: any) => (
+													<Box className='kr-contributor-list-row'>
+														<Box>
+															<List component='ul'>
+																<ListItem className='user-col1'>
+																	<Box display='flex'>
+																		<Box className='contributors'>
+																			<AvatarGroup className='contributor-list'>
+																				{selectedUser && selectedUser.imagePath ? (
+																					<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
+																				) : (
+																					<Avatar
+																						style={{
+																							backgroundColor: getRandomBackgroundColor(
+																								selectedUser.backGroundColorCode
+																							),
+																							color: getRandomColor(selectedUser.colorCode),
+																						}}
+																					>
+																						{getUserName({
+																							firstName: '',
+																							lastName: '',
+																							fullName: selectedUser.fullName,
+																						})}
+																					</Avatar>
+																				)}
+																			</AvatarGroup>
+																		</Box>
+																		<Box className='contributor-user-info'>
+																			<Typography variant='h4'>{selectedUser.fullName}</Typography>
+																			<Typography variant='body2'>
+																				{selectedUser.secondaryText ? (
+																					<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																				) : (
+																					''
+																				)}
+																			</Typography>
+																			<Box className='teams-chips'>
+																				<Chip label={'Team Name'} />
 																			</Box>
 																		</Box>
-																	</ListItem>
-																	<ListItem className='user-col2'>
-																		{
-																			(
-																				selectedMetricDetail.selectedMetric.metricId &&
-																				selectedMetricDetail.selectedMetric.metricId !== 5 &&
-																				selectedMetricDetail.selectedMetric.metricId !== 4) &&
-																			(
-																				<Box>
-																					<Typography variant='body1'>
-																						{getCurrencyIconSpan()}
-																						{selectedUser.startValue} / {getCurrencyIconSpan()}
-																						{selectedUser.targetValue}
-																					</Typography>
-																					<OKRButton
-																						className={'edit-btn'}
-																						icon={<EditIcon />}
-																						title={t('editLabel')}
-																						handleClick={(e) => {handleTarget(e, selectedUser.id)}}
-																					/>
-																					<OKRButton
-																						className='target-btn'
-																						disabled={false}
-																						icon={<AddIconSvg />}
-																						text={t('target')}
-																						handleClick={(e) => {handleTarget(e, selectedUser.id)}}
-																					/>
-																					<Popper
-																						className='popper-progress-bar popper-contributor-progress'
-																						open={openTarget && openId == selectedUser.id}
-																						anchorEl={anchorE2 || null}
-																						placement='bottom'
+																	</Box>
+																</ListItem>
+																<ListItem className='user-col2'>
+																	{selectedMetricDetail.selectedMetric.metricId &&
+																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
+																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
+																			<Box>
+																				<Typography variant='body1'>
+																					{getCurrencyIconSpan()}
+																					{selectedUser.startValue} / {getCurrencyIconSpan()}
+																					{selectedUser.targetValue}
+																				</Typography>
+																				<OKRButton
+																					className={'edit-btn'}
+																					icon={<EditIcon />}
+																					title={t('editLabel')}
+																					handleClick={(e) => {
+																						handleTarget(e, selectedUser.id);
+																					}}
+																				/>
+																				<OKRButton
+																					className='target-btn'
+																					disabled={false}
+																					icon={<AddIconSvg />}
+																					text={t('target')}
+																					handleClick={(e) => {
+																						handleTarget(e, selectedUser.id);
+																					}}
+																				/>
+																				<Popper
+																					className='popper-progress-bar popper-contributor-progress'
+																					open={openTarget && openId == selectedUser.id}
+																					anchorEl={anchorE2 || null}
+																					placement='bottom'
 																					//transition
-																					>
-																						{({ TransitionProps }) => (
-																							<Grow {...TransitionProps}>
-																								<ClickAwayListener onClickAway={handleClosePopup}>
-																									<Box className='popper-inner'>
-																										<Box className='kr-metrics-fileds'>
-																											<Box className='kr-metrics-fileds-wrap'>
-																												<Box display='flex'>
-																													<CurrentInputValue
-																														keyAttribute={keyAttribute}
-																														selectedMetricDetail={selectedMetricDetail}
-																														data={selectedUser}
-																														valueChanged={valueChanged}
-																														getCurrencyIcon={getCurrencyIcon}
-																													/>
-																													<Box className='matrics-field-seprator' component='span'>
-																														{'/'}
-																													</Box>
-																													<TargetInputValue
-																														keyAttribute={keyAttribute}
-																														selectedMetricDetail={selectedMetricDetail}
-																														data={selectedUser}
-																														valueChanged={valueChanged}
-																														getCurrencyIcon={getCurrencyIcon}
-																													/>
+																				>
+																					{({ TransitionProps }) => (
+																						<Grow {...TransitionProps}>
+																							<ClickAwayListener onClickAway={handleClosePopup}>
+																								<Box className='popper-inner'>
+																									<Box className='kr-metrics-fileds'>
+																										<Box className='kr-metrics-fileds-wrap'>
+																											<Box display='flex'>
+																												<CurrentInputValue
+																													keyAttribute={keyAttribute}
+																													selectedMetricDetail={selectedMetricDetail}
+																													data={selectedUser}
+																													valueChanged={valueChanged}
+																													getCurrencyIcon={getCurrencyIcon}
+																												/>
+																												<Box className='matrics-field-seprator' component='span'>
+																													{'/'}
 																												</Box>
+																												<TargetInputValue
+																													keyAttribute={keyAttribute}
+																													selectedMetricDetail={selectedMetricDetail}
+																													data={selectedUser}
+																													valueChanged={valueChanged}
+																													getCurrencyIcon={getCurrencyIcon}
+																												/>
 																											</Box>
 																										</Box>
 																									</Box>
-																								</ClickAwayListener>
-																							</Grow>
-																						)}
-																					</Popper>
-																				</Box>
-																			)
-																		}
-																	</ListItem>
-																	<ListItem className='user-col3'>
-																		<Box className='date-settings'>
-																			<Box className='calender-date'>
-																				{/*getMonthDate(selectedUser.dueDate)*/}
-																				<DueDateInput 
-																					data={selectedUser}
-																					valueChanged={valueChanged}
-																				/>
+																								</Box>
+																							</ClickAwayListener>
+																						</Grow>
+																					)}
+																				</Popper>
 																			</Box>
-																			<Typography variant='body2'>
-																				{`${t('cycle')}: `}
-																				{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-																					? props.goalDetail.okr.dueCycle
-																					: props.objectiveDetail.dueCycle}
-																			</Typography>
+																		)}
+																</ListItem>
+																<ListItem className='user-col3'>
+																	<Box className='date-settings'>
+																		<Box className='calender-date'>
+																			{/*getMonthDate(selectedUser.dueDate)*/}
+																			<DueDateInput data={selectedUser} valueChanged={valueChanged} />
 																		</Box>
-																	</ListItem>
-																</List>
-															</Box>
+																		<Typography variant='body2'>
+																			{`${t('cycle')}: `}
+																			{props.goalDetail && props.goalDetail?.okr?.goalTypeId
+																				? props.goalDetail.okr.dueCycle
+																				: props.objectiveDetail.dueCycle}
+																		</Typography>
+																	</Box>
+																</ListItem>
+															</List>
 														</Box>
-													))}
-											</Box>
+													</Box>
+												))}
 										</Box>
 									</Box>
+								</Box>
 							</Box>
 						}
 						moreButton={false}
@@ -366,7 +362,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		</Fragment>
 	);
 };
-
 
 export const CurrentInputValue = (props: any) => {
 	return (
@@ -406,7 +401,7 @@ export const CurrentInputValue = (props: any) => {
 			}
 		/>
 	);
-}
+};
 
 export const TargetInputValue = (props: any) => {
 	return (
@@ -442,14 +437,11 @@ export const TargetInputValue = (props: any) => {
 			}}
 			error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
 			helperText={
-				props.data['invalid'] && props.data['invalid']['targetValue']
-					? props.data['invalid']['targetValue']
-					: ''
+				props.data['invalid'] && props.data['invalid']['targetValue'] ? props.data['invalid']['targetValue'] : ''
 			}
 		/>
 	);
-}
-
+};
 
 export const DueDateInput = (props: any) => {
 	const [endDate, setEndDate] = useState('');
@@ -473,7 +465,7 @@ export const DueDateInput = (props: any) => {
 			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 		/>
 	);
-}
+};
 
 export const PageFormSection = (props: any) => {
 	const [startDate, setStartDate] = useState('');
@@ -512,8 +504,8 @@ export const PageFormSection = (props: any) => {
 
 			<div className='assign-target-title disp-flex'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
-					props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-					props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -553,8 +545,8 @@ export const PageFormSection = (props: any) => {
 				/>
 			</Box>
 			{props.selectedMetricDetail.selectedMetric.metricId &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField
