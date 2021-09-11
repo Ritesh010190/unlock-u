@@ -22,7 +22,7 @@ import {
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
-import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, EditIcon, SearchIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import DatePicker from '../../../components/Common/DatePicker';
@@ -590,6 +590,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 																			{selectedUser.targetValue}
 																		</Typography>
 																		<OKRButton
+																			className={'edit-btn'}
+																			icon={<EditIcon />}
+																			title={t('editLabel')}
+																			handleClick={handleTarget}
+																		/>
+																		<OKRButton
 																			className='target-btn'
 																			disabled={false}
 																			icon={<AddIconSvg />}
@@ -601,6 +607,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 																		<Box className='date-settings'>
 																			<Box className='calender-date'>{getMonthDate(selectedUser.dueDate)}</Box>
 																			<Typography variant='body2'>
+																				{`${t('cycle')}: `}
 																				{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 																					? props.goalDetail.okr.dueCycle
 																					: props.objectiveDetail.dueCycle}

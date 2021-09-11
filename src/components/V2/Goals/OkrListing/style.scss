@@ -3321,29 +3321,47 @@ span.text-name {
 			padding-top:0;
 			.kr-contributor-list-head{
 				.MuiList-root {
+					.MuiListItem-gutters{
+						padding: 0 1em;
+					}
 					.user-col1{
 						width: 45%;
+						padding: 0 0 0 1.25em;
 					}
 					.user-col2{
-						width: 30%;
+						width: 35%;
 					}
 					.user-col3{
-						width: 25%;
+						width: 20%;
 					}
 				}
 			}
 			.kr-contributor-list-content{
 				.kr-contributor-list-row{
 					.MuiList-root {
+						.MuiListItem-gutters{
+							padding: 0 1em;
+						}
 						.user-col1{
 							width: 45%;
+							padding: 0 0 0 1.25em;
 						}
 						.user-col2{
-							width: 30%;
+							width: 35%;
 							.MuiTypography-root{
 								.currency-span{
 									@include flex;
 									align-items: center;
+								}
+							}
+							.edit-btn{
+								svg{
+									path{
+										fill: $color1;
+									}
+								}
+								&:hover{
+									background: none;
 								}
 							}
 							.target-btn{
@@ -3363,7 +3381,7 @@ span.text-name {
 							}
 						}
 						.user-col3{
-							width: 25%;
+							width: 20%;
 						}
 					}
 					.teams-chips{
