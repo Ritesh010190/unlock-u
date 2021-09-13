@@ -167,11 +167,15 @@ export default class RelaxedMap extends SampleBase {
 							if (i.krId === krId) {
 								i.isUnreadFeedback = false;
 							}
-							this.refreshNodeData(item);
+							setTimeout(() => {
+								this.refreshNodeData(item);
+							}, 0);
 						});
 					} else {
 						item.isUnreadFeedback = false;
-						this.refreshNodeData(item);
+						setTimeout(() => {
+							this.refreshNodeData(item);
+						}, 0);
 					}
 				}
 			});
