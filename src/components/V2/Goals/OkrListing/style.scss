@@ -3215,3 +3215,16 @@ span.text-name {
 		text-overflow: ellipsis;
 	}
 }
+.contributors-chip{
+	.no-background{
+		background-color: $backgroundColor1!important;
+	}
+}
+.okr-filter.deltaKr {
+	 ul li:hover{
+		background: $backgroundColor1;
+	}
+	.employeeDetail{
+	    margin-top:5px;
+	}
+}

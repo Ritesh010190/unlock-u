@@ -127,7 +127,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 	};
 
-	const nudgePerson = (selectedPersonDetails: any, type: string) => {
+	const nudgePerson = (selectedPersonDetails: any) => {
 		const { employeeId } = selectedPersonDetails;
 		props
 			.updateNudgePerson(`empId=${employeeId}`)
@@ -547,7 +547,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													e.stopPropagation();
 													setAnchorEl(null);
 													setOpenMenu(false);
-													nudgePerson(okr, type);
+													nudgePerson(okr);
 												}}
 											>
 												<ListItemIcon>
@@ -561,6 +561,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									{directReports && [
 										okr.objectivesCount > 0 && okr.keyResultCount > 0 && (
 											<MenuItem
+												key={`viewOkrDirectReport`}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -602,12 +603,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</MenuItem>
 										),
 										<MenuItem
+											key={`nudgeDirectReport`}
 											onClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
 												setAnchorEl(null);
 												setOpenMenu(false);
-												nudgePerson(okr, type);
+												nudgePerson(okr);
 											}}
 										>
 											<ListItemIcon>
@@ -615,44 +617,45 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('nudgePerson')} />
 										</MenuItem>,
-										!props.peopleAlignmentMap && [
-											<MenuItem
-												onClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													openDrawer(e, 'askPersonalFeedback', okr.employeeId);
-												}}
-											>
-												<ListItemIcon>
-													<AskFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('askFeedbackPF')} />
-											</MenuItem>,
-											<MenuItem
-												onClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													openDrawer(e, 'givePersonalFeedback', okr.employeeId);
-												}}
-											>
-												<ListItemIcon>
-													<GiveFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('giveFeedbackPF')} />
-											</MenuItem>,
-											<MenuItem
-												onClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
-												}}
-											>
-												<ListItemIcon>
-													<RequestOneOnOneIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('requestOnetoOnePF')} />
-											</MenuItem>,
-										],
+										<MenuItem
+											key={`askDirectReport`}
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'askPersonalFeedback', okr.employeeId);
+											}}
+										>
+											<ListItemIcon>
+												<AskFeedbackIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('askFeedbackPF')} />
+										</MenuItem>,
+										<MenuItem
+											key={`giveDirectReport`}
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'givePersonalFeedback', okr.employeeId);
+											}}
+										>
+											<ListItemIcon>
+												<GiveFeedbackIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('giveFeedbackPF')} />
+										</MenuItem>,
+										<MenuItem
+											key={`requestDirectReport`}
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
+											}}
+										>
+											<ListItemIcon>
+												<RequestOneOnOneIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('requestOnetoOnePF')} />
+										</MenuItem>,
 									]}
 
 									{alignmentMap &&
@@ -692,6 +695,20 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
+											(okr.isVirtualLink || okr.isParentVirtualLink) && !okr.isMyOkr && (
+												<MenuItem
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														redirectViewOkr(okr.employeeId, 'okrView');
+													}}
+												>
+													<ListItemIcon>
+														<ViewPeopleOkrIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('viewOkr')} />
+												</MenuItem>
+											),
 											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && !kr.isContributor && (
 												<MenuItem
 													key={'become-a-contributor'}
@@ -890,6 +907,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
 										]}
+
 									{!isLocked &&
 									!currentUser &&
 									!alignmentMap &&
