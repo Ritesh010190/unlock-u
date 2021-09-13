@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import noRecordFound from '../../../images/search-placeholder.svg';
+import noRecordFound from '../../../../images/search-placeholder.svg';
 import {
 	Avatar,
 	Box,
@@ -11,10 +11,10 @@ import {
 	Collapse,
 	List,
 } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
 import _ from 'lodash';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import { SearchUsers } from '../../Common/SearchUsers';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import { SearchUsers } from '../../../Common/SearchUsers';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -47,12 +47,22 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				});
 			});
 			setSearchTeamUsers(users);
+			if(selectedTeamIds.length>0) {
+				setIsParentChecked(
+					completeOrgData[0].children.length === selectedTeamIds.length ? true : false
+				);
+			}
 		}
 	}, [completeOrgData]);
 
 	useEffect(() => {
 		if (selectedTeamIds !== undefined) {
 			setSelectedTeamIds(selectedTeamIds);
+			if(selectedTeamIds.length>0 && completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+				setIsParentChecked(
+					completeOrgData[0].children.length === selectedTeamIds.length ? true : false
+				);
+			}
 		}
 	}, [selectedTeamIds]);
 

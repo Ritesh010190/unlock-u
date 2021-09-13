@@ -44,7 +44,7 @@ import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { TeamsKr } from '../../../V2/Goals/TeamsKr';
+import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { ContributorAssignmentDrawer } from './ContributorAssignmentDrawer';
 

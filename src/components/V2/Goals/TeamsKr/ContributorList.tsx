@@ -16,19 +16,19 @@ import {
 	Paper,
 	Popover,
 } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
-import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
+import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../../config/utils';
+import { AddIconSvg, EditIcon } from '../../../../config/svg/CommonSvg';
 import _ from 'lodash';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import DatePicker from '../../../components/Common/DatePicker';
-import { Enums } from '../../../config/enums';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
-import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import DatePicker from '../../../../components/Common/DatePicker';
+import { Enums } from '../../../../config/enums';
+import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import moment from 'moment';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -412,7 +412,11 @@ export const TargetInputValue = (props: any) => {
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
 			fullWidth
-			onChange={(e: any) => props.valueChanged(e.target.value)}
+			onChange={
+				(e: any) => {
+					props.valueChanged('targetValue', 'text', e.target.value, props.data);
+				}
+			}
 			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 			InputProps={{
 				...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {

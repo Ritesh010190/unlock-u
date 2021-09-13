@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react';
 import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
-import { TeamsKr } from '../TeamsKr';
+import { TeamsKr } from '../TeamsKr/TeamsKr';
 
 interface GoalAttributeModalProps {
 	open: boolean;

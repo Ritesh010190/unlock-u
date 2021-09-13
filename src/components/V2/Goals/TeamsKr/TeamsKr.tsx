@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { Avatar, Box, Typography, ListItemText } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
-import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
+import { TeamContributorDetail } from './TeamContributorDetail';
 import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
 
@@ -81,6 +81,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		} else {
 			setModalProps({
 				...modalProps,
+				open: false,
 				data: null,
 			});
 		}
