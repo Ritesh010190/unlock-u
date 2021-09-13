@@ -34,27 +34,34 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const showDelta = (event: any) => {
+		if (recentContribution?.contributorsRecentProgress.length !== 0) {
+			setAnchorEl(event.currentTarget);
+			setOpenFilter(true);
+		}
+	};
+
 	return (
 		<Fragment>
-			<Box className='delta-settings' onClick={handleToggleFilter}>
-				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
-				<Typography variant='body2'>
-					{recentContribution.recentContribution >= 0 ? (
-						<span> {recentContribution.recentContribution}% </span>
-					) : (
-						<span className='red-text'> {recentContribution.recentContribution}% </span>
-					)}
-				</Typography>
-			</Box>
-			<Popper
-				className='okr-filter alignmentmap-filter-list deltaKr recent-contribution'
-				open={openFilter}
-				anchorEl={anchorEl}
-				id='filtersPopper'
-				placement='bottom-end'
-			>
-				{({ TransitionProps }) => (
-					<Grow {...TransitionProps}>
+			<Box onMouseLeave={handleClose}>
+				<Box className='delta-settings' onMouseOver={showDelta}>
+					{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
+					<Typography variant='body2'>
+						{recentContribution.recentContribution >= 0 ? (
+							<span> {recentContribution.recentContribution}% </span>
+						) : (
+							<span className='red-text'> {recentContribution.recentContribution}% </span>
+						)}
+					</Typography>
+				</Box>
+				<Popper
+					className='okr-filter alignmentmap-filter-list deltaKr recent-contribution'
+					open={openFilter}
+					anchorEl={anchorEl}
+					id='filtersPopper'
+					placement='bottom-end'
+				>
+					<Box>
 						<ClickAwayListener onClickAway={handleClose}>
 							{/* 22027 */}
 							<Paper>
@@ -111,9 +118,9 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 								</List>
 							</Paper>
 						</ClickAwayListener>
-					</Grow>
-				)}
-			</Popper>
+					</Box>
+				</Popper>
+			</Box>
 		</Fragment>
 	);
 };
