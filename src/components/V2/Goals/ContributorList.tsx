@@ -13,6 +13,7 @@ import {
 	Popper,
 	Grow,
 	ClickAwayListener,
+	Paper,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../config/utils';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
@@ -50,7 +51,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
 			setSelectedUsersData(contributorList);
 		}
-	}, [contributorList]);
+	}, [completeOrgData, contributorList]);
 
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -124,6 +125,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		return treeData;
 	};
+	const [startValue, setStartValue] = useState<any>(100);
 	const valueChanged = (field: any, fieldType: any, value: any, treeData: any) => {
 		if (fieldType === 'date') {
 			value = formatDate(value);
@@ -197,8 +199,8 @@ export const ContributorList: React.FC<any> = (props) => {
 
 										<Box className='kr-contributor-list-content'>
 											{selectedUsersData.length > 0 &&
-												selectedUsersData.map((selectedUser: any) => (
-													<Box className='kr-contributor-list-row'>
+												selectedUsersData.map((selectedUser: any, index: number) => (
+													<Box className='kr-contributor-list-row' key={`Users - ${index}`}>
 														<Box>
 															<List component='ul'>
 																<ListItem className='user-col1'>
@@ -269,7 +271,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																				/>
 																				<Popper
 																					className='popper-progress-bar popper-contributor-progress'
-																					open={openTarget && openId == selectedUser.id}
+																					open={openTarget && openId === selectedUser.id}
 																					anchorEl={anchorE2 || null}
 																					placement='bottom'
 																					//transition
@@ -278,29 +280,43 @@ export const ContributorList: React.FC<any> = (props) => {
 																						<Grow {...TransitionProps}>
 																							<ClickAwayListener onClickAway={handleClosePopup}>
 																								<Box className='popper-inner'>
-																									<Box className='kr-metrics-fileds'>
+																									{/* <Box className='kr-metrics-fileds'>
 																										<Box className='kr-metrics-fileds-wrap'>
-																											<Box display='flex'>
-																												<CurrentInputValue
-																													keyAttribute={keyAttribute}
-																													selectedMetricDetail={selectedMetricDetail}
-																													data={selectedUser}
-																													valueChanged={valueChanged}
-																													getCurrencyIcon={getCurrencyIcon}
-																												/>
-																												<Box className='matrics-field-seprator' component='span'>
-																													{'/'}
-																												</Box>
-																												<TargetInputValue
-																													keyAttribute={keyAttribute}
-																													selectedMetricDetail={selectedMetricDetail}
-																													data={selectedUser}
-																													valueChanged={valueChanged}
-																													getCurrencyIcon={getCurrencyIcon}
-																												/>
-																											</Box>
-																										</Box>
+																											<Box display='flex'> */}
+																									{/* <TextField
+																													label='Start - 1'
+																													placeholder={'0'}
+																													value={startValue}
+																													//inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+																													onChange={(e: any) => setStartValue(e.target.value)}
+																													// InputProps={{
+																													// 	startAdornment: (
+																													// 		<InputAdornment position='start'>
+																													// 			<PercentageIcon />
+																													// 		</InputAdornment>
+																													// 	),
+																													// }}
+																												/> */}
+																									<input
+																										type='text'
+																										value={selectedUser.startValue}
+																										onClick={() => alert('click')}
+																										onChange={(e: any) => setStartValue(e.target.value)}
+																										onFocus={() => alert('focus')}
+																									/>
+																									<Box className='matrics-field-seprator' component='span'>
+																										{'/'}
 																									</Box>
+																									<TargetInputValue
+																										keyAttribute={keyAttribute}
+																										selectedMetricDetail={selectedMetricDetail}
+																										data={selectedUser}
+																										valueChanged={valueChanged}
+																										getCurrencyIcon={getCurrencyIcon}
+																									/>
+																									{/* </Box>
+																										</Box>
+																									</Box> */}
 																								</Box>
 																							</ClickAwayListener>
 																						</Grow>
@@ -366,40 +382,53 @@ export const ContributorList: React.FC<any> = (props) => {
 export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
-			className='current-value'
-			label={'Current'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
-			fullWidth
-			onChange={(e) => {
-				props.valueChanged('startValue', 'text', e.target.value, props.data);
-			}}
 			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+			onChange={(e: any) => props.valueChanged(e.target.value)}
 			InputProps={{
-				...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-					inputComponent: NumberFormatComponent,
-				}),
 				startAdornment: (
 					<InputAdornment position='start'>
-						{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-							<PercentageIcon />
-						) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-							<NumbersIcon />
-						) : (
-							props.getCurrencyIcon(
-								props.selectedMetricDetail.selectedCurrencyDetail?.name
-									? props.selectedMetricDetail.selectedCurrencyDetail.name
-									: 'Dollar'
-							)
-						)}
+						<PercentageIcon />
 					</InputAdornment>
 				),
 			}}
-			error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
-			helperText={
-				props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
-			}
 		/>
+		// <TextField
+		// 	className='current-value'
+		// 	label={'Current'}
+		// 	placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+		// 	value={props.data['startValue']}
+		// 	fullWidth
+		// 	onChange={(e) => {
+		// 		props.valueChanged('startValue', 'text', e.target.value, props.data);
+		// 	}}
+		// 	inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+		// 	InputProps={{
+		// 		...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
+		// 			inputComponent: NumberFormatComponent,
+		// 		}),
+		// 		startAdornment: (
+		// 			<InputAdornment position='start'>
+		// 				{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+		// 					<PercentageIcon />
+		// 				) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+		// 					<NumbersIcon />
+		// 				) : (
+		// 					props.getCurrencyIcon(
+		// 						props.selectedMetricDetail.selectedCurrencyDetail?.name
+		// 							? props.selectedMetricDetail.selectedCurrencyDetail.name
+		// 							: 'Dollar'
+		// 					)
+		// 				)}
+		// 			</InputAdornment>
+		// 		),
+		// 	}}
+		// 	error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
+		// 	helperText={
+		// 		props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
+		// 	}
+		// />
 	);
 };
 
@@ -411,9 +440,7 @@ export const TargetInputValue = (props: any) => {
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
 			fullWidth
-			onChange={(e) => {
-				props.valueChanged('targetValue', 'text', e.target.value, props.data);
-			}}
+			onChange={(e: any) => props.valueChanged(e.target.value)}
 			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 			InputProps={{
 				...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
