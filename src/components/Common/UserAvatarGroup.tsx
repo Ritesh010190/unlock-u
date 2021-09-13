@@ -70,18 +70,18 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	};
 	const [popupView, setPopupView] = useState<Number>(0);
 
-	const handleTabChange = (e:any, view:Number) => {
+	const handleTabChange = (e: any, view: Number) => {
 		e.preventDefault();
 		setPopupView(view);
-		if(view === 1){
+		if (view === 1) {
 			getVirtuals();
 		}
-	}
-	
+	};
+
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
-		setPopupView(0)
+		setPopupView(0);
 	};
 
 	return (

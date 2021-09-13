@@ -147,18 +147,22 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	// handle card click and filter okrs
 	useEffect(() => {
-		if(originalGoalList && originalGoalList.myGoalOkrResponses && originalGoalList.myGoalOkrResponses.length){
+		if (originalGoalList && originalGoalList.myGoalOkrResponses && originalGoalList.myGoalOkrResponses.length) {
 			let isFilter = 0;
 			const filteredArray = originalGoalList?.myGoalOkrResponses.filter((item: any) => {
 				const filterObj = carddashboard;
 				for (const property in filterObj) {
 					isFilter += filterObj[property] ? 1 : 0;
-					if(filterObj[property] && property === item.okrProgress){
+					if (filterObj[property] && property === item.okrProgress) {
 						return item;
 					}
-			}
+				}
 			});
-			setTeamsOKRDetails(isFilter === 0 ? {...originalGoalList, myGoalOkrResponses: originalGoalList.myGoalOkrResponses} : {...originalGoalList, myGoalOkrResponses: filteredArray});
+			setTeamsOKRDetails(
+				isFilter === 0
+					? { ...originalGoalList, myGoalOkrResponses: originalGoalList.myGoalOkrResponses }
+					: { ...originalGoalList, myGoalOkrResponses: filteredArray }
+			);
 		}
 	}, [carddashboard]);
 

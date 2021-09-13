@@ -340,12 +340,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const handleViewAllVirtualAlignments = () => {
 		setOpen(true);
-	}
+	};
 
-	const handleDrawerClose = (event:any) => {
+	const handleDrawerClose = (event: any) => {
 		event.preventDefault();
 		setOpen(false);
-	}
+	};
 
 	const [virtualAlignmentList, setVirtualAlignmentList] = useState([]);
 
@@ -354,12 +354,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		const resp = await virtualAlignment(data);
 
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			setVirtualAlignmentList(resp.data?.entity?.virtualDetails)
+			setVirtualAlignmentList(resp.data?.entity?.virtualDetails);
 		}
-	}
+	};
 	const [sortOrder, setSortOrder] = useState('asc');
 	const [sortingColumn, setSortingColumn] = useState('');
-	const sortVirtualAlignmentList = (e:any, column:string) => {
+	const sortVirtualAlignmentList = (e: any, column: string) => {
 		debugger;
 		let sortClass = 'desc';
 		if (column === sortingColumn) {
@@ -370,7 +370,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setVirtualAlignmentList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -454,7 +454,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									{...props}
 									contributorDetails={
 										okr.contributors && okr.contributors.length
-											? okr.contributors.slice(1, okr.contributors.length).filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+											? okr.contributors
+													.slice(1, okr.contributors.length)
+													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 											: []
 									}
 									okr={okr}
@@ -875,7 +877,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('virtuallylinked', {count: okr.virtualAlignmentCount})}
+				headerTitle={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
 				// loader={loader}
 				children={
 					<VirtualAlignment

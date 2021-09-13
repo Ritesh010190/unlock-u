@@ -611,7 +611,7 @@ export const updateProgress = (data) => {
 	};
 };
 
-// 
+//
 export const virtualAlignment = (data) => {
 	return () => {
 		return virtualAlignmentAPI(data);

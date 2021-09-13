@@ -1605,7 +1605,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter setcarddashboard={setcarddashboard} viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
+					<AlignmentMapFilter
+						setcarddashboard={setcarddashboard}
+						viewPage={'okrDashboard'}
+						viewName={tabButtonFilter}
+						{...props}
+					/>
 				</Box>
 			);
 		}
@@ -1736,7 +1741,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
-		setcarddashboard({})
+		setcarddashboard({});
 		if (newValue === 0) {
 			fetchOkr();
 			props.updateGoalType('goal');

@@ -16,7 +16,16 @@ import { USER_VIEW, HOME } from '../../../config/app-url';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
-	const { handleMenuAction, teamsOKRDetails, t, setAnchorEl, setOpen, teamsOKR, handleCardClick, carddashboard } = props;
+	const {
+		handleMenuAction,
+		teamsOKRDetails,
+		t,
+		setAnchorEl,
+		setOpen,
+		teamsOKR,
+		handleCardClick,
+		carddashboard,
+	} = props;
 
 	const userDetail = getUserDetails();
 	const currentUser = getCurrentUserDetails();
@@ -44,7 +53,10 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		const { cardName, cardData, cardClassName, cardType } = cardDetails;
 
 		return (
-			<Box className={carddashboard[cardType] ? 'progress-card active' : 'progress-card'} onClick={(e) => handleCardClick(e, cardType)}>
+			<Box
+				className={carddashboard[cardType] ? 'progress-card active' : 'progress-card'}
+				onClick={(e) => handleCardClick(e, cardType)}
+			>
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
@@ -204,10 +216,25 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
-			<ProgressCard cardType={'onTrack'} cardName={'On Track'} cardData={teamsOKRDetails?.onTrack} cardClassName={'green'} />
-			<ProgressCard cardType={'lagging'} cardName={'Lagging'} cardData={teamsOKRDetails?.lagging} cardClassName={'yellow'} />
+			<ProgressCard
+				cardType={'onTrack'}
+				cardName={'On Track'}
+				cardData={teamsOKRDetails?.onTrack}
+				cardClassName={'green'}
+			/>
+			<ProgressCard
+				cardType={'lagging'}
+				cardName={'Lagging'}
+				cardData={teamsOKRDetails?.lagging}
+				cardClassName={'yellow'}
+			/>
 			<ProgressCard cardType={'atRisk'} cardName={'At Risk'} cardData={teamsOKRDetails?.atRisk} cardClassName={'red'} />
-			<ProgressCard cardType={'notStarted'} cardName={'Not Started'} cardData={teamsOKRDetails?.notStarted} cardClassName={'grey'} />
+			<ProgressCard
+				cardType={'notStarted'}
+				cardName={'Not Started'}
+				cardData={teamsOKRDetails?.notStarted}
+				cardClassName={'grey'}
+			/>
 		</Box>
 	);
 };

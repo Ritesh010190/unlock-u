@@ -719,9 +719,9 @@ export const Goals: React.FC<any> = (props) => {
 		props.addAlignmentFilter([]);
 		setcarddashboard({
 			...test,
-			[cardType]: !test[cardType]
+			[cardType]: !test[cardType],
 		});
-	}
+	};
 
 	useEffect(() => {
 		let isFilter = 0;
@@ -729,7 +729,7 @@ export const Goals: React.FC<any> = (props) => {
 			const filterObj = carddashboard;
 			for (const property in filterObj) {
 				isFilter += filterObj[property] ? 1 : 0;
-				if(filterObj[property] && property === item.okrProgress){
+				if (filterObj[property] && property === item.okrProgress) {
 					return item;
 				}
 			}
