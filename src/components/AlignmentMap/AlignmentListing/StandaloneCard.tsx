@@ -159,7 +159,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>
+									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
 										{/*getMonthDate(okr?.dueDate)*/}
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
