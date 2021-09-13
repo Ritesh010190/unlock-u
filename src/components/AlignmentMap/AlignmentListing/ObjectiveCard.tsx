@@ -20,6 +20,7 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+import DatePicker from '../../Common/DatePicker';
 
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
@@ -43,11 +44,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		fetchOkr,
 		listOkrResult,
 		isLocked,
+		updateGoalDueDate,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
+	const [modalDate, setmodalDate] = useState<any>({ open: false, type: '', message: '' });
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
@@ -370,6 +373,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		} else {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
+		setmodalDate({ open: false, type: '', message: '', module: '' });
+	};
+
+	const updateAlignmentDueDate = (date: any) => {
+		setmodalDate({ open: true, type: '', message: 'dsdsd', module: '' });
 	};
 	return (
 		<React.Fragment>
@@ -531,7 +539,27 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
+									<Box className={`calender-date ${okr?.isMyOkr === true ? 'no-click' : ''}`}>
+										{/*getMonthDate(okr?.dueDate)*/}
+										<DatePicker
+											currentCycleEndDate={currentCycleEndDate}
+											durationCycleDetail={null}
+											value={okr.dueDate ? okr.dueDate : okr.dueDate}
+											handleDateChange={(date: any) => {
+												updateAlignmentDueDate(date);
+											}}
+											name={''}
+											showLabel={false}
+											minDate={okr?.startDate}
+											maxDate={new Date(currentCycleEndDate)}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											handleKeyboardButtonClick={() => {}}
+											disableToolbar={false}
+											handleEndOfMonthDateSelection={null}
+										/>
+									</Box>
 									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>
@@ -570,6 +598,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					message={modalPropsKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsKR.open}
+				/>
+			)}
+			{modalDate.open && (
+				<AlertDialog
+					module={modalDate.module ? modalDate.module : 'user'}
+					message={modalDate.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalDate.open}
 				/>
 			)}
 		</React.Fragment>

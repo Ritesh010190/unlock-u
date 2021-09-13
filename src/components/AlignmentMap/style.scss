@@ -874,6 +874,15 @@
 
 .date-settings.alignment-date-settings {
 	.calender-date {
+		@include flex;
+		justify-content: space-between;
+		svg {
+			cursor: pointer;
+			margin-top: -26px;
+			path {
+				fill: $color1;
+			}
+		}
 		.MuiTextField-root {
 			width: 100%;
 		}
