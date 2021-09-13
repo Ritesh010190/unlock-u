@@ -34,6 +34,8 @@ interface UserAvatarGroupProps {
 	contributorClassName?: any;
 	diagramInstance?: any;
 	alignmentMapTab?: any;
+	virtualAlignmentList?: any;
+	getVirtuals?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -53,6 +55,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		contributorClassName,
 		diagramInstance,
 		alignmentMapTab,
+		virtualAlignmentList,
+		getVirtuals,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -64,9 +68,20 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 			setScaleValue(scaleValue ? diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
+	const [popupView, setPopupView] = useState<Number>(0);
+
+	const handleTabChange = (e:any, view:Number) => {
+		e.preventDefault();
+		setPopupView(view);
+		if(view === 1){
+			getVirtuals();
+		}
+	}
+	
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
+		setPopupView(0)
 	};
 
 	return (
@@ -146,6 +161,9 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						contributorClassName={contributorClassName}
 						scaleValue={scaleValue}
 						alignmentMapPopover={alignmentMapTab ? true : false}
+						popupView={popupView}
+						handleTabChange={handleTabChange}
+						virtualAlignmentList={virtualAlignmentList}
 					/>
 				)}
 			</Box>

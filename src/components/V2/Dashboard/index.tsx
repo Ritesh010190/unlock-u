@@ -9,7 +9,7 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult, deltaScoreData } = props;
+	const { listOkrResult, deltaScoreData, handleCardClick, carddashboard } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -50,7 +50,7 @@ export const Dashboard: React.FC<any> = (props) => {
 		const { cardName, cardData, cardClassName, cardType } = cardDetails;
 
 		return (
-			<Box className='progress-card'>
+			<Box className={carddashboard[cardType] ? 'progress-card active' : 'progress-card'} onClick={(e) => handleCardClick(e, cardType)}>
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>

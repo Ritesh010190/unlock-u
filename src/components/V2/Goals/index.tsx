@@ -706,6 +706,37 @@ export const Goals: React.FC<any> = (props) => {
 		setOpenDialog(false);
 	};
 
+	const [carddashboard, setcarddashboard] = useState<any>({});
+
+	/**
+	 * Handle card on all dashboard
+	 * @param e HTML Event
+	 * @param cardType String
+	 */
+	const handleCardClick = (e: any, cardType: string) => {
+		e.preventDefault();
+		let test = { ...carddashboard };
+		props.addAlignmentFilter([]);
+		setcarddashboard({
+			...test,
+			[cardType]: !test[cardType]
+		});
+	}
+
+	useEffect(() => {
+		let isFilter = 0;
+		const filteredArray = originalGoalList.filter((item: any) => {
+			const filterObj = carddashboard;
+			for (const property in filterObj) {
+				isFilter += filterObj[property] ? 1 : 0;
+				if(filterObj[property] && property === item.okrProgress){
+					return item;
+				}
+			}
+		});
+		setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+	}, [carddashboard]);
+
 	return (
 		<Fragment>
 			{currentUser && (
@@ -792,6 +823,9 @@ export const Goals: React.FC<any> = (props) => {
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}
+						handleCardClick={handleCardClick}
+						carddashboard={carddashboard}
+						setcarddashboard={setcarddashboard}
 					/>
 				</Box>
 			</Box>

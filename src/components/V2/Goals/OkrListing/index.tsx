@@ -72,6 +72,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		isTeamTabVisible,
 		addAlignmentFilter,
 		listOkrResult,
+		carddashboard,
+		handleCardClick,
+		setcarddashboard,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1602,7 +1605,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
+					<AlignmentMapFilter setcarddashboard={setcarddashboard} viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
 				</Box>
 			);
 		}
@@ -1733,6 +1736,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
+		setcarddashboard({})
 		if (newValue === 0) {
 			fetchOkr();
 			props.updateGoalType('goal');
@@ -1939,7 +1943,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
-				tabValue === 0 && <Dashboard {...props} />}
+				tabValue === 0 && <Dashboard carddashboard={carddashboard} handleCardClick={handleCardClick} {...props} />}
 
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
 				<Fragment>
@@ -2027,6 +2031,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
+								carddashboard={carddashboard}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
