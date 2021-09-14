@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -87,6 +87,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		return component;
 	};
 	const expandCollapseHandleClick = (event: any, item: any) => {
+		event.stopPropagation();
 		if (expandContributor) {
 			setExpandContributor(null);
 			setAddAnchorEl(null);
@@ -209,7 +210,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									className='kr-contributor-list-row'
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}
 								>
-									<Box className={`${expandContributor ? '' : ''}`}>
+									<Box className={`contributor-expand-collapse-view ${expandContributor ? 'expanded' : 'collapsed'}`}>
 										<List component='ul'>
 											<ListItem className='user-col1'>
 												<Box display='flex'>
@@ -254,86 +255,56 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</ListItem>
 										</List>
 										{expandContributor && (
-											<Box className='kr-decline-section'>
-												<Box className='kr-decline-head' display='flex'>
-													<Box className='kr-contributor-people'>
-														<UserAvatarGroup
-															contributorDetails={[{ ...expandContributor }]}
-															avatarClassName=''
-															isButtonVisible={false}
-															isButtonDisable={true}
-															avatarGroupClassName='contributor-user-avatar'
-														/>
-														<Box className='contributor-people-info'>
-															<Typography variant='h4'>
-																{expandContributor.fullName
-																	? expandContributor.fullName
-																	: `${expandContributor?.firstName} ${expandContributor?.lastName}`}
+											<Box className='kr-assign-contributor-attr'>
+												<form className='okr-attributes-form' noValidate autoComplete='off'>
+													{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
+														<Box className='kr-field-row'>
+															<FormLabel component='legend'>{t('objective')}</FormLabel>
+															<Typography>
+																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
 															</Typography>
-															<Typography variant='body2'>{expandContributor?.designation}</Typography>
+														</Box>
+													) : goalTypeId !== 1 ? (
+														<></>
+													) : (
+														<Box className='kr-field-row'>
+															<FormLabel component='legend'>{t('objective')}</FormLabel>
+															<Typography>
+																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
+															</Typography>
+														</Box>
+													)}
+													<Box className='kr-field-row'>
+														<FormLabel component='legend'>{t('keyResult')}</FormLabel>
+														<Typography>
+															{expandContributor?.keyResult ||
+																keyData?.keyDescription ||
+																keyAttribute?.keyDescription ||
+																''}
+														</Typography>
+													</Box>
+												</form>
+												<Box className='message-trail'>
+													<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
+													<Box className='message-trail-first-label'>
+														<Box className='first-label-row'>
+															<Box className='user-message-info'>
+																<Avatar className='user-img'></Avatar>
+																<Box className='user-info'>
+																	<Typography variant='h4'>Natalie Smith</Typography>
+																	<Typography variant='body2'>Ethical Hacker</Typography>
+																	<Typography variant='body2'>Sent on Jan 5</Typography>
+																</Box>
+															</Box>
+															<Box className='user-message-description'>
+																<Typography>
+																	Tellus gravida vitae dolor mollis malesuada. Bibendum consectetur nisl sollicitudin
+																	cursus duis. Pulvinar diam vitae nunc.
+																</Typography>
+															</Box>
 														</Box>
 													</Box>
-													<Box className='kr-decline-head-right'>
-														<List component='ul'>
-															<ListItem>
-																<Typography variant='body1'>
-																	{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
-																</Typography>
-															</ListItem>
-															<ListItem className='edit-row'>
-																<OKRButton
-																	disabled={false}
-																	icon={<EditIcon />}
-																	handleClick={(event: any) => onEditContributor(event, expandContributor, 'Edit')}
-																/>
-															</ListItem>
-															<ListItem>
-																<OKRButton
-																	disabled={false}
-																	icon={<DeleteIcon />}
-																	handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Delete')}
-																/>
-															</ListItem>
-														</List>
-													</Box>
 												</Box>
-												{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
-													<Box className='kr-field-row'>
-														<FormLabel component='legend'>{t('objective')}</FormLabel>
-														<Typography>
-															{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-														</Typography>
-													</Box>
-												) : goalTypeId !== 1 ? (
-													<></>
-												) : (
-													<Box className='kr-field-row'>
-														<FormLabel component='legend'>{t('objective')}</FormLabel>
-														<Typography>
-															{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-														</Typography>
-													</Box>
-												)}
-												<Box className='kr-field-row'>
-													<FormLabel component='legend'>{t('keyResult')}</FormLabel>
-													<Typography>
-														{expandContributor?.keyResult ||
-															keyData?.keyDescription ||
-															keyAttribute?.keyDescription ||
-															''}
-													</Typography>
-												</Box>
-												<Box className='kr-field-row'>
-													<MetricDetail />
-												</Box>
-												{expandContributor?.krAssignerMessage ? (
-													<Box className='kr-field-row'>
-														<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
-														<Typography>{expandContributor?.krAssignerMessage || ''}</Typography>
-													</Box>
-												) : (
-													<></>
-												)}
 											</Box>
 										)}
 									</Box>

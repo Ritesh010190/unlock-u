@@ -3255,6 +3255,31 @@ span.text-name {
 			padding:0;
 		}
 	}
+	.contributor-expand-collapse-view{
+		.kr-assign-contributor-attr{
+			.okr-attributes-form{
+				padding:1.25em;
+			}
+		}
+	}
+	.message-trail{
+		padding: 1.25em;
+		.message-trail-label{
+			padding-bottom: 0.5em;
+		}
+		.message-trail-first-label{
+			.first-label-row{
+				&:before{
+					top: 40px;
+					left: 15px;
+				}
+			}
+		}
+		.user-img{
+			width: 30px;
+			height: 30px;
+		} 
+	}
 }
 .kr-sub-panel{
 	.contributor-search{
