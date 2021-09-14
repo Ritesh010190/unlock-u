@@ -254,36 +254,34 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
 																			<Box>
-																				{
-																					(!openTarget || openId !== selectedUser.id) &&
-																						 (selectedUser.startValue !== 0 || selectedUser.startValue !== 0) ?
-																						(
-																							<Box>
-																								<Typography variant='body1'>
-																									{getCurrencyIconSpan()}
-																									{selectedUser.startValue} / {getCurrencyIconSpan()}
-																									{selectedUser.targetValue}
-																								</Typography>
-																								<OKRButton
-																									className={'edit-btn'}
-																									icon={<EditIcon />}
-																									title={t('editLabel')}
-																									handleClick={(e) => {
-																										handleTarget(e, selectedUser.id);
-																									}}
-																								/>
-																							</Box>
-																						) :
+																				{(!openTarget || openId !== selectedUser.id) &&
+																				(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) ? (
+																					<Box>
+																						<Typography variant='body1'>
+																							{getCurrencyIconSpan()}
+																							{selectedUser.startValue} / {getCurrencyIconSpan()}
+																							{selectedUser.targetValue}
+																						</Typography>
 																						<OKRButton
-																							className='target-btn'
-																							disabled={false}
-																							icon={<AddIconSvg />}
-																							text={t('target')}
+																							className={'edit-btn'}
+																							icon={<EditIcon />}
+																							title={t('editLabel')}
 																							handleClick={(e) => {
 																								handleTarget(e, selectedUser.id);
 																							}}
 																						/>
-																				}
+																					</Box>
+																				) : (
+																					<OKRButton
+																						className='target-btn'
+																						disabled={false}
+																						icon={<AddIconSvg />}
+																						text={t('target')}
+																						handleClick={(e) => {
+																							handleTarget(e, selectedUser.id);
+																						}}
+																					/>
+																				)}
 																				<Popover
 																					className='popper-contributor-progress'
 																					open={openTarget && openId === selectedUser.id}

@@ -22,7 +22,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		goalDetail,
 		durationCycleDetail,
 		objectiveStartDate,
-		selectedContributorDetails
+		selectedContributorDetails,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -50,71 +50,65 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		console.log(item);
 		setCurrentScreen(1);
 		setSelectedContibutorD(item);
-	}
-	const onHandleSaveClick = () => {
-
-	}
+	};
+	const onHandleSaveClick = () => {};
 
 	return (
 		<Fragment>
-			{
-				currentScreen === 1 ? (
-					<AddEditContributorDetail
-						{...props}
-						t={t}
-						type={2}
-						keyData={keyData}
-						keyAttribute={keyAttribute}
-						durationCycleDetail={durationCycleDetail}
-						objectiveStartDate={objectiveStartDate}
-						objectiveEndDate={objectiveEndDate}
-						selectedContributorDetails={selectedContibutorD}
-						onHandleCancelClick={() => { }}
-						onSaveContributorDetailClick={() => { }}
-						getCurrencyIcon={getCurrencyIcon}
-						handleBack={handleBack}
-						handleCancel={handleCancel}
-						onHandleSaveClick={onHandleSaveClick}
-					/>
-				) : (
-
-					<OKRDrawer
-						open={open}
-						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('letsAssignContributor')}
-						children={
-							<Box className='okr-drawer-content'>
-								<KrContributorList
-									{...props}
-									contributorDetails={contributorDetails}
-									keyAttribute={keyAttribute}
-									keyData={keyData}
-									objectiveEndDate={objectiveEndDate}
-									getCurrencyIcon={getCurrencyIcon}
-									onDeleteContributor={onDeleteContributor}
-									onEditContributor={onEditContributor}
-									t={props.t}
-									goalTypeId={
-										goalDetail && goalDetail?.okr?.goalTypeId
-											? goalDetail.okr.goalTypeId
-											: objectiveDetail.goalTypeId
-									}
-								/>
-							</Box>
-						}
-						moreButton={false}
-						handleDrawerClose={handleCancel}
-						handleSaveClick={(event: any) => {
-							handleNext(1);
-						}}
-						handleCancelClick={handleCancel}
-						hideDefaultButton={currentScreen === 0}
-						isSaveButtonDisabled={false}
-						saveButtonText={'Next'}
-						showBackButton={currentScreen === 1}
-						drawerClassName={'okr-right-panel kr-sub-panel'}
-					/>
-				)}
+			{currentScreen === 1 ? (
+				<AddEditContributorDetail
+					{...props}
+					t={t}
+					type={2}
+					keyData={keyData}
+					keyAttribute={keyAttribute}
+					durationCycleDetail={durationCycleDetail}
+					objectiveStartDate={objectiveStartDate}
+					objectiveEndDate={objectiveEndDate}
+					selectedContributorDetails={selectedContibutorD}
+					onHandleCancelClick={() => {}}
+					onSaveContributorDetailClick={() => {}}
+					getCurrencyIcon={getCurrencyIcon}
+					handleBack={handleBack}
+					handleCancel={handleCancel}
+					onHandleSaveClick={onHandleSaveClick}
+				/>
+			) : (
+				<OKRDrawer
+					open={open}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('letsAssignContributor')}
+					children={
+						<Box className='okr-drawer-content'>
+							<KrContributorList
+								{...props}
+								contributorDetails={contributorDetails}
+								keyAttribute={keyAttribute}
+								keyData={keyData}
+								objectiveEndDate={objectiveEndDate}
+								getCurrencyIcon={getCurrencyIcon}
+								onDeleteContributor={onDeleteContributor}
+								onEditContributor={onEditContributor}
+								t={props.t}
+								goalTypeId={
+									goalDetail && goalDetail?.okr?.goalTypeId ? goalDetail.okr.goalTypeId : objectiveDetail.goalTypeId
+								}
+							/>
+						</Box>
+					}
+					moreButton={false}
+					handleDrawerClose={handleCancel}
+					handleSaveClick={(event: any) => {
+						handleNext(1);
+					}}
+					handleCancelClick={handleCancel}
+					hideDefaultButton={currentScreen === 0}
+					isSaveButtonDisabled={false}
+					saveButtonText={'Next'}
+					showBackButton={currentScreen === 1}
+					drawerClassName={'okr-right-panel kr-sub-panel'}
+				/>
+			)}
 		</Fragment>
 	);
 };

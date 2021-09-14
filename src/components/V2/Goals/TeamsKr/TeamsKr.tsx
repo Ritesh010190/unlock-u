@@ -176,25 +176,23 @@ export const TeamsKr: React.FC<any> = (props) => {
 						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
 					}
 				>
-					{
-						currentScreen === 3 ? (
-							<AddEditContributorDetail 
-								{...props}
-								t={t}
-								type={2}
-								keyData={keyData}
-								keyAttribute={keyAttribute}
-								durationCycleDetail={durationCycleDetail}
-								objectiveStartDate={objectiveStartDate}
-								objectiveEndDate={objectiveEndDate}
-								selectedContributorDetails={selectedContributorDetails}
-								onHandleCancelClick={() => {}}
-								onSaveContributorDetailClick={() => {}}
-								getCurrencyIcon={getCurrencyIcon}
-								handleBack={handleBack}
-							/>
-						) :
-					currentScreen === 2 ? (
+					{currentScreen === 3 ? (
+						<AddEditContributorDetail
+							{...props}
+							t={t}
+							type={2}
+							keyData={keyData}
+							keyAttribute={keyAttribute}
+							durationCycleDetail={durationCycleDetail}
+							objectiveStartDate={objectiveStartDate}
+							objectiveEndDate={objectiveEndDate}
+							selectedContributorDetails={selectedContributorDetails}
+							onHandleCancelClick={() => {}}
+							onSaveContributorDetailClick={() => {}}
+							getCurrencyIcon={getCurrencyIcon}
+							handleBack={handleBack}
+						/>
+					) : currentScreen === 2 ? (
 						<TeamContributorDetail
 							{...props}
 							t={t}

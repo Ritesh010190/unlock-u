@@ -1587,7 +1587,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													: objectiveDetail.goalTypeId
 											}
 											goalDetail={goalDetail}
-											open = {isListEnabled}
+											open={isListEnabled}
 											setOpen={setIsListEnabled}
 											durationCycleDetail={durationCycleDetail}
 											objectiveStartDate={objectiveStartDate}
