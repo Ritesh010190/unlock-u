@@ -40,6 +40,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
+	const [teamDetails, setTeamDetails] = useState<any>({});
+
+	useEffect(() => {
+		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+			setTeamDetails(completeOrgData[0]);
+		}
+	}, [completeOrgData]);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -214,6 +221,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							handleNext={handleNext}
 							handleCancel={handleCancel}
 							contributorList={selectedUsersData}
+							teamDetails={teamDetails}
 						/>
 					) : (
 						<TeamMembersList

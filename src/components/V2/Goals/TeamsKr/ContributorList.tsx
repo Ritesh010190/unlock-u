@@ -48,6 +48,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleBack,
 		handleNext,
 		handleCancel,
+		teamDetails,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -247,7 +248,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																				)}
 																			</Typography>
 																			<Box className='teams-chips'>
-																				<Chip label={'Team Name'} />
+																				<Chip label={teamDetails && teamDetails.fullName} />
 																			</Box>
 																		</Box>
 																	</Box>

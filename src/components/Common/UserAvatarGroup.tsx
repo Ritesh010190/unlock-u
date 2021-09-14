@@ -36,6 +36,8 @@ interface UserAvatarGroupProps {
 	alignmentMapTab?: any;
 	virtualAlignmentList?: any;
 	getVirtuals?: any;
+	showEditHeader?: boolean;
+	onEditHeaderclick?: (event: any) => void;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -57,6 +59,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		alignmentMapTab,
 		virtualAlignmentList,
 		getVirtuals,
+		onEditHeaderclick
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -83,6 +86,12 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setAnchorEl(null);
 		setPopupView(0);
 	};
+	const onEditHeaderclicked = (e:any) => {
+		if(onEditHeaderclick) {
+			handleClose();
+			onEditHeaderclick(e);
+		}
+	}
 
 	return (
 		<Box className='contributors'>
@@ -164,6 +173,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						popupView={popupView}
 						handleTabChange={handleTabChange}
 						virtualAlignmentList={virtualAlignmentList}
+						onEditHeaderclick={onEditHeaderclicked}
 					/>
 				)}
 			</Box>

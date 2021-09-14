@@ -157,6 +157,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
+					{props.showEditHeader && (
+						<Box className='contributors-details-head'>
+							<Box className='contributor-label'>
+								<Typography variant='body2'>{'Contributor List'}</Typography>
+								<Typography variant='body2' onClick={() => {props.onEditHeaderclick && props.onEditHeaderclick()}}>{'Edit Icon'}</Typography>
+							</Box>
+						</Box>
+					)}
 
 					{popupView === 0 && (
 						<MenuList className='contributor-details-list'>

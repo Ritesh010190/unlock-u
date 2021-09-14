@@ -935,6 +935,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						isChecked: isExists || parentExists,
 						employeeId: childData.employeeId,
 						fullName: childData.firstName + ' ' + childData.lastName,
+						firstName: childData.firstName,
+						lastName: childData.lastName,
 						teamCount: childData.teamCount,
 						membersCount: childData.membersCount,
 						secondaryText: childData.designation,
@@ -1477,6 +1479,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												isButtonDisable={hideDefaultButton || isButtonDisable}
 												isOnHoverVisible={true}
 												contributorDetailsType={true}
+												showEditHeader={true}
+												onEditHeaderclick={() => {
+													setIsListEnabled(true)
+												}}
 											/>
 										) : (
 											<></>

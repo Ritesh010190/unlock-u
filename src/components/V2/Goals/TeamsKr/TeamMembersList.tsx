@@ -41,8 +41,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			completeOrgData[0].children.forEach((child: any) => {
 				users.push({
 					...child,
-					firstName: child.fullName,
-					lastName: '',
 					designation: child.secondaryText,
 				});
 			});
