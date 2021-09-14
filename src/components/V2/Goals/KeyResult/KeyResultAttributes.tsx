@@ -1592,6 +1592,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											durationCycleDetail={durationCycleDetail}
 											objectiveStartDate={objectiveStartDate}
 											selectedContributorDetails={selectedContributorDetails}
+											setContributorDetails={setContributorDetails}
+											updateKeyAttrDetail={updateKeyAttrDetail}
+											setIsContributorUpdated={setIsContributorUpdated}
 										/>
 									)}
 								</Box>

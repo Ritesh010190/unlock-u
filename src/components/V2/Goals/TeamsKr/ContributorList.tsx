@@ -53,7 +53,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
 	const [openId, setOpenId] = useState<any>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [updatedValues, setUpdatedValues] = useState<any>({});
+	const [prevValue, setPrevValue] = useState<any>({});
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
@@ -162,17 +162,20 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		return <span className='currency-span'>{icon}</span>;
 	};
-	const handleTarget = (e: any, selectedId: any) => {
+	const handleTarget = (e: any, selectedUser: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		let data = Object.assign({}, selectedUser);
+		setPrevValue(data);
 		setAnchorEl(e.currentTarget);
 		setOpenTarget(anchorEl ? false : true);
-		setOpenId(selectedId);
+		setOpenId(data.id);
 	};
 	const handleClosePopup = () => {
 		setAnchorEl(null);
 		setOpenTarget(false);
 		setOpenId(0);
+		setPrevValue({});
 	};
 	return (
 		<Fragment>
@@ -189,7 +192,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						children={
 							<Box className='okr-drawer-content'>
 								<Box className='assign-target-panel'>
-									<Box className='kr-contributor-listing' onClick={() => {}}>
+									<Box className='kr-contributor-listing' onClick={() => { }}>
 										<Box className='kr-contributor-list-head'>
 											<List component='ul'>
 												<ListItem className='user-col1'>
@@ -254,34 +257,60 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
 																			<Box>
-																				{(!openTarget || openId !== selectedUser.id) &&
-																				(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) ? (
-																					<Box>
-																						<Typography variant='body1'>
-																							{getCurrencyIconSpan()}
-																							{selectedUser.startValue} / {getCurrencyIconSpan()}
-																							{selectedUser.targetValue}
-																						</Typography>
+																				{
+																					(openTarget && openId === selectedUser.id) ?
+																						<Box>
+																							{
+																								(prevValue && (prevValue.startValue !== 0 || prevValue.startValue !== 0)) &&
+																								<Box>
+																									<Typography variant='body1'>
+																										{getCurrencyIconSpan()}
+																										{prevValue.startValue} / {getCurrencyIconSpan()}
+																										{prevValue.targetValue}
+																									</Typography>
+																									<OKRButton
+																										className={'edit-btn'}
+																										icon={<EditIcon />}
+																										title={t('editLabel')}
+																										handleClick={(e) => {
+																											handleTarget(e, selectedUser);
+																										}}
+																									/>
+																								</Box>
+																							}
+																						</Box> :
+																					(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) && (
+																							<Box>
+																								<Typography variant='body1'>
+																									{getCurrencyIconSpan()}
+																									{selectedUser.startValue} / {getCurrencyIconSpan()}
+																									{selectedUser.targetValue}
+																								</Typography>
+																								<OKRButton
+																									className={'edit-btn'}
+																									icon={<EditIcon />}
+																									title={t('editLabel')}
+																									handleClick={(e) => {
+																										handleTarget(e, selectedUser);
+																									}}
+																								/>
+																							</Box>
+																						)
+																				}
+																				{
+																					(
+																						(openTarget && openId === selectedUser.id && (prevValue && (prevValue.startValue === 0 || prevValue.startValue === 0))) || 
+																						(selectedUser.startValue === 0 && selectedUser.startValue === 0)) &&
 																						<OKRButton
-																							className={'edit-btn'}
-																							icon={<EditIcon />}
-																							title={t('editLabel')}
+																							className='target-btn'
+																							disabled={false}
+																							icon={<AddIconSvg />}
+																							text={t('target')}
 																							handleClick={(e) => {
-																								handleTarget(e, selectedUser.id);
+																								handleTarget(e, selectedUser);
 																							}}
 																						/>
-																					</Box>
-																				) : (
-																					<OKRButton
-																						className='target-btn'
-																						disabled={false}
-																						icon={<AddIconSvg />}
-																						text={t('target')}
-																						handleClick={(e) => {
-																							handleTarget(e, selectedUser.id);
-																						}}
-																					/>
-																				)}
+																				}
 																				<Popover
 																					className='popper-contributor-progress'
 																					open={openTarget && openId === selectedUser.id}
@@ -518,8 +547,8 @@ export const PageFormSection = (props: any) => {
 
 			<div className='assign-target-title disp-flex'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+					props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+					props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 					<span className='assign-title disp-flex'>Assign a Target</span>
 				) : (
 					<span className='assign-title disp-flex'></span>
@@ -559,8 +588,8 @@ export const PageFormSection = (props: any) => {
 				/>
 			</Box>
 			{props.selectedMetricDetail.selectedMetric.metricId &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
+				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
+				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
 					<Box display='flex'>
 						<TextField
