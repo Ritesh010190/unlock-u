@@ -1,25 +1,23 @@
-import { Box, Chip, IconButton, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, InfoIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
-import krFlag from '../../../images/krFlag.svg';
+import { IndividualSmallIcon, InfoIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { formatDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-// import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-// import { GoalAttributes } from './GoalAttributes';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
-// import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+import DatePicker from '../../Common/DatePicker';
+import { useSnackbar } from 'notistack';
 
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
@@ -43,11 +41,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		fetchOkr,
 		listOkrResult,
 		isLocked,
+		updateGoalDueDate,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	// const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
+	const [modalDate, setmodalDate] = useState<any>({ open: false, type: '', message: '' });
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
@@ -69,7 +69,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	// const [keyData, setKeyData] = useState<any>({});
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const userDetail: any = getUserDetails();
+	const { enqueueSnackbar } = useSnackbar();
 
 	/* const validateAddKRForm1 = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
@@ -370,6 +371,34 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		} else {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
+		setmodalDate({ open: false, type: '', message: '', module: '' });
+	};
+
+	const updateAlignmentDueDate = async (dueDate: any, okr: any) => {
+		const data = {
+			goalType: 1,
+			goalId: okr.objectiveId,
+			endDate: formatDate(dueDate),
+			startDate: formatDate(okr.startDate),
+		};
+		const response = await props.updateDueDate(data);
+		console.log(response);
+		if (response && response.data && response.data.status === 200) {
+			fetchOkr();
+			if (props.tabValue === 0) {
+				props.getAlignmentData();
+			} else if (props.tabValue === 1) {
+				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				props.fetchTeamsAlignmentMap(data);
+			}
+		} else if (response && response.data && response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		}
+
+		//setmodalDate({ open: true, type: '', message: 'dsdsd', module: '' });
 	};
 
 	return (
@@ -532,7 +561,27 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						<Box className='cycleProgress'>
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
-									<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
+									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
+										{/*getMonthDate(okr?.dueDate)*/}
+										<DatePicker
+											currentCycleEndDate={currentCycleEndDate}
+											durationCycleDetail={null}
+											value={okr.dueDate ? okr.dueDate : okr.dueDate}
+											handleDateChange={(date: any) => {
+												updateAlignmentDueDate(date, okr);
+											}}
+											name={''}
+											showLabel={false}
+											minDate={okr?.startDate}
+											maxDate={new Date(currentCycleEndDate)}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											handleKeyboardButtonClick={() => {}}
+											disableToolbar={false}
+											handleEndOfMonthDateSelection={null}
+										/>
+									</Box>
 									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
 							</Box>
@@ -571,6 +620,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					message={modalPropsKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsKR.open}
+				/>
+			)}
+			{modalDate.open && (
+				<AlertDialog
+					module={modalDate.module ? modalDate.module : 'user'}
+					message={modalDate.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalDate.open}
 				/>
 			)}
 		</React.Fragment>
