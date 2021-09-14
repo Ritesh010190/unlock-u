@@ -59,7 +59,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		alignmentMapTab,
 		virtualAlignmentList,
 		getVirtuals,
-		onEditHeaderclick
+		onEditHeaderclick,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -86,12 +86,12 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setAnchorEl(null);
 		setPopupView(0);
 	};
-	const onEditHeaderclicked = (e:any) => {
-		if(onEditHeaderclick) {
+	const onEditHeaderclicked = (e: any) => {
+		if (onEditHeaderclick) {
 			handleClose();
 			onEditHeaderclick(e);
 		}
-	}
+	};
 
 	return (
 		<Box className='contributors'>

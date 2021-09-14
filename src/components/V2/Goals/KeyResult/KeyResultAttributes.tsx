@@ -1481,7 +1481,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												contributorDetailsType={true}
 												showEditHeader={true}
 												onEditHeaderclick={() => {
-													setIsListEnabled(true)
+													setIsListEnabled(true);
 												}}
 											/>
 										) : (
