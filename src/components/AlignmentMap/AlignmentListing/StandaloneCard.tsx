@@ -5,18 +5,33 @@ import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/Com
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import {
+	formatDate,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import DatePicker from '../../Common/DatePicker';
 import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
+import { getLocalStorageItem } from '../../../services/StorageService';
+
+const year = getLocalStorageItem('currentYear') || null;
+const selectedYear = getLocalStorageItem('year') || year;
+const cycleId = getLocalStorageItem('cycleId') || 0;
 
 const StandaloneCard: React.FC<any> = (props: any) => {
 	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr, currentCycleEndDate } = props;
 	const okr = data.data;
 	const [modalDate, setmodalDate] = React.useState<any>({ open: false, type: '', message: '' });
+	const userDetail: any = getUserDetails();
+	const { enqueueSnackbar } = useSnackbar();
+
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
 		if (krDetail.status === 200) {
@@ -39,8 +54,31 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-	const updateAlignmentDueDate = (date: any) => {
-		setmodalDate({ open: true, type: '', message: 'dsdsd', module: '' });
+	const updateAlignmentDueDate = async (dueDate: any, okr: any) => {
+		const data = {
+			goalType: 2,
+			goalId: okr.objectiveId,
+			endDate: formatDate(dueDate),
+			startDate: formatDate(okr.startDate),
+		};
+		const response = await props.updateDueDate(data);
+		console.log(response);
+		if (response && response.data && response.data.status === 200) {
+			okr.fetchOkr();
+			if (props.tabValue === 0) {
+				props.getAlignmentData();
+			} else if (props.tabValue === 1) {
+				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				props.fetchTeamsAlignmentMap(data);
+			}
+		} else if (response && response.data && response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		}
+
+		//setmodalDate({ open: true, type: '', message: 'dsdsd', module: '' });
 	};
 	const handleCloseModal = async (event: any, type: Number) => {
 		setmodalDate({ open: false, type: '', message: '', module: '' });
@@ -166,7 +204,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											durationCycleDetail={null}
 											value={okr.dueDate ? okr.dueDate : okr.dueDate}
 											handleDateChange={(date: any) => {
-												updateAlignmentDueDate(date);
+												updateAlignmentDueDate(date, okr);
 											}}
 											name={''}
 											showLabel={false}
