@@ -188,7 +188,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 							objectiveEndDate={objectiveEndDate}
 							selectedContributorDetails={selectedContributorDetails}
 							onHandleCancelClick={() => {}}
-							onSaveContributorDetailClick={() => {}}
+							onSaveContributorDetailClick={() => {
+								console.log('Saved Called');
+							}}
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}
 						/>

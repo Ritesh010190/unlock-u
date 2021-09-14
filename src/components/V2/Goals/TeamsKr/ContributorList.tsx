@@ -53,7 +53,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
 	const [openId, setOpenId] = useState<any>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [updatedValues, setUpdatedValues] = useState<any>({});
+	const [prevValue, setPrevValue] = useState<any>({});
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
@@ -162,17 +162,20 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		return <span className='currency-span'>{icon}</span>;
 	};
-	const handleTarget = (e: any, selectedId: any) => {
+	const handleTarget = (e: any, selectedUser: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		let data = Object.assign({}, selectedUser);
+		setPrevValue(data);
 		setAnchorEl(e.currentTarget);
 		setOpenTarget(anchorEl ? false : true);
-		setOpenId(selectedId);
+		setOpenId(data.id);
 	};
 	const handleClosePopup = () => {
 		setAnchorEl(null);
 		setOpenTarget(false);
 		setOpenId(0);
+		setPrevValue({});
 	};
 	return (
 		<Fragment>
@@ -254,31 +257,57 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
 																			<Box>
-																				{(!openTarget || openId !== selectedUser.id) &&
-																				(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) ? (
+																				{openTarget && openId === selectedUser.id ? (
 																					<Box>
-																						<Typography variant='body1'>
-																							{getCurrencyIconSpan()}
-																							{selectedUser.startValue} / {getCurrencyIconSpan()}
-																							{selectedUser.targetValue}
-																						</Typography>
-																						<OKRButton
-																							className={'edit-btn'}
-																							icon={<EditIcon />}
-																							title={t('editLabel')}
-																							handleClick={(e) => {
-																								handleTarget(e, selectedUser.id);
-																							}}
-																						/>
+																						{prevValue && (prevValue.startValue !== 0 || prevValue.startValue !== 0) && (
+																							<Box>
+																								<Typography variant='body1'>
+																									{getCurrencyIconSpan()}
+																									{prevValue.startValue} / {getCurrencyIconSpan()}
+																									{prevValue.targetValue}
+																								</Typography>
+																								<OKRButton
+																									className={'edit-btn'}
+																									icon={<EditIcon />}
+																									title={t('editLabel')}
+																									handleClick={(e) => {
+																										handleTarget(e, selectedUser);
+																									}}
+																								/>
+																							</Box>
+																						)}
 																					</Box>
 																				) : (
+																					(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) && (
+																						<Box>
+																							<Typography variant='body1'>
+																								{getCurrencyIconSpan()}
+																								{selectedUser.startValue} / {getCurrencyIconSpan()}
+																								{selectedUser.targetValue}
+																							</Typography>
+																							<OKRButton
+																								className={'edit-btn'}
+																								icon={<EditIcon />}
+																								title={t('editLabel')}
+																								handleClick={(e) => {
+																									handleTarget(e, selectedUser);
+																								}}
+																							/>
+																						</Box>
+																					)
+																				)}
+																				{((openTarget &&
+																					openId === selectedUser.id &&
+																					prevValue &&
+																					(prevValue.startValue === 0 || prevValue.startValue === 0)) ||
+																					(selectedUser.startValue === 0 && selectedUser.startValue === 0)) && (
 																					<OKRButton
 																						className='target-btn'
 																						disabled={false}
 																						icon={<AddIconSvg />}
 																						text={t('target')}
 																						handleClick={(e) => {
-																							handleTarget(e, selectedUser.id);
+																							handleTarget(e, selectedUser);
 																						}}
 																					/>
 																				)}

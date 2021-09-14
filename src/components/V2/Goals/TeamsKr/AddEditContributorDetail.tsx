@@ -39,43 +39,33 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('letsAssignContributor')}
 				children={
-					<Box className='okr-drawer-content'>
-						<AddContributorDetail
-							{...props}
-							t={props.t}
-							type={2}
-							keyData={keyData}
-							keyAttribute={keyAttribute}
-							durationCycleDetail={durationCycleDetail}
-							objectiveStartDate={objectiveStartDate}
-							objectiveEndDate={objectiveEndDate}
-							selectedContributorDetails={selectedContributorDetails}
-							onHandleCancelClick={onHandleCancelClick}
-							onSaveContributorDetailClick={onSaveContributorDetailClick}
-							getCurrencyIcon={getCurrencyIcon}
-						/>
-					</Box>
+					<AddContributorDetail
+						{...props}
+						t={props.t}
+						type={2}
+						keyData={keyData}
+						keyAttribute={keyAttribute}
+						durationCycleDetail={durationCycleDetail}
+						objectiveStartDate={objectiveStartDate}
+						objectiveEndDate={objectiveEndDate}
+						selectedContributorDetails={selectedContributorDetails}
+						onHandleCancelClick={onHandleCancelClick}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						getCurrencyIcon={getCurrencyIcon}
+						showBackButton={true}
+						handleBack={handleBack}
+					/>
 				}
 				moreButton={false}
 				handleDrawerClose={handleCancel}
 				handleSaveClick={onHandleSaveClick}
 				handleCancelClick={handleCancel}
-				hideDefaultButton={false}
+				hideDefaultButton={true}
 				isSaveButtonDisabled={false}
 				saveButtonText={'Assign'}
-				showBackButton={true}
-				backButton={
-					<Button
-						className='backBtn'
-						onClick={() => {
-							handleBack(0);
-						}}
-					>
-						{<KeyboardBackspaceIcon />}
-						{t('back')}
-					</Button>
-				}
+				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
+				hideFooter={true}
 			/>
 		</Fragment>
 	);

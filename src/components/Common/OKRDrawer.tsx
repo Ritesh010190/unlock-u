@@ -33,6 +33,7 @@ interface OKRDrawerProps {
 	toggleValue?: any;
 	showBackButton?: boolean;
 	backButton?: any;
+	hideFooter?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -60,6 +61,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		toggleValue,
 		showBackButton,
 		backButton,
+		hideFooter,
 	} = props;
 
 	return (
@@ -98,31 +100,33 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				<Box className='drawer-content'>
 					{/* Need to render children */}
 					{children}
-					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						{Boolean(showBackButton) && backButton}
-						{/* Two button will be default */}
-						{!Boolean(hideDefaultButton) ? (
-							<Box>
-								<OKRButton
-									icon={cancelBtnIcon}
-									disabled={isCancelButtonDisabled || false}
-									className={cancelBtnClass || 'button-blue-text'}
-									text={cancelBtnText || 'Cancel'}
-									handleClick={handleCancelClick}
-								/>
-								<OKRButton
-									disabled={isSaveButtonDisabled || false}
-									className='button-blue-filled'
-									text={saveButtonText || 'Save'}
-									handleClick={handleSaveClick}
-								/>
-							</Box>
-						) : (
-							<></>
-						)}
-						{/* Add more button */}
-						{moreButton}
-					</Box>
+					{!hideFooter && (
+						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+							{Boolean(showBackButton) && backButton}
+							{/* Two button will be default */}
+							{!Boolean(hideDefaultButton) ? (
+								<Box>
+									<OKRButton
+										icon={cancelBtnIcon}
+										disabled={isCancelButtonDisabled || false}
+										className={cancelBtnClass || 'button-blue-text'}
+										text={cancelBtnText || 'Cancel'}
+										handleClick={handleCancelClick}
+									/>
+									<OKRButton
+										disabled={isSaveButtonDisabled || false}
+										className='button-blue-filled'
+										text={saveButtonText || 'Save'}
+										handleClick={handleSaveClick}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
+							{/* Add more button */}
+							{moreButton}
+						</Box>
+					)}
 				</Box>
 			</Box>
 		</Drawer>

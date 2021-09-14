@@ -23,6 +23,10 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		durationCycleDetail,
 		objectiveStartDate,
 		selectedContributorDetails,
+		setContributorDetails,
+		onSaveContributorDetailClick,
+		updateKeyAttrDetail,
+		setIsContributorUpdated,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -47,11 +51,23 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	};
 
 	const onEditContributor = (e: any, item: any, action: string) => {
-		console.log(item);
 		setCurrentScreen(1);
 		setSelectedContibutorD(item);
 	};
 	const onHandleSaveClick = () => {};
+
+	const onSaveContributorDetails = (event: any, krContributorDetail: any) => {
+		let updateContributors = Object.assign([], contributorDetails);
+		updateContributors.forEach((element: any, index: number) => {
+			if (element.employeeId === krContributorDetail.employeeId) {
+				updateContributors[index] = krContributorDetail;
+			}
+		});
+		setContributorDetails(updateContributors);
+		updateKeyAttrDetail('contributors', updateContributors);
+		setIsContributorUpdated(true);
+		handleBack(0);
+	};
 
 	return (
 		<Fragment>
@@ -67,7 +83,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					objectiveEndDate={objectiveEndDate}
 					selectedContributorDetails={selectedContibutorD}
 					onHandleCancelClick={() => {}}
-					onSaveContributorDetailClick={() => {}}
+					onSaveContributorDetailClick={onSaveContributorDetails}
 					getCurrencyIcon={getCurrencyIcon}
 					handleBack={handleBack}
 					handleCancel={handleCancel}

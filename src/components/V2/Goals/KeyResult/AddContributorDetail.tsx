@@ -12,6 +12,7 @@ import {
 	MenuItem,
 	Menu,
 	MenuList,
+	Button,
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../../Common/DatePicker';
@@ -23,6 +24,7 @@ import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -42,6 +44,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		krContributorDetailDashboard,
 		defaultKRDashboardDateError,
 		setAssignmentTypeId,
+		showBackButton,
+		handleBack,
 	} = props;
 
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
@@ -934,8 +938,19 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</form>
-				{/*type === 2 && (
+				{type === 2 && (
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						{showBackButton === true && (
+							<Button
+								className='backBtn'
+								onClick={() => {
+									handleBack(0);
+								}}
+							>
+								{<KeyboardBackspaceIcon />}
+								{t('back')}
+							</Button>
+						)}
 						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 						<OKRButton
 							disabled={false}
@@ -944,7 +959,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							handleClick={onHandleSaveClick}
 						/>
 					</Box>
-				)*/}
+				)}
 			</Box>
 		);
 	};
