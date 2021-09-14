@@ -28,26 +28,28 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 									className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 									onClick={(e) => sortVirtualAlignmentList(e, 'firstName')}
 								>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
-								</span>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col6'>
-								<Typography 
-									variant='body2' 
+								<Typography
+									variant='body2'
 									className={sortingColumn === 'objectiveName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
-									onClick={(e) => sortVirtualAlignmentList(e, 'objectiveName')}>
+									onClick={(e) => sortVirtualAlignmentList(e, 'objectiveName')}
+								>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>{t('Objective')}</span> <SortIcon />
 									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
-								<Typography 
-									variant='body2' 
+								<Typography
+									variant='body2'
 									className={sortingColumn === 'dueDate' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
-									onClick={(e) => sortVirtualAlignmentList(e, 'dueDate')}>
+									onClick={(e) => sortVirtualAlignmentList(e, 'dueDate')}
+								>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>{t('dueDate')}</span> <SortIcon />
 									</span>
