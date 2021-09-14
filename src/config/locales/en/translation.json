@@ -652,6 +652,8 @@
 	"more": "More",
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
 	"addAContributor": "Add a Contributor",
+	"updateObjectiveAttribute": "Objective attribute(s) have been modified which will be updated for all contributor(s). Do you want to continue",
+	"updateKRAttribute": "KR attribute(s) have been modified which will be updated for all contributor(s). Do you want to continue?",
 	"contributorAssignedToKrDueDate": "Due date cannot be changed as you have contributors who are assisting you",
 	"contributorAssignedToKrStartDate": "Start date cannot be changed as you have contributors who are assisting you",
 	"booleanProgressUpdated": "Awesome! Your progress bar would complete only when all your contributors achieve their OKRs. They may appreciate you following up with them.",
