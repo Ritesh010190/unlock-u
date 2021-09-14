@@ -2999,25 +2999,23 @@ span.text-name {
 		font-weight: 500;
 		color: #292929;
 		opacity: 0.5;
-		padding-left: 1.2em;
+		padding-left: 1.75em;
 	}
 	ul.objective-ul {
-		width: 90%;
+		width: 95%;
 		li {
 			cursor: default;
 			display: flex;
 			p {
-				font-weight: 500;
+				font-weight: $fontWeightMed;
 			}
 			span.virtualdeleteicon {
-				float: right;
 				cursor: pointer;
 			}
 			.objective-chips {
 				font-size: 10px;
 				font-weight: 700;
 				margin-top: 1em;
-				float: left;
 				span {
 					margin-right: 0.518em;
 					border-radius: 3px;
@@ -3031,7 +3029,7 @@ span.text-name {
 				}
 				.quarter-chip {
 					background: #e3e5e5;
-					color: #626262;
+					color: $color9;
 				}
 				.management-chip {
 					background: #e5eabe;
@@ -3043,19 +3041,14 @@ span.text-name {
 
 	.assigned-link {
 		.left-content {
-			width: 85%;
-			float: left;
+			width: 92%;
 			.objective-chips {
 				width: 100%;
 			}
 		}
 		.right-content {
-			width: 10%;
-			float: left;
+			width: 8%;
 			margin-top: 1.5em;
-		}
-		.virtualdeleteicon {
-			float: unset;
 		}
 	}
 }
@@ -3071,6 +3064,16 @@ span.text-name {
 	cursor: pointer;
 	.link-objective-label {
 		font-size: 16px;
+		svg {
+			width: 1em;
+			height: 1em;
+			circle{
+				stroke: $color1;
+			}
+			path{
+				fill: $color1;
+			}
+		}
 	}
 	svg {
 		margin-right: 0.2em;
