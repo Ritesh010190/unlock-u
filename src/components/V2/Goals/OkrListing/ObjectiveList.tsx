@@ -29,6 +29,9 @@ import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import DeltaKrPopper from '../../../Common/DeltaKrPopper';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import { VirtualAlignment } from '../../../Common/VirtualAlignment';
+import _ from 'lodash';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -61,6 +64,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		okrMasterData,
 		highlightGoalId,
 		listOkrResult,
+		virtualAlignment,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -332,6 +336,52 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return false;
 	};
 
+	const [open, setOpen] = useState<boolean>(false);
+
+	const handleViewAllVirtualAlignments = () => {
+		setOpen(true);
+	};
+
+	const handleDrawerClose = (event: any) => {
+		event.preventDefault();
+		setOpen(false);
+	};
+
+	const [virtualAlignmentList, setVirtualAlignmentList] = useState<any>([]);
+
+	const getVirtuals = async () => {
+		const data = `goalObjectiveId=${okr.goalObjectiveId}`;
+		const resp = await virtualAlignment(data);
+
+		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			setVirtualAlignmentList(resp.data?.entity);
+		}
+	};
+	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortingColumn, setSortingColumn] = useState('');
+
+	/**
+	 * Handle sorting for virtual alignment list in drawer
+	 * @param e HTML Event
+	 * @param column String
+	 */
+
+	const sortVirtualAlignmentList = (e: any, column: string) => {
+		let sortClass = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+		let alignList = virtualAlignmentList.virtualDetails;
+		// @ts-ignore: Unreachable code error
+		let list = _.orderBy(alignList, column, sortClass);
+		setVirtualAlignmentList({
+			...virtualAlignmentList,
+			virtualDetails: list,
+		});
+		setSortOrder(sortClass);
+		setSortingColumn(column);
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -409,14 +459,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										)}
 								</Box>
 							</ListItem>
-							<ListItem className='okr-col2'>
+							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
 										okr.contributors && okr.contributors.length
-											? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+											? okr.contributors
+													.slice(1, okr.contributors.length)
+													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 											: []
 									}
+									okr={okr}
 									addButtonClassName='add-btn'
 									avatarClassName=''
 									isButtonVisible={false}
@@ -424,7 +477,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
-									isOnHoverVisible={false}
+									isOnHoverVisible={!currentUser && !props.teamsOkr}
+									viewType='okrList'
+									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
+									virtualAlignmentList={virtualAlignmentList}
+									getVirtuals={getVirtuals}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
@@ -828,6 +885,29 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					modalOpen={krModalProps.open}
 				/>
 			)}
+
+			<OKRDrawer
+				open={open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
+				// loader={loader}
+				children={
+					<VirtualAlignment
+						t={t}
+						okr={okr}
+						virtualAlignmentList={virtualAlignmentList}
+						sortVirtualAlignmentList={sortVirtualAlignmentList}
+						sortOrder={sortOrder}
+						sortingColumn={sortingColumn}
+					/>
+				}
+				moreButton={false}
+				handleDrawerClose={(event: any) => handleDrawerClose(event)}
+				handleSaveClick={(event: any) => handleDrawerClose(event)}
+				handleCancelClick={(event: any) => handleDrawerClose(event)}
+				hideDefaultButton={true}
+				// isSaveButtonDisabled={isGoalAttributeUpdated()}
+			/>
 		</Fragment>
 	);
 };
