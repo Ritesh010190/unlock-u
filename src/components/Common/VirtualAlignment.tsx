@@ -1,9 +1,10 @@
-import { Box, List, ListItem, Typography, Avatar } from '@material-ui/core';
+import { Box, List, ListItem, Typography, Avatar, Tooltip, Chip } from '@material-ui/core';
 import * as React from 'react';
 import { OKRButton } from './OKRButton';
 import _ from 'lodash';
-import { getMonthDate } from '../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { SortIcon } from '../../config/svg/CommonSvg';
+import OKRFlag from '../../images/okrFlag.svg';
 
 export const VirtualAlignment: React.FC<any> = (props) => {
 	const { virtualAlignmentList, t, okr, sortVirtualAlignmentList, sortingColumn, sortOrder } = props;
@@ -12,7 +13,10 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 		<Box className='okr-drawer-content virtualAlignment'>
 			<Box className='okr-drawer-content-inner'>
 				<Box className='objectiveName'>
-					<Typography>{virtualAlignmentList.objectiveName}</Typography>
+					<Box className='objectiveDetails'>
+						<img src={OKRFlag} alt='Okr flag' />
+						<Typography>{virtualAlignmentList.objectiveName}</Typography>
+					</Box>
 					<Box className='tags'>
 						<OKRButton className='button-gray-kr' text={virtualAlignmentList.dueCycle} />
 						<OKRButton className='button-gray-kr' text={virtualAlignmentList?.teamName} />
@@ -22,7 +26,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 				<Box className='alignmentListWrapper'>
 					<Box className='tableHeader user-listing-head'>
 						<List component='ul'>
-							<ListItem className='user-col4'>
+							<ListItem className='user-col1'>
 								<Typography
 									variant='body2'
 									className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
@@ -33,7 +37,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 									</span>
 								</Typography>
 							</ListItem>
-							<ListItem className='user-col6'>
+							<ListItem className='user-col2'>
 								<Typography
 									variant='body2'
 									className={sortingColumn === 'objectiveName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
@@ -44,7 +48,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 									</span>
 								</Typography>
 							</ListItem>
-							<ListItem className='user-col2'>
+							<ListItem className='user-col3'>
 								<Typography
 									variant='body2'
 									className={sortingColumn === 'dueDate' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
@@ -62,7 +66,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 							virtualAlignmentList.virtualDetails.map((item: any, index: number) => (
 								<Box className='virtualAlignmentList user-listing-content'>
 									<List component='ul'>
-										<ListItem className='user-col4'>
+										<ListItem className='user-col1'>
 											<div className='user-details'>
 												{/* {item.imagePath && */}
 												<Avatar src={item.imagePath} />
@@ -72,11 +76,23 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 														{item.firstName} {item.lastName}
 													</Typography>
 													<Typography variant='body2'>{item.designation}</Typography>
+
+													<Box className='teams-chips'>
+														<Tooltip title={item.teamName} arrow>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																	color: getRandomColor(item?.colorCode),
+																}}
+																label={item.teamName}
+															/>
+														</Tooltip>
+													</Box>
 												</div>
 											</div>
 										</ListItem>
-										<ListItem className='user-col6'>{item.objectiveName}</ListItem>
-										<ListItem className='user-col2'>
+										<ListItem className='user-col2'>{item.objectiveName}</ListItem>
+										<ListItem className='user-col3'>
 											<div>
 												<div className='calender-date'>{getMonthDate(item.dueDate)}</div>
 												<Typography variant='body2'>{item.dueCycle ? `Cycle: ${item.dueCycle}` : ''}</Typography>

@@ -697,7 +697,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								<Box className='kr-metrics-fileds'>
 									<Box display='flex'>
 										<TextField
-											disabled={krContributorDetail?.isAddedNew ? false : true}
+											//disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.startValue || ''}
 											className='current-value'
 											label={t('current')}
@@ -753,7 +753,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											{'/'}
 										</Box>
 										<TextField
-											disabled={krContributorDetail?.isAddedNew ? false : true}
+											//disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.targetValue || ''}
 											className='target-value'
 											label={t('target')}
@@ -983,7 +983,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					)}
 				</Fragment>
 			) : (
-				getBecomeAContributor()
+				<Box className='okr-drawer-content'>{getBecomeAContributor()}</Box>
 			)}
 		</Fragment>
 	);

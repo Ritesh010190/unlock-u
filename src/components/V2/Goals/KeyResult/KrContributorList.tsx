@@ -87,6 +87,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		return component;
 	};
 	const expandCollapseHandleClick = (event: any, item: any) => {
+		event.stopPropagation();
 		if (expandContributor) {
 			setExpandContributor(null);
 			setAddAnchorEl(null);
@@ -209,7 +210,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									className='kr-contributor-list-row'
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}
 								>
-									<Box className='contributor-expand-collapse-view'>
+									<Box className={`contributor-expand-collapse-view ${expandContributor ? 'expanded' : 'collapsed'}`}>
 										<List component='ul'>
 											<ListItem className='user-col1'>
 												<Box display='flex'>
@@ -253,43 +254,59 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 										</List>
-										<Box className='kr-assign-contributor-attr'>
-											<form className='okr-attributes-form' noValidate autoComplete='off'>
-												<Box className='kr-field-row'>
-													<FormLabel>{t('objective')}</FormLabel>
-													<Typography>
-														Implement regular usage of OKRs by end of quarter to increase alignment
-													</Typography>
-												</Box>
-												<Box className='kr-field-row'>
-													<FormLabel component='legend'>{t('keyResult')}</FormLabel>
-													<Typography>
-														Implement regular usage of OKRs by end of quarter to increase alignment
-													</Typography>
-												</Box>
-											</form>
-											<Box className='message-trail'>
-												<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-												<Box className='message-trail-first-label'>
-													<Box className='first-label-row'>
-														<Box className='user-message-info'>
-															<Avatar className='user-img'></Avatar>
-															<Box className='user-info'>
-																<Typography variant='h4'>Natalie Smith</Typography>
-																<Typography variant='body2'>Ethical Hacker</Typography>
-																<Typography variant='body2'>Sent on Jan 5</Typography>
-															</Box>
-														</Box>
-														<Box className='user-message-description'>
+										{expandContributor && (
+											<Box className='kr-assign-contributor-attr'>
+												<form className='okr-attributes-form' noValidate autoComplete='off'>
+													{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
+														<Box className='kr-field-row'>
+															<FormLabel component='legend'>{t('objective')}</FormLabel>
 															<Typography>
-																Tellus gravida vitae dolor mollis malesuada. Bibendum consectetur nisl sollicitudin
-																cursus duis. Pulvinar diam vitae nunc.
+																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
 															</Typography>
+														</Box>
+													) : goalTypeId !== 1 ? (
+														<></>
+													) : (
+														<Box className='kr-field-row'>
+															<FormLabel component='legend'>{t('objective')}</FormLabel>
+															<Typography>
+																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
+															</Typography>
+														</Box>
+													)}
+													<Box className='kr-field-row'>
+														<FormLabel component='legend'>{t('keyResult')}</FormLabel>
+														<Typography>
+															{expandContributor?.keyResult ||
+																keyData?.keyDescription ||
+																keyAttribute?.keyDescription ||
+																''}
+														</Typography>
+													</Box>
+												</form>
+												<Box className='message-trail'>
+													<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
+													<Box className='message-trail-first-label'>
+														<Box className='first-label-row'>
+															<Box className='user-message-info'>
+																<Avatar className='user-img'></Avatar>
+																<Box className='user-info'>
+																	<Typography variant='h4'>Natalie Smith</Typography>
+																	<Typography variant='body2'>Ethical Hacker</Typography>
+																	<Typography variant='body2'>Sent on Jan 5</Typography>
+																</Box>
+															</Box>
+															<Box className='user-message-description'>
+																<Typography>
+																	Tellus gravida vitae dolor mollis malesuada. Bibendum consectetur nisl sollicitudin
+																	cursus duis. Pulvinar diam vitae nunc.
+																</Typography>
+															</Box>
 														</Box>
 													</Box>
 												</Box>
 											</Box>
-										</Box>
+										)}
 									</Box>
 								</Box>
 							))
@@ -301,7 +318,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{expandContributor ? (
+			{/* {expandContributor ? (
 				<OKRPopover
 					popperClassName={'contributor-popup'}
 					popperInnerClass={'contributor-popup-inner'}
@@ -393,7 +410,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 				</OKRPopover>
 			) : (
 				<></>
-			)}
+			)} */}
 		</Box>
 	);
 };
