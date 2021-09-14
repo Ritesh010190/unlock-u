@@ -41,9 +41,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
 	const [teamDetails, setTeamDetails] = useState<any>({});
+	const [contributorObj, setContributorObj] = useState<any>(selectedContributorDetails);
 
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+			console.log(completeOrgData);
 			setTeamDetails(completeOrgData[0]);
 		}
 	}, [completeOrgData]);
@@ -89,7 +91,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 					selectedTeamsData.push(child);
 				}
 			});
-			onSaveTeamContributorsDetailClick(modalProps.data.event, modalProps.data.krContributorDetail, selectedTeamsData);
+			onSaveTeamContributorsDetailClick(modalProps.data.event, modalProps.data.krContributorDetail, selectedTeamsData, isParentChecked=== true);
 			setCurrentScreen(0);
 		} else {
 			setModalProps({
@@ -139,7 +141,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 					selectedTeamsData.push(child);
 				}
 			});
-			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData);
+			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked=== true);
 			setCurrentScreen(0);
 		}
 	};
@@ -169,10 +171,22 @@ export const TeamsKr: React.FC<any> = (props) => {
 	};
 
 	const handleNext = async (screenNumber: number) => {
-		setCurrentScreen(screenNumber);
 		if (screenNumber === 1) {
 			prepareContributorList();
+		} else if (screenNumber === 3) {
+			setContributorObj({
+				...contributorObj,
+				isAddedNew:true,
+				goalTypeId:1,
+				assignmentTypeId:2,
+				startDate: teamDetails.children[0].startDate,
+				dueDate:  teamDetails.children[0].dueDate,
+				startValue: teamDetails.children[0].startValue,
+				targetValue:  teamDetails.children[0].targetValue
+			})
+			selectedContributorDetails.isAddedNew = true
 		}
+		setCurrentScreen(screenNumber);
 	};
 
 	return (
@@ -193,11 +207,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 							durationCycleDetail={durationCycleDetail}
 							objectiveStartDate={objectiveStartDate}
 							objectiveEndDate={objectiveEndDate}
-							selectedContributorDetails={selectedContributorDetails}
+							selectedContributorDetails={contributorObj}
 							onHandleCancelClick={() => {}}
-							onSaveContributorDetailClick={() => {
-								console.log('Saved Called');
-							}}
+							onSaveContributorDetailClick={onSaveContributorDetailClick}
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}
 						/>

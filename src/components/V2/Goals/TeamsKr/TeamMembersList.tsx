@@ -209,15 +209,17 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				moreButton={false}
 				handleDrawerClose={handleCancel}
 				handleSaveClick={(event: any) => {
-					if (isParentChecked === true) {
-						handleNext(3);
-					} else {
-						handleNext(1);
+					if(completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+						if (isParentChecked === true) {
+							handleNext(3);
+						} else {
+							handleNext(1);
+						}
 					}
 				}}
 				handleCancelClick={handleCancel}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={false}
+				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}

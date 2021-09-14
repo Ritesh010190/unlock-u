@@ -51,8 +51,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	};
 
 	const onEditContributor = (e: any, item: any, action: string) => {
-		setCurrentScreen(1);
 		setSelectedContibutorD(item);
+		setCurrentScreen(1);
 	};
 	const onHandleSaveClick = () => {};
 
@@ -77,7 +77,6 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					t={t}
 					type={2}
 					keyData={keyData}
-					keyAttribute={keyAttribute}
 					durationCycleDetail={durationCycleDetail}
 					objectiveStartDate={objectiveStartDate}
 					objectiveEndDate={objectiveEndDate}
@@ -88,6 +87,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					handleBack={handleBack}
 					handleCancel={handleCancel}
 					onHandleSaveClick={onHandleSaveClick}
+					isIndividual={true}
 				/>
 			) : (
 				<OKRDrawer

@@ -20,8 +20,6 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		objectiveDetail,
 		t,
 		type,
-		setKRContributorDetailDashboard,
-		krContributorDetailDashboard,
 		handleBack,
 		handleCancel,
 		modalProps,
@@ -30,8 +28,15 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		durationCycleDetail,
 		objectiveStartDate,
 		objectiveEndDate,
+		isIndividual,
 	} = props;
-
+	const [selectedContributorDetailsD, setSelectedContributorDetails] = useState<any>(selectedContributorDetails);
+	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
+	
+	const onHandleSaveClicked = (e: any) => {
+		onSaveContributorDetailClick(e, krContributorDetailDashboard)
+	}
+	
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -44,28 +49,40 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						t={props.t}
 						type={2}
 						keyData={keyData}
-						keyAttribute={keyAttribute}
 						durationCycleDetail={durationCycleDetail}
 						objectiveStartDate={objectiveStartDate}
 						objectiveEndDate={objectiveEndDate}
-						selectedContributorDetails={selectedContributorDetails}
+						krContributorDetailDashboard={krContributorDetailDashboard}
+						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+						selectedContributorDetails={selectedContributorDetailsD}
 						onHandleCancelClick={onHandleCancelClick}
 						onSaveContributorDetailClick={onSaveContributorDetailClick}
 						getCurrencyIcon={getCurrencyIcon}
-						showBackButton={true}
-						handleBack={handleBack}
 					/>
 				}
 				moreButton={false}
 				handleDrawerClose={handleCancel}
-				handleSaveClick={onHandleSaveClick}
+				handleSaveClick={(event: any) => {
+					onHandleSaveClicked(event);
+				}}
 				handleCancelClick={handleCancel}
-				hideDefaultButton={true}
+				hideDefaultButton={false}
 				isSaveButtonDisabled={false}
 				saveButtonText={'Assign'}
-				showBackButton={false}
+				showBackButton={true}
+				backButton={
+					<Button
+						className='backBtn'
+						onClick={() => {
+							handleBack(0);
+						}}
+					>
+						{<KeyboardBackspaceIcon />}
+						{t('back')}
+					</Button>
+				}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				hideFooter={true}
+				hideFooter={false}
 			/>
 		</Fragment>
 	);

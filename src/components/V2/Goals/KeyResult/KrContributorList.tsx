@@ -88,7 +88,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 	const expandCollapseHandleClick = (event: any, item: any) => {
 		event.stopPropagation();
-		if (expandContributor) {
+		if (expandContributor && expandContributor.employeeId === item.employeeId) {
 			setExpandContributor(null);
 			setAddAnchorEl(null);
 			setAddOpen(false);
@@ -254,7 +254,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 										</List>
-										{expandContributor && (
+										{expandContributor && expandContributor.employeeId === item.employeeId && (
 											<Box className='kr-assign-contributor-attr'>
 												<form className='okr-attributes-form' noValidate autoComplete='off'>
 													{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (

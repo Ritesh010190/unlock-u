@@ -46,7 +46,6 @@ import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
-import { ContributorAssignmentDrawer } from './ContributorAssignmentDrawer';
 import { ManageContributorList } from '../TeamsKr/ManageContributorList';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
@@ -611,7 +610,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
+	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any, isParent:boolean) => {
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
 			if (
@@ -642,10 +641,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
 				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
 				score: 0,
-				startDate: selectedTeam.startDate,
-				dueDate: selectedTeam.dueDate,
-				startValue: selectedTeam.startValue,
-				targetValue: selectedTeam.targetValue,
+				startDate: isParent === true ? contributorDetail.startDate : selectedTeam.startDate,
+				dueDate: isParent === true ? contributorDetail.dueDate : selectedTeam.dueDate,
+				startValue: isParent === true ? contributorDetail.startValue : selectedTeam.startValue,
+				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
@@ -1488,32 +1487,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<></>
 										)}
 									</Box>
-									<ContributorAssignmentDrawer
-										{...props}
-										selectedValues={selectedValues}
-										setSelectedValues={setSelectedValues}
-										treeNodesData={treeNodesData}
-										searchNode={searchNode}
-										setTreeNodesData={setTreeNodesData}
-										open={showTeamsOkr}
-										setOpen={setShowTeamsOkr}
-										teamsLoading={teamsLoading}
-										setDataUpdated={setDataUpdated}
-										setIsSaveDisabled={setIsSaveDisabled}
-										totalCount={totalCount}
-										t={t}
-										selectedContributorDetails={selectedContributorDetails}
-										keyAttribute={keyAttribute}
-										okrMasterData={okrMasterData}
-										onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
-										getCurrencyIcon={getCurrencyIcon}
-										selectedMetricDetail={selectedMetricDetail}
-										keyData={keyData}
-										completeOrgData={completeOrgData}
-										disabledNodes={disabledNodes}
-										deleteContributor={deleteContributorFromKR}
-										contributorDetails={contributorDetails}
-									/>
 									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}
