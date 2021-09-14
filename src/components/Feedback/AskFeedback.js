@@ -67,8 +67,8 @@ export default function AskFeedback(props) {
 		if (defaultId === false && requestOneOnOne) {
 			let isPending = false;
 			if (
-				(type === 'kr' && kr.krStatusId === Enums.KR_STATUS_PENDING) ||
-				(type === 'okr' && objective.krStatusId === Enums.KR_STATUS_PENDING)
+				(type === 'kr' && kr?.krStatusId === Enums.KR_STATUS_PENDING) ||
+				(type === 'okr' && objective?.krStatusId === Enums.KR_STATUS_PENDING)
 			) {
 				isPending = true;
 			}
