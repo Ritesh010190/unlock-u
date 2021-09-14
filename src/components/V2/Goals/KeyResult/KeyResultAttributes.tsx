@@ -1463,7 +1463,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 
-									<Box className='keyResultAttributeAvatar'>
+									<Box className='kr-attribute-avatar-list'>
 										{contributorDetails && contributorDetails.length ? (
 											<UserAvatarGroup
 												contributorDetails={contributorDetails}
@@ -1472,6 +1472,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												avatarClassName=''
 												isButtonVisible={false}
 												isButtonDisable={hideDefaultButton || isButtonDisable}
+												isOnHoverVisible={true}
+												contributorDetailsType={true}
 											/>
 										) : (
 											<></>
