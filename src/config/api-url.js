@@ -107,6 +107,7 @@ export const PEOPLE_MAP_LIST = `${AlignmentMap}/People/PeopleView`;
 export const ALIGNMENT_TEAM_LIST = `${AlignmentMap}/Alignment/TeamsOkr`;
 export const ALIGNMENT_DIRECT_REPORTS_LIST = `${OkrManagement}/Dashboard/DirectReports`;
 export const UPDATE_PROGRESS = `${OkrManagement}/MyGoals/UpdateKrValueAlignmentMap`;
+export const UPDATE_DUE_DATE = `${OkrManagement}/MyGoals/UpdateDueDate`;
 
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
