@@ -189,7 +189,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							selectedContributorDetails={selectedContributorDetails}
 							onHandleCancelClick={() => {}}
 							onSaveContributorDetailClick={() => {
-								console.log('Saved Called')
+								console.log('Saved Called');
 							}}
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}

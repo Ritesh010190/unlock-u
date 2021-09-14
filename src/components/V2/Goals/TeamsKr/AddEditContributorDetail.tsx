@@ -40,20 +40,20 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<AddContributorDetail
-							{...props}
-							t={props.t}
-							type={2}
-							keyData={keyData}
-							keyAttribute={keyAttribute}
-							durationCycleDetail={durationCycleDetail}
-							objectiveStartDate={objectiveStartDate}
-							objectiveEndDate={objectiveEndDate}
-							selectedContributorDetails={selectedContributorDetails}
-							onHandleCancelClick={onHandleCancelClick}
-							onSaveContributorDetailClick={onSaveContributorDetailClick}
-							getCurrencyIcon={getCurrencyIcon}
-							showBackButton = {true}
-							handleBack={handleBack}
+						{...props}
+						t={props.t}
+						type={2}
+						keyData={keyData}
+						keyAttribute={keyAttribute}
+						durationCycleDetail={durationCycleDetail}
+						objectiveStartDate={objectiveStartDate}
+						objectiveEndDate={objectiveEndDate}
+						selectedContributorDetails={selectedContributorDetails}
+						onHandleCancelClick={onHandleCancelClick}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						getCurrencyIcon={getCurrencyIcon}
+						showBackButton={true}
+						handleBack={handleBack}
 					/>
 				}
 				moreButton={false}

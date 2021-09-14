@@ -26,7 +26,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setContributorDetails,
 		onSaveContributorDetailClick,
 		updateKeyAttrDetail,
-		setIsContributorUpdated
+		setIsContributorUpdated,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -54,13 +54,12 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setCurrentScreen(1);
 		setSelectedContibutorD(item);
 	};
-	const onHandleSaveClick = () => {
-	};
+	const onHandleSaveClick = () => {};
 
-	const onSaveContributorDetails = (event:any, krContributorDetail:any) => {
+	const onSaveContributorDetails = (event: any, krContributorDetail: any) => {
 		let updateContributors = Object.assign([], contributorDetails);
-		updateContributors.forEach((element:any,index:number) => {
-			if(element.employeeId === krContributorDetail.employeeId) {
+		updateContributors.forEach((element: any, index: number) => {
+			if (element.employeeId === krContributorDetail.employeeId) {
 				updateContributors[index] = krContributorDetail;
 			}
 		});
@@ -68,7 +67,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updateContributors);
 		setIsContributorUpdated(true);
 		handleBack(0);
-	}
+	};
 
 	return (
 		<Fragment>

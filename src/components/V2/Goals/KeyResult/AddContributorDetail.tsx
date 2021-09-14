@@ -940,7 +940,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				</form>
 				{type === 2 && (
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						{showBackButton === true &&
+						{showBackButton === true && (
 							<Button
 								className='backBtn'
 								onClick={() => {
@@ -950,7 +950,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								{<KeyboardBackspaceIcon />}
 								{t('back')}
 							</Button>
-						}
+						)}
 						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 						<OKRButton
 							disabled={false}
