@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { abbreviateNumber, getKRStatus, getMonthDate } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
@@ -168,27 +168,36 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box>
+		<Box className='contributors-list-panel'>
 			{contributorDetails && contributorDetails.length ? (
 				<Box className='kr-contributor-listing' onClick={() => {}}>
 					<Box className='kr-contributor-list-head'>
-						<List component='ul'>
+						<List component='ul' disablePadding>
 							<ListItem className='user-col1'>
-								<Typography variant='body2'>{t('nameLabel')}</Typography>
+								<Typography variant='body2'>
+									<span className='sortable-label'>
+										{t('nameLabel')} <SortIcon />
+									</span>
+								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
-								<Typography variant='body2'>{t('currentTarget')}</Typography>
+								<Typography variant='body2'>
+									<span className='sortable-label'>
+										{t('startTarget')} <SortIcon />
+									</span>
+								</Typography>
 							</ListItem>
 							<ListItem className='user-col3'>
-								<Typography variant='body2'>{t('commonDueDate')}</Typography>
+								<Typography variant='body2'>
+									<span className='sortable-label'>
+										{t('commonDueDate')} <SortIcon />
+									</span>
+								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
 								<Typography variant='body2' className=''>
 									{t('acceptance')}
 								</Typography>
-							</ListItem>
-							<ListItem className='user-col5'>
-								<Box className='btn-wrap'>{t('action')}</Box>
 							</ListItem>
 						</List>
 					</Box>
@@ -200,7 +209,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									className='kr-contributor-list-row'
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}
 								>
-									<Box>
+									<Box className={`${expandContributor ? '' : ''}`}>
 										<List component='ul'>
 											<ListItem className='user-col1'>
 												<Box display='flex'>
@@ -230,23 +239,101 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
 													{getContributorStatus(item, 1)}
 												</Typography>
-											</ListItem>
-
-											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
-													<OKRButton
-														disabled={false}
-														icon={<DeleteIcon />}
-														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-													/>
 													<OKRButton
 														disabled={false}
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
 													/>
+													<OKRButton
+														disabled={false}
+														icon={<DeleteIcon />}
+														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+													/>
 												</Box>
 											</ListItem>
 										</List>
+										<Box className='kr-decline-section'>
+											<Box className='kr-decline-head' display='flex'>
+												<Box className='kr-contributor-people'>
+													<UserAvatarGroup
+														contributorDetails={[{ ...expandContributor }]}
+														avatarClassName=''
+														isButtonVisible={false}
+														isButtonDisable={true}
+														avatarGroupClassName='contributor-user-avatar'
+													/>
+													<Box className='contributor-people-info'>
+														<Typography variant='h4'>
+															{expandContributor.fullName
+																? expandContributor.fullName
+																: `${expandContributor?.firstName} ${expandContributor?.lastName}`}
+														</Typography>
+														<Typography variant='body2'>{expandContributor?.designation}</Typography>
+													</Box>
+												</Box>
+												<Box className='kr-decline-head-right'>
+													<List component='ul'>
+														<ListItem>
+															<Typography variant='body1'>
+																{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
+															</Typography>
+														</ListItem>
+														<ListItem className='edit-row'>
+															<OKRButton
+																disabled={false}
+																icon={<EditIcon />}
+																handleClick={(event: any) => onEditContributor(event, expandContributor, 'Edit')}
+															/>
+														</ListItem>
+														<ListItem>
+															<OKRButton
+																disabled={false}
+																icon={<DeleteIcon />}
+																handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Delete')}
+															/>
+														</ListItem>
+													</List>
+												</Box>
+											</Box>
+											{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
+												<Box className='kr-field-row'>
+													<FormLabel component='legend'>{t('objective')}</FormLabel>
+													<Typography>
+														{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
+													</Typography>
+												</Box>
+											) : goalTypeId !== 1 ? (
+												<></>
+											) : (
+												<Box className='kr-field-row'>
+													<FormLabel component='legend'>{t('objective')}</FormLabel>
+													<Typography>
+														{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
+													</Typography>
+												</Box>
+											)}
+											<Box className='kr-field-row'>
+												<FormLabel component='legend'>{t('keyResult')}</FormLabel>
+												<Typography>
+													{expandContributor?.keyResult ||
+														keyData?.keyDescription ||
+														keyAttribute?.keyDescription ||
+														''}
+												</Typography>
+											</Box>
+											<Box className='kr-field-row'>
+												<MetricDetail />
+											</Box>
+											{expandContributor?.krAssignerMessage ? (
+												<Box className='kr-field-row'>
+													<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
+													<Typography>{expandContributor?.krAssignerMessage || ''}</Typography>
+												</Box>
+											) : (
+												<></>
+											)}
+										</Box>
 									</Box>
 								</Box>
 							))
@@ -258,7 +345,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{expandContributor ? (
+			{/* {expandContributor ? (
 				<OKRPopover
 					popperClassName={'contributor-popup'}
 					popperInnerClass={'contributor-popup-inner'}
@@ -350,7 +437,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 				</OKRPopover>
 			) : (
 				<></>
-			)}
+			)} */}
 		</Box>
 	);
 };
