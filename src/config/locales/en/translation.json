@@ -704,5 +704,7 @@
 	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	,
 	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator.",
 	"okrCreation": "OKR Creation",
-	"coach": "Coach"
+	"coach": "Coach",
+	"virtuallylinked": "Virtually Linked Obj ({{count}})",
+	"viewAll": "View All"
 }
