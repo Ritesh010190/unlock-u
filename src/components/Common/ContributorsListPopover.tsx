@@ -2,6 +2,7 @@ import React, { Fragment, useEffect } from 'react';
 import {
 	Avatar,
 	Box,
+	Chip,
 	ClickAwayListener,
 	ListItemAvatar,
 	ListItemText,
@@ -19,10 +20,11 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { LinkIcon } from '../../config/svg/CommonSvg';
+import { LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -127,18 +129,30 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='contributor-details-inner' onKeyDown={handleListKeyDown} style={scaleStyle}>
 					{props.viewType && (
-						<Box display='flex' justifyContent='space-between' style={{ padding: '10px' }}>
-							{popupView === 1 && <Box onClick={(e) => handleTabChange(e, 0)}>Back</Box>}
+						<Box className='contributors-details-head'>
+							{popupView === 1 && (
+								<OKRButton
+									className='back-btn'
+									handleClick={(e) => handleTabChange(e, 0)}
+									icon={<BackArrow />}
+									text={t('back')}
+								/>
+							)}
 							{popupView !== 1 && (
-								<Box>
-									<Typography>Contributors</Typography>
+								<Box className='contributor-label'>
+									<Typography variant='body2'>{t('contributorsLabel')}</Typography>
 								</Box>
 							)}
 							{okr.isVirtualAlignment && (
-								<Box>
-									<Typography onClick={(e) => handleTabChange(e, 1)}>
-										{t('virtuallylinked', { count: okr.virtualAlignmentCount })}
-									</Typography>
+								<Box className='virtual-link-btn'>
+									<OKRButton
+										className='button-blue-text'
+										icon={<VirtualLinkContributorIcon />}
+										text={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
+										handleClick={(e) => {
+											handleTabChange(e, 1);
+										}}
+									/>
 								</Box>
 							)}
 						</Box>
@@ -328,7 +342,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															) : (
 																<Typography variant='body2'>{item?.designation}</Typography>
 															)}
-															<OKRButton className='button-gray-kr' text={item.objectiveName} />
+															<Box className='teams-chips'>
+																<Chip
+																	className='chip'
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																		color: getRandomColor(item?.colorCode),
+																	}}
+																	label={item.teamName}
+																/>
+															</Box>
 														</Box>
 													</Box>
 													{props.viewType !== 'okrList' && getScoreDetails(item)}
@@ -343,15 +366,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 
 					{popupView === 1 && props.viewType && contributorDetails && contributorDetails.length > 0 && (
-						<Box
-							onClick={(e) => {
-								handleTabChange(e, 0);
-								handleViewAllVirtualAlignments();
-								handleClose();
-							}}
-							className='viewAllLink'
-						>
-							View All
+						<Box className='virtual-contributor-actions'>
+							<OKRButton
+								handleClick={(e) => {
+									handleTabChange(e, 0);
+									handleViewAllVirtualAlignments();
+									handleClose();
+								}}
+								className='button-blue-text'
+								text={t('viewAll')}
+							/>
 						</Box>
 					)}
 				</Box>

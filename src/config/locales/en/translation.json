@@ -705,5 +705,6 @@
 	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator.",
 	"okrCreation": "OKR Creation",
 	"coach": "Coach",
-	"virtuallylinked": "Virtually Linked Obj ({{count}})"
+	"virtuallylinked": "Virtually Linked Obj ({{count}})",
+	"viewAll": "View All"
 }
