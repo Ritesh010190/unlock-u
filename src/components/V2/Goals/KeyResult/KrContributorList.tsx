@@ -253,6 +253,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 										</List>
+										{expandContributor &&
 										<Box className='kr-decline-section'>
 											<Box className='kr-decline-head' display='flex'>
 												<Box className='kr-contributor-people'>
@@ -334,6 +335,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<></>
 											)}
 										</Box>
+										}
 									</Box>
 								</Box>
 							))
