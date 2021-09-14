@@ -47,10 +47,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				});
 			});
 			setSearchTeamUsers(users);
-			if(selectedTeamIds.length>0) {
-				setIsParentChecked(
-					completeOrgData[0].children.length === selectedTeamIds.length ? true : false
-				);
+			if (selectedTeamIds.length > 0) {
+				setIsParentChecked(completeOrgData[0].children.length === selectedTeamIds.length ? true : false);
 			}
 		}
 	}, [completeOrgData]);
@@ -58,10 +56,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (selectedTeamIds !== undefined) {
 			setSelectedTeamIds(selectedTeamIds);
-			if(selectedTeamIds.length>0 && completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
-				setIsParentChecked(
-					completeOrgData[0].children.length === selectedTeamIds.length ? true : false
-				);
+			if (
+				selectedTeamIds.length > 0 &&
+				completeOrgData &&
+				completeOrgData.length > 0 &&
+				completeOrgData[0].children.length > 0
+			) {
+				setIsParentChecked(completeOrgData[0].children.length === selectedTeamIds.length ? true : false);
 			}
 		}
 	}, [selectedTeamIds]);

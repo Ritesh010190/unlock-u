@@ -16,7 +16,13 @@ import {
 	Paper,
 	Popover,
 } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate, getMonthDate } from '../../../../config/utils';
+import {
+	getUserName,
+	getRandomBackgroundColor,
+	getRandomColor,
+	formatDate,
+	getMonthDate,
+} from '../../../../config/utils';
 import { AddIconSvg, EditIcon } from '../../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -412,11 +418,9 @@ export const TargetInputValue = (props: any) => {
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
 			fullWidth
-			onChange={
-				(e: any) => {
-					props.valueChanged('targetValue', 'text', e.target.value, props.data);
-				}
-			}
+			onChange={(e: any) => {
+				props.valueChanged('targetValue', 'text', e.target.value, props.data);
+			}}
 			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 			InputProps={{
 				...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
