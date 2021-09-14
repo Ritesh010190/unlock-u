@@ -43,7 +43,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		setKRContributorDetailDashboard,
 		krContributorDetailDashboard,
 		defaultKRDashboardDateError,
-		setAssignmentTypeId
+		setAssignmentTypeId,
 	} = props;
 
 	const defaultKRDateError = { error: '', helperText: '', type: '' };

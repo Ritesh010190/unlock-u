@@ -610,7 +610,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any, isParent:boolean) => {
+	const onSaveTeamContributorsDetailClick = (
+		_event: any,
+		contributorDetail: any,
+		selectedTeams: any,
+		isParent: boolean
+	) => {
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
 			if (
@@ -636,6 +641,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				assignmentTypeId: 2,
 				objectiveName: contributorDetail.objectiveName,
 				fullName: selectedTeam.fullName,
+				firstName: selectedTeam.firstName,
+				lastName: selectedTeam.lastName,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,

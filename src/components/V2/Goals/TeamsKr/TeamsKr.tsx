@@ -45,7 +45,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
-			console.log(completeOrgData);
 			setTeamDetails(completeOrgData[0]);
 		}
 	}, [completeOrgData]);
@@ -91,7 +90,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 					selectedTeamsData.push(child);
 				}
 			});
-			onSaveTeamContributorsDetailClick(modalProps.data.event, modalProps.data.krContributorDetail, selectedTeamsData, isParentChecked=== true);
+			onSaveTeamContributorsDetailClick(
+				modalProps.data.event,
+				modalProps.data.krContributorDetail,
+				selectedTeamsData,
+				isParentChecked === true
+			);
 			setCurrentScreen(0);
 		} else {
 			setModalProps({
@@ -141,7 +145,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 					selectedTeamsData.push(child);
 				}
 			});
-			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked=== true);
+			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked === true);
 			setCurrentScreen(0);
 		}
 	};
@@ -176,15 +180,15 @@ export const TeamsKr: React.FC<any> = (props) => {
 		} else if (screenNumber === 3) {
 			setContributorObj({
 				...contributorObj,
-				isAddedNew:true,
-				goalTypeId:1,
-				assignmentTypeId:2,
+				isAddedNew: true,
+				goalTypeId: 1,
+				assignmentTypeId: 2,
 				startDate: teamDetails.children[0].startDate,
-				dueDate:  teamDetails.children[0].dueDate,
+				dueDate: teamDetails.children[0].dueDate,
 				startValue: teamDetails.children[0].startValue,
-				targetValue:  teamDetails.children[0].targetValue
-			})
-			selectedContributorDetails.isAddedNew = true
+				targetValue: teamDetails.children[0].targetValue,
+			});
+			selectedContributorDetails.isAddedNew = true;
 		}
 		setCurrentScreen(screenNumber);
 	};

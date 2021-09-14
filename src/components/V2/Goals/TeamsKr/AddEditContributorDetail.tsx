@@ -32,11 +32,11 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 	} = props;
 	const [selectedContributorDetailsD, setSelectedContributorDetails] = useState<any>(selectedContributorDetails);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
-	
+
 	const onHandleSaveClicked = (e: any) => {
-		onSaveContributorDetailClick(e, krContributorDetailDashboard)
-	}
-	
+		onSaveContributorDetailClick(e, krContributorDetailDashboard);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer

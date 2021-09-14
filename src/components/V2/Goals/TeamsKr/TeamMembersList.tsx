@@ -209,7 +209,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				moreButton={false}
 				handleDrawerClose={handleCancel}
 				handleSaveClick={(event: any) => {
-					if(completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+					if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
 						if (isParentChecked === true) {
 							handleNext(3);
 						} else {
