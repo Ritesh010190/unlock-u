@@ -471,7 +471,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					variant='dot'
 					className='chat-bubble'
 					color='secondary'
-					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr.isUnreadFeedback)}
+					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
 				>
 					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 				</Badge>
@@ -784,8 +784,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
 												!currentUser &&
-												((kr.teamId && kr.owner === userDetail.employeeId) ||
-													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
+												((kr?.teamId && kr?.owner === userDetail.employeeId) ||
+													(!kr?.teamId && userDetail.employeeId === kr?.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'req-feedback-okr2'}
@@ -793,6 +793,31 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															setAnchorEl(null);
 															if (handleKRClick) {
 																handleKRClick(kr, okr);
+															}
+															setOpenMenu(false);
+														}}
+													>
+														<ListItemIcon>
+															<SettingsIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('KrAttributeText')} />
+													</MenuItem>,
+												],
+
+											goalType === 'okr' &&
+												KRType === 'Standalone' &&
+												!isLocked &&
+												// !kr?.isLastStatusDraft &&
+												!currentUser &&
+												((okr?.teamId && okr?.owner === userDetail.employeeId) ||
+													(!okr?.teamId && userDetail.employeeId === okr?.employeeId)) &&
+												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
+													<MenuItem
+														key={'req-feedback-okr2'}
+														onClick={() => {
+															setAnchorEl(null);
+															if (handleKRClick) {
+																handleKRClick(okr);
 															}
 															setOpenMenu(false);
 														}}
@@ -821,7 +846,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestFeedback')} />
 													</MenuItem>,
 												],
-											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && [
+											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr?.isAnyFeedback)) && [
 												<MenuItem
 													key={'read-feedback-okr'}
 													onClick={() => {
@@ -839,7 +864,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														color='secondary'
 														invisible={
 															(goalType === 'okr' && !okr?.isUnreadFeedback) ||
-															(goalType === 'kr' && !kr.isUnreadFeedback)
+															(goalType === 'kr' && !kr?.isUnreadFeedback)
 														}
 													>
 														<ListItemText primary={t('menuItemReadFeedback')} />
@@ -1077,9 +1102,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
-
 			{keyRes && keyData && (
 				<KeyResultAttributes
+					{...props}
 					open={keyRes}
 					keyData={keyData}
 					handleDrawerClose={handleDrawerClose}
@@ -1089,7 +1114,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
 					objectiveDetail={okr}
-					{...props}
 				/>
 			)}
 

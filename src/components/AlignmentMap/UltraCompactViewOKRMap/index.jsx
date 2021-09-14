@@ -26,7 +26,8 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+// import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
@@ -43,8 +44,8 @@ let diagramRendered = false;
 export default class UltraCompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
@@ -282,7 +283,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<UltraCompactStandaloneCard
+					<StandaloneCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -293,6 +294,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
+						tabFilter={this.props.tabFilter}
 					/>
 				);
 			}
