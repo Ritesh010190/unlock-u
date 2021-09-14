@@ -2168,13 +2168,21 @@ body {
 	}
 }
 
-.vitualAlignment{
-	background-color:$backgroundColor1;
-	padding-top: 5em;
-	padding-left: 5em;
-	padding-right: 2em;
-	.alignmentListWrapper{
-		margin-top: 2em;
+.virtualAlignment{
+	.objectiveName{
+		margin-bottom: 1em;
+		.tags{
+			margin-top: 0.5em;
+			button{
+				margin-right: 0.625em;
+			}
+		}
+	}
+}
+
+.alignmentListWrapper{
+	.user-listing-head{
+		padding-left: 0;
 	}
 }
 

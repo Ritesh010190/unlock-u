@@ -292,8 +292,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					{popupView === 1 && (
 						<MenuList className='contributor-details-list'>
 							<Box className='virtualAlignments'>
-								{virtualAlignmentList ? (
-									virtualAlignmentList.map(
+								{virtualAlignmentList?.virtualDetails ? (
+									virtualAlignmentList?.virtualDetails.map(
 										(item: any) =>
 											item && (
 												<MenuItem>

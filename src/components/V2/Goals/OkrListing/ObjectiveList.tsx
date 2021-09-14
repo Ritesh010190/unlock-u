@@ -347,27 +347,37 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 
-	const [virtualAlignmentList, setVirtualAlignmentList] = useState([]);
+	const [virtualAlignmentList, setVirtualAlignmentList] = useState<any>([]);
 
 	const getVirtuals = async () => {
 		const data = `goalObjectiveId=${okr.goalObjectiveId}`;
 		const resp = await virtualAlignment(data);
 
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			setVirtualAlignmentList(resp.data?.entity?.virtualDetails);
+			setVirtualAlignmentList(resp.data?.entity);
 		}
 	};
 	const [sortOrder, setSortOrder] = useState('asc');
 	const [sortingColumn, setSortingColumn] = useState('');
+
+	/**
+	 * Handle sorting for virtual alignment list in drawer
+	 * @param e HTML Event
+	 * @param column String
+	 */
+
 	const sortVirtualAlignmentList = (e: any, column: string) => {
-		debugger;
 		let sortClass = 'desc';
 		if (column === sortingColumn) {
 			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
 		}
+		let alignList = virtualAlignmentList.virtualDetails;
 		// @ts-ignore: Unreachable code error
-		let list = _.orderBy(virtualAlignmentList, column, sortClass);
-		setVirtualAlignmentList(list);
+		let list = _.orderBy(alignList, column, sortClass);
+		setVirtualAlignmentList({
+			...virtualAlignmentList,
+			virtualDetails: list,
+		});
 		setSortOrder(sortClass);
 		setSortingColumn(column);
 	};
@@ -467,7 +477,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
-									isOnHoverVisible={!currentUser}
+									isOnHoverVisible={!currentUser && !props.teamsOkr}
 									viewType='okrList'
 									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 									virtualAlignmentList={virtualAlignmentList}
