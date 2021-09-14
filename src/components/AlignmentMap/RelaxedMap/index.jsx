@@ -364,6 +364,7 @@ export default class RelaxedMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
+						tabFilter={this.props.tabFilter}
 					/>
 				);
 			}

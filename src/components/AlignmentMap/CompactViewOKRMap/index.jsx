@@ -26,7 +26,8 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+// import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
@@ -411,7 +412,7 @@ export default class CompactViewOKRMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<CompactStandaloneCard
+					<StandaloneCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -422,6 +423,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
+						tabFilter={this.props.tabFilter}
 					/>
 				);
 			}
