@@ -32,10 +32,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		data,
 		currentCycleEndDate,
 		handleDeleteOkr,
-		setOpenDrawer,
+		// setOpenDrawer,
 		goalDetailObject,
 		keyDetailObject,
-		setModalProps,
+		// setModalProps,
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
@@ -45,7 +45,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
-	const [showKr, setShowKr] = useState(false);
+	// const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
 	const [modalDate, setmodalDate] = useState<any>({ open: false, type: '', message: '' });
 
@@ -54,7 +54,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
-	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	// const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
@@ -62,17 +62,17 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const [loader, setLoader] = useState<Boolean>(false);
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
-	const [keyAttribute, setKeyAttribute] = useState<any>({});
+	// const [keyAttribute, setKeyAttribute] = useState<any>({});
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 
 	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
-	const [keyData, setKeyData] = useState<any>({});
+	// const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 
-	const validateAddKRForm1 = (formData: any) => {
+	/* const validateAddKRForm1 = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
@@ -152,9 +152,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		} else {
 			return checkFormValues(keyData);
 		}
-	};
+	}; */
 
-	const checkFormValues = (keyData: any) => {
+	/* const checkFormValues = (keyData: any) => {
 		return (keyAttribute.startDate && !getDifferenceBetweenDates(keyData.startDate, keyAttribute.startDate)) ||
 			(keyAttribute.dueDate && !getDifferenceBetweenDates(keyAttribute.dueDate, keyData.dueDate)) ||
 			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
@@ -166,7 +166,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
 			? false
 			: true;
-	};
+	}; */
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		// setShowKr(false);

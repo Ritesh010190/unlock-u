@@ -1,17 +1,11 @@
-import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
-import * as React from 'react';
+import { Box, Chip, Typography } from '@material-ui/core';
+import React, { useState, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
-import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
+import { InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import {
-	formatDate,
-	getMonthDate,
-	getRandomBackgroundColor,
-	getRandomColor,
-	getUserDetails,
-} from '../../../config/utils';
+import { formatDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
@@ -19,6 +13,7 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 import DatePicker from '../../Common/DatePicker';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 const year = getLocalStorageItem('currentYear') || null;
@@ -26,11 +21,15 @@ const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
 
 const StandaloneCard: React.FC<any> = (props: any) => {
-	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr, currentCycleEndDate } = props;
+	const { t, data, currentUser, setOpenDrawer, setModalProps, handleDeleteOkr, currentCycleEndDate, isLocked } = props;
 	const okr = data.data;
 	const [modalDate, setmodalDate] = React.useState<any>({ open: false, type: '', message: '' });
 	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
+
+	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
+	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
+	const [dataUpdated, setdataUpdated] = useState<any>({});
 
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
@@ -83,6 +82,36 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (event: any, type: Number) => {
 		setmodalDate({ open: false, type: '', message: '', module: '' });
 	};
+	const openSettingsDrawer = async (okrObj: any) => {
+		let okrs = JSON.parse(JSON.stringify(props.listOkrResult));
+		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
+			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+			let getKR = currentORK[0].myGoalsDetails;
+
+			currentORK[0] = {
+				...currentORK[0],
+				myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
+					...i,
+					contributors: i.contributors.filter(
+						(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+					),
+				})),
+			};
+
+			let obj = {
+				kr: getKR,
+				okr: currentORK[0],
+				actionType: 'editGoal',
+				goalDetail: {},
+				showAttributeDrawer: true,
+			};
+
+			setGoalsAttribute(currentORK[0]);
+			setOpenObjectAttribute(true);
+			setdataUpdated(obj);
+		}
+	};
+
 	return (
 		<React.Fragment>
 			<Box className='alignment-card orphan-card '>
@@ -146,9 +175,17 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
-							{/*<Box className='okr-field-actions'>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-	                    </Box>*/}
+							{!isLocked &&
+								!currentUser &&
+								((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
+									(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+								okr.okrViewKeyResults &&
+								okr.isMyOkr &&
+								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
+										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+									</Box>
+								)}
 							{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
 								<Box className='action-message-wrap'>
 									<Box className='action-message'>
