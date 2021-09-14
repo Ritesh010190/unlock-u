@@ -19,6 +19,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		getCurrencyIcon,
 		okrMasterData,
 		onDeleteContributor,
+		onEditContributor,
 		goalTypeId,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
@@ -238,6 +239,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 														icon={<DeleteIcon />}
 														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
 													/>
+													<OKRButton
+														disabled={false}
+														icon={<EditIcon />}
+														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
+													/>
 												</Box>
 											</ListItem>
 										</List>
@@ -297,7 +303,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 										<OKRButton
 											disabled={false}
 											icon={<EditIcon />}
-											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Edit')}
+											handleClick={(event: any) => onEditContributor(event, expandContributor, 'Edit')}
 										/>
 									</ListItem>
 									<ListItem>

@@ -4,6 +4,7 @@ import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../
 import { TeamContributorDetail } from './TeamContributorDetail';
 import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
+import { AddEditContributorDetail } from './AddEditContributorDetail';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -24,6 +25,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 		selectedValues,
 		selectedMetricDetail,
 		getCurrencyIcon,
+		type,
+		durationCycleDetail,
+		objectiveStartDate,
+		objectiveEndDate,
+		keyData,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -170,7 +176,25 @@ export const TeamsKr: React.FC<any> = (props) => {
 						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
 					}
 				>
-					{currentScreen === 2 ? (
+					{
+						currentScreen === 3 ? (
+							<AddEditContributorDetail 
+								{...props}
+								t={t}
+								type={2}
+								keyData={keyData}
+								keyAttribute={keyAttribute}
+								durationCycleDetail={durationCycleDetail}
+								objectiveStartDate={objectiveStartDate}
+								objectiveEndDate={objectiveEndDate}
+								selectedContributorDetails={selectedContributorDetails}
+								onHandleCancelClick={() => {}}
+								onSaveContributorDetailClick={() => {}}
+								getCurrencyIcon={getCurrencyIcon}
+								handleBack={handleBack}
+							/>
+						) :
+					currentScreen === 2 ? (
 						<TeamContributorDetail
 							{...props}
 							t={t}
@@ -183,7 +207,15 @@ export const TeamsKr: React.FC<any> = (props) => {
 							modalProps={modalProps}
 							handleCloseModal={handleCloseModal}
 						/>
-					) : currentScreen === 0 ? (
+					) : currentScreen === 1 ? (
+						<ContributorList
+							{...props}
+							handleBack={handleBack}
+							handleNext={handleNext}
+							handleCancel={handleCancel}
+							contributorList={selectedUsersData}
+						/>
+					) : (
 						<TeamMembersList
 							{...props}
 							handleBack={handleBack}
@@ -194,14 +226,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 							isParentChecked={isParentChecked}
 							setIsParentChecked={setIsParentChecked}
 							prepareContributorList={prepareContributorList}
-						/>
-					) : (
-						<ContributorList
-							{...props}
-							handleBack={handleBack}
-							handleNext={handleNext}
-							handleCancel={handleCancel}
-							contributorList={selectedUsersData}
 						/>
 					)}
 				</Box>
