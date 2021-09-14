@@ -144,7 +144,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								</Box>
 							)}
 							{okr.isVirtualAlignment && (
-								<Box className='virtual-link-btn'>
+								<Box className={`virtual-link-btn ${popupView === 1 ? 'active' : ''}`}>
 									<OKRButton
 										className='button-blue-text'
 										icon={<VirtualLinkContributorIcon />}

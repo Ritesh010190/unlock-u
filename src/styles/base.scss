@@ -2210,6 +2210,7 @@ body {
 			}
 		}
 		.back-btn{
+			padding:0;
 			font-size: $textSize2;
 			font-weight: $fontWeightMed;
 			color: $color1;
@@ -2239,6 +2240,21 @@ body {
 			}
 			&:hover{
 				text-decoration: none;
+			}
+		}
+		.virtual-link-btn{
+			&.active{
+				.button-blue-text{
+					color: $color9;
+					svg{
+						circle{
+							stroke: $color9;
+						}
+						path{
+							fill: $color9;
+						}
+					}
+				}
 			}
 		}
 	}
