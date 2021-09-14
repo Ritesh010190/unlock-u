@@ -75,7 +75,7 @@ export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST
 export const alignmentMapGraphAPI = (data) => getRequest(`${ALIGNMENT_GRAPH_DETAIL}?${data}`, data);
 export const alignmentTeamMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}&isTeams=true`, data);
 export const alignmentDirectsReportsMapAPI = (data) => getRequest(`${ALIGNMENT_DIRECT_REPORTS_LIST}?${data}`, data);
-export const updateDueDateAPI = (data) => postRequest(`${UPDATE_DUE_DATE}`, data);
+export const updateDueDateAPI = (data) => putRequest(`${UPDATE_DUE_DATE}`, data);
 // People map
 export const peopleMapAPI = (data) => getRequest(`${PEOPLE_MAP_LIST}?${data}`, data);
 

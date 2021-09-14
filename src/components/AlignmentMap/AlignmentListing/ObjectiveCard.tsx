@@ -69,7 +69,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
-	const userDetail: any = getUserDetails()
+	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 
 	const validateAddKRForm1 = (formData: any) => {
