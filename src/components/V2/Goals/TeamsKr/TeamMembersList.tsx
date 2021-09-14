@@ -211,7 +211,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				moreButton={false}
 				handleDrawerClose={handleCancel}
 				handleSaveClick={(event: any) => {
-					handleNext(1);
+					if (isParentChecked === true) {
+						handleNext(3);
+					} else {
+						handleNext(1);
+					}
 				}}
 				handleCancelClick={handleCancel}
 				hideDefaultButton={false}

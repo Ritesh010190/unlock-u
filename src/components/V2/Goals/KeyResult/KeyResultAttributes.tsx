@@ -47,6 +47,7 @@ import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { ContributorAssignmentDrawer } from './ContributorAssignmentDrawer';
+import { ManageContributorList } from '../TeamsKr/ManageContributorList';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -902,8 +903,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+				startValue: 0,
+				targetValue: 0,
+				//startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				//targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -1530,6 +1533,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										disabledNodes={disabledNodes}
 										deleteContributor={deleteContributorFromKR}
 										contributorDetails={contributorDetails}
+										type={2}
+										durationCycleDetail={durationCycleDetail}
+										objectiveStartDate={objectiveStartDate}
+										objectiveEndDate={objectiveEndDate}
+										onHandleCancelClick={onHandleCancelClick}
+										onSaveContributorDetailClick={onSaveContributorDetailClick}
 									></TeamsKr>
 
 									{addContributorOpen ? (
@@ -1565,7 +1574,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<></>
 									)}
 									{isListEnabled && (
-										<KrContributorList
+										<ManageContributorList
 											{...props}
 											contributorDetails={contributorDetails}
 											keyAttribute={keyAttribute}
@@ -1579,6 +1588,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													? goalDetail.okr.goalTypeId
 													: objectiveDetail.goalTypeId
 											}
+											goalDetail={goalDetail}
+											open={isListEnabled}
+											setOpen={setIsListEnabled}
+											durationCycleDetail={durationCycleDetail}
+											objectiveStartDate={objectiveStartDate}
+											selectedContributorDetails={selectedContributorDetails}
 										/>
 									)}
 								</Box>

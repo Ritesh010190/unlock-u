@@ -934,7 +934,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</form>
-				{type === 2 && (
+				{/*type === 2 && (
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 						<OKRButton
@@ -944,7 +944,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							handleClick={onHandleSaveClick}
 						/>
 					</Box>
-				)}
+				)*/}
 			</Box>
 		);
 	};

@@ -53,7 +53,8 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
 	const [openId, setOpenId] = useState<any>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	//const [anchorE2, setAnchorE2] = useState<HTMLElement | null>(null);
+	const [updatedValues, setUpdatedValues] = useState<any>({});
+
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
 			setSelectedUsersData(contributorList);
@@ -253,28 +254,34 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
 																			<Box>
-																				<Typography variant='body1'>
-																					{getCurrencyIconSpan()}
-																					{selectedUser.startValue} / {getCurrencyIconSpan()}
-																					{selectedUser.targetValue}
-																				</Typography>
-																				<OKRButton
-																					className={'edit-btn'}
-																					icon={<EditIcon />}
-																					title={t('editLabel')}
-																					handleClick={(e) => {
-																						handleTarget(e, selectedUser.id);
-																					}}
-																				/>
-																				<OKRButton
-																					className='target-btn'
-																					disabled={false}
-																					icon={<AddIconSvg />}
-																					text={t('target')}
-																					handleClick={(e) => {
-																						handleTarget(e, selectedUser.id);
-																					}}
-																				/>
+																				{(!openTarget || openId !== selectedUser.id) &&
+																				(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) ? (
+																					<Box>
+																						<Typography variant='body1'>
+																							{getCurrencyIconSpan()}
+																							{selectedUser.startValue} / {getCurrencyIconSpan()}
+																							{selectedUser.targetValue}
+																						</Typography>
+																						<OKRButton
+																							className={'edit-btn'}
+																							icon={<EditIcon />}
+																							title={t('editLabel')}
+																							handleClick={(e) => {
+																								handleTarget(e, selectedUser.id);
+																							}}
+																						/>
+																					</Box>
+																				) : (
+																					<OKRButton
+																						className='target-btn'
+																						disabled={false}
+																						icon={<AddIconSvg />}
+																						text={t('target')}
+																						handleClick={(e) => {
+																							handleTarget(e, selectedUser.id);
+																						}}
+																					/>
+																				)}
 																				<Popover
 																					className='popper-contributor-progress'
 																					open={openTarget && openId === selectedUser.id}
