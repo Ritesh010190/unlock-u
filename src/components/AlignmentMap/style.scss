@@ -889,6 +889,9 @@
 		.MuiInputAdornment-positionEnd {
 			right: 0;
 		}
+		&.no-click {
+			pointer-events: none;
+		}
 	}
 	.MuiInputLabel-root {
 		display: none;
