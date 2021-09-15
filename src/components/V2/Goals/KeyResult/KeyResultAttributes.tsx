@@ -43,7 +43,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { ManageContributorList } from '../TeamsKr/ManageContributorList';
@@ -1478,7 +1478,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
-													icon={<RightArrowIcon />}
+													icon={<EditIcon />}
 													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 													handleClick={onHandleShowAllContributors}
 												/>
@@ -1488,7 +1488,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
-													icon={<RightArrowIcon />}
+													icon={<EditIcon />}
 													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 												/>
 											)}
