@@ -44,8 +44,10 @@ import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
-import { TeamsKr } from '../../../V2/Goals/TeamsKr';
+import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import { ManageContributorList } from '../TeamsKr/ManageContributorList';
+import { AddEditContributorDetail } from '../TeamsKr/AddEditContributorDetail';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -617,7 +619,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const onSaveTeamContributorsDetailClick = (_event: any, contributorDetail: any, selectedTeams: any) => {
+	const onSaveTeamContributorsDetailClick = (
+		_event: any,
+		contributorDetail: any,
+		selectedTeams: any,
+		isParent: boolean
+	) => {
 		let updateContributors: any = [];
 		selectedTeams.forEach((selectedTeam: any) => {
 			if (
@@ -643,15 +650,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				assignmentTypeId: 2,
 				objectiveName: contributorDetail.objectiveName,
 				fullName: selectedTeam.fullName,
+				firstName: selectedTeam.firstName,
+				lastName: selectedTeam.lastName,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
 				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
 				score: 0,
-				startDate: selectedTeam.startDate,
-				dueDate: selectedTeam.dueDate,
-				startValue: selectedTeam.startValue,
-				targetValue: selectedTeam.targetValue,
+				startDate: isParent === true ? contributorDetail.startDate : selectedTeam.startDate,
+				dueDate: isParent === true ? contributorDetail.dueDate : selectedTeam.dueDate,
+				startValue: isParent === true ? contributorDetail.startValue : selectedTeam.startValue,
+				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
@@ -909,8 +918,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+				startValue: 0,
+				targetValue: 0,
+				//startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				//targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -939,6 +950,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						isChecked: isExists || parentExists,
 						employeeId: childData.employeeId,
 						fullName: childData.firstName + ' ' + childData.lastName,
+						firstName: childData.firstName,
+						lastName: childData.lastName,
 						teamCount: childData.teamCount,
 						membersCount: childData.membersCount,
 						secondaryText: childData.designation,
@@ -1030,6 +1043,50 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}, 100);
 	};
 
+	const getOkrTeamSection = () => {
+		let goalTypeID = 2;
+		let teamData: any = '';
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
+			goalTypeID = goalDetail.okr.goalTypeId;
+			teamData = goalDetail.okr;
+		} else {
+			goalTypeID = objectiveDetail.goalTypeId;
+			teamData = objectiveDetail;
+		}
+
+		if (goalTypeID === 1) {
+			return (
+				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
+					<Box className='kr-field-row assigned-btn'>
+						<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
+						<Box className='teams-listing'>
+							<ListItemAvatar>
+								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo}>
+									{getUserName({
+										firstName: '',
+										lastName: '',
+										fullName: teamData.teamName,
+									})}
+								</Avatar>
+							</ListItemAvatar>
+							<Box className='contributor-info'>
+								<ListItemText className='contributor-name myself-owner' primary={`${teamData.teamName}`} />
+								<Typography variant='body2'>
+									{teamData.teamMembersCount !== undefined ? (
+										<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
+									) : (
+										''
+									)}
+								</Typography>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+			);
+		}
+		return <></>;
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -1047,6 +1104,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
+							{getOkrTeamSection()}
 							<Box className='kr-label-name'>
 								<TextField
 									label={t('keyResult')}
@@ -1299,7 +1357,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													: keyData.startValue || ''
 											}
 											className='current-value'
-											label={t('current')}
+											label={t('start')}
 											placeholder={selectedCurrency ? '0' : '0'}
 											fullWidth
 											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
@@ -1411,7 +1469,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{!currentUser && <FormLabel component='legend'>{t('assignContributor')}</FormLabel>}
+											{!currentUser && <FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>}
 										</Box>
 										<Box style={{ textAlign: 'right' }}>
 											{contributorDetails && contributorDetails.length > 0 ? (
@@ -1421,7 +1479,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
-													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 													handleClick={onHandleShowAllContributors}
 												/>
 											) : (
@@ -1431,13 +1489,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													}`}
 													disabled={hideDefaultButton}
 													icon={<RightArrowIcon />}
-													text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 												/>
 											)}
 										</Box>
 									</Box>
 
-									<Box className='keyResultAttributeAvatar'>
+									<Box className='kr-attribute-avatar-list'>
 										{contributorDetails && contributorDetails.length ? (
 											<UserAvatarGroup
 												contributorDetails={contributorDetails}
@@ -1446,12 +1504,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												avatarClassName=''
 												isButtonVisible={false}
 												isButtonDisable={hideDefaultButton || isButtonDisable}
+												isOnHoverVisible={true}
+												contributorDetailsType={true}
+												showEditHeader={true}
+												onEditHeaderclick={() => {
+													setIsListEnabled(true);
+												}}
 											/>
 										) : (
 											<></>
 										)}
 									</Box>
-
 									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}
@@ -1477,6 +1540,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										disabledNodes={disabledNodes}
 										deleteContributor={deleteContributorFromKR}
 										contributorDetails={contributorDetails}
+										type={2}
+										durationCycleDetail={durationCycleDetail}
+										objectiveStartDate={objectiveStartDate}
+										objectiveEndDate={objectiveEndDate}
+										onHandleCancelClick={onHandleCancelClick}
+										onSaveContributorDetailClick={onSaveContributorDetailClick}
 									></TeamsKr>
 
 									{addContributorOpen ? (
@@ -1494,7 +1563,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<></>
 									)}
 									{hideDefaultButton ? (
-										<AddContributorDetail
+										<AddEditContributorDetail
 											{...props}
 											t={props.t}
 											type={2}
@@ -1503,16 +1572,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											durationCycleDetail={durationCycleDetail}
 											objectiveStartDate={objectiveStartDate}
 											objectiveEndDate={objectiveEndDate}
+											setKRContributorDetailDashboard={() => {}}
 											selectedContributorDetails={selectedContributorDetails}
 											onHandleCancelClick={onHandleCancelClick}
 											onSaveContributorDetailClick={onSaveContributorDetailClick}
 											getCurrencyIcon={getCurrencyIcon}
+											hideBackButton={true}
 										/>
 									) : (
 										<></>
 									)}
 									{isListEnabled && (
-										<KrContributorList
+										<ManageContributorList
 											{...props}
 											contributorDetails={contributorDetails}
 											keyAttribute={keyAttribute}
@@ -1526,6 +1597,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													? goalDetail.okr.goalTypeId
 													: objectiveDetail.goalTypeId
 											}
+											goalDetail={goalDetail}
+											open={isListEnabled}
+											setOpen={setIsListEnabled}
+											durationCycleDetail={durationCycleDetail}
+											objectiveStartDate={objectiveStartDate}
+											selectedContributorDetails={selectedContributorDetails}
+											setContributorDetails={setContributorDetails}
+											updateKeyAttrDetail={updateKeyAttrDetail}
+											setIsContributorUpdated={setIsContributorUpdated}
 										/>
 									)}
 								</Box>
