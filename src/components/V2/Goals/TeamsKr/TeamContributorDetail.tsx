@@ -265,7 +265,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={true}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('letsAssignContributor')}
+				headerTitle={t('AssignTeamsKr')}
 				children={
 					<Box className='okr-drawer-content'>
 						<Box className='kr-assign-contributor'>
