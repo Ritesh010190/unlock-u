@@ -4,7 +4,7 @@ import './style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 
 interface GoalAttributeModalProps {
@@ -45,6 +45,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		date: '',
 		isCancel: false,
 	});
+	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
+	const [isCoachValue, setIsCoachValue] = useState<boolean>(
+		goalsAttribute && goalsAttribute.isCoach ? goalsAttribute.isCoach : false
+	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
 		props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
@@ -261,6 +265,12 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			isOKRUpdated(event);
 		}
 	};
+
+	const toggleClicked = (event: any) => {
+		setUpdateModalProps(true);
+		setIsCoachValue(event.target.checked);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -268,6 +278,16 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Objective Attributes'}
 				loader={loader}
+				showToggle={
+					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
+					isModulePermission(1, 'MyGoal', 'Coach')
+				}
+				toggleText={{
+					mainLabel: t('okrCreation'),
+					label: t('coach'),
+				}}
+				toggleValue={goalsAttribute.isCoach}
+				toggleClicked={toggleClicked}
 				children={
 					<GoalAttributeDetail
 						okrMasterData={okrMasterData}
@@ -284,6 +304,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						updateGoalDueDate={updateGoalDueDate}
 						updateGoalStartDate={updateGoalStartDate}
 						resetContributor={resetContributor}
+						updateModalProps={updateModalProps}
+						setUpdateModalProps={setUpdateModalProps}
+						isCoachValue={isCoachValue}
+						setIsCoachValue={setIsCoachValue}
 						{...props}
 					/>
 				}

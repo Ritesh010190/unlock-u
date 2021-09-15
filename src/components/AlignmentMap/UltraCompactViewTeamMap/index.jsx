@@ -15,15 +15,13 @@ import {
 } from '@syncfusion/ej2-react-diagrams';
 import { Box, IconButton, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
 import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
@@ -64,31 +62,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 
 	updateNodeData(nextProps) {
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		// console.log('nodeds', nodes);
-		/* nodes.forEach((node) => {
-				nextProps.alignmentMapAction.value.forEach((item) => {
-					if (node.data.objectiveType === 1 && node.data.objectiveId === item.okrId) {
-						console.log('okr', node.data.objectiveId);
-						node.data.score = item.okrScore;
-						node.data.okrViewKeyResults.forEach((i) => {
-							if (i.krId === item.krId) {
-								i.krScore = item.krScore;
-								// console.log('kr', i.krId, node.data);
-							}
-						});
-						setTimeout(() => {
-							this.refreshNodeData(node.data);
-						}, 0);
-					}
-					if (node.data.objectiveType === 2 && node.data.objectiveId === item.krId) {
-						// console.log('standalone kr', node.data.objectiveId);
-						node.data.score = item.krScore;
-						setTimeout(() => {
-							this.refreshNodeData(node.data);
-						}, 0);
-					}
-				});
-			}); */
 		let okrObj = {};
 		let krObj = {};
 		nextProps.alignmentMapAction.value.forEach((item) => {
@@ -137,6 +110,51 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 		});
 	}
 
+	checkUnreadFeedback(data) {
+		const unreadFeedback =
+			data &&
+			data.length > 0 &&
+			data.filter((item) => {
+				if (item.isMyOkr && item.isUnreadFeedback) {
+					return true;
+				}
+				const krList =
+					item.isMyOkr &&
+					item.okrViewKeyResults.length > 0 &&
+					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
+				if (krList && krList.length > 0) {
+					return true;
+				}
+				return false;
+			});
+
+		// console.log('unreadFeedback99', unreadFeedback);
+		return unreadFeedback && unreadFeedback.length;
+	}
+
+	viewFeedbackUpdate(nextProps) {
+		if (nextProps.alignmentMapAction.value && nextProps.alignmentMapAction.value.length) {
+			let objectiveId = nextProps.alignmentMapAction.value[0].objectiveId;
+			let krId = nextProps.alignmentMapAction.value[0].krId;
+			alignmentData.forEach((item) => {
+				if (item.objectiveId === objectiveId) {
+					if (krId) {
+						item.okrViewKeyResults.forEach((i) => {
+							if (i.krId === krId) {
+								i.isUnreadFeedback = false;
+							}
+							this.refreshNodeData(item);
+						});
+					} else {
+						item.isUnreadFeedback = false;
+						this.refreshNodeData(item);
+					}
+				}
+			});
+			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
+		}
+	}
+
 	shouldComponentUpdate(nextProps, nextState) {
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
@@ -158,7 +176,11 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 
 			// update node and diagram
-			this.updateNodeData(nextProps);
+			if (nextProps.alignmentMapAction.actionType === 'UPDATE_PROGRESS') {
+				this.updateNodeData(nextProps);
+			} else if (nextProps.alignmentMapAction.actionType === 'VIEW_FEEDBACK') {
+				this.viewFeedbackUpdate(nextProps);
+			}
 
 			alignmentMapAction = {
 				...nextProps.alignmentMapAction,
@@ -167,14 +189,14 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		// return true;
-		if (
+		/* if (
 			nextProps &&
 			nextProps.alignmentMapAction &&
 			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
 				nextProps.alignmentMapAction.status === 'RELOAD')
 		) {
 			return true;
-		}
+		} */
 		return false;
 	}
 
@@ -286,11 +308,23 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 				);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
-				return (
-					<IconButton className='connect-icon connect-icon-arrow'>
-						<RightArrowIcon />
-					</IconButton>
-				);
+				if (node.data.isobjectiveType === 2) {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-link ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<LinkIcon />
+						</IconButton>
+					);
+				} else {
+					return (
+						<IconButton
+							className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+						>
+							<RightArrowIcon />
+						</IconButton>
+					);
+				}
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				const [nodeObj, setKrData] = React.useState(node);
@@ -472,6 +506,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 					return item;
 				});
 			DiagramJsonHelper.UpdateHelperProperties(alignmentData);
+			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 
 		return (

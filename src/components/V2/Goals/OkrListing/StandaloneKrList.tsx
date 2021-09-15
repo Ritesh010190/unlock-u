@@ -17,6 +17,7 @@ import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -148,7 +149,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
-											<Typography variant='body2'>Action Required</Typography>
+											<Typography variant='body2'>{t('actionRequired')}</Typography>
 										</Box>
 
 										<Box className='orphen-action-btn'>
@@ -219,6 +220,17 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
+							{okr.hasRecent === true &&
+								!isLocked &&
+								!currentUser &&
+								okr.contributors.length > 0 &&
+								(okr?.owner === userDetail?.employeeId ||
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+										okr.teamId !== Enums.ZERO &&
+										okr?.createdBy === userDetail?.employeeId) ||
+									(okr.goalTypeId !== 1 && okr.myGoalsDetails && okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+									<DeltaKrPopper {...props} recentContribution={okr.recentContributorData} kr={okr} />
+								)}
 							<OkrProgressBar
 								parentOkr={[]}
 								okr={okr}
@@ -229,16 +241,18 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								currentUser={currentUser}
 								okrMasterData={okrMasterData}
 							/>
-							<OkrPopperMenu
-								okr={okr}
-								type={3}
-								t={t}
-								handleDeleteOkr={handleDeleteOkr}
-								KRType={'Standalone'}
-								handleAcceptDeclineClick={handleAcceptDeclineClick}
-								{...props}
-								currentUser={currentUser}
-							/>
+							{!isLocked && (
+								<OkrPopperMenu
+									okr={okr}
+									type={3}
+									t={t}
+									handleDeleteOkr={handleDeleteOkr}
+									KRType={'Standalone'}
+									handleAcceptDeclineClick={handleAcceptDeclineClick}
+									{...props}
+									currentUser={currentUser}
+								/>
+							)}
 						</ListItem>
 					</List>
 				</Box>

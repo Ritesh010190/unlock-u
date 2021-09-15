@@ -46,6 +46,7 @@ import {
 	updateNudgePerson,
 	getLinkObjectiveData,
 	changeOwnerData,
+	getRecentContributordDetail,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter } from '../../action/alignment';
@@ -79,6 +80,7 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
+import { fetchNotification } from '../../action/notification';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
@@ -125,6 +127,8 @@ const mapStateToProps = (state) => {
 		okrFilterData: state.okrReducer.okrFilterData,
 		alignmentFilterData: state.alignReducer.alignmentFilterData,
 		deltaScoreData: state.okrReducer.deltaScoreResult,
+		recentContributorData: state.okrReducer.recentContributorResult,
+		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
 	};
 };
 
@@ -202,6 +206,8 @@ const mapDispatchToProps = (dispatch) =>
 			resetAlignment,
 			changeOwnerData,
 			addAlignmentFilter,
+			getRecentContributordDetail,
+			fetchNotification,
 		},
 		dispatch
 	);

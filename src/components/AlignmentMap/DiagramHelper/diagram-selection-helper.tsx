@@ -1,5 +1,6 @@
 import { AnnotationConstraints, NodeModel, PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { Enums } from '../../../config/enums';
+import { abbreviateNumber } from '../../../config/utils';
 import { DiagramHelperUtil, MapTypes } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
 let nodeSelectedStyle = {
@@ -62,8 +63,12 @@ export class DiagramSelectionHelper {
 			if (suffixIndex >= 0) {
 				nodeId = nodeTemplateElement.id.substring(0, suffixIndex);
 			}
+		} else if (element.id.indexOf('v-left-port') >= 0) {
+			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_sourceIcon_virtual';
 		} else if (element.id.indexOf('left-port') >= 0) {
 			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_sourceIcon';
+		} else if (element.id.indexOf('v-right-port') >= 0) {
+			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_contributorIcon_virtual';
 		} else if (element.id.indexOf('right-port') >= 0) {
 			nodeId = element.id.substring(0, element.id.indexOf('_')) + '_contributorIcon';
 		} else {
@@ -165,11 +170,19 @@ export class DiagramSelectionHelper {
 	OnNodeClick(actualObject: any, e: any) {
 		if (actualObject) {
 			if (actualObject.id.indexOf('_contributorIcon') >= 0) {
-				// this.ClearDynamicKrResults();
-				this.OnOkrIconClick(actualObject, 'contributor');
+				if (actualObject.id.indexOf('_virtual') >= 0) {
+					// this.ClearDynamicKrResults();
+					this.OnOkrIconClick(actualObject, 'virtualcontributor');
+				} else {
+					this.OnOkrIconClick(actualObject, 'contributor');
+				}
 			} else if (actualObject.id.indexOf('_sourceIcon') >= 0) {
-				// this.ClearDynamicKrResults();
-				this.OnOkrIconClick(actualObject, 'source');
+				if (actualObject.id.indexOf('_virtual') >= 0) {
+					// this.ClearDynamicKrResults();
+					this.OnOkrIconClick(actualObject, 'virtualparent');
+				} else {
+					this.OnOkrIconClick(actualObject, 'source');
+				}
 			} else if (actualObject.id.indexOf('topDistNode_') >= 0) {
 				this.ClearDynamicKrResults();
 				this.OnDistInfoNodeClick(actualObject);
@@ -234,8 +247,56 @@ export class DiagramSelectionHelper {
 		return null;
 	}
 	OnOkrIconClick(node: any, iconType: string) {
+		if (iconType === 'virtualcontributor' || iconType == 'contributor') {
+			this.SwapRightPort(node, iconType);
+		}
+		if (iconType === 'virtualparent' || iconType == 'source') {
+			this.SwapLeftPort(node, iconType);
+		}
 		this.ToggleExpand(node, iconType);
 		console.log(iconType + ' clicked!');
+	}
+	SwapRightPort(iconNode: any, iconType: string) {
+		let topNode = this.diagramIns.getNodeObject(iconNode.data.diagramParentId);
+		let oEdges = topNode.outEdges;
+		if (topNode.ports && topNode.ports.length > 3 && oEdges && oEdges.length > 0 && topNode.data) {
+			for (let i = 0; i < oEdges.length; i++) {
+				let link = this.GetConnector(oEdges[i]);
+				if (iconType === 'virtualcontributor') {
+					link.sourcePortID = topNode.ports[3].id;
+					if (i == 0 && topNode.data.isContributorExist) {
+						link.targetPortID = this.GetNode(link.targetID).ports[2].id;
+					}
+				} else {
+					link.sourcePortID = topNode.ports[1].id;
+					if (i == 0) {
+						link.targetPortID = this.GetNode(link.targetID).ports[0].id;
+					}
+				}
+			}
+		}
+	}
+	SwapLeftPort(iconNode: any, iconType: string) {
+		let topNode = this.diagramIns.getNodeObject(iconNode.data.diagramParentId);
+		let edges = topNode.inEdges;
+		if (topNode.ports && topNode.ports.length > 3 && edges && edges.length > 0 && topNode.data) {
+			for (let i = 0; i < edges.length; i++) {
+				let link = this.GetConnector(edges[i]);
+				if (iconType === 'virtualparent') {
+					if (topNode.data.isSourceExist) {
+						link.targetPortID = topNode.ports[2].id;
+						if (i == 0) {
+							link.sourcePortID = this.GetNode(link.sourceID).ports[3].id;
+						}
+					}
+				} else {
+					link.targetPortID = topNode.ports[0].id;
+					if (i == 0) {
+						link.sourcePortID = this.GetNode(link.sourceID).ports[1].id;
+					}
+				}
+			}
+		}
 	}
 	RefreshLayout() {
 		this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);
@@ -251,10 +312,18 @@ export class DiagramSelectionHelper {
 			}, 20);
 		}
 	}
-	GetToggleValue(diagramIns: any, edgeId: string, nodeTypeName: string) {
-		let line = diagramIns.connectors.find((n: any) => n.id === edgeId);
-		let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
-		return node.visible;
+	GetToggleValue(diagramIns: any, edges: any, nodeTypeName: string, isVirtual: boolean) {
+		let virtualPropName = nodeTypeName == 'sourceID' ? 'isParentVirtualLink' : 'isVirtualLink';
+		for (let i = 0; i < edges.length; i++) {
+			let line = diagramIns.connectors.find((n: any) => n.id === edges[i]);
+			let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
+			if (node.data[virtualPropName] === isVirtual) {
+				return node.visible;
+			} else if (!node.data[virtualPropName] && !isVirtual) {
+				return node.visible;
+			}
+		}
+		return false;
 	}
 	ToggleExpand(iconNode: any, type: string) {
 		if (iconNode && iconNode.data) {
@@ -268,8 +337,8 @@ export class DiagramSelectionHelper {
 				actualNode.outEdges &&
 				actualNode.outEdges.length > 0
 			) {
-				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges[0], 'targetID');
-				this.ToggleNodeVisibility(actualNode, true, !toggle, false);
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', false);
+				this.ToggleNodeVisibility(actualNode, true, !toggle, false, false);
 				this.RefreshLayout();
 				return;
 			}
@@ -279,13 +348,28 @@ export class DiagramSelectionHelper {
 				actualNode.inEdges &&
 				actualNode.inEdges.length > 0
 			) {
-				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges[0], 'sourceID');
-				this.ToggleNodeVisibility(actualNode, true, !toggle, true);
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', false);
+				this.ToggleNodeVisibility(actualNode, true, !toggle, true, false);
+				this.RefreshLayout();
+				return;
+			}
+			if (type === 'virtualcontributor' && actualNode.data.isMyOkr) {
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', true);
+				this.ToggleNodeVisibility(actualNode, true, !toggle, false, true);
+				this.RefreshLayout();
+				return;
+			}
+			if (type === 'virtualparent' && actualNode.data.isMyOkr) {
+				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', true);
+				this.ToggleNodeVisibility(actualNode, true, !toggle, true, true);
 				this.RefreshLayout();
 				return;
 			}
 		}
 	}
+
+	SwapVirtualAndContributor() {}
+
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
 		let childs = ['', '_contributorIcon', '_sourceIcon', '_okrItem'];
@@ -329,7 +413,13 @@ export class DiagramSelectionHelper {
 			this.laterVisibleObj.push(node);
 		}
 	}
-	ToggleNodeVisibility(node: any, isStartNode: boolean, toggleVisibility: boolean, isParent: boolean) {
+	ToggleNodeVisibility(
+		node: any,
+		isStartNode: boolean,
+		toggleVisibility: boolean,
+		isParent: boolean,
+		isVirtual: boolean
+	) {
 		let skipEdges = false;
 		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
 			skipEdges = true;
@@ -339,7 +429,7 @@ export class DiagramSelectionHelper {
 				let edgePropName = isParent ? 'inEdges' : 'outEdges';
 				let edges = node[edgePropName];
 				for (let i = 0; edges && i < edges.length; i++) {
-					this.ToggleEdges(edges[i], toggleVisibility, isParent);
+					this.ToggleEdges(edges[i], toggleVisibility, isParent, isVirtual);
 				}
 			}
 		}
@@ -347,16 +437,39 @@ export class DiagramSelectionHelper {
 			this.SetNodeVisibility(node, toggleVisibility);
 		}
 	}
-	ToggleEdges(cId: string, toggleVisibility: boolean, isParent: boolean) {
+	ToggleEdges(cId: string, toggleVisibility: boolean, isParent: boolean, isVirtual: boolean) {
 		let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
+		let virtualPropName = isParent ? 'isParentVirtualLink' : 'isVirtualLink';
 		let con = this.diagramIns.connectors.find((c: any) => c.id === cId);
 		let connectedNode = this.diagramIns.nodes.find((n: any) => n.id === con[edgeNodePropName]);
-		this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent);
-		//con.visible = toggleVisibility;
-		if (!toggleVisibility) this.SetElementVisibility(con.id, toggleVisibility);
-		else {
-			this.laterVisibleObj.push(con);
+
+		if (!isVirtual && !connectedNode.data[virtualPropName]) {
+			this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent, isVirtual);
+			if (!toggleVisibility) {
+				this.SetElementVisibility(con.id, toggleVisibility);
+			} else {
+				this.laterVisibleObj.push(con);
+			}
+		} else if (
+			(isVirtual && !connectedNode.data[virtualPropName]) ||
+			(!isVirtual && connectedNode.data[virtualPropName])
+		) {
+			this.ToggleNodeVisibility(connectedNode, false, false, isParent, isVirtual);
+			this.SetElementVisibility(con.id, false);
+		} else if (isVirtual && connectedNode.data[virtualPropName]) {
+			if (!toggleVisibility) {
+				this.SetNodeVisibility(connectedNode, toggleVisibility);
+				this.SetElementVisibility(con.id, toggleVisibility);
+			} else {
+				this.SetNodeVisibility(connectedNode, toggleVisibility);
+				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
+				con.sourceDecorator.shape = 'None';
+				con.targetDecorator.shape = 'None';
+				this.laterVisibleObj.push(con);
+			}
 		}
+
+		//con.visible = toggleVisibility;
 	}
 	HideExceptMyOkrs(diagramInstance: any) {
 		this.SetHelpers(diagramInstance);
@@ -393,8 +506,8 @@ export class DiagramSelectionHelper {
 			} else {
 				isParentKrFound = false;
 			}
-			return parentNode;
 		}
+		return parentNode;
 	}
 	IsNullOrUndefined(obj: any) {
 		return obj == null || obj === undefined;
@@ -511,19 +624,25 @@ export class DiagramSelectionHelper {
 	}
 	GetKrSelectionText(krData: any, type: string) {
 		let krText: string = '';
-		if (type == 'source') {
+		if (type === 'source') {
 			krText = krData.inValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.inValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyInValue;
+				let currencySymbol = krData.currencyInValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyInValue.substring(1));
+			} else if (krData.metricId === 3 || krData.metricId === 1) {
+				krText = abbreviateNumber(krText);
 			}
-		} else if (type == 'target') {
+		} else if (type === 'target') {
 			krText = krData.outValue?.toString();
 			if (krData.metricId === 4) {
 				krText = krData.outValue > 0 ? 'True' : 'False';
 			} else if (krData.metricId === 2) {
-				krText = krData.currencyOutValue;
+				let currencySymbol = krData.currencyOutValue.slice(0, 1);
+				krText = currencySymbol + abbreviateNumber(krData.currencyOutValue.substring(1));
+			} else if (krData.metricId === 3 || krData.metricId === 1) {
+				krText = abbreviateNumber(krText);
 			}
 		}
 		return krText;
@@ -617,10 +736,17 @@ export class DiagramSelectionHelper {
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
-						textAlign: 'Right',
+						textAlign: 'Center',
 					},
-					horizontalAlignment: 'Left',
+					//horizontalAlignment: 'Center',
 					content: krData && krData.krStatusId !== 1 ? krOutText : '',
+					offset: {
+						x: 0.5,
+						y: 0.525,
+					},
+					margin: {
+						left: 5,
+					},
 				},
 			],
 			ports: [

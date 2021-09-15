@@ -54,6 +54,7 @@ interface CreateKeyResultProps {
 	okrMasterData?: any;
 	placeHolderTxt?: any;
 	quarterSymbol?: any;
+	setIsDataSaved?: any;
 	setParentKeyAttribute?: (item: any) => void;
 }
 
@@ -75,6 +76,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		isAutoSaving,
 		placeHolderTxt,
 		quarterSymbol,
+		setIsDataSaved,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -262,12 +264,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setOpenDrawer(false);
 							setKeyAttribute({});
 							setShowKr(false);
+							setIsDataSaved && setIsDataSaved(false);
 						} else {
 							updateFormDetail(keyData, '', '', true, keyAttribute);
 							setKRAttrDateError(defaultKRDateError);
 							setOpenDrawer(false);
 							setKeyAttribute({});
 							setShowKr(false);
+							setIsDataSaved && setIsDataSaved(false);
 						}
 					}
 				}

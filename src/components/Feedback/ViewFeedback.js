@@ -16,15 +16,14 @@ import {
 import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
-import { getTime, getUserName, isModulePermission } from '../../config/utils';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getTime, getUserDetails, getUserName, isModulePermission } from '../../config/utils';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
 
 export default function ViewFeedback(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const userDetail = getUserDetails();
 	const { objective, type, objId } = props;
 	const { objectiveName, myGoalsDetails, keyDetails, okrViewKeyResults } = objective || {
 		objectiveName: '',
@@ -42,7 +41,14 @@ export default function ViewFeedback(props) {
 		submit: false,
 	});
 
-	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
+	const feedbackOnTypeId = keyDetails
+		? objective.feedbackOnTypeId
+		: type === 'okr' && objective.objectiveType && objective.objectiveType === 1
+		? 1
+		: 2;
+	// if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
+	// 	feedbackOnTypeId = REQUEST_TYPE_KR;
+	// }
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId;
 
 	const keysDetail = keyDetails || myGoalsDetails || okrViewKeyResults || [];
@@ -119,6 +125,8 @@ export default function ViewFeedback(props) {
 				if (response.status === 200 && response.data.entity) {
 					setLoader(false);
 					setFeedbackData(response.data.entity);
+					const data = `employeeId=${userDetail.employeeId}`;
+					props.fetchNotification(data);
 				}
 			})
 			.catch((err) => {

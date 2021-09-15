@@ -69,16 +69,6 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<TeamOkrFilters {...props} />
 				</Box>
 			</Box>
-			{/*showNudgeBar && (
-				<Box className='nudge-message-box'>
-					<Box className='nudge-bar'>
-						<Typography variant='body2'>
-							{getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.
-						</Typography>
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
-					</Box>
-				</Box>
-			)*/}
 		</Box>
 	);
 };

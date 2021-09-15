@@ -7,7 +7,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => {
-	const { setTabFilter, tabFilter, directReportResult, setTabButtonFilter } = props;
+	const { setTabFilter, tabFilter, directReportResult, setTabButtonFilter, t } = props;
 	const [getCount, setGetCount] = useState<any>(0);
 
 	useEffect(() => {
@@ -66,7 +66,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 				<Box className='nudge-message-box'>
 					<Box className='nudge-bar'>
 						<Typography variant='body2'>
-							{getCount} items need your attention. Take the next few mins to update progress.
+							{getCount} {t('NudgeOrTalk')}
 						</Typography>
 						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setGetCount(0)} />
 					</Box>

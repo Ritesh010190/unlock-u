@@ -46,10 +46,81 @@ axios.interceptors.request.use((req) => {
 	return req;
 });
 
-axios.interceptors.response.use(null, (error) => {
-	showErrorDialog(error);
-	return Promise.reject(error);
-});
+// axios.interceptors.response.use(null, (error) => {
+// 	showErrorDialog(error);
+// 	return Promise.reject(error);
+// });
+// for multiple requests
+let isRefreshing = false;
+let failedQueue = [];
+
+const processQueue = (error, token = null) => {
+	failedQueue.forEach((prom) => {
+		if (error) {
+			prom.reject(error);
+		} else {
+			prom.resolve(token);
+		}
+	});
+
+	failedQueue = [];
+};
+
+axios.interceptors.response.use(
+	function (response) {
+		return response;
+	},
+	function (error) {
+		const originalRequest = error.config;
+		if (error.response.status === 500) {
+			window.location = '/500';
+		} else if (error.response.status === 403) {
+			window.location = '/forbidden';
+		} else if (error.response.status === 401 && !originalRequest._retry) {
+			if (isRefreshing) {
+				return new Promise(function (resolve, reject) {
+					failedQueue.push({ resolve, reject });
+				})
+					.then((token) => {
+						originalRequest.headers['Authorization'] = 'Bearer ' + token;
+						return axios(originalRequest);
+					})
+					.catch((err) => {
+						logoutUser();
+						return Promise.reject(err);
+					});
+			}
+
+			originalRequest._retry = true;
+			isRefreshing = true;
+			return new Promise(function (resolve, reject) {
+				const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+				msalInstance
+					.acquireTokenSilent({
+						...loginRequest,
+						account: msalAccounts,
+					})
+					.then((response) => {
+						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
+						originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
+						processQueue(null, response.idToken);
+						resolve(axios(originalRequest));
+					})
+					.catch((err) => {
+						processQueue(err, null);
+						reject(err);
+						logoutUser();
+					})
+					.finally(() => {
+						isRefreshing = false;
+					});
+			});
+		}
+
+		return Promise.reject(error);
+	}
+);
 
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
@@ -80,7 +151,7 @@ const refreshToken = () => {
 		})
 		.catch((error) => {
 			console.log(error);
-			//logoutUser();
+			logoutUser();
 		});
 };
 const logoutUser = () => {
@@ -95,8 +166,9 @@ const logoutUser = () => {
 			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
 		});
 	}
+	clearAllStorage();
 	//props.logoutAction();
-	clearLocalStorage();
+	//clearLocalStorage();
 };
 
 const toDate = (eObj) => {
