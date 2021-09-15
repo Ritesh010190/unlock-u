@@ -5,7 +5,6 @@ import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { abbreviateNumber, getKRStatus, getMonthDate } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-import { OKRPopover } from '../../../Common/OKRPopover';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KrContributorList: React.FC<any> = (props) => {
@@ -320,99 +319,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{/* {expandContributor ? (
-				<OKRPopover
-					popperClassName={'contributor-popup'}
-					popperInnerClass={'contributor-popup-inner'}
-					addButtonClassName='add-btn'
-					isButtonVisible={false}
-					anchorEl={addAnchorEl}
-					open={addOpen}
-					setOpen={setAddOpen}
-					setAnchorEl={setAddAnchorEl}
-					handlePopperClose={() => {
-						setAddAnchorEl(null);
-						setAddOpen(false);
-					}}
-				>
-					<Box className='kr-decline-section'>
-						<Box className='kr-decline-head' display='flex'>
-							<Box className='kr-contributor-people'>
-								<UserAvatarGroup
-									contributorDetails={[{ ...expandContributor }]}
-									avatarClassName=''
-									isButtonVisible={false}
-									isButtonDisable={true}
-									avatarGroupClassName='contributor-user-avatar'
-								/>
-								<Box className='contributor-people-info'>
-									<Typography variant='h4'>
-										{expandContributor.fullName
-											? expandContributor.fullName
-											: `${expandContributor?.firstName} ${expandContributor?.lastName}`}
-									</Typography>
-									<Typography variant='body2'>{expandContributor?.designation}</Typography>
-								</Box>
-							</Box>
-							<Box className='kr-decline-head-right'>
-								<List component='ul'>
-									<ListItem>
-										<Typography variant='body1'>
-											{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
-										</Typography>
-									</ListItem>
-									<ListItem className='edit-row'>
-										<OKRButton
-											disabled={false}
-											icon={<EditIcon />}
-											handleClick={(event: any) => onEditContributor(event, expandContributor, 'Edit')}
-										/>
-									</ListItem>
-									<ListItem>
-										<OKRButton
-											disabled={false}
-											icon={<DeleteIcon />}
-											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Delete')}
-										/>
-									</ListItem>
-								</List>
-							</Box>
-						</Box>
-						{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
-							<Box className='kr-field-row'>
-								<FormLabel component='legend'>{t('objective')}</FormLabel>
-								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
-							</Box>
-						) : goalTypeId !== 1 ? (
-							<></>
-						) : (
-							<Box className='kr-field-row'>
-								<FormLabel component='legend'>{t('objective')}</FormLabel>
-								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
-							</Box>
-						)}
-						<Box className='kr-field-row'>
-							<FormLabel component='legend'>{t('keyResult')}</FormLabel>
-							<Typography>
-								{expandContributor?.keyResult || keyData?.keyDescription || keyAttribute?.keyDescription || ''}
-							</Typography>
-						</Box>
-						<Box className='kr-field-row'>
-							<MetricDetail />
-						</Box>
-						{expandContributor?.krAssignerMessage ? (
-							<Box className='kr-field-row'>
-								<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
-								<Typography>{expandContributor?.krAssignerMessage || ''}</Typography>
-							</Box>
-						) : (
-							<></>
-						)}
-					</Box>
-				</OKRPopover>
-			) : (
-				<></>
-			)} */}
 		</Box>
 	);
 };

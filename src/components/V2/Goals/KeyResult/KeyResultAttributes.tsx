@@ -36,9 +36,6 @@ import {
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { AddContributorDetail } from './AddContributorDetail';
-import { KrContributorList } from './KrContributorList';
-import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';

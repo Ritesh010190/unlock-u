@@ -1,5 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import noRecordFound from '../../../images/search-placeholder.svg';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Avatar,
 	Box,

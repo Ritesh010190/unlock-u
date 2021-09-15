@@ -1,6 +1,5 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Avatar, Box, Typography, ListItemText } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
+import React, { Fragment, useState } from 'react';
+import { Box } from '@material-ui/core';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
 import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
@@ -16,15 +15,11 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		contributorDetails,
 		objectiveEndDate,
 		getCurrencyIcon,
-		okrMasterData,
 		onDeleteContributor,
-		goalTypeId,
 		goalDetail,
 		durationCycleDetail,
 		objectiveStartDate,
-		selectedContributorDetails,
 		setContributorDetails,
-		onSaveContributorDetailClick,
 		updateKeyAttrDetail,
 		setIsContributorUpdated,
 	} = props;
