@@ -192,7 +192,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 				const endpoint = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				props.getAlignmentList(endpoint);
 			}
-			
+
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
 			// if (teamFilter !== '') {
@@ -201,7 +201,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
 			props.fetchTeamsAlignmentMap(data);
 			// }
-			
 		}
 	};
 
