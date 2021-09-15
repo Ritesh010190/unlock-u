@@ -114,7 +114,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	return (
 		<Popper
 			className={
-				contributorClassName || props.viewType
+				contributorClassName || props.viewType && virtualAlignmentListPopUp.length 
 					? 'contributor-details-popover virtual-contributors-list'
 					: 'contributor-details-popover'
 			}
@@ -163,7 +163,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 
 					{popupView === 0 && (
-						<MenuList className='contributor-details-list'>
+						<MenuList className='contributor-details-list virtualAlignment'>
 							{loginUserAvatar && (
 								<MenuItem>
 									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
