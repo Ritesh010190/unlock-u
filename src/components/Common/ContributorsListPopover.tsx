@@ -58,7 +58,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		handleTabChange,
 		okr,
 		handleViewAllVirtualAlignments,
-		virtualAlignmentList,
+		virtualAlignmentListPopUp,
 		t,
 	} = props;
 	const handleClose = () => {
@@ -303,15 +303,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</MenuList>
 					)}
 					{popupView === 1 && (
-						<MenuList className='contributor-details-list'>
+						<MenuList className='contributor-details-list virtualAlignment'>
 							<Box className='virtualAlignments'>
-								{virtualAlignmentList?.virtualDetails ? (
-									virtualAlignmentList?.virtualDetails.map(
+								{virtualAlignmentListPopUp && virtualAlignmentListPopUp.length ? (
+									virtualAlignmentListPopUp.map(
 										(item: any) =>
 											item && (
 												<MenuItem>
 													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-														<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
+														<ListItemAvatar>
 															{item.imagePath || item.image ? (
 																<Avatar
 																	className='avatar-default'
@@ -343,8 +343,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		? item.userType === null
 																			? ''
 																			: item.userType
-																		: item.employeeId === loggedInUserDetail.employeeId
-																		? 'Owner'
 																		: ''
 																}`}
 															/>
@@ -356,14 +354,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																<Typography variant='body2'>{item?.designation}</Typography>
 															)}
 															<Box className='teams-chips'>
-																<Chip
-																	className='chip'
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																		color: getRandomColor(item?.colorCode),
-																	}}
-																	label={item.teamName}
-																/>
+																<Tooltip title={item.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																		label={item.teamName}
+																	/>
+																</Tooltip>
 															</Box>
 														</Box>
 													</Box>
@@ -378,7 +378,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</MenuList>
 					)}
 
-					{popupView === 1 && props.viewType && contributorDetails && contributorDetails.length > 0 && (
+					{popupView === 1 && props.viewType && virtualAlignmentListPopUp && virtualAlignmentListPopUp.length > 0 && (
 						<Box className='virtual-contributor-actions'>
 							<OKRButton
 								handleClick={(e) => {

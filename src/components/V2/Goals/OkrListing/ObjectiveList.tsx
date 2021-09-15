@@ -348,12 +348,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const [virtualAlignmentList, setVirtualAlignmentList] = useState<any>([]);
+	const [virtualAlignmentListPopUp, setVirtualAlignmentListPopUp] = useState<any>([]);
 
 	const getVirtuals = async () => {
 		const data = `goalObjectiveId=${okr.goalObjectiveId}`;
 		const resp = await virtualAlignment(data);
 
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			let non_duplicated_data = _.uniqBy(resp?.data?.entity?.virtualDetails, 'employeeId');
+			setVirtualAlignmentListPopUp(non_duplicated_data);
 			setVirtualAlignmentList(resp.data?.entity);
 		}
 	};
@@ -481,6 +484,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									viewType='okrList'
 									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 									virtualAlignmentList={virtualAlignmentList}
+									virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 									getVirtuals={getVirtuals}
 								/>
 							</ListItem>

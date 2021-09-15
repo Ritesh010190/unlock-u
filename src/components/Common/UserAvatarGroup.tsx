@@ -35,6 +35,7 @@ interface UserAvatarGroupProps {
 	diagramInstance?: any;
 	alignmentMapTab?: any;
 	virtualAlignmentList?: any;
+	virtualAlignmentListPopUp?: any;
 	getVirtuals?: any;
 	showEditHeader?: boolean;
 	onEditHeaderclick?: (event: any) => void;
@@ -58,6 +59,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		diagramInstance,
 		alignmentMapTab,
 		virtualAlignmentList,
+		virtualAlignmentListPopUp,
 		getVirtuals,
 		onEditHeaderclick,
 	} = props;
@@ -172,7 +174,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						alignmentMapPopover={alignmentMapTab ? true : false}
 						popupView={popupView}
 						handleTabChange={handleTabChange}
-						virtualAlignmentList={virtualAlignmentList}
+						virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 						onEditHeaderclick={onEditHeaderclicked}
 					/>
 				)}
