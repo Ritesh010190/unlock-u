@@ -24,7 +24,6 @@ import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
-import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -222,7 +221,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 			setIsWithParentObjective(true);
 		}
-		console.log(selectedContributorDetails);
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute, keyData, selectedContributorDetails, okrMasterData, type]);

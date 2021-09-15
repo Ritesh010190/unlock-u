@@ -200,7 +200,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				coachTeam = teamDetails.filter((item: any) => item.organisationId == selectedTeams[0].id);
 			}
 			if (selectedTeams) {
-				console.log(selectedTeams);
 				if (selectedTeams[0].id != goalsAttribute.teamId && goalsAttribute.teamId) {
 					if (isCoachValue === true && coachTeam.length > 0) {
 						setCoachOwner(coachTeam, selectedTeams);
