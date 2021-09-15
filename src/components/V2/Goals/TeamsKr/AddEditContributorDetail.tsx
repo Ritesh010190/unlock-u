@@ -1,12 +1,11 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box, FormLabel, TextField, ButtonGroup, Button } from '@material-ui/core';
-import { OKRButton } from '../../../Common/OKRButton';
-import { Enums } from '../../../../config/enums';
+import { Button } from '@material-ui/core';
 import '../style.scss';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
-import AlertDialog from '../../../Common/Dialog';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
+import moment from 'moment';
+import { Enums } from '../../../../config/enums';
 
 export const AddEditContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -29,12 +28,61 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		objectiveStartDate,
 		objectiveEndDate,
 		isIndividual,
+		hideBackButton,
 	} = props;
 	const [selectedContributorDetailsD, setSelectedContributorDetails] = useState<any>(selectedContributorDetails);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
+	const defaultKRDateError = { error: '', helperText: '', type: '' };
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
-	const onHandleSaveClicked = (e: any) => {
+	const onHandleSaveClicked = (e: any,) => {
 		onSaveContributorDetailClick(e, krContributorDetailDashboard);
+	};
+
+	const validateAddContributorForm = (formData: any) => {
+		if (formData.assignmentTypeId === Enums.TWO) {
+			if (!formData.objectiveName) {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			} else if (formData.objectiveName.trim() === '') {
+				setKRAttrDateError({
+					error: t('objectiveNameError'),
+					helperText: t('objectiveNameError'),
+					type: 'objectiveName',
+				});
+				return false;
+			}
+		}
+		if (!formData.keyResult) {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		} else if (formData.keyResult.trim() === '') {
+			setKRAttrDateError({
+				error: t('keyResultError'),
+				helperText: t('keyResultError'),
+				type: 'keyResult',
+			});
+			return false;
+		}
+		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
+		return true;
 	};
 
 	return (
@@ -52,24 +100,40 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						durationCycleDetail={durationCycleDetail}
 						objectiveStartDate={objectiveStartDate}
 						objectiveEndDate={objectiveEndDate}
+						defaultKRDateError={krAttrDateError}
 						krContributorDetailDashboard={krContributorDetailDashboard}
 						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
 						selectedContributorDetails={selectedContributorDetailsD}
 						onHandleCancelClick={onHandleCancelClick}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						onSaveContributorDetailClick={() => {}}
 						getCurrencyIcon={getCurrencyIcon}
 					/>
 				}
 				moreButton={false}
 				handleDrawerClose={handleCancel}
 				handleSaveClick={(event: any) => {
-					onHandleSaveClicked(event);
+					const datesDifferenceInDays = moment(
+						new Date(krContributorDetailDashboard.startDate || new Date())
+					).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+					if (Boolean(datesDifferenceInDays)) {
+						setKRAttrDateError({
+							error: t('startDateDueDateError'),
+							helperText: t('startDateDueDateError'),
+							type: 'Date',
+						});
+					} else {
+						if (validateAddContributorForm(krContributorDetailDashboard)) {
+							setKRAttrDateError(defaultKRDateError);
+							onSaveContributorDetailClick &&
+							onSaveContributorDetailClick(event, krContributorDetailDashboard);
+						}
+					}
 				}}
 				handleCancelClick={handleCancel}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={false}
 				saveButtonText={'Assign'}
-				showBackButton={true}
+				showBackButton={!hideBackButton}
 				backButton={
 					<Button
 						className='backBtn'

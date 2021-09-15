@@ -47,6 +47,7 @@ import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { ManageContributorList } from '../TeamsKr/ManageContributorList';
+import { AddEditContributorDetail } from '../TeamsKr/AddEditContributorDetail';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -1042,6 +1043,57 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}, 100);
 	};
 
+	const getOkrTeamSection = () => {
+		let goalTypeID = 2;
+		let teamData: any = '';
+		if (goalDetail && goalDetail?.okr?.goalTypeId) {
+			goalTypeID = goalDetail.okr.goalTypeId;
+			teamData = goalDetail.okr;
+		} else {
+			goalTypeID = objectiveDetail.goalTypeId;
+			teamData = objectiveDetail;
+		}
+
+		if (goalTypeID === 1) {
+			return <Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
+			<Box className='kr-field-row assigned-btn'>
+				<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
+				<Box className='teams-listing'>
+					<ListItemAvatar>
+						<Avatar
+							className='avatar-default'
+							alt={`${teamData.teamName}`}
+							src={teamData.teamLogo}
+						>
+							{getUserName({
+								firstName: '',
+								lastName: '',
+								fullName: teamData.teamName,
+							})}
+						</Avatar>
+					</ListItemAvatar>
+					<Box className='contributor-info'>
+						<ListItemText
+							className='contributor-name myself-owner'
+							primary={`${teamData.teamName}`}
+						/>
+						<Typography variant='body2'>
+							{
+								teamData.teamMembersCount !== undefined ? (
+									<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
+								) : (
+									''
+								)
+							}
+						</Typography>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
+		}
+		return <></>;
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -1059,33 +1111,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
-								<Box className='kr-field-row assigned-btn'>
-									<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
-									<Box className='teams-listing'>
-										<ListItemAvatar>
-											<Avatar
-												className='avatar-default'
-												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-												src={loggedInUserDetail.imagePath}
-											>
-												{getUserName({
-													firstName: loggedInUserDetail.firstName,
-													lastName: loggedInUserDetail.lastName,
-													fullName: loggedInUserDetail.fullname,
-												})}
-											</Avatar>
-										</ListItemAvatar>
-										<Box className='contributor-info'>
-											<ListItemText
-												className='contributor-name myself-owner'
-												primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-											/>
-											<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
+							{getOkrTeamSection()}
 							<Box className='kr-label-name'>
 								<TextField
 									label={t('keyResult')}
@@ -1544,7 +1570,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<></>
 									)}
 									{hideDefaultButton ? (
-										<AddContributorDetail
+										<AddEditContributorDetail
 											{...props}
 											t={props.t}
 											type={2}
@@ -1553,10 +1579,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											durationCycleDetail={durationCycleDetail}
 											objectiveStartDate={objectiveStartDate}
 											objectiveEndDate={objectiveEndDate}
+											setKRContributorDetailDashboard={()=>{}}
 											selectedContributorDetails={selectedContributorDetails}
 											onHandleCancelClick={onHandleCancelClick}
 											onSaveContributorDetailClick={onSaveContributorDetailClick}
 											getCurrencyIcon={getCurrencyIcon}
+											hideBackButton={true}
 										/>
 									) : (
 										<></>

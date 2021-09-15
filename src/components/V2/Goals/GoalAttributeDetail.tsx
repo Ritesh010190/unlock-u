@@ -145,6 +145,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					fullname: goalDetail.okr.teamName,
 					backGroundColorCode: goalDetail.okr.backGroundColorCode,
 					colorCode: goalDetail.okr.colorCode,
+					teamLogo: goalDetail.okr.imagePath,
+					teamMembersCount: goalDetail.okr.membersCount,
 				},
 			]);
 			setShowChips(true);
@@ -157,6 +159,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamOkrRequests: selectedTeamData,
 			teamId: selectedTeamData[0].id,
 			teamName: selectedTeamData[0].fullname,
+			teamLogo: selectedTeamData[0].imagePath,
+			teamMembersCount: selectedTeamData[0].membersCount,
 			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
 			selectedTeamTextColor: selectedTeamData[0].colorCode,
 			owner: coachTeam[0].organisationHead,
@@ -175,6 +179,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamOkrRequests: selectedTeamData,
 			teamId: selectedTeamData[0].id,
 			teamName: selectedTeamData[0].fullname,
+			teamLogo: selectedTeamData[0].imagePath,
+			teamMembersCount: selectedTeamData[0].membersCount,
 			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
 			selectedTeamTextColor: selectedTeamData[0].colorCode,
 			owner: loggedInUserDetail.employeeId,
@@ -194,6 +200,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				coachTeam = teamDetails.filter((item: any) => item.organisationId == selectedTeams[0].id);
 			}
 			if (selectedTeams) {
+				console.log(selectedTeams);
 				if (selectedTeams[0].id != goalsAttribute.teamId && goalsAttribute.teamId) {
 					if (isCoachValue === true && coachTeam.length > 0) {
 						setCoachOwner(coachTeam, selectedTeams);
@@ -209,6 +216,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							teamOkrRequests: selectedTeams,
 							teamId: selectedTeams[0].id,
 							teamName: selectedTeams[0].fullname,
+							teamLogo: selectedTeams[0].imagePath,
+							teamMembersCount: selectedTeams[0].membersCount,
 							selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
 							selectedTeamTextColor: selectedTeams[0].colorCode,
 							isCoach: isCoachValue,
