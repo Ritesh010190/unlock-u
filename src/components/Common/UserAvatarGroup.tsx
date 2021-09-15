@@ -35,6 +35,7 @@ interface UserAvatarGroupProps {
 	diagramInstance?: any;
 	alignmentMapTab?: any;
 	virtualAlignmentList?: any;
+	virtualAlignmentListPopUp?: any;
 	getVirtuals?: any;
 }
 
@@ -56,6 +57,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		diagramInstance,
 		alignmentMapTab,
 		virtualAlignmentList,
+		virtualAlignmentListPopUp,
 		getVirtuals,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -163,7 +165,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						alignmentMapPopover={alignmentMapTab ? true : false}
 						popupView={popupView}
 						handleTabChange={handleTabChange}
-						virtualAlignmentList={virtualAlignmentList}
+						virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 					/>
 				)}
 			</Box>
