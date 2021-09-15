@@ -490,7 +490,7 @@ export const TargetInputValue = (props: any) => {
 export const DueDateInput = (props: any) => {
 	const [endDate, setEndDate] = useState('');
 	const valueChanged = (value: any, field: any, type: any) => {
-		setEndDate(formatDate(value));
+		setEndDate(getMonthDate(value));
 		props.valueChanged(field, type, value, props.data);
 	};
 	return (
@@ -498,7 +498,7 @@ export const DueDateInput = (props: any) => {
 			id={'kr-due-date'}
 			name={''}
 			showLabel={true}
-			format='MMM d, yyyy'
+			format='MMM d'
 			open={true}
 			disableToolbar={false}
 			value={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}

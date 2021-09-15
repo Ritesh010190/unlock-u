@@ -2743,16 +2743,16 @@ span.text-name {
 			}
 			.teams-list {
 				p.team-tag-popover {
-					display: flex;
+					@include flex;
 					flex-direction: row;
-					font-size: 12px;
-					font-weight: 500;
-					color: #626262;
+					font-size: $textSize2;
+					font-weight: $fontWeightMed;
+					color: $color9;
 					padding: 0em 0em 0.5em 2em;
 					&:after {
 						content: '';
 						flex: 1 1;
-						border-bottom: 2px solid #efefef;
+						border-bottom: 2px solid $color10;
 						margin: auto;
 						margin-left: 0.5em;
 					}
@@ -2990,7 +2990,7 @@ span.text-name {
 		font-weight: 500;
 		color: #292929;
 		opacity: 0.5;
-		padding-left: 1.75em;
+		padding-left: 1.25em;
 	}
 	ul.objective-ul {
 		width: 95%;
@@ -3255,13 +3255,6 @@ span.text-name {
 			padding:0;
 		}
 	}
-	.contributor-expand-collapse-view{
-		.kr-assign-contributor-attr{
-			.okr-attributes-form{
-				padding:1.25em;
-			}
-		}
-	}
 	.message-trail{
 		padding: 1.25em;
 		.message-trail-label{
@@ -3360,16 +3353,17 @@ span.text-name {
 						padding: 0 0 0 1em;
 					}
 					.user-col2{
-						width: 35%;
+						width: 33%;
 					}
 					.user-col3{
-						width: 20%;
+						width: 22%;
 					}
 				}
 			}
 			.kr-contributor-list-content{
 				.kr-contributor-list-row{
 					.MuiList-root {
+						padding: 1.25em 0;
 						.MuiListItem-gutters{
 							padding: 0 1em;
 						}
@@ -3378,7 +3372,7 @@ span.text-name {
 							padding: 0 0 0 1em;
 						}
 						.user-col2{
-							width: 35%;
+							width: 33%;
 							.MuiTypography-root{
 								.currency-span{
 									@include flex;
@@ -3399,6 +3393,9 @@ span.text-name {
 							.target-btn{
 								padding:0;
 								color: $color1;
+								.icon{
+									margin-right: 0.5em;
+								}
 								.MuiTouchRipple-root{
 									display:none;
 								}
@@ -3413,7 +3410,7 @@ span.text-name {
 							}
 						}
 						.user-col3{
-							width: 20%;
+							width: 22%;
 							.MuiInputLabel-root {
 								display: none;
 							}
@@ -3435,6 +3432,38 @@ span.text-name {
 								.edit-btn{
 									display: block;
 								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.contributors-list-panel{
+		.kr-contributor-list-row {
+			.contributor-expand-collapse-view{
+				.kr-assign-contributor-attr{
+					.okr-attributes-form{
+						padding:1.25em;
+					}
+				}
+				.btn-wrap{
+					@include transition;
+					opacity: 0;
+					button{
+						&:hover{
+							background: none;
+						}
+					}
+				}
+			}
+			&:hover{
+				.contributor-expand-collapse-view{
+					.btn-wrap{
+						opacity: 1;
+						svg{
+							path{
+								fill: $color1;
 							}
 						}
 					}

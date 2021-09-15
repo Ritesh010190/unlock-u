@@ -20,7 +20,7 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
+import { EditIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
@@ -159,17 +159,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 					{props.showEditHeader && (
 						<Box className='contributors-details-head'>
-							<Box className='contributor-label'>
-								<Typography variant='body2'>{'Contributor List'}</Typography>
-								<Typography
-									variant='body2'
-									onClick={() => {
-										props.onEditHeaderclick && props.onEditHeaderclick();
-									}}
-								>
-									{'Edit Icon'}
-								</Typography>
-							</Box>
+							<Typography>{'Your all Contributor(s)'}</Typography>
+							<OKRButton
+								className='button-blue-text'
+								text={'Edit'}
+								icon={<EditIcon />}
+								handleClick={() => {
+									props.onEditHeaderclick && props.onEditHeaderclick();
+								}}
+							/>
 						</Box>
 					)}
 
