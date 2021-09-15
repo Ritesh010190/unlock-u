@@ -33,10 +33,10 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedContibutorD, setSelectedContibutorD] = useState<any>({});
 	const [teamDetails, setTeamDetails] = useState<any>({});
-	
+
 	useEffect(() => {
-		if(teamData && teamData !== '') {
-			setTeamDetails({fullName:teamData.teamName});
+		if (teamData && teamData !== '') {
+			setTeamDetails({ fullName: teamData.teamName });
 		}
 	}, [teamData]);
 

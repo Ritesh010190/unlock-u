@@ -229,14 +229,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
-														{
-															teamDetails &&
-																(
-																	<Box className='teams-chips'>
-																		<Chip label={teamDetails && teamDetails.fullName} />
-																	</Box>
-																)
-														}
+														{teamDetails && (
+															<Box className='teams-chips'>
+																<Chip label={teamDetails && teamDetails.fullName} />
+															</Box>
+														)}
 													</Box>
 												</Box>
 											</ListItem>
@@ -257,14 +254,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
 													/>
-													{
-														expandContributor && expandContributor.employeeId === item.employeeId && (
-															<OKRButton
-																disabled={false}
-																icon={<DeleteIcon />}
-																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-															/>)
-													}
+													{expandContributor && expandContributor.employeeId === item.employeeId && (
+														<OKRButton
+															disabled={false}
+															icon={<DeleteIcon />}
+															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+														/>
+													)}
 												</Box>
 											</ListItem>
 										</List>
@@ -311,9 +307,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															<Box className='user-message-description'>
-																<Typography>
-																	{expandContributor.krAssignerMessage}
-																</Typography>
+																<Typography>{expandContributor.krAssignerMessage}</Typography>
 															</Box>
 														</Box>
 													</Box>

@@ -1048,17 +1048,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let teamData: any = '';
 		if (goalDetail && goalDetail?.okr?.goalTypeId) {
 			goalTypeID = goalDetail.okr.goalTypeId;
-			if(goalTypeID === 1){
+			if (goalTypeID === 1) {
 				teamData = goalDetail.okr;
 			}
 		} else {
 			goalTypeID = objectiveDetail.goalTypeId;
-			if(goalTypeID === 1){
+			if (goalTypeID === 1) {
 				teamData = objectiveDetail;
 			}
 		}
 		return teamData;
-	}
+	};
 
 	const getOkrTeamSection = () => {
 		let teamData = getTeamData();

@@ -179,13 +179,18 @@ export const ContributorList: React.FC<any> = (props) => {
 	};
 	const isSaveButtonActive = () => {
 		let isError: boolean = false;
-		selectedUsersData.forEach((userData:any) => {
-			if(userData.startValue === 0 || userData.startValue === '' || userData.targetValue === 0 || userData.targetValue === '') {
+		selectedUsersData.forEach((userData: any) => {
+			if (
+				userData.startValue === 0 ||
+				userData.startValue === '' ||
+				userData.targetValue === 0 ||
+				userData.targetValue === ''
+			) {
 				isError = true;
 			}
 		});
-		setHasError(isError)
-	}
+		setHasError(isError);
+	};
 	return (
 		<Fragment>
 			{open ? (
@@ -197,7 +202,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					<OKRDrawer
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('AssignTarget',{count: targetValue === 0 ? '': ' ('+targetValue+')'})}
+						headerTitle={t('AssignTarget', { count: targetValue === 0 ? '' : ' (' + targetValue + ')' })}
 						children={
 							<Box className='okr-drawer-content'>
 								<Box className='assign-target-panel'>

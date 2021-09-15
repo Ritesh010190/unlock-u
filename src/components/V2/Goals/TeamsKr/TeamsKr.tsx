@@ -51,7 +51,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 	}, [completeOrgData]);
 
 	useEffect(() => {
-		if(selectedMetricDetail && selectedMetricDetail.selectedMetric.metricId !== 5 && selectedMetricDetail.selectedMetric.metricId !== 4) {
+		if (
+			selectedMetricDetail &&
+			selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			selectedMetricDetail.selectedMetric.metricId !== 4
+		) {
 			setTargetValue(keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue);
 		} else {
 			setTargetValue(0);
@@ -193,13 +197,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 				startValue: teamDetails.children[0].startValue,
 				targetValue: teamDetails.children[0].targetValue,
 			};
-			if(teamDetailData.startValue === 0 || teamDetailData.startValue === ''){
+			if (teamDetailData.startValue === 0 || teamDetailData.startValue === '') {
 				teamDetailData = {
 					startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 					dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 					startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-					targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue
-				}
+					targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+				};
 			}
 			setContributorObj({
 				...contributorObj,
