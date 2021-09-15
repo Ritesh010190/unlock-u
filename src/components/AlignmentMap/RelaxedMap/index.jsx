@@ -224,50 +224,55 @@ export default class RelaxedMap extends SampleBase {
 		}
 	}
 
-	// shouldComponentUpdate(nextProps, nextState) {
-	// 	// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
-	// 	if (
-	// 		diagramInstance &&
-	// 		diagramInstance.nodes &&
-	// 		nextProps &&
-	// 		nextProps.alignmentMapAction &&
-	// 		nextProps.alignmentMapAction.value &&
-	// 		nextProps.alignmentMapAction.value.length &&
-	// 		// this.props.alignmentMapAction.value &&
-	// 		// this.props.alignmentMapAction.value.length &&
-	// 		nextProps.alignmentMapAction.status &&
-	// 		nextProps.alignmentMapAction.status === 'PENDING'
-	// 	) {
-	// 		let alignmentMapAction = {
-	// 			...nextProps.alignmentMapAction,
-	// 			status: 'PROCESSING',
-	// 		};
-	// 		this.props.setAlignmentMapAction(alignmentMapAction);
+	shouldComponentUpdate(nextProps, nextState) {
+		if (this.props.tabFilter !== nextProps.tabFilter) {
+			return true;
+		}
+		if (this.props.tabFilter === 'compact' || this.props.tabFilter === 'ultracompact') {
+			// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
+			if (
+				diagramInstance &&
+				diagramInstance.nodes &&
+				nextProps &&
+				nextProps.alignmentMapAction &&
+				nextProps.alignmentMapAction.value &&
+				nextProps.alignmentMapAction.value.length &&
+				// this.props.alignmentMapAction.value &&
+				// this.props.alignmentMapAction.value.length &&
+				nextProps.alignmentMapAction.status &&
+				nextProps.alignmentMapAction.status === 'PENDING'
+			) {
+				let alignmentMapAction = {
+					...nextProps.alignmentMapAction,
+					status: 'PROCESSING',
+				};
+				this.props.setAlignmentMapAction(alignmentMapAction);
 
-	// 		// update node and diagram
-	// 		if (nextProps.alignmentMapAction.actionType === 'UPDATE_PROGRESS') {
-	// 			this.updateNodeData(nextProps);
-	// 		} else if (nextProps.alignmentMapAction.actionType === 'VIEW_FEEDBACK') {
-	// 			this.viewFeedbackUpdate(nextProps);
-	// 		}
+				// update node and diagram
+				if (nextProps.alignmentMapAction.actionType === 'UPDATE_PROGRESS') {
+					this.updateNodeData(nextProps);
+				} else if (nextProps.alignmentMapAction.actionType === 'VIEW_FEEDBACK') {
+					this.viewFeedbackUpdate(nextProps);
+				}
 
-	// 		alignmentMapAction = {
-	// 			...nextProps.alignmentMapAction,
-	// 			status: 'COMPLETED',
-	// 		};
-	// 		this.props.setAlignmentMapAction(alignmentMapAction);
-	// 	}
-	// 	// return true;
-	// 	/* if (
-	// 		nextProps &&
-	// 		nextProps.alignmentMapAction &&
-	// 		(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
-	// 			nextProps.alignmentMapAction.status === 'RELOAD')
-	// 	) {
-	// 		return true;
-	// 	} */
-	// 	return false;
-	// }
+				alignmentMapAction = {
+					...nextProps.alignmentMapAction,
+					status: 'COMPLETED',
+				};
+				this.props.setAlignmentMapAction(alignmentMapAction);
+			}
+			// return true;
+			/* if (
+				nextProps &&
+				nextProps.alignmentMapAction &&
+				(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+					nextProps.alignmentMapAction.status === 'RELOAD')
+			) {
+				return true;
+			} */
+		}
+		return false;
+	}
 	onItemClick(args) {
 		switch (args.item.text) {
 			case 'Zoom In':
