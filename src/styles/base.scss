@@ -2170,9 +2170,17 @@ body {
 
 .virtualAlignment{
 	.objectiveName{
+		.objectiveDetails{
+			display: flex;
+			align-items: center;
+			img{
+				margin-right: 0.5em;
+			}
+		}
 		margin-bottom: 1em;
 		.tags{
 			margin-top: 0.5em;
+			margin-left: 1.750em;
 			button{
 				margin-right: 0.625em;
 			}
@@ -2181,8 +2189,28 @@ body {
 }
 
 .alignmentListWrapper{
-	.user-listing-head{
+	margin-left: 1.8em;
+	.teams-chips{
+		margin-top: 0.250em;
+	}
+	.user-listing-head, .user-listing-content{
 		padding-left: 0;
+		padding-right: 0;
+		.user-col1{
+			width: 35%;
+			padding:0;
+		}
+		.user-col2{
+			width: 50%;
+			padding:0;
+		}
+		.user-col3{
+			width: 15%;
+			padding:0;
+		}
+	}
+	.user-listing-content ul{
+		align-items: flex-start;
 	}
 }
 
