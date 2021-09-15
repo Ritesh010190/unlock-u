@@ -11,7 +11,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
-import { getDifferenceBetweenDates } from '../../../config/utils';
+import { getMonthDate } from '../../../config/utils';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
@@ -565,31 +565,34 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
 									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
-										{/*getMonthDate(okr?.dueDate)*/}
-										<DatePicker
-											currentCycleEndDate={currentCycleEndDate}
-											durationCycleDetail={null}
-											value={okr.dueDate}
-											handleDateChange={(date: any) => {
-												setmodalPropsKR({
-													open: true,
-													type: 'updateDateForOKR',
-													message: t('updateObjectiveAttribute'),
-													module: 'user',
-													data: { date: date, okr: okr },
-												});
-											}}
-											name={''}
-											showLabel={false}
-											minDate={okr?.startDate}
-											maxDate={new Date(currentCycleEndDate)}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											handleKeyboardButtonClick={() => {}}
-											disableToolbar={false}
-											handleEndOfMonthDateSelection={null}
-										/>
+										{isLocked ? (
+											getMonthDate(okr?.dueDate)
+										) : (
+											<DatePicker
+												currentCycleEndDate={currentCycleEndDate}
+												durationCycleDetail={null}
+												value={okr.dueDate}
+												handleDateChange={(date: any) => {
+													setmodalPropsKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: t('updateObjectiveAttribute'),
+														module: 'user',
+														data: { date: date, okr: okr },
+													});
+												}}
+												name={''}
+												showLabel={false}
+												minDate={okr?.startDate}
+												maxDate={new Date(currentCycleEndDate)}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												handleKeyboardButtonClick={() => {}}
+												disableToolbar={false}
+												handleEndOfMonthDateSelection={null}
+											/>
+										)}
 									</Box>
 									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 								</Box>
