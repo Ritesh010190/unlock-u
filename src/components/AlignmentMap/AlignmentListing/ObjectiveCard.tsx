@@ -366,11 +366,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
-			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
-			setKeyRes(false);
-		} else {
-			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+			if (modalPropsKR.type === 'updateDateForOKR') {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateAlignmentDueDate(modalPropsKR.data.date, modalPropsKR.data.okr);
+			} else {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				setKeyRes(false);
+			}
 		}
+		setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		setmodalDate({ open: false, type: '', message: '', module: '' });
 	};
 
@@ -382,7 +386,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			startDate: formatDate(okr.startDate),
 		};
 		const response = await props.updateDueDate(data);
-		console.log(response);
 		if (response && response.data && response.data.status === 200) {
 			fetchOkr();
 			if (props.tabValue === 0) {
@@ -566,9 +569,16 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
 											durationCycleDetail={null}
-											value={okr.dueDate ? okr.dueDate : okr.dueDate}
+											value={formatDate(okr.dueDate)}
 											handleDateChange={(date: any) => {
-												updateAlignmentDueDate(date, okr);
+												//updateAlignmentDueDate(date, okr);
+												setmodalPropsKR({
+													open: true,
+													type: 'updateDateForOKR',
+													message: t('updateObjectiveAttribute'),
+													module: 'user',
+													data: { date: date, okr: okr },
+												});
 											}}
 											name={''}
 											showLabel={false}

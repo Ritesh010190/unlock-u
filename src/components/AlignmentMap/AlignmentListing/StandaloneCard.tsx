@@ -324,8 +324,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
-			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
-			setKeyRes(false);
+			if (modalPropsKR.type === 'updateDateForOKR') {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateAlignmentDueDate(modalPropsKR.data.date, modalPropsKR.data.okr);
+			} else {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+				setKeyRes(false);
+			}
 		} else {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
@@ -572,7 +577,14 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 															durationCycleDetail={null}
 															value={okr.dueDate ? okr.dueDate : okr.dueDate}
 															handleDateChange={(date: any) => {
-																updateAlignmentDueDate(date, okr);
+																//updateAlignmentDueDate(date, okr);
+																setmodalPropsKR({
+																	open: true,
+																	type: 'updateDateForOKR',
+																	message: t('updateObjectiveAttribute'),
+																	module: 'user',
+																	data: { date: date, okr: okr },
+																});
 															}}
 															name={''}
 															showLabel={false}
