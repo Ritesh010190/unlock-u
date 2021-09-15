@@ -113,7 +113,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	return (
 		<Popper
-			className={contributorClassName || props.viewType ? 'contributor-details-popover virtual-contributors-list' : 'contributor-details-popover'}
+			className={
+				contributorClassName || props.viewType
+					? 'contributor-details-popover virtual-contributors-list'
+					: 'contributor-details-popover'
+			}
 			open={open}
 			anchorEl={anchorEl}
 			transition
