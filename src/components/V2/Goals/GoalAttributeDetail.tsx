@@ -23,6 +23,7 @@ import {
 	TeamIcon,
 	VirtualDeleteIcon,
 	LinkingIcon,
+	VirtualLinkContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
@@ -1345,7 +1346,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											<li className={`objective-li `}>
 												<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 													<Box className='link-objective-label'>
-														<LinkingIcon />
+														<VirtualLinkContributorIcon />
 														{t('linkObjeativeTitle')}
 													</Box>
 													<Typography className='objective-label'>
@@ -1404,7 +1405,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
 											<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 												<Box className='link-objective-label'>
-													<LinkingIcon />
+													<VirtualLinkContributorIcon />
 													{t('linkObjeativeTitle')}
 												</Box>
 												<FormLabel component='legend' className='link_objective_desc'>

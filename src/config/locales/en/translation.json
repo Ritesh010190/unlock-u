@@ -616,8 +616,8 @@
 	"OKROwnerDetails": "Who is the owner?",
 	"mySelfLabel": "Myself",
 	"porgressMeasure": "How would you like to measure the progress?",
-	"linkObjeativeTitle": "Link this Objective to another Objective",
-	"linkObjeativeDescription": "Link to an Objective that this Objective will support. These can be Team Objectives.",
+	"linkObjeativeTitle": "Virtually Link this Objective to other users Individual or Team Objective",
+	"linkObjeativeDescription": "Remember, the progress made by you, on your Obj will not be added up to this linked Objective i.e. there will be no roll ups to the metrics values progressed. Also, only those objectives will be shown for selection where you are not already a contributor.",
 	"standalone": "Standalone",
 	"withParentObjective": "With Parent Objective",
 	"goalAttributeText": "Objective Attributes",
@@ -706,5 +706,7 @@
 	"metricChangeAlert": "All selected contributors metric will get reset on changing the metric type. Are you sure you still want to proceed?"	,
 	"userNotRegistered": "You are not registered in  \"{{domainName}}\" domain. Kindly coordinate with administrator.",
 	"okrCreation": "OKR Creation",
-	"coach": "Coach"
+	"coach": "Coach",
+	"virtuallylinked": "Virtually Linked Obj ({{count}})",
+	"viewAll": "View All"
 }
