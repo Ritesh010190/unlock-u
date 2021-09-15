@@ -385,7 +385,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			endDate: formatDate(dueDate),
 			startDate: formatDate(okr.startDate),
 		};
-		const response = await props.updateDueDate(data);
+		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
 			fetchOkr();
 			if (props.tabValue === 0) {
@@ -569,9 +569,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
 											durationCycleDetail={null}
-											value={formatDate(okr.dueDate)}
+											value={okr.dueDate}
 											handleDateChange={(date: any) => {
-												//updateAlignmentDueDate(date, okr);
 												setmodalPropsKR({
 													open: true,
 													type: 'updateDateForOKR',
