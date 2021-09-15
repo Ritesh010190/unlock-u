@@ -715,5 +715,7 @@
 	"coach": "Coach",
 	"virtuallylinked": "Virtually Linked Obj ({{count}})",
 	"viewAll": "View All",
-	"ifNoContributors": "If you have not decided yet, it's okay. Your team members will still be able to see it in team's dashboard & align to it."
+	"ifNoContributors": "If you have not decided yet, it's okay. Your team members will still be able to see it in team's dashboard & align to it.",
+	"AssignTeamsKr": "How would you like to assign it?",
+	"AssignTarget": "Assign Target {{count}}"
 }

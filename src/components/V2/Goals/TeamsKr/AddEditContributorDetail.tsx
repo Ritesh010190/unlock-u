@@ -90,7 +90,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={true}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('letsAssignContributor')}
+				headerTitle={t('AssignTeamsKr')}
 				children={
 					<AddContributorDetail
 						{...props}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar } from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar, Chip } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -21,6 +21,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onDeleteContributor,
 		onEditContributor,
 		goalTypeId,
+		teamDetails,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -228,6 +229,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
+														{
+															teamDetails &&
+																(
+																	<Box className='teams-chips'>
+																		<Chip label={teamDetails && teamDetails.fullName} />
+																	</Box>
+																)
+														}
 													</Box>
 												</Box>
 											</ListItem>
@@ -248,11 +257,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
 													/>
-													<OKRButton
-														disabled={false}
-														icon={<DeleteIcon />}
-														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-													/>
+													{
+														expandContributor && expandContributor.employeeId === item.employeeId && (
+															<OKRButton
+																disabled={false}
+																icon={<DeleteIcon />}
+																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+															/>)
+													}
 												</Box>
 											</ListItem>
 										</List>
@@ -300,8 +312,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															</Box>
 															<Box className='user-message-description'>
 																<Typography>
-																	Tellus gravida vitae dolor mollis malesuada. Bibendum consectetur nisl sollicitudin
-																	cursus duis. Pulvinar diam vitae nunc.
+																	{expandContributor.krAssignerMessage}
 																</Typography>
 															</Box>
 														</Box>

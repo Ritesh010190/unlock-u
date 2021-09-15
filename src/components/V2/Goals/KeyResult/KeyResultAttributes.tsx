@@ -1043,18 +1043,26 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}, 100);
 	};
 
-	const getOkrTeamSection = () => {
+	const getTeamData = () => {
 		let goalTypeID = 2;
 		let teamData: any = '';
 		if (goalDetail && goalDetail?.okr?.goalTypeId) {
 			goalTypeID = goalDetail.okr.goalTypeId;
-			teamData = goalDetail.okr;
+			if(goalTypeID === 1){
+				teamData = goalDetail.okr;
+			}
 		} else {
 			goalTypeID = objectiveDetail.goalTypeId;
-			teamData = objectiveDetail;
+			if(goalTypeID === 1){
+				teamData = objectiveDetail;
+			}
 		}
+		return teamData;
+	}
 
-		if (goalTypeID === 1) {
+	const getOkrTeamSection = () => {
+		let teamData = getTeamData();
+		if (teamData !== '') {
 			return (
 				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
 					<Box className='kr-field-row assigned-btn'>
@@ -1595,6 +1603,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											getCurrencyIcon={getCurrencyIcon}
 											onDeleteContributor={onDeleteContributor}
 											t={props.t}
+											teamData={getTeamData()}
 											goalTypeId={
 												goalDetail && goalDetail?.okr?.goalTypeId
 													? goalDetail.okr.goalTypeId

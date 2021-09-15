@@ -42,12 +42,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
 	const [teamDetails, setTeamDetails] = useState<any>({});
 	const [contributorObj, setContributorObj] = useState<any>(selectedContributorDetails);
+	const [targetValue, setTargetValue] = useState<number>(0);
 
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
 			setTeamDetails(completeOrgData[0]);
 		}
 	}, [completeOrgData]);
+
+	useEffect(() => {
+		if(selectedMetricDetail && selectedMetricDetail.selectedMetric.metricId !== 5 && selectedMetricDetail.selectedMetric.metricId !== 4) {
+			setTargetValue(keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue);
+		} else {
+			setTargetValue(0);
+		}
+	}, [keyAttribute, keyData, selectedMetricDetail]);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -178,15 +187,29 @@ export const TeamsKr: React.FC<any> = (props) => {
 		if (screenNumber === 1) {
 			prepareContributorList();
 		} else if (screenNumber === 3) {
+			let teamDetailData = {
+				startDate: teamDetails.children[0].startDate,
+				dueDate: teamDetails.children[0].dueDate,
+				startValue: teamDetails.children[0].startValue,
+				targetValue: teamDetails.children[0].targetValue,
+			};
+			if(teamDetailData.startValue === 0 || teamDetailData.startValue === ''){
+				teamDetailData = {
+					startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+					dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
+					startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+					targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue
+				}
+			}
 			setContributorObj({
 				...contributorObj,
 				isAddedNew: true,
 				goalTypeId: 1,
 				assignmentTypeId: 2,
-				startDate: teamDetails.children[0].startDate,
-				dueDate: teamDetails.children[0].dueDate,
-				startValue: teamDetails.children[0].startValue,
-				targetValue: teamDetails.children[0].targetValue,
+				startDate: teamDetailData.startDate,
+				dueDate: teamDetailData.dueDate,
+				startValue: teamDetailData.startValue,
+				targetValue: teamDetailData.targetValue,
 			});
 			selectedContributorDetails.isAddedNew = true;
 		}
@@ -216,6 +239,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							onSaveContributorDetailClick={onSaveContributorDetailClick}
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}
+							handleCancel={handleCancel}
 						/>
 					) : currentScreen === 2 ? (
 						<TeamContributorDetail
@@ -229,6 +253,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							onSaveContributorDetailClick={onSaveContributorDetailClick}
 							modalProps={modalProps}
 							handleCloseModal={handleCloseModal}
+							handleCancel={handleCancel}
 						/>
 					) : currentScreen === 1 ? (
 						<ContributorList
@@ -238,6 +263,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							handleCancel={handleCancel}
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}
+							targetValue={targetValue}
 						/>
 					) : (
 						<TeamMembersList
