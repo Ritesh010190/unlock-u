@@ -771,6 +771,16 @@
 			animation: none;
 		}
 	}
+	.kr-no-contributors-text{
+		max-width: 65%;
+		.MuiTypography-body1{
+			font-size:$textSize3;
+			line-height: $lineHeightH5;
+			color: $color9Light4;
+			font-style: italic;
+			font-weight: $fontWeightMed;
+		}
+	}
 }
 .kr-assign-contributor-attr {
 	background: $color10;
@@ -1816,4 +1826,8 @@
 .target-value .kr-metrics-fileds svg {
 	width: 14px;
 	height: 14px;
+}
+
+.dispFlex {
+	display: flex;
 }

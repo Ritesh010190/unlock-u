@@ -36,14 +36,11 @@ import {
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { AddContributorDetail } from './AddContributorDetail';
-import { KrContributorList } from './KrContributorList';
-import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { ManageContributorList } from '../TeamsKr/ManageContributorList';
@@ -1043,18 +1040,26 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}, 100);
 	};
 
-	const getOkrTeamSection = () => {
+	const getTeamData = () => {
 		let goalTypeID = 2;
 		let teamData: any = '';
 		if (goalDetail && goalDetail?.okr?.goalTypeId) {
 			goalTypeID = goalDetail.okr.goalTypeId;
-			teamData = goalDetail.okr;
+			if (goalTypeID === 1) {
+				teamData = goalDetail.okr;
+			}
 		} else {
 			goalTypeID = objectiveDetail.goalTypeId;
-			teamData = objectiveDetail;
+			if (goalTypeID === 1) {
+				teamData = objectiveDetail;
+			}
 		}
+		return teamData;
+	};
 
-		if (goalTypeID === 1) {
+	const getOkrTeamSection = () => {
+		let teamData = getTeamData();
+		if (teamData !== '') {
 			return (
 				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
 					<Box className='kr-field-row assigned-btn'>
@@ -1478,7 +1483,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
-													icon={<RightArrowIcon />}
+													icon={<EditIcon />}
 													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 													handleClick={onHandleShowAllContributors}
 												/>
@@ -1488,15 +1493,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
-													icon={<RightArrowIcon />}
+													icon={<EditIcon />}
 													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
 												/>
 											)}
 										</Box>
 									</Box>
 
-									<Box className='kr-attribute-avatar-list'>
-										{contributorDetails && contributorDetails.length ? (
+									{contributorDetails && contributorDetails.length ? (
+										<Box className='kr-attribute-avatar-list'>
 											<UserAvatarGroup
 												contributorDetails={contributorDetails}
 												handleAddUserClick={onHandleAddUserClick}
@@ -1511,10 +1516,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													setIsListEnabled(true);
 												}}
 											/>
-										) : (
-											<></>
-										)}
-									</Box>
+										</Box>
+									) : (
+										<Box className='kr-no-contributors-text'>
+											<Typography>{t('ifNoContributors')}</Typography>
+										</Box>
+									)}
+
 									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}
@@ -1592,6 +1600,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											getCurrencyIcon={getCurrencyIcon}
 											onDeleteContributor={onDeleteContributor}
 											t={props.t}
+											teamData={getTeamData()}
 											goalTypeId={
 												goalDetail && goalDetail?.okr?.goalTypeId
 													? goalDetail.okr.goalTypeId

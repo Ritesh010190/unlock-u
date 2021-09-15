@@ -16,7 +16,6 @@ import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
-import CommonAlign from '../../OkrAction/CommonAlign';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
@@ -291,7 +290,7 @@ export const Goals: React.FC<any> = (props) => {
 							element.hasRecent = recentContributorList[element.goalKeyId].recentContribution !== 0;
 							element.recentContributorData = recentContributorList[element.goalKeyId];
 						}
-					} else if (element.goalObjectiveId != 0 && element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+					} else if (element.goalObjectiveId !== 0 && element.myGoalsDetails && element.myGoalsDetails.length > 0) {
 						element.myGoalsDetails.forEach((krElement: any) => {
 							if (recentContributorList[krElement.goalKeyId]) {
 								krElement.hasRecent = recentContributorList[krElement.goalKeyId].recentContribution !== 0;
