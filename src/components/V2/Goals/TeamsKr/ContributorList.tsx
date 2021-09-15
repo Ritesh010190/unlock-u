@@ -10,10 +10,6 @@ import {
 	InputAdornment,
 	Button,
 	Chip,
-	Popper,
-	Grow,
-	ClickAwayListener,
-	Paper,
 	Popover,
 } from '@material-ui/core';
 import {
@@ -261,7 +257,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																				{openTarget && openId === selectedUser.id ? (
 																					<Box>
 																						{prevValue && (prevValue.startValue !== 0 || prevValue.startValue !== 0) && (
-																							<Box>
+																							<Box display='flex'>
 																								<Typography variant='body1'>
 																									{getCurrencyIconSpan()}
 																									{prevValue.startValue} / {getCurrencyIconSpan()}
@@ -280,7 +276,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					</Box>
 																				) : (
 																					(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) && (
-																						<Box>
+																						<Box display='flex'>
 																							<Typography variant='body1'>
 																								{getCurrencyIconSpan()}
 																								{selectedUser.startValue} / {getCurrencyIconSpan()}
