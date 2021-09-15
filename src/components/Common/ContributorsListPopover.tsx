@@ -114,7 +114,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	return (
 		<Popper
 			className={
-				contributorClassName || props.viewType && virtualAlignmentListPopUp.length 
+				contributorClassName || (props.viewType && virtualAlignmentListPopUp.length)
 					? 'contributor-details-popover virtual-contributors-list'
 					: 'contributor-details-popover'
 			}
