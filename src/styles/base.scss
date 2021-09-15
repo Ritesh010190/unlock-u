@@ -2311,6 +2311,15 @@ body {
 			left: 34px;
 			top: 30px;
 		}
+		&.virtualAlignment{
+			max-height: 150px;
+			overflow-y: auto;
+			@include custom-scrollbar;
+			border-radius:0;
+			&:before {
+				display: none;
+			}	
+		}
 		li {
 			@include flex;
 			justify-content: space-between;
