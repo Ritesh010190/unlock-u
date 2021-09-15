@@ -390,7 +390,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
-														Myself
+														{t('mySelfLabel')}
 													</Typography>
 												)}
 											</Typography>
@@ -410,7 +410,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													`${option.designation}`
 												)}
 											</Typography>
-											{showTeamsUsersOnly && option?.self !== true && (
+											{showTeamsUsersOnly && option?.self !== true && option.organisationName && (
 												<Box className='teams-chips'>
 													<Chip
 														className='chip'
