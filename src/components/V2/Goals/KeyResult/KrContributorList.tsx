@@ -295,26 +295,26 @@ export const KrContributorList: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												</form>
-												{ expandContributor.krAssignerMessage &&
+												{expandContributor.krAssignerMessage && (
 													<Box className='message-trail'>
 														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
 														<Box className='message-trail-first-label'>
-														<Box className='first-label-row'>
-															<Box className='user-message-info'>
-																<Avatar className='user-img'></Avatar>
-																<Box className='user-info'>
-																	<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
-																	<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-																	<Typography variant='body2'></Typography>
+															<Box className='first-label-row'>
+																<Box className='user-message-info'>
+																	<Avatar className='user-img'></Avatar>
+																	<Box className='user-info'>
+																		<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
+																		<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+																		<Typography variant='body2'></Typography>
+																	</Box>
 																</Box>
-															</Box>
-															<Box className='user-message-description'>
-																<Typography>{expandContributor.krAssignerMessage}</Typography>
+																<Box className='user-message-description'>
+																	<Typography>{expandContributor.krAssignerMessage}</Typography>
+																</Box>
 															</Box>
 														</Box>
 													</Box>
-													</Box>
-												}
+												)}
 											</Box>
 										)}
 									</Box>
