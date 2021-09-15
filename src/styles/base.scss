@@ -2233,6 +2233,9 @@ body {
 	&.teamPopover {
 		width: 400px;
 	}
+	&.virtual-contributors-list{
+		min-height: 220px;
+	}
 	.contributors-details-head,
 	.virtual-contributor-actions{
 		@include flex;
@@ -2313,6 +2316,7 @@ body {
 		}
 		&.virtualAlignment{
 			max-height: 150px;
+			min-height: 150px;
 			overflow-y: auto;
 			@include custom-scrollbar;
 			border-radius:0;
