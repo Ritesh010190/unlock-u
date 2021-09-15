@@ -57,6 +57,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		goalDetail,
 		updateGoalDueDate,
 		updateGoalStartDate,
+		updateStartDate,
+		updateDueDate,
 		updateModalProps,
 		setUpdateModalProps,
 		isCoachValue,
@@ -602,16 +604,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
-			setModalProps({ ...modalProps, open: false });
-			resetObjectiveId();
+			if (modalProps.type === 'updateDateForKR') {
+				if (modalProps.data.type === 'startDate') {
+					updateStartDate(modalProps.data.date);
+				} else if (modalProps.data.type === 'dueDate') {
+					updateDueDate(modalProps.data.date);
+				}
+			} else {
+				setModalProps({ ...modalProps, open: false });
+				resetObjectiveId();
+			}
 		} else {
 			if (modalProps.type === 'private') {
 				objectiveDetail.isPrivate = !modalProps.data;
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
 			}
 			setIsReset(false);
-			setModalProps({ open: false, data: '', type: '' });
 		}
+		setModalProps({ open: false, data: '', type: '' });
 	};
 	const resetObjectiveId = async () => {
 		if (modalProps.type !== 'private' && modalProps.type !== 'teams' && modalProps.type !== 'coach') {
@@ -1243,9 +1253,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								handleDateChange={(date: any) => {
 									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										updateGoalStartDate(date, true);
+										// updateGoalStartDate(date, true);
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: t('updateObjectiveAttribute'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'startDate' },
+										});
 									} else {
-										updateGoalStartDate(date, false);
+										// updateGoalStartDate(date, false);
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: t('updateObjectiveAttribute'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'startDate' },
+										});
 									}
 								}}
 								name={''}
@@ -1273,9 +1299,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								handleDateChange={(date: any) => {
 									setIsSaveDisabled(false);
 									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										updateGoalDueDate(date, true);
+										//updateGoalDueDate(date, true);
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: t('updateObjectiveAttribute'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'dueDate' },
+										});
 									} else {
-										updateGoalDueDate(date, false);
+										//updateGoalDueDate(date, false);
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: t('updateObjectiveAttribute'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'dueDate' },
+										});
 									}
 								}}
 								name={''}
