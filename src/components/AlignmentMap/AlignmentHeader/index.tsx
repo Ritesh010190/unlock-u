@@ -74,7 +74,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 	const [deleteTeamOkrKr, setDeleteTeamOkrKr] = useState<boolean>(false);
 	const [reloadTeam, setReloadTeam] = useState<boolean>(false);
-	const [isUnreadFeedback, setIsUnreadFeedback] = useState<boolean>(false);
+	const [isUnreadFeedback, setIsUnreadFeedback] = useState<any>({
+		allUnread: 0,
+		teamUnread: 0,
+	});
 
 	const keyDetailObject = {
 		id: createUUID(),

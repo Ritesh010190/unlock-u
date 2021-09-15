@@ -134,26 +134,37 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	checkUnreadFeedback(data) {
-		const unreadFeedback =
-			data &&
-			data.length > 0 &&
-			data.filter((item) => {
-				if (item.isMyOkr && item.isUnreadFeedback) {
-					return true;
-				}
-				const krList =
-					item.isMyOkr &&
-					item.okrViewKeyResults.length > 0 &&
-					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
-				if (krList && krList.length > 0) {
-					return true;
-				}
-				return false;
-			});
+		const allUnread = data.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+		const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
+
+		// console.log('rs', teamUnread, allUnread);
+
+		return {
+			allUnread: allUnread.length,
+			teamUnread: teamUnread.length,
+		};
+		// const unreadFeedback =
+		// 	data &&
+		// 	data.length > 0 &&
+		// 	data.filter((item) => {
+		// 		if (item.isMyOkr && item.isUnreadFeedback) {
+		// 			return true;
+		// 		}
+		// 		const krList =
+		// 			item.isMyOkr &&
+		// 			item.okrViewKeyResults.length > 0 &&
+		// 			item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
+		// 		if (krList && krList.length > 0) {
+		// 			return true;
+		// 		}
+		// 		return false;
+		// 	});
 		// .filter((i) => (this.props.tabValue === 1 && i.teamId > 0) || this.props.tabValue === 0);
 
 		// console.log('unreadFeedback99', unreadFeedback);
-		return unreadFeedback && unreadFeedback.length;
+		// return unreadFeedback && unreadFeedback.length;
 	}
 
 	viewFeedbackUpdate(nextProps) {
