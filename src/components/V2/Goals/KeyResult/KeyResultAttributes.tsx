@@ -1495,8 +1495,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 
-									<Box className='kr-attribute-avatar-list'>
-										{contributorDetails && contributorDetails.length ? (
+									{contributorDetails && contributorDetails.length ? (
+										<Box className='kr-attribute-avatar-list'>
 											<UserAvatarGroup
 												contributorDetails={contributorDetails}
 												handleAddUserClick={onHandleAddUserClick}
@@ -1511,10 +1511,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													setIsListEnabled(true);
 												}}
 											/>
-										) : (
-											<></>
-										)}
-									</Box>
+										</Box>
+									) : (
+										<Box className='kr-no-contributors-text'>
+											<Typography>{t('ifNoContributors')}</Typography>
+										</Box>
+									)}
+
 									<TeamsKr
 										{...props}
 										selectedValues={selectedValues}
