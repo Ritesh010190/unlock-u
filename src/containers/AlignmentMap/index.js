@@ -14,7 +14,7 @@ import {
 	addTeamOkrFilter,
 	setAlignmentMapAction,
 	addDirectReportSortBy,
-	updateDueDate,
+	updateObjetciveDueDate,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -168,7 +168,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateProgress,
 			addDirectReportSortBy,
 			fetchNotification,
-			updateDueDate,
+			updateObjetciveDueDate,
 		},
 		dispatch
 	);

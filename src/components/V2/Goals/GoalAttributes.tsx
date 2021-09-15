@@ -303,6 +303,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setGoalAttributeModalProps={setGoalAttributeModalProps}
 						updateGoalDueDate={updateGoalDueDate}
 						updateGoalStartDate={updateGoalStartDate}
+						updateStartDate={updateStartDate}
+						updateDueDate={updateDueDate}
 						resetContributor={resetContributor}
 						updateModalProps={updateModalProps}
 						setUpdateModalProps={setUpdateModalProps}
