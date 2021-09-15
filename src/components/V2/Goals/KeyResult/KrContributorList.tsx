@@ -82,6 +82,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 					{`${abbreviateNumber(item.targetValue) || 0}`}
 				</>
 			);
+		} else if (selectedMetric.metricId === 4 || selectedMetric.metricId === 5){
+			component = (
+				<>
+					{`${selectedMetric.description}`}
+				</>
+			);
 		}
 
 		return component;

@@ -1055,41 +1055,34 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 
 		if (goalTypeID === 1) {
-			return <Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
-			<Box className='kr-field-row assigned-btn'>
-				<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
-				<Box className='teams-listing'>
-					<ListItemAvatar>
-						<Avatar
-							className='avatar-default'
-							alt={`${teamData.teamName}`}
-							src={teamData.teamLogo}
-						>
-							{getUserName({
-								firstName: '',
-								lastName: '',
-								fullName: teamData.teamName,
-							})}
-						</Avatar>
-					</ListItemAvatar>
-					<Box className='contributor-info'>
-						<ListItemText
-							className='contributor-name myself-owner'
-							primary={`${teamData.teamName}`}
-						/>
-						<Typography variant='body2'>
-							{
-								teamData.teamMembersCount !== undefined ? (
-									<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
-								) : (
-									''
-								)
-							}
-						</Typography>
+			return (
+				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
+					<Box className='kr-field-row assigned-btn'>
+						<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
+						<Box className='teams-listing'>
+							<ListItemAvatar>
+								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo}>
+									{getUserName({
+										firstName: '',
+										lastName: '',
+										fullName: teamData.teamName,
+									})}
+								</Avatar>
+							</ListItemAvatar>
+							<Box className='contributor-info'>
+								<ListItemText className='contributor-name myself-owner' primary={`${teamData.teamName}`} />
+								<Typography variant='body2'>
+									{teamData.teamMembersCount !== undefined ? (
+										<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
+									) : (
+										''
+									)}
+								</Typography>
+							</Box>
+						</Box>
 					</Box>
 				</Box>
-			</Box>
-		</Box>
+			);
 		}
 		return <></>;
 	};
@@ -1579,7 +1572,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											durationCycleDetail={durationCycleDetail}
 											objectiveStartDate={objectiveStartDate}
 											objectiveEndDate={objectiveEndDate}
-											setKRContributorDetailDashboard={()=>{}}
+											setKRContributorDetailDashboard={() => {}}
 											selectedContributorDetails={selectedContributorDetails}
 											onHandleCancelClick={onHandleCancelClick}
 											onSaveContributorDetailClick={onSaveContributorDetailClick}

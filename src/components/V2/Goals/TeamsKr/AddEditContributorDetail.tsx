@@ -35,7 +35,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
-	const onHandleSaveClicked = (e: any,) => {
+	const onHandleSaveClicked = (e: any) => {
 		onSaveContributorDetailClick(e, krContributorDetailDashboard);
 	};
 
@@ -112,9 +112,10 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				moreButton={false}
 				handleDrawerClose={handleCancel}
 				handleSaveClick={(event: any) => {
-					const datesDifferenceInDays = moment(
-						new Date(krContributorDetailDashboard.startDate || new Date())
-					).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+					const datesDifferenceInDays = moment(new Date(krContributorDetailDashboard.startDate || new Date())).isAfter(
+						new Date(krContributorDetailDashboard.dueDate || new Date()),
+						'days'
+					);
 					if (Boolean(datesDifferenceInDays)) {
 						setKRAttrDateError({
 							error: t('startDateDueDateError'),
@@ -124,8 +125,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 					} else {
 						if (validateAddContributorForm(krContributorDetailDashboard)) {
 							setKRAttrDateError(defaultKRDateError);
-							onSaveContributorDetailClick &&
-							onSaveContributorDetailClick(event, krContributorDetailDashboard);
+							onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetailDashboard);
 						}
 					}
 				}}
