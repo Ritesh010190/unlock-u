@@ -22,10 +22,18 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setContributorDetails,
 		updateKeyAttrDetail,
 		setIsContributorUpdated,
+		teamData,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedContibutorD, setSelectedContibutorD] = useState<any>({});
+	const [teamDetails, setTeamDetails] = useState<any>({});
+
+	useEffect(() => {
+		if (teamData && teamData !== '') {
+			setTeamDetails({ fullName: teamData.teamName });
+		}
+	}, [teamData]);
 
 	const handleClose = () => {
 		setOpen(false);
@@ -88,7 +96,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				<OKRDrawer
 					open={open}
 					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('letsAssignContributor')}
+					headerTitle={t('contributorsLabel')}
 					children={
 						<Box className='okr-drawer-content'>
 							<KrContributorList
@@ -100,6 +108,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 								getCurrencyIcon={getCurrencyIcon}
 								onDeleteContributor={onDeleteContributor}
 								onEditContributor={onEditContributor}
+								teamDetails={teamDetails}
 								t={props.t}
 								goalTypeId={
 									goalDetail && goalDetail?.okr?.goalTypeId ? goalDetail.okr.goalTypeId : objectiveDetail.goalTypeId

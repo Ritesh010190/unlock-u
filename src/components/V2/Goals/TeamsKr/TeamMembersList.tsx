@@ -47,6 +47,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setSearchTeamUsers(users);
 			if (selectedTeamIds.length > 0) {
 				setIsParentChecked(completeOrgData[0].children.length === selectedTeamIds.length ? true : false);
+			} else {
+				setIsParentChecked(false);
 			}
 		}
 	}, [completeOrgData]);
@@ -61,6 +63,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				completeOrgData[0].children.length > 0
 			) {
 				setIsParentChecked(completeOrgData[0].children.length === selectedTeamIds.length ? true : false);
+			} else {
+				setIsParentChecked(false);
 			}
 		}
 	}, [selectedTeamIds]);

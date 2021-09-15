@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar } from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar, Chip } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { abbreviateNumber, getKRStatus, getMonthDate } from '../../../../config/utils';
+import { abbreviateNumber, getKRStatus, getMonthDate, getUserDetails } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
@@ -20,10 +20,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onDeleteContributor,
 		onEditContributor,
 		goalTypeId,
+		teamDetails,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
+	const loggedInUserDetail = getUserDetails();
 	useEffect(() => {
 		setAddOpen(false);
 	}, [contributorDetails]);
@@ -227,6 +229,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
+														{teamDetails && (
+															<Box className='teams-chips'>
+																<Chip label={teamDetails && teamDetails.fullName} />
+															</Box>
+														)}
 													</Box>
 												</Box>
 											</ListItem>
@@ -247,11 +254,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
 													/>
-													<OKRButton
-														disabled={false}
-														icon={<DeleteIcon />}
-														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-													/>
+													{expandContributor && expandContributor.employeeId === item.employeeId && (
+														<OKRButton
+															disabled={false}
+															icon={<DeleteIcon />}
+															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+														/>
+													)}
 												</Box>
 											</ListItem>
 										</List>
@@ -285,27 +294,26 @@ export const KrContributorList: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												</form>
-												<Box className='message-trail'>
-													<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-													<Box className='message-trail-first-label'>
-														<Box className='first-label-row'>
-															<Box className='user-message-info'>
-																<Avatar className='user-img'></Avatar>
-																<Box className='user-info'>
-																	<Typography variant='h4'>Natalie Smith</Typography>
-																	<Typography variant='body2'>Ethical Hacker</Typography>
-																	<Typography variant='body2'>Sent on Jan 5</Typography>
+												{expandContributor.krAssignerMessage && (
+													<Box className='message-trail'>
+														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
+														<Box className='message-trail-first-label'>
+															<Box className='first-label-row'>
+																<Box className='user-message-info'>
+																	<Avatar className='user-img'></Avatar>
+																	<Box className='user-info'>
+																		<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
+																		<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+																		<Typography variant='body2'></Typography>
+																	</Box>
 																</Box>
-															</Box>
-															<Box className='user-message-description'>
-																<Typography>
-																	Tellus gravida vitae dolor mollis malesuada. Bibendum consectetur nisl sollicitudin
-																	cursus duis. Pulvinar diam vitae nunc.
-																</Typography>
+																<Box className='user-message-description'>
+																	<Typography>{expandContributor.krAssignerMessage}</Typography>
+																</Box>
 															</Box>
 														</Box>
 													</Box>
-												</Box>
+												)}
 											</Box>
 										)}
 									</Box>

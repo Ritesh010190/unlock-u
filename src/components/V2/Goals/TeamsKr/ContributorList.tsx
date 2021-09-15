@@ -44,12 +44,14 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleNext,
 		handleCancel,
 		teamDetails,
+		targetValue,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
 	const [openId, setOpenId] = useState<any>(0);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [prevValue, setPrevValue] = useState<any>({});
+	const [hasError, setHasError] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
@@ -141,6 +143,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			}
 		});
 		setSelectedUsersData(treeData1);
+		isSaveButtonActive();
 	};
 
 	const getCurrencyIconSpan = () => {
@@ -173,6 +176,20 @@ export const ContributorList: React.FC<any> = (props) => {
 		setOpenId(0);
 		setPrevValue({});
 	};
+	const isSaveButtonActive = () => {
+		let isError: boolean = false;
+		selectedUsersData.forEach((userData: any) => {
+			if (
+				userData.startValue === 0 ||
+				userData.startValue === '' ||
+				userData.targetValue === 0 ||
+				userData.targetValue === ''
+			) {
+				isError = true;
+			}
+		});
+		setHasError(isError);
+	};
 	return (
 		<Fragment>
 			{open ? (
@@ -184,7 +201,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					<OKRDrawer
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('letsAssignContributor')}
+						headerTitle={t('AssignTarget', { count: targetValue === 0 ? '' : ' (' + targetValue + ')' })}
 						children={
 							<Box className='okr-drawer-content'>
 								<Box className='assign-target-panel'>
@@ -255,8 +272,8 @@ export const ContributorList: React.FC<any> = (props) => {
 																			<Box>
 																				{openTarget && openId === selectedUser.id ? (
 																					<Box>
-																						{prevValue && (prevValue.startValue !== 0 || prevValue.startValue !== 0) && (
-																							<Box display='flex'>
+																						{prevValue && (prevValue.startValue !== 0 || prevValue.targetValue !== 0) && (
+																							<Box display='flex' className='dispFlex'>
 																								<Typography variant='body1'>
 																									{getCurrencyIconSpan()}
 																									{prevValue.startValue} / {getCurrencyIconSpan()}
@@ -274,8 +291,8 @@ export const ContributorList: React.FC<any> = (props) => {
 																						)}
 																					</Box>
 																				) : (
-																					(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) && (
-																						<Box display='flex'>
+																					(selectedUser.startValue !== 0 || selectedUser.targetValue !== 0) && (
+																						<Box display='flex' className='dispFlex'>
 																							<Typography variant='body1'>
 																								{getCurrencyIconSpan()}
 																								{selectedUser.startValue} / {getCurrencyIconSpan()}
@@ -295,8 +312,8 @@ export const ContributorList: React.FC<any> = (props) => {
 																				{((openTarget &&
 																					openId === selectedUser.id &&
 																					prevValue &&
-																					(prevValue.startValue === 0 || prevValue.startValue === 0)) ||
-																					(selectedUser.startValue === 0 && selectedUser.startValue === 0)) && (
+																					(prevValue.startValue === 0 || prevValue.targetValue === 0)) ||
+																					(selectedUser.startValue === 0 && selectedUser.targetValue === 0)) && (
 																					<OKRButton
 																						className='target-btn'
 																						disabled={false}
@@ -384,7 +401,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						}}
 						handleCancelClick={props.handleCancel}
 						hideDefaultButton={false}
-						isSaveButtonDisabled={false}
+						isSaveButtonDisabled={hasError}
 						saveButtonText={'Next'}
 						showBackButton={true}
 						backButton={
