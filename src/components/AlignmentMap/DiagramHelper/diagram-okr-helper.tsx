@@ -15,6 +15,9 @@ export class DiagramOkrHelper {
 	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
 	ref_overview: any = null;
 	constructor() {
+		this.Reset();
+	}
+	Reset() {
 		this.firstRowHeight = 178;
 		let marginIn: number = 10;
 		let iconMarginLeftIn: number = 6;

@@ -1,7 +1,6 @@
 import { Box, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { getUserDetails, getCurrentUserDetails, createUUID, formatDate } from '../../../config/utils';
-import CompactViewOKRMap from '../CompactViewOKRMap';
 import RelaxedMap from '../RelaxedMap';
 import PeopleMap from '../PeopleMap';
 import { Enums } from '../../../config/enums';
@@ -12,7 +11,6 @@ import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { DirectReportsTabs } from './DirectReportsTabs';
 import { TeamTabs } from './TeamTabs';
-import UltraCompactViewOKRMap from '../UltraCompactViewOKRMap';
 import TeamMap from '../TeamMap';
 import CompactViewTeamMap from '../CompactViewTeamMap';
 import UltraCompactViewTeamMap from '../UltraCompactViewTeamMap';
@@ -162,9 +160,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
-					.filter((item: any) => item.isChecked)
-					.map((item: any) => `searchTexts=${item.code}`)
-					.join('&')
+				.filter((item: any) => item.isChecked)
+				.map((item: any) => `searchTexts=${item.code}`)
+				.join('&')
 			: '';
 		return (filters = filters ? `&${filters}` : '');
 	};
@@ -190,9 +188,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
 			// if (teamFilter !== '') {
-			const data = `empId=${
-				userDetail && userDetail.employeeId
-			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
+			const data = `empId=${userDetail && userDetail.employeeId
+				}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
 			props.fetchTeamsAlignmentMap(data);
 			// }
 		}
@@ -202,9 +199,8 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		if (tabValue === 2) {
 			const filters = makeFilter();
 			const sortBy = directReportSortBy ? `&sortBy=${directReportSortBy}` : '';
-			const data = `empId=${
-				userDetail && userDetail.employeeId
-			}&cycle=${cycleId}&year=${selectedYear}${filters}${sortBy}`;
+			const data = `empId=${userDetail && userDetail.employeeId
+				}&cycle=${cycleId}&year=${selectedYear}${filters}${sortBy}`;
 			props.fetchDirectsReportsMap(data);
 		}
 	};
@@ -293,9 +289,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
-						setGoalStatusId(type, contributor);
-						return contributor;
-				  });
+					setGoalStatusId(type, contributor);
+					return contributor;
+				});
 
 			return item;
 		});
@@ -357,15 +353,15 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const setDataUpdated = () => {};
-	const setIsSaveDisabled = () => {};
+	const setDataUpdated = () => { };
+	const setIsSaveDisabled = () => { };
 
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
 				{tabValue === 0 ? (
 					<Fragment>
-						{tabFilter === 'relaxed' ? (
+						{(tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter === 'ultracompact') ? (
 							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<RelaxedMap
@@ -401,116 +397,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										showChips={showChips}
 										setShowChips={setShowChips}
 										setIsUnreadFeedback={props.setIsUnreadFeedback}
-									/>
-								) : alignStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : alignStatus === 'success' ? (
-									<Fragment>
-										{alignmentFilterData.length > 0 ? (
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h2' component='h2'>
-														{t('CommonOOPS')}
-													</Typography>
-													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
-													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-												</Box>
-											</Box>
-										) : (
-											<Box className='welcome-content'>
-												<Box textAlign='center'>
-													<AnimatedIcon
-														className=''
-														width='519'
-														type='image/svg+xml'
-														alt='WelcomeImage'
-														imagePath={AlignmentImage}
-													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
-												</Box>
-											</Box>
-										)}
-									</Fragment>
-								) : (
-									<></>
-								)}
-							</Box>
-						) : tabFilter === 'compact' ? (
-							<Box className='relaxed-tab'>
-								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-									<CompactViewOKRMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-										setGoalDetail={setGoalDetail}
-										goalDetail={goalDetail}
-										setDataUpdated={setDataUpdated}
-										goalDetailObject={goalDetailObject}
-									/>
-								) : alignStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
-										</Box>
-									</Box>
-								) : alignStatus === 'success' ? (
-									<Fragment>
-										{alignmentFilterData.length > 0 ? (
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h2' component='h2'>
-														{t('CommonOOPS')}
-													</Typography>
-													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
-													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-												</Box>
-											</Box>
-										) : (
-											<Box className='welcome-content'>
-												<Box textAlign='center'>
-													<AnimatedIcon
-														className=''
-														width='519'
-														type='image/svg+xml'
-														alt='WelcomeImage'
-														imagePath={AlignmentImage}
-													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
-												</Box>
-											</Box>
-										)}
-									</Fragment>
-								) : (
-									<></>
-								)}
-							</Box>
-						) : tabFilter === 'ultracompact' ? (
-							<Box className='relaxed-tab'>
-								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-									<UltraCompactViewOKRMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-										setGoalDetail={setGoalDetail}
-										goalDetail={goalDetail}
-										setDataUpdated={setDataUpdated}
-										goalDetailObject={goalDetailObject}
 									/>
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
