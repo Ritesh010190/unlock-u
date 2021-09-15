@@ -254,38 +254,18 @@ export const ContributorList: React.FC<any> = (props) => {
 																	</Box>
 																</ListItem>
 																<ListItem className='user-col2'>
-																	{
-																		selectedMetricDetail.selectedMetric.metricId &&
-																			selectedMetricDetail.selectedMetric.metricId !== 5 &&
-																			selectedMetricDetail.selectedMetric.metricId !== 4 && (
-																				<Box>
-																					{openTarget && openId === selectedUser.id ? (
-																						<Box>
-																							{prevValue && (prevValue.startValue !== 0 || prevValue.startValue !== 0) && (
-																								<Box>
-																									<Typography variant='body1'>
-																										{getCurrencyIconSpan()}
-																										{prevValue.startValue} / {getCurrencyIconSpan()}
-																										{prevValue.targetValue}
-																									</Typography>
-																									<OKRButton
-																										className={'edit-btn'}
-																										icon={<EditIcon />}
-																										title={t('editLabel')}
-																										handleClick={(e) => {
-																											handleTarget(e, selectedUser);
-																										}}
-																									/>
-																								</Box>
-																							)}
-																						</Box>
-																					) : (
-																						(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) && (
+																	{selectedMetricDetail.selectedMetric.metricId &&
+																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
+																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
+																			<Box>
+																				{openTarget && openId === selectedUser.id ? (
+																					<Box>
+																						{prevValue && (prevValue.startValue !== 0 || prevValue.startValue !== 0) && (
 																							<Box>
 																								<Typography variant='body1'>
 																									{getCurrencyIconSpan()}
-																									{selectedUser.startValue} / {getCurrencyIconSpan()}
-																									{selectedUser.targetValue}
+																									{prevValue.startValue} / {getCurrencyIconSpan()}
+																									{prevValue.targetValue}
 																								</Typography>
 																								<OKRButton
 																									className={'edit-btn'}
@@ -296,76 +276,88 @@ export const ContributorList: React.FC<any> = (props) => {
 																									}}
 																								/>
 																							</Box>
-																						)
-																					)}
-																					{((openTarget &&
-																						openId === selectedUser.id &&
-																						prevValue &&
-																						(prevValue.startValue === 0 || prevValue.startValue === 0)) ||
-																						(selectedUser.startValue === 0 && selectedUser.startValue === 0)) && (
-																						<OKRButton
-																							className='target-btn'
-																							disabled={false}
-																							icon={<AddIconSvg />}
-																							text={t('target')}
-																							handleClick={(e) => {
-																								handleTarget(e, selectedUser);
-																							}}
-																						/>
-																					)}
-																					<Popover
-																						className='popper-contributor-progress'
-																						open={openTarget && openId === selectedUser.id}
-																						anchorEl={anchorEl}
-																						onClose={handleClosePopup}
-																						anchorOrigin={{
-																							vertical: 'bottom',
-																							horizontal: 'center',
+																						)}
+																					</Box>
+																				) : (
+																					(selectedUser.startValue !== 0 || selectedUser.startValue !== 0) && (
+																						<Box>
+																							<Typography variant='body1'>
+																								{getCurrencyIconSpan()}
+																								{selectedUser.startValue} / {getCurrencyIconSpan()}
+																								{selectedUser.targetValue}
+																							</Typography>
+																							<OKRButton
+																								className={'edit-btn'}
+																								icon={<EditIcon />}
+																								title={t('editLabel')}
+																								handleClick={(e) => {
+																									handleTarget(e, selectedUser);
+																								}}
+																							/>
+																						</Box>
+																					)
+																				)}
+																				{((openTarget &&
+																					openId === selectedUser.id &&
+																					prevValue &&
+																					(prevValue.startValue === 0 || prevValue.startValue === 0)) ||
+																					(selectedUser.startValue === 0 && selectedUser.startValue === 0)) && (
+																					<OKRButton
+																						className='target-btn'
+																						disabled={false}
+																						icon={<AddIconSvg />}
+																						text={t('target')}
+																						handleClick={(e) => {
+																							handleTarget(e, selectedUser);
 																						}}
-																						transformOrigin={{
-																							vertical: 'top',
-																							horizontal: 'center',
-																						}}
-																					>
-																						<Box className='kr-metrics-fileds'>
-																							<Box className='kr-metrics-fileds-wrap'>
-																								<Box display='flex'>
-																									<CurrentInputValue
-																										keyAttribute={keyAttribute}
-																										selectedMetricDetail={selectedMetricDetail}
-																										data={selectedUser}
-																										valueChanged={valueChanged}
-																										getCurrencyIcon={getCurrencyIcon}
-																									/>
-																									<Box className='matrics-field-seprator' component='span'>
-																										{'/'}
-																									</Box>
-																									<TargetInputValue
-																										keyAttribute={keyAttribute}
-																										selectedMetricDetail={selectedMetricDetail}
-																										data={selectedUser}
-																										valueChanged={valueChanged}
-																										getCurrencyIcon={getCurrencyIcon}
-																									/>
+																					/>
+																				)}
+																				<Popover
+																					className='popper-contributor-progress'
+																					open={openTarget && openId === selectedUser.id}
+																					anchorEl={anchorEl}
+																					onClose={handleClosePopup}
+																					anchorOrigin={{
+																						vertical: 'bottom',
+																						horizontal: 'center',
+																					}}
+																					transformOrigin={{
+																						vertical: 'top',
+																						horizontal: 'center',
+																					}}
+																				>
+																					<Box className='kr-metrics-fileds'>
+																						<Box className='kr-metrics-fileds-wrap'>
+																							<Box display='flex'>
+																								<CurrentInputValue
+																									keyAttribute={keyAttribute}
+																									selectedMetricDetail={selectedMetricDetail}
+																									data={selectedUser}
+																									valueChanged={valueChanged}
+																									getCurrencyIcon={getCurrencyIcon}
+																								/>
+																								<Box className='matrics-field-seprator' component='span'>
+																									{'/'}
 																								</Box>
+																								<TargetInputValue
+																									keyAttribute={keyAttribute}
+																									selectedMetricDetail={selectedMetricDetail}
+																									data={selectedUser}
+																									valueChanged={valueChanged}
+																									getCurrencyIcon={getCurrencyIcon}
+																								/>
 																							</Box>
 																						</Box>
-																					</Popover>
-																				</Box>
-																			)
-																	}
-																	{
-																		(selectedMetricDetail.selectedMetric.metricId &&
-																		selectedMetricDetail.selectedMetric.metricId === 5) && (
-																			selectedMetricDetail.selectedMetric.description
-																		)
-																	}
-																	{
-																		(selectedMetricDetail.selectedMetric.metricId &&
-																		selectedMetricDetail.selectedMetric.metricId === 4) && (
-																			selectedMetricDetail.selectedMetric.description
-																		)
-																	}
+																					</Box>
+																				</Popover>
+																			</Box>
+																		)}
+																	{selectedMetricDetail.selectedMetric.metricId &&
+																		selectedMetricDetail.selectedMetric.metricId === 5 &&
+																		selectedMetricDetail.selectedMetric.description}
+																	{selectedMetricDetail.selectedMetric.metricId &&
+																		selectedMetricDetail.selectedMetric.metricId === 4 &&
+																		selectedMetricDetail.selectedMetric.description}
 																</ListItem>
 																<ListItem className='user-col3'>
 																	<Box className='date-settings'>
