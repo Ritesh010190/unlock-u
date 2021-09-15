@@ -27,8 +27,6 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
-import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
@@ -49,7 +47,6 @@ export default class RelaxedMap extends SampleBase {
 		super(props);
 		diagramRendered = false;
 		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
 			overviewProps: { diagramId: 'diagram' }
 		};
@@ -456,54 +453,21 @@ export default class RelaxedMap extends SampleBase {
 			if (node.data.objectiveType === 2) {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
-				if (DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
-					return (
-						<CompactStandaloneCard
-							{...this.props}
-							data={nodeObj}
-							userDetail={this.props.userDetail}
-							handleDeleteOkr={this.props.handleDeleteOkr}
-							setOpenDrawer={this.props.setOpenDrawer}
-							setModalProps={this.props.setModalProps}
-							updateProgress={this.props.updateProgress}
-							showEditLoader={this.props.showEditLoader}
-							isLocked={this.props.isLocked}
-							diagramInstance={diagramInstance}
-						/>
-					);
-				}
-				else if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
-					return (
-						<UltraCompactStandaloneCard
-							{...this.props}
-							data={nodeObj}
-							userDetail={this.props.userDetail}
-							handleDeleteOkr={this.props.handleDeleteOkr}
-							setOpenDrawer={this.props.setOpenDrawer}
-							setModalProps={this.props.setModalProps}
-							updateProgress={this.props.updateProgress}
-							showEditLoader={this.props.showEditLoader}
-							isLocked={this.props.isLocked}
-							diagramInstance={diagramInstance}
-						/>
-					);
-				} else {
-					return (
-						<StandaloneCard
-							{...this.props}
-							data={nodeObj}
-							userDetail={this.props.userDetail}
-							handleDeleteOkr={this.props.handleDeleteOkr}
-							setOpenDrawer={this.props.setOpenDrawer}
-							setModalProps={this.props.setModalProps}
-							updateProgress={this.props.updateProgress}
-							showEditLoader={this.props.showEditLoader}
-							isLocked={this.props.isLocked}
-							diagramInstance={diagramInstance}
-							tabFilter={this.props.tabFilter}
-						/>
-					);
-				}
+				return (
+					<StandaloneCard
+						{...this.props}
+						data={nodeObj}
+						userDetail={this.props.userDetail}
+						handleDeleteOkr={this.props.handleDeleteOkr}
+						setOpenDrawer={this.props.setOpenDrawer}
+						setModalProps={this.props.setModalProps}
+						updateProgress={this.props.updateProgress}
+						showEditLoader={this.props.showEditLoader}
+						isLocked={this.props.isLocked}
+						diagramInstance={diagramInstance}
+						tabFilter={this.props.tabFilter}
+					/>
+				);
 			}
 			if (node.id.indexOf('_sourceIcon_virtual') >= 0 && node.data.isParentVirtualIcon && node.data.isMyOkr) {
 				return (
