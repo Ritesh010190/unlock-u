@@ -160,7 +160,7 @@ export default class CompactViewOKRMap extends SampleBase {
 			let krId = nextProps.alignmentMapAction.value[0].krId;
 			alignmentData.forEach((item) => {
 				if (item.objectiveId === objectiveId) {
-					if (krId) {
+					if (krId && krId !== objectiveId) {
 						item.okrViewKeyResults.forEach((i) => {
 							if (i.krId === krId) {
 								i.isUnreadFeedback = false;
