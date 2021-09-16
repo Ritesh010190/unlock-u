@@ -228,7 +228,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							contributorDetails.map((item: any) => (
 								<Box
 									key={item.employeeId}
-									className={`kr-contributor-list-row ${expandContributor ? 'expanded' : 'collapsed'} ${
+									className={`kr-contributor-list-row ${
 										expandContributor && expandContributor.employeeId === item.employeeId ? 'expanded-contributor' : ''
 									}`}
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}

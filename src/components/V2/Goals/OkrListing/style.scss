@@ -3477,6 +3477,7 @@ span.text-name {
 	}
 	.contributors-list-panel{
 		.kr-contributor-list-row {
+			@include transition;
 			.contributor-expand-collapse-view{
 				.kr-assign-contributor-attr{
 					.okr-attributes-form{
