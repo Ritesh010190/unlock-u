@@ -408,6 +408,7 @@ export default function Feedback(props) {
 				obj.objectiveId = props.feedbackOnData.feedbackItem.okrId || 0;
 				obj.krId = props.feedbackOnData.feedbackItem.krId || 0;
 			}
+			// console.log('obj', obj)
 			const alignmentMapAction = {
 				actionType: 'VIEW_FEEDBACK',
 				status: 'PENDING',

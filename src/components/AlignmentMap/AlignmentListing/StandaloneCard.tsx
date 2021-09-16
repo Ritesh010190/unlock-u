@@ -133,6 +133,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
 			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalKeyId === okrObj.objectiveId);
 			let getKR = currentORK[0].myGoalsDetails;
+			currentORK[0].goalTypeId = currentORK[0].goalTypeId || 2;
 			currentORK[0] = {
 				...currentORK[0],
 				contributors: currentORK[0].contributors.filter(
@@ -147,7 +148,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			// console.log(obj)
+			console.log(obj);
 			setGoalsAttribute(currentORK[0]);
 			setKeyRes(true);
 			setKeyAttribute(currentORK[0]);
