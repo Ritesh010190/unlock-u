@@ -22,7 +22,14 @@ import { useSnackbar } from 'notistack';
 import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
-import { formatDate, getFullName, getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../../config/utils';
+import {
+	formatDate,
+	getFullName,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
