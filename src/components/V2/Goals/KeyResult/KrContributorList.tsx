@@ -185,7 +185,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 		);
 	};
 	const getContributorStatus = (item: any, type: Number) => {
-		const statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
+		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
+		if(item.isSelfCreation === true) {
+			statusName = t('mySelfLabel');
+		}
 		return type === 1 ? statusName : statusName.toLowerCase();
 	};
 
