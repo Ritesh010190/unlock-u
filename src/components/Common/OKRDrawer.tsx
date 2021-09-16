@@ -31,6 +31,10 @@ interface OKRDrawerProps {
 	toggleText?: any;
 	toggleClicked?: (event: any) => void;
 	toggleValue?: any;
+	showBackButton?: boolean;
+	backButton?: any;
+	headerPostFix?: any;
+	hideCloseIcon?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -56,6 +60,10 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		toggleText,
 		toggleClicked,
 		toggleValue,
+		showBackButton,
+		backButton,
+		headerPostFix,
+		hideCloseIcon,
 	} = props;
 
 	return (
@@ -66,12 +74,25 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
-			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
-				<RightArrowIcon />
-			</Button>
+			{!hideCloseIcon && (
+				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
-					<Typography variant='h3'>{headerTitle || ''}</Typography>
+					<Box className='drawer-title'>
+						<Typography variant='h3'>
+							{headerTitle || ''}
+							{headerPostFix && (
+								<span>
+									({headerPostFix.icon}
+									{headerPostFix.value})
+								</span>
+							)}
+						</Typography>
+					</Box>
+
 					{showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
@@ -95,9 +116,10 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						{Boolean(showBackButton) && backButton}
 						{/* Two button will be default */}
 						{!Boolean(hideDefaultButton) ? (
-							<Fragment>
+							<Box>
 								<OKRButton
 									icon={cancelBtnIcon}
 									disabled={isCancelButtonDisabled || false}
@@ -111,7 +133,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 									text={saveButtonText || 'Save'}
 									handleClick={handleSaveClick}
 								/>
-							</Fragment>
+							</Box>
 						) : (
 							<></>
 						)}

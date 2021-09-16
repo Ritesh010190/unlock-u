@@ -1496,7 +1496,7 @@ body {
 	button {
 		position: absolute;
 		right: 0;
-		bottom: 0;
+		// bottom: 0;
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
@@ -2233,6 +2233,10 @@ body {
 	&.teamPopover {
 		width: 400px;
 	}
+	&.virtual-contributors-list{
+		min-height: 280px;
+		max-height: 280px;
+	}
 	.contributors-details-head,
 	.virtual-contributor-actions{
 		@include flex;
@@ -2310,6 +2314,20 @@ body {
 			position: absolute;
 			left: 34px;
 			top: 30px;
+		}
+		&.contributorsList{
+			overflow-y: auto;
+			@include custom-scrollbar;
+			border-radius:0;
+		}
+		&.virtualAlignment{
+			max-height: 205px;
+			overflow-y: auto;
+			@include custom-scrollbar;
+			border-radius:0;
+			&:before {
+				display: none;
+			}
 		}
 		li {
 			@include flex;

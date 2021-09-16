@@ -56,6 +56,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		alignmentFilterData,
 		tabValue,
 		carddashboard,
+		setcarddashboard,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -400,6 +401,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 	};
 	const viewSelectedTeamsOkr = (event: any, selectedTeamDetails: any, teamName: string) => {
+		setcarddashboard({});
 		if (event) {
 			event.preventDefault();
 			event.stopPropagation();
