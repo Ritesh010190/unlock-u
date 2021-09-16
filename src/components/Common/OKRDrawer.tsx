@@ -33,7 +33,8 @@ interface OKRDrawerProps {
 	toggleValue?: any;
 	showBackButton?: boolean;
 	backButton?: any;
-	hideFooter?: boolean;
+	headerPostFix?: any;
+	hideCloseIcon?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -61,7 +62,8 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		toggleValue,
 		showBackButton,
 		backButton,
-		hideFooter,
+		headerPostFix,
+		hideCloseIcon,
 	} = props;
 
 	return (
@@ -72,12 +74,25 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
-			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
-				<RightArrowIcon />
-			</Button>
+			{!hideCloseIcon && (
+				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
-					<Typography variant='h3'>{headerTitle || ''}</Typography>
+					<Box className='drawer-title'>
+						<Typography variant='h3'>
+							{headerTitle || ''}
+							{headerPostFix && (
+								<span>
+									({headerPostFix.icon}
+									{headerPostFix.value})
+								</span>
+							)}
+						</Typography>
+					</Box>
+
 					{showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
@@ -100,33 +115,31 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				<Box className='drawer-content'>
 					{/* Need to render children */}
 					{children}
-					{!hideFooter && (
-						<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-							{Boolean(showBackButton) && backButton}
-							{/* Two button will be default */}
-							{!Boolean(hideDefaultButton) ? (
-								<Box>
-									<OKRButton
-										icon={cancelBtnIcon}
-										disabled={isCancelButtonDisabled || false}
-										className={cancelBtnClass || 'button-blue-text'}
-										text={cancelBtnText || 'Cancel'}
-										handleClick={handleCancelClick}
-									/>
-									<OKRButton
-										disabled={isSaveButtonDisabled || false}
-										className='button-blue-filled'
-										text={saveButtonText || 'Save'}
-										handleClick={handleSaveClick}
-									/>
-								</Box>
-							) : (
-								<></>
-							)}
-							{/* Add more button */}
-							{moreButton}
-						</Box>
-					)}
+					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						{Boolean(showBackButton) && backButton}
+						{/* Two button will be default */}
+						{!Boolean(hideDefaultButton) ? (
+							<Box>
+								<OKRButton
+									icon={cancelBtnIcon}
+									disabled={isCancelButtonDisabled || false}
+									className={cancelBtnClass || 'button-blue-text'}
+									text={cancelBtnText || 'Cancel'}
+									handleClick={handleCancelClick}
+								/>
+								<OKRButton
+									disabled={isSaveButtonDisabled || false}
+									className='button-blue-filled'
+									text={saveButtonText || 'Save'}
+									handleClick={handleSaveClick}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
+						{/* Add more button */}
+						{moreButton}
+					</Box>
 				</Box>
 			</Box>
 		</Drawer>

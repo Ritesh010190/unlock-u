@@ -718,26 +718,31 @@
 			padding-bottom: 0px !important;
 			margin-left: 5px;
 		}
-		.expand-btn {
+		.manage-contri-btn {
 			text-decoration: none !important;
 			padding: 0;
-			font-size: 12px;
-			color: $color9;
-			&.disabled {
-				pointer-events: none;
-				opacity: 0.3;
-			}
+			font-size: $textSize2;
+			color: $color1;
 			svg {
 				max-height: 10px;
-				transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-			}
-			&.expand {
-				svg {
-					transform: rotate(90deg);
+				path{
+					fill: $color1;
 				}
 			}
-			&:hover {
+			&.disabled {
+				pointer-events: none;
+				color: $color9Light3;
+				svg {
+					path{
+						fill: $color9Light3;
+					}
+				}
+			}
+			&:hover{
 				background: none;
+			}
+			.MuiTouchRipple-root{
+				display:none;
 			}
 		}
 	}
