@@ -2234,7 +2234,7 @@ body {
 		width: 400px;
 	}
 	&.virtual-contributors-list{
-		min-height: 220px;
+		min-height: 280px;
 	}
 	.contributors-details-head,
 	.virtual-contributor-actions{
@@ -2314,15 +2314,19 @@ body {
 			left: 34px;
 			top: 30px;
 		}
+		&.contributorsList{
+			overflow-y: auto;
+			@include custom-scrollbar;
+			border-radius:0;
+		}
 		&.virtualAlignment{
-			max-height: 150px;
-			min-height: 150px;
+			max-height: 205px;
 			overflow-y: auto;
 			@include custom-scrollbar;
 			border-radius:0;
 			&:before {
 				display: none;
-			}	
+			}
 		}
 		li {
 			@include flex;
