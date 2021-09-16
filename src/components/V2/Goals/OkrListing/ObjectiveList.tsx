@@ -193,9 +193,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				setIsAddClicked(false);
 			}
 		} else {
-			// if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
-			// okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
-			// }
+			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
+				okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			}
 			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
 				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
@@ -860,7 +860,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-							{/* {!isLocked &&
+							{!isLocked &&
 								(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 									isAddClicked ||
 									(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)) && (
@@ -876,7 +876,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>
 									</Box>
-								)} */}
+								)}
 						</Box>
 					)}
 				</Box>
