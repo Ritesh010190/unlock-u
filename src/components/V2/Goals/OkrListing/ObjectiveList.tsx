@@ -299,7 +299,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * @returns
 	 */
 
-	const hasPendingKr = (objective: any, kr:any) => {
+	const hasPendingKr = (objective: any, kr: any) => {
 		let isPending = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
@@ -307,8 +307,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					objectiveKr.contributors.forEach((contributor: any) => {
 						if (
 							contributor.employeeId === userDetail.employeeId &&
-							contributor.krStatusId === Enums.KR_STATUS_PENDING && 
-							((kr === null) || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
+							contributor.krStatusId === Enums.KR_STATUS_PENDING &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
 						) {
 							isPending = true;
 						}
@@ -318,7 +318,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const checkCanAddKr = (objective: any, kr:any) => {
+	const checkCanAddKr = (objective: any, kr: any) => {
 		if (objective.teamId > 0) {
 			if (
 				objective.importedId === 0 &&
@@ -390,7 +390,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		let isColaborator = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
-				if ( objectiveKr.isCollaborator === true) {
+				if (objectiveKr.isCollaborator === true) {
 					isColaborator = true;
 				}
 			});
@@ -644,7 +644,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 && checkCanAddKr(okr,kr))) && (
+															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -821,7 +821,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr,null) && (
+							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null) && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'
