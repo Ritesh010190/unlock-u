@@ -146,7 +146,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 					</Button>
 				}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				hideFooter={false}
+				hideCloseIcon={true}
 			/>
 		</Fragment>
 	);
