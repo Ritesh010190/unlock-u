@@ -56,8 +56,13 @@ export const ContributorList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
 			setSelectedUsersData(contributorList);
+			isSaveButtonActive();
 		}
 	}, [completeOrgData, contributorList]);
+
+	useEffect(() => {
+		isSaveButtonActive();
+	}, [selectedUsersData]);
 
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -143,7 +148,6 @@ export const ContributorList: React.FC<any> = (props) => {
 			}
 		});
 		setSelectedUsersData(treeData1);
-		isSaveButtonActive();
 	};
 
 	const getCurrencyIconSpan = () => {
@@ -178,16 +182,22 @@ export const ContributorList: React.FC<any> = (props) => {
 	};
 	const isSaveButtonActive = () => {
 		let isError: boolean = false;
-		selectedUsersData.forEach((userData: any) => {
-			if (
-				userData.startValue === 0 ||
-				userData.startValue === '' ||
-				userData.targetValue === 0 ||
-				userData.targetValue === ''
-			) {
-				isError = true;
-			}
-		});
+		if (
+			selectedMetricDetail &&
+			selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			selectedMetricDetail.selectedMetric.metricId !== 4
+		) {
+			selectedUsersData.forEach((userData: any) => {
+				if (
+					userData.startValue === 0 ||
+					userData.startValue === '' ||
+					userData.targetValue === 0 ||
+					userData.targetValue === ''
+				) {
+					isError = true;
+				}
+			});
+		}
 		setHasError(isError);
 	};
 	return (
@@ -416,6 +426,7 @@ export const ContributorList: React.FC<any> = (props) => {
 							</Button>
 						}
 						drawerClassName={'okr-right-panel kr-sub-panel'}
+						hideCloseIcon={true}
 					/>
 				</Box>
 			) : (
