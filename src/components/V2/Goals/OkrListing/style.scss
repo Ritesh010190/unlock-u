@@ -2777,8 +2777,11 @@ span.text-name {
 	}
 }
 .assignee-data {
-	.kr-attribute-avatar-list {
-		padding-left: 0.6em;
+	.add-more-contri{
+		@include flex;
+		.kr-attribute-avatar-list {
+			padding-left: 0.6em;
+		}
 	}
 }
 
@@ -3216,6 +3219,24 @@ span.text-name {
 	.drawer-area{
 		.drawer-head{
 			padding: 0 2.5em;
+			.drawer-title{
+				.MuiTypography-h3{
+					@include flex;
+					align-items: center;
+					color: $color1;
+					span{
+						@include flex;
+						align-items: center;
+						svg{
+							width: 1em;
+							height: 1em;
+							path{
+								fill: $color1;
+							}
+						}
+					}
+				}
+			}
 		}
 		.drawer-content{
 			.okr-drawer-content{
@@ -3345,6 +3366,12 @@ span.text-name {
 						padding: 0.75em 2em;
 					}
 				}
+				.MuiListItem-button{
+					cursor: default;
+					.MuiTouchRipple-root{
+						display:none;
+					}
+				}
 			}
 		}
 	}
@@ -3464,6 +3491,9 @@ span.text-name {
 							background: none;
 						}
 					}
+				}
+				.teams-chips{
+					margin-top:0.25em;
 				}
 			}
 			&:hover{

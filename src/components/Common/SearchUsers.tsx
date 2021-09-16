@@ -345,6 +345,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}
 					id='async-pagination'
+					clearButton
 					multiple={multiple}
 					isLoading={loading}
 					paginate

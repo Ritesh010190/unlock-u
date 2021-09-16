@@ -667,6 +667,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
 			};
+			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
+			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
 		setContributorDetails(updateContributors);
@@ -1467,60 +1469,74 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								>
 									<Box className='assign-contributor-label'>
 										<Box display='flex' alignItems='center'>
-											{!currentUser ? (
-												<OKRButton
-													className={`add-btn2 ${
-														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-													}`}
-													icon={<AddIconSvg />}
-													color='primary'
-													handleClick={onHandleAddUserClick}
-													disabled={false}
-												/>
+											{!currentUser && contributorDetails && contributorDetails.length > 0 ? (
+												<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 											) : (
-												<></>
+												<Fragment>
+													<OKRButton
+														className={`add-btn2 ${
+															addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+														}`}
+														icon={<AddIconSvg />}
+														color='primary'
+														handleClick={onHandleAddUserClick}
+														disabled={false}
+													/>
+													<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+												</Fragment>
 											)}
-											{!currentUser && <FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>}
 										</Box>
-										<Box style={{ textAlign: 'right' }}>
+										<Box>
 											{contributorDetails && contributorDetails.length > 0 ? (
 												<OKRButton
-													className={`${isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'} ${
+													className={`manage-contri-btn ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
 													icon={<EditIcon />}
-													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
+													text={t('manageContributor')}
 													handleClick={onHandleShowAllContributors}
 												/>
 											) : (
 												<OKRButton
-													className={`expand-btn collapse disabled ${
+													className={`manage-contri-btn disabled ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
 													icon={<EditIcon />}
-													text={!isListEnabled ? props.t('manageContributor') : props.t('hideAllContributor')}
+													text={t('manageContributor')}
 												/>
 											)}
 										</Box>
 									</Box>
 
 									{contributorDetails && contributorDetails.length ? (
-										<Box className='kr-attribute-avatar-list'>
-											<UserAvatarGroup
-												contributorDetails={contributorDetails}
-												handleAddUserClick={onHandleAddUserClick}
-												addButtonClassName='add-btn'
-												avatarClassName=''
-												isButtonVisible={false}
-												isButtonDisable={hideDefaultButton || isButtonDisable}
-												isOnHoverVisible={true}
-												contributorDetailsType={true}
-												showEditHeader={true}
-												onEditHeaderclick={() => {
-													setIsListEnabled(true);
-												}}
+										<Box className='add-more-contri'>
+											<Box className='kr-attribute-avatar-list'>
+												<UserAvatarGroup
+													contributorDetails={contributorDetails}
+													handleAddUserClick={onHandleAddUserClick}
+													addButtonClassName='add-btn'
+													avatarClassName=''
+													isButtonVisible={false}
+													isButtonDisable={hideDefaultButton || isButtonDisable}
+													isOnHoverVisible={true}
+													contributorDetailsType={true}
+													showEditHeader={true}
+													onEditHeaderclick={() => {
+														setIsListEnabled(true);
+													}}
+												/>
+											</Box>
+											<OKRButton
+												className={`add-btn2 ${
+													addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+												}`}
+												icon={<AddIconSvg />}
+												color='primary'
+												title={t('AddMoreContributors')}
+												handleClick={onHandleAddUserClick}
+												disabled={false}
 											/>
 										</Box>
 									) : (

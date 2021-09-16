@@ -33,6 +33,7 @@ interface OKRDrawerProps {
 	toggleValue?: any;
 	showBackButton?: boolean;
 	backButton?: any;
+	headerPostFix?: any;
 	hideCloseIcon?: boolean;
 }
 
@@ -61,6 +62,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		toggleValue,
 		showBackButton,
 		backButton,
+		headerPostFix,
 		hideCloseIcon,
 	} = props;
 
@@ -79,7 +81,18 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			)}
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
-					<Typography variant='h3'>{headerTitle || ''}</Typography>
+					<Box className='drawer-title'>
+						<Typography variant='h3'>
+							{headerTitle || ''}
+							{headerPostFix && (
+								<span>
+									({headerPostFix.icon}
+									{headerPostFix.value})
+								</span>
+							)}
+						</Typography>
+					</Box>
+
 					{showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
