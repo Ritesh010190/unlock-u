@@ -183,7 +183,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [listOkrResult]);
 
 	//Reset filter on unmount
-	useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
+	// useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
