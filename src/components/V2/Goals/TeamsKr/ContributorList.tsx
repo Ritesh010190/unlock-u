@@ -10,6 +10,7 @@ import {
 	Button,
 	Chip,
 	Popover,
+	Tooltip,
 } from '@material-ui/core';
 import {
 	getUserName,
@@ -265,9 +266,22 @@ export const ContributorList: React.FC<any> = (props) => {
 																					''
 																				)}
 																			</Typography>
-																			<Box className='teams-chips'>
-																				<Chip label={teamDetails && teamDetails.fullName} />
-																			</Box>
+																			{teamDetails && (
+																				<Box className='teams-chips'>
+																					<Tooltip title={teamDetails.fullName} arrow>
+																						<Chip
+																							className='chip'
+																							style={{
+																								backgroundColor: getRandomBackgroundColor(
+																									teamDetails?.backGroundColorCode
+																								),
+																								color: getRandomColor(teamDetails?.colorCode),
+																							}}
+																							label={teamDetails.fullName}
+																						/>
+																					</Tooltip>
+																				</Box>
+																			)}
 																		</Box>
 																	</Box>
 																</ListItem>

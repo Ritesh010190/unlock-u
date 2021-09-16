@@ -31,7 +31,11 @@ export const ManageContributorList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (teamData && teamData !== '') {
-			setTeamDetails({ fullName: teamData.teamName });
+			setTeamDetails({
+				teamName: teamData.teamName,
+				backGroundColorCode: teamData.backGroundColorCode,
+				colorCode: teamData.colorCode,
+			});
 		}
 	}, [teamData]);
 
