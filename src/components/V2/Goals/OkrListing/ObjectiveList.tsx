@@ -194,7 +194,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			}
 		} else {
 			// if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
-				// okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
+			// okr.goalStatusId = Enums.GOAL_STATUS_PUBLIC;
 			// }
 			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
 				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
