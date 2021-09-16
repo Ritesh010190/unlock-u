@@ -382,7 +382,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			startDate: formatDate(okr.startDate),
 		};
 		const response = await props.updateDueDate(data);
-		console.log(response);
+		// console.log(response);
 		if (response && response.data && response.data.status === 200) {
 			fetchOkr();
 			if (props.tabValue === 0) {

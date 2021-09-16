@@ -102,7 +102,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			startDate: formatDate(okr.startDate),
 		};
 		const response = await props.updateDueDate(data);
-		console.log(response);
+		// console.log(response);
 		if (response && response.data && response.data.status === 200) {
 			okr.fetchOkr();
 			if (props.tabValue === 0) {
@@ -143,7 +143,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			console.log(obj);
+			// console.log(obj);
 			setGoalsAttribute(currentORK[0]);
 			setKeyRes(true);
 			setKeyAttribute(currentORK[0]);
