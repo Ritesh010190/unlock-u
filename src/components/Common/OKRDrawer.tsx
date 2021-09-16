@@ -79,15 +79,18 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			</Button>
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
-					<Typography variant='h3'>
-						{headerTitle || ''}
-						{headerPostFix && (
-							<Box>
-								({headerPostFix.icon}
-								{headerPostFix.value})
-							</Box>
-						)}
-					</Typography>
+					<Box className='drawer-title'>
+						<Typography variant='h3'>
+							{headerTitle || ''}
+							{headerPostFix && (
+								<span>
+									({headerPostFix.icon}
+									{headerPostFix.value})
+								</span>
+							)}
+						</Typography>
+					</Box>
+
 					{showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>

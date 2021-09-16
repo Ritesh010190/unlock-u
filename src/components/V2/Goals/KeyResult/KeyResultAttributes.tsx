@@ -1480,10 +1480,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												</Fragment>
 											)}
 										</Box>
-										<Box style={{ textAlign: 'right' }}>
+										<Box>
 											{contributorDetails && contributorDetails.length > 0 ? (
 												<OKRButton
-													className={`${isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'} ${
+													className={`manage-contri-btn ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
@@ -1493,7 +1493,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												/>
 											) : (
 												<OKRButton
-													className={`expand-btn collapse disabled ${
+													className={`manage-contri-btn disabled ${
 														addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 													}`}
 													disabled={hideDefaultButton}
@@ -1505,7 +1505,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Box>
 
 									{contributorDetails && contributorDetails.length ? (
-										<Box display='flex'>
+										<Box className='add-more-contri'>
 											<Box className='kr-attribute-avatar-list'>
 												<UserAvatarGroup
 													contributorDetails={contributorDetails}
@@ -1528,6 +1528,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												}`}
 												icon={<AddIconSvg />}
 												color='primary'
+												title={t('AddMoreContributors')}
 												handleClick={onHandleAddUserClick}
 												disabled={false}
 											/>

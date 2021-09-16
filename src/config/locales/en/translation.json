@@ -653,7 +653,7 @@
 	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
 	"SearchTeamColleague": "Search Team or Colleague",
-	"SearchTeamOtherColleague": "Search Team Members",
+	"SearchTeamMembers": "Search Team Members",
 	"becomeAContributor": "Become a Contributor",
 	"more": "More",
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
@@ -717,5 +717,6 @@
 	"viewAll": "View All",
 	"ifNoContributors": "If you have not decided yet, it's okay. Your team members will still be able to see it in team's dashboard & align to it.",
 	"AssignTeamsKr": "How would you like to assign it?",
-	"AssignTarget": "Assign Target {{count}}"
+	"AssignTarget": "Assign Target {{count}}",
+	"AddMoreContributors" : "Add more Contributor(s)"
 }

@@ -133,7 +133,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 											showTeamsUsersOnly={true}
 											linkObjectiveData={searchTeamUsers}
 											linkSelectedOwner={userSelected}
-											placeHolderText={t('SearchTeamOtherColleague')}
+											placeHolderText={t('SearchTeamMembers')}
 										/>
 									</Box>
 									<Box className='teams-nested-list'>
