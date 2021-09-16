@@ -20,7 +20,7 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
+import { EditIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
@@ -58,7 +58,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		handleTabChange,
 		okr,
 		handleViewAllVirtualAlignments,
-		virtualAlignmentList,
+		virtualAlignmentListPopUp,
 		t,
 	} = props;
 	const handleClose = () => {
@@ -113,7 +113,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	return (
 		<Popper
-			className={contributorClassName || 'contributor-details-popover'}
+			className={
+				contributorClassName && alignmentMapPopover
+					? contributorClassName
+					: props.viewType && okr?.virtualAlignmentCount
+					? 'contributor-details-popover virtual-contributors-list'
+					: 'contributor-details-popover'
+			}
 			open={open}
 			anchorEl={anchorEl}
 			transition
@@ -157,9 +163,22 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
+					{props.showEditHeader && (
+						<Box className='contributors-details-head'>
+							<Typography>{'Your all Contributor(s)'}</Typography>
+							<OKRButton
+								className='button-blue-text'
+								text={'Edit'}
+								icon={<EditIcon />}
+								handleClick={() => {
+									props.onEditHeaderclick && props.onEditHeaderclick();
+								}}
+							/>
+						</Box>
+					)}
 
 					{popupView === 0 && (
-						<MenuList className='contributor-details-list'>
+						<MenuList className='contributor-details-list contributorsList'>
 							{loginUserAvatar && (
 								<MenuItem>
 									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
@@ -290,15 +309,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</MenuList>
 					)}
 					{popupView === 1 && (
-						<MenuList className='contributor-details-list'>
+						<MenuList className='contributor-details-list virtualAlignment'>
 							<Box className='virtualAlignments'>
-								{virtualAlignmentList?.virtualDetails ? (
-									virtualAlignmentList?.virtualDetails.map(
+								{virtualAlignmentListPopUp && virtualAlignmentListPopUp.length ? (
+									virtualAlignmentListPopUp.map(
 										(item: any) =>
 											item && (
 												<MenuItem>
 													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-														<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
+														<ListItemAvatar>
 															{item.imagePath || item.image ? (
 																<Avatar
 																	className='avatar-default'
@@ -330,8 +349,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		? item.userType === null
 																			? ''
 																			: item.userType
-																		: item.employeeId === loggedInUserDetail.employeeId
-																		? 'Owner'
 																		: ''
 																}`}
 															/>
@@ -343,14 +360,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																<Typography variant='body2'>{item?.designation}</Typography>
 															)}
 															<Box className='teams-chips'>
-																<Chip
-																	className='chip'
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																		color: getRandomColor(item?.colorCode),
-																	}}
-																	label={item.teamName}
-																/>
+																<Tooltip title={item.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																		label={item.teamName}
+																	/>
+																</Tooltip>
 															</Box>
 														</Box>
 													</Box>
@@ -365,7 +384,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</MenuList>
 					)}
 
-					{popupView === 1 && props.viewType && contributorDetails && contributorDetails.length > 0 && (
+					{popupView === 1 && props.viewType && virtualAlignmentListPopUp && virtualAlignmentListPopUp.length > 0 && (
 						<Box className='virtual-contributor-actions'>
 							<OKRButton
 								handleClick={(e) => {
