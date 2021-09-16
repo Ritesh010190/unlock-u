@@ -743,6 +743,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						: [];
 				setContributorDetails(updatedContributorDetails);
 				updateKeyAttrDetail('contributors', updatedContributorDetails);
+				if (updatedContributorDetails.length === 0) {
+					setIsListEnabled(false);
+				}
 			}
 		} else {
 			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
@@ -756,6 +759,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							: [];
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
+					if (updatedContributorDetails.length === 0) {
+						setIsListEnabled(false);
+					}
 				}
 				if (showMessage) {
 					enqueueSnackbar(response?.data?.messageList?.Result, {
@@ -1534,9 +1540,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											/>
 										</Box>
 									) : (
-										<Box className='kr-no-contributors-text'>
-											<Typography>{t('ifNoContributors')}</Typography>
-										</Box>
+										getTeamData() != '' && (
+											<Box className='kr-no-contributors-text'>
+												<Typography>{t('ifNoContributors')}</Typography>
+											</Box>
+										)
 									)}
 
 									<TeamsKr
@@ -1602,6 +1610,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											onSaveContributorDetailClick={onSaveContributorDetailClick}
 											getCurrencyIcon={getCurrencyIcon}
 											hideBackButton={true}
+											handleCancel={onHandleCancelClick}
 										/>
 									) : (
 										<></>
