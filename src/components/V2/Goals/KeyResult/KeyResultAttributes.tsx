@@ -22,7 +22,7 @@ import { useSnackbar } from 'notistack';
 import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
-import { formatDate, getFullName, getUserDetails, getUserName } from '../../../../config/utils';
+import { formatDate, getFullName, getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
@@ -1074,13 +1074,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
 						<Box className='teams-listing'>
 							<ListItemAvatar>
-								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo}>
-									{getUserName({
-										firstName: '',
-										lastName: '',
-										fullName: teamData.teamName,
-									})}
-								</Avatar>
+								{teamData.teamLogo ? (
+									<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
+								) : (
+									<Avatar
+										className='avatar-default'
+										style={{
+											backgroundColor: getRandomBackgroundColor(teamData.backGroundColorCode),
+											color: getRandomColor(teamData.colorCode),
+										}}
+									>
+										{getUserName({
+											firstName: '',
+											lastName: '',
+											fullName: teamData.teamName,
+										})}
+									</Avatar>
+								)}
 							</ListItemAvatar>
 							<Box className='contributor-info'>
 								<ListItemText className='contributor-name myself-owner' primary={`${teamData.teamName}`} />

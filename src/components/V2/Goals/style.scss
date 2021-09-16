@@ -941,7 +941,7 @@
 				background: $color10;
 				box-shadow: 0px 10px 30px $color3Light3;
 				.MuiList-root {
-					border-bottom: 1.4px transparent;
+					border-bottom: 2px solid transparent;
 				}
 			}
 			.contributor-user-avatar {
@@ -960,9 +960,8 @@
 			.MuiList-root {
 				@include flex;
 				border-bottom: 2px solid $color10;
-				padding-top: 0.875em;
-				padding-bottom: 0.875em;
-
+				padding-top: 16px;
+				padding-bottom: 16px;
 				.MuiListItem-gutters {
 					align-items: flex-start;
 					padding-top: 0;
@@ -1013,6 +1012,10 @@
 				background: $backgroundColor1;
 				box-shadow: 0px 10px 30px $color3Light3;
 				@include border-radius(0 0 6px 6px);
+				overflow: hidden;
+				.MuiList-root{
+					border-bottom: 2px solid transparent;
+				}
 			}
 		}
 	}
