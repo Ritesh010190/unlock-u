@@ -104,7 +104,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	};
 
 	const userSelected = (user: any) => {
-		childSelected(user, {target:{checked:true}})
+		childSelected(user, { target: { checked: true } });
 		setTimeout(function () {
 			let element = document.getElementById('custom-scroll-id-' + user.id);
 			if (element) {

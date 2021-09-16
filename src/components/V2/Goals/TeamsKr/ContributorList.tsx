@@ -207,7 +207,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={t('AssignTarget')}
-						headerPostFix={targetValue === 0 ? '' :  { value: targetValue, icon: getCurrencyIconSpan()} }
+						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
 							<Box className='okr-drawer-content'>
 								<Box className='assign-target-panel'>
@@ -278,36 +278,39 @@ export const ContributorList: React.FC<any> = (props) => {
 																			<Box>
 																				{openTarget && openId === selectedUser.id ? (
 																					<Box>
-																						{prevValue && (
-																							(prevValue.startValue !== '' && prevValue.startValue !== 0) || 
-																							(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) && (
-																							<Box display='flex' className='dispFlex'>
-																								<Typography variant='body1'>
-																									{getCurrencyIconSpan()}
-																									{abbreviateNumber(prevValue.startValue)} / {getCurrencyIconSpan()}
-																									{abbreviateNumber(prevValue.targetValue)}
-																								</Typography>
-																								<OKRButton
-																									className={'edit-btn'}
-																									icon={<EditIcon />}
-																									title={t('editLabel')}
-																									handleClick={(e) => {
-																										handleTarget(e, selectedUser);
-																									}}
-																								/>
-																							</Box>
-																						)}
+																						{prevValue &&
+																							((prevValue.startValue !== '' && prevValue.startValue !== 0) ||
+																								(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) && (
+																								<Box display='flex' className='dispFlex'>
+																									<Typography variant='body1'>
+																										{getCurrencyIconSpan()}
+																										{abbreviateNumber(prevValue.startValue)} / {getCurrencyIconSpan()}
+																										{abbreviateNumber(prevValue.targetValue)}
+																									</Typography>
+																									<OKRButton
+																										className={'edit-btn'}
+																										icon={<EditIcon />}
+																										title={t('editLabel')}
+																										handleClick={(e) => {
+																											handleTarget(e, selectedUser);
+																										}}
+																									/>
+																								</Box>
+																							)}
 																					</Box>
 																				) : (
-																					(
-																						(selectedUser.startValue !== 0 && selectedUser.startValue !== '') || 
-																						(selectedUser.targetValue !== 0 && selectedUser.targetValue !== '')
-																					) && (
+																					((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
+																						(selectedUser.targetValue !== 0 && selectedUser.targetValue !== '')) && (
 																						<Box display='flex' className='dispFlex'>
 																							<Typography variant='body1'>
 																								{getCurrencyIconSpan()}
-																								{selectedUser.startValue === '' ? 0 : abbreviateNumber(selectedUser.startValue)} / {getCurrencyIconSpan()}
-																								{selectedUser.targetValue === '' ? 0 : abbreviateNumber(selectedUser.targetValue)}
+																								{selectedUser.startValue === ''
+																									? 0
+																									: abbreviateNumber(selectedUser.startValue)}{' '}
+																								/ {getCurrencyIconSpan()}
+																								{selectedUser.targetValue === ''
+																									? 0
+																									: abbreviateNumber(selectedUser.targetValue)}
 																							</Typography>
 																							<OKRButton
 																								className={'edit-btn'}
@@ -323,8 +326,12 @@ export const ContributorList: React.FC<any> = (props) => {
 																				{((openTarget &&
 																					openId === selectedUser.id &&
 																					prevValue &&
-																					(prevValue.startValue === 0 || prevValue.startValue === '' || prevValue.targetValue === 0 || prevValue.targetValue === '')) ||
-																					((selectedUser.startValue === 0 || selectedUser.startValue === '' ) && (selectedUser.targetValue === 0 || selectedUser.targetValue === ''))) && (
+																					(prevValue.startValue === 0 ||
+																						prevValue.startValue === '' ||
+																						prevValue.targetValue === 0 ||
+																						prevValue.targetValue === '')) ||
+																					((selectedUser.startValue === 0 || selectedUser.startValue === '') &&
+																						(selectedUser.targetValue === 0 || selectedUser.targetValue === ''))) && (
 																					<OKRButton
 																						className='target-btn'
 																						disabled={false}
