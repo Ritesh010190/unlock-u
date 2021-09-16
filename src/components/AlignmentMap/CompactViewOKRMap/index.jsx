@@ -745,6 +745,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		return connector;
 	}

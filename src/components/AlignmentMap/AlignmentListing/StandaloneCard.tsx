@@ -5,7 +5,13 @@ import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/Com
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { formatDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../config/utils';
+import {
+	formatDate,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
@@ -101,8 +107,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			endDate: formatDate(dueDate),
 			startDate: formatDate(okr.startDate),
 		};
-		const response = await props.updateDueDate(data);
-		// console.log(response);
+		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
 			okr.fetchOkr();
 			if (props.tabValue === 0) {
@@ -325,8 +330,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
-			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
-			setKeyRes(false);
+			if (modalPropsKR.type === 'updateDateForOKR') {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateAlignmentDueDate(modalPropsKR.data.date, modalPropsKR.data.okr);
+			} else {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+				setKeyRes(false);
+			}
 		} else {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
@@ -567,25 +577,34 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='quaterCycle'>
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
-														{/* {getMonthDate(okr?.dueDate)}  */}
-														<DatePicker
-															currentCycleEndDate={currentCycleEndDate}
-															durationCycleDetail={null}
-															value={okr.dueDate ? okr.dueDate : okr.dueDate}
-															handleDateChange={(date: any) => {
-																updateAlignmentDueDate(date, okr);
-															}}
-															name={''}
-															showLabel={false}
-															minDate={okr?.startDate}
-															maxDate={new Date(currentCycleEndDate)}
-															error={''}
-															helperText={''}
-															format='MMM d'
-															handleKeyboardButtonClick={() => {}}
-															disableToolbar={false}
-															handleEndOfMonthDateSelection={null}
-														/>
+														{isLocked ? (
+															getMonthDate(okr?.dueDate)
+														) : (
+															<DatePicker
+																currentCycleEndDate={currentCycleEndDate}
+																durationCycleDetail={null}
+																value={okr.dueDate}
+																handleDateChange={(date: any) => {
+																	setmodalPropsKR({
+																		open: true,
+																		type: 'updateDateForOKR',
+																		message: t('updateObjectiveAttribute'),
+																		module: 'user',
+																		data: { date: date, okr: okr },
+																	});
+																}}
+																name={''}
+																showLabel={false}
+																minDate={okr?.startDate}
+																maxDate={new Date(currentCycleEndDate)}
+																error={''}
+																helperText={''}
+																format='MMM d'
+																handleKeyboardButtonClick={() => {}}
+																disableToolbar={false}
+																handleEndOfMonthDateSelection={null}
+															/>
+														)}
 													</Box>
 													<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
 												</Box>

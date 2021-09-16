@@ -124,14 +124,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [totalCount, setTotalCount] = useState<number>(0);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
 
-	const [modalProps, setModalProps] = useState({
+	const staticModalProps = {
 		open: false,
 		type: '',
 		message: '',
 		module: '',
 		event: null,
-		data: { metricId: '' },
-	});
+		data: { metricId: '', type: '', date: '' },
+	};
+	const [modalProps, setModalProps] = useState(staticModalProps);
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 
 	useEffect(() => {
@@ -266,9 +267,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				updateMetricDetails(target, modalProps.data, 2);
 			} else if (modalProps.type === 'DeleteKRContributor') {
 				deleteContributorFromKR(modalProps.data);
+			} else if (modalProps.type === 'updateDateForKR') {
+				setKRAttrDateError({ error: '', helperText: '', type: '' });
+				if (modalProps.data.type === 'startDate') {
+					updateKeyAttrDetail('startDate', formatDate(new Date(modalProps.data.date)));
+				} else if (modalProps.data.type === 'dueDate') {
+					updateKeyAttrDetail('dueDate', formatDate(new Date(modalProps.data.date)));
+				}
 			}
 		}
-		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
+		setModalProps(staticModalProps);
 	};
 
 	const handleMetricValidation = (contributorDetails: any, selectedContributorDetails: any) => {
@@ -340,7 +348,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					data,
 				});
 			} else {
-				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
+				setModalProps(staticModalProps);
 				updateMetricDetails(event, data, 1);
 			}
 		} catch (e) {
@@ -1164,18 +1172,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
 									handleDateChange={(date: any) => {
-										if (goalDetail.actionType === 'editKR' && contributorDetails && contributorDetails.length > 0) {
+										if (goalDetail.actionType === 'editKR') {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',
-												message: t('contributorAssignedToKrStartDate'),
+												message: t('updateKRAttribute'),
 												module: 'user',
 												event: null,
-												data: { metricId: '' },
+												data: { metricId: '', date: date, type: 'startDate' },
 											});
-										} else {
-											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
-											setKRAttrDateError({ error: '', helperText: '', type: '' });
 										}
 									}}
 									name={''}
@@ -1206,18 +1211,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
-										if (goalDetail.actionType === 'editKR' && contributorDetails && contributorDetails.length > 0) {
+										if (goalDetail.actionType === 'editKR') {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',
-												message: t('contributorAssignedToKrDueDate'),
+												message: t('updateKRAttribute'),
 												module: 'user',
 												event: null,
-												data: { metricId: '' },
+												data: { metricId: '', date: date, type: 'dueDate' },
 											});
-										} else {
-											setKRAttrDateError({ error: '', helperText: '', type: '' });
-											updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
 										}
 									}}
 									name={''}
@@ -1538,7 +1540,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
-					isCancel={modalProps.type === 'updateDateForKR' ? true : false}
+					isCancel={false}
 				/>
 			)}
 		</Fragment>
