@@ -1,9 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar, Chip } from '@material-ui/core';
+import {
+	Box,
+	List,
+	ListItem,
+	TextField,
+	Typography,
+	InputAdornment,
+	FormLabel,
+	Avatar,
+	Chip,
+	Tooltip,
+} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { abbreviateNumber, getKRStatus, getMonthDate, getUserDetails } from '../../../../config/utils';
+import {
+	abbreviateNumber,
+	getKRStatus,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
@@ -210,7 +228,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 							contributorDetails.map((item: any) => (
 								<Box
 									key={item.employeeId}
-									className={`kr-contributor-list-row ${expandContributor ? 'expanded' : 'collapsed'}`}
+									className={`kr-contributor-list-row ${expandContributor ? 'expanded' : 'collapsed'} ${
+										expandContributor && expandContributor.employeeId === item.employeeId ? 'expanded-contributor' : ''
+									}`}
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}
 								>
 									<Box className='contributor-expand-collapse-view'>
@@ -229,9 +249,18 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
-														{teamDetails && (
+														{teamDetails && teamDetails.fullName && (
 															<Box className='teams-chips'>
-																<Chip label={teamDetails && teamDetails.fullName} />
+																<Tooltip title={teamDetails.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
+																			color: getRandomColor(teamDetails?.colorCode),
+																		}}
+																		label={teamDetails.teamName}
+																	/>
+																</Tooltip>
 															</Box>
 														)}
 													</Box>

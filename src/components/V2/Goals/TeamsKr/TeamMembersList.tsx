@@ -104,7 +104,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	};
 
 	const userSelected = (user: any) => {
-		//childSelected(user, {target:{checked:true}})
+		childSelected(user, { target: { checked: true } });
 		setTimeout(function () {
 			let element = document.getElementById('custom-scroll-id-' + user.id);
 			if (element) {
@@ -133,7 +133,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 											showTeamsUsersOnly={true}
 											linkObjectiveData={searchTeamUsers}
 											linkSelectedOwner={userSelected}
-											placeHolderText={t('SearchTeamOtherColleague')}
+											placeHolderText={t('SearchTeamMembers')}
 										/>
 									</Box>
 									<Box className='teams-nested-list'>
@@ -227,6 +227,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
+				hideCloseIcon={true}
 			/>
 		</Fragment>
 	);
