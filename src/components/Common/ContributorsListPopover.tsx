@@ -163,7 +163,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 
 					{popupView === 0 && (
-						<MenuList className='contributor-details-list'>
+						<MenuList className='contributor-details-list contributorsList'>
 							{loginUserAvatar && (
 								<MenuItem>
 									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
