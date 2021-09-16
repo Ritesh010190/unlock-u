@@ -667,6 +667,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
 			};
+			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
+			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
 		setContributorDetails(updateContributors);
