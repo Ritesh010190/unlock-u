@@ -182,7 +182,11 @@ export const ContributorList: React.FC<any> = (props) => {
 	};
 	const isSaveButtonActive = () => {
 		let isError: boolean = false;
-		if(selectedMetricDetail && selectedMetricDetail.selectedMetric.metricId !== 5 && selectedMetricDetail.selectedMetric.metricId !== 4) {
+		if (
+			selectedMetricDetail &&
+			selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			selectedMetricDetail.selectedMetric.metricId !== 4
+		) {
 			selectedUsersData.forEach((userData: any) => {
 				if (
 					userData.startValue === 0 ||
