@@ -1,9 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel, Avatar, Chip, Tooltip } from '@material-ui/core';
+import {
+	Box,
+	List,
+	ListItem,
+	TextField,
+	Typography,
+	InputAdornment,
+	FormLabel,
+	Avatar,
+	Chip,
+	Tooltip,
+} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { abbreviateNumber, getKRStatus, getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
+import {
+	abbreviateNumber,
+	getKRStatus,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
