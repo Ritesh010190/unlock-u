@@ -299,7 +299,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * @returns
 	 */
 
-	const hasPendingKr = (objective: any) => {
+	const hasPendingKr = (objective: any, kr: any) => {
 		let isPending = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
@@ -307,7 +307,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					objectiveKr.contributors.forEach((contributor: any) => {
 						if (
 							contributor.employeeId === userDetail.employeeId &&
-							contributor.krStatusId === Enums.KR_STATUS_PENDING
+							contributor.krStatusId === Enums.KR_STATUS_PENDING &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
 						) {
 							isPending = true;
 						}
@@ -317,21 +318,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const checkCanAddKr = (objective: any) => {
+	const checkCanAddKr = (objective: any, kr: any) => {
 		if (objective.teamId > 0) {
 			if (
 				objective.importedId === 0 &&
 				(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 			) {
-				return hasPendingKr(objective);
+				return hasPendingKr(objective, kr);
 			}
 		} else if (
 			objective.goalTypeId === 2 &&
 			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 		) {
-			return hasPendingKr(objective);
+			return hasPendingKr(objective, kr);
 		} else if (objective.goalTypeId === 2) {
-			return hasPendingKr(objective);
+			return hasPendingKr(objective, kr);
 		}
 		return false;
 	};
@@ -383,6 +384,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		});
 		setSortOrder(sortClass);
 		setSortingColumn(column);
+	};
+
+	const isCollaboratorOkr = (objective: any) => {
+		let isColaborator = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.isCollaborator === true) {
+					isColaborator = true;
+				}
+			});
+		}
+		return isColaborator;
 	};
 
 	return (
@@ -631,7 +644,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 && checkCanAddKr(okr))) && (
+															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -808,7 +821,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && checkCanAddKr(okr) && (
+							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null) && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'
