@@ -218,7 +218,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													)
 												}
 											/>
-											{props.viewType === 'okrList' ?
+											{props.viewType === 'okrList' ? (
 												loginUserAvatar?.ownerDesignation && loginUserAvatar?.ownerDesignation.length > 25 ? (
 													<Tooltip title={loginUserAvatar.ownerDesignation} arrow>
 														<Typography variant='body2'>
@@ -228,17 +228,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												) : (
 													<Typography variant='body2'>{loginUserAvatar?.ownerDesignation}</Typography>
 												)
-												:
-												loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
-													<Tooltip title={loginUserAvatar.designation} arrow>
-														<Typography variant='body2'>
-															{loginUserAvatar.designation.substring(0, 25) + '...'}
-														</Typography>
-													</Tooltip>
-												) : (
-													<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
-												)
-											}
+											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
+												<Tooltip title={loginUserAvatar.designation} arrow>
+													<Typography variant='body2'>
+														{loginUserAvatar.designation.substring(0, 25) + '...'}
+													</Typography>
+												</Tooltip>
+											) : (
+												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
+											)}
 
 											{/* {loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 												<Tooltip title={loginUserAvatar.designation} arrow>

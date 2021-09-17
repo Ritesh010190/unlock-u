@@ -1441,7 +1441,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		} else if (saveType === 3) {
 			saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-		}else if (saveType === 1) {
+		} else if (saveType === 1) {
 			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				const newList = [...myArchiveGoalList];
 				const goalListIndex = myArchiveGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
