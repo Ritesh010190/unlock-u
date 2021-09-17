@@ -39,6 +39,8 @@ interface UserAvatarGroupProps {
 	getVirtuals?: any;
 	showEditHeader?: boolean;
 	onEditHeaderclick?: (event: any) => void;
+	hideScore?:boolean;
+	hideLinks?:boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -62,6 +64,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		virtualAlignmentListPopUp,
 		getVirtuals,
 		onEditHeaderclick,
+		hideLinks,
+		hideScore,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -176,6 +180,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						handleTabChange={handleTabChange}
 						virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 						onEditHeaderclick={onEditHeaderclicked}
+						hideScore={hideScore}
+						hideLinks={hideLinks}
 					/>
 				)}
 			</Box>
