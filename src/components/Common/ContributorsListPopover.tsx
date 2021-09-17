@@ -62,6 +62,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		t,
 		hideLinks,
 		hideScore,
+		doNotAllowUserSelection,
+		teamDetails,
+		showTeamDetails,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -103,7 +106,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selected: any) => {
-		if (Boolean(selected) && loggedInUserDetail.employeeId !== selected.employeeId) {
+		if (
+			Boolean(selected) &&
+			loggedInUserDetail.employeeId !== selected.employeeId &&
+			doNotAllowUserSelection !== true
+		) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected));
 			props.resetOkr();
 			props.history.push(USER_VIEW);
@@ -320,6 +327,20 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															</Tooltip>
 														) : (
 															<Typography variant='body2'>{item?.designation}</Typography>
+														)}
+														{showTeamDetails && (
+															<Box className='teams-chips'>
+																<Tooltip title={teamDetails.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
+																			color: getRandomColor(teamDetails?.colorCode),
+																		}}
+																		label={teamDetails.teamName}
+																	/>
+																</Tooltip>
+															</Box>
 														)}
 													</Box>
 												</Box>
