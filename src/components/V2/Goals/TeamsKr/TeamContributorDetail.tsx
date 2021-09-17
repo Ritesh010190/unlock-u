@@ -172,7 +172,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			<Box className='kr-assign-contributor-attr'>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					<Box className='kr-field-row kr-assign-type'>
-						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+						{/* <FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel> */}
 						{krAssignmentTypes && krAssignmentTypes.length ? (
 							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 								{krAssignmentTypes.map((item: any) => (
