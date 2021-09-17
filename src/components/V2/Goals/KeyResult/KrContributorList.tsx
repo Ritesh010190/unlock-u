@@ -240,7 +240,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									<Box className='contributor-expand-collapse-view'>
 										<List component='ul'>
 											<ListItem className='user-col1'>
-												<Box display='flex'>
+												<Box className='contributor-user-details'>
 													<UserAvatarGroup
 														contributorDetails={[{ ...item }]}
 														avatarClassName=''
@@ -283,6 +283,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Typography>
 												<Box className='btn-wrap'>
 													<OKRButton
+														className='edit-btn'
 														disabled={false}
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
