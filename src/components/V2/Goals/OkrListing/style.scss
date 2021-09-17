@@ -3347,6 +3347,7 @@ span.text-name {
 				}
 				.assigned-team-info{
 					@include flex;
+					align-items: center;
 					.MuiListItemAvatar-root{
 						min-width: 40px;
 						.MuiAvatar-root{
@@ -3457,6 +3458,13 @@ span.text-name {
 							}
 							button{
 								padding:0;
+							}
+						}
+						.contributors{
+							margin-top: 0.25em;
+							align-items: flex-start;
+							.contributor-list{
+								align-items: flex-start;
 							}
 						}
 					}
