@@ -2408,6 +2408,9 @@ body {
 			}
 		}
 	}
+	ul.contributor-details-list.hide-linking:before {
+		background: unset;
+	}
 }
 .users-wrapper {
 	.user-head-action {
