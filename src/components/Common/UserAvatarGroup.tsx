@@ -39,8 +39,8 @@ interface UserAvatarGroupProps {
 	getVirtuals?: any;
 	showEditHeader?: boolean;
 	onEditHeaderclick?: (event: any) => void;
-	hideScore?:boolean;
-	hideLinks?:boolean;
+	hideScore?: boolean;
+	hideLinks?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {

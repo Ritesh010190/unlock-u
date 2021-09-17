@@ -330,78 +330,77 @@ export const KrContributorList: React.FC<any> = (props) => {
 												{(expandContributor.krAssignerMessage || expandContributor.krAssigneeMessage) && (
 													<Box className='message-trail'>
 														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-														{
-															expandContributor.krAssignerMessage && (
-																<Box className='message-trail-first-label'>
-																	<Box className='first-label-row'>
-																		<Box className='user-message-info'>
-																		{
-																			loggedInUserDetail && loggedInUserDetail.imagePath ? (
-																				<Avatar alt={`${loggedInUserDetail.fullname}`} src={loggedInUserDetail.imagePath} />
-																			) : (
-																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(loggedInUserDetail.backGroundColorCode),
-																						color: getRandomColor(loggedInUserDetail.colorCode),
-																					}}
-																				>
-																					{getUserName({
-																						firstName: loggedInUserDetail.firstName,
-																						lastName: loggedInUserDetail.lastName,
-																						fullName: loggedInUserDetail.fullName,
-																					})}
-																				</Avatar>
-																			)
-																		}
-																			<Box className='user-info'>
-																				<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
-																				<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-																				<Typography variant='body2'></Typography>
-																			</Box>
-																		</Box>
-																		<Box className='user-message-description'>
-																			<Typography>{expandContributor.krAssignerMessage}</Typography>
+														{expandContributor.krAssignerMessage && (
+															<Box className='message-trail-first-label'>
+																<Box className='first-label-row'>
+																	<Box className='user-message-info'>
+																		{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+																			<Avatar
+																				alt={`${loggedInUserDetail.fullname}`}
+																				src={loggedInUserDetail.imagePath}
+																			/>
+																		) : (
+																			<Avatar
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(
+																						loggedInUserDetail.backGroundColorCode
+																					),
+																					color: getRandomColor(loggedInUserDetail.colorCode),
+																				}}
+																			>
+																				{getUserName({
+																					firstName: loggedInUserDetail.firstName,
+																					lastName: loggedInUserDetail.lastName,
+																					fullName: loggedInUserDetail.fullName,
+																				})}
+																			</Avatar>
+																		)}
+																		<Box className='user-info'>
+																			<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
+																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+																			<Typography variant='body2'></Typography>
 																		</Box>
 																	</Box>
-																</Box>
-															)
-														}
-														{
-															expandContributor.krAssigneeMessage && (
-																<Box className='message-trail-first-label'>
-																	<Box className='first-label-row'>
-																		<Box className='user-message-info'>
-																		{
-																			expandContributor && expandContributor.imagePath ? (
-																				<Avatar alt={`${expandContributor.fullname}`} src={expandContributor.imagePath} />
-																			) : (
-																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(expandContributor.backGroundColorCode),
-																						color: getRandomColor(expandContributor.colorCode),
-																					}}
-																				>
-																					{getUserName({
-																						firstName: expandContributor.firstName,
-																						lastName: expandContributor.lastName,
-																						fullName: expandContributor.fullName,
-																					})}
-																				</Avatar>
-																			)
-																		}
-																			<Box className='user-info'>
-																				<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																				<Typography variant='body2'>{expandContributor.designation}</Typography>
-																				<Typography variant='body2'></Typography>
-																			</Box>
-																		</Box>
-																		<Box className='user-message-description'>
-																			<Typography>{expandContributor.krAssigneeMessage}</Typography>
-																		</Box>
+																	<Box className='user-message-description'>
+																		<Typography>{expandContributor.krAssignerMessage}</Typography>
 																	</Box>
 																</Box>
-															)
-														}
+															</Box>
+														)}
+														{expandContributor.krAssigneeMessage && (
+															<Box className='message-trail-first-label'>
+																<Box className='first-label-row'>
+																	<Box className='user-message-info'>
+																		{expandContributor && expandContributor.imagePath ? (
+																			<Avatar alt={`${expandContributor.fullname}`} src={expandContributor.imagePath} />
+																		) : (
+																			<Avatar
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(
+																						expandContributor.backGroundColorCode
+																					),
+																					color: getRandomColor(expandContributor.colorCode),
+																				}}
+																			>
+																				{getUserName({
+																					firstName: expandContributor.firstName,
+																					lastName: expandContributor.lastName,
+																					fullName: expandContributor.fullName,
+																				})}
+																			</Avatar>
+																		)}
+																		<Box className='user-info'>
+																			<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
+																			<Typography variant='body2'>{expandContributor.designation}</Typography>
+																			<Typography variant='body2'></Typography>
+																		</Box>
+																	</Box>
+																	<Box className='user-message-description'>
+																		<Typography>{expandContributor.krAssigneeMessage}</Typography>
+																	</Box>
+																</Box>
+															</Box>
+														)}
 													</Box>
 												)}
 											</Box>

@@ -180,7 +180,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 
 					{popupView === 0 && (
-						<MenuList className= {`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''}`}>
+						<MenuList
+							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''}`}
+						>
 							{loginUserAvatar && (
 								<MenuItem>
 									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
@@ -321,7 +323,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
-												{(props.viewType !== 'okrList' && hideScore !== true) && getScoreDetails(item)}
+												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
 											</MenuItem>
 										)
 								)
