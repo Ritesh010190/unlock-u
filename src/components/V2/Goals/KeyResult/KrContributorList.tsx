@@ -240,7 +240,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									<Box className='contributor-expand-collapse-view'>
 										<List component='ul'>
 											<ListItem className='user-col1'>
-												<Box display='flex'>
+												<Box className='contributor-user-details'>
 													<UserAvatarGroup
 														contributorDetails={[{ ...item }]}
 														avatarClassName=''
@@ -253,7 +253,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
-														{teamDetails && teamDetails.fullName && (
+														{teamDetails && teamDetails.teamName && (
 															<Box className='teams-chips'>
 																<Tooltip title={teamDetails.teamName} arrow>
 																	<Chip
@@ -274,7 +274,15 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
 											</ListItem>
 											<ListItem className='user-col3'>
-												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+												<Typography variant='body1'>
+													{getMonthDate(item?.dueDate || objectiveEndDate)}
+													<Typography variant='body2'>
+														{`${t('cycle')}: `}
+														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
+															? props.goalDetail.okr.dueCycle
+															: props.objectiveDetail.dueCycle}
+													</Typography>
+												</Typography>
 											</ListItem>
 
 											<ListItem className='user-col4'>
@@ -283,6 +291,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Typography>
 												<Box className='btn-wrap'>
 													<OKRButton
+														className='edit-btn'
 														disabled={false}
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
