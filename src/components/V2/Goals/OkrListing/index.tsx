@@ -1433,13 +1433,14 @@ export const OkrListing: React.FC<any> = (props) => {
 				  }
 				: data;
 		updatedOkr.objectiveCycleId = currentCycleId;
-		if (saveType === 2 || saveType === 3) {
+		if (saveType === 2) {
+			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
+				saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
+			} else {
+				showApiMsgs(t('atLeast1KrMsg'), 'error');
+			}
+		} else if (saveType === 3) {
 			saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-			// if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
-			// 	saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-			// } else {
-			// 	showApiMsgs(t('atLeast1KrMsg'), 'error');
-			// }
 		} else if (saveType === 1) {
 			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				const newList = [...myArchiveGoalList];

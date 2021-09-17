@@ -874,9 +874,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								)}
 							</Box>
 							{!isLocked &&
-								(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-									isAddClicked ||
-									(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)) && (
+								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length) ||
+									(okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											isAddClicked ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)))) && (
 									<Box onClick={handleUserClickOnCard}>
 										<OKRButton
 											className='button-blue-text'
