@@ -60,6 +60,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		handleViewAllVirtualAlignments,
 		virtualAlignmentListPopUp,
 		t,
+		hideLinks,
+		hideScore,
+		doNotAllowUserSelection,
+		teamDetails,
+		showTeamDetails,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -101,7 +106,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selected: any) => {
-		if (Boolean(selected) && loggedInUserDetail.employeeId !== selected.employeeId) {
+		if (
+			Boolean(selected) &&
+			loggedInUserDetail.employeeId !== selected.employeeId &&
+			doNotAllowUserSelection !== true
+		) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected));
 			props.resetOkr();
 			props.history.push(USER_VIEW);
@@ -178,7 +187,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 
 					{popupView === 0 && (
-						<MenuList className='contributor-details-list contributorsList'>
+						<MenuList
+							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''}`}
+						>
 							{loginUserAvatar && (
 								<MenuItem>
 									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
@@ -231,7 +242,17 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													)
 												}
 											/>
-											{loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
+											{props.viewType === 'okrList' ? (
+												loginUserAvatar?.ownerDesignation && loginUserAvatar?.ownerDesignation.length > 25 ? (
+													<Tooltip title={loginUserAvatar.ownerDesignation} arrow>
+														<Typography variant='body2'>
+															{loginUserAvatar.ownerDesignation.substring(0, 25) + '...'}
+														</Typography>
+													</Tooltip>
+												) : (
+													<Typography variant='body2'>{loginUserAvatar?.ownerDesignation}</Typography>
+												)
+											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 												<Tooltip title={loginUserAvatar.designation} arrow>
 													<Typography variant='body2'>
 														{loginUserAvatar.designation.substring(0, 25) + '...'}
@@ -240,6 +261,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											) : (
 												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
 											)}
+
+											{/* {loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
+												<Tooltip title={loginUserAvatar.designation} arrow>
+													<Typography variant='body2'>
+														{loginUserAvatar.designation.substring(0, 25) + '...'}
+													</Typography>
+												</Tooltip>
+											) : (
+												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
+											)} */}
 											{/* {loginUserAvatar.designation ? loginUserAvatar.designation : ''} */}
 										</Box>
 									</Box>
@@ -297,9 +328,23 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='body2'>{item?.designation}</Typography>
 														)}
+														{showTeamDetails && (
+															<Box className='teams-chips'>
+																<Tooltip title={teamDetails.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
+																			color: getRandomColor(teamDetails?.colorCode),
+																		}}
+																		label={teamDetails.teamName}
+																	/>
+																</Tooltip>
+															</Box>
+														)}
 													</Box>
 												</Box>
-												{props.viewType !== 'okrList' && getScoreDetails(item)}
+												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
 											</MenuItem>
 										)
 								)

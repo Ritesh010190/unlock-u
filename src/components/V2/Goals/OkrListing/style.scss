@@ -1622,7 +1622,8 @@
 			}
 			.declined-text,
 			.accepted-text,
-			.pending-text {
+			.pending-text,
+			.self-text {
 				padding: 0.125em 0.4375em !important;
 			}
 			svg {
@@ -1878,6 +1879,9 @@
 		@include flex;
 		padding-bottom: 0.3125em;
 		.user-info {
+			.MuiTypography-h4{
+				line-height: 1;
+			}
 			.MuiTypography-body2 {
 				display: inline-block;
 				&:last-child {
@@ -1896,10 +1900,13 @@
 		}
 	}
 	.user-img {
-		margin-right: 0.625em;
+		margin-right: 0.5em;
 	}
 	.user-message-description {
-		padding-left: 3em;
+		padding-left: 2.625em;
+		.MuiTypography-body1{
+			color: $color9;
+		}
 	}
 	.message-trail-first-label {
 		.first-label-row {
@@ -1916,7 +1923,7 @@
 		}
 	}
 	.message-trail-second-label {
-		padding-left: 3em;
+		padding-left: 2.625em;
 		padding-top: 1.25em;
 		.user-message-description {
 			padding-left: 0px;
@@ -2891,11 +2898,11 @@ span.text-name {
 				font-weight: 500;
 				max-height: 17em;
 				overflow: auto;
-				ul {
-					max-height: 360px;
-					overflow-y: auto;
-					@include custom-scrollbar;
-				}
+				// ul {
+				// 	max-height: 360px;
+				// 	overflow-y: auto;
+				// 	@include custom-scrollbar;
+				// }
 				ul li {
 					border-bottom: 1.4px solid $color10;
 					padding: 0.9em 0.8em 0.9em 1.5em;
@@ -3346,6 +3353,7 @@ span.text-name {
 				}
 				.assigned-team-info{
 					@include flex;
+					align-items: center;
 					.MuiListItemAvatar-root{
 						min-width: 40px;
 						.MuiAvatar-root{
@@ -3456,6 +3464,13 @@ span.text-name {
 							}
 							button{
 								padding:0;
+							}
+						}
+						.contributors{
+							margin-top: 0.25em;
+							align-items: flex-start;
+							.contributor-list{
+								align-items: flex-start;
 							}
 						}
 					}
