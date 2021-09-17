@@ -277,7 +277,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body1'>
 													{getMonthDate(item?.dueDate || objectiveEndDate)}
 													<Typography variant='body2'>
-														{`${t('cycle')}: `}
 														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 															? props.goalDetail.okr.dueCycle
 															: props.objectiveDetail.dueCycle}
