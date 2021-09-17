@@ -43,7 +43,7 @@ interface UserAvatarGroupProps {
 	hideLinks?: boolean;
 	doNotAllowUserSelection?: boolean;
 	teamDetails?: any;
-	showTeamDetails?:boolean;
+	showTeamDetails?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {

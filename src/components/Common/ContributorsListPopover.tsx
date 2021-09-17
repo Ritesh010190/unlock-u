@@ -106,7 +106,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selected: any) => {
-		if (Boolean(selected) && loggedInUserDetail.employeeId !== selected.employeeId && doNotAllowUserSelection !== true) {
+		if (
+			Boolean(selected) &&
+			loggedInUserDetail.employeeId !== selected.employeeId &&
+			doNotAllowUserSelection !== true
+		) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected));
 			props.resetOkr();
 			props.history.push(USER_VIEW);
@@ -324,21 +328,20 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='body2'>{item?.designation}</Typography>
 														)}
-														{
-															showTeamDetails && 
-																<Box className='teams-chips'>
-																	<Tooltip title={teamDetails.teamName} arrow>
-																		<Chip
-																			className='chip'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
-																				color: getRandomColor(teamDetails?.colorCode),
-																			}}
-																			label={teamDetails.teamName}
-																		/>
-																	</Tooltip>
-																</Box>
-														}
+														{showTeamDetails && (
+															<Box className='teams-chips'>
+																<Tooltip title={teamDetails.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
+																			color: getRandomColor(teamDetails?.colorCode),
+																		}}
+																		label={teamDetails.teamName}
+																	/>
+																</Tooltip>
+															</Box>
+														)}
 													</Box>
 												</Box>
 												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
