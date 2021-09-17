@@ -336,11 +336,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	<Box className='user-message-info'>
 																		{loggedInUserDetail && loggedInUserDetail.imagePath ? (
 																			<Avatar
+																				className='user-img'
 																				alt={`${loggedInUserDetail.fullname}`}
 																				src={loggedInUserDetail.imagePath}
 																			/>
 																		) : (
 																			<Avatar
+																				className='user-img'
 																				style={{
 																					backgroundColor: getRandomBackgroundColor(
 																						loggedInUserDetail.backGroundColorCode
@@ -364,40 +366,43 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	<Box className='user-message-description'>
 																		<Typography>{expandContributor.krAssignerMessage}</Typography>
 																	</Box>
-																</Box>
-															</Box>
-														)}
-														{expandContributor.krAssigneeMessage && (
-															<Box className='message-trail-first-label'>
-																<Box className='first-label-row'>
-																	<Box className='user-message-info'>
-																		{expandContributor && expandContributor.imagePath ? (
-																			<Avatar alt={`${expandContributor.fullname}`} src={expandContributor.imagePath} />
-																		) : (
-																			<Avatar
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(
-																						expandContributor.backGroundColorCode
-																					),
-																					color: getRandomColor(expandContributor.colorCode),
-																				}}
-																			>
-																				{getUserName({
-																					firstName: expandContributor.firstName,
-																					lastName: expandContributor.lastName,
-																					fullName: expandContributor.fullName,
-																				})}
-																			</Avatar>
-																		)}
-																		<Box className='user-info'>
-																			<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																			<Typography variant='body2'>{expandContributor.designation}</Typography>
-																			<Typography variant='body2'></Typography>
+																	{expandContributor.krAssigneeMessage && (
+																		<Box className='message-trail-second-label'>
+																			<Box className='user-message-info'>
+																				{expandContributor && expandContributor.imagePath ? (
+																					<Avatar
+																						className='user-img'
+																						alt={`${expandContributor.fullname}`}
+																						src={expandContributor.imagePath}
+																					/>
+																				) : (
+																					<Avatar
+																						className='user-img'
+																						style={{
+																							backgroundColor: getRandomBackgroundColor(
+																								expandContributor.backGroundColorCode
+																							),
+																							color: getRandomColor(expandContributor.colorCode),
+																						}}
+																					>
+																						{getUserName({
+																							firstName: expandContributor.firstName,
+																							lastName: expandContributor.lastName,
+																							fullName: expandContributor.fullName,
+																						})}
+																					</Avatar>
+																				)}
+																				<Box className='user-info'>
+																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
+																					<Typography variant='body2'>{expandContributor.designation}</Typography>
+																					<Typography variant='body2'></Typography>
+																				</Box>
+																			</Box>
+																			<Box className='user-message-description'>
+																				<Typography>{expandContributor.krAssigneeMessage}</Typography>
+																			</Box>
 																		</Box>
-																	</Box>
-																	<Box className='user-message-description'>
-																		<Typography>{expandContributor.krAssigneeMessage}</Typography>
-																	</Box>
+																	)}
 																</Box>
 															</Box>
 														)}

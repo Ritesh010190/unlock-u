@@ -1879,6 +1879,9 @@
 		@include flex;
 		padding-bottom: 0.3125em;
 		.user-info {
+			.MuiTypography-h4{
+				line-height: 1;
+			}
 			.MuiTypography-body2 {
 				display: inline-block;
 				&:last-child {
@@ -1897,10 +1900,13 @@
 		}
 	}
 	.user-img {
-		margin-right: 0.625em;
+		margin-right: 0.5em;
 	}
 	.user-message-description {
-		padding-left: 3em;
+		padding-left: 2.625em;
+		.MuiTypography-body1{
+			color: $color9;
+		}
 	}
 	.message-trail-first-label {
 		.first-label-row {
@@ -1917,7 +1923,7 @@
 		}
 	}
 	.message-trail-second-label {
-		padding-left: 3em;
+		padding-left: 2.625em;
 		padding-top: 1.25em;
 		.user-message-description {
 			padding-left: 0px;
