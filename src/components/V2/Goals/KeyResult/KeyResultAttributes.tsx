@@ -1542,6 +1542,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													showEditHeader={true}
 													hideScore={true}
 													hideLinks={true}
+													doNotAllowUserSelection={true}
+													teamDetails={getTeamData()}
+													showTeamDetails={getTeamData() !== ''}
 													onEditHeaderclick={() => {
 														setIsListEnabled(true);
 													}}
