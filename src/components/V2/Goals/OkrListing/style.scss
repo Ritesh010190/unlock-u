@@ -3301,6 +3301,13 @@ span.text-name {
 			height: 30px;
 		} 
 	}
+	.contributors{
+		margin-top: 0.25em;
+		align-items: flex-start;
+		.contributor-list{
+			align-items: flex-start;
+		}
+	}
 }
 .kr-sub-panel{
 	.contributor-search{
@@ -3466,13 +3473,6 @@ span.text-name {
 								padding:0;
 							}
 						}
-						.contributors{
-							margin-top: 0.25em;
-							align-items: flex-start;
-							.contributor-list{
-								align-items: flex-start;
-							}
-						}
 					}
 					.teams-chips{
 						margin-top: 0.25em;
@@ -3491,34 +3491,57 @@ span.text-name {
 		}
 	}
 	.contributors-list-panel{
-		.kr-contributor-list-row {
-			@include transition;
-			.contributor-expand-collapse-view{
-				.kr-assign-contributor-attr{
-					.okr-attributes-form{
-						padding:1.25em;
-					}
-				}
-				.btn-wrap{
-					@include transition;
-					opacity: 0;
-					button{
-						&:hover{
-							background: none;
+		.kr-contributor-listing{
+			.kr-contributor-list-row {
+				@include transition;
+				.contributor-expand-collapse-view{
+					.kr-assign-contributor-attr{
+						.okr-attributes-form{
+							padding:1.25em;
 						}
 					}
-				}
-				.teams-chips{
-					margin-top:0.25em;
-				}
-			}
-			&:hover{
-				.contributor-expand-collapse-view{
+					.contributor-user-details{
+						@include flex;
+						overflow: hidden;
+						.contributor-user-info{
+							overflow: hidden;
+							.MuiTypography-h4{
+								overflow: hidden;
+								text-overflow: ellipsis;
+							}
+						}
+					}
 					.btn-wrap{
-						opacity: 1;
-						svg{
-							path{
-								fill: $color1;
+						@include transition;
+						opacity: 0;
+						button{
+							padding:0;
+							width: auto;
+							height: auto;
+							display: block;
+							&.edit-btn{
+								margin-bottom: 1.25em;
+							}
+							&:hover{
+								background: none;
+							}
+							.MuiTouchRipple-root{
+								display: none;
+							}
+						}
+					}
+					.teams-chips{
+						margin-top:0.25em;
+					}
+				}
+				&:hover{
+					.contributor-expand-collapse-view{
+						.btn-wrap{
+							opacity: 1;
+							svg{
+								path{
+									fill: $color1;
+								}
 							}
 						}
 					}
