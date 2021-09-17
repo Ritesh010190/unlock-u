@@ -1540,6 +1540,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													isOnHoverVisible={true}
 													contributorDetailsType={true}
 													showEditHeader={true}
+													hideScore={true}
+													hideLinks={true}
 													onEditHeaderclick={() => {
 														setIsListEnabled(true);
 													}}
