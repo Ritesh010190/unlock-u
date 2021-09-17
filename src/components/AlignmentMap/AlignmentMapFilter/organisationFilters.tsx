@@ -71,14 +71,12 @@ const OrganisationFilters: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='teams-filter-btns'>
-				{organisations && organisations.length ? (
+				{organisations && organisations.length > 1 && (
 					<OKRButton
 						className={`all-teams-btn ${!organisationFilterData.length ? 'active' : ''} `}
 						text='All'
 						handleClick={(e) => handleFilterClick(e, '', true)}
 					/>
-				) : (
-					''
 				)}
 				{organisations.slice(0, 2).map((item: any, index: number) => (
 					<Fragment key={item.organisationName}>
