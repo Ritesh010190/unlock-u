@@ -795,6 +795,30 @@ export default class RelaxedMap extends SampleBase {
 									this.updateOverview();
 								}
 							}}
+							pageSettings={
+								{
+									orientation: 'Landscape',
+									multiplePage: true,
+									showPageBreaks: false,
+									background: {
+										color: 'none'
+									},
+									// //Sets the width for the Page
+									width: 1000,
+									// // Sets the height for the Page
+									height: 10,
+									// Sets the space to be left between an annotation and its parent node/connector
+									margin: {
+										left: 10,
+										top: 10,
+										bottom: 10,
+										rigth: 10
+									}
+								}
+							}
+							scrollSettings={{
+								scrollLimit: 'infinity'
+							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
