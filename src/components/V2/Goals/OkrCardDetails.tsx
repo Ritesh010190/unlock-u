@@ -31,7 +31,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [popupView, setPopupView] = useState<number>(0);
-	
+
 	const expandCollapseAll = (type: number) => {
 		if (type === 1) {
 			setIsExpandAll(!isExpandAll);
