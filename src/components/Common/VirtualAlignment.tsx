@@ -71,17 +71,14 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 												{item.imagePath ? (
 													<Avatar src={item.imagePath} />
 												) : (
-													<Avatar
-														className='avatar-default'
-													>
+													<Avatar className='avatar-default'>
 														{getUserName({
 															firstName: item.firstName || '',
 															lastName: item.lastName || '',
 															fullName: item.fullName || '',
 														})}
 													</Avatar>
-												)
-												}
+												)}
 												<div className='user-details-content'>
 													<Typography variant='h4'>
 														{item.firstName} {item.lastName}
