@@ -14,6 +14,7 @@ export const Dashboard: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [popupView, setPopupView] = useState<number>(0);
 
 	const contributorDetails = deltaScoreData.contributorsLastSevenDaysProgress;
 	const userDetail = getUserDetails();
@@ -163,6 +164,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					contributorDetails={contributorDetails}
 					loginUserAvatar={false}
 					poperContainer={false}
+					popupView={popupView}
 				/>
 			)}
 		</Box>
