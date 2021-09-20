@@ -1269,6 +1269,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												event: null,
 												data: { metricId: '', date: date, type: 'startDate' },
 											});
+										} else {
+											setKRAttrDateError({ error: '', helperText: '', type: '' });
+											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
 										}
 									}}
 									name={''}
@@ -1308,6 +1311,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												event: null,
 												data: { metricId: '', date: date, type: 'dueDate' },
 											});
+										} else {
+											setKRAttrDateError({ error: '', helperText: '', type: '' });
+											updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
 										}
 									}}
 									name={''}

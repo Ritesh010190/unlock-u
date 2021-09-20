@@ -1336,15 +1336,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											data: { metricId: '', date: date, type: 'dueDate' },
 										});
 									} else {
-										//updateGoalDueDate(date, false);
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'dueDate' },
-										});
+										updateGoalDueDate(date, false);
 									}
 								}}
 								name={''}
