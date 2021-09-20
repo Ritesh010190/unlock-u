@@ -621,6 +621,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		});
 		return datesDifferenceInDays;
 	};
+
+	const checkKrStartDate = (date: any) => {
+		const { okr } = goalDetail;
+		let datesDifferenceInDays = false;
+		okr.myGoalsDetails.find((item: any) => {
+			datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isBefore(
+				new Date(formatDate(date) || new Date()),
+				'days'
+			);
+		});
+		console.log(datesDifferenceInDays);
+		return datesDifferenceInDays;
+	};
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
 			if (modalProps.type === 'updateDateForKR') {
@@ -635,7 +648,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						updateStartDate(modalProps.data.date);
 					}
 				} else if (modalProps.data.type === 'dueDate') {
-					updateDueDate(modalProps.data.date);
+					if (!checkKrStartDate(modalProps.data.date)) {
+						enqueueSnackbar(t('goalDueDateGreaterThanStartDate'), {
+							variant: 'error',
+							autoHideDuration: 10000,
+							TransitionComponent: Collapse,
+						});
+					} else {
+						updateDueDate(modalProps.data.date);
+					}
 				}
 			} else {
 				setModalProps({ ...modalProps, open: false });
