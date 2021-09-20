@@ -134,26 +134,15 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	checkUnreadFeedback(data) {
-		const unreadFeedback =
-			data &&
-			data.length > 0 &&
-			data.filter((item) => {
-				if (item.isMyOkr && item.isUnreadFeedback) {
-					return true;
-				}
-				const krList =
-					item.isMyOkr &&
-					item.okrViewKeyResults.length > 0 &&
-					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
-				if (krList && krList.length > 0) {
-					return true;
-				}
-				return false;
-			});
-		// .filter((i) => (this.props.tabValue === 1 && i.teamId > 0) || this.props.tabValue === 0);
+		const allUnread = data.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+		const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
 
-		// console.log('unreadFeedback99', unreadFeedback);
-		return unreadFeedback && unreadFeedback.length;
+		return {
+			allUnread: allUnread.length,
+			teamUnread: teamUnread.length,
+		};
 	}
 
 	viewFeedbackUpdate(nextProps) {
@@ -162,16 +151,20 @@ export default class RelaxedMap extends SampleBase {
 			let krId = nextProps.alignmentMapAction.value[0].krId;
 			alignmentData.forEach((item) => {
 				if (item.objectiveId === objectiveId) {
-					if (krId) {
+					if (krId && krId !== objectiveId) {
 						item.okrViewKeyResults.forEach((i) => {
 							if (i.krId === krId) {
 								i.isUnreadFeedback = false;
 							}
-							this.refreshNodeData(item);
+							setTimeout(() => {
+								this.refreshNodeData(item);
+							}, 0);
 						});
 					} else {
 						item.isUnreadFeedback = false;
-						this.refreshNodeData(item);
+						setTimeout(() => {
+							this.refreshNodeData(item);
+						}, 0);
 					}
 				}
 			});
@@ -360,6 +353,7 @@ export default class RelaxedMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
+						tabFilter={this.props.tabFilter}
 					/>
 				);
 			}
@@ -709,6 +703,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		//connector.targetPadding = 10;
 		return connector;

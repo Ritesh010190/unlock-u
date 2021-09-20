@@ -37,7 +37,7 @@ import {
 	NUDGE_PERSON,
 	MY_TEAM_OKR_DETAILS_VIEW,
 	PEOPLE_MAP_LIST,
-	ALIGNMENT_TEAM_LIST,
+	UPDATE_DUE_DATE,
 	RESET_OBJECTIVE,
 	GET_LINK_OWNER_DATA,
 	ALIGNMENT_DIRECT_REPORTS_LIST,
@@ -46,6 +46,7 @@ import {
 	UPDATE_PROGRESS,
 	DELTA_SCORE,
 	RECENT_CONTRIBUTION_LIST,
+	VIRTUAL_ALIGNMENT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -75,7 +76,7 @@ export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST
 export const alignmentMapGraphAPI = (data) => getRequest(`${ALIGNMENT_GRAPH_DETAIL}?${data}`, data);
 export const alignmentTeamMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}&isTeams=true`, data);
 export const alignmentDirectsReportsMapAPI = (data) => getRequest(`${ALIGNMENT_DIRECT_REPORTS_LIST}?${data}`, data);
-
+export const updateDueDateAPI = (data) => putRequest(`${UPDATE_DUE_DATE}`, data);
 // People map
 export const peopleMapAPI = (data) => getRequest(`${PEOPLE_MAP_LIST}?${data}`, data);
 
@@ -107,3 +108,4 @@ export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTI
 export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${data}`, data);
 export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
 export const recentContributorAPI = (data) => getRequest(`${RECENT_CONTRIBUTION_LIST}?${data}`, data);
+export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${data}`, data);

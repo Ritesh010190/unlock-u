@@ -34,6 +34,16 @@ interface UserAvatarGroupProps {
 	contributorClassName?: any;
 	diagramInstance?: any;
 	alignmentMapTab?: any;
+	virtualAlignmentList?: any;
+	virtualAlignmentListPopUp?: any;
+	getVirtuals?: any;
+	showEditHeader?: boolean;
+	onEditHeaderclick?: (event: any) => void;
+	hideScore?: boolean;
+	hideLinks?: boolean;
+	doNotAllowUserSelection?: boolean;
+	teamDetails?: any;
+	showTeamDetails?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -53,6 +63,15 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		contributorClassName,
 		diagramInstance,
 		alignmentMapTab,
+		virtualAlignmentList,
+		virtualAlignmentListPopUp,
+		getVirtuals,
+		onEditHeaderclick,
+		hideLinks,
+		hideScore,
+		doNotAllowUserSelection,
+		teamDetails,
+		showTeamDetails,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -64,9 +83,26 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 			setScaleValue(scaleValue ? diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
+	const [popupView, setPopupView] = useState<Number>(0);
+
+	const handleTabChange = (e: any, view: Number) => {
+		e.preventDefault();
+		setPopupView(view);
+		if (view === 1) {
+			getVirtuals();
+		}
+	};
+
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
+		setPopupView(0);
+	};
+	const onEditHeaderclicked = (e: any) => {
+		if (onEditHeaderclick) {
+			handleClose();
+			onEditHeaderclick(e);
+		}
 	};
 
 	return (
@@ -146,6 +182,15 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						contributorClassName={contributorClassName}
 						scaleValue={scaleValue}
 						alignmentMapPopover={alignmentMapTab ? true : false}
+						popupView={popupView}
+						handleTabChange={handleTabChange}
+						virtualAlignmentListPopUp={virtualAlignmentListPopUp}
+						onEditHeaderclick={onEditHeaderclicked}
+						hideScore={hideScore}
+						hideLinks={hideLinks}
+						doNotAllowUserSelection={doNotAllowUserSelection}
+						teamDetails={teamDetails}
+						showTeamDetails={showTeamDetails}
 					/>
 				)}
 			</Box>
