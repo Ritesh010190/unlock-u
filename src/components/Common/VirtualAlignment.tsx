@@ -2,7 +2,7 @@ import { Box, List, ListItem, Typography, Avatar, Tooltip, Chip } from '@materia
 import * as React from 'react';
 import { OKRButton } from './OKRButton';
 import _ from 'lodash';
-import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { SortIcon } from '../../config/svg/CommonSvg';
 import OKRFlag from '../../images/okrFlag.svg';
 
@@ -68,9 +68,17 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 									<List component='ul'>
 										<ListItem className='user-col1'>
 											<div className='user-details'>
-												{/* {item.imagePath && */}
-												<Avatar src={item.imagePath} />
-												{/* } */}
+												{item.imagePath ? (
+													<Avatar src={item.imagePath} />
+												) : (
+													<Avatar className='avatar-default'>
+														{getUserName({
+															firstName: item.firstName || '',
+															lastName: item.lastName || '',
+															fullName: item.fullName || '',
+														})}
+													</Avatar>
+												)}
 												<div className='user-details-content'>
 													<Typography variant='h4'>
 														{item.firstName} {item.lastName}
