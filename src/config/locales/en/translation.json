@@ -651,6 +651,7 @@
 	"goalDueDateUpdate": "As the edited Objective due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"goalStartDateUpdate": "As the edited Objective start date is greater than your key result(s) , the start date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"goalStartDateGreaterThanDueDate": "Selected start date of the objective can not be greater than existing KR(s) due date.",
+	"goalDueDateGreaterThanStartDate": "Selected due date of the objective can not be less than existing KR(s) start date.",
 	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
 	"SearchTeamColleague": "Search Team or Colleague",
