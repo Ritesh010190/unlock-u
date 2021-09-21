@@ -6,7 +6,13 @@ import { IndividualSmallIcon, InfoIcon, PrivateIcon } from '../../../config/svg/
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { formatDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../config/utils';
+import {
+	formatDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getTeamFilterQueryString,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -42,6 +48,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		listOkrResult,
 		isLocked,
 		updateGoalDueDate,
+		teamOkrFilterData,
 	} = props;
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
@@ -71,102 +78,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	// const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
-
-	/* const validateAddKRForm1 = (formData: any) => {
-		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
-		}
-		if (formData.keyDescription === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyDescription',
-			});
-			return false;
-		} else if (formData.keyDescription.trim() === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyDescription',
-			});
-			return false;
-		}
-		return true;
-	};
-
-	const updateFormDetail1 = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
-		const { myGoalsDetails } = objectiveDetail;
-		let updatedDetail = [];
-		if (isKeyData) {
-			updatedDetail = myGoalsDetails.map((element: any) => {
-				if (element.id === item.id) {
-					element.startDate = keyAttribute.startDate ? keyAttribute.startDate : element.startDate;
-					element.dueDate = keyAttribute.dueDate ? keyAttribute.dueDate : element.dueDate;
-					element.startValue = keyAttribute.startValue ? keyAttribute.startValue : element.startValue;
-					element.targetValue = keyAttribute.targetValue ? keyAttribute.targetValue : element.targetValue;
-					element.metricId = keyAttribute.metricId ? keyAttribute.metricId : element.metricId;
-					element.currencyId = keyAttribute.currencyId ? keyAttribute.currencyId : element.currencyId;
-					element.showCurrentTarget = keyAttribute.showCurrentTarget
-						? keyAttribute.showCurrentTarget
-						: element.showCurrentTarget;
-					element.metricName = keyAttribute.metricName ? keyAttribute.metricName : element.metricName;
-					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
-					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
-					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
-					element.isNewKey = false;
-				}
-				return element;
-			});
-		} else {
-			updatedDetail = myGoalsDetails.map((element: any) => {
-				if (element.id === item.id) {
-					if (key === 'keyDescription' || key === 'dueDate') {
-						element.isTyped = true;
-						element.isNewKey = false;
-					}
-					element[key] = value;
-				} else {
-					element.isTyped = false;
-				}
-				return element;
-			});
-		}
-
-		// setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
-		// if (key === 'keyDescription' || key === 'dueDate') {
-		// 	getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
-		// }
-	};
-
-	const isKRAttributeUpdated1 = () => {
-		if ((dataUpdated && dataUpdated.actionType === 'editKR') || dataUpdated.actionType === 'addNewKr') {
-			const keyDetailsRes = dataUpdated?.okr.assignmentTypeId === 1 ? dataUpdated.okr : dataUpdated.kr;
-			return checkFormValues(keyDetailsRes);
-		} else {
-			return checkFormValues(keyData);
-		}
-	}; */
-
-	/* const checkFormValues = (keyData: any) => {
-		return (keyAttribute.startDate && !getDifferenceBetweenDates(keyData.startDate, keyAttribute.startDate)) ||
-			(keyAttribute.dueDate && !getDifferenceBetweenDates(keyAttribute.dueDate, keyData.dueDate)) ||
-			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
-			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
-			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
-			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
-			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
-			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
-			? false
-			: true;
-	}; */
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		// setShowKr(false);
@@ -391,7 +302,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
-				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 				props.fetchTeamsAlignmentMap(data);
 			}
 		} else if (response && response.data && response.data.status === 400) {
