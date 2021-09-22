@@ -2,9 +2,11 @@ import React, { Fragment } from 'react';
 import { Avatar, Box, Button, List, ListItem, Typography } from '@material-ui/core';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { useTranslation } from 'react-i18next';
 
 export const NoListFound: React.FC<any> = (props) => {
-	const { t, showSkeleton } = props;
+	const { showSkeleton } = props;
+	const { t } = useTranslation();
 	return (
 		<Box className='my-obj-listing'>
 			{showSkeleton ? (

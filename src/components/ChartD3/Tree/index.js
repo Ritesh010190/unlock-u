@@ -17,10 +17,10 @@ import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
-import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 class Tree extends React.Component {
 	state = {
@@ -882,12 +882,11 @@ class Tree extends React.Component {
 						<div className='inner-wrapper' id='custom-scroll'>
 							<div className='welcome-content'>
 								<div align='center'>
-									<OrgnizationImage />
 									<Typography variant='h2'>
 										Itaque earum rerum hic tenetur a sapiente delectus, <br />
 										ut aut reiciendis voluptatibus maiores alias.
 									</Typography>
-									<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
+									<img src={noRecordFound} />
 								</div>
 							</div>
 						</div>

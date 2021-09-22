@@ -1063,7 +1063,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 											</Draggable>
 										))
 									) : (
-										<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+										<Fragment>{!showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 									)}
 								</Box>
 							</div>
