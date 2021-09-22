@@ -48,6 +48,7 @@ import {
 	getLinkObjectiveData,
 	changeOwnerData,
 	updateProgress,
+	unlockRequest,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -169,6 +170,7 @@ const mapDispatchToProps = (dispatch) =>
 			addDirectReportSortBy,
 			fetchNotification,
 			updateObjetciveDueDate,
+			unlockRequest,
 		},
 		dispatch
 	);
