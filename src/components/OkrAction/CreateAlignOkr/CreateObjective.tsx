@@ -419,6 +419,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setLocalStorageItem('lastSavedGoal', JSON.stringify(goalsAttribute));
 						}
 						const data = { ...goalsAttribute };
+						if(data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
+							data.linkedObjectiveId = data.linkedObjective.objectiveId;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							if (event && event.ownerChanged === true) {
