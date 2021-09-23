@@ -1361,6 +1361,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
