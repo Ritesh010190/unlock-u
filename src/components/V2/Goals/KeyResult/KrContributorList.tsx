@@ -329,7 +329,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												</form>
-												{(expandContributor.krAssignerMessage) && (
+												{expandContributor.krAssignerMessage && (
 													<Box className='message-trail'>
 														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
 														{expandContributor.krAssignerMessage && (
@@ -410,7 +410,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														)}
 													</Box>
 												)}
-												{(!expandContributor.krAssignerMessage && expandContributor.krAssigneeMessage) && (
+												{!expandContributor.krAssignerMessage && expandContributor.krAssigneeMessage && (
 													<Box className='message-trail'>
 														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
 														{expandContributor.krAssigneeMessage && (
