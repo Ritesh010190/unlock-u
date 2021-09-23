@@ -411,7 +411,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : alignStatus === 'success' ? (
@@ -466,7 +466,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : alignStatus === 'success' ? (
@@ -521,7 +521,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : alignStatus === 'success' ? (
@@ -573,7 +573,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : peopleStatus === 'success' ? (
@@ -623,7 +623,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : peopleStatus === 'success' ? (
@@ -673,7 +673,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : peopleStatus === 'success' ? (
@@ -777,7 +777,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 						) : teamStatus === 'pending' || !teamStatus ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
-									<Typography>Loading...</Typography>
+									<Typography>{t('loading')}</Typography>
 								</Box>
 							</Box>
 						) : (
