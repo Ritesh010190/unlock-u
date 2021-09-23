@@ -120,6 +120,7 @@ export default function Organizations(props) {
 					isSearch={isSearch}
 					translate={translate}
 					searchClear={searchClear}
+					t={t}
 					{...props}
 				/>
 			</div>
