@@ -78,7 +78,7 @@ export default class DirectReportsMap extends SampleBase {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{this.props.t('loading')}</Typography>
 					</Box>
 				</Box>
 			);
