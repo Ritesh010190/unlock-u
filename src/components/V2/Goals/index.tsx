@@ -234,6 +234,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		//check if user update any okrs
 		if (alignmentFilterData && alignmentFilterData.length > 0) {
+			setcarddashboard({});
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
@@ -714,26 +715,28 @@ export const Goals: React.FC<any> = (props) => {
 	 */
 	const handleCardClick = (e: any, cardType: string) => {
 		e.preventDefault();
-		let test = { ...carddashboard };
+		let dashboardData = { ...carddashboard };
 		props.addAlignmentFilter([]);
 		setcarddashboard({
-			...test,
-			[cardType]: !test[cardType],
+			...dashboardData,
+			[cardType]: !dashboardData[cardType],
 		});
 	};
 
 	useEffect(() => {
 		let isFilter = 0;
-		const filteredArray = originalGoalList.filter((item: any) => {
-			const filterObj = carddashboard;
-			for (const property in filterObj) {
-				isFilter += filterObj[property] ? 1 : 0;
-				if (filterObj[property] && property === item.okrProgress) {
-					return item;
+		if (Object.keys(carddashboard).length) {
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const filterObj = carddashboard;
+				for (const property in filterObj) {
+					isFilter += filterObj[property] ? 1 : 0;
+					if (filterObj[property] && property === item.okrProgress) {
+						return item;
+					}
 				}
-			}
-		});
-		setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+			});
+			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+		}
 	}, [carddashboard]);
 
 	return (
