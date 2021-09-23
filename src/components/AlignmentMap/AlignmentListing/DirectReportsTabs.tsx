@@ -42,7 +42,7 @@ export const DirectReportsTabs: React.FC<any> = (props) => {
 			) : directReportResultStatus === 'pending' ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{t('loading')}</Typography>
 					</Box>
 				</Box>
 			) : (

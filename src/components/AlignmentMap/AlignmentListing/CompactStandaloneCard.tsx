@@ -106,12 +106,12 @@ const CompactStandaloneCard: React.FC<any> = (props: any) => {
 								<Box className='orphen-action-btn'>
 									<OKRButton
 										className='button-accept'
-										text={'Accept'}
+										text={t('acceptLabel')}
 										handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 									/>
 									<OKRButton
 										className='button-decline'
-										text={'Decline'}
+										text={t('decline')}
 										handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 									/>
 								</Box>
