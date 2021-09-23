@@ -101,6 +101,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
 						setKrLoader(true);
 						const data = { ...goalsAttribute };
+						if (data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
+							data.linkedObjectiveId = data.linkedObjective.objectiveId;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });

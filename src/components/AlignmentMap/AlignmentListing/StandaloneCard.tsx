@@ -514,7 +514,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 										okr.isMyOkr && (
 											<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 											</Box>
 										)}
 									{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
