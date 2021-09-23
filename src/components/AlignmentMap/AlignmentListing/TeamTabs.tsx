@@ -75,7 +75,7 @@ export const TeamTabs: React.FC<any> = (props) => {
 			) : teamStatus === 'pending' ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{t('loading')}</Typography>
 					</Box>
 				</Box>
 			) : teamStatus === 'success' ? (
