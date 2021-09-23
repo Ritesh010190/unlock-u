@@ -362,7 +362,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		<Box className='user-info'>
 																			<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
 																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-																			<Typography variant='body2'></Typography>
+																			<Typography variant='body2'>
+																				{t('sentOn')} {expandContributor.createdOnAssigner && getMonthDate(expandContributor.createdOnAssigner)}
+																			</Typography>
 																		</Box>
 																	</Box>
 																	<Box className='user-message-description'>
@@ -397,7 +399,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				<Box className='user-info'>
 																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
 																					<Typography variant='body2'>{expandContributor.designation}</Typography>
-																					<Typography variant='body2'></Typography>
+																					<Typography variant='body2'>
+																						{t('receivedOn')} {expandContributor.createdOnAssigner && getMonthDate(expandContributor.createdOnAssignee)}
+																					</Typography>
 																				</Box>
 																			</Box>
 																			<Box className='user-message-description'>
@@ -443,7 +447,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		<Box className='user-info'>
 																			<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
 																			<Typography variant='body2'>{expandContributor.designation}</Typography>
-																			<Typography variant='body2'></Typography>
+																			<Typography variant='body2'>
+																				{t('receivedOn')} {expandContributor.createdOnAssigner && getMonthDate(expandContributor.createdOnAssignee)}
+																			</Typography>
 																		</Box>
 																	</Box>
 																	<Box className='user-message-description'>
