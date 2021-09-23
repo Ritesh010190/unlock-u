@@ -1075,8 +1075,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																	disabled={
 																		goalsAttribute.goalObjectiveId &&
-																		goalsAttribute?.goalObjectiveId != 0 &&
-																		goalsAttribute.createdBy != loggedInUserDetail.employeeId
+																		goalsAttribute?.goalObjectiveId !== 0 &&
+																		goalsAttribute.createdBy !== loggedInUserDetail.employeeId
 																	}
 																/>
 															)
@@ -1166,22 +1166,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				className='contributor-name myself-owner'
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
-																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
+																					loggedInUserDetail.employeeId === goalsAttribute.owner && (
 																						<Typography variant='body2'>{t('mySelfLabel')}</Typography>
-																					) : (
-																						<></>
 																					)
 																				}
 																			/>
 																			<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
 																		</Box>
 																	</Box>
-																	{goalsAttribute.goalTypeId === 1 &&
+																	{/* {goalsAttribute.goalTypeId === 1 &&
 																	selectedTeams.length > 0 &&
 																	goalsAttribute.isCoach !== true ? (
 																		goalsAttribute.goalObjectiveId &&
-																		goalsAttribute?.goalObjectiveId != 0 &&
-																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ? (
+																		goalsAttribute?.goalObjectiveId !== 0 &&
+																		goalsAttribute.createdBy !== loggedInUserDetail.employeeId ? (
 																			''
 																		) : (
 																			<OKRButton
@@ -1196,7 +1194,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		)
 																	) : (
 																		<></>
-																	)}
+																	)} */}
 																</Box>
 															</Fragment>
 														) : (
