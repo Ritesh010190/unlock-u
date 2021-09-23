@@ -749,5 +749,6 @@
 	"myContributors":"MY CONTRIBUTORS",
 	"mostContribution":"Most Contribution",
 	"leastContribution":"Least Contribution",
-	"alignmentMaps":"Alignment Maps"
+	"alignmentMaps":"Alignment Maps",
+	"parentsLabel":"PARENTS"
 }
