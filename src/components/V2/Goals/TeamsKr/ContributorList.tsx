@@ -465,7 +465,7 @@ export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
 			className='current-value'
-			label={'Current'}
+			label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
 			fullWidth
