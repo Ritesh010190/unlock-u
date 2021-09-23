@@ -234,7 +234,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		//check if user update any okrs
 		if (alignmentFilterData && alignmentFilterData.length > 0) {
-			setcarddashboard({});
+			setCardDashboard({});
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
@@ -706,7 +706,7 @@ export const Goals: React.FC<any> = (props) => {
 		setOpenDialog(false);
 	};
 
-	const [carddashboard, setcarddashboard] = useState<any>({});
+	const [cardDashboard, setCardDashboard] = useState<any>({});
 
 	/**
 	 * Handle card on all dashboard
@@ -715,9 +715,9 @@ export const Goals: React.FC<any> = (props) => {
 	 */
 	const handleCardClick = (e: any, cardType: string) => {
 		e.preventDefault();
-		let dashboardData = { ...carddashboard };
+		let dashboardData = { ...cardDashboard };
 		props.addAlignmentFilter([]);
-		setcarddashboard({
+		setCardDashboard({
 			...dashboardData,
 			[cardType]: !dashboardData[cardType],
 		});
@@ -725,9 +725,9 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let isFilter = 0;
-		if (Object.keys(carddashboard).length) {
+		if (Object.keys(cardDashboard).length) {
 			const filteredArray = originalGoalList.filter((item: any) => {
-				const filterObj = carddashboard;
+				const filterObj = cardDashboard;
 				for (const property in filterObj) {
 					isFilter += filterObj[property] ? 1 : 0;
 					if (filterObj[property] && property === item.okrProgress) {
@@ -737,7 +737,7 @@ export const Goals: React.FC<any> = (props) => {
 			});
 			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
 		}
-	}, [carddashboard]);
+	}, [cardDashboard]);
 
 	return (
 		<Fragment>
@@ -826,8 +826,8 @@ export const Goals: React.FC<any> = (props) => {
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}
 						handleCardClick={handleCardClick}
-						carddashboard={carddashboard}
-						setcarddashboard={setcarddashboard}
+						cardDashboard={cardDashboard}
+						setCardDashboard={setCardDashboard}
 					/>
 				</Box>
 			</Box>

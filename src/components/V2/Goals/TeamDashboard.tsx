@@ -24,7 +24,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		setOpen,
 		teamsOKR,
 		handleCardClick,
-		carddashboard,
+		cardDashboard,
 	} = props;
 
 	const userDetail = getUserDetails();
@@ -54,7 +54,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 
 		return (
 			<Box
-				className={carddashboard[cardType] ? 'progress-card active' : 'progress-card'}
+				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
