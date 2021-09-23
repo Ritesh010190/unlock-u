@@ -32,7 +32,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		viewPage,
 		addDirectReportSortBy,
 		directReportResultStatus,
-		setcarddashboard,
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
