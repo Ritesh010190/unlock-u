@@ -96,7 +96,7 @@ const OKRChart = (props) => {
 		if (detail.objectiveDetails && (detail.objectiveDetails.goalObjectiveId || detail.objectiveDetails.goalKeyId)) {
 			setHoverDetail(detail.objectiveDetails);
 		}
-		if(detail.isInside){
+		if (detail.isInside) {
 			setShowActive(false);
 		}
 	};

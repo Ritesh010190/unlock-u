@@ -15,7 +15,7 @@ const BubbleChart = ({
 	getDetailOnMouseHover,
 	storeDataBeforeHover,
 	contributorDetail,
-	showActive
+	showActive,
 }) => {
 	const { t } = useTranslation();
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
@@ -235,7 +235,12 @@ const BubbleChart = ({
 							textOutline: 0,
 						},
 						formatter: function () {
-							return `<div class="${(showActive && data && data.length && data[0].objectiveDetails.goalObjectiveId) === (this.point && this.point.objectiveDetails && this.point.objectiveDetails.goalObjectiveId) ? 'bubble-wrapper bubble-wrapper-firstlvl active' : 'bubble-wrapper bubble-wrapper-firstlvl'}">
+							return `<div class="${
+								(showActive && data && data.length && data[0].objectiveDetails.goalObjectiveId) ===
+								(this.point && this.point.objectiveDetails && this.point.objectiveDetails.goalObjectiveId)
+									? 'bubble-wrapper bubble-wrapper-firstlvl active'
+									: 'bubble-wrapper bubble-wrapper-firstlvl'
+							}">
 							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
 							<p class="bubble-label-2"><span>${this.point.z ? this.point.z : 0}</span></p>
 							<div/>`;
