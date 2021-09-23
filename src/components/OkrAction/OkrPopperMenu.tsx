@@ -428,6 +428,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
 
 			const response = await props.becomeContributor(krDetails);
