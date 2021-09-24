@@ -800,7 +800,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<Box className='my-obj-listing-inner'>
 											<List component='ul'>
 												<ListItem className='okr-col1'>
-													<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
+													<Box
+														className='add-kr-textfield'
+														key={`newly_added_key_${item.id}`}
+														onClick={handleUserClickOnCard}
+													>
 														<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 															<TextField
 																value={item.keyDescription}
