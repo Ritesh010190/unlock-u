@@ -447,7 +447,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
-									{okr.teamName && okr.teamName.length > 0 && (
+									{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
 										<Box className='teams-chips'>
 											<Tooltip title={okr.teamName} arrow>
 												<Chip
