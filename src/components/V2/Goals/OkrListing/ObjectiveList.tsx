@@ -447,6 +447,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
+									{okr.teamName && okr.teamName.length > 0 && (
+										<Box className='teams-chips'>
+											<Tooltip title={okr.teamName} arrow>
+												<Chip
+													style={{
+														backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+														color: getRandomColor(okr?.colorCode),
+													}}
+													label={okr.teamName}
+												/>
+											</Tooltip>
+										</Box>
+									)}
 									{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 										getActionRequiredOkr()
 									) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
@@ -574,7 +587,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														icon={kr?.importedId ? <LinkIcon /> : ''}
 														text={'Key Result'}
 													/>
-													{kr.teamName && kr.teamName.length > 0 ? (
+													{kr.teamName && kr.teamName.length > 0 && (
 														<Box className='teams-chips'>
 															<Tooltip title={kr.teamName} arrow>
 																<Chip
@@ -586,8 +599,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															</Tooltip>
 														</Box>
-													) : (
-														<></>
 													)}
 													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
 														<Fragment>
