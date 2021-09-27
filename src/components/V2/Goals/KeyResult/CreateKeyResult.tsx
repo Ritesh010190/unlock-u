@@ -414,13 +414,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													<Typography variant='body2'>{t('noMetricSelected')}</Typography>
 												</Box>
 											)}
-
-											<OKRButton
-												title={t('deleteKeyResult')}
-												className='delete-btn'
-												handleClick={(event) => deleteAddedKR(event, keyData)}
-												icon={<DeleteIcon />}
-											/>
 										</Box>
 									</Fragment>
 								) : (
@@ -430,10 +423,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 								<Box className='okr-field-actions'>
 									<OKRButton
-										title={t('KrAttributeText')}
+										//title={t('KrAttributeText')}
 										className='settings-btn'
 										handleClick={handleDrawerOpen}
 										icon={<SettingsIcon />}
+										text={t('attributesLabel')}
+									/>
+									<OKRButton
+										//title={t('deleteKeyResult')}
+										className='delete-btn'
+										handleClick={(event) => deleteAddedKR(event, keyData)}
+										icon={<DeleteIcon />}
+										text={t('delete')}
 									/>
 									{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 									{keyData?.isTyped && isAutoSaving ? (

@@ -188,10 +188,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Box className='okr-field-actions'>
 							<OKRButton
-								title={t('goalAttributeText')}
+								//title={t('goalAttributeText')}
 								className='settings-btn'
 								icon={<SettingsIcon />}
 								handleClick={handleDrawerOpen}
+								text={t('attributesLabel')}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>
