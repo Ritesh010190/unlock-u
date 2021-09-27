@@ -631,32 +631,31 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				'days'
 			);
 		});
-		console.log(datesDifferenceInDays);
 		return datesDifferenceInDays;
 	};
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
 			if (modalProps.type === 'updateDateForKR') {
 				if (modalProps.data.type === 'startDate') {
-					if (checkKrDueDate(modalProps.data.date)) {
-						enqueueSnackbar(t('goalStartDateGreaterThanDueDate'), {
-							variant: 'error',
-							autoHideDuration: 10000,
-							TransitionComponent: Collapse,
-						});
-					} else {
-						updateStartDate(modalProps.data.date);
-					}
+					// if (checkKrDueDate(modalProps.data.date)) {
+					// 	enqueueSnackbar(t('goalStartDateGreaterThanDueDate'), {
+					// 		variant: 'error',
+					// 		autoHideDuration: 10000,
+					// 		TransitionComponent: Collapse,
+					// 	});
+					// } else {
+					updateStartDate(modalProps.data.date);
+					//}
 				} else if (modalProps.data.type === 'dueDate') {
-					if (!checkKrStartDate(modalProps.data.date)) {
-						enqueueSnackbar(t('goalDueDateGreaterThanStartDate'), {
-							variant: 'error',
-							autoHideDuration: 10000,
-							TransitionComponent: Collapse,
-						});
-					} else {
-						updateDueDate(modalProps.data.date);
-					}
+					// if (!checkKrStartDate(modalProps.data.date)) {
+					// 	enqueueSnackbar(t('goalDueDateGreaterThanStartDate'), {
+					// 		variant: 'error',
+					// 		autoHideDuration: 10000,
+					// 		TransitionComponent: Collapse,
+					// 	});
+					// } else {
+					updateDueDate(modalProps.data.date);
+					// }
 				}
 			} else {
 				setModalProps({ ...modalProps, open: false });
