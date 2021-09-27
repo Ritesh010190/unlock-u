@@ -990,7 +990,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestOnetoOne')} />
 													</MenuItem>
 												),
-												!isLocked && okr.teamId < 1 && (
+												!isLocked && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
@@ -1005,7 +1005,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
-												!isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
+												/* !isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
@@ -1019,7 +1019,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														</ListItemIcon>
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
-												),
+												), */
 										  ]
 										: !isLocked &&
 										  !peopleMap &&
