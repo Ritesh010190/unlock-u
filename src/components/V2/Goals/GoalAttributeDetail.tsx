@@ -631,32 +631,31 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				'days'
 			);
 		});
-		console.log(datesDifferenceInDays);
 		return datesDifferenceInDays;
 	};
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
 			if (modalProps.type === 'updateDateForKR') {
 				if (modalProps.data.type === 'startDate') {
-					if (checkKrDueDate(modalProps.data.date)) {
-						enqueueSnackbar(t('goalStartDateGreaterThanDueDate'), {
-							variant: 'error',
-							autoHideDuration: 10000,
-							TransitionComponent: Collapse,
-						});
-					} else {
-						updateStartDate(modalProps.data.date);
-					}
+					// if (checkKrDueDate(modalProps.data.date)) {
+					// 	enqueueSnackbar(t('goalStartDateGreaterThanDueDate'), {
+					// 		variant: 'error',
+					// 		autoHideDuration: 10000,
+					// 		TransitionComponent: Collapse,
+					// 	});
+					// } else {
+					updateStartDate(modalProps.data.date);
+					//}
 				} else if (modalProps.data.type === 'dueDate') {
-					if (!checkKrStartDate(modalProps.data.date)) {
-						enqueueSnackbar(t('goalDueDateGreaterThanStartDate'), {
-							variant: 'error',
-							autoHideDuration: 10000,
-							TransitionComponent: Collapse,
-						});
-					} else {
-						updateDueDate(modalProps.data.date);
-					}
+					// if (!checkKrStartDate(modalProps.data.date)) {
+					// 	enqueueSnackbar(t('goalDueDateGreaterThanStartDate'), {
+					// 		variant: 'error',
+					// 		autoHideDuration: 10000,
+					// 		TransitionComponent: Collapse,
+					// 	});
+					// } else {
+					updateDueDate(modalProps.data.date);
+					// }
 				}
 			} else {
 				setModalProps({ ...modalProps, open: false });
@@ -1075,8 +1074,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																	disabled={
 																		goalsAttribute.goalObjectiveId &&
-																		goalsAttribute?.goalObjectiveId != 0 &&
-																		goalsAttribute.createdBy != loggedInUserDetail.employeeId
+																		goalsAttribute?.goalObjectiveId !== 0 &&
+																		goalsAttribute.createdBy !== loggedInUserDetail.employeeId
 																	}
 																/>
 															)
@@ -1166,22 +1165,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				className='contributor-name myself-owner'
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
-																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
+																					loggedInUserDetail.employeeId === goalsAttribute.owner && (
 																						<Typography variant='body2'>{t('mySelfLabel')}</Typography>
-																					) : (
-																						<></>
 																					)
 																				}
 																			/>
 																			<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
 																		</Box>
 																	</Box>
-																	{goalsAttribute.goalTypeId === 1 &&
+																	{/* {goalsAttribute.goalTypeId === 1 &&
 																	selectedTeams.length > 0 &&
 																	goalsAttribute.isCoach !== true ? (
 																		goalsAttribute.goalObjectiveId &&
-																		goalsAttribute?.goalObjectiveId != 0 &&
-																		goalsAttribute.createdBy != loggedInUserDetail.employeeId ? (
+																		goalsAttribute?.goalObjectiveId !== 0 &&
+																		goalsAttribute.createdBy !== loggedInUserDetail.employeeId ? (
 																			''
 																		) : (
 																			<OKRButton
@@ -1196,7 +1193,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		)
 																	) : (
 																		<></>
-																	)}
+																	)} */}
 																</Box>
 															</Fragment>
 														) : (

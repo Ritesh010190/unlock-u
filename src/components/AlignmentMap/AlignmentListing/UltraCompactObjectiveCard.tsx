@@ -7,7 +7,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getOkrProgressDetails } from '../../../config/utils';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { formatDate, getDifferenceBetweenDates } from '../../../config/utils';
+import { formatDate, getDifferenceBetweenDates, getTeamFilterQueryString } from '../../../config/utils';
 // import { GoalAttributes } from './GoalAttributes';
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { Enums } from '../../../config/enums';
@@ -33,6 +33,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		currentCycleEndDate,
 		setGoalDetail,
 		isLocked,
+		teamOkrFilterData,
 	} = props;
 	const okr = data.data;
 	const { color } = getOkrProgressDetails({
@@ -162,6 +163,9 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
 						setKrLoader(true);
 						const data = { ...goalsAttribute };
+						if (data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
+							data.linkedObjectiveId = data.linkedObjective.objectiveId;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setKrLoader(false);
@@ -176,7 +180,10 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
-								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						}

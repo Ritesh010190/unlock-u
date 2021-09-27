@@ -101,6 +101,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 					if (validGoalAttributeAlignmentForm(goalsAttribute)) {
 						setKrLoader(true);
 						const data = { ...goalsAttribute };
+						if (data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
+							data.linkedObjectiveId = data.linkedObjective.objectiveId;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
@@ -116,7 +119,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
-								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						}
@@ -411,9 +417,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='card-toggle card-toggle-compact'>
 								<List className='card-key-result'>
 									<ListItem>
-										<Typography variant='body2'>{`${
-											(okr.okrViewKeyResults && okr.okrViewKeyResults.length) || 0
-										} Key Result(s)`}</Typography>
+										<Typography variant='body2'>{`${(okr.okrViewKeyResults && okr.okrViewKeyResults.length) || 0} ${t(
+											'keyResults'
+										)}`}</Typography>
 									</ListItem>
 									<ListItem>
 										<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
@@ -445,9 +451,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							) : (
 								<Fragment>
 									{okr?.isPrivate === false ? (
-										<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+										<OKRButton className='button-gray-kr ' text={t('individualLabel')} icon={<IndividualSmallIcon />} />
 									) : (
-										<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+										<OKRButton className='button-gray-kr ' text={t('privateLabel')} icon={<PrivateIcon />} />
 									)}
 								</Fragment>
 							)}
@@ -468,7 +474,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								okr.isMyOkr &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
 									<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+										<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 									</Box>
 								)}
 						</Box>
@@ -499,7 +505,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
 									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
-										{isLocked ? (
+										{isLocked &&
+										((okr.teamId && okr.owner !== userDetail.employeeId) ||
+											(!okr.teamId && userDetail.employeeId !== okr.employeeId)) ? (
 											getMonthDate(okr?.dueDate)
 										) : (
 											<DatePicker
@@ -528,7 +536,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											/>
 										)}
 									</Box>
-									<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+									<Typography variant='body2'>
+										{t('cycle')}: {okr?.cycle}
+									</Typography>
 								</Box>
 							</Box>
 

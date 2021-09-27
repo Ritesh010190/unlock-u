@@ -72,9 +72,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		isTeamTabVisible,
 		addAlignmentFilter,
 		listOkrResult,
-		carddashboard,
+		cardDashboard,
 		handleCardClick,
-		setcarddashboard,
+		setCardDashboard,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1361,6 +1361,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
@@ -1608,7 +1609,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter
-						setcarddashboard={setcarddashboard}
+						setCardDashboard={setCardDashboard}
 						viewPage={'okrDashboard'}
 						viewName={tabButtonFilter}
 						{...props}
@@ -1743,7 +1744,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
-		setcarddashboard({});
+		setCardDashboard({});
 		if (newValue === 0) {
 			fetchOkr();
 			props.updateGoalType('goal');
@@ -1950,7 +1951,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
-				tabValue === 0 && <Dashboard carddashboard={carddashboard} handleCardClick={handleCardClick} {...props} />}
+				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
 
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
 				<Fragment>
@@ -2038,7 +2039,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
-								carddashboard={carddashboard}
+								cardDashboard={cardDashboard}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

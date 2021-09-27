@@ -7,7 +7,12 @@ import krFlag from '../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getMonthDate, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import {
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getTeamFilterQueryString,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -43,6 +48,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		fetchOkr,
 		listOkrResult,
 		krItemId,
+		teamOkrFilterData,
 	} = props;
 	const okr = data.data;
 	const getKrItem = (okrObj: any, krId: string): any => {
@@ -212,7 +218,10 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
-								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 							/* 

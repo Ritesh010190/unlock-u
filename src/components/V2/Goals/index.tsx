@@ -234,6 +234,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		//check if user update any okrs
 		if (alignmentFilterData && alignmentFilterData.length > 0) {
+			setCardDashboard({});
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
@@ -705,7 +706,7 @@ export const Goals: React.FC<any> = (props) => {
 		setOpenDialog(false);
 	};
 
-	const [carddashboard, setcarddashboard] = useState<any>({});
+	const [cardDashboard, setCardDashboard] = useState<any>({});
 
 	/**
 	 * Handle card on all dashboard
@@ -714,27 +715,29 @@ export const Goals: React.FC<any> = (props) => {
 	 */
 	const handleCardClick = (e: any, cardType: string) => {
 		e.preventDefault();
-		let test = { ...carddashboard };
+		let dashboardData = { ...cardDashboard };
 		props.addAlignmentFilter([]);
-		setcarddashboard({
-			...test,
-			[cardType]: !test[cardType],
+		setCardDashboard({
+			...dashboardData,
+			[cardType]: !dashboardData[cardType],
 		});
 	};
 
 	useEffect(() => {
 		let isFilter = 0;
-		const filteredArray = originalGoalList.filter((item: any) => {
-			const filterObj = carddashboard;
-			for (const property in filterObj) {
-				isFilter += filterObj[property] ? 1 : 0;
-				if (filterObj[property] && property === item.okrProgress) {
-					return item;
+		if (Object.keys(cardDashboard).length) {
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const filterObj = cardDashboard;
+				for (const property in filterObj) {
+					isFilter += filterObj[property] ? 1 : 0;
+					if (filterObj[property] && property === item.okrProgress) {
+						return item;
+					}
 				}
-			}
-		});
-		setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
-	}, [carddashboard]);
+			});
+			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+		}
+	}, [cardDashboard]);
 
 	return (
 		<Fragment>
@@ -823,8 +826,8 @@ export const Goals: React.FC<any> = (props) => {
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}
 						handleCardClick={handleCardClick}
-						carddashboard={carddashboard}
-						setcarddashboard={setcarddashboard}
+						cardDashboard={cardDashboard}
+						setCardDashboard={setCardDashboard}
 					/>
 				</Box>
 			</Box>
