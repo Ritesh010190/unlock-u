@@ -6,6 +6,7 @@ import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {
@@ -112,7 +113,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											<Typography variant='h3' component='h3'>
 												{t('allDone')}
 											</Typography>
-											<img alt={t('NoRecord')} src={noRecordFound} />
+											<AnimatedIcon
+												className='no-record-img'
+												width='250'
+												type='image/svg+xml'
+												alt={t('globalSearchNoRecord')}
+												imagePath={noRecordFound}
+											/>
 										</Box>
 									</Box>
 								) : (

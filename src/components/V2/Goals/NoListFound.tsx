@@ -2,9 +2,12 @@ import React, { Fragment } from 'react';
 import { Avatar, Box, Button, List, ListItem, Typography } from '@material-ui/core';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const NoListFound: React.FC<any> = (props) => {
-	const { t, showSkeleton } = props;
+	const { showSkeleton } = props;
+	const { t } = useTranslation();
 	return (
 		<Box className='my-obj-listing'>
 			{showSkeleton ? (
@@ -79,7 +82,13 @@ export const NoListFound: React.FC<any> = (props) => {
 						</Typography>
 						<Typography variant='h3'>{t('allDone')}</Typography>
 						<Typography>{t('noOkr')}</Typography>
-						<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						<AnimatedIcon
+							className='no-record-img'
+							width='500'
+							type='image/svg+xml'
+							alt={t('globalSearchNoRecord')}
+							imagePath={noRecordFound}
+						/>
 					</Box>
 				</Box>
 			)}

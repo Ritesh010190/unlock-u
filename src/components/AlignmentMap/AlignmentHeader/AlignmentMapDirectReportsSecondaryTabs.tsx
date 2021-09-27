@@ -29,7 +29,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
 						<OKRButton
 							icon={<RelaxedIcon />}
-							title={'Relaxed'}
+							title={t('relaxed')}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
 								setLocalStorageItem('activeTab', 'directReport_relaxed');
@@ -39,7 +39,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
 						<OKRButton
 							icon={<CompactIcon />}
-							title={'Compact'}
+							title={t('compact')}
 							handleClick={() => {
 								setTabFilter('compact');
 								setLocalStorageItem('activeTab', 'directReport_compact');
@@ -49,7 +49,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
-							title={'Ultra Compact'}
+							title={t('ultraCompact')}
 							handleClick={() => {
 								setTabFilter('ultracompact');
 								setLocalStorageItem('activeTab', 'directReport_ultracompact');

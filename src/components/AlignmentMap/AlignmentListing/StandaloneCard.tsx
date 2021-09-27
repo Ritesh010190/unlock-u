@@ -412,12 +412,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='orphen-action-btn'>
 												<OKRButton
 													className='button-accept'
-													text={'Accept'}
+													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
 													className='button-decline'
-													text={'Decline'}
+													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
 											</Box>
@@ -491,7 +491,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='card-toggle'>
 									{tabFilter === 'relaxed' && (
-										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={t('keyResult')} />
 									)}
 									{okr?.teamName && okr?.teamName.length > 0 ? (
 										<Box className='teams-chips'>
@@ -514,7 +514,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 										okr.isMyOkr && (
 											<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 											</Box>
 										)}
 									{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
@@ -527,12 +527,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='orphen-action-btn'>
 												<OKRButton
 													className='button-accept'
-													text={'Accept'}
+													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
 													className='button-decline'
-													text={'Decline'}
+													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
 											</Box>
@@ -606,7 +606,9 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 															/>
 														)}
 													</Box>
-													<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+													<Typography variant='body2'>
+														{t('cycle')}: {okr?.cycle}
+													</Typography>
 												</Box>
 											</Box>
 

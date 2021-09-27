@@ -1070,7 +1070,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													</Draggable>
 												))
 											) : (
-												<Fragment>{showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+												<Fragment>{showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
 											{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
 												myGoalList.map((okr: any, index: number) => (
@@ -1154,7 +1154,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													</Draggable>
 												))
 											) : (
-												<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+												<Fragment>{!showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
 										</Box>
 									</div>
@@ -1167,7 +1167,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						{showAddGoal ? (
 							<Fragment>
 								<OkrListingHead showAddGoal={showAddGoal} />
-								<NoListFound t={t} showSkeleton={true} />
+								<NoListFound showSkeleton={true} />
 							</Fragment>
 						) : currentUser ? (
 							<Box textAlign='center'>
@@ -1361,6 +1361,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {

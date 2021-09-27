@@ -16,6 +16,7 @@ import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
+	getCurrentQuarterAndYear,
 	getKRStatus,
 	getMonthDate,
 	getRandomBackgroundColor,
@@ -45,6 +46,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
+	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 	useEffect(() => {
 		setAddOpen(false);
 	}, [contributorDetails]);
@@ -201,23 +203,17 @@ export const KrContributorList: React.FC<any> = (props) => {
 						<List component='ul' disablePadding>
 							<ListItem className='user-col1'>
 								<Typography variant='body2'>
-									<span className='sortable-label'>
-										{t('nameLabel')} <SortIcon />
-									</span>
+									<span className='sortable-label'>{t('nameLabel')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
 								<Typography variant='body2'>
-									<span className='sortable-label'>
-										{t('startTarget')} <SortIcon />
-									</span>
+									<span className='sortable-label'>{t('startTarget')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col3'>
 								<Typography variant='body2'>
-									<span className='sortable-label'>
-										{t('commonDueDate')} <SortIcon />
-									</span>
+									<span className='sortable-label'>{t('commonDueDate')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
@@ -279,7 +275,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 													<Typography variant='body2'>
 														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 															? props.goalDetail.okr.dueCycle
-															: props.objectiveDetail.dueCycle}
+															: quarterSymbol + ', ' + year}
 													</Typography>
 												</Typography>
 											</ListItem>
@@ -335,7 +331,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												</form>
-												{(expandContributor.krAssignerMessage || expandContributor.krAssigneeMessage) && (
+												{expandContributor.krAssignerMessage && (
 													<Box className='message-trail'>
 														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
 														{expandContributor.krAssignerMessage && (
@@ -368,7 +364,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		<Box className='user-info'>
 																			<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
 																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-																			<Typography variant='body2'></Typography>
+																			<Typography variant='body2'>
+																				{t('sentOn')}{' '}
+																				{expandContributor.createdOnAssigner &&
+																					getMonthDate(expandContributor.createdOnAssigner)}
+																			</Typography>
 																		</Box>
 																	</Box>
 																	<Box className='user-message-description'>
@@ -403,7 +403,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				<Box className='user-info'>
 																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
 																					<Typography variant='body2'>{expandContributor.designation}</Typography>
-																					<Typography variant='body2'></Typography>
+																					<Typography variant='body2'>
+																						{t('receivedOn')}{' '}
+																						{expandContributor.createdOnAssigner &&
+																							getMonthDate(expandContributor.createdOnAssignee)}
+																					</Typography>
 																				</Box>
 																			</Box>
 																			<Box className='user-message-description'>
@@ -411,6 +415,54 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			</Box>
 																		</Box>
 																	)}
+																</Box>
+															</Box>
+														)}
+													</Box>
+												)}
+												{!expandContributor.krAssignerMessage && expandContributor.krAssigneeMessage && (
+													<Box className='message-trail'>
+														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
+														{expandContributor.krAssigneeMessage && (
+															<Box className='message-trail-first-label'>
+																<Box className='first-label-row'>
+																	<Box className='user-message-info'>
+																		{expandContributor && expandContributor.imagePath ? (
+																			<Avatar
+																				className='user-img'
+																				alt={`${expandContributor.fullname}`}
+																				src={expandContributor.imagePath}
+																			/>
+																		) : (
+																			<Avatar
+																				className='user-img'
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(
+																						expandContributor.backGroundColorCode
+																					),
+																					color: getRandomColor(expandContributor.colorCode),
+																				}}
+																			>
+																				{getUserName({
+																					firstName: expandContributor.firstName,
+																					lastName: expandContributor.lastName,
+																					fullName: expandContributor.fullName,
+																				})}
+																			</Avatar>
+																		)}
+																		<Box className='user-info'>
+																			<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
+																			<Typography variant='body2'>{expandContributor.designation}</Typography>
+																			<Typography variant='body2'>
+																				{t('receivedOn')}{' '}
+																				{expandContributor.createdOnAssigner &&
+																					getMonthDate(expandContributor.createdOnAssignee)}
+																			</Typography>
+																		</Box>
+																	</Box>
+																	<Box className='user-message-description'>
+																		<Typography>{expandContributor.krAssigneeMessage}</Typography>
+																	</Box>
 																</Box>
 															</Box>
 														)}
