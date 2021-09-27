@@ -908,7 +908,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														</ListItem>
 													</Fragment>
-												): ''}
+												) : (
+													''
+												)}
 											</List>
 										</Box>
 									</Box>
