@@ -79,6 +79,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		id: 0,
 	});
 	const userDetail: any = getUserDetails();
+	const [krFocus, setKrFocus] = useState(false);
+	const handleKRFocus = () => setKrFocus(true);
+	const handleKRBlur = () => setKrFocus(false);
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -827,61 +830,85 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
 																error={isAddClicked && !Boolean(item.keyDescription)}
 																autoFocus
+																onFocus={handleKRFocus}
+																onBlur={handleKRBlur}
 															/>
 														</Box>
+														{item.keyDescription && item.keyDescription.trim() !== '' && (
+															<Box className='okr-field-actions'>
+																<OKRButton
+																	// title={t('KrAttributeText')}
+																	className='settings-btn'
+																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+																	icon={<SettingsIcon />}
+																	text={t('attributesLabel')}
+																/>
+
+																<OKRButton
+																	handleClick={() => deleteNewKeyResult(okr, item)}
+																	className='delete-btn'
+																	icon={<DeleteIcon />}
+																	text={t('delete')}
+																/>
+															</Box>
+														)}
 													</Box>
 												</ListItem>
 
-												<ListItem className='okr-col2'>
-													<Box className='okr-col2 contributors'>
-														<Box className='contributors-avatar-group'>
-															<Avatar
-																className='contributor-owner'
-																key={`user-icon`}
-																alt={`${okr.firstName} ${okr.lastName}`}
-																src={okr.imagePath || ''}
-															>
-																{getUserName({
-																	firstName: okr.firstName || '',
-																	lastName: okr.lastName || '',
-																	fullName: okr.fullName || '',
-																})}
-															</Avatar>
-															<AvatarGroup max={3} className='contributor-list'>
-																<Skeleton variant='circle' animation={false}>
-																	<Avatar />
-																</Skeleton>
-																<Skeleton variant='circle' animation={false}>
-																	<Avatar />
-																</Skeleton>
-															</AvatarGroup>
-														</Box>
-													</Box>
-												</ListItem>
+												{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
+													<Fragment>
+														<ListItem className='okr-col2 contributors newKrList'>
+															<Box className='okr-col2'>
+																<Box className='contributors-avatar-group'>
+																	<Avatar
+																		className='contributor-owner'
+																		key={`user-icon`}
+																		alt={`${okr.firstName} ${okr.lastName}`}
+																		src={okr.imagePath || ''}
+																	>
+																		{getUserName({
+																			firstName: okr.firstName || '',
+																			lastName: okr.lastName || '',
+																			fullName: okr.fullName || '',
+																		})}
+																	</Avatar>
+																	<AvatarGroup max={3} className='contributor-list'>
+																		<Skeleton variant='circle' animation={false}>
+																			<Avatar />
+																		</Skeleton>
+																		<Skeleton variant='circle' animation={false}>
+																			<Avatar />
+																		</Skeleton>
+																	</AvatarGroup>
+																</Box>
+															</Box>
+														</ListItem>
 
-												<ListItem className='okr-col3'>
-													<Box className='date-settings'>
-														<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
-														<Typography variant='body2'>
-															{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
-														</Typography>
-													</Box>
-												</ListItem>
-												<ListItem className='okr-col4'>
-													<OkrProgressBar
-														parentOkr={okr}
-														okr={okr}
-														type={'kr'}
-														t={t}
-														updateProgress={updateProgress}
-														showEditLoader={showEditLoader}
-														currentUser={currentUser}
-														okrMasterData={okrMasterData}
-														teamsOkr={props.teamsOkr}
-														showArchiveList={showArchiveList}
-														newKr={true}
-													/>
-												</ListItem>
+														<ListItem className='okr-col3 newKrList'>
+															<Box className='date-settings'>
+																<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+																<Typography variant='body2'>
+																	{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
+																</Typography>
+															</Box>
+														</ListItem>
+														<ListItem className='okr-col4 newKrList'>
+															<OkrProgressBar
+																parentOkr={okr}
+																okr={okr}
+																type={'kr'}
+																t={t}
+																updateProgress={updateProgress}
+																showEditLoader={showEditLoader}
+																currentUser={currentUser}
+																okrMasterData={okrMasterData}
+																teamsOkr={props.teamsOkr}
+																showArchiveList={showArchiveList}
+																newKr={true}
+															/>
+														</ListItem>
+													</Fragment>
+												): ''}
 											</List>
 										</Box>
 									</Box>
