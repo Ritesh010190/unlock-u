@@ -165,14 +165,16 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		const regexp = /^[0-9\b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
-			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
+			// newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
-			delayedQuery({
-				goalKeyId: okr.goalKeyId || okr.krId,
-				assignmentTypeId: assignmentTypeId,
-				newValue: newValue,
-				currentYear: currentYear,
-			});
+			if (regexp.test(newValue)) {
+				delayedQuery({
+					goalKeyId: okr.goalKeyId || okr.krId,
+					assignmentTypeId: assignmentTypeId,
+					newValue: newValue,
+					currentYear: currentYear,
+				});
+			}
 		}
 	};
 
