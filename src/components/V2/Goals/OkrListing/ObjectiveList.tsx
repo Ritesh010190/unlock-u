@@ -747,7 +747,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										className='add-key-btn'
 										handleClick={(e: any) => addNewKeyResult(e, okr)}
 										icon={<AddIconSvg />}
-										text={'Add Key Result s'}
+										text={'Add Key Result'}
 									/>
 								</Fragment>
 							)}
