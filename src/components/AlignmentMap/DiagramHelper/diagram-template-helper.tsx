@@ -1,13 +1,13 @@
 import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import '../../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../../images/okrFlag.svg';
-import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
+import { IndividualSmallIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../../images/krFlag.svg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getCurrentUserDetails, getMonthDate } from '../../../config/utils';
+import { getMonthDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -21,6 +21,8 @@ import AlertDialog from '../../Common/Dialog';
 import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramJsonHelper } from './diagram-json-helper';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { Collapse } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -218,11 +220,7 @@ export class DiagramTemplateHelper {
 							this.props.fetchOkr();
 							this.props.getAlignmentData();
 						} else {
-							this.setSnackbarProps({
-								show: true,
-								message: t('someErrorOccurred'),
-								variant: 'error',
-							});
+							this.setSnackbarProps({ show: true, message: response?.data?.messageList, variant: 'error' });
 							this.setKrLoader(false);
 						}
 						this.setKRAttrDateError(this.defaultKRDateError);
@@ -443,6 +441,16 @@ export class DiagramTemplateHelper {
 							this.props.setGoalDetail({});
 							this.props.fetchOkr();
 							this.props.getAlignmentData();
+						} else if (response && response.data && response.data.status === 400) {
+							const { enqueueSnackbar } = useSnackbar();
+							const responseAPI = response.data.messageList;
+							const keys = Object.keys(responseAPI);
+							const messages = keys.map((item) => responseAPI[item]);
+							enqueueSnackbar(`${messages} `, {
+								variant: 'error',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						}
 					}
 				} else {
