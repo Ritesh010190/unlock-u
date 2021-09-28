@@ -132,46 +132,50 @@ export default class TeamMap extends SampleBase {
 	}
 
 	checkUnreadFeedback(data) {
-		const unreadFeedback =
-			data &&
-			data.length > 0 &&
-			data.filter((item) => {
-				if (item.isMyOkr && item.isUnreadFeedback) {
-					return true;
-				}
-				const krList =
-					item.isMyOkr &&
-					item.okrViewKeyResults.length > 0 &&
-					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
-				if (krList && krList.length > 0) {
-					return true;
-				}
-				return false;
-			});
+		const { alignResult } = this.props;
 
-		// console.log('unreadFeedback99', unreadFeedback);
-		return unreadFeedback && unreadFeedback.length;
+		const allUnread = alignResult.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+
+		const teamUnread = data.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+
+		// const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
+
+		// console.log('team', this.props, allUnread);
+		return {
+			allUnread: allUnread.length + teamUnread.length,
+			teamUnread: teamUnread.length,
+		};
+	}
+
+	markDataRead(data, objectiveId, krId) {
+		data.forEach((item) => {
+			if (item.objectiveId === objectiveId) {
+				if (krId) {
+					item.okrViewKeyResults.forEach((i) => {
+						if (i.krId === krId) {
+							i.isUnreadFeedback = false;
+						}
+						this.refreshNodeData(item);
+					});
+				} else {
+					item.isUnreadFeedback = false;
+					this.refreshNodeData(item);
+				}
+			}
+		});
 	}
 
 	viewFeedbackUpdate(nextProps) {
 		if (nextProps.alignmentMapAction.value && nextProps.alignmentMapAction.value.length) {
 			let objectiveId = nextProps.alignmentMapAction.value[0].objectiveId;
 			let krId = nextProps.alignmentMapAction.value[0].krId;
-			alignmentData.forEach((item) => {
-				if (item.objectiveId === objectiveId) {
-					if (krId) {
-						item.okrViewKeyResults.forEach((i) => {
-							if (i.krId === krId) {
-								i.isUnreadFeedback = false;
-							}
-							this.refreshNodeData(item);
-						});
-					} else {
-						item.isUnreadFeedback = false;
-						this.refreshNodeData(item);
-					}
-				}
-			});
+			this.markDataRead(alignmentData, objectiveId, krId);
+			const { alignResult } = this.props;
+			this.markDataRead(alignResult, objectiveId, krId);
 			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 	}
@@ -677,6 +681,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		return connector;
 	}

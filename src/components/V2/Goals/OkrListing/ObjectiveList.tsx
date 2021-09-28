@@ -29,6 +29,9 @@ import AlertDialog from '../../../Common/Dialog';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import DeltaKrPopper from '../../../Common/DeltaKrPopper';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import { VirtualAlignment } from '../../../Common/VirtualAlignment';
+import _ from 'lodash';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -61,6 +64,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		okrMasterData,
 		highlightGoalId,
 		listOkrResult,
+		virtualAlignment,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -295,7 +299,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * @returns
 	 */
 
-	const hasPendingKr = (objective: any) => {
+	const hasPendingKr = (objective: any, kr: any) => {
 		let isPending = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
@@ -303,7 +307,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					objectiveKr.contributors.forEach((contributor: any) => {
 						if (
 							contributor.employeeId === userDetail.employeeId &&
-							contributor.krStatusId === Enums.KR_STATUS_PENDING
+							contributor.krStatusId === Enums.KR_STATUS_PENDING &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
 						) {
 							isPending = true;
 						}
@@ -313,23 +318,84 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const checkCanAddKr = (objective: any) => {
+	const checkCanAddKr = (objective: any, kr: any) => {
 		if (objective.teamId > 0) {
 			if (
 				objective.importedId === 0 &&
 				(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 			) {
-				return hasPendingKr(objective);
+				return hasPendingKr(objective, kr);
 			}
 		} else if (
 			objective.goalTypeId === 2 &&
 			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 		) {
-			return hasPendingKr(objective);
+			return hasPendingKr(objective, kr);
 		} else if (objective.goalTypeId === 2) {
-			return hasPendingKr(objective);
+			return hasPendingKr(objective, kr);
 		}
 		return false;
+	};
+
+	const [open, setOpen] = useState<boolean>(false);
+
+	const handleViewAllVirtualAlignments = () => {
+		setOpen(true);
+	};
+
+	const handleDrawerClose = (event: any) => {
+		event.preventDefault();
+		setOpen(false);
+	};
+
+	const [virtualAlignmentList, setVirtualAlignmentList] = useState<any>([]);
+	const [virtualAlignmentListPopUp, setVirtualAlignmentListPopUp] = useState<any>([]);
+
+	const getVirtuals = async () => {
+		const data = `goalObjectiveId=${okr.goalObjectiveId}`;
+		const resp = await virtualAlignment(data);
+
+		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			let non_duplicated_data = _.uniqBy(resp?.data?.entity?.virtualDetails, 'employeeId');
+			setVirtualAlignmentListPopUp(non_duplicated_data);
+			setVirtualAlignmentList(resp.data?.entity);
+		}
+	};
+	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortingColumn, setSortingColumn] = useState('');
+
+	/**
+	 * Handle sorting for virtual alignment list in drawer
+	 * @param e HTML Event
+	 * @param column String
+	 */
+
+	const sortVirtualAlignmentList = (e: any, column: string) => {
+		let sortClass = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+		let alignList = virtualAlignmentList.virtualDetails;
+		// @ts-ignore: Unreachable code error
+		let list = _.orderBy(alignList, column, sortClass);
+		setVirtualAlignmentList({
+			...virtualAlignmentList,
+			virtualDetails: list,
+		});
+		setSortOrder(sortClass);
+		setSortingColumn(column);
+	};
+
+	const isCollaboratorOkr = (objective: any) => {
+		let isColaborator = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.isCollaborator === true) {
+					isColaborator = true;
+				}
+			});
+		}
+		return isColaborator;
 	};
 
 	return (
@@ -409,14 +475,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										)}
 								</Box>
 							</ListItem>
-							<ListItem className='okr-col2'>
+							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
 										okr.contributors && okr.contributors.length
-											? okr.contributors.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+											? okr.contributors
+													.slice(1, okr.contributors.length)
+													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 											: []
 									}
+									okr={okr}
 									addButtonClassName='add-btn'
 									avatarClassName=''
 									isButtonVisible={false}
@@ -424,13 +493,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
-									isOnHoverVisible={false}
+									isOnHoverVisible={!currentUser && !props.teamsOkr}
+									viewType='okrList'
+									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
+									virtualAlignmentList={virtualAlignmentList}
+									virtualAlignmentListPopUp={virtualAlignmentListPopUp}
+									getVirtuals={getVirtuals}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
 									<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
-									<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+									<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col4'>
@@ -570,7 +644,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 && checkCanAddKr(okr))) && (
+															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -650,7 +724,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
 													<Box className='calender-date'>{getMonthDate(kr.dueDate)}</Box>
-													<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+													<Typography variant='body2'>
+														{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
+													</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
@@ -745,7 +821,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && checkCanAddKr(okr) && (
+							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null) && (
 								<Fragment>
 									<OKRButton
 										className='add-key-btn'
@@ -798,9 +874,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								)}
 							</Box>
 							{!isLocked &&
-								(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-									isAddClicked ||
-									(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)) && (
+								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length) ||
+									(okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											isAddClicked ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)))) && (
 									<Box onClick={handleUserClickOnCard}>
 										<OKRButton
 											className='button-blue-text'
@@ -826,6 +904,29 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					modalOpen={krModalProps.open}
 				/>
 			)}
+
+			<OKRDrawer
+				open={open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
+				// loader={loader}
+				children={
+					<VirtualAlignment
+						t={t}
+						okr={okr}
+						virtualAlignmentList={virtualAlignmentList}
+						sortVirtualAlignmentList={sortVirtualAlignmentList}
+						sortOrder={sortOrder}
+						sortingColumn={sortingColumn}
+					/>
+				}
+				moreButton={false}
+				handleDrawerClose={(event: any) => handleDrawerClose(event)}
+				handleSaveClick={(event: any) => handleDrawerClose(event)}
+				handleCancelClick={(event: any) => handleDrawerClose(event)}
+				hideDefaultButton={true}
+				// isSaveButtonDisabled={isGoalAttributeUpdated()}
+			/>
 		</Fragment>
 	);
 };

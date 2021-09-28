@@ -12,6 +12,7 @@ import {
 	MenuItem,
 	Menu,
 	MenuList,
+	Button,
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../../Common/DatePicker';
@@ -102,7 +103,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				dueDate: getDateDifference(keyData?.dueDate, 'dueDate'),
 			};
 		}
-		if (keyDescription) {
+		if (keyDescription && type !== 2) {
 			myObj = {
 				...myObj,
 				keyResult: keyDescription,
@@ -185,7 +186,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 		}
 
-		type === 1 &&
+		(type === 1 || type === 2) &&
 			setKRContributorDetailDashboard({
 				...contributorDefaultData,
 				...myObj,
@@ -416,7 +417,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			});
 		}
 
-		type === 1 &&
+		(type === 1 || type === 2) &&
 			setKRContributorDetailDashboard({
 				...krContributorDetailDashboard,
 				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
@@ -520,7 +521,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								onChange={(event: any) => {
 									const { value } = event.target;
 									setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
-									type === 1 &&
+									(type === 1 || type === 2) &&
 										setKRContributorDetailDashboard({
 											...krContributorDetailDashboard,
 											objectiveName: value,
@@ -555,7 +556,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, keyResult: value });
 								setKRAttrDateError(defaultKRDateError);
-								type === 1 &&
+								(type === 1 || type === 2) &&
 									setKRContributorDetailDashboard({
 										...krContributorDetailDashboard,
 										keyResult: value,
@@ -586,7 +587,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								setOpenCalender(false);
 								setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
 								setKRAttrDateError(defaultKRDateError);
-								type === 1 &&
+								(type === 1 || type === 2) &&
 									setKRContributorDetailDashboard({
 										...krContributorDetailDashboard,
 										startDate: formatDate(new Date(date)),
@@ -616,7 +617,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									...krContributorDetail,
 									startDate: formatDate(new Date(details.endOfMonthDate)),
 								});
-								type === 1 &&
+								(type === 1 || type === 2) &&
 									setKRContributorDetailDashboard({
 										...krContributorDetailDashboard,
 										startDate: formatDate(new Date(details.endOfMonthDate)),
@@ -632,7 +633,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
 								setOpenCalender(false);
 								setKRAttrDateError(defaultKRDateError);
-								type === 1 &&
+								(type === 1 || type === 2) &&
 									setKRContributorDetailDashboard({
 										...krContributorDetailDashboard,
 										dueDate: formatDate(new Date(date)),
@@ -655,7 +656,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								});
 								setOpenCalender(false);
 								setKRAttrDateError(defaultKRDateError);
-								type === 1 &&
+								(type === 1 || type === 2) &&
 									setKRContributorDetailDashboard({
 										...krContributorDetailDashboard,
 										dueDate: formatDate(new Date(details.endOfMonthDate)),
@@ -718,7 +719,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, startValue: value });
-												type === 1 &&
+												(type === 1 || type === 2) &&
 													setKRContributorDetailDashboard({
 														...krContributorDetailDashboard,
 														startValue: value,
@@ -775,7 +776,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, targetValue: value });
 												setKRAttrDateError(defaultKRDateError);
-												type === 1 &&
+												(type === 1 || type === 2) &&
 													setKRContributorDetailDashboard({
 														...krContributorDetailDashboard,
 														targetValue: value,
@@ -814,7 +815,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							onChange={(event: any) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, krAssignerMessage: value });
-								type === 1 &&
+								(type === 1 || type === 2) &&
 									setKRContributorDetailDashboard({
 										...krContributorDetailDashboard,
 										krAssignerMessage: value,
@@ -934,7 +935,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</form>
-				{type === 2 && (
+				{/*type === 2 && (
 					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 						<OKRButton
@@ -944,7 +945,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							handleClick={onHandleSaveClick}
 						/>
 					</Box>
-				)}
+				)*/}
 			</Box>
 		);
 	};
@@ -968,7 +969,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					)}
 				</Fragment>
 			) : (
-				getBecomeAContributor()
+				<Box className='okr-drawer-content'>{getBecomeAContributor()}</Box>
 			)}
 		</Fragment>
 	);

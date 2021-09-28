@@ -46,6 +46,7 @@ import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
+import { resetOkr } from '../action/myGoal';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -61,6 +62,7 @@ export default function AppRoutes(props) {
 			setLoginAs('admin');
 			history.push(ORGANIZATIONS);
 
+			store.dispatch(resetOkr());
 			store.dispatch(updateRoute(ORGANIZATIONS));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');

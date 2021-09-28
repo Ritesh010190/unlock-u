@@ -171,7 +171,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												module='goal'
 											/>
 										</Box>
-										<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
+										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 									</Box>
 								</Box>
 								<Box className='okr-col4'>

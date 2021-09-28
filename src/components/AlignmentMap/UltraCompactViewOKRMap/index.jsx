@@ -26,7 +26,8 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+// import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
@@ -43,8 +44,8 @@ let diagramRendered = false;
 export default class UltraCompactViewOKRMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		const { alignResult } = this.props;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+		// const { alignResult } = this.props;
+		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
@@ -107,25 +108,15 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 	}
 
 	checkUnreadFeedback(data) {
-		const unreadFeedback =
-			data &&
-			data.length > 0 &&
-			data.filter((item) => {
-				if (item.isMyOkr && item.isUnreadFeedback) {
-					return true;
-				}
-				const krList =
-					item.isMyOkr &&
-					item.okrViewKeyResults.length > 0 &&
-					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
-				if (krList && krList.length > 0) {
-					return true;
-				}
-				return false;
-			});
+		const allUnread = data.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+		const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
 
-		// console.log('unreadFeedback99', unreadFeedback);
-		return unreadFeedback && unreadFeedback.length;
+		return {
+			allUnread: allUnread.length,
+			teamUnread: teamUnread.length,
+		};
 	}
 
 	viewFeedbackUpdate(nextProps) {
@@ -134,7 +125,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 			let krId = nextProps.alignmentMapAction.value[0].krId;
 			alignmentData.forEach((item) => {
 				if (item.objectiveId === objectiveId) {
-					if (krId) {
+					if (krId && krId !== objectiveId) {
 						item.okrViewKeyResults.forEach((i) => {
 							if (i.krId === krId) {
 								i.isUnreadFeedback = false;
@@ -282,7 +273,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<UltraCompactStandaloneCard
+					<StandaloneCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -293,6 +284,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
+						tabFilter={this.props.tabFilter}
 					/>
 				);
 			}
@@ -619,6 +611,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		return connector;
 	}

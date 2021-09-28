@@ -175,6 +175,7 @@
 		background: $backgroundColor1;
 		@include border-radius(5px);
 		box-shadow: 0px 0px 5px $color3Light4;
+		cursor: pointer;
 		&:last-child {
 			margin-right: 0;
 		}
@@ -194,6 +195,9 @@
 					}
 				}
 			}
+		}
+		&.active{
+			box-shadow: 0px 10px 15px $color3Light5;
 		}
 	}
 	&.team-progress-cards {

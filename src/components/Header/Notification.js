@@ -263,7 +263,7 @@ export default function Notification(props) {
 					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
 					if (feedbackDetail.status === 200) {
 						setFeedbackRedirection(true);
-						setFeedbackData({ ...feedbackDetail.data, feedbackRequestId: id });
+						setFeedbackData({ ...feedbackDetail.data, feedbackRequestId: id, feedbackItem: item });
 						handleNotificationClose();
 					}
 				}
@@ -644,6 +644,7 @@ export default function Notification(props) {
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
 					setFeedback={() => {}}
+					feedbackOnData={feedbackData}
 				/>
 			)}
 			{pfRedirection && Boolean(showPersonalFeedback) && (

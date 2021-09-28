@@ -52,7 +52,7 @@ import {
 	commentFeedback,
 	fetchFeedback,
 } from '../../action/feedback';
-import { resetAlignment } from '../../action/alignment';
+import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
 
 import Header from '../../components/Header';
 
@@ -148,6 +148,7 @@ const mapDispatchToProps = (dispatch) =>
 			viewPersonalFeedback,
 			personalFeedbackDetail,
 			personalFeedbackAcceptReject,
+			setAlignmentMapAction,
 		},
 		dispatch
 	);

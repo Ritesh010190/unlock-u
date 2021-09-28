@@ -11,6 +11,7 @@ import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
+import { WithoutHttpDefaultOrigin } from '../../../config/constant';
 
 export default function Login(props) {
 	const staticData = {
@@ -34,7 +35,7 @@ export default function Login(props) {
 		const { instance, accounts } = useMsal();
 		const isAuthenticated = useIsAuthenticated();
 		const signInStatus = getLocalStorageItem('signInStatus');
-		const origin = window.location.host.indexOf('localhost') >= 0 ? 'dev.unlockokr.com' : window.location.host;
+		const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 
 		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
