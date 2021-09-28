@@ -345,7 +345,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}
 					id='async-pagination'
-					clearButton
 					multiple={multiple}
 					isLoading={loading}
 					paginate
@@ -391,7 +390,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
-														{t('mySelfLabel')}
+														Myself
 													</Typography>
 												)}
 											</Typography>
@@ -411,7 +410,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													`${option.designation}`
 												)}
 											</Typography>
-											{showTeamsUsersOnly && option?.self !== true && option.organisationName && (
+											{showTeamsUsersOnly && option?.self !== true && (
 												<Box className='teams-chips'>
 													<Chip
 														className='chip'

@@ -582,8 +582,3 @@ export const formatNumberWithCommas = (num) => {
 	}
 	return num;
 };
-
-export const getTeamFilterQueryString = (filterArray) => {
-	let filters = filterArray && filterArray.length ? filterArray.map((item) => `teamId=${item.teamId}`).join('&') : '';
-	return (filters = filters ? `&${filters}` : '');
-};

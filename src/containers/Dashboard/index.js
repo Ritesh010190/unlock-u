@@ -47,7 +47,6 @@ import {
 	getLinkObjectiveData,
 	changeOwnerData,
 	getRecentContributordDetail,
-	virtualAlignment,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter } from '../../action/alignment';
@@ -209,7 +208,6 @@ const mapDispatchToProps = (dispatch) =>
 			addAlignmentFilter,
 			getRecentContributordDetail,
 			fetchNotification,
-			virtualAlignment,
 		},
 		dispatch
 	);

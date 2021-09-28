@@ -107,7 +107,6 @@ export const PEOPLE_MAP_LIST = `${AlignmentMap}/People/PeopleView`;
 export const ALIGNMENT_TEAM_LIST = `${AlignmentMap}/Alignment/TeamsOkr`;
 export const ALIGNMENT_DIRECT_REPORTS_LIST = `${OkrManagement}/Dashboard/DirectReports`;
 export const UPDATE_PROGRESS = `${OkrManagement}/MyGoals/UpdateKrValueAlignmentMap`;
-export const UPDATE_DUE_DATE = `${OkrManagement}/MyGoals/UpdateDueDate`;
 
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
@@ -152,7 +151,6 @@ export const PERSONAL_FEEDBACK_DETAIL = `${FEEDBACK_BASE_URL}/PersonalizeFeedbac
 export const PERSONAL_FEEDBACK_ACCEPT_REJECT = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/ApproveRejectRequest`;
 export const GET_LINK_OBJECTIVE_DATA = `${OkrManagement}/MyGoals/LinkObjectiveDetail`;
 export const OWNER_CHANGE_DATA = `${OkrManagement}/MyGoals/ChangeOwner`;
-export const VIRTUAL_ALIGNMENT = `${OkrManagement}/Dashboard/VirtualAlignment`;
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;

@@ -189,7 +189,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('goalAttributeText')}
+				headerTitle={'Objective Attributes'}
 				loader={loader}
 				children={
 					<GoalAttributeDetail

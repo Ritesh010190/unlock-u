@@ -30,7 +30,6 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
-	const [popupView, setPopupView] = useState<number>(0);
 
 	const expandCollapseAll = (type: number) => {
 		if (type === 1) {
@@ -170,7 +169,6 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					contributorDetails={contributorDetails}
 					loginUserAvatar={false}
 					poperContainer={false}
-					popupView={popupView}
 				/>
 			)}
 		</Fragment>

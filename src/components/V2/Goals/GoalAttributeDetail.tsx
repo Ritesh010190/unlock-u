@@ -23,7 +23,6 @@ import {
 	TeamIcon,
 	VirtualDeleteIcon,
 	LinkingIcon,
-	VirtualLinkContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
@@ -57,8 +56,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		goalDetail,
 		updateGoalDueDate,
 		updateGoalStartDate,
-		updateStartDate,
-		updateDueDate,
 		updateModalProps,
 		setUpdateModalProps,
 		isCoachValue,
@@ -145,8 +142,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					fullname: goalDetail.okr.teamName,
 					backGroundColorCode: goalDetail.okr.backGroundColorCode,
 					colorCode: goalDetail.okr.colorCode,
-					teamLogo: goalDetail.okr.imagePath,
-					teamMembersCount: goalDetail.okr.membersCount,
 				},
 			]);
 			setShowChips(true);
@@ -159,8 +154,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamOkrRequests: selectedTeamData,
 			teamId: selectedTeamData[0].id,
 			teamName: selectedTeamData[0].fullname,
-			teamLogo: selectedTeamData[0].imagePath,
-			teamMembersCount: selectedTeamData[0].membersCount,
 			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
 			selectedTeamTextColor: selectedTeamData[0].colorCode,
 			owner: coachTeam[0].organisationHead,
@@ -179,8 +172,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamOkrRequests: selectedTeamData,
 			teamId: selectedTeamData[0].id,
 			teamName: selectedTeamData[0].fullname,
-			teamLogo: selectedTeamData[0].imagePath,
-			teamMembersCount: selectedTeamData[0].membersCount,
 			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
 			selectedTeamTextColor: selectedTeamData[0].colorCode,
 			owner: loggedInUserDetail.employeeId,
@@ -215,8 +206,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							teamOkrRequests: selectedTeams,
 							teamId: selectedTeams[0].id,
 							teamName: selectedTeams[0].fullname,
-							teamLogo: selectedTeams[0].imagePath,
-							teamMembersCount: selectedTeams[0].membersCount,
 							selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
 							selectedTeamTextColor: selectedTeams[0].colorCode,
 							isCoach: isCoachValue,
@@ -610,66 +599,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
-	const checkKrDueDate = (date: any) => {
-		const { okr } = goalDetail;
-		let datesDifferenceInDays = false;
-		okr.myGoalsDetails.find((item: any) => {
-			datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isBefore(
-				new Date(formatDate(date) || new Date()),
-				'days'
-			);
-		});
-		return datesDifferenceInDays;
-	};
-
-	const checkKrStartDate = (date: any) => {
-		const { okr } = goalDetail;
-		let datesDifferenceInDays = false;
-		okr.myGoalsDetails.find((item: any) => {
-			datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isBefore(
-				new Date(formatDate(date) || new Date()),
-				'days'
-			);
-		});
-		console.log(datesDifferenceInDays);
-		return datesDifferenceInDays;
-	};
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
-			if (modalProps.type === 'updateDateForKR') {
-				if (modalProps.data.type === 'startDate') {
-					if (checkKrDueDate(modalProps.data.date)) {
-						enqueueSnackbar(t('goalStartDateGreaterThanDueDate'), {
-							variant: 'error',
-							autoHideDuration: 10000,
-							TransitionComponent: Collapse,
-						});
-					} else {
-						updateStartDate(modalProps.data.date);
-					}
-				} else if (modalProps.data.type === 'dueDate') {
-					if (!checkKrStartDate(modalProps.data.date)) {
-						enqueueSnackbar(t('goalDueDateGreaterThanStartDate'), {
-							variant: 'error',
-							autoHideDuration: 10000,
-							TransitionComponent: Collapse,
-						});
-					} else {
-						updateDueDate(modalProps.data.date);
-					}
-				}
-			} else {
-				setModalProps({ ...modalProps, open: false });
-				resetObjectiveId();
-			}
+			setModalProps({ ...modalProps, open: false });
+			resetObjectiveId();
 		} else {
 			if (modalProps.type === 'private') {
 				objectiveDetail.isPrivate = !modalProps.data;
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
 			}
 			setIsReset(false);
+			setModalProps({ open: false, data: '', type: '' });
 		}
-		setModalProps({ open: false, data: '', type: '' });
 	};
 	const resetObjectiveId = async () => {
 		if (modalProps.type !== 'private' && modalProps.type !== 'teams' && modalProps.type !== 'coach') {
@@ -1167,7 +1108,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
 																				secondary={
 																					loggedInUserDetail.employeeId === goalsAttribute.owner ? (
-																						<Typography variant='body2'>{t('mySelfLabel')}</Typography>
+																						<Typography variant='body2'>Myself</Typography>
 																					) : (
 																						<></>
 																					)
@@ -1235,7 +1176,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			<ListItemText
 																				className='contributor-name myself-owner'
 																				primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-																				secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
+																				secondary={<Typography variant='body2'>Myself</Typography>}
 																			/>
 																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
 																		</Box>
@@ -1301,15 +1242,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								handleDateChange={(date: any) => {
 									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										// updateGoalStartDate(date, true);
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'startDate' },
-										});
+										updateGoalStartDate(date, true);
 									} else {
 										updateGoalStartDate(date, false);
 									}
@@ -1339,15 +1272,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								handleDateChange={(date: any) => {
 									setIsSaveDisabled(false);
 									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										//updateGoalDueDate(date, true);
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'dueDate' },
-										});
+										updateGoalDueDate(date, true);
 									} else {
 										updateGoalDueDate(date, false);
 									}
@@ -1378,7 +1303,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											<li className={`objective-li `}>
 												<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 													<Box className='link-objective-label'>
-														<VirtualLinkContributorIcon />
+														<LinkingIcon />
 														{t('linkObjeativeTitle')}
 													</Box>
 													<Typography className='objective-label'>
@@ -1437,7 +1362,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
 											<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 												<Box className='link-objective-label'>
-													<VirtualLinkContributorIcon />
+													<LinkingIcon />
 													{t('linkObjeativeTitle')}
 												</Box>
 												<FormLabel component='legend' className='link_objective_desc'>

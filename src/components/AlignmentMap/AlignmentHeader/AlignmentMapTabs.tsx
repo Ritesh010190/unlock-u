@@ -46,8 +46,9 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		isUnreadFeedback,
 	} = props;
 
-	const getTabText = (text: string, isUnread: Number) => {
-		return isUnread ? (
+	const getTabText = (tab: Number) => {
+		const text = tab === 1 ? 'Team OKRs' : 'All';
+		return isUnreadFeedback ? (
 			<Badge variant='dot' className='chat-bubble' color='secondary'>
 				{text}
 			</Badge>
@@ -60,7 +61,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
 				icon={<AllOkrsIcon />}
-				label={getTabText('All', isUnreadFeedback.allUnread)}
+				label={getTabText(0)}
 				onClick={() => {
 					addTeamOkrFilter(null);
 					addAlignmentFilter([]);
@@ -71,7 +72,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 			/>
 			<Tab
 				icon={<TeamIcon />}
-				label={getTabText('Team OKRs', isUnreadFeedback.teamUnread)}
+				label={getTabText(1)}
 				onClick={() => {
 					addTeamOkrFilter(null);
 					addAlignmentFilter([]);

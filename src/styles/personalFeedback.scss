@@ -12,14 +12,14 @@
 			cursor: pointer;
 		}
 		input {
-			width: 20em;
+			width: 1.5em;
 			height: 1.5em;
 			padding-left: 1.5em;
-			border-bottom: 1.4px solid $color2Light1;
 		}
 		.Mui-focused {
 			input {
 				width: 20em;
+				border-bottom: 1px solid $color2Light1;
 			}
 		}
 		.MuiInputBase-root {

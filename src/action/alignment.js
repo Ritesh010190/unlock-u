@@ -7,7 +7,6 @@ import {
 	peopleMapAPI,
 	alignmentTeamMapAPI,
 	alignmentDirectsReportsMapAPI,
-	updateDueDateAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -212,9 +211,3 @@ export const setAlignmentMapAction = (actionData) => ({
 	status: actionData.status,
 	value: actionData.value,
 });
-
-export const updateObjetciveDueDate = (data, type) => {
-	return () => {
-		return updateDueDateAPI(data);
-	};
-};
