@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip, Avatar } from '@material-ui/core';
 import {
 	DragIndicator,
 	DeleteIcon,
@@ -18,6 +18,7 @@ import {
 	getUserDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getUserName,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -32,6 +33,7 @@ import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { VirtualAlignment } from '../../../Common/VirtualAlignment';
 import _ from 'lodash';
+import { AvatarGroup, Skeleton } from '@material-ui/lab';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -77,6 +79,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		id: 0,
 	});
 	const userDetail: any = getUserDetails();
+	const [krFocus, setKrFocus] = useState(false);
+	const handleKRFocus = () => setKrFocus(true);
+	const handleKRBlur = () => setKrFocus(false);
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -800,36 +805,147 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{newKeyList &&
 							newKeyList.length > 0 &&
 							newKeyList.map((item: any) => (
-								<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
-									<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-										<TextField
-											value={item.keyDescription}
-											className='add-kr'
-											multiline
-											rows={1}
-											placeholder='Add Key Result'
-											InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-											onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
-											error={isAddClicked && !Boolean(item.keyDescription)}
-											autoFocus
-										/>
-										<OKRButton
-											handleClick={() => deleteNewKeyResult(okr, item)}
-											className='delete-btn'
-											icon={<DeleteIcon />}
-										/>
-									</Box>
-									{item.keyDescription && item.keyDescription.trim() !== '' && (
-										<Box className='okr-field-actions'>
-											<OKRButton
-												title={t('KrAttributeText')}
-												className='settings-btn'
-												handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
-												icon={<SettingsIcon />}
-											/>
+								<Box className=''>
+									<Box
+										className='my-obj-listing-content kr-listing-content orphen-kr-content'
+										key={`newly_added_key_${item.id}`}
+										onClick={(e) => handleUserClickOnCard(e)}
+									>
+										<Box className='my-obj-listing-inner'>
+											<List component='ul'>
+												<ListItem className='okr-col1'>
+													<Box
+														className='add-kr-textfield'
+														key={`newly_added_key_${item.id}`}
+														onClick={handleUserClickOnCard}
+													>
+														<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+															<TextField
+																value={item.keyDescription}
+																className='add-kr'
+																multiline
+																rows={1}
+																placeholder='Add Key Result'
+																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+																onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+																error={isAddClicked && !Boolean(item.keyDescription)}
+																autoFocus
+																onFocus={handleKRFocus}
+																onBlur={handleKRBlur}
+															/>
+														</Box>
+														{item.keyDescription && item.keyDescription.trim() !== '' && (
+															<Box className='okr-field-actions'>
+																<OKRButton
+																	// title={t('KrAttributeText')}
+																	className='settings-btn'
+																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+																	icon={<SettingsIcon />}
+																	text={t('attributesLabel')}
+																/>
+
+																<OKRButton
+																	handleClick={() => deleteNewKeyResult(okr, item)}
+																	className='delete-btn'
+																	icon={<DeleteIcon />}
+																	text={t('delete')}
+																/>
+															</Box>
+														)}
+													</Box>
+												</ListItem>
+
+												{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
+													<Fragment>
+														<ListItem className='okr-col2 contributors newKrList'>
+															<Box className='okr-col2'>
+																<Box className='contributors-avatar-group'>
+																	<Avatar
+																		className='contributor-owner'
+																		key={`user-icon`}
+																		alt={`${okr.firstName} ${okr.lastName}`}
+																		src={okr.imagePath || ''}
+																	>
+																		{getUserName({
+																			firstName: okr.firstName || '',
+																			lastName: okr.lastName || '',
+																			fullName: okr.fullName || '',
+																		})}
+																	</Avatar>
+																	<AvatarGroup max={3} className='contributor-list'>
+																		<Skeleton variant='circle' animation={false}>
+																			<Avatar />
+																		</Skeleton>
+																		<Skeleton variant='circle' animation={false}>
+																			<Avatar />
+																		</Skeleton>
+																	</AvatarGroup>
+																</Box>
+															</Box>
+														</ListItem>
+
+														<ListItem className='okr-col3 newKrList'>
+															<Box className='date-settings'>
+																<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+																<Typography variant='body2'>
+																	{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
+																</Typography>
+															</Box>
+														</ListItem>
+														<ListItem className='okr-col4 newKrList'>
+															<OkrProgressBar
+																parentOkr={okr}
+																okr={okr}
+																type={'kr'}
+																t={t}
+																updateProgress={updateProgress}
+																showEditLoader={showEditLoader}
+																currentUser={currentUser}
+																okrMasterData={okrMasterData}
+																teamsOkr={props.teamsOkr}
+																showArchiveList={showArchiveList}
+																newKr={true}
+															/>
+														</ListItem>
+													</Fragment>
+												) : (
+													''
+												)}
+											</List>
 										</Box>
-									)}
+									</Box>
 								</Box>
+
+								// <Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
+								// 	<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+								// 		<TextField
+								// 			value={item.keyDescription}
+								// 			className='add-kr'
+								// 			multiline
+								// 			rows={1}
+								// 			placeholder='Add Key Result'
+								// 			InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+								// 			onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+								// 			error={isAddClicked && !Boolean(item.keyDescription)}
+								// 			autoFocus
+								// 		/>
+								// 		<OKRButton
+								// 			handleClick={() => deleteNewKeyResult(okr, item)}
+								// 			className='delete-btn'
+								// 			icon={<DeleteIcon />}
+								// 		/>
+								// 	</Box>
+								// 	{item.keyDescription && item.keyDescription.trim() !== '' && (
+								// 		<Box className='okr-field-actions'>
+								// 			<OKRButton
+								// 				title={t('KrAttributeText')}
+								// 				className='settings-btn'
+								// 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+								// 				icon={<SettingsIcon />}
+								// 			/>
+								// 		</Box>
+								// 	)}
+								// </Box>
 							))}
 						<Box className='key-result-action'>
 							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null) && (
