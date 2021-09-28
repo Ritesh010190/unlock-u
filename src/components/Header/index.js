@@ -146,11 +146,9 @@ export default function Header(props) {
 			enqueueSnackbar(t('givingFeedbackError'), { variant: 'error' });
 		}
 
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
+		setTimeout(() => {
+			resetFeedback();
+		}, 2000);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
 
