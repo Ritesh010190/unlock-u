@@ -201,23 +201,17 @@ export const KrContributorList: React.FC<any> = (props) => {
 						<List component='ul' disablePadding>
 							<ListItem className='user-col1'>
 								<Typography variant='body2'>
-									<span className='sortable-label'>
-										{t('nameLabel')} <SortIcon />
-									</span>
+									<span className='sortable-label'>{t('nameLabel')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
 								<Typography variant='body2'>
-									<span className='sortable-label'>
-										{t('startTarget')} <SortIcon />
-									</span>
+									<span className='sortable-label'>{t('startTarget')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col3'>
 								<Typography variant='body2'>
-									<span className='sortable-label'>
-										{t('commonDueDate')} <SortIcon />
-									</span>
+									<span className='sortable-label'>{t('commonDueDate')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
