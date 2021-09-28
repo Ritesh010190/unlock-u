@@ -99,11 +99,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		if (newKeyList.length > 0 && newKeyList.find((item: any) => item.keyDescription && item.keyDescription !== '')) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
-		} else if (newKeyList.length === 0) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
-		}
+		setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
 	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
