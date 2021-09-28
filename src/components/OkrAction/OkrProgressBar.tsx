@@ -1038,7 +1038,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
-			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList ? (
+			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr ? (
 				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
