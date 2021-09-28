@@ -1,29 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import {
-	Box,
-	List,
-	ListItem,
-	TextField,
-	Typography,
-	InputAdornment,
-	FormLabel,
-	Avatar,
-	Chip,
-	Tooltip,
-} from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import {
-	abbreviateNumber,
-	getKRStatus,
-	getMonthDate,
-	getRandomBackgroundColor,
-	getRandomColor,
-	getUserDetails,
-	getUserName,
-} from '../../../../config/utils';
+import { abbreviateNumber, getKRStatus, getMonthDate } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import { OKRPopover } from '../../../Common/OKRPopover';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 
 export const KrContributorList: React.FC<any> = (props) => {
@@ -37,14 +19,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 		getCurrencyIcon,
 		okrMasterData,
 		onDeleteContributor,
-		onEditContributor,
 		goalTypeId,
-		teamDetails,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
-	const loggedInUserDetail = getUserDetails();
 	useEffect(() => {
 		setAddOpen(false);
 	}, [contributorDetails]);
@@ -102,15 +81,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 					{`${abbreviateNumber(item.targetValue) || 0}`}
 				</>
 			);
-		} else if (selectedMetric.metricId === 4 || selectedMetric.metricId === 5) {
-			component = <>{`${selectedMetric.description}`}</>;
 		}
 
 		return component;
 	};
 	const expandCollapseHandleClick = (event: any, item: any) => {
-		event.stopPropagation();
-		if (expandContributor && expandContributor.employeeId === item.employeeId) {
+		if (expandContributor) {
 			setExpandContributor(null);
 			setAddAnchorEl(null);
 			setAddOpen(false);
@@ -186,38 +162,32 @@ export const KrContributorList: React.FC<any> = (props) => {
 		);
 	};
 	const getContributorStatus = (item: any, type: Number) => {
-		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
-		if (item.isSelfCreation === true) {
-			statusName = t('selfLabel');
-		}
+		const statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
 		return type === 1 ? statusName : statusName.toLowerCase();
 	};
 
 	return (
-		<Box className='contributors-list-panel'>
+		<Box>
 			{contributorDetails && contributorDetails.length ? (
 				<Box className='kr-contributor-listing' onClick={() => {}}>
 					<Box className='kr-contributor-list-head'>
-						<List component='ul' disablePadding>
+						<List component='ul'>
 							<ListItem className='user-col1'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('nameLabel')}</span>
-								</Typography>
+								<Typography variant='body2'>{t('nameLabel')}</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('startTarget')}</span>
-								</Typography>
+								<Typography variant='body2'>{t('currentTarget')}</Typography>
 							</ListItem>
 							<ListItem className='user-col3'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('commonDueDate')}</span>
-								</Typography>
+								<Typography variant='body2'>{t('commonDueDate')}</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
 								<Typography variant='body2' className=''>
 									{t('acceptance')}
 								</Typography>
+							</ListItem>
+							<ListItem className='user-col5'>
+								<Box className='btn-wrap'>{t('action')}</Box>
 							</ListItem>
 						</List>
 					</Box>
@@ -226,15 +196,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 							contributorDetails.map((item: any) => (
 								<Box
 									key={item.employeeId}
-									className={`kr-contributor-list-row ${
-										expandContributor && expandContributor.employeeId === item.employeeId ? 'expanded-contributor' : ''
-									}`}
+									className='kr-contributor-list-row'
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}
 								>
-									<Box className='contributor-expand-collapse-view'>
+									<Box>
 										<List component='ul'>
 											<ListItem className='user-col1'>
-												<Box className='contributor-user-details'>
+												<Box display='flex'>
 													<UserAvatarGroup
 														contributorDetails={[{ ...item }]}
 														avatarClassName=''
@@ -247,20 +215,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
-														{teamDetails && teamDetails.teamName && (
-															<Box className='teams-chips'>
-																<Tooltip title={teamDetails.teamName} arrow>
-																	<Chip
-																		className='chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
-																			color: getRandomColor(teamDetails?.colorCode),
-																		}}
-																		label={teamDetails.teamName}
-																	/>
-																</Tooltip>
-															</Box>
-														)}
 													</Box>
 												</Box>
 											</ListItem>
@@ -268,150 +222,25 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
 											</ListItem>
 											<ListItem className='user-col3'>
-												<Typography variant='body1'>
-													{getMonthDate(item?.dueDate || objectiveEndDate)}
-													<Typography variant='body2'>
-														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-															? props.goalDetail.okr.dueCycle
-															: props.objectiveDetail.dueCycle}
-													</Typography>
-												</Typography>
+												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
 											</ListItem>
 
 											<ListItem className='user-col4'>
 												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
 													{getContributorStatus(item, 1)}
 												</Typography>
+											</ListItem>
+
+											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
 													<OKRButton
-														className='edit-btn'
 														disabled={false}
-														icon={<EditIcon />}
-														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
+														icon={<DeleteIcon />}
+														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
 													/>
-													{expandContributor && expandContributor.employeeId === item.employeeId && (
-														<OKRButton
-															disabled={false}
-															icon={<DeleteIcon />}
-															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-														/>
-													)}
 												</Box>
 											</ListItem>
 										</List>
-										{expandContributor && expandContributor.employeeId === item.employeeId && (
-											<Box className='kr-assign-contributor-attr'>
-												<form className='okr-attributes-form' noValidate autoComplete='off'>
-													{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
-														<Box className='kr-field-row'>
-															<FormLabel component='legend'>{t('objective')}</FormLabel>
-															<Typography>
-																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-															</Typography>
-														</Box>
-													) : goalTypeId !== 1 ? (
-														<></>
-													) : (
-														<Box className='kr-field-row'>
-															<FormLabel component='legend'>{t('objective')}</FormLabel>
-															<Typography>
-																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-															</Typography>
-														</Box>
-													)}
-													<Box className='kr-field-row'>
-														<FormLabel component='legend'>{t('keyResult')}</FormLabel>
-														<Typography>
-															{expandContributor?.keyResult ||
-																keyData?.keyDescription ||
-																keyAttribute?.keyDescription ||
-																''}
-														</Typography>
-													</Box>
-												</form>
-												{(expandContributor.krAssignerMessage || expandContributor.krAssigneeMessage) && (
-													<Box className='message-trail'>
-														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-														{expandContributor.krAssignerMessage && (
-															<Box className='message-trail-first-label'>
-																<Box className='first-label-row'>
-																	<Box className='user-message-info'>
-																		{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-																			<Avatar
-																				className='user-img'
-																				alt={`${loggedInUserDetail.fullname}`}
-																				src={loggedInUserDetail.imagePath}
-																			/>
-																		) : (
-																			<Avatar
-																				className='user-img'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(
-																						loggedInUserDetail.backGroundColorCode
-																					),
-																					color: getRandomColor(loggedInUserDetail.colorCode),
-																				}}
-																			>
-																				{getUserName({
-																					firstName: loggedInUserDetail.firstName,
-																					lastName: loggedInUserDetail.lastName,
-																					fullName: loggedInUserDetail.fullName,
-																				})}
-																			</Avatar>
-																		)}
-																		<Box className='user-info'>
-																			<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
-																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-																			<Typography variant='body2'></Typography>
-																		</Box>
-																	</Box>
-																	<Box className='user-message-description'>
-																		<Typography>{expandContributor.krAssignerMessage}</Typography>
-																	</Box>
-																	{expandContributor.krAssigneeMessage && (
-																		<Box className='message-trail-second-label'>
-																			<Box className='user-message-info'>
-																				{expandContributor && expandContributor.imagePath ? (
-																					<Avatar
-																						className='user-img'
-																						alt={`${expandContributor.fullname}`}
-																						src={expandContributor.imagePath}
-																					/>
-																				) : (
-																					<Avatar
-																						className='user-img'
-																						style={{
-																							backgroundColor: getRandomBackgroundColor(
-																								expandContributor.backGroundColorCode
-																							),
-																							color: getRandomColor(expandContributor.colorCode),
-																						}}
-																					>
-																						{getUserName({
-																							firstName: expandContributor.firstName,
-																							lastName: expandContributor.lastName,
-																							fullName: expandContributor.fullName,
-																						})}
-																					</Avatar>
-																				)}
-																				<Box className='user-info'>
-																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																					<Typography variant='body2'>{expandContributor.designation}</Typography>
-																					<Typography variant='body2'></Typography>
-																				</Box>
-																			</Box>
-																			<Box className='user-message-description'>
-																				<Typography>{expandContributor.krAssigneeMessage}</Typography>
-																			</Box>
-																		</Box>
-																	)}
-																</Box>
-															</Box>
-														)}
-													</Box>
-												)}
-											</Box>
-										)}
 									</Box>
 								</Box>
 							))
@@ -420,6 +249,99 @@ export const KrContributorList: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
+			) : (
+				<></>
+			)}
+			{expandContributor ? (
+				<OKRPopover
+					popperClassName={'contributor-popup'}
+					popperInnerClass={'contributor-popup-inner'}
+					addButtonClassName='add-btn'
+					isButtonVisible={false}
+					anchorEl={addAnchorEl}
+					open={addOpen}
+					setOpen={setAddOpen}
+					setAnchorEl={setAddAnchorEl}
+					handlePopperClose={() => {
+						setAddAnchorEl(null);
+						setAddOpen(false);
+					}}
+				>
+					<Box className='kr-decline-section'>
+						<Box className='kr-decline-head' display='flex'>
+							<Box className='kr-contributor-people'>
+								<UserAvatarGroup
+									contributorDetails={[{ ...expandContributor }]}
+									avatarClassName=''
+									isButtonVisible={false}
+									isButtonDisable={true}
+									avatarGroupClassName='contributor-user-avatar'
+								/>
+								<Box className='contributor-people-info'>
+									<Typography variant='h4'>
+										{expandContributor.fullName
+											? expandContributor.fullName
+											: `${expandContributor?.firstName} ${expandContributor?.lastName}`}
+									</Typography>
+									<Typography variant='body2'>{expandContributor?.designation}</Typography>
+								</Box>
+							</Box>
+							<Box className='kr-decline-head-right'>
+								<List component='ul'>
+									<ListItem>
+										<Typography variant='body1'>
+											{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
+										</Typography>
+									</ListItem>
+									<ListItem className='edit-row'>
+										<OKRButton
+											disabled={false}
+											icon={<EditIcon />}
+											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Edit')}
+										/>
+									</ListItem>
+									<ListItem>
+										<OKRButton
+											disabled={false}
+											icon={<DeleteIcon />}
+											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Delete')}
+										/>
+									</ListItem>
+								</List>
+							</Box>
+						</Box>
+						{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
+							<Box className='kr-field-row'>
+								<FormLabel component='legend'>{t('objective')}</FormLabel>
+								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
+							</Box>
+						) : goalTypeId !== 1 ? (
+							<></>
+						) : (
+							<Box className='kr-field-row'>
+								<FormLabel component='legend'>{t('objective')}</FormLabel>
+								<Typography>{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}</Typography>
+							</Box>
+						)}
+						<Box className='kr-field-row'>
+							<FormLabel component='legend'>{t('keyResult')}</FormLabel>
+							<Typography>
+								{expandContributor?.keyResult || keyData?.keyDescription || keyAttribute?.keyDescription || ''}
+							</Typography>
+						</Box>
+						<Box className='kr-field-row'>
+							<MetricDetail />
+						</Box>
+						{expandContributor?.krAssignerMessage ? (
+							<Box className='kr-field-row'>
+								<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
+								<Typography>{expandContributor?.krAssignerMessage || ''}</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+				</OKRPopover>
 			) : (
 				<></>
 			)}

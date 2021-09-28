@@ -32,7 +32,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		viewPage,
 		addDirectReportSortBy,
 		directReportResultStatus,
-		setcarddashboard,
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -75,7 +74,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		const { name, value, id, checked } = e.target;
 		let newItem = [...selectArrayId];
 		let item = newItem.indexOf(obj.id);
-		setcarddashboard({});
+
 		if (newItem.includes(obj.id)) {
 			newItem.splice(item, 1);
 			setSelectArrayId(newItem);

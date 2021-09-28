@@ -41,7 +41,6 @@ import {
 	updateProgressApi,
 	getMyDeltaScoreAPI,
 	recentContributorAPI,
-	virtualAlignmentAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -608,12 +607,5 @@ export const changeOwnerData = (data) => {
 export const updateProgress = (data) => {
 	return () => {
 		return updateProgressApi(data);
-	};
-};
-
-//
-export const virtualAlignment = (data) => {
-	return () => {
-		return virtualAlignmentAPI(data);
 	};
 };

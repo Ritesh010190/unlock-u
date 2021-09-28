@@ -127,7 +127,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 	};
 
-	const nudgePerson = (selectedPersonDetails: any) => {
+	const nudgePerson = (selectedPersonDetails: any, type: string) => {
 		const { employeeId } = selectedPersonDetails;
 		props
 			.updateNudgePerson(`empId=${employeeId}`)
@@ -472,7 +472,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					variant='dot'
 					className='chat-bubble'
 					color='secondary'
-					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
+					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr.isUnreadFeedback)}
 				>
 					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 				</Badge>
@@ -548,7 +548,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													e.stopPropagation();
 													setAnchorEl(null);
 													setOpenMenu(false);
-													nudgePerson(okr);
+													nudgePerson(okr, type);
 												}}
 											>
 												<ListItemIcon>
@@ -562,7 +562,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									{directReports && [
 										okr.objectivesCount > 0 && okr.keyResultCount > 0 && (
 											<MenuItem
-												key={`viewOkrDirectReport`}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -604,13 +603,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</MenuItem>
 										),
 										<MenuItem
-											key={`nudgeDirectReport`}
 											onClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
 												setAnchorEl(null);
 												setOpenMenu(false);
-												nudgePerson(okr);
+												nudgePerson(okr, type);
 											}}
 										>
 											<ListItemIcon>
@@ -618,45 +616,44 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('nudgePerson')} />
 										</MenuItem>,
-										<MenuItem
-											key={`askDirectReport`}
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												openDrawer(e, 'askPersonalFeedback', okr.employeeId);
-											}}
-										>
-											<ListItemIcon>
-												<AskFeedbackIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('askFeedbackPF')} />
-										</MenuItem>,
-										<MenuItem
-											key={`giveDirectReport`}
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												openDrawer(e, 'givePersonalFeedback', okr.employeeId);
-											}}
-										>
-											<ListItemIcon>
-												<GiveFeedbackIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('giveFeedbackPF')} />
-										</MenuItem>,
-										<MenuItem
-											key={`requestDirectReport`}
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
-											}}
-										>
-											<ListItemIcon>
-												<RequestOneOnOneIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('requestOnetoOnePF')} />
-										</MenuItem>,
+										!props.peopleAlignmentMap && [
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													openDrawer(e, 'askPersonalFeedback', okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<AskFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('askFeedbackPF')} />
+											</MenuItem>,
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													openDrawer(e, 'givePersonalFeedback', okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<GiveFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('giveFeedbackPF')} />
+											</MenuItem>,
+											<MenuItem
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													openDrawer(e, 'requestOneOnOnePF', okr.employeeId);
+												}}
+											>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('requestOnetoOnePF')} />
+											</MenuItem>,
+										],
 									]}
 
 									{alignmentMap &&
@@ -696,20 +693,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
-											(okr.isVirtualLink || okr.isParentVirtualLink) && !okr.isMyOkr && (
-												<MenuItem
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														redirectViewOkr(okr.employeeId, 'okrView');
-													}}
-												>
-													<ListItemIcon>
-														<ViewPeopleOkrIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('viewOkr')} />
-												</MenuItem>
-											),
 											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && !kr.isContributor && (
 												<MenuItem
 													key={'become-a-contributor'}
@@ -785,8 +768,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
 												!currentUser &&
-												((kr?.teamId && kr?.owner === userDetail.employeeId) ||
-													(!kr?.teamId && userDetail.employeeId === kr?.employeeId)) &&
+												((kr.teamId && kr.owner === userDetail.employeeId) ||
+													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'req-feedback-okr2'}
@@ -794,31 +777,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															setAnchorEl(null);
 															if (handleKRClick) {
 																handleKRClick(kr, okr);
-															}
-															setOpenMenu(false);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('KrAttributeText')} />
-													</MenuItem>,
-												],
-
-											goalType === 'okr' &&
-												KRType === 'Standalone' &&
-												!isLocked &&
-												// !kr?.isLastStatusDraft &&
-												!currentUser &&
-												((okr?.teamId && okr?.owner === userDetail.employeeId) ||
-													(!okr?.teamId && userDetail.employeeId === okr?.employeeId)) &&
-												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
-													<MenuItem
-														key={'req-feedback-okr2'}
-														onClick={() => {
-															setAnchorEl(null);
-															if (handleKRClick) {
-																handleKRClick(okr);
 															}
 															setOpenMenu(false);
 														}}
@@ -847,7 +805,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestFeedback')} />
 													</MenuItem>,
 												],
-											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr?.isAnyFeedback)) && [
+											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && [
 												<MenuItem
 													key={'read-feedback-okr'}
 													onClick={() => {
@@ -865,7 +823,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														color='secondary'
 														invisible={
 															(goalType === 'okr' && !okr?.isUnreadFeedback) ||
-															(goalType === 'kr' && !kr?.isUnreadFeedback)
+															(goalType === 'kr' && !kr.isUnreadFeedback)
 														}
 													>
 														<ListItemText primary={t('menuItemReadFeedback')} />
@@ -933,7 +891,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>,
 										]}
-
 									{!isLocked &&
 									!currentUser &&
 									!alignmentMap &&
@@ -1103,9 +1060,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
+
 			{keyRes && keyData && (
 				<KeyResultAttributes
-					{...props}
 					open={keyRes}
 					keyData={keyData}
 					handleDrawerClose={handleDrawerClose}
@@ -1115,6 +1072,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
 					objectiveDetail={okr}
+					{...props}
 				/>
 			)}
 

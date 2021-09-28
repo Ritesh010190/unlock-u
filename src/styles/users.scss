@@ -166,16 +166,6 @@
 		box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
 		transform: translateY(-4px);
 	}
-	&.virtualAlignmentList{
-		border-bottom: 1px solid $color2Light1;
-		&:hover{
-			@include box-shadow(none);
-			transform: none;
-		}
-		&:last-child{
-			border-bottom: 0 none;
-		}
-	}
 }
 .user-listing-head,
 .user-listing-content {

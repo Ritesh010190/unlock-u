@@ -30,7 +30,6 @@ import {
 } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
-import { Enums } from '../../config/enums';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -47,8 +46,6 @@ export default function AskFeedback(props) {
 		feedbackOneOnOneStatus,
 		feedbackRequestId,
 		isTeamsFeedback,
-		getUserById,
-		kr,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId, okrViewKeyResults } = objective || {
@@ -60,33 +57,6 @@ export default function AskFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails || myGoalsDetails || okrViewKeyResults || [];
-	const [defaultId, setDefaultId] = useState(false);
-	const [checkOneOnOne, setCheckOneOnOne] = useState(false);
-
-	useEffect(() => {
-		if (defaultId === false && requestOneOnOne) {
-			let isPending = false;
-			if (
-				(type === 'kr' && kr?.krStatusId === Enums.KR_STATUS_PENDING) ||
-				(type === 'okr' && objective?.krStatusId === Enums.KR_STATUS_PENDING)
-			) {
-				isPending = true;
-			}
-			setCheckOneOnOne(isPending);
-			if (isPending === true) {
-				let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
-				setDefaultId(defaultVal);
-				getUserById &&
-					getUserById(`empId=${defaultVal}`).then((resp) => {
-						if (resp && resp.status === 200) {
-							const { data } = resp;
-							const { entity } = data;
-							onSelectedUser([entity]);
-						}
-					});
-			}
-		}
-	}, [objective.createdBy, objective.owner]);
 
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
@@ -524,36 +494,20 @@ export default function AskFeedback(props) {
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
-											{!requestOneOnOne ? (
-												<GlobalSearch
-													module={'myGoal'}
-													onSelectedUser={onSelectedUser}
-													fetchCycleUsers={true}
-													{...props}
-													formData={formData}
-												/>
-											) : (
-												requestOneOnOne &&
-												checkOneOnOne === false && (
-													<GlobalSearch
-														module={'myGoal'}
-														onSelectedUser={onSelectedUser}
-														fetchCycleUsers={true}
-														{...props}
-														formData={formData}
-													/>
-												)
-											)}
+											<GlobalSearch
+												module={'myGoal'}
+												onSelectedUser={onSelectedUser}
+												fetchCycleUsers={true}
+												{...props}
+												formData={formData}
+											/>
 											<div className='contributors-chip'>
 												<List>
 													{formData &&
 														formData.selectedUser &&
 														formData.selectedUser.length > 0 &&
 														formData.selectedUser.map((item) => (
-															<ListItem
-																key={`assign_contributor_${item.employeeId}`}
-																className={`${requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''}`}
-															>
+															<ListItem key={`assign_contributor_${item.employeeId}`}>
 																{item.imagePath ? (
 																	<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
 																) : (
@@ -567,13 +521,9 @@ export default function AskFeedback(props) {
 																	</Avatar>
 																)}
 																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-																{requestOneOnOne && defaultId === item.employeeId ? (
-																	''
-																) : (
-																	<Button className='cancel-btn' onClick={() => removeUser(item)}>
-																		<CancelIcon />
-																	</Button>
-																)}
+																<Button className='cancel-btn' onClick={() => removeUser(item)}>
+																	<CancelIcon />
+																</Button>
 															</ListItem>
 														))}
 												</List>

@@ -13,20 +13,18 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from './../../config/svg/PersonalFeedbackSvg';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
-import { NudgeTeamIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
-import { Enums } from '../../config/enums';
-import { getCurrentUserDetails } from '../../config/utils';
-import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
 
 export const PersonalFeedbackAction: React.FC<any> = (props) => {
 	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const currentUser = getCurrentUserDetails();
+	const currentUser = getLocalStorageItem('currentUser')
+		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
+		: null;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [modalOpen, setModalOpen] = useState(false);
 	const open = Boolean(anchorEl);
@@ -134,60 +132,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 	const resetPersonalFeedbackData = () => {
 		Boolean(showPersonalFeedback) && resetPFData();
 	};
-
-	const showApiMsgs = (msg: any, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 2000,
-		});
-	};
-
-	const nudgePerson = () => {
-		const { employeeId } = currentUser;
-		props
-			.updateNudgePerson(`empId=${employeeId}`)
-			.then((response: any) => {
-				if (response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response?.data;
-					if (messageList) {
-						const keys = Object.keys(messageList);
-						const messages = keys.map((item) => messageList[item]);
-						showApiMsgs(messages, 'success');
-					}
-				} else {
-					const { messageList } = response?.data;
-					if (messageList) {
-						const keys = Object.keys(messageList);
-						const messages = keys.map((item) => messageList[item]);
-						showApiMsgs(messages, 'error');
-					}
-				}
-			})
-			.catch((_error: any) => {
-				showApiMsgs(t('internalServerError'), 'error');
-			});
-	};
-
-	const redirectViewOkr = async (employeeId: Number, tabName: string) => {
-		props.resetOkr();
-		const data = 'empId=' + employeeId;
-		const resp = await props.getUserById(data);
-		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-			if (resp.data.entity) {
-				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-			}
-			setLocalStorageItem(
-				'backUrl',
-				JSON.stringify({
-					url: props.panelUsed || ALIGNMENTMAPS,
-					tabToOpen: tabName,
-				})
-			);
-			props.history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
-		}
-	};
-
 	return (
 		<Fragment>
 			{!feedbackRedirection && (
@@ -209,36 +153,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 								<Paper>
 									<ClickAwayListener onClickAway={handlePopoverClose}>
 										<MenuList>
-											{props.peopleAlignmentMap && [
-												currentUser && currentUser.objectivesCount > 0 && currentUser.keyResultCount > 0 && (
-													<MenuItem
-														onClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
-															setAnchorEl(null);
-															redirectViewOkr(currentUser.employeeId, 'directReport');
-														}}
-													>
-														<ListItemIcon>
-															<ViewPeopleOkrIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('viewOkr')} />
-													</MenuItem>
-												),
-												<MenuItem
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														setAnchorEl(null);
-														nudgePerson();
-													}}
-												>
-													<ListItemIcon>
-														<NudgeTeamIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('nudgePerson')} />
-												</MenuItem>,
-											]}
 											<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 												<ListItemIcon>
 													<AskFeedbackIcon />

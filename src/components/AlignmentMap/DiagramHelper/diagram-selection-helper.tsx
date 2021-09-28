@@ -138,7 +138,6 @@ export class DiagramSelectionHelper {
 							c.sourceDecorator.shape = 'Arrow';
 							c.sourceDecorator.style.strokeColor = parentConnectorDefaultStyle.decorator.strokeColor;
 							c.sourceDecorator.style.fill = parentConnectorDefaultStyle.decorator.fill;
-							c.sourceDecorator.style.strokeWidth = parentConnectorDefaultStyle.strokeWidth;
 							c.targetDecorator.shape = 'none';
 						}
 					}
