@@ -1043,13 +1043,27 @@
 		position: absolute;
 		width: 50em;
 		min-height: 28.75em;
-		background: url(../images/journey.png) no-repeat 0 0;
-		//background-size: 100%;
-		//padding: 50px;
+		background: #fff;
 		@include border-radius(6px);
 		@include box-shadow(0px 0px 60px $color3Light3);
+		.skip-btn {
+			position: absolute;
+			right: 17px;
+			top: 6px;
+			color: #626262;
+			font-size: 14px;
+			line-height: 20px;
+			z-index: 9;
+			text-decoration: none;
+		}
 		.slick-slider {
 			min-height: 28.75em;
+			.slick-slide {
+				background: none !important;
+				&.slick-current {
+					z-index: 99;
+				}
+			}
 		}
 		.slick-dots {
 			width: 100%;
@@ -1057,21 +1071,22 @@
 			padding: 1.8125em 1.25em;
 			@include border-radius(0 0 6px 6px);
 			li {
-				width: 12px;
-				height: 12px;
-				margin: 0 3px;
+				width: 0.75em;
+				height: 0.75em;
+				margin: 6px 0.1875em 0;
 				padding: 0;
 				vertical-align: middle;
 				button {
-					width: 12px;
-					height: 12px;
+					width: 0.75em;
+					height: 0.75em;
 					padding: 0;
 					&::before {
-						font-size: 12px;
-						line-height: 12px;
-						width: 11px;
-						height: 11px;
+						font-size: $textSize2;
+						line-height: 0.75em;
+						width: 0.6875em;
+						height: 0.6875em;
 						color: rgba(255, 255, 255, 0.4);
+						opacity: 1;
 					}
 				}
 				&.slick-active {
@@ -1083,28 +1098,29 @@
 				}
 			}
 		}
-		.slick-slide {
-			background: none !important;
-		}
+
 		.slick-arrow {
 			top: auto;
 			bottom: -5px;
 			z-index: 99;
-			font-size: 16px;
-			line-height: 20px;
+			font-size: 1em;
+			line-height: 1.25em;
 			font-family: $fontFamily;
 			color: $backgroundColor1;
 			width: auto;
+			&:before,
+			&:after {
+				content: '';
+				font-family: $fontFamily;
+				background: url(../images/slick-arrow.svg) no-repeat 0 0;
+				width: 0.5em;
+				height: 0.5em;
+				display: inline-block;
+			}
 			&.slick-next {
-				right: 18px;
+				right: 1.125em;
 				&:after {
-					content: '';
-					font-family: $fontFamily;
-					background: url(../images/slick-arrow.svg) no-repeat 0 0;
-					width: 8px;
-					height: 8px;
-					display: inline-block;
-					margin-left: 10px;
+					margin-left: 0.625em;
 				}
 				&::before {
 					display: none;
@@ -1116,14 +1132,11 @@
 			&.slick-prev {
 				left: 18px;
 				&::before {
-					content: '';
-					font-family: $fontFamily;
-					background: url(../images/slick-arrow.svg) no-repeat 0 0;
-					width: 8px;
-					height: 8px;
-					display: inline-block;
 					transform: rotate(180deg);
 					margin-right: 10px;
+				}
+				&::after {
+					display: none;
 				}
 			}
 			&.slick-disabled {
@@ -1131,37 +1144,136 @@
 			}
 		}
 		.slide-wrap {
-			padding: 45px;
-			display: flex !important;
-			.slide-content {
-				width: 70%;
-				padding-left: 65px;
-				.MuiTypography-h3 {
-					font-size: 18px;
-					margin-bottom: 10px;
+			padding: 2.8125em 0 2.8125em 2.8125em;
+			min-height: 28.75em;
+			/**slide column half width**/
+			&.slide-column-half {
+				.slide-wrap-inner {
+					align-items: center;
 				}
-				.top-space {
-					margin-top: 32px;
+				.slide-content {
+					width: 50%;
+					position: relative;
+					.MuiTypography-body1 {
+						font-size: $textSize5;
+						line-height: 24px;
+						&.top-space {
+							margin-top: 1.5em;
+						}
+					}
+					.styled-text {
+						background: url(../images/onboarding-arrow.png) no-repeat right 0;
+						padding-top: 26px;
+						width: 156px;
+						position: absolute;
+						right: -38px;
+						bottom: -61px;
+						.MuiTypography-body1 {
+							font-size: 10px;
+							color: $color9;
+							font-family: $fontFamily2;
+							font-weight: bold;
+							padding-right: 8px;
+						}
+					}
+				}
+				.slide-video {
+					background: #fff;
+					width: 50%;
+					max-width: 345px;
+					min-height: 239px;
+					padding: 10px 0 10px 10px;
+					box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.1);
+					border-radius: 12px 0px 0px 12px;
+					border: 1px solid #efefef;
+					margin-left: 39px;
+					img {
+						//box-shadow: 0px 0px 20px rgba(41, 41, 41, 0.15);
+						//@include border-radius(6px);
+						border-radius: 6px 0px 0px 6px;
+						width: 100%;
+					}
+					.slide-video-inner {
+						background: url('../images/onboarding-video-bg.png') no-repeat 0 0;
+						padding: 9px 0 9px 9px;
+						background-size: 100%;
+						border-radius: 6px 0px 0px 6px;
+						position: relative;
+						min-height: 217px;
+					}
+					.video-icon {
+						background: url('../images/video-icon.svg') no-repeat 0 0;
+						width: 43px;
+						height: 43px;
+						position: absolute;
+						top: 50%;
+						left: 50%;
+						margin-left: -22px;
+						margin-top: -22px;
+					}
+				}
+			}
+			&.ready-slide {
+				.slide-wrap-inner {
+					align-items: center;
+				}
+				.slide-content {
+					padding-top: 68px;
+					width: 51%;
+				}
+				.slide-image {
+					width: 40%;
+					text-align: center;
+					padding: 0;
+					img {
+						display: inline-block;
+					}
 				}
 				.button-wrap {
-					margin-top: 20px;
+					.button-blue-border {
+						min-width: 134px;
+					}
+				}
+			}
+			.slide-wrap-inner {
+				display: flex !important;
+			}
+			.slide-content {
+				width: 70%;
+				padding-left: 4.0625em;
+				.MuiTypography-h3 {
+					font-size: 1.125em;
+					margin-bottom: 0.625em;
+					img {
+						display: inline-block;
+						vertical-align: top;
+						margin-top: 2px;
+					}
+				}
+				.top-space {
+					margin-top: 2em;
+				}
+				.button-wrap {
+					margin-top: 1.25em;
 					.button-blue-border {
 						background-color: transparent;
-						margin-right: 20px;
-						padding-top: 0.4em;
-						padding-bottom: 0.4em;
+						margin-right: 0.75em;
+						padding: 0.4em 1.375em 0.4em;
+						@include transition;
 						&:hover {
 							background-color: $color1;
-							box-shadow: 5px 8px 24px rgba(62, 162, 229, 0.5);
+							@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
 							color: $backgroundColor1;
 						}
 					}
 				}
 			}
 			.slide-image {
-				padding-top: 7px;
-				padding-left: 12px;
+				padding-top: 0.4375em;
+				padding-left: 0.75em;
+				padding-right: 2.8125em;
 			}
+
 			strong {
 				font-weight: bold;
 			}
