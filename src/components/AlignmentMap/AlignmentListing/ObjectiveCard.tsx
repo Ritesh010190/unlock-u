@@ -126,6 +126,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else if (response && response.data && response.data.status === 400) {
+							setKrLoader(false);
 							const responseAPI = response.data.messageList;
 							const keys = Object.keys(responseAPI);
 							const messages = keys.map((item) => responseAPI[item]);
@@ -515,7 +516,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								<Box className='date-settings alignment-date-settings'>
 									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
 										{isLocked ||
-										(okr.teamId && okr.owner !== userDetail.employeeId) ||
+										(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
 										(!okr.teamId && userDetail.employeeId !== okr.employeeId) ? (
 											getMonthDate(okr?.dueDate)
 										) : (
