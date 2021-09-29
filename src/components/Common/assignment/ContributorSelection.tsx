@@ -17,21 +17,21 @@ import { UserAvatarGroup } from '../UserAvatarGroup';
 import AlertDialog from '../Dialog';
 
 export const ContributorSelection: React.FC<any> = (props) => {
-	const { 
-		keyData, 
-		kr, 
-		okr, 
-		currentGoalId, 
-		setCurrentGoalId, 
-		contributors, 
-		setContributors, 
-		selectedTeams, 
-		setSelectedTeams, 
-		okrMasterData, 
+	const {
+		keyData,
+		kr,
+		okr,
+		currentGoalId,
+		setCurrentGoalId,
+		contributors,
+		setContributors,
+		selectedTeams,
+		setSelectedTeams,
+		okrMasterData,
 		selectedMetric,
-		durationCycleDetail, 
+		durationCycleDetail,
 	} = props;
-	console.log(kr, okr, selectedMetric, contributors)
+	console.log(kr, okr, selectedMetric, contributors);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
@@ -75,7 +75,6 @@ export const ContributorSelection: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
 
-
 	const staticModalProps = {
 		open: false,
 		type: '',
@@ -86,13 +85,12 @@ export const ContributorSelection: React.FC<any> = (props) => {
 	};
 	const [modalProps, setModalProps] = useState(staticModalProps);
 
-
 	const onHandleAddUserClick = (event: any) => {
 		if (currentGoalId === 2) {
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
 		} else {
-			if(selectedTeams.length > 0){
+			if (selectedTeams.length > 0) {
 				setShowTeamsOkr(true);
 				callTreeNodes({}, '');
 			}
@@ -109,13 +107,13 @@ export const ContributorSelection: React.FC<any> = (props) => {
 			setIsButtonDisable(false);
 			setIsListEnabled(false);
 		}
-	}
+	};
 	const getTeamData = () => {
-		if (currentGoalId === 1 && selectedTeams.length>0) {
-			return {...selectedTeams[0], teamName:selectedTeams[0].fullname};
+		if (currentGoalId === 1 && selectedTeams.length > 0) {
+			return { ...selectedTeams[0], teamName: selectedTeams[0].fullname };
 		}
 		return '';
-	}
+	};
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
@@ -123,14 +121,14 @@ export const ContributorSelection: React.FC<any> = (props) => {
 	};
 
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
-		console.log('sdsdasdadasdas',contributorDetail, selectedContributorDetails)
+		console.log('sdsdasdadasdas', contributorDetail, selectedContributorDetails);
 		if (Boolean(selectedContributorDetails)) {
 			const isExist =
-			contributors && contributors.length
+				contributors && contributors.length
 					? contributors.find((item: any) => item.employeeId === contributorDetail.employeeId)
 					: null;
 			const updateContributors =
-			contributors && contributors.length
+				contributors && contributors.length
 					? isExist
 						? contributors.map((item: any) => {
 								if (isExist && item.employeeId === contributorDetail.employeeId) {
@@ -146,7 +144,7 @@ export const ContributorSelection: React.FC<any> = (props) => {
 			contributorObject.objectiveName = selectedContributorDetails.objectiveName;
 			setSelectedContributorDetails(contributorObject);
 		}
-	}
+	};
 
 	const onDeleteContributor = (event: any, contributor: any, type: String) => {
 		event.preventDefault();
@@ -208,7 +206,6 @@ export const ContributorSelection: React.FC<any> = (props) => {
 			scrollTo('custom-scroll-id-' + teamId + '_' + scrollerId);
 		}
 	};
-
 
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
@@ -340,7 +337,6 @@ export const ContributorSelection: React.FC<any> = (props) => {
 		setSelectedValues(selVal);
 	};
 
-	
 	const onHandleShowAllContributors = (_event: any) => {
 		setIsButtonDisable(false);
 		setHideDefaultButton(false);
@@ -402,13 +398,12 @@ export const ContributorSelection: React.FC<any> = (props) => {
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
-		console.log('updateContributors', updateContributors)
+		console.log('updateContributors', updateContributors);
 		setContributors(updateContributors);
 		setShowTeamsOkr(false);
 		setIsButtonDisable(false);
 	};
 
-	
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
@@ -426,9 +421,7 @@ export const ContributorSelection: React.FC<any> = (props) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
 		if (updateContributor) {
 			const updatedContributorDetails =
-				contributors && contributors.length
-					? contributors.filter((item: any) => item.employeeId !== employeeId)
-					: [];
+				contributors && contributors.length ? contributors.filter((item: any) => item.employeeId !== employeeId) : [];
 			setContributors(updatedContributorDetails);
 			if (updatedContributorDetails.length === 0) {
 				setIsListEnabled(false);
@@ -440,22 +433,22 @@ export const ContributorSelection: React.FC<any> = (props) => {
 		<Box className='accept-section-assignment okr-assign-btn-grp kr-assign-contributor-attr kr-assign-contributor'>
 			<Box className='assign-contributor-label'>
 				<Box display='flex' alignItems='center'>
-					{
-						contributors && contributors.length > 0 ? (
-							<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
-						) : (
-							<Fragment>
-								<OKRButton
-									className={`add-btn2`}
-									icon={<AddIconSvg />}
-									color='primary'
-									handleClick={onHandleAddUserClick}
-									disabled={false}
-								/>
-								<FormLabel component='legend' className='label-contributor-add'>{t('contributorsLabel')}</FormLabel>
-							</Fragment>
-						)
-					}
+					{contributors && contributors.length > 0 ? (
+						<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+					) : (
+						<Fragment>
+							<OKRButton
+								className={`add-btn2`}
+								icon={<AddIconSvg />}
+								color='primary'
+								handleClick={onHandleAddUserClick}
+								disabled={false}
+							/>
+							<FormLabel component='legend' className='label-contributor-add'>
+								{t('contributorsLabel')}
+							</FormLabel>
+						</Fragment>
+					)}
 				</Box>
 				<Box>
 					{contributors && contributors.length > 0 ? (
@@ -479,146 +472,144 @@ export const ContributorSelection: React.FC<any> = (props) => {
 						/>
 					)}
 				</Box>
-				</Box>
-				{contributors && contributors.length ? (
-					<Box className='add-more-contri'>
-						<Box className='kr-attribute-avatar-list'>
-							<UserAvatarGroup
-								contributorDetails={contributors}
-								handleAddUserClick={onHandleAddUserClick}
-								addButtonClassName='add-btn'
-								avatarClassName=''
-								isButtonVisible={false}
-								isButtonDisable={hideDefaultButton || isButtonDisable}
-								isOnHoverVisible={true}
-								contributorDetailsType={true}
-								showEditHeader={true}
-								hideScore={true}
-								hideLinks={true}
-								doNotAllowUserSelection={true}
-								teamDetails={getTeamData()}
-								showTeamDetails={getTeamData() !== ''}
-								onEditHeaderclick={() => {
-									setIsListEnabled(true);
-								}}
-							/>
-						</Box>
-						<OKRButton
-							className={`add-btn2 ${
-								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-							}`}
-							icon={<AddIconSvg />}
-							color='primary'
-							title={t('AddMoreContributors')}
-							handleClick={onHandleAddUserClick}
-							disabled={false}
+			</Box>
+			{contributors && contributors.length ? (
+				<Box className='add-more-contri'>
+					<Box className='kr-attribute-avatar-list'>
+						<UserAvatarGroup
+							contributorDetails={contributors}
+							handleAddUserClick={onHandleAddUserClick}
+							addButtonClassName='add-btn'
+							avatarClassName=''
+							isButtonVisible={false}
+							isButtonDisable={hideDefaultButton || isButtonDisable}
+							isOnHoverVisible={true}
+							contributorDetailsType={true}
+							showEditHeader={true}
+							hideScore={true}
+							hideLinks={true}
+							doNotAllowUserSelection={true}
+							teamDetails={getTeamData()}
+							showTeamDetails={getTeamData() !== ''}
+							onEditHeaderclick={() => {
+								setIsListEnabled(true);
+							}}
 						/>
 					</Box>
-				) : (
-					getTeamData() != '' && (
-						<Box className='kr-no-contributors-text'>
-							<Typography>{t('ifNoContributors')}</Typography>
-						</Box>
-					)
-				)}
-
-				{
-					addContributorOpen ? (
-						<SearchUserPopover
-							{...props}
-							addContributorAnchorEl={addContributorAnchorEl}
-							addContributorOpen={addContributorOpen}
-							setAddContributorOpen={setAddContributorOpen}
-							setAddContributorAnchorEl={setAddContributorAnchorEl}
-							isCustomStyle={false}
-							onSelectedUser={onSelectedUser}
-							handleSearchUserInputChange={() => { }}
-						/>
-					) : (<></>)
-				}
-
-				{hideDefaultButton ? (
-					<AddEditContributorDetail
-						{...props}
-						t={props.t}
-						type={2}
-						keyData={keyData}
-						keyAttribute={{}}
-						durationCycleDetail={durationCycleDetail}
-						objectiveStartDate={okr?.startDate}
-						objectiveEndDate={okr?.endDate}
-						setKRContributorDetailDashboard={() => { }}
-						selectedContributorDetails={selectedContributorDetails}
-						onHandleCancelClick={onHandleCancelClick}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						getCurrencyIcon={getCurrencyIcon}
-						hideBackButton={true}
-						handleCancel={onHandleCancelClick}
+					<OKRButton
+						className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
+						icon={<AddIconSvg />}
+						color='primary'
+						title={t('AddMoreContributors')}
+						handleClick={onHandleAddUserClick}
+						disabled={false}
 					/>
-				) : (
-					<></>
-				)}
-				{isListEnabled && (
-					<ManageContributorList
-						{...props}
-						contributorDetails={contributors}
-						keyAttribute={{}}
-						keyData={keyData}
-						objectiveStartDate={okr?.startDate}
-						objectiveEndDate={okr?.endDate}
-						getCurrencyIcon={getCurrencyIcon}
-						onDeleteContributor={onDeleteContributor}
-						t={props.t}
-						teamData={getTeamData()}
-						goalTypeId={currentGoalId}
-						goalDetail={{okr:okr, kr:kr}}
-						open={isListEnabled}
-						setOpen={setIsListEnabled}
-						durationCycleDetail={durationCycleDetail}
-						selectedContributorDetails={selectedContributorDetails}
-						setContributorDetails={setContributors}
-						updateKeyAttrDetail={() => { }}
-						setIsContributorUpdated={() => { }}
-					/>
-				)}
+				</Box>
+			) : (
+				getTeamData() != '' && (
+					<Box className='kr-no-contributors-text'>
+						<Typography>{t('ifNoContributors')}</Typography>
+					</Box>
+				)
+			)}
 
-				<TeamsKr
+			{addContributorOpen ? (
+				<SearchUserPopover
 					{...props}
-					selectedValues={selectedValues}
-					setSelectedValues={setSelectedValues}
-					treeNodesData={treeNodesData}
-					setTreeNodesData={setTreeNodesData}
-					open={showTeamsOkr}
-					setOpen={setShowTeamsOkr}
-					teamsLoading={teamsLoading}
-					t={t}
-					selectedContributorDetails={selectedContributorDetails}
-					keyAttribute={keyData}
-					okrMasterData={okrMasterData}
-					onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
-					getCurrencyIcon={getCurrencyIcon}
-					selectedMetricDetail={selectedMetric}
-					keyData={keyData}
-					completeOrgData={completeOrgData}
-					deleteContributor={() => {}}
-					contributorDetails={contributors}
+					addContributorAnchorEl={addContributorAnchorEl}
+					addContributorOpen={addContributorOpen}
+					setAddContributorOpen={setAddContributorOpen}
+					setAddContributorAnchorEl={setAddContributorAnchorEl}
+					isCustomStyle={false}
+					onSelectedUser={onSelectedUser}
+					handleSearchUserInputChange={() => {}}
+				/>
+			) : (
+				<></>
+			)}
+
+			{hideDefaultButton ? (
+				<AddEditContributorDetail
+					{...props}
+					t={props.t}
 					type={2}
+					keyData={keyData}
+					keyAttribute={{}}
 					durationCycleDetail={durationCycleDetail}
-					objectiveStartDate={keyData.startDate}
-					objectiveEndDate={keyData.endDate}
+					objectiveStartDate={okr?.startDate}
+					objectiveEndDate={okr?.endDate}
+					setKRContributorDetailDashboard={() => {}}
+					selectedContributorDetails={selectedContributorDetails}
 					onHandleCancelClick={onHandleCancelClick}
 					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					getCurrencyIcon={getCurrencyIcon}
+					hideBackButton={true}
+					handleCancel={onHandleCancelClick}
 				/>
+			) : (
+				<></>
+			)}
+			{isListEnabled && (
+				<ManageContributorList
+					{...props}
+					contributorDetails={contributors}
+					keyAttribute={{}}
+					keyData={keyData}
+					objectiveStartDate={okr?.startDate}
+					objectiveEndDate={okr?.endDate}
+					getCurrencyIcon={getCurrencyIcon}
+					onDeleteContributor={onDeleteContributor}
+					t={props.t}
+					teamData={getTeamData()}
+					goalTypeId={currentGoalId}
+					goalDetail={{ okr: okr, kr: kr }}
+					open={isListEnabled}
+					setOpen={setIsListEnabled}
+					durationCycleDetail={durationCycleDetail}
+					selectedContributorDetails={selectedContributorDetails}
+					setContributorDetails={setContributors}
+					updateKeyAttrDetail={() => {}}
+					setIsContributorUpdated={() => {}}
+				/>
+			)}
 
-				{modalProps.open && (
-					<AlertDialog
-						module={modalProps.module ? modalProps.module : 'user'}
-						message={modalProps.message}
-						handleCloseModal={handleCloseModal}
-						modalOpen={modalProps.open}
-						isCancel={false}
-					/>
-				)}
-			</Box>
+			<TeamsKr
+				{...props}
+				selectedValues={selectedValues}
+				setSelectedValues={setSelectedValues}
+				treeNodesData={treeNodesData}
+				setTreeNodesData={setTreeNodesData}
+				open={showTeamsOkr}
+				setOpen={setShowTeamsOkr}
+				teamsLoading={teamsLoading}
+				t={t}
+				selectedContributorDetails={selectedContributorDetails}
+				keyAttribute={keyData}
+				okrMasterData={okrMasterData}
+				onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
+				getCurrencyIcon={getCurrencyIcon}
+				selectedMetricDetail={selectedMetric}
+				keyData={keyData}
+				completeOrgData={completeOrgData}
+				deleteContributor={() => {}}
+				contributorDetails={contributors}
+				type={2}
+				durationCycleDetail={durationCycleDetail}
+				objectiveStartDate={keyData.startDate}
+				objectiveEndDate={keyData.endDate}
+				onHandleCancelClick={onHandleCancelClick}
+				onSaveContributorDetailClick={onSaveContributorDetailClick}
+			/>
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+					isCancel={false}
+				/>
+			)}
+		</Box>
 	);
 };

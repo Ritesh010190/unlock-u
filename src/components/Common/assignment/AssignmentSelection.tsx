@@ -9,7 +9,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
-	
+
 	useEffect(() => {
 		const { metricId } = keyData;
 		if (metricId) {
@@ -19,8 +19,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				metricMasters && metricMasters.length
 					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
 					: null;
-			console.log('selectedMetricData', selectedMetricData)
-			setSelectedMetric({selectedMetric:selectedMetricData});
+			console.log('selectedMetricData', selectedMetricData);
+			setSelectedMetric({ selectedMetric: selectedMetricData });
 		}
 	}, []);
 	return (
@@ -41,14 +41,14 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			</Box>
 			<Box className='assign-contributor-label'>
 				<Box display='flex' alignItems='center'>
-					{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length>0)) && (
+					{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
 						<ContributorSelection
 							{...props}
 							keyData={keyData}
 							kr={kr}
 							okr={okr}
 							currentGoalId={currentGoalId}
-							setCurrentGoalId={setCurrentGoalId} 
+							setCurrentGoalId={setCurrentGoalId}
 							contributors={contributors}
 							setContributors={setContributors}
 							selectedTeams={selectedTeams}

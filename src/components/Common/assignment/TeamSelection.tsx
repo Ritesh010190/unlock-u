@@ -7,12 +7,21 @@ import { Enums } from '../../../config/enums';
 import { TeamsOkr } from '../../V2/Goals/TeamsOkr';
 
 export const TeamSelection: React.FC<any> = (props) => {
-	const { kr, okr, currentGoalId, setCurrentGoalId, contributors, setContributors, selectedTeams, setSelectedTeams } = props;
+	const {
+		kr,
+		okr,
+		currentGoalId,
+		setCurrentGoalId,
+		contributors,
+		setContributors,
+		selectedTeams,
+		setSelectedTeams,
+	} = props;
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
 	const goalTypes: any = [
 		{ goalTypeId: 1, name: t('myTeamOkrTab'), toolTip: t('myTeamOkrTabToolTip') },
-		{ goalTypeId: 2, name: t('mySelfTab'), toolTip: t('mySelfTabToolTip') }
+		{ goalTypeId: 2, name: t('mySelfTab'), toolTip: t('mySelfTabToolTip') },
 	];
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
@@ -20,10 +29,10 @@ export const TeamSelection: React.FC<any> = (props) => {
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
-	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);	
+	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
-		if(item.goalTypeId !== currentGoalId) {
+		if (item.goalTypeId !== currentGoalId) {
 			setContributors([]);
 		}
 		setCurrentGoalId(item.goalTypeId);
@@ -33,7 +42,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 			setShowTeamsOkr(false);
 			setSelectedTeams([]);
 		}
-	}
+	};
 	const getUserTeams = async () => {
 		setShowTeamsOkr(true);
 		if (completeOrgData.length === 0) {
@@ -47,7 +56,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 				prepareTeamData(filteredDataset || []);
 			}
 		}
-	}
+	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
 		return {
 			id: orgData.organisationId,
@@ -86,23 +95,24 @@ export const TeamSelection: React.FC<any> = (props) => {
 
 	const checkTeamUpdated = (teams: any) => {
 		setSelectedTeams(teams);
-	}
+	};
 	return (
 		<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
 			<Box className='kr-field-row assigned-btn'>
 				<FormLabel component='legend'>{t('assignmentFor')}</FormLabel>
 				{goalTypes && goalTypes.length ? (
 					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-						{goalTypes.map((item: any) =>
+						{goalTypes.map((item: any) => (
 							<OKRButton
-								className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
-									}`}
+								className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+									item.goalTypeId === currentGoalId ? 'active' : ''
+								}`}
 								handleClick={(event: any) => {
 									onHandleAssignmentTypeClick(event, item);
 								}}
 								text={item.name}
 							/>
-						)}
+						))}
 					</ButtonGroup>
 				) : (
 					<></>

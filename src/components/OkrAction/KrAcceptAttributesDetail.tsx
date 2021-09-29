@@ -148,7 +148,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	
 
 	return (
 		<Box className='okr-drawer-content'>
@@ -539,19 +538,16 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					{
-						okr.goalTypeId !== Enums.ONE && 
-						(
-							<AssignmentSelection 
-								{...props}
-								keyData={orphanKRData}
-								kr={kr}
-								okr={okr}
-								okrMasterData={okrMasterData}
-								durationCycleDetail={durationCycleDetail}
-							/>
-						)
-					}
+					{okr.goalTypeId !== Enums.ONE && (
+						<AssignmentSelection
+							{...props}
+							keyData={orphanKRData}
+							kr={kr}
+							okr={okr}
+							okrMasterData={okrMasterData}
+							durationCycleDetail={durationCycleDetail}
+						/>
+					)}
 				</form>
 			</Box>
 		</Box>
