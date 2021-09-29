@@ -122,4 +122,4 @@ export const showGuidedTour = (data) => {
 		type: actionTypes.SHOW_GUIDED_TOUR,
 		payload: data,
 	};
-}
+};

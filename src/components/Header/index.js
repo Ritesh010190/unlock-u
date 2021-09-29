@@ -33,7 +33,15 @@ import { ClientLogo } from '../Common/ClientLogo';
 export default function Header(props) {
 	const msalInstance = new PublicClientApplication(msalConfig);
 	const { enqueueSnackbar } = useSnackbar();
-	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback, showGuidedTour, guidedTour } = props;
+	const {
+		loaderStatus,
+		listOkrResult,
+		giveFeedbackStatus,
+		askFeedbackStatus,
+		resetFeedback,
+		showGuidedTour,
+		guidedTour,
+	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -66,7 +74,7 @@ export default function Header(props) {
 		}
 	};
 	const handleDrawerClose = () => {
-		showGuidedTour(false)
+		showGuidedTour(false);
 		setOpen(false);
 	};
 
@@ -180,7 +188,7 @@ export default function Header(props) {
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
-		if(guidedTour){
+		if (guidedTour) {
 			setOpen(true);
 		}
 	}, [guidedTour]);
