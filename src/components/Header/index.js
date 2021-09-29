@@ -101,7 +101,7 @@ export default function Header(props) {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props]);
-	
+
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
 			enqueueSnackbar(t('givenFeedback'), {
