@@ -138,14 +138,16 @@ const refreshToken = () => {
 const logoutUser = () => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	if (msalAccounts) {
-		msalInstance.logoutRedirect({
-			account: msalAccounts,
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		}).catch((err) => {
-			clearLocalStorage();
-			sessionStorage.clear();
-			window.location.href = AZURE_LOGOUTURI;
-		});
+		msalInstance
+			.logoutRedirect({
+				account: msalAccounts,
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			})
+			.catch((err) => {
+				clearLocalStorage();
+				sessionStorage.clear();
+				window.location.href = AZURE_LOGOUTURI;
+			});
 	} else {
 		clearLocalStorage();
 		sessionStorage.clear();
