@@ -340,6 +340,7 @@ export default function Notification(props) {
 				setLocalStorageItem('highlightGoal', id);
 				handleNotificationClose();
 				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 		} catch (err) {}
 	};
