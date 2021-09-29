@@ -17,9 +17,8 @@ import LinearLoader from '../Common/Loader';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { loginRequest, msalConfig } from '../../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
-import { LOGOUT_INITIATOR_URL } from '../../config/app-url';
-import { showHideSnackbar } from './../../action/common';
 import store from './../../store/configureStore';
+import { LoginUrl } from '../../config/constant';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -104,40 +103,6 @@ export default function Header(props) {
 	}, [props]);
 
 	useEffect(() => {
-		if (props.showNotifier) {
-			enqueueSnackbar(t('sessionExpired'), {
-				variant: 'info',
-			});
-			logoutUser();
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props.showNotifier]);
-
-	const logoutUser = () => {
-		const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-		if (msalAccounts) {
-			msalInstance.logoutRedirect({
-				account: msalAccounts,
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			});
-		} else {
-			msalInstance.logoutRedirect({
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			});
-		}
-		clearAllStorage();
-	};
-
-	const clearAllStorage = () => {
-		store.dispatch(showHideSnackbar(true));
-		setTimeout(() => {
-			store.dispatch(showHideSnackbar(false));
-			clearLocalStorage();
-			window.location.reload();
-		}, 1000);
-	};
-
-	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
 			enqueueSnackbar(t('givenFeedback'), {
 				variant: 'success',
@@ -146,11 +111,9 @@ export default function Header(props) {
 			enqueueSnackbar(t('givingFeedbackError'), { variant: 'error' });
 		}
 
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
+		setTimeout(() => {
+			resetFeedback();
+		}, 2000);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
 
