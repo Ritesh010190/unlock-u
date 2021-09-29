@@ -165,14 +165,16 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		const regexp = /^[0-9\b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
-			newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
+			// newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
-			delayedQuery({
-				goalKeyId: okr.goalKeyId || okr.krId,
-				assignmentTypeId: assignmentTypeId,
-				newValue: newValue,
-				currentYear: currentYear,
-			});
+			if (regexp.test(newValue)) {
+				delayedQuery({
+					goalKeyId: okr.goalKeyId || okr.krId,
+					assignmentTypeId: assignmentTypeId,
+					newValue: newValue,
+					currentYear: currentYear,
+				});
+			}
 		}
 	};
 
@@ -1038,7 +1040,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
-			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList ? (
+			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr ? (
 				<Box className='obj-progress'>
 					<Typography>{t('notSubmitted')}</Typography>
 					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />

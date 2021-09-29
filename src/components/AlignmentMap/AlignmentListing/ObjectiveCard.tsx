@@ -125,6 +125,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
+						} else if (response && response.data && response.data.status === 400) {
+							const responseAPIMessage = response.data.messageList;
+							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
 						}
 					}
 				} else {
@@ -204,49 +207,71 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		// setGoalDetail({ ...goalDetail, actionType: 'editGoal', showAttributeDrawer: true });
 	}, []);
 
-	const isTeamArraySame = () => {
+	const isTeamArraySame = (goal: any, objective: any) => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
+		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {
 			isSame = false;
-		} else if (goalsAttribute.teamOkrRequests.length === 0 && objectiveDetail.teamOkrRequests.length === 0) {
+		} else if (goal.teamOkrRequests.length === 0 && objective.teamOkrRequests.length === 0) {
 			isSame = true;
-		} else if (!goalsAttribute.teamOkrRequests[0].id && objectiveDetail.teamOkrRequests[0].id) {
+		} else if (!goal.teamOkrRequests[0].id && objective.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
+		} else if (goal.teamOkrRequests[0].id != objective.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;
 	};
 
-	const isGoalAttributeUpdated = () => {
+	const isGoalAttributeUpdated = (isPopup: boolean = false) => {
+		let goalPrev = goalsAttribute;
+		let goalNew = objectiveDetail;
+		if (isPopup === true) {
+			goalNew = dataUpdated.okr;
+			if (goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
+			}
+		}
 		let isUpdated =
-			(goalsAttribute.objectiveDescription &&
-				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
-			objectiveDetail.objectiveName !== goalsAttribute.objectiveName ||
-			(goalsAttribute.startDate && objectiveDetail.startDate !== goalsAttribute.startDate) ||
-			(goalsAttribute.endDate && objectiveDetail.endDate !== goalsAttribute.endDate) ||
-			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
-			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId) ||
-			(goalsAttribute?.owner && objectiveDetail.owner !== goalsAttribute?.owner);
-		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+			(goalPrev.objectiveDescription && goalNew.objectiveDescription !== goalPrev.objectiveDescription) ||
+			goalNew.objectiveName !== goalPrev.objectiveName ||
+			goalNew.isPrivate !== goalPrev?.isPrivate ||
+			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner);
+
+		if (!isUpdated) {
+			if (isPopup === true) {
+				isUpdated =
+					goalNew?.linkedObjective?.objectiveId !== goalPrev?.linkedObjective?.objectiveId ||
+					(goalPrev.startDate && formatDate(goalPrev.startDate) !== formatDate(goalNew.startDate)) ||
+					(goalPrev.endDate && formatDate(goalPrev.endDate) !== formatDate(goalNew.endDate));
+			} else {
+				isUpdated =
+					(goalPrev?.linkedObjective && goalNew.linkedObjectiveId !== goalPrev?.linkedObjectiveId) ||
+					(goalPrev.startDate && goalNew.startDate !== goalPrev.startDate) ||
+					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
+			}
+		}
+		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
 			isUpdated =
-				goalsAttribute.goalTypeId !== 1 ||
-				(goalsAttribute.teamOkrRequests !== undefined &&
-					goalsAttribute.teamOkrRequests !== null &&
-					goalsAttribute.teamOkrRequests.length !== 0 &&
-					!isTeamArraySame());
+				goalPrev.goalTypeId !== 1 ||
+				(goalPrev.teamOkrRequests !== undefined &&
+					goalPrev.teamOkrRequests !== null &&
+					goalPrev.teamOkrRequests.length !== 0 &&
+					!isTeamArraySame(goalPrev, goalNew));
 		} else if (
 			!isUpdated &&
-			goalsAttribute.goalTypeId == 1 &&
-			objectiveDetail.goalTypeId == 1 &&
-			goalsAttribute.teamOkrRequests !== undefined &&
-			objectiveDetail.teamOkrRequests !== undefined
+			goalPrev.goalTypeId == 1 &&
+			goalNew.goalTypeId == 1 &&
+			goalPrev.teamOkrRequests !== undefined &&
+			goalNew.teamOkrRequests !== undefined
 		) {
-			isUpdated = !isTeamArraySame();
+			isUpdated = !isTeamArraySame(goalPrev, goalNew);
 		}
-		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
-			//isUpdated = true;
+		if (
+			(isUpdated || isUpdated === undefined) &&
+			!isPopup &&
+			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
+		) {
+			isUpdated = true;
 		}
 		return !isUpdated;
 	};
@@ -483,7 +508,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
 									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
-										{isLocked ? (
+										{isLocked &&
+										((okr.teamId && okr.owner !== userDetail.employeeId) ||
+											(!okr.teamId && userDetail.employeeId !== okr.employeeId)) ? (
 											getMonthDate(okr?.dueDate)
 										) : (
 											<DatePicker

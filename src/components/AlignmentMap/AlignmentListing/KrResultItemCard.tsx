@@ -86,7 +86,11 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		let currentORK =
+			okrs &&
+			okrs.myGoalOkrResponses &&
+			okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+
 		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
 		let obj = {
 			kr: getKR[0],
@@ -232,11 +236,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							};
 							props.setAlignmentMapAction(alignmentMapAction); */
 						} else {
-							setSnackbarProps({
-								show: true,
-								message: t('someErrorOccurred'),
-								variant: 'error',
-							});
+							setSnackbarProps({ show: true, message: response?.data?.messageList, variant: 'error' });
 							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
