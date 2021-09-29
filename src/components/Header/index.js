@@ -33,7 +33,7 @@ import { ClientLogo } from '../Common/ClientLogo';
 export default function Header(props) {
 	const msalInstance = new PublicClientApplication(msalConfig);
 	const { enqueueSnackbar } = useSnackbar();
-	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback } = props;
+	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback, showGuidedTour, guidedTour } = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -59,11 +59,14 @@ export default function Header(props) {
 	const handleToggle = (flag) => {
 		if (flag === 1) {
 			setOpen((prevOpen) => !prevOpen);
+			showGuidedTour(false);
 		} else {
 			setOpen(false);
+			showGuidedTour(false);
 		}
 	};
 	const handleDrawerClose = () => {
+		showGuidedTour(false)
 		setOpen(false);
 	};
 
@@ -82,6 +85,7 @@ export default function Header(props) {
 	const checkDrawer = () => {
 		if (open) {
 			setOpen(false);
+			showGuidedTour(false);
 		}
 	};
 
@@ -174,6 +178,12 @@ export default function Header(props) {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
+
+	useEffect(() => {
+		if(guidedTour){
+			setOpen(true);
+		}
+	}, [guidedTour]);
 
 	return (
 		<Fragment>

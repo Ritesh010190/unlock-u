@@ -11,6 +11,7 @@ const INITIAL_STATE = {
 	listMasterDataResult: {},
 	showNotifier: false,
 	okrType: 'goal',
+	showGuidedTour: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -23,6 +24,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, prevRoute: action.payload };
 		case actionTypes.UPDATE_PAGE:
 			return { ...state, globalSearchPage: action.payload };
+		case actionTypes.SHOW_GUIDED_TOUR:
+			return { ...state, showGuidedTour: action.payload };
 		case actionTypes.FETCH_MASTER_DATA_PENDING:
 			return {
 				...state,

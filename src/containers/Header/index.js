@@ -20,6 +20,7 @@ import {
 	getOrganizationObjective,
 	updatePrevRoute,
 	getUserById,
+	showGuidedTour,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -92,6 +93,8 @@ const mapStateToProps = (state) => {
 		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
 		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
 		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
+
+		guidedTour: state.commonReducer.showGuidedTour,
 	};
 };
 
@@ -149,6 +152,7 @@ const mapDispatchToProps = (dispatch) =>
 			personalFeedbackDetail,
 			personalFeedbackAcceptReject,
 			setAlignmentMapAction,
+			showGuidedTour,
 		},
 		dispatch
 	);

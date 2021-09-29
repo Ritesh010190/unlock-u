@@ -62,6 +62,7 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
+	showGuidedTour,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -210,6 +211,7 @@ const mapDispatchToProps = (dispatch) =>
 			getRecentContributordDetail,
 			fetchNotification,
 			virtualAlignment,
+			showGuidedTour,
 		},
 		dispatch
 	);

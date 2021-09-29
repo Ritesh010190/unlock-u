@@ -116,3 +116,10 @@ export const updateGoalType = (data) => {
 		payload: data,
 	};
 };
+
+export const showGuidedTour = (data) => {
+	return {
+		type: actionTypes.SHOW_GUIDED_TOUR,
+		payload: data,
+	};
+}
