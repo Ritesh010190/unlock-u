@@ -2,8 +2,6 @@ import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
 import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
-import { showHideSnackbar } from '../action/common';
-import { checkSessionExpiration } from './utils';
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
@@ -122,23 +120,6 @@ axios.interceptors.response.use(
 	}
 );
 
-const showErrorDialog = (error) => {
-	const loginRequired = getLocalStorageItem('signInStatus');
-	if (error && error.response && error.response.status === 401 && loginRequired) {
-		//clearAllStorage();
-		refreshToken();
-		setTimeout(() => {
-			error.config.__isRetryRequest = true;
-			return axios.request(error.config);
-		}, 3000);
-	} else if (error && error.response.status === 403 && loginRequired) {
-		window.location = '/forbidden';
-	}
-	//  else if (checkSessionExpiration() && loginRequired) {
-	// 	//clearAllStorage();
-	// }
-};
-
 const refreshToken = () => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	msalInstance
@@ -166,9 +147,6 @@ const logoutUser = () => {
 			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
 		});
 	}
-	clearAllStorage();
-	//props.logoutAction();
-	//clearLocalStorage();
 };
 
 const toDate = (eObj) => {
@@ -178,15 +156,6 @@ const toDate = (eObj) => {
 
 	currentDate.setTime(mEpoch);
 	return currentDate;
-};
-
-const clearAllStorage = () => {
-	store.dispatch(showHideSnackbar(true));
-	setTimeout(() => {
-		store.dispatch(showHideSnackbar(false));
-		clearLocalStorage();
-		window.location.reload();
-	}, 1000);
 };
 
 export const request = async (path, data, method) => {
