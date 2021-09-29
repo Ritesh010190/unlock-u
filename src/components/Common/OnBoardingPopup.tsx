@@ -1,11 +1,21 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, Link, Typography } from '@material-ui/core';
 import Modal from '@material-ui/core/Modal';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import author from '../../images/avatar.svg';
+import wavehand from '../../images/waving-hand 1.svg';
 import { OKRButton } from './OKRButton';
+import slideOne from '../../images/onboarding-slide1.svg';
+import slideTwo from '../../images/onboarding-slide2.svg';
+import slideThree from '../../images/onboarding-slide3.svg';
+import slideFour from '../../images/onboarding-slide4.svg';
+import slideFive from '../../images/onboarding-slide5.svg';
+import videoPlaceholdar1 from '../../images/video-placeholdar-image1.svg';
+import videoPlaceholdar2 from '../../images/video-placeholdar-image2.svg';
+import OKRFlag from '../../../images/okrFlag.svg';
+import krFlag from '../../../images/krFlag.svg';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<Boolean>(true);
@@ -32,38 +42,182 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				className='onboarding-popup'
 			>
 				<div className='onboarding-popup-inner'>
+					<Link className='skip-btn'>Skip</Link>
 					<Slider {...settings}>
-						<Box className='slide-wrap'>
-							<Box className='slide-content'>
-								<Typography variant='h3'>Hi Natalie,</Typography>
-								<Typography variant='body1'>
-									<strong>I welcome you to Unlock:OKR.</strong>
-								</Typography>
-								<Typography variant='body1'>
-									I am the CEO of the organization and I will help you to create and align yourself to your
-									organizational Objectives.
-								</Typography>
-								<Typography variant='body1' className='top-space'>
-									<strong>Let's start with the basics.</strong>
-								</Typography>
-								<Typography variant='body1'>
-									<strong>Have you heard about OKRs(Objectives & Key Results)?</strong>
-								</Typography>
-								<Box className='button-wrap'>
-									<OKRButton className='button-blue-border' text='Yes, I know!' />
-									<OKRButton className='button-blue-border' text='No, Let’s explore' />
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap'
+								style={{ backgroundImage: `url(${slideOne})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='h3'>
+											Hi Natalie,
+											<img src={wavehand} alt='wavehand' />
+										</Typography>
+										<Typography variant='body1'>
+											<strong>I welcome you to Unlock:OKR.</strong>
+										</Typography>
+										<Typography variant='body1'>
+											I am the CEO of the organization and I will help you to create and align yourself to your
+											organizational Objectives.
+										</Typography>
+										<Typography variant='body1' className='top-space'>
+											<strong>Let's start with the basics.</strong>
+										</Typography>
+										<Typography variant='body1'>
+											<strong>Have you heard about OKRs(Objectives & Key Results)?</strong>
+										</Typography>
+										<Box className='button-wrap'>
+											<OKRButton className='button-blue-border' text='Yes, I know!' />
+											<OKRButton className='button-blue-border' text='No, Let’s explore' />
+										</Box>
+									</Box>
+									<Box className='slide-image'>
+										<img src={author} alt='author' />
+									</Box>
 								</Box>
 							</Box>
-							<Box className='slide-image'>
-								<img src={author} alt='Srirajaa' />
+						</Box>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap slide-column-half'
+								style={{ backgroundImage: `url(${slideTwo})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>
+											<strong>Wonderful!</strong>
+										</Typography>
+										<Typography variant='body1'>Let me share with you some best practices on OKRs.</Typography>
+										<Typography variant='body1' className='top-space'>
+											Thinking of goals and ways to achieve them isn’t always easy.
+										</Typography>
+									</Box>
+									<Box className='slide-video'>
+										<Box className='slide-video-inner'>
+											<Box className='video-icon'></Box>
+											<img src={videoPlaceholdar1} alt='author' />
+										</Box>
+									</Box>
+								</Box>
 							</Box>
 						</Box>
-						<div>
-							<h3>2</h3>
-						</div>
-						<div>
-							<h3>3</h3>
-						</div>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap slide-column-half'
+								style={{ backgroundImage: `url(${slideThree})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>
+											<strong>Wonderful!</strong>
+										</Typography>
+										<Typography variant='body1'>Let me share with you some best practices on OKRs.</Typography>
+										<Typography variant='body1' className='top-space'>
+											Thinking of goals and ways to achieve them isn’t always easy.
+										</Typography>
+										<Box className='styled-text'>
+											<Typography>Message from CEO’s Desk</Typography>
+										</Box>
+									</Box>
+									<Box className='slide-video'>
+										<Box className='slide-video-inner'>
+											<Box className='video-icon'></Box>
+											<img src={videoPlaceholdar2} alt='author' />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap ready-slide '
+								style={{ backgroundImage: `url(${slideFour})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>
+											Now let me take you to your working space where you can
+											<strong>Create your OKRs.</strong>
+										</Typography>
+										<Box className='button-wrap'>
+											<OKRButton className='button-blue-border' text='I’m ready!' />
+										</Box>
+									</Box>
+									<Box className='slide-image'>
+										<img src={author} alt='author' />
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						{/*no let's explore*/}
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap sample-example'
+								style={{ backgroundImage: `url(${slideFive})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>Let's explore together!</Typography>
+										<Typography variant='body1'>
+											I will guide you through a step by step process to understand and create your first set of OKRs.
+										</Typography>
+										<Typography variant='body1' className='top-space'>
+											<strong>Objectives</strong> are your big, ambitions goals.
+										</Typography>
+										<Typography variant='body1'>
+											<strong>Key Results</strong> are how you want to achieve and measure the achievement of an
+											objectives.
+										</Typography>
+										<Box className='button-wrap'>
+											<OKRButton className='button-blue-border' text='Some Examples' />
+										</Box>
+									</Box>
+									<Box className='slide-image'>
+										<img src={author} alt='author' />
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap'
+								style={{ backgroundImage: `url(${slideFive})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>
+											Here are <strong>some of the examples:</strong>
+										</Typography>
+										<Typography variant='body1'>
+											<strong>For Operations group:</strong>
+										</Typography>
+										<ul>
+											<li>
+												<Typography variant='body1'>Improve our IT and Infrastructure</Typography>
+												<ul className='keyresult-list'>
+													<li>
+														<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+													</li>
+
+													<li>
+														<Typography>Lower cloud backup time by 6 hours</Typography>
+													</li>
+
+													<li>
+														<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<Box className='button-wrap'>
+											<OKRButton className='' text='More' />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
 					</Slider>
 				</div>
 			</Modal>
