@@ -11,8 +11,11 @@ import slideOne from '../../images/onboarding-slide1.svg';
 import slideTwo from '../../images/onboarding-slide2.svg';
 import slideThree from '../../images/onboarding-slide3.svg';
 import slideFour from '../../images/onboarding-slide4.svg';
+import slideFive from '../../images/onboarding-slide5.svg';
 import videoPlaceholdar1 from '../../images/video-placeholdar-image1.svg';
 import videoPlaceholdar2 from '../../images/video-placeholdar-image2.svg';
+import OKRFlag from '../../../images/okrFlag.svg';
+import krFlag from '../../../images/krFlag.svg';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<Boolean>(true);
@@ -144,6 +147,73 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 									</Box>
 									<Box className='slide-image'>
 										<img src={author} alt='author' />
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						{/*no let's explore*/}
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap sample-example'
+								style={{ backgroundImage: `url(${slideFive})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>Let's explore together!</Typography>
+										<Typography variant='body1'>
+											I will guide you through a step by step process to understand and create your first set of OKRs.
+										</Typography>
+										<Typography variant='body1' className='top-space'>
+											<strong>Objectives</strong> are your big, ambitions goals.
+										</Typography>
+										<Typography variant='body1'>
+											<strong>Key Results</strong> are how you want to achieve and measure the achievement of an
+											objectives.
+										</Typography>
+										<Box className='button-wrap'>
+											<OKRButton className='button-blue-border' text='Some Examples' />
+										</Box>
+									</Box>
+									<Box className='slide-image'>
+										<img src={author} alt='author' />
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap'
+								style={{ backgroundImage: `url(${slideFive})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>
+											Here are <strong>some of the examples:</strong>
+										</Typography>
+										<Typography variant='body1'>
+											<strong>For Operations group:</strong>
+										</Typography>
+										<ul>
+											<li>
+												<Typography variant='body1'>Improve our IT and Infrastructure</Typography>
+												<ul className='keyresult-list'>
+													<li>
+														<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+													</li>
+
+													<li>
+														<Typography>Lower cloud backup time by 6 hours</Typography>
+													</li>
+
+													<li>
+														<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<Box className='button-wrap'>
+											<OKRButton className='' text='More' />
+										</Box>
 									</Box>
 								</Box>
 							</Box>

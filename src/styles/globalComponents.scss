@@ -1235,11 +1235,16 @@
 					}
 				}
 			}
+			&.sample-example {
+				.slide-content {
+					padding-right: 1em;
+				}
+			}
 			.slide-wrap-inner {
 				display: flex !important;
 			}
 			.slide-content {
-				width: 70%;
+				width: 66%;
 				padding-left: 4.0625em;
 				.MuiTypography-h3 {
 					font-size: 1.125em;
@@ -1271,7 +1276,7 @@
 			.slide-image {
 				padding-top: 0.4375em;
 				padding-left: 0.75em;
-				padding-right: 2.8125em;
+				padding-right: 0;
 			}
 
 			strong {
