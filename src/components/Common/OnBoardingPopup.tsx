@@ -18,10 +18,10 @@ import OKRFlag from '../../../images/okrFlag.svg';
 import krFlag from '../../../images/krFlag.svg';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
-	const [open, setOpen] = useState<Boolean>(true);
+	const [openModal, setOpenModal] = useState<boolean>(true);
 
 	const handleCloseBoard = () => {
-		setOpen(false);
+		setOpenModal(false);
 	};
 	const settings = {
 		dots: true,
@@ -37,12 +37,14 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			<Modal
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
-				open={true}
+				open={openModal}
 				onClose={handleCloseBoard}
 				className='onboarding-popup'
 			>
 				<div className='onboarding-popup-inner'>
-					<Link className='skip-btn'>Skip</Link>
+					<Link className='skip-btn' onClick={handleCloseBoard}>
+						Skip
+					</Link>
 					<Slider {...settings}>
 						<Box className='slide-row'>
 							<Box
