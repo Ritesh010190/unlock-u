@@ -65,7 +65,7 @@ const OKRChart = (props) => {
 
 	const getReportDetail = async (type) => {
 		const data = getUserDetails('bubble');
-
+		setShowActive(false);
 		setShowDetails(false);
 		if (type === 'okr') {
 			setSelectedButton(0);
@@ -160,6 +160,7 @@ const OKRChart = (props) => {
 						storeDataBeforeHover={storeDataBeforeHover}
 						contributorDetail={contributorDetail}
 						showActive={showActive}
+						selectedButton={selectedButton}
 					/>
 					<div class='help-text'>
 						<Typography variant='body2'>{t('InsightsChartDragText')}</Typography>

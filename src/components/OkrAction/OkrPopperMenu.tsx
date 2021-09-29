@@ -709,21 +709,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('viewOkr')} />
 												</MenuItem>
 											),
-											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && !kr.isContributor && (
-												<MenuItem
-													key={'become-a-contributor'}
-													onClick={(e) => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleBecomeAContributor(kr, okr);
-													}}
-												>
-													<ListItemIcon>
-														<RequestOneOnOneIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('becomeAContributor')} />
-												</MenuItem>
-											),
+											goalType === 'kr' &&
+												!kr.isVirtualLink &&
+												!kr.isParentVirtualLink &&
+												(kr.teamName === '' || kr.isCollaborator) &&
+												!kr.isContributor && (
+													<MenuItem
+														key={'become-a-contributor'}
+														onClick={(e) => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															handleBecomeAContributor(kr, okr);
+														}}
+													>
+														<ListItemIcon>
+															<RequestOneOnOneIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('becomeAContributor')} />
+													</MenuItem>
+												),
 										]}
 
 									{alignmentMap &&
