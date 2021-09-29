@@ -6,7 +6,7 @@ import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
-import { DefaultOrigin } from '../config/constant';
+import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
@@ -138,14 +138,20 @@ const refreshToken = () => {
 const logoutUser = () => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	if (msalAccounts) {
-		msalInstance.logoutRedirect({
-			account: msalAccounts,
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		});
+		msalInstance
+			.logoutRedirect({
+				account: msalAccounts,
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			})
+			.catch((err) => {
+				clearLocalStorage();
+				sessionStorage.clear();
+				window.location.href = AZURE_LOGOUTURI;
+			});
 	} else {
-		msalInstance.logoutRedirect({
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		});
+		clearLocalStorage();
+		sessionStorage.clear();
+		window.location.href = AZURE_LOGOUTURI;
 	}
 };
 
