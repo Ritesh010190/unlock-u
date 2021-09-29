@@ -1,4 +1,4 @@
-import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
@@ -126,8 +126,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else if (response && response.data && response.data.status === 400) {
-							const responseAPIMessage = response.data.messageList;
-							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
+							const responseAPI = response.data.messageList;
+							const keys = Object.keys(responseAPI);
+							const messages = keys.map((item) => responseAPI[item]);
+							enqueueSnackbar(`${messages} `, {
+								variant: 'error',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						}
 					}
 				} else {
