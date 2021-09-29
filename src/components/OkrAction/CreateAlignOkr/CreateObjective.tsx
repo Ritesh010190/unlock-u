@@ -436,6 +436,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setGoalsAttribute({});
 							setGoalDetail({});
 							fetchOkr();
+						} else if (response && response.data && response.data.status === 400) {
+							setLoader(false);
+							const responseAPIMessage = response.data.messageList;
+							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
 						}
 					}
 				} else {

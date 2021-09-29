@@ -609,11 +609,36 @@
 				border: 2px solid #efd4c4;
 			}
 		}
+		.okr-field-actions {
+			.MuiButton-text{
+				font-size: $textSize3;
+				color: $color1;
+				svg{
+					width: 16px;
+					height: 16px;
+					margin-right: 5px; 
+				}
+				&.delete-btn{
+					color: $color9;
+					svg{
+						path{
+							fill: $color9;
+						}
+					}
+				}
+			}
+		}
 	}
 	.no-record-message {
 		padding-top: 1em;
 	}
 }
+
+.newKrList{
+	-webkit-animation: fade-in 1.1s;
+    animation: fade-in 1.1s;
+}
+
 .my-obj-listing {
 	&.newly-highlighted-kr {
 		.my-obj-listing-inner,

@@ -19,6 +19,7 @@ import {
 	formatDate,
 	getMonthDate,
 	abbreviateNumber,
+	getCurrentQuarterAndYear,
 } from '../../../../config/utils';
 import { AddIconSvg, EditIcon } from '../../../../config/svg/CommonSvg';
 import _ from 'lodash';
@@ -54,6 +55,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [prevValue, setPrevValue] = useState<any>({});
 	const [hasError, setHasError] = useState<boolean>(false);
+	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
@@ -416,7 +418,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																			{`${t('cycle')}: `}
 																			{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 																				? props.goalDetail.okr.dueCycle
-																				: props.objectiveDetail.dueCycle}
+																				: quarterSymbol + ', ' + year}
 																		</Typography>
 																	</Box>
 																</ListItem>

@@ -136,6 +136,23 @@
 	}
 	.okr-field-actions {
 		margin-top: -0.5em;
+		.MuiButton-text{
+			font-size: $textSize3;
+			color: $color1;
+			svg{
+				width: 16px;
+				height: 16px;
+				margin-right: 5px; 
+			}
+			&.delete-btn{
+				color: $color9;
+				svg{
+					path{
+						fill: $color9;
+					}
+				}
+			}
+		}
 	}
 	.create-okr-actions {
 		padding-top: 0.5em;

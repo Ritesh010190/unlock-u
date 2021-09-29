@@ -16,6 +16,7 @@ import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
+	getCurrentQuarterAndYear,
 	getKRStatus,
 	getMonthDate,
 	getRandomBackgroundColor,
@@ -45,6 +46,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
+	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 	useEffect(() => {
 		setAddOpen(false);
 	}, [contributorDetails]);
@@ -273,7 +275,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 													<Typography variant='body2'>
 														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 															? props.goalDetail.okr.dueCycle
-															: props.objectiveDetail.dueCycle}
+															: quarterSymbol + ', ' + year}
 													</Typography>
 												</Typography>
 											</ListItem>
