@@ -12,6 +12,8 @@ import { formatDate, getDifferenceBetweenDates, getTeamFilterQueryString } from 
 import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
+import { Collapse } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -41,6 +43,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		dueDate: okr.dueDate || okr.krDueDate,
 	});
 
+	const { enqueueSnackbar } = useSnackbar();
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
@@ -186,6 +189,15 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
+						} else if (response && response.data && response.data.status === 400) {
+							const responseAPI = response.data.messageList;
+							const keys = Object.keys(responseAPI);
+							const messages = keys.map((item) => responseAPI[item]);
+							enqueueSnackbar(`${messages} `, {
+								variant: 'error',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						}
 					}
 				} else {
