@@ -60,10 +60,17 @@ export default function Login(props) {
 										props.azureSignInAction({});
 									}, 3000);
 								} else {
-									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
-									setTimeout(() => {
-										logoutUser();
-									}, 5000);
+									if(resp &&  resp.data && resp.data.messageList && resp.data.messageList.record)
+                                    {
+                                     setFormData({ ...formData, loadingMessage:  resp.data.messageList.record });
+                                    }
+                                    else
+                                    {
+                                     setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
+                                    }
+                                    setTimeout(() => {
+                                        logoutUser();
+                                    }, 5000);
 								}
 								setLocalStorageItem(
 									'TenantId',
