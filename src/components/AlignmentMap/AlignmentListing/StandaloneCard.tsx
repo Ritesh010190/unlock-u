@@ -186,11 +186,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else {
-							setSnackbarProps({
-								show: true,
-								message: t('someErrorOccurred'),
-								variant: 'error',
-							});
+							setSnackbarProps({ show: true, message: response?.data?.messageList, variant: 'error' });
 							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
