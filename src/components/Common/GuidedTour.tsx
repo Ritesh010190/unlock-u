@@ -13,14 +13,13 @@ import {
 	InputLabel,
 	OutlinedInput,
 } from '@material-ui/core';
- 
-export const GuidedTour: React.FC<any> = (props:any) => {
 
-    const [openTour, setOpenTour] = useState<boolean>(true);
+export const GuidedTour: React.FC<any> = (props: any) => {
+	const [openTour, setOpenTour] = useState<boolean>(true);
 	const [currentIndex, setCurrentIndex] = useState<number>(1);
-    const [navChangeSelect, setNavChangeSelect] = useState(false);
+	const [navChangeSelect, setNavChangeSelect] = useState(false);
 
-    const guidedTourMenu = {
+	const guidedTourMenu = {
 		entity: [
 			{
 				guidedId: 1,
@@ -54,7 +53,7 @@ export const GuidedTour: React.FC<any> = (props:any) => {
 		status: 200,
 	};
 
-    const getDropDown = (index: number) => {
+	const getDropDown = (index: number) => {
 		return (
 			<Select
 				onChange={handleGuidedMenu}
@@ -79,7 +78,7 @@ export const GuidedTour: React.FC<any> = (props:any) => {
 				<MenuItem disabled value=''>
 					<em>Tell me about...</em>
 				</MenuItem>
-				{guidedTourMenu.entity.map((item:any, index:number) => (
+				{guidedTourMenu.entity.map((item: any, index: number) => (
 					<MenuItem data-set={index} key={index} value={item.guidedId}>
 						{item.guidedTourName}
 					</MenuItem>
@@ -88,13 +87,13 @@ export const GuidedTour: React.FC<any> = (props:any) => {
 		);
 	};
 
-    const handleGuidedMenu = (e: any, selected: any) => {
+	const handleGuidedMenu = (e: any, selected: any) => {
 		const { value } = e.target;
 		setCurrentIndex(value);
 		setNavChangeSelect(true);
 	};
 
-    const steps: Array<any> = [
+	const steps: Array<any> = [
 		{
 			content: (
 				<div className='guidedTour'>
@@ -187,7 +186,7 @@ export const GuidedTour: React.FC<any> = (props:any) => {
 		},
 	];
 
-    const handleJoyrideCallback = (data: any) => {
+	const handleJoyrideCallback = (data: any) => {
 		const { status, type, index, action, currentIndex } = data;
 		let currentItem = navChangeSelect ? currentIndex : index;
 		setNavChangeSelect(false);
@@ -206,7 +205,7 @@ export const GuidedTour: React.FC<any> = (props:any) => {
 		}
 	};
 
-    const getHelpers = (helpers: StoreHelpers) => {
+	const getHelpers = (helpers: StoreHelpers) => {
 		helpers = helpers;
 	};
 
@@ -214,30 +213,30 @@ export const GuidedTour: React.FC<any> = (props:any) => {
 		return <div style={{ display: 'none' }}></div>;
 	};
 
-    return (
-        <Fragment>
-            <ReactJoyride
-                hideBackButton={true}
-                callback={handleJoyrideCallback}
-                continuous={true}
-                debug={true}
-                disableScrolling={true}
-                getHelpers={getHelpers}
-                run={openTour}
-                disableOverlayClose={true}
-                beaconComponent={HiddenBeacon}
-                stepIndex={currentIndex}
-                showSkipButton={false}
-                steps={steps}
-                locale={{ last: 'Last' }}
-                styles={{
-                    options: {
-                        zIndex: 2000000,
-                    },
-                }}
-            />
-        </Fragment>
-    );
-}
- 
+	return (
+		<Fragment>
+			<ReactJoyride
+				hideBackButton={true}
+				callback={handleJoyrideCallback}
+				continuous={true}
+				debug={true}
+				disableScrolling={true}
+				getHelpers={getHelpers}
+				run={openTour}
+				disableOverlayClose={true}
+				beaconComponent={HiddenBeacon}
+				stepIndex={currentIndex}
+				showSkipButton={false}
+				steps={steps}
+				locale={{ last: 'Last' }}
+				styles={{
+					options: {
+						zIndex: 2000000,
+					},
+				}}
+			/>
+		</Fragment>
+	);
+};
+
 export default GuidedTour;
