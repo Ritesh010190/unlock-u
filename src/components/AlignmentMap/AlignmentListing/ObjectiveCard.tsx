@@ -125,6 +125,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
+						} else if (response && response.data && response.data.status === 400) {
+							const responseAPIMessage = response.data.messageList;
+							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
 						}
 					}
 				} else {
