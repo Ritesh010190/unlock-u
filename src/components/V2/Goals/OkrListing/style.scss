@@ -3618,3 +3618,28 @@ span.text-name {
 	    margin-top:5px;
 	}
 }
+
+.accept-section-assignment{
+	margin-top:2em!important;
+	width:100%;
+	.assign-contributor-label {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: 0.9375em;
+
+		.label-contributor-add{
+			margin-left:0.3em;
+			padding:0px!important;
+			color: #626262;
+		}
+	}
+	.kr-no-contributors-text{
+		max-width: 65%;
+		font-size: 14px;
+		line-height: 18px;
+		color: rgba(98, 98, 98, 0.7);
+		font-style: italic;
+		font-weight: 500;
+	}
+}

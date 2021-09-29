@@ -13,6 +13,7 @@ import {
 	ListItem,
 	Menu,
 	Avatar,
+	ButtonGroup,
 } from '@material-ui/core';
 import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
@@ -29,6 +30,7 @@ import {
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
+import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -146,6 +148,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+	
 
 	return (
 		<Box className='okr-drawer-content'>
@@ -536,6 +539,19 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
+					{
+						okr.goalTypeId !== Enums.ONE && 
+						(
+							<AssignmentSelection 
+								{...props}
+								keyData={orphanKRData}
+								kr={kr}
+								okr={okr}
+								okrMasterData={okrMasterData}
+								durationCycleDetail={durationCycleDetail}
+							/>
+						)
+					}
 				</form>
 			</Box>
 		</Box>

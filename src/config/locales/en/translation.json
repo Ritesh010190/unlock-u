@@ -752,5 +752,10 @@
 	"alignmentMaps": "Alignment Maps",
 	"parentsLabel": "PARENTS",
 	"sentOn": "Sent On",
-	"receivedOn": "Received On"
+	"receivedOn": "Received On",
+	"assignmentFor": "How would you like to accept this Key Result?",
+	"myTeamOkrTab": "My Team OKRs",
+	"mySelfTab": "My Self",
+	"myTeamOkrTabToolTip": "My Team OKRs",
+	"mySelfTabToolTip": "My Self"
 }
