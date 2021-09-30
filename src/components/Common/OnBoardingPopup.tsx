@@ -1,5 +1,5 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Button, Link, Typography } from '@material-ui/core';
+import { Box, Button, Link, List, ListItem, Typography } from '@material-ui/core';
 import Modal from '@material-ui/core/Modal';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -12,10 +12,12 @@ import slideTwo from '../../images/onboarding-slide2.svg';
 import slideThree from '../../images/onboarding-slide3.svg';
 import slideFour from '../../images/onboarding-slide4.svg';
 import slideFive from '../../images/onboarding-slide5.svg';
+import slideSix from '../../images/onboarding-slide6.svg';
 import videoPlaceholdar1 from '../../images/video-placeholdar-image1.svg';
 import videoPlaceholdar2 from '../../images/video-placeholdar-image2.svg';
-import OKRFlag from '../../../images/okrFlag.svg';
-import krFlag from '../../../images/krFlag.svg';
+import OKRFlag from '../../images/okrFlag.svg';
+import krFlag from '../../images/krFlag.svg';
+import { DirectionArrowObj, MoreArrowLeftIcon } from '../../config/svg/CommonSvg';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<Boolean>(true);
@@ -182,37 +184,56 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 						</Box>
 						<Box className='slide-row'>
 							<Box
-								className='slide-wrap'
-								style={{ backgroundImage: `url(${slideFive})`, backgroundRepeat: 'no-repeat' }}
+								className='slide-wrap okr-list-slide'
+								style={{ backgroundImage: `url(${slideSix})`, backgroundRepeat: 'no-repeat' }}
 							>
 								<Box className='slide-wrap-inner'>
 									<Box className='slide-content'>
-										<Typography variant='body1'>
+										<Typography variant='h4'>
 											Here are <strong>some of the examples:</strong>
 										</Typography>
 										<Typography variant='body1'>
 											<strong>For Operations group:</strong>
 										</Typography>
-										<ul>
-											<li>
-												<Typography variant='body1'>Improve our IT and Infrastructure</Typography>
-												<ul className='keyresult-list'>
-													<li>
-														<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
-													</li>
+										<List component='ul' className='okr-list'>
+											<ListItem>
+												<Box className='obj-title'>
+													<img src={OKRFlag} alt={'Okr flag'} />
+													<Typography variant='body1' component='div'>
+														Improve our IT and Infrastructure
+													</Typography>
+													<Box className='objective-arrow'>
+														<DirectionArrowObj />
+														<Typography>Objective</Typography>
+													</Box>
+												</Box>
+												<List component='ul' className='keyresult-list'>
+													<ListItem>
+														<Box>
+															<img src={krFlag} alt='kr flag' />
+															<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+														</Box>
+													</ListItem>
 
-													<li>
-														<Typography>Lower cloud backup time by 6 hours</Typography>
-													</li>
+													<ListItem>
+														<Box>
+															<img src={krFlag} alt='kr flag' />
+															<Typography>Lower cloud backup time by 6 hours</Typography>
+														</Box>
+													</ListItem>
 
-													<li>
-														<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
-													</li>
-												</ul>
-											</li>
-										</ul>
+													<ListItem>
+														<Box>
+															<img src={krFlag} alt='kr flag' />
+															<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+														</Box>
+													</ListItem>
+												</List>
+											</ListItem>
+										</List>
 										<Box className='button-wrap'>
-											<OKRButton className='' text='More' />
+											<OKRButton className='button-blue-text more-btn' text='More' icon={<MoreArrowLeftIcon />} />
+											<OKRButton className='button-blue-text back-btn' text='Back' icon={<MoreArrowLeftIcon />} />
 										</Box>
 									</Box>
 								</Box>

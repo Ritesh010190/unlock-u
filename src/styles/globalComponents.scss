@@ -136,18 +136,18 @@
 	}
 	.okr-field-actions {
 		margin-top: -0.5em;
-		.MuiButton-text{
+		.MuiButton-text {
 			font-size: $textSize3;
 			color: $color1;
-			svg{
+			svg {
 				width: 16px;
 				height: 16px;
-				margin-right: 5px; 
+				margin-right: 5px;
 			}
-			&.delete-btn{
+			&.delete-btn {
 				color: $color9;
-				svg{
-					path{
+				svg {
+					path {
 						fill: $color9;
 					}
 				}
@@ -1255,6 +1255,93 @@
 			&.sample-example {
 				.slide-content {
 					padding-right: 1em;
+				}
+			}
+			&.okr-list-slide {
+				.slide-content {
+					width: 95%;
+				}
+				.MuiTypography-h4 {
+					font-size: 18px;
+					font-weight: normal;
+					margin-bottom: 7px;
+				}
+				.okr-list {
+					padding-top: 15px;
+					padding-bottom: 0;
+					.MuiListItem-gutters {
+						padding: 0;
+						display: block;
+					}
+					.MuiBox-root {
+						@include flex;
+						align-items: flex-start;
+						img {
+							margin-right: 10px;
+						}
+					}
+					.keyresult-list {
+						padding: 17px 0 0 30px;
+						li {
+							margin-bottom: 14px;
+						}
+					}
+					.obj-title {
+						position: relative;
+					}
+					.objective-arrow {
+						padding-top: 0;
+						width: 97px;
+						position: absolute;
+						right: auto;
+						bottom: 6px;
+						left: 279px;
+						.MuiTypography-body1 {
+							font-size: 10px;
+							color: $color9;
+							font-family: $fontFamily2;
+							font-weight: bold;
+							padding-right: 8px;
+						}
+					}
+				}
+				.button-wrap {
+					padding-left: 15px;
+				}
+				.more-btn {
+					position: relative;
+					padding-right: 50px;
+					height: auto;
+					line-height: normal;
+					text-decoration: none !important;
+					&::after {
+						content: '';
+						background: url(../images/more-right-arrow-sm.svg) no-repeat 0 center;
+						width: 28px;
+						height: 11px;
+						transition: 0.5s;
+						position: absolute;
+						left: 58px;
+						top: 50%;
+						margin-top: -4.5px;
+					}
+					.icon {
+						margin-right: 3px;
+					}
+					&:hover {
+						&::after {
+							content: '';
+							background: url(../images/more-right-arrow.svg) no-repeat 0 center;
+							width: 38px;
+							height: 11px;
+							left: 59px;
+						}
+					}
+				}
+				.back-btn {
+					.icon {
+						margin-right: 3px;
+					}
 				}
 			}
 			.slide-wrap-inner {
