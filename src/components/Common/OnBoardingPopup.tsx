@@ -34,11 +34,17 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		setOpenModal(false);
 	};
 	function NextArrow(props: any) {
-		const { className, onClick } = props;
+		const { className, onClick, currentSlide } = props;
 		return (
-			<div className={className} onClick={onClick}>
-				Next
-			</div>
+			<>
+				{currentSlide >= 1 ? (
+					<div className={className} onClick={onClick}>
+						Next
+					</div>
+				) : (
+					<></>
+				)}
+			</>
 		);
 	}
 
