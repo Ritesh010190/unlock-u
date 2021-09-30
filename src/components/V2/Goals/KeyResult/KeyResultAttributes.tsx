@@ -820,7 +820,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				ownerId = objectiveDetail.owner;
 				isCoach = objectiveDetail.isCoach;
 			}
-			if (ownerId !== null && (ownerId != loggedInUserDetail.employeeId && goalDetail.kr.isContributorOnly === false) && isCoach !== true) {
+			if (
+				ownerId !== null &&
+				ownerId != loggedInUserDetail.employeeId &&
+				goalDetail.kr.isContributorOnly === false &&
+				isCoach !== true
+			) {
 				return true;
 			}
 		}
