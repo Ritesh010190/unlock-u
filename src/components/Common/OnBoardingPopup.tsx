@@ -25,6 +25,8 @@ import { getUserDetails } from '../../config/utils';
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
 	const [selectedSlider, setSelectedSlider] = useState<string>('iKnow');
+	const [okrSlide, setOkrSlide] = useState<number>(1);
+
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
 
@@ -254,50 +256,150 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>For Operations group:</strong>
 											</Typography>
 											<List component='ul' className='okr-list'>
-												<ListItem>
-													<Box className='obj-title'>
-														<img src={OKRFlag} alt={'Okr flag'} />
-														<Typography variant='body1' component='div'>
-															Improve our IT and Infrastructure
-														</Typography>
-														<Box className='objective-arrow'>
-															<DirectionArrowObj />
-															<Typography>Objective</Typography>
+												{okrSlide === 1 && (
+													<ListItem>
+														<Box className='obj-title'>
+															<img src={OKRFlag} alt={'Okr flag'} />
+															<Typography variant='body1' component='div'>
+																Improve our IT and Infrastructure
+															</Typography>
+															<Box className='objective-arrow'>
+																<DirectionArrowObj />
+																<Typography>Objective</Typography>
+															</Box>
 														</Box>
-													</Box>
-													<Box className='kr-arrow'>
-														<DirectionArrowKr />
-														<Typography variant='body1' component='div'>
-															Key Result
-														</Typography>
-													</Box>
-													<List component='ul' className='keyresult-list'>
-														<ListItem>
-															<Box>
-																<img src={krFlag} alt='kr flag' />
-																<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
-															</Box>
-														</ListItem>
+														<Box className='kr-arrow'>
+															<DirectionArrowKr />
+															<Typography variant='body1' component='div'>
+																Key Result
+															</Typography>
+														</Box>
+														<List component='ul' className='keyresult-list'>
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+																</Box>
+															</ListItem>
 
-														<ListItem>
-															<Box>
-																<img src={krFlag} alt='kr flag' />
-																<Typography>Lower cloud backup time by 6 hours</Typography>
-															</Box>
-														</ListItem>
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Lower cloud backup time by 6 hours</Typography>
+																</Box>
+															</ListItem>
 
-														<ListItem>
-															<Box>
-																<img src={krFlag} alt='kr flag' />
-																<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+																</Box>
+															</ListItem>
+														</List>
+													</ListItem>
+												)}
+												{okrSlide === 2 && (
+													<ListItem>
+														<Box className='obj-title'>
+															<img src={OKRFlag} alt={'Okr flag'} />
+															<Typography variant='body1' component='div'>
+																Improve our IT and Infrastructure 2222
+															</Typography>
+															<Box className='objective-arrow'>
+																<DirectionArrowObj />
+																<Typography>Objective</Typography>
 															</Box>
-														</ListItem>
-													</List>
-												</ListItem>
+														</Box>
+														<Box className='kr-arrow'>
+															<DirectionArrowKr />
+															<Typography variant='body1' component='div'>
+																Key Result
+															</Typography>
+														</Box>
+														<List component='ul' className='keyresult-list'>
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+																</Box>
+															</ListItem>
+
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Lower cloud backup time by 6 hours</Typography>
+																</Box>
+															</ListItem>
+
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+																</Box>
+															</ListItem>
+														</List>
+													</ListItem>
+												)}
+												{okrSlide === 3 && (
+													<ListItem>
+														<Box className='obj-title'>
+															<img src={OKRFlag} alt={'Okr flag'} />
+															<Typography variant='body1' component='div'>
+																Improve our IT and Infrastructure 333
+															</Typography>
+															<Box className='objective-arrow'>
+																<DirectionArrowObj />
+																<Typography>Objective</Typography>
+															</Box>
+														</Box>
+														<Box className='kr-arrow'>
+															<DirectionArrowKr />
+															<Typography variant='body1' component='div'>
+																Key Result
+															</Typography>
+														</Box>
+														<List component='ul' className='keyresult-list'>
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+																</Box>
+															</ListItem>
+
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Lower cloud backup time by 6 hours</Typography>
+																</Box>
+															</ListItem>
+
+															<ListItem>
+																<Box>
+																	<img src={krFlag} alt='kr flag' />
+																	<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+																</Box>
+															</ListItem>
+														</List>
+													</ListItem>
+												)}
 											</List>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-text more-btn' text='More' icon={<MoreArrowLeftIcon />} />
-												<OKRButton className='button-blue-text back-btn' text='Back' icon={<MoreArrowLeftIcon />} />
+												{okrSlide < 3 && (
+													<OKRButton
+														className='button-blue-text more-btn'
+														text='More'
+														icon={<MoreArrowLeftIcon />}
+														handleClick={() => setOkrSlide(okrSlide + 1)}
+													/>
+												)}
+												{okrSlide > 1 && (
+													<OKRButton
+														className='button-blue-text back-btn'
+														text='Back'
+														icon={<MoreArrowLeftIcon />}
+														handleClick={() => setOkrSlide(okrSlide - 1)}
+													/>
+												)}
 											</Box>
 										</Box>
 									</Box>
