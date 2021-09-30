@@ -1074,7 +1074,7 @@
 			text-decoration: none;
 		}
 		.slick-slider {
-			min-height: 28.75em;
+			min-height: 30.375em;
 			.slick-slide {
 				background: none !important;
 				&.slick-current {
@@ -1086,6 +1086,7 @@
 			width: 100%;
 			background: $color1;
 			padding: 1.8125em 1.25em;
+			bottom: 0;
 			@include border-radius(0 0 6px 6px);
 			li {
 				width: 0.75em;
@@ -1118,7 +1119,7 @@
 
 		.slick-arrow {
 			top: auto;
-			bottom: -5px;
+			bottom: 20px;
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
@@ -1162,7 +1163,8 @@
 		}
 		.slide-wrap {
 			padding: 2.8125em 0 2.8125em 2.8125em;
-			min-height: 28.75em;
+			min-height: 30.375em;
+			@include border-radius(6px);
 			/**slide column half width**/
 			&.slide-column-half {
 				.slide-wrap-inner {
