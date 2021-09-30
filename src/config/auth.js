@@ -7,6 +7,7 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
+import { userIdentity } from '../config/utils';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
@@ -84,7 +85,7 @@ axios.interceptors.response.use(
 						return axios(originalRequest);
 					})
 					.catch((err) => {
-						logoutUser();
+						//logoutUser();
 						return Promise.reject(err);
 					});
 			}
@@ -108,7 +109,7 @@ axios.interceptors.response.use(
 					.catch((err) => {
 						processQueue(err, null);
 						reject(err);
-						logoutUser();
+						//logoutUser();
 					})
 					.finally(() => {
 						isRefreshing = false;
@@ -174,6 +175,7 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
+			UserIdentity: userIdentity(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -182,6 +184,7 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
+			UserIdentity: userIdentity(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -204,12 +207,14 @@ export const putRequest = (path, data) => request(path, data, 'PUT');
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');
+
 	let headers = {};
 	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,
 		TenantId: tenantId,
+		UserIdentity: userIdentity(),
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};
