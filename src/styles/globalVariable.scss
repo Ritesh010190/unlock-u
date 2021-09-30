@@ -356,3 +356,27 @@ $lineHeightSmall2: 14px;
 		@include transform(translateY(0));
 	}
 }
+@-webkit-keyframes fade-inn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@-moz-keyframes fade-inn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes fade-inn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}

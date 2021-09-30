@@ -1079,8 +1079,28 @@
 				background: none !important;
 				&.slick-current {
 					z-index: 99;
-					.obj-title {
-						@include animation(fade-in 1s);
+					.okr-list-slide {
+						.okr-list .obj-title {
+							-moz-transition-delay: 1s;
+							-o-transition-delay: 1s;
+							-webkit-transition-delay: 1s;
+							transition-delay: 1s;
+							opacity: 1;
+						}
+						.keyresult-list {
+							-moz-transition-delay: 1.5s;
+							-o-transition-delay: 1.5s;
+							-webkit-transition-delay: 1.5s;
+							transition-delay: 1.5s;
+							opacity: 1;
+						}
+						.kr-arrow {
+							-moz-transition-delay: 2s;
+							-o-transition-delay: 2s;
+							-webkit-transition-delay: 2s;
+							transition-delay: 2s;
+							opacity: 1;
+						}
 					}
 				}
 			}
@@ -1286,12 +1306,16 @@
 					}
 					.keyresult-list {
 						padding: 1.0625em 0 0 1.875em;
+						//opacity: 0;
+						transition: 1s;
 						li {
 							margin-bottom: 0.875em;
 						}
 					}
 					.obj-title {
 						position: relative;
+						opacity: 0;
+						transition: 1s;
 					}
 					.objective-arrow {
 						padding-top: 0;
@@ -1321,6 +1345,7 @@
 						left: -4.625em;
 						display: block;
 						padding-top: 2.625em;
+						opacity: 0;
 						svg {
 							position: absolute;
 							top: -0.125em;
@@ -1345,18 +1370,18 @@
 
 				.more-btn {
 					position: relative;
-					padding-right: 3.125em;
+					padding-right: 35px;
 					height: auto;
 					line-height: normal;
 					text-decoration: none !important;
 					&::after {
 						content: '';
-						background: url(../images/more-right-arrow-sm.svg) no-repeat 0 center;
+						background: url(../images/more-right-arrow.svg) no-repeat right center;
 						width: 1.75em;
 						height: 0.6875em;
 						transition: 0.5s;
 						position: absolute;
-						left: 3.625em;
+						left: 48px;
 						top: 50%;
 						margin-top: -4.5px;
 					}
@@ -1365,11 +1390,7 @@
 					}
 					&:hover {
 						&::after {
-							//content: '';
-							//background: url(../images/more-right-arrow.svg) no-repeat 0 center;
-							//width: 38px;
-							//height: 11px;
-							//left: 59px;
+							width: 36px;
 						}
 					}
 				}
@@ -1378,6 +1399,36 @@
 					line-height: normal;
 					.icon {
 						margin-right: 0.1875em;
+					}
+				}
+				.back-arrow {
+					width: 20px;
+					position: relative;
+					margin: 0 0px 0 0;
+					padding-right: 2px;
+					height: 0.6875em;
+					.MuiButton-label {
+						display: none;
+					}
+					&::before {
+						content: '';
+						background: url(../images/more-right-arrow.svg) no-repeat right center;
+						width: 10px;
+						height: 0.6875em;
+						transition: 0.3s;
+						position: absolute;
+						right: 0px;
+						top: 50%;
+						margin-top: -4.5px;
+						transform: rotate(180deg);
+					}
+
+					&:hover {
+						//width: 38px;
+						&::before {
+							width: 20px;
+							right: 0px;
+						}
 					}
 				}
 			}

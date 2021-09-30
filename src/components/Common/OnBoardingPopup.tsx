@@ -391,20 +391,33 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</List>
 											<Box className='button-wrap'>
 												{okrSlide < 3 && (
-													<OKRButton
-														className='button-blue-text more-btn'
-														text='More'
-														icon={<MoreArrowLeftIcon />}
-														handleClick={() => setOkrSlide(okrSlide + 1)}
-													/>
+													<>
+														<OKRButton
+															className='button-blue-text back-arrow'
+															text='Back'
+															handleClick={() => setOkrSlide(okrSlide + 1)}
+														/>
+
+														<OKRButton
+															className='button-blue-text more-btn'
+															text='More'
+															handleClick={() => setOkrSlide(okrSlide + 1)}
+														/>
+													</>
 												)}
 												{okrSlide > 1 && (
-													<OKRButton
-														className='button-blue-text back-btn'
-														text='Back'
-														icon={<MoreArrowLeftIcon />}
-														handleClick={() => setOkrSlide(okrSlide - 1)}
-													/>
+													<>
+														<OKRButton
+															className='button-blue-text back-arrow'
+															text='Back'
+															handleClick={() => setOkrSlide(okrSlide + 1)}
+														/>
+														<OKRButton
+															className='button-blue-text back-btn'
+															text='Back'
+															handleClick={() => setOkrSlide(okrSlide - 1)}
+														/>
+													</>
 												)}
 											</Box>
 										</Box>
