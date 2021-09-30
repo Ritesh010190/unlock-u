@@ -12,7 +12,7 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -251,6 +251,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														<Typography variant='body2'>{item.designation}</Typography>
 														{teamDetails && teamDetails.teamName && (
 															<Box className='teams-chips'>
+																{ item?.isExternal && <span className='external-link'> <ExternalContributorIcon /> </span> }
 																<Tooltip title={teamDetails.teamName} arrow>
 																	<Chip
 																		className='chip'

@@ -20,7 +20,7 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { EditIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
+import { EditIcon, ExternalContributorIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
@@ -39,6 +39,7 @@ interface ContributorDetailsProps {
 	userType?: String;
 	scaleValue?: any;
 	alignmentMapPopover?: any;
+	isExternal?: boolean;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -330,6 +331,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														)}
 														{showTeamDetails && (
 															<Box className='teams-chips'>
+																{ item?.isExternal && <span className='external-link'> <ExternalContributorIcon /> </span> }
 																<Tooltip title={teamDetails.teamName} arrow>
 																	<Chip
 																		className='chip'

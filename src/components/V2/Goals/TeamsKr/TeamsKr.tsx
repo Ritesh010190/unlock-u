@@ -30,6 +30,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		objectiveStartDate,
 		objectiveEndDate,
 		keyData,
+		setCompleteOrgData,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -64,6 +65,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
+		console.log('selectedValues', selectedValues);
 	}, [selectedValues]);
 
 	const handleClose = () => {
@@ -135,6 +137,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 		}
+		console.log(selectedValues, selectedTeamIds, selectedT)
 		selectedTeamIds.forEach((existingTeam: any) => {
 			selectedT.push(existingTeam);
 		});
@@ -280,6 +283,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 							isParentChecked={isParentChecked}
 							setIsParentChecked={setIsParentChecked}
 							prepareContributorList={prepareContributorList}
+							setCompleteOrgData={setCompleteOrgData}
+							keyAttribute={keyAttribute}
+							keyData={keyData}
 						/>
 					)}
 				</Box>

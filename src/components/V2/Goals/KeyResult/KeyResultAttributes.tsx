@@ -652,6 +652,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			let contData = {
 				employeeId: selectedTeam.isParent ? 0 : idVal,
 				assignmentTypeId: 2,
+				isExternal: selectedTeam.isExternal === true ? true : false,
 				objectiveName: contributorDetail.objectiveName,
 				fullName: selectedTeam.fullName,
 				firstName: selectedTeam.firstName,
@@ -859,6 +860,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
+	
+	const prepareTreeChild = (orgData:any, childData:any) => {
+		return {
+			id: childData.employeeId,
+			employeeId: childData.employeeId,
+			backGroundColorCode: childData.backGroundColorCode,
+			colorCode: childData.colorCode,
+			designation: childData.designation,
+			employeeCode: childData.employeeId,
+			firstName: childData.firstName,
+			lastName: childData.lastName,
+			imagePath: childData.imagePath,
+			organisationId:orgData.organisationId,
+			isExternal:true,
+		}
+	}
+
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
 		let selValParent: string[] = [];
@@ -883,14 +901,24 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else {
 			selectedContributorDetails.krAssignerMessage = contributor[0].krAssignerMessage;
 		}
-
-		contributor.forEach((contributor: any) => {
-			if (contributor.isTeamSelected === true) {
-				selValParent.push(contributor.teamId);
+		if(data && data.teamEmployees) {
+			data.teamEmployees = data.teamEmployees.filter((element:any) => element.isExternal !== true);
+		}
+		console.log('contributorDetails', contributorDetails, data.teamEmployees.length , data.teamEmployees)
+		contributorDetails.forEach((contributor: any) => {
+			if(data && data.teamEmployees && contributor.isExternal === true) {
+				console.log('contributor', contributor)
+				data.teamEmployees.push(prepareTreeChild(data, contributor));
+				selVal.push(data.organisationId + '_' + contributor.employeeId);
+				nodesData[data.organisationId + '_' + contributor.employeeId] = contributor;
 			} else {
-				selVal.push(contributor.teamId + '_' + contributor.employeeId);
-				selValChild.push(contributor.teamId + '_' + contributor.employeeId);
-				nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
+				if (contributor.isTeamSelected === true) {
+					selValParent.push(contributor.teamId);
+				} else {
+					selVal.push(contributor.teamId + '_' + contributor.employeeId);
+					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
+					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
+				}
 			}
 		});
 		let startDate = getMinDate(
@@ -966,6 +994,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						lastName: childData.lastName,
 						teamCount: childData.teamCount,
 						membersCount: childData.membersCount,
+						isExternal: childData.isExternal === true ? true: false, 
 						secondaryText: childData.designation,
 						imagePath: childData.imagePath,
 						backGroundColorCode: childData.backGroundColorCode,
@@ -1597,6 +1626,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										selectedMetricDetail={selectedMetricDetail}
 										keyData={keyData}
 										completeOrgData={completeOrgData}
+										setCompleteOrgData={setCompleteOrgData}
 										disabledNodes={disabledNodes}
 										deleteContributor={deleteContributorFromKR}
 										contributorDetails={contributorDetails}
