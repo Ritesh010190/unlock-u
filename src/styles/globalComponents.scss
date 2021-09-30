@@ -1079,6 +1079,9 @@
 				background: none !important;
 				&.slick-current {
 					z-index: 99;
+					.obj-title {
+						@include animation(fade-in 1s);
+					}
 				}
 			}
 		}
@@ -1138,7 +1141,7 @@
 			&.slick-next {
 				right: 1.125em;
 				&:after {
-					margin-left: 0.625em;
+					margin-left: 8px;
 				}
 				&::before {
 					display: none;
@@ -1151,7 +1154,7 @@
 				left: 18px;
 				&::before {
 					transform: rotate(180deg);
-					margin-right: 10px;
+					margin-right: 8px;
 				}
 				&::after {
 					display: none;
@@ -1227,7 +1230,7 @@
 						position: absolute;
 						top: 50%;
 						left: 50%;
-						margin-left: -22px;
+						margin-left: -14px;
 						margin-top: -22px;
 					}
 				}
@@ -1294,10 +1297,15 @@
 					.objective-arrow {
 						padding-top: 0;
 						width: 97px;
-						position: absolute;
-						right: auto;
-						bottom: 6px;
-						left: 279px;
+						position: relative;
+						margin-top: -15px;
+						margin-left: 17px;
+						padding-left: 40px;
+						svg {
+							position: absolute;
+							left: -8px;
+							top: 5px;
+						}
 						.MuiTypography-body1 {
 							font-size: 10px;
 							color: $color9;
@@ -1306,10 +1314,36 @@
 							padding-right: 8px;
 						}
 					}
+					.kr-arrow {
+						width: 74px;
+						position: absolute;
+						right: auto;
+						top: 74px;
+						left: -74px;
+						display: block;
+						padding-top: 42px;
+						svg {
+							position: absolute;
+							top: -2px;
+							right: 0;
+						}
+						.MuiTypography-body1 {
+							font-size: 10px;
+							color: $color9;
+							font-family: $fontFamily2;
+							font-weight: bold;
+							padding-right: 8px;
+							line-height: 15px;
+						}
+					}
 				}
-				.button-wrap {
-					padding-left: 15px;
+				.slide-content {
+					.button-wrap {
+						padding-left: 15px;
+						margin-top: 0px;
+					}
 				}
+
 				.more-btn {
 					position: relative;
 					padding-right: 50px;
@@ -1332,15 +1366,17 @@
 					}
 					&:hover {
 						&::after {
-							content: '';
-							background: url(../images/more-right-arrow.svg) no-repeat 0 center;
-							width: 38px;
-							height: 11px;
-							left: 59px;
+							//content: '';
+							//background: url(../images/more-right-arrow.svg) no-repeat 0 center;
+							//width: 38px;
+							//height: 11px;
+							//left: 59px;
 						}
 					}
 				}
 				.back-btn {
+					text-decoration: none !important;
+					line-height: normal;
 					.icon {
 						margin-right: 3px;
 					}
@@ -1373,6 +1409,7 @@
 						@include transition;
 						&:hover {
 							background-color: $color1;
+							border: 1px solid $color1;
 							@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
 							color: $backgroundColor1;
 						}
@@ -1383,6 +1420,9 @@
 				padding-top: 0.4375em;
 				padding-left: 0.75em;
 				padding-right: 0;
+				img {
+					max-width: 132px;
+				}
 			}
 
 			strong {
