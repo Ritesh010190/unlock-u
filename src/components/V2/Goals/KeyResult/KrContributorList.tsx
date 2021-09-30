@@ -249,7 +249,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
-														{teamDetails && teamDetails.teamName && (
+														{item && item.teamName && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
 																	<span className='external-link'>
@@ -257,14 +257,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		<ExternalContributorIcon />{' '}
 																	</span>
 																)}
-																<Tooltip title={teamDetails.teamName} arrow>
+																<Tooltip title={item.teamName} arrow>
 																	<Chip
 																		className='chip'
 																		style={{
-																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
-																			color: getRandomColor(teamDetails?.colorCode),
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
 																		}}
-																		label={teamDetails.teamName}
+																		label={item.teamName}
 																	/>
 																</Tooltip>
 															</Box>

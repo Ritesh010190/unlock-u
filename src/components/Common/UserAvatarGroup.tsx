@@ -42,7 +42,6 @@ interface UserAvatarGroupProps {
 	hideScore?: boolean;
 	hideLinks?: boolean;
 	doNotAllowUserSelection?: boolean;
-	teamDetails?: any;
 	showTeamDetails?: boolean;
 }
 
@@ -70,7 +69,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		hideLinks,
 		hideScore,
 		doNotAllowUserSelection,
-		teamDetails,
 		showTeamDetails,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -189,7 +187,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						hideScore={hideScore}
 						hideLinks={hideLinks}
 						doNotAllowUserSelection={doNotAllowUserSelection}
-						teamDetails={teamDetails}
 						showTeamDetails={showTeamDetails}
 					/>
 				)}

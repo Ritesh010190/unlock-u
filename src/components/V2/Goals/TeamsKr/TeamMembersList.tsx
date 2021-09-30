@@ -129,10 +129,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			canHaveForm: true,
 			isParent: false,
 			parentID: orgData.organisationId,
-			teamId: orgData.organisationId,
+			teamId: childData.organisationId,
 			startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 			isExternal: true,
+			teamName: childData.organisationName,
+			teambackGroundColorCode: childData.backGroundColorCode,
+			teamcolorCode: childData.colorCode,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -156,7 +159,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
 		completeOrgData[0].children.forEach((element: any) => {
-			if (element.id === user.id) {
+			if (element.id === completeOrgData[0].id + '_' + user.employeeId) {
 				childExists = true;
 				user = element;
 			}

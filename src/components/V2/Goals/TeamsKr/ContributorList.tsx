@@ -273,7 +273,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					''
 																				)}
 																			</Typography>
-																			{teamDetails && (
+																			{(selectedUser && selectedUser?.teamName) && (
 																				<Box className='teams-chips'>
 																					{selectedUser?.isExternal && (
 																						<span className='external-link'>
@@ -281,16 +281,16 @@ export const ContributorList: React.FC<any> = (props) => {
 																							<ExternalContributorIcon />{' '}
 																						</span>
 																					)}
-																					<Tooltip title={teamDetails.fullName} arrow>
+																					<Tooltip title={selectedUser?.teamName} arrow>
 																						<Chip
 																							className='chip'
 																							style={{
 																								backgroundColor: getRandomBackgroundColor(
-																									teamDetails?.backGroundColorCode
+																									selectedUser?.teambackGroundColorCode
 																								),
-																								color: getRandomColor(teamDetails?.colorCode),
+																								color: getRandomColor(selectedUser?.teamcolorCode),
 																							}}
-																							label={teamDetails.fullName}
+																							label={selectedUser?.teamName}
 																						/>
 																					</Tooltip>
 																				</Box>

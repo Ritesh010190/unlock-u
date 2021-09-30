@@ -40,6 +40,9 @@ interface ContributorDetailsProps {
 	scaleValue?: any;
 	alignmentMapPopover?: any;
 	isExternal?: boolean;
+	teamName?: string;
+	backGroundColorCode?: string;
+	colorCode?: string;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -64,7 +67,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		hideLinks,
 		hideScore,
 		doNotAllowUserSelection,
-		teamDetails,
 		showTeamDetails,
 	} = props;
 	const handleClose = () => {
@@ -329,7 +331,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='body2'>{item?.designation}</Typography>
 														)}
-														{showTeamDetails && (
+														{(showTeamDetails && item.teamName) && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
 																	<span className='external-link'>
@@ -337,14 +339,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		<ExternalContributorIcon />{' '}
 																	</span>
 																)}
-																<Tooltip title={teamDetails.teamName} arrow>
+																<Tooltip title={item.teamName} arrow>
 																	<Chip
 																		className='chip'
 																		style={{
-																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
-																			color: getRandomColor(teamDetails?.colorCode),
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
 																		}}
-																		label={teamDetails.teamName}
+																		label={item.teamName}
 																	/>
 																</Tooltip>
 															</Box>

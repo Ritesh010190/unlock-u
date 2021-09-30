@@ -672,6 +672,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
 				year: year,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
+				teamName: selectedTeam.teamName,
+				backGroundColorCode: selectedTeam.teambackGroundColorCode,
+				colorCode: selectedTeam.teamcolorCode,
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
 			};
@@ -866,6 +869,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			employeeId: childData.employeeId,
 			backGroundColorCode: childData.backGroundColorCode,
 			colorCode: childData.colorCode,
+			teamName: childData.teamName,
 			designation: childData.designation,
 			employeeCode: childData.employeeId,
 			firstName: childData.firstName,
@@ -1005,6 +1009,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						teamId: orgData.organisationId,
 						startDate: startDate,
 						dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
+						teamName: orgData.organisationName,
+						teambackGroundColorCode: orgData.backGroundColorCode,
+						teamcolorCode: orgData.colorCode,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -1018,6 +1025,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							startValue: nodesData[childKey]['startValue'],
 							startDate: nodesData[childKey]['startDate'],
 							targetValue: nodesData[childKey]['targetValue'],
+							teamName: nodesData[childKey]['teamName'],
+							teambackGroundColorCode: nodesData[childKey]['backGroundColorCode'],
+							teamcolorCode: nodesData[childKey]['colorCode'],
 						});
 						teamObj.expanded = true;
 					} else {
@@ -1577,7 +1587,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													hideScore={true}
 													hideLinks={true}
 													doNotAllowUserSelection={true}
-													teamDetails={getTeamData()}
 													showTeamDetails={getTeamData() !== ''}
 													onEditHeaderclick={() => {
 														setIsListEnabled(true);

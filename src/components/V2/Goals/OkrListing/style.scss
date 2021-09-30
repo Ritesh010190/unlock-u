@@ -3671,6 +3671,10 @@ span.external-user{
 	.search-user-close-icon{
 		float:right;
 		margin-top:0.7em;
+		cursor: pointer;
 	}
 }
 
+span.external-link{
+	margin-right:0.4em;
+}
