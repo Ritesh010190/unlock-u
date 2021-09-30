@@ -1090,6 +1090,7 @@
 			background: $color1;
 			padding: 1.8125em 1.25em;
 			bottom: 0;
+			pointer-events: none;
 			@include border-radius(0 0 0.375em 0.375em);
 			li {
 				width: 0.75em;

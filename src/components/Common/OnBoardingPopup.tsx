@@ -31,6 +31,24 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleCloseBoard = () => {
 		setOpenModal(false);
 	};
+	function NextArrow(props: any) {
+		const { className, onClick } = props;
+		return (
+			<div className={className} onClick={onClick}>
+				Next
+			</div>
+		);
+	}
+
+	function PrevArrow(props: any) {
+		const { className, onClick } = props;
+		return (
+			<div className={className} onClick={onClick}>
+				Prev
+			</div>
+		);
+	}
+
 	const settings = {
 		dots: true,
 		infinite: false,
@@ -39,6 +57,8 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		slidesToScroll: 1,
 		fade: true,
 		cssEase: 'linear',
+		nextArrow: <NextArrow />,
+		prevArrow: <PrevArrow />,
 	};
 
 	return (
@@ -93,7 +113,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												text='No, Let’s explore'
 												handleClick={() => {
 													setSelectedSlider('letsExplore');
-													sliderRef?.current?.slickPrev();
+													sliderRef?.current?.slickNext();
 												}}
 											/>
 										</Box>
@@ -203,7 +223,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												objectives.
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='Some Examples' />
+												<OKRButton
+													className='button-blue-border'
+													text='Some Examples'
+													handleClick={() => {
+														sliderRef?.current?.slickNext();
+													}}
+												/>
 											</Box>
 										</Box>
 										<Box className='slide-image'>
