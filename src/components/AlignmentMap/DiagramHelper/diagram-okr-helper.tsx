@@ -1,8 +1,6 @@
 import { PortVisibility } from '@syncfusion/ej2-react-diagrams';
 import { DiagramHelperUtil, MapTypes } from './diagram-helper-util';
 import { DiagramJsonHelper } from './diagram-json-helper';
-import { getUserDetails } from '../../../config/utils';
-const userDetail = getUserDetails();
 export class DiagramOkrHelper {
 	diagramIns: any;
 	diagramTemplateHelper: any;
@@ -16,7 +14,9 @@ export class DiagramOkrHelper {
 	distInfoLineDefaultStyle = DiagramHelperUtil.distInfoLineDefaultStyle;
 	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
 	ref_overview: any = null;
-	constructor() {
+	userDetail: any = null;
+	constructor(userDetail: any = null) {
+		this.userDetail = userDetail;
 		this.firstRowHeight = 178;
 		let marginIn: number = 10;
 		let iconMarginLeftIn: number = 6;
@@ -308,8 +308,8 @@ export class DiagramOkrHelper {
 	CreateVirtuaSourceIcon(node: any, diagramIns: any) {
 		let data = node.data;
 		const isOwnerLoggedIn =
-			(data.teamId && data.owner === userDetail.employeeId && data.owner === data.employeeId) ||
-			(!data.teamId && userDetail.employeeId === data.employeeId);
+			(data.teamId && data.owner === this.userDetail.employeeId && data.owner === data.employeeId) ||
+			(!data.teamId && this.userDetail.employeeId === data.employeeId);
 		if (data.isParentVirtualIcon && data.isMyOkr && isOwnerLoggedIn) {
 			let vSourceIcon = {
 				id: node.id + '_sourceIcon_virtual',
