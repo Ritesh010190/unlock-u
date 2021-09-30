@@ -1,4 +1,4 @@
-import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
@@ -126,8 +126,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else if (response && response.data && response.data.status === 400) {
-							const responseAPIMessage = response.data.messageList;
-							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
+							setKrLoader(false);
+							const responseAPI = response.data.messageList;
+							const keys = Object.keys(responseAPI);
+							const messages = keys.map((item) => responseAPI[item]);
+							enqueueSnackbar(`${messages} `, {
+								variant: 'error',
+								autoHideDuration: 5000,
+								TransitionComponent: Collapse,
+							});
 						}
 					}
 				} else {
@@ -508,9 +515,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
 									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
-										{isLocked &&
-										((okr.teamId && okr.owner !== userDetail.employeeId) ||
-											(!okr.teamId && userDetail.employeeId !== okr.employeeId)) ? (
+										{(isLocked ||
+											(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
+											(!okr.teamId && userDetail.employeeId !== okr.employeeId)) &&
+										!okr.isMyOkr ? (
 											getMonthDate(okr?.dueDate)
 										) : (
 											<DatePicker

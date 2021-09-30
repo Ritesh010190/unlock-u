@@ -246,80 +246,11 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;
 	};
 
-	/* const isTeamArraySame = (goal: any, objective: any) => {
-		//This check is here for only 1 team as of now;
-		let isSame = true;
-		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {
-			isSame = false;
-		} else if (goal.teamOkrRequests.length === 0 && objective.teamOkrRequests.length === 0) {
-			isSame = true;
-		} else if (!goal.teamOkrRequests[0].id && objective.teamOkrRequests[0].id) {
-			isSame = false;
-		} else if (goal.teamOkrRequests[0].id != objective.teamOkrRequests[0].id) {
-			isSame = false;
-		}
-		return isSame;
-	};
-
-	const isGoalAttributeUpdated = (isPopup: boolean = false) => {
-		let goalPrev = goalsAttribute;
-		let goalNew = objectiveDetail;
-		if (isPopup === true) {
-			goalNew = dataUpdated.okr;
-			if (goalNew.goalTypeId == 2 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
-				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
-			}
-		}
-		let isUpdated =
-			(goalPrev.objectiveDescription && goalNew.objectiveDescription !== goalPrev.objectiveDescription) ||
-			goalNew.objectiveName !== goalPrev.objectiveName ||
-			goalNew.isPrivate !== goalPrev?.isPrivate ||
-			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner);
-
-		if (!isUpdated) {
-			if (isPopup === true) {
-				isUpdated =
-					goalNew?.linkedObjective?.objectiveId !== goalPrev?.linkedObjective?.objectiveId ||
-					(goalPrev.startDate && formatDate(goalPrev.startDate) !== formatDate(goalNew.startDate)) ||
-					(goalPrev.endDate && formatDate(goalPrev.endDate) !== formatDate(goalNew.endDate));
-			} else {
-				isUpdated =
-					(goalPrev?.linkedObjective && goalNew.linkedObjectiveId !== goalPrev?.linkedObjectiveId) ||
-					(goalPrev.startDate && goalNew.startDate !== goalPrev.startDate) ||
-					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
-			}
-		}
-		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
-			isUpdated =
-				goalPrev.goalTypeId !== 1 ||
-				(goalPrev.teamOkrRequests !== undefined &&
-					goalPrev.teamOkrRequests !== null &&
-					goalPrev.teamOkrRequests.length !== 0 &&
-					!isTeamArraySame(goalPrev, goalNew));
-		} else if (
-			!isUpdated &&
-			goalPrev.goalTypeId == 1 &&
-			goalNew.goalTypeId == 1 &&
-			goalPrev.teamOkrRequests !== undefined &&
-			goalNew.teamOkrRequests !== undefined
-		) {
-			isUpdated = !isTeamArraySame(goalPrev, goalNew);
-		}
-		if (
-			(isUpdated || isUpdated === undefined) &&
-			!isPopup &&
-			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
-		) {
-			isUpdated = true;
-		}
-		return !isUpdated;
-	};
- */
 	const validateAddKRForm = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			if (formData.startValue === formData.targetValue) {
@@ -577,7 +508,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										!currentUser &&
 										((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
 											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-										okr.isMyOkr && (
+										okr.isMyOkr &&
+										okr.krStatusId !== 1 && (
 											<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 											</Box>
@@ -642,9 +574,10 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='quaterCycle'>
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
-														{isLocked &&
-														((okr.teamId && okr.owner !== userDetail.employeeId) ||
-															(!okr.teamId && userDetail.employeeId !== okr.employeeId)) ? (
+														{(isLocked ||
+															(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
+															(!okr.teamId && userDetail.employeeId !== okr.employeeId)) &&
+														!okr.isMyOkr ? (
 															getMonthDate(okr?.dueDate)
 														) : (
 															<DatePicker

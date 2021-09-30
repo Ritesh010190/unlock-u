@@ -61,6 +61,7 @@
 		"autosuggest-highlight": "^3.1.1",
 		"axios": "^0.21.1",
 		"clone": "^2.1.1",
+		"crypto-js": "^4.1.1",
 		"d3": "3.5.17",
 		"date-fns": "^2.11.1",
 		"deep-equal": "^1.0.1",
