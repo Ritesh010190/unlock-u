@@ -13,6 +13,8 @@ import slideThree from '../../images/onboarding-slide3.svg';
 import slideFour from '../../images/onboarding-slide4.svg';
 import slideFive from '../../images/onboarding-slide5.svg';
 import slideSix from '../../images/onboarding-slide6.svg';
+import slideSeven from '../../images/onboarding-slide7.svg';
+import slideEight from '../../images/onboarding-slide8.svg';
 import videoPlaceholdar1 from '../../images/video-placeholdar-image1.svg';
 import videoPlaceholdar2 from '../../images/video-placeholdar-image2.svg';
 import OKRFlag from '../../images/okrFlag.svg';
@@ -237,6 +239,54 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											<OKRButton className='button-blue-text more-btn' text='More' icon={<MoreArrowLeftIcon />} />
 											<OKRButton className='button-blue-text back-btn' text='Back' icon={<MoreArrowLeftIcon />} />
 										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap slide-column-half'
+								style={{ backgroundImage: `url(${slideSeven})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>
+											<strong>Wonderful!</strong>
+										</Typography>
+										<Typography variant='body1'>Let me share with you some best practices on OKRs.</Typography>
+										<Typography variant='body1' className='top-space'>
+											Thinking of goals and ways to achieve them isn’t always easy.
+										</Typography>
+										<Box className='styled-text'>
+											<Typography>Message from CEO’s Desk</Typography>
+										</Box>
+									</Box>
+									<Box className='slide-video'>
+										<Box className='slide-video-inner'>
+											<Box className='video-icon'></Box>
+											<img src={videoPlaceholdar2} alt='author' />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='slide-row'>
+							<Box
+								className='slide-wrap ready-slide '
+								style={{ backgroundImage: `url(${slideEight})`, backgroundRepeat: 'no-repeat' }}
+							>
+								<Box className='slide-wrap-inner'>
+									<Box className='slide-content'>
+										<Typography variant='body1'>Great!</Typography>
+										<Typography variant='body1'>
+											<strong>Now, let’s create your first OKR.</strong>
+										</Typography>
+										<Box className='button-wrap'>
+											<OKRButton className='button-blue-border' text='I’m ready!' />
+										</Box>
+									</Box>
+									<Box className='slide-image'>
+										<img src={author} alt='author' />
 									</Box>
 								</Box>
 							</Box>
