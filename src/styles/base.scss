@@ -1184,6 +1184,9 @@ body {
 				width: 30px;
 				height: 30px;
 			}
+			&.MuiSkeleton-root{
+				background: $color10;
+			}
 		}
 	}
 	.contributors-avatar-group {
