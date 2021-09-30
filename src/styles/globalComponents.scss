@@ -1345,18 +1345,18 @@
 
 				.more-btn {
 					position: relative;
-					padding-right: 3.125em;
+					padding-right: 35px;
 					height: auto;
 					line-height: normal;
 					text-decoration: none !important;
 					&::after {
 						content: '';
-						background: url(../images/more-right-arrow-sm.svg) no-repeat 0 center;
+						background: url(../images/more-right-arrow.svg) no-repeat right center;
 						width: 1.75em;
 						height: 0.6875em;
 						transition: 0.5s;
 						position: absolute;
-						left: 3.625em;
+						left: 48px;
 						top: 50%;
 						margin-top: -4.5px;
 					}
@@ -1365,11 +1365,7 @@
 					}
 					&:hover {
 						&::after {
-							//content: '';
-							//background: url(../images/more-right-arrow.svg) no-repeat 0 center;
-							//width: 38px;
-							//height: 11px;
-							//left: 59px;
+							width: 36px;
 						}
 					}
 				}
@@ -1378,6 +1374,36 @@
 					line-height: normal;
 					.icon {
 						margin-right: 0.1875em;
+					}
+				}
+				.back-arrow {
+					width: 20px;
+					position: relative;
+					margin: 0 0px 0 0;
+					padding-right: 2px;
+					height: auto;
+					.MuiButton-label {
+						display: none;
+					}
+					&::before {
+						content: '';
+						background: url(../images/more-right-arrow.svg) no-repeat right center;
+						width: 10px;
+						height: 0.6875em;
+						transition: 0.3s;
+						position: absolute;
+						right: 0px;
+						top: 50%;
+						margin-top: -4.5px;
+						transform: rotate(180deg);
+					}
+
+					&:hover {
+						//width: 38px;
+						&::before {
+							width: 20px;
+							right: 0px;
+						}
 					}
 				}
 			}
