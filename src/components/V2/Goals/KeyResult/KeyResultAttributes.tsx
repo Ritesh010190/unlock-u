@@ -860,8 +860,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	
-	const prepareTreeChild = (orgData:any, childData:any) => {
+	const prepareTreeChild = (orgData: any, childData: any) => {
 		return {
 			id: childData.employeeId,
 			employeeId: childData.employeeId,
@@ -872,10 +871,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			firstName: childData.firstName,
 			lastName: childData.lastName,
 			imagePath: childData.imagePath,
-			organisationId:orgData.organisationId,
-			isExternal:true,
-		}
-	}
+			organisationId: orgData.organisationId,
+			isExternal: true,
+		};
+	};
 
 	const prepareTeamData = (data: any) => {
 		let completeOrgData: any = [];
@@ -901,13 +900,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else {
 			selectedContributorDetails.krAssignerMessage = contributor[0].krAssignerMessage;
 		}
-		if(data && data.teamEmployees) {
-			data.teamEmployees = data.teamEmployees.filter((element:any) => element.isExternal !== true);
+		if (data && data.teamEmployees) {
+			data.teamEmployees = data.teamEmployees.filter((element: any) => element.isExternal !== true);
 		}
-		console.log('contributorDetails', contributorDetails, data.teamEmployees.length , data.teamEmployees)
+		console.log('contributorDetails', contributorDetails, data.teamEmployees.length, data.teamEmployees);
 		contributorDetails.forEach((contributor: any) => {
-			if(data && data.teamEmployees && contributor.isExternal === true) {
-				console.log('contributor', contributor)
+			if (data && data.teamEmployees && contributor.isExternal === true) {
+				console.log('contributor', contributor);
 				data.teamEmployees.push(prepareTreeChild(data, contributor));
 				selVal.push(data.organisationId + '_' + contributor.employeeId);
 				nodesData[data.organisationId + '_' + contributor.employeeId] = contributor;
@@ -994,7 +993,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						lastName: childData.lastName,
 						teamCount: childData.teamCount,
 						membersCount: childData.membersCount,
-						isExternal: childData.isExternal === true ? true: false, 
+						isExternal: childData.isExternal === true ? true : false,
 						secondaryText: childData.designation,
 						imagePath: childData.imagePath,
 						backGroundColorCode: childData.backGroundColorCode,

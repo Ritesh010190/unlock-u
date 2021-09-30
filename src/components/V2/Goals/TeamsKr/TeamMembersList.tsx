@@ -16,7 +16,7 @@ import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
-import { LinkDeleteIcon,ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
+import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -50,7 +50,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					...child,
 					designation: child.secondaryText,
 				});
-				if(child.isExternal === true) {
+				if (child.isExternal === true) {
 					external.push(child);
 				}
 			});
@@ -113,7 +113,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			);
 		}
 	};
-	const prepareTreeChild = (orgData:any, childData:any) => {
+	const prepareTreeChild = (orgData: any, childData: any) => {
 		return {
 			id: orgData.id + '_' + childData.employeeId,
 			employeeId: childData.employeeId,
@@ -132,12 +132,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			teamId: orgData.organisationId,
 			startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-			isExternal:true,
-		}
-	}
-	const removeChild = (user:any) => {
+			isExternal: true,
+		};
+	};
+	const removeChild = (user: any) => {
 		let fullList = Object.assign([], completeOrgData);
-		let index = fullList[0].children.findIndex((item:any) => item.id === user.id);
+		let index = fullList[0].children.findIndex((item: any) => item.id === user.id);
 		fullList[0].children.splice(index, 1);
 		setCompleteOrgData(fullList);
 		let selectedList: any[] = Object.assign([], selectedTeamIds);
@@ -151,17 +151,17 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setIsParentCheckboxClicked(
 			completeOrgData[0].children.length > selectedTeamIds.length ? false : isParentCheckboxClicked
 		);
-	}
+	};
 	const userSelected = (selectedUser: any) => {
 		let user = selectedUser[0];
-		let childExists:boolean = false;
-		completeOrgData[0].children.forEach((element:any) => {
+		let childExists: boolean = false;
+		completeOrgData[0].children.forEach((element: any) => {
 			if (element.id === user.id) {
 				childExists = true;
 				user = element;
 			}
 		});
-		if(childExists === false) {
+		if (childExists === false) {
 			user = prepareTreeChild(completeOrgData[0], user);
 			let fullList = Object.assign([], completeOrgData);
 			fullList[0].children.push(user);
@@ -187,14 +187,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						<Box className='assign-contributor-panel'>
 							{treeNodesData != null && treeNodesData.length > 0 ? (
 								<Fragment>
-									<Box className='contributor-search'>										
+									<Box className='contributor-search'>
 										<GlobalSearch
-											{...props} 
+											{...props}
 											module={'myGoal'}
 											onSelectedUser={userSelected}
 											fetchCycleUsers={true}
 											placeHolderText={t('SearchTeamMembers')}
-										 />
+										/>
 										{/*<SearchUsers
 											module={'myGoal'}
 											{...props}
@@ -234,9 +234,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 														</ListItem>
 														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 															<List component='div' disablePadding>
-																{item.children.map((child: any) => (
-																	child.isExternal === true ?
-																		<></> :
+																{item.children.map((child: any) =>
+																	child.isExternal === true ? (
+																		<></>
+																	) : (
 																		<ListItem id={`custom-scroll-id-${child.id}`} button>
 																			<ListItemIcon>
 																				<Checkbox
@@ -251,11 +252,15 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																				<UserInfo userInfo={child} chartProps={props} />
 																			</ListItemText>
 																		</ListItem>
-																	
-																))}
-																{externalUser.length>0 && <span className='external-user'><ExternalContributorIcon/> {t('externalContributor')}</span>}
-																{externalUser.map((child: any) => (
-																	child.isExternal === true ?
+																	)
+																)}
+																{externalUser.length > 0 && (
+																	<span className='external-user'>
+																		<ExternalContributorIcon /> {t('externalContributor')}
+																	</span>
+																)}
+																{externalUser.map((child: any) =>
+																	child.isExternal === true ? (
 																		<ListItem id={`custom-scroll-id-${child.id}`} button>
 																			<ListItemIcon>
 																				<Checkbox
@@ -277,9 +282,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																					<LinkDeleteIcon />
 																				</Box>
 																			</ListItemText>
-																		</ListItem> :
+																		</ListItem>
+																	) : (
 																		<></>
-																))}
+																	)
+																)}
 															</List>
 														</Collapse>
 													</Fragment>

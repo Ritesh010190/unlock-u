@@ -137,7 +137,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 		}
-		console.log(selectedValues, selectedTeamIds, selectedT)
+		console.log(selectedValues, selectedTeamIds, selectedT);
 		selectedTeamIds.forEach((existingTeam: any) => {
 			selectedT.push(existingTeam);
 		});
