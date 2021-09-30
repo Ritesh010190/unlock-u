@@ -16,7 +16,6 @@ import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import _ from 'lodash';
 import { Enums } from '../../../config/enums';
-import CommonAlign from '../../OkrAction/CommonAlign';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
@@ -235,6 +234,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		//check if user update any okrs
 		if (alignmentFilterData && alignmentFilterData.length > 0) {
+			setCardDashboard({});
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
@@ -291,7 +291,7 @@ export const Goals: React.FC<any> = (props) => {
 							element.hasRecent = recentContributorList[element.goalKeyId].recentContribution !== 0;
 							element.recentContributorData = recentContributorList[element.goalKeyId];
 						}
-					} else if (element.goalObjectiveId != 0 && element.myGoalsDetails && element.myGoalsDetails.length > 0) {
+					} else if (element.goalObjectiveId !== 0 && element.myGoalsDetails && element.myGoalsDetails.length > 0) {
 						element.myGoalsDetails.forEach((krElement: any) => {
 							if (recentContributorList[krElement.goalKeyId]) {
 								krElement.hasRecent = recentContributorList[krElement.goalKeyId].recentContribution !== 0;
@@ -706,6 +706,39 @@ export const Goals: React.FC<any> = (props) => {
 		setOpenDialog(false);
 	};
 
+	const [cardDashboard, setCardDashboard] = useState<any>({});
+
+	/**
+	 * Handle card on all dashboard
+	 * @param e HTML Event
+	 * @param cardType String
+	 */
+	const handleCardClick = (e: any, cardType: string) => {
+		e.preventDefault();
+		let dashboardData = { ...cardDashboard };
+		props.addAlignmentFilter([]);
+		setCardDashboard({
+			...dashboardData,
+			[cardType]: !dashboardData[cardType],
+		});
+	};
+
+	useEffect(() => {
+		let isFilter = 0;
+		if (Object.keys(cardDashboard).length) {
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const filterObj = cardDashboard;
+				for (const property in filterObj) {
+					isFilter += filterObj[property] ? 1 : 0;
+					if (filterObj[property] && property === item.okrProgress) {
+						return item;
+					}
+				}
+			});
+			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+		}
+	}, [cardDashboard]);
+
 	return (
 		<Fragment>
 			{currentUser && (
@@ -792,6 +825,9 @@ export const Goals: React.FC<any> = (props) => {
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}
+						handleCardClick={handleCardClick}
+						cardDashboard={cardDashboard}
+						setCardDashboard={setCardDashboard}
 					/>
 				</Box>
 			</Box>

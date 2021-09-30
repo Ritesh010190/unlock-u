@@ -199,9 +199,6 @@ export default function Feedback(props) {
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
-	const year = getLocalStorageItem('currentYear') || null;
-	const selectedYear = getLocalStorageItem('year') || year;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
@@ -408,6 +405,7 @@ export default function Feedback(props) {
 				obj.objectiveId = props.feedbackOnData.feedbackItem.okrId || 0;
 				obj.krId = props.feedbackOnData.feedbackItem.krId || 0;
 			}
+			// console.log('obj', obj)
 			const alignmentMapAction = {
 				actionType: 'VIEW_FEEDBACK',
 				status: 'PENDING',

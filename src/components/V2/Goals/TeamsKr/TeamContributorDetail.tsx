@@ -4,6 +4,8 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import '../style.scss';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import AlertDialog from '../../../Common/Dialog';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -19,6 +21,9 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 		setKRContributorDetailDashboard,
 		krContributorDetailDashboard,
 		handleBack,
+		handleCancel,
+		modalProps,
+		handleCloseModal,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
@@ -165,9 +170,9 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	const getBecomeAContributor = () => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
-				<form className='testing' noValidate autoComplete='off'>
+				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					<Box className='kr-field-row kr-assign-type'>
-						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+						{/* <FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel> */}
 						{krAssignmentTypes && krAssignmentTypes.length ? (
 							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 								{krAssignmentTypes.map((item: any) => (
@@ -257,24 +262,47 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			<Fragment>
-				<Box className=''>{getBecomeAContributor()}</Box>
-				<Box className='teams-okr-btns contributorPopup'>
-					<Button className='backBtn' onClick={handleBack}>
+			<OKRDrawer
+				open={true}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('AssignTeamsKr')}
+				children={
+					<Box className='okr-drawer-content'>
+						<Box className='kr-assign-contributor'>
+							<Box className=''>{getBecomeAContributor()}</Box>
+						</Box>
+					</Box>
+				}
+				moreButton={false}
+				handleDrawerClose={handleCancel}
+				handleSaveClick={onHandleSaveClick}
+				handleCancelClick={handleCancel}
+				hideDefaultButton={false}
+				isSaveButtonDisabled={false}
+				saveButtonText={'Assign'}
+				showBackButton={true}
+				backButton={
+					<Button
+						className='backBtn'
+						onClick={() => {
+							handleBack(1);
+						}}
+					>
 						{<KeyboardBackspaceIcon />}
 						{t('back')}
 					</Button>
-					<Box display='flex' justifyContent='flex-end'>
-						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-						<OKRButton
-							disabled={false}
-							className='button-blue-filled'
-							text={t('assignBtn')}
-							handleClick={onHandleSaveClick}
-						/>
-					</Box>
-				</Box>
-			</Fragment>
+				}
+				drawerClassName={'okr-right-panel kr-sub-panel'}
+				hideCloseIcon={true}
+			/>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };

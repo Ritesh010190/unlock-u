@@ -4,189 +4,6 @@
 	.my-goals-title {
 		padding-bottom: 1.5em;
 	}
-	.create-okr-card {
-		margin-top: 3em;
-		margin-bottom: 1.5em;
-		position: relative;
-		padding: 1.75em 1.25em 1em 3.4em;
-		box-shadow: 0px 13px 60px $color9Light3;
-		@include border-radius(6px);
-		background: $backgroundColor1;
-		.okr-col1 {
-			width: 54%;
-		}
-		.okr-col2 {
-			width: 19%;
-			&.contributors {
-				@include animation(fade-in 1.1s);
-				.contributors-avatar-group {
-					.MuiSkeleton-root {
-						background: $color10;
-					}
-				}
-			}
-		}
-		.okr-col3 {
-			width: 15%;
-			.MuiInputLabel-root {
-				display: none;
-			}
-			.date-settings {
-				@include animation(fade-in 1.1s);
-				input {
-					padding: 0;
-					width: 4.5em;
-				}
-				.MuiInput-underline:before,
-				.MuiInput-underline:after {
-					display: none;
-				}
-				button {
-					svg {
-						width: 1em;
-						height: 1em;
-						path {
-							fill: $color1;
-						}
-					}
-					.MuiTouchRipple-root {
-						display: none;
-					}
-				}
-			}
-		}
-		.okr-col4 {
-			width: 23%;
-			.obj-progress {
-				width: 100%;
-				max-width: 170px;
-				@include animation(fade-in 1.1s);
-			}
-		}
-		button {
-			padding: 0;
-			min-width: auto;
-			&.button-blue-filled,
-			&.button-blue-border {
-				padding: 0.375em 1.09375em;
-			}
-		}
-		.cancel-btn {
-			position: absolute;
-			right: 0.5em;
-			top: 0.5em;
-			padding: 0.5em;
-			@include border-radius(30px);
-		}
-		.MuiInputBase-root {
-			padding: 0;
-			border: 0;
-			margin: 0;
-		}
-		.create-obj {
-			min-height: 5em;
-			margin-bottom: 0.5em;
-			.create-obj-col {
-				min-height: 4em;
-				@include flex;
-				justify-content: space-between;
-				align-items: center;
-			}
-			.add-objective {
-				width: 85%;
-				textarea {
-					font-weight: $fontWeightMed;
-				}
-			}
-		}
-		.create-kr {
-			margin-bottom: 0.5em;
-			min-height: 6.5em;
-			padding: 1em 0;
-			background: $backgroundColor91;
-			border-radius: 6px;
-			@include transition;
-			@include animation(slide-down 1s);
-
-			&:hover {
-				background-color: $backgroundColor9;
-			}
-			.create-obj-col {
-				min-height: 4em;
-				@include flex;
-				justify-content: space-between;
-				align-items: center;
-				.okr-col1 {
-					padding-left: 1.5em;
-				}
-				.okr-col4 {
-					@include flex;
-					justify-content: space-between;
-					align-items: center;
-					padding-right: 1.5em;
-					.kr-progress {
-						width: 100%;
-						max-width: 170px;
-						padding-top: 2em;
-					}
-				}
-			}
-			.okr-field-actions {
-				padding-left: 1.5em;
-			}
-			.add-kr {
-				width: 84%;
-			}
-		}
-		.okr-field-actions {
-			margin-top: -0.5em;
-		}
-		.create-okr-actions {
-			padding-top: 0.5em;
-			visibility: visible;
-			opacity: 1;
-			&.hidden-actions {
-				button {
-					visibility: hidden;
-					opacity: 0;
-					transition: visibility 0.3s linear, opacity 0.3s linear;
-				}
-			}
-			.draft-btn {
-				svg {
-					width: 1em;
-					height: 1em;
-					margin-right: 0.625em;
-					path {
-						fill: $color1;
-					}
-				}
-			}
-			.button-blue-filled {
-				padding: 0.625em 1.25em;
-			}
-			.create-add-another {
-				height: 40px;
-				line-height: 40px;
-				svg {
-					width: 0.6875em;
-					margin-right: 0.625em;
-					path {
-						fill: $color1;
-						stroke: $color1;
-					}
-				}
-				&.Mui-disabled {
-					svg {
-						path {
-							fill: rgba(0, 0, 0, 0.26);
-							stroke: rgba(0, 0, 0, 0.26);
-						}
-					}
-				}
-			}
-		}
-	}
 }
 
 .okr-field-actions {
@@ -718,26 +535,31 @@
 			padding-bottom: 0px !important;
 			margin-left: 5px;
 		}
-		.expand-btn {
+		.manage-contri-btn {
 			text-decoration: none !important;
 			padding: 0;
-			font-size: 12px;
-			color: $color9;
-			&.disabled {
-				pointer-events: none;
-				opacity: 0.3;
-			}
+			font-size: $textSize2;
+			color: $color1;
 			svg {
 				max-height: 10px;
-				transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-			}
-			&.expand {
-				svg {
-					transform: rotate(90deg);
+				path{
+					fill: $color1;
 				}
 			}
-			&:hover {
+			&.disabled {
+				pointer-events: none;
+				color: $color9Light3;
+				svg {
+					path{
+						fill: $color9Light3;
+					}
+				}
+			}
+			&:hover{
 				background: none;
+			}
+			.MuiTouchRipple-root{
+				display:none;
 			}
 		}
 	}
@@ -769,6 +591,16 @@
 	&.add-contributor-open {
 		.add-btn2 {
 			animation: none;
+		}
+	}
+	.kr-no-contributors-text{
+		max-width: 65%;
+		.MuiTypography-body1{
+			font-size:$textSize3;
+			line-height: $lineHeightH5;
+			color: $color9Light4;
+			font-style: italic;
+			font-weight: $fontWeightMed;
 		}
 	}
 }
@@ -878,7 +710,6 @@
 }
 
 .kr-contributor-listing {
-	padding-top: 1.25em;
 	@include animation(fade-in 1.1s);
 	.kr-contributor-list-head {
 		.MuiTypography-body2 {
@@ -890,29 +721,27 @@
 			.MuiListItem-gutters {
 				padding-top: 0;
 				padding-bottom: 0;
-				padding-right: 20px;
-				padding-left: 20px;
+				padding-right: 16px;
+				padding-left: 16px;
+				.sortable-label{
+					@include flex;
+					align-items: center;
+				}
 			}
 			.user-col1 {
-				width: 40%;
+				width: 35%;
 				padding-right: 0px;
 			}
 			.user-col2 {
-				width: 24%;
+				width: 25%;
 			}
 			.user-col3 {
-				width: 17%;
+				width: 18%;
 			}
 			.user-col4 {
-				width: 20%;
-			}
-			.user-col5 {
-				width: 10%;
-				padding-left: 0;
-				padding-right: 0;
+				width: 22%;
 				.btn-wrap {
-					width: 100%;
-					text-align: center;
+					max-width: 2em;
 					opacity: 0;
 				}
 				button {
@@ -924,9 +753,13 @@
 	.kr-contributor-list-content {
 		margin-top: 0.5625em;
 		.kr-contributor-list-row {
+			@include transition;
 			&:hover {
 				background: $color10;
-				@include transition;
+				box-shadow: 0px 10px 30px $color3Light3;
+				.MuiList-root {
+					border-bottom: 2px solid transparent;
+				}
 			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
@@ -943,23 +776,22 @@
 			}
 			.MuiList-root {
 				@include flex;
-				align-items: center;
-				border-bottom: 1px solid $color2Light1;
-				padding-top: 1em;
-				padding-bottom: 1em;
-
+				border-bottom: 2px solid $color10;
+				padding-top: 16px;
+				padding-bottom: 16px;
 				.MuiListItem-gutters {
+					align-items: flex-start;
 					padding-top: 0;
 					padding-bottom: 0;
-					padding-right: 20px;
-					padding-left: 20px;
+					padding-right: 16px;
+					padding-left: 16px;
 				}
 				.user-col1 {
-					width: 40%;
+					width: 35%;
 					padding-right: 0px;
 				}
 				.user-col2 {
-					width: 24%;
+					width: 25%;
 					.MuiTypography-root {
 						@include flex;
 						align-items: center;
@@ -974,18 +806,13 @@
 					}
 				}
 				.user-col3 {
-					width: 17%;
+					width: 18%;
 				}
 				.user-col4 {
-					width: 20%;
-				}
-				.user-col5 {
-					width: 10%;
-					padding-left: 0;
-					padding-right: 0;
+					width: 22%;
+					justify-content: space-between;
 					.btn-wrap {
-						width: 100%;
-						text-align: center;
+						max-width: 2em;
 					}
 					button {
 						min-width: auto;
@@ -996,6 +823,15 @@
 							background: rgba(0, 0, 0, 0.04);
 						}
 					}
+				}
+			}
+			&.expanded-contributor{
+				background: $backgroundColor1;
+				box-shadow: 0px 10px 30px $color3Light3;
+				@include border-radius(0 0 6px 6px);
+				overflow: hidden;
+				.MuiList-root{
+					border-bottom: 2px solid transparent;
 				}
 			}
 		}
@@ -1023,6 +859,14 @@
 	@include border-radius(3px);
 	color: $color9 !important;
 	font-weight: 700 !important;
+}
+.self-text {
+	background: $color9;
+	padding: 0.125em 0.4375em;
+	color: #ffffff !important;
+	@include border-radius(3px);
+	font-weight: 700 !important;
+	opacity: 0.7;
 }
 .MuiPopover-root.contributor-popup {
 	z-index: 9991 !important;
@@ -1767,7 +1611,7 @@
 	width: 100%;
 }
 
-.keyResultAttributeAvatar {
+.kr-attribute-avatar-list {
 	.contributor-list .MuiAvatarGroup-avatar {
 		margin-left: -8px !important;
 	}
@@ -1820,4 +1664,18 @@
 .target-value .kr-metrics-fileds svg {
 	width: 14px;
 	height: 14px;
+}
+
+.dispFlex {
+	display: flex;
+}
+.assign-target-panel{
+	.kr-contributor-listing{
+		.edit_icon-target{
+			float: left;;
+		}
+	.dispFlex {
+		float:left;
+	}
+}
 }

@@ -9,11 +9,12 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult, deltaScoreData } = props;
+	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [popupView, setPopupView] = useState<number>(0);
 
 	const contributorDetails = deltaScoreData.contributorsLastSevenDaysProgress;
 	const userDetail = getUserDetails();
@@ -50,7 +51,10 @@ export const Dashboard: React.FC<any> = (props) => {
 		const { cardName, cardData, cardClassName, cardType } = cardDetails;
 
 		return (
-			<Box className='progress-card'>
+			<Box
+				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
+				onClick={(e) => handleCardClick(e, cardType)}
+			>
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
@@ -160,6 +164,7 @@ export const Dashboard: React.FC<any> = (props) => {
 					contributorDetails={contributorDetails}
 					loginUserAvatar={false}
 					poperContainer={false}
+					popupView={popupView}
 				/>
 			)}
 		</Box>

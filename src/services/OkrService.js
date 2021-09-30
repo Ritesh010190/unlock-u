@@ -46,6 +46,7 @@ import {
 	UPDATE_PROGRESS,
 	DELTA_SCORE,
 	RECENT_CONTRIBUTION_LIST,
+	VIRTUAL_ALIGNMENT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -107,3 +108,4 @@ export const getLinkObjectivedDataApi = (data) => getRequest(`${GET_LINK_OBJECTI
 export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${data}`, data);
 export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
 export const recentContributorAPI = (data) => getRequest(`${RECENT_CONTRIBUTION_LIST}?${data}`, data);
+export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${data}`, data);

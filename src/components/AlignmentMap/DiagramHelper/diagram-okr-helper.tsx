@@ -14,10 +14,9 @@ export class DiagramOkrHelper {
 	distInfoLineDefaultStyle = DiagramHelperUtil.distInfoLineDefaultStyle;
 	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
 	ref_overview: any = null;
-	constructor() {
-		this.Reset();
-	}
-	Reset() {
+	userDetail: any = null;
+	constructor(userDetail: any = null) {
+		this.userDetail = userDetail;
 		this.firstRowHeight = 178;
 		let marginIn: number = 10;
 		let iconMarginLeftIn: number = 6;
@@ -49,6 +48,12 @@ export class DiagramOkrHelper {
 			margin: { left: iconMarginLeftIn, top: iconMarginTopIn, right: 15, bottom: 10 },
 		};
 		this.port = { width: 24, height: 24, x: this.iconInfo.margin.left, y: portYSpace + this.iconInfo.margin.top };
+		if (
+			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
+			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
+		) {
+			this.port = { width: 24, height: 24, x: this.iconInfo.margin.left, y: portYSpace + this.iconInfo.margin.top + 2 };
+		}
 		this.bindProps = DiagramJsonHelper.bindProps;
 	}
 	SetHelpers(diagramInstance: any) {
@@ -94,7 +99,6 @@ export class DiagramOkrHelper {
 	getPortPoints(node: any, type: string) {
 		let data = node.data;
 		let portProp = { x: 0, y: (this.port.y * 100) / node.height / 100, width: 0, height: 0, isVisible: false };
-
 		let ptX = ((this.port.x + this.port.width / 2) * 100) / node.width / 100;
 		let isVisible = false;
 		if (data) {
@@ -116,6 +120,10 @@ export class DiagramOkrHelper {
 				if (data.isContributorExist && (!data.isParentOkr || data.isMyOkr)) {
 					portProp.x += ptX;
 					isVisible = true;
+				} else if (data && data.sourceResponse === true) {
+					ptX = ((this.port.x - 3) * 100) / node.width / 100;
+					portProp.x += ptX;
+					isVisible = true;
 				}
 			} else if (type === 'v-left') {
 				if (data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
@@ -124,10 +132,11 @@ export class DiagramOkrHelper {
 				}
 				portProp.y *= 2;
 			} else if (type === 'left') {
-				if (
-					(data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) ||
-					(data && data.isSourceExist && data.actionLevel > 0)
-				) {
+				if (data && data.isSourceExist && (data.isParentOkr || data.isMyOkr)) {
+					portProp.x = -ptX;
+					isVisible = true;
+				} else if (data && data.isSourceExist && data.actionLevel > 0) {
+					ptX = ((this.port.x + 3 + this.port.width / 2) * 100) / node.width / 100;
 					portProp.x = -ptX;
 					isVisible = true;
 				}
@@ -298,7 +307,10 @@ export class DiagramOkrHelper {
 	}
 	CreateVirtuaSourceIcon(node: any, diagramIns: any) {
 		let data = node.data;
-		if (data.isParentVirtualIcon && data.isMyOkr) {
+		const isOwnerLoggedIn =
+			(data.teamId && data.owner === this.userDetail.employeeId && data.owner === data.employeeId) ||
+			(!data.teamId && this.userDetail.employeeId === data.employeeId);
+		if (data.isParentVirtualIcon && data.isMyOkr && isOwnerLoggedIn) {
 			let vSourceIcon = {
 				id: node.id + '_sourceIcon_virtual',
 				height: this.iconInfo.width,

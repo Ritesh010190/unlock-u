@@ -14,7 +14,7 @@ import {
 	addTeamOkrFilter,
 	setAlignmentMapAction,
 	addDirectReportSortBy,
-	updateDueDate,
+	updateObjetciveDueDate,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
 import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
@@ -48,6 +48,7 @@ import {
 	getLinkObjectiveData,
 	changeOwnerData,
 	updateProgress,
+	unlockRequest,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -168,7 +169,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateProgress,
 			addDirectReportSortBy,
 			fetchNotification,
-			updateDueDate,
+			updateObjetciveDueDate,
+			unlockRequest,
 		},
 		dispatch
 	);

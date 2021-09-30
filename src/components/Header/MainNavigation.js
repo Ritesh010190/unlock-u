@@ -36,7 +36,7 @@ export default function MainNavigation(props) {
 			>
 				<Link>
 					<HomeIcon />
-					<Typography variant='span' className='home-hover'>
+					<Typography variant='subtitle1' className='home-hover'>
 						<HomeHoverIcon />
 					</Typography>
 				</Link>
@@ -50,7 +50,7 @@ export default function MainNavigation(props) {
 				className={currentRoute === ALIGNMENTMAPS ? 'active' : ''}
 				onClick={(e) => updateCurrentRoute(e, ALIGNMENTMAPS)}
 			>
-				<Link>{t('Alignment Maps')}</Link>
+				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
 			<MenuItem className={currentRoute === INSIGHT ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, INSIGHT)}>
 				<Link>{t('insights')}</Link>

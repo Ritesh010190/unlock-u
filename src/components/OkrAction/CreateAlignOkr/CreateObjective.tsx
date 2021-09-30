@@ -419,6 +419,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setLocalStorageItem('lastSavedGoal', JSON.stringify(goalsAttribute));
 						}
 						const data = { ...goalsAttribute };
+						if (data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
+							data.linkedObjectiveId = data.linkedObjective.objectiveId;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							if (event && event.ownerChanged === true) {
@@ -433,6 +436,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setGoalsAttribute({});
 							setGoalDetail({});
 							fetchOkr();
+						} else if (response && response.data && response.data.status === 400) {
+							setLoader(false);
+							const responseAPIMessage = response.data.messageList;
+							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
 						}
 					}
 				} else {
@@ -470,6 +477,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.teamOkrRequests,
 							teamId: goalsAttribute.teamId ? goalsAttribute.teamId : objectiveDetail.teamId,
 							teamName: goalsAttribute.teamName ? goalsAttribute.teamName : objectiveDetail.teamName,
+							teamLogo: goalsAttribute.teamLogo ? goalsAttribute.teamLogo : objectiveDetail.teamLogo,
+							teamMembersCount: goalsAttribute.teamMembersCount
+								? goalsAttribute.teamMembersCount
+								: objectiveDetail.teamMembersCount,
 							owner: goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
 							ownerDesignation: goalsAttribute.ownerDesignation
 								? goalsAttribute.ownerDesignation

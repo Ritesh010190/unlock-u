@@ -39,6 +39,7 @@ import {
 	resetObjective,
 	fetchObjectiveList,
 	becomeContributor,
+	unlockRequest,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -150,6 +151,7 @@ const mapDispatchToProps = (dispatch) =>
 			becomeContributor,
 			fetchNotification,
 			setAlignmentMapAction,
+			unlockRequest,
 		},
 		dispatch
 	);

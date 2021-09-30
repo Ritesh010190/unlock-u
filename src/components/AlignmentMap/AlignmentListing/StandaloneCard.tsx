@@ -5,7 +5,13 @@ import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/Com
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { formatDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../config/utils';
+import {
+	formatDate,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
@@ -101,8 +107,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			endDate: formatDate(dueDate),
 			startDate: formatDate(okr.startDate),
 		};
-		const response = await props.updateDueDate(data);
-		console.log(response);
+		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
 			okr.fetchOkr();
 			if (props.tabValue === 0) {
@@ -128,6 +133,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
 			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalKeyId === okrObj.objectiveId);
 			let getKR = currentORK[0].myGoalsDetails;
+			currentORK[0].goalTypeId = currentORK[0].goalTypeId || 2;
 			currentORK[0] = {
 				...currentORK[0],
 				contributors: currentORK[0].contributors.filter(
@@ -142,7 +148,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			// console.log(obj)
+			//console.log(obj);
 			setGoalsAttribute(currentORK[0]);
 			setKeyRes(true);
 			setKeyAttribute(currentORK[0]);
@@ -180,11 +186,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else {
-							setSnackbarProps({
-								show: true,
-								message: t('someErrorOccurred'),
-								variant: 'error',
-							});
+							setSnackbarProps({ show: true, message: response?.data?.messageList, variant: 'error' });
 							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
@@ -244,7 +246,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;
 	};
@@ -324,8 +326,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
-			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
-			setKeyRes(false);
+			if (modalPropsKR.type === 'updateDateForOKR') {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateAlignmentDueDate(modalPropsKR.data.date, modalPropsKR.data.okr);
+			} else {
+				setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+				setKeyRes(false);
+			}
 		} else {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
@@ -401,12 +408,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='orphen-action-btn'>
 												<OKRButton
 													className='button-accept'
-													text={'Accept'}
+													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
 													className='button-decline'
-													text={'Decline'}
+													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
 											</Box>
@@ -480,7 +487,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='card-toggle'>
 									{tabFilter === 'relaxed' && (
-										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={t('keyResult')} />
 									)}
 									{okr?.teamName && okr?.teamName.length > 0 ? (
 										<Box className='teams-chips'>
@@ -501,9 +508,10 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										!currentUser &&
 										((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
 											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-										okr.isMyOkr && (
+										okr.isMyOkr &&
+										okr.krStatusId !== 1 && (
 											<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 											</Box>
 										)}
 									{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
@@ -516,12 +524,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='orphen-action-btn'>
 												<OKRButton
 													className='button-accept'
-													text={'Accept'}
+													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
 													className='button-decline'
-													text={'Decline'}
+													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
 											</Box>
@@ -566,27 +574,41 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='quaterCycle'>
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
-														{/* {getMonthDate(okr?.dueDate)}  */}
-														<DatePicker
-															currentCycleEndDate={currentCycleEndDate}
-															durationCycleDetail={null}
-															value={okr.dueDate ? okr.dueDate : okr.dueDate}
-															handleDateChange={(date: any) => {
-																updateAlignmentDueDate(date, okr);
-															}}
-															name={''}
-															showLabel={false}
-															minDate={okr?.startDate}
-															maxDate={new Date(currentCycleEndDate)}
-															error={''}
-															helperText={''}
-															format='MMM d'
-															handleKeyboardButtonClick={() => {}}
-															disableToolbar={false}
-															handleEndOfMonthDateSelection={null}
-														/>
+														{(isLocked ||
+															(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
+															(!okr.teamId && userDetail.employeeId !== okr.employeeId)) &&
+														!okr.isMyOkr ? (
+															getMonthDate(okr?.dueDate)
+														) : (
+															<DatePicker
+																currentCycleEndDate={currentCycleEndDate}
+																durationCycleDetail={null}
+																value={okr.dueDate}
+																handleDateChange={(date: any) => {
+																	setmodalPropsKR({
+																		open: true,
+																		type: 'updateDateForOKR',
+																		message: t('updateObjectiveAttribute'),
+																		module: 'user',
+																		data: { date: date, okr: okr },
+																	});
+																}}
+																name={''}
+																showLabel={false}
+																minDate={okr?.startDate}
+																maxDate={new Date(currentCycleEndDate)}
+																error={''}
+																helperText={''}
+																format='MMM d'
+																handleKeyboardButtonClick={() => {}}
+																disableToolbar={false}
+																handleEndOfMonthDateSelection={null}
+															/>
+														)}
 													</Box>
-													<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+													<Typography variant='body2'>
+														{t('cycle')}: {okr?.cycle}
+													</Typography>
 												</Box>
 											</Box>
 

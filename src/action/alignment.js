@@ -213,7 +213,7 @@ export const setAlignmentMapAction = (actionData) => ({
 	value: actionData.value,
 });
 
-export const updateDueDate = (data, type) => {
+export const updateObjetciveDueDate = (data, type) => {
 	return () => {
 		return updateDueDateAPI(data);
 	};

@@ -100,6 +100,7 @@ export default function DrawerList(props) {
 			fieldValues: {
 				fullname: (userDetail && userDetail.firstName) + ' ' + (userDetail && userDetail.lastName),
 				email: userDetail && userDetail.emailId,
+				customfield_11308: window.location.hostname,
 			},
 		};
 	};

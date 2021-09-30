@@ -858,8 +858,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
-
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -1063,7 +1063,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 											</Draggable>
 										))
 									) : (
-										<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+										<Fragment>{!showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 									)}
 								</Box>
 							</div>

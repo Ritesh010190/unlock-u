@@ -17,10 +17,11 @@ import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
-import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 class Tree extends React.Component {
 	state = {
@@ -882,12 +883,21 @@ class Tree extends React.Component {
 						<div className='inner-wrapper' id='custom-scroll'>
 							<div className='welcome-content'>
 								<div align='center'>
-									<OrgnizationImage />
-									<Typography variant='h2'>
-										Itaque earum rerum hic tenetur a sapiente delectus, <br />
-										ut aut reiciendis voluptatibus maiores alias.
-									</Typography>
-									<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
+									<div className='no-record-message org-not-found'>
+										<Typography variant='h2' component='h2'>
+											{this.props.t('findMatch')}
+										</Typography>
+										<Typography variant='h4'>
+											{this.props.t('donotBeSad')}&#x1F641;, {this.props.t('tryAgain')}
+										</Typography>
+										<AnimatedIcon
+											className=''
+											width='350'
+											type='image/svg+xml'
+											alt={'nofound'}
+											imagePath={noRecordFound}
+										/>
+									</div>
 								</div>
 							</div>
 						</div>

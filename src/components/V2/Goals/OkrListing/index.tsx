@@ -72,6 +72,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		isTeamTabVisible,
 		addAlignmentFilter,
 		listOkrResult,
+		cardDashboard,
+		handleCardClick,
+		setCardDashboard,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -180,7 +183,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [listOkrResult]);
 
 	//Reset filter on unmount
-	useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
+	// useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -1067,7 +1070,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													</Draggable>
 												))
 											) : (
-												<Fragment>{showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+												<Fragment>{showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
 											{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
 												myGoalList.map((okr: any, index: number) => (
@@ -1151,7 +1154,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													</Draggable>
 												))
 											) : (
-												<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+												<Fragment>{!showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
 										</Box>
 									</div>
@@ -1164,7 +1167,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						{showAddGoal ? (
 							<Fragment>
 								<OkrListingHead showAddGoal={showAddGoal} />
-								<NoListFound t={t} showSkeleton={true} />
+								<NoListFound showSkeleton={true} />
 							</Fragment>
 						) : currentUser ? (
 							<Box textAlign='center'>
@@ -1358,6 +1361,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
@@ -1430,12 +1434,14 @@ export const OkrListing: React.FC<any> = (props) => {
 				  }
 				: data;
 		updatedOkr.objectiveCycleId = currentCycleId;
-		if (saveType === 2 || saveType === 3) {
+		if (saveType === 2) {
 			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
 				saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
 			} else {
 				showApiMsgs(t('atLeast1KrMsg'), 'error');
 			}
+		} else if (saveType === 3) {
+			saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
 		} else if (saveType === 1) {
 			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
 				const newList = [...myArchiveGoalList];
@@ -1602,7 +1608,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter viewPage={'okrDashboard'} viewName={tabButtonFilter} {...props} />
+					<AlignmentMapFilter
+						setCardDashboard={setCardDashboard}
+						viewPage={'okrDashboard'}
+						viewName={tabButtonFilter}
+						{...props}
+					/>
 				</Box>
 			);
 		}
@@ -1733,6 +1744,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
+		setCardDashboard({});
 		if (newValue === 0) {
 			fetchOkr();
 			props.updateGoalType('goal');
@@ -1939,7 +1951,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
-				tabValue === 0 && <Dashboard {...props} />}
+				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
 
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
 				<Fragment>
@@ -2027,6 +2039,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
+								cardDashboard={cardDashboard}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

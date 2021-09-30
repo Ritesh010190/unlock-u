@@ -129,7 +129,7 @@ export default class PeopleMap extends SampleBase {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{this.props.t('loading')}</Typography>
 					</Box>
 				</Box>
 			);
@@ -369,9 +369,9 @@ export default class PeopleMap extends SampleBase {
 			'okrlabel_Parent_OKRs',
 			x - w / 2 - hSpace - contributorNode.width / 2,
 			y,
-			98,
+			65,
 			h,
-			'PARENT OKRs'
+			this.props.t('parentsLabel')
 		);
 
 		this.CreateOkrLabel(
@@ -382,7 +382,7 @@ export default class PeopleMap extends SampleBase {
 			y,
 			130,
 			h,
-			'MY CONTRIBUTORS'
+			this.props.t('myContributors')
 		);
 	}
 
@@ -529,6 +529,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		// connector.ports = {
 		// 	sourcePoint: { x: 400, y: -500 },

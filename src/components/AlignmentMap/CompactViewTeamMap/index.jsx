@@ -26,7 +26,8 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+// import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -136,46 +137,50 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 
 	checkUnreadFeedback(data) {
-		const unreadFeedback =
-			data &&
-			data.length > 0 &&
-			data.filter((item) => {
-				if (item.isMyOkr && item.isUnreadFeedback) {
-					return true;
-				}
-				const krList =
-					item.isMyOkr &&
-					item.okrViewKeyResults.length > 0 &&
-					item.okrViewKeyResults.filter((kr) => kr.isUnreadFeedback);
-				if (krList && krList.length > 0) {
-					return true;
-				}
-				return false;
-			});
+		const { alignResult } = this.props;
 
-		// console.log('unreadFeedback99', unreadFeedback);
-		return unreadFeedback && unreadFeedback.length;
+		const allUnread = alignResult.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+
+		const teamUnread = data.filter(
+			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		);
+
+		// const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
+
+		// console.log('team', this.props, allUnread);
+		return {
+			allUnread: allUnread.length + teamUnread.length,
+			teamUnread: teamUnread.length,
+		};
+	}
+
+	markDataRead(data, objectiveId, krId) {
+		data.forEach((item) => {
+			if (item.objectiveId === objectiveId) {
+				if (krId) {
+					item.okrViewKeyResults.forEach((i) => {
+						if (i.krId === krId) {
+							i.isUnreadFeedback = false;
+						}
+						this.refreshNodeData(item);
+					});
+				} else {
+					item.isUnreadFeedback = false;
+					this.refreshNodeData(item);
+				}
+			}
+		});
 	}
 
 	viewFeedbackUpdate(nextProps) {
 		if (nextProps.alignmentMapAction.value && nextProps.alignmentMapAction.value.length) {
 			let objectiveId = nextProps.alignmentMapAction.value[0].objectiveId;
 			let krId = nextProps.alignmentMapAction.value[0].krId;
-			alignmentData.forEach((item) => {
-				if (item.objectiveId === objectiveId) {
-					if (krId) {
-						item.okrViewKeyResults.forEach((i) => {
-							if (i.krId === krId) {
-								i.isUnreadFeedback = false;
-							}
-							this.refreshNodeData(item);
-						});
-					} else {
-						item.isUnreadFeedback = false;
-						this.refreshNodeData(item);
-					}
-				}
-			});
+			this.markDataRead(alignmentData, objectiveId, krId);
+			const { alignResult } = this.props;
+			this.markDataRead(alignResult, objectiveId, krId);
 			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 	}
@@ -403,7 +408,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<CompactStandaloneCard
+					<StandaloneCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -575,7 +580,7 @@ export default class CompactViewTeamMap extends SampleBase {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{this.props.t('loading')}</Typography>
 					</Box>
 				</Box>
 			);
@@ -642,7 +647,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				<Box className='control-section'>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography>Loading...</Typography>
+							<Typography>{this.props.t('loading')}</Typography>
 						</Box>
 					</Box>
 					<Box id='diagram-container' className='content-wrapper'>
@@ -740,6 +745,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		return connector;
 	}

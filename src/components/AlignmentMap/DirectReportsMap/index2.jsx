@@ -148,7 +148,7 @@ export default class DirectReportsMap extends SampleBase {
 	render() {
 		let filteredData = JSON.parse(JSON.stringify(dynamicNodes));
 		if (!connectors2.length && !dynamicNodes.length) {
-			return <div>loading...</div>;
+			return <div>{this.props.t('loading')}</div>;
 		} else {
 			if (this.props.organisationFilterData && this.props.organisationFilterData.length) {
 				filteredData = dynamicNodes.filter(

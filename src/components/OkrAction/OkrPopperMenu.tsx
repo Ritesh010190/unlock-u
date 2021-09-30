@@ -428,8 +428,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
+				objectiveName: contributorDetail.objectiveName,
 			};
-
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -709,21 +709,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('viewOkr')} />
 												</MenuItem>
 											),
-											goalType === 'kr' && (kr.teamName === '' || kr.isCollaborator) && !kr.isContributor && (
-												<MenuItem
-													key={'become-a-contributor'}
-													onClick={(e) => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleBecomeAContributor(kr, okr);
-													}}
-												>
-													<ListItemIcon>
-														<RequestOneOnOneIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('becomeAContributor')} />
-												</MenuItem>
-											),
+											goalType === 'kr' &&
+												!kr.isVirtualLink &&
+												!kr.isParentVirtualLink &&
+												(kr.teamName === '' || kr.isCollaborator) &&
+												!kr.isContributor && (
+													<MenuItem
+														key={'become-a-contributor'}
+														onClick={(e) => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															handleBecomeAContributor(kr, okr);
+														}}
+													>
+														<ListItemIcon>
+															<RequestOneOnOneIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('becomeAContributor')} />
+													</MenuItem>
+												),
 										]}
 
 									{alignmentMap &&
@@ -1032,7 +1036,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestOnetoOne')} />
 													</MenuItem>
 												),
-												!isLocked && okr.teamId < 1 && (
+												!isLocked && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
@@ -1047,7 +1051,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
-												!isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
+												/* !isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
@@ -1061,7 +1065,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														</ListItemIcon>
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
-												),
+												), */
 										  ]
 										: !isLocked &&
 										  !peopleMap &&

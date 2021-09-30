@@ -331,6 +331,16 @@ export default function Notification(props) {
 				handleNotificationClose();
 				history.push(HOME);
 				props.updateRoute(HOME);
+			} else if (item.url && item.url.includes('hightlightOKR')) {
+				const itemArray = item.url.split('/');
+				const id = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const goalType = Boolean(itemArray[2]) ? itemArray[2] : 0;
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem('goalType', goalType);
+				setLocalStorageItem('highlightGoal', id);
+				handleNotificationClose();
+				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 		} catch (err) {}
 	};
