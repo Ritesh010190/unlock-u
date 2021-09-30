@@ -833,18 +833,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{item.keyDescription && item.keyDescription.trim() !== '' && (
 															<Box className='okr-field-actions'>
 																<OKRButton
-																	// title={t('KrAttributeText')}
+																	title={t('KrAttributeText')}
 																	className='settings-btn'
 																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
 																	icon={<SettingsIcon />}
-																	text={t('attributesLabel')}
+																	//text={t('attributesLabel')}
 																/>
 
 																<OKRButton
+																	title={t('delete')}
 																	handleClick={() => deleteNewKeyResult(okr, item)}
 																	className='delete-btn'
 																	icon={<DeleteIcon />}
-																	text={t('delete')}
+																	//text={t('delete')}
 																/>
 															</Box>
 														)}
