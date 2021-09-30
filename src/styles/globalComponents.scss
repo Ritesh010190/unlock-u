@@ -1079,8 +1079,28 @@
 				background: none !important;
 				&.slick-current {
 					z-index: 99;
-					.obj-title {
-						@include animation(fade-in 1s);
+					.okr-list-slide {
+						.okr-list .obj-title {
+							-moz-transition-delay: 1s;
+							-o-transition-delay: 1s;
+							-webkit-transition-delay: 1s;
+							transition-delay: 1s;
+							opacity: 1;
+						}
+						.keyresult-list {
+							-moz-transition-delay: 1.5s;
+							-o-transition-delay: 1.5s;
+							-webkit-transition-delay: 1.5s;
+							transition-delay: 1.5s;
+							opacity: 1;
+						}
+						.kr-arrow {
+							-moz-transition-delay: 2s;
+							-o-transition-delay: 2s;
+							-webkit-transition-delay: 2s;
+							transition-delay: 2s;
+							opacity: 1;
+						}
 					}
 				}
 			}
@@ -1286,12 +1306,16 @@
 					}
 					.keyresult-list {
 						padding: 1.0625em 0 0 1.875em;
+						//opacity: 0;
+						transition: 1s;
 						li {
 							margin-bottom: 0.875em;
 						}
 					}
 					.obj-title {
 						position: relative;
+						opacity: 0;
+						transition: 1s;
 					}
 					.objective-arrow {
 						padding-top: 0;
@@ -1321,6 +1345,7 @@
 						left: -4.625em;
 						display: block;
 						padding-top: 2.625em;
+						opacity: 0;
 						svg {
 							position: absolute;
 							top: -0.125em;
