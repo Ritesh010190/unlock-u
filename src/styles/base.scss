@@ -1178,6 +1178,9 @@ body {
 				width: 30px;
 				height: 30px;
 			}
+			&.MuiSkeleton-root{
+				background: $color10;
+			}
 		}
 	}
 	.contributors-avatar-group {
@@ -2323,6 +2326,7 @@ body {
 		}
 		&.virtualAlignment {
 			max-height: 205px;
+			min-height: calc(280px - 70px);
 			overflow-y: auto;
 			@include custom-scrollbar;
 			border-radius: 0;
