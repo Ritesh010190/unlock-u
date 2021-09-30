@@ -273,7 +273,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					''
 																				)}
 																			</Typography>
-																			{(selectedUser && selectedUser?.teamName) && (
+																			{selectedUser && selectedUser?.teamName && (
 																				<Box className='teams-chips'>
 																					{selectedUser?.isExternal && (
 																						<span className='external-link'>

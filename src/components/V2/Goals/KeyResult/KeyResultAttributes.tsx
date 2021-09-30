@@ -461,7 +461,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else {
 			goalTypeID = objectiveDetail.goalTypeId;
 		}
-		if (goalTypeID === 2) {
+		if (goalTypeID === 2 || goalDetail.kr.isContributorOnly === true) {
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -820,7 +820,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				ownerId = objectiveDetail.owner;
 				isCoach = objectiveDetail.isCoach;
 			}
-			if (ownerId !== null && ownerId != loggedInUserDetail.employeeId && isCoach !== true) {
+			if (ownerId !== null && (ownerId != loggedInUserDetail.employeeId && goalDetail.kr.isContributorOnly === false) && isCoach !== true) {
 				return true;
 			}
 		}

@@ -344,7 +344,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const checkCanAddKr = (objective: any, kr: any) => {
 		if (objective.teamId > 0) {
 			if (
-				(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId || isKrContributor(objective, kr))
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId ||
+				isKrContributor(objective, kr)
 			) {
 				return hasPendingKr(objective, kr);
 			}
@@ -678,7 +680,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(checkCanAddKr(okr, kr))) && (
+															checkCanAddKr(okr, kr)) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}

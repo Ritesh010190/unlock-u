@@ -331,7 +331,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='body2'>{item?.designation}</Typography>
 														)}
-														{(showTeamDetails && item.teamName) && (
+														{showTeamDetails && item.teamName && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
 																	<span className='external-link'>
