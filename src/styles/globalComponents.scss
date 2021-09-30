@@ -1060,16 +1060,16 @@
 		position: absolute;
 		width: 50em;
 		min-height: 28.75em;
-		background: #fff;
+		background: $backgroundColor1;
 		@include border-radius(6px);
 		@include box-shadow(0px 0px 60px $color3Light3);
 		.skip-btn {
 			position: absolute;
-			right: 17px;
-			top: 6px;
-			color: #626262;
-			font-size: 14px;
-			line-height: 20px;
+			right: 1.0625em;
+			top: 0.375em;
+			color: $color9;
+			font-size: $textSize3;
+			line-height: 1.25em;
 			z-index: 9;
 			text-decoration: none;
 		}
@@ -1090,11 +1090,11 @@
 			background: $color1;
 			padding: 1.8125em 1.25em;
 			bottom: 0;
-			@include border-radius(0 0 6px 6px);
+			@include border-radius(0 0 0.375em 0.375em);
 			li {
 				width: 0.75em;
 				height: 0.75em;
-				margin: 6px 0.1875em 0;
+				margin: 0.375em 0.1875em 0;
 				padding: 0;
 				vertical-align: middle;
 				button {
@@ -1122,7 +1122,7 @@
 
 		.slick-arrow {
 			top: auto;
-			bottom: 20px;
+			bottom: 1.25em;
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
@@ -1141,7 +1141,7 @@
 			&.slick-next {
 				right: 1.125em;
 				&:after {
-					margin-left: 8px;
+					margin-left: 0.5em;
 				}
 				&::before {
 					display: none;
@@ -1151,10 +1151,10 @@
 				}
 			}
 			&.slick-prev {
-				left: 18px;
+				left: 1.125em;
 				&::before {
 					transform: rotate(180deg);
-					margin-right: 8px;
+					margin-right: 0.5em;
 				}
 				&::after {
 					display: none;
@@ -1167,7 +1167,7 @@
 		.slide-wrap {
 			padding: 2.8125em 0 2.8125em 2.8125em;
 			min-height: 30.375em;
-			@include border-radius(6px);
+			@include border-radius(0.375em);
 			/**slide column half width**/
 			&.slide-column-half {
 				.slide-wrap-inner {
@@ -1180,58 +1180,56 @@
 						font-size: $textSize5;
 						line-height: 24px;
 						&.top-space {
-							margin-top: 1.5em;
+							margin-top: 1.25em;
 						}
 					}
 					.styled-text {
 						background: url(../images/onboarding-arrow.png) no-repeat right 0;
-						padding-top: 26px;
-						width: 156px;
+						padding-top: 1.625em;
+						width: 9.75em;
 						position: absolute;
-						right: -38px;
-						bottom: -61px;
+						right: -2.375em;
+						bottom: -3.8125em;
 						.MuiTypography-body1 {
-							font-size: 10px;
+							font-size: $textSize4;
 							color: $color9;
 							font-family: $fontFamily2;
 							font-weight: bold;
-							padding-right: 8px;
+							padding-right: 0.5em;
 						}
 					}
 				}
 				.slide-video {
-					background: #fff;
+					background: $backgroundColor1;
 					width: 50%;
-					max-width: 345px;
-					min-height: 239px;
-					padding: 10px 0 10px 10px;
-					box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.1);
-					border-radius: 12px 0px 0px 12px;
-					border: 1px solid #efefef;
-					margin-left: 39px;
+					max-width: 21.5625em;
+					min-height: 14.9375em;
+					padding: 0.625em 0 0.625em 0.625em;
+					@include box-shadow(0px 0px 1.875em $color3Light4);
+					@include border-radius(0.75em 0px 0px 0.75em);
+					border: 1px solid $color10;
+					margin-left: 2.4375em;
 					img {
-						//box-shadow: 0px 0px 20px rgba(41, 41, 41, 0.15);
-						//@include border-radius(6px);
-						border-radius: 6px 0px 0px 6px;
+						@include border-radius(0.375em 0px 0px 0.375em);
 						width: 100%;
 					}
 					.slide-video-inner {
 						background: url('../images/onboarding-video-bg.png') no-repeat 0 0;
-						padding: 9px 0 9px 9px;
+						padding: 0.5625em 0 0.5625em 0.5625em;
 						background-size: 100%;
-						border-radius: 6px 0px 0px 6px;
+						@include border-radius(0.375em 0px 0px 0.375em);
 						position: relative;
-						min-height: 217px;
+						min-height: 13.5625em;
 					}
 					.video-icon {
 						background: url('../images/video-icon.svg') no-repeat 0 0;
-						width: 43px;
-						height: 43px;
+						width: 2.6875em;
+						height: 2.6875em;
 						position: absolute;
 						top: 50%;
 						left: 50%;
-						margin-left: -14px;
-						margin-top: -22px;
+						margin-left: -0.875em;
+						margin-top: -1.375em;
 					}
 				}
 			}
@@ -1240,7 +1238,7 @@
 					align-items: center;
 				}
 				.slide-content {
-					padding-top: 68px;
+					padding-top: 4.25em;
 					width: 51%;
 				}
 				.slide-image {
@@ -1253,7 +1251,7 @@
 				}
 				.button-wrap {
 					.button-blue-border {
-						min-width: 134px;
+						min-width: 8.375em;
 					}
 				}
 			}
@@ -1267,12 +1265,12 @@
 					width: 95%;
 				}
 				.MuiTypography-h4 {
-					font-size: 18px;
+					font-size: 1.125em;
 					font-weight: normal;
-					margin-bottom: 7px;
+					margin-bottom: 0.4375em;
 				}
 				.okr-list {
-					padding-top: 15px;
+					padding-top: 0.9375em;
 					padding-bottom: 0;
 					.MuiListItem-gutters {
 						padding: 0;
@@ -1282,13 +1280,13 @@
 						@include flex;
 						align-items: flex-start;
 						img {
-							margin-right: 10px;
+							margin-right: 0.625em;
 						}
 					}
 					.keyresult-list {
-						padding: 17px 0 0 30px;
+						padding: 1.0625em 0 0 1.875em;
 						li {
-							margin-bottom: 14px;
+							margin-bottom: 0.875em;
 						}
 					}
 					.obj-title {
@@ -1296,73 +1294,73 @@
 					}
 					.objective-arrow {
 						padding-top: 0;
-						width: 97px;
+						width: 6.0625em;
 						position: relative;
-						margin-top: -15px;
-						margin-left: 17px;
-						padding-left: 40px;
+						margin-top: -0.9375em;
+						margin-left: 1.0625em;
+						padding-left: 2.5em;
 						svg {
 							position: absolute;
-							left: -8px;
-							top: 5px;
+							left: -0.5em;
+							top: 0.3125em;
 						}
 						.MuiTypography-body1 {
-							font-size: 10px;
+							font-size: $textSize4;
 							color: $color9;
 							font-family: $fontFamily2;
 							font-weight: bold;
-							padding-right: 8px;
+							padding-right: 0.5em;
 						}
 					}
 					.kr-arrow {
-						width: 74px;
+						width: 4.625em;
 						position: absolute;
 						right: auto;
-						top: 74px;
-						left: -74px;
+						top: 4.625em;
+						left: -4.625em;
 						display: block;
-						padding-top: 42px;
+						padding-top: 2.625em;
 						svg {
 							position: absolute;
-							top: -2px;
+							top: -0.125em;
 							right: 0;
 						}
 						.MuiTypography-body1 {
-							font-size: 10px;
+							font-size: $textSize4;
 							color: $color9;
 							font-family: $fontFamily2;
 							font-weight: bold;
-							padding-right: 8px;
-							line-height: 15px;
+							padding-right: 0.5em;
+							line-height: 0.9375em;
 						}
 					}
 				}
 				.slide-content {
 					.button-wrap {
-						padding-left: 15px;
+						padding-left: 0.9375em;
 						margin-top: 0px;
 					}
 				}
 
 				.more-btn {
 					position: relative;
-					padding-right: 50px;
+					padding-right: 3.125em;
 					height: auto;
 					line-height: normal;
 					text-decoration: none !important;
 					&::after {
 						content: '';
 						background: url(../images/more-right-arrow-sm.svg) no-repeat 0 center;
-						width: 28px;
-						height: 11px;
+						width: 1.75em;
+						height: 0.6875em;
 						transition: 0.5s;
 						position: absolute;
-						left: 58px;
+						left: 3.625em;
 						top: 50%;
 						margin-top: -4.5px;
 					}
 					.icon {
-						margin-right: 3px;
+						margin-right: 0.1875em;
 					}
 					&:hover {
 						&::after {
@@ -1378,7 +1376,7 @@
 					text-decoration: none !important;
 					line-height: normal;
 					.icon {
-						margin-right: 3px;
+						margin-right: 0.1875em;
 					}
 				}
 			}
