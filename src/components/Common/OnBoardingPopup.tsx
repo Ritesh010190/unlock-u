@@ -19,7 +19,7 @@ import videoPlaceholdar1 from '../../images/video-placeholdar-image1.svg';
 import videoPlaceholdar2 from '../../images/video-placeholdar-image2.svg';
 import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
-import { DirectionArrowObj, MoreArrowLeftIcon } from '../../config/svg/CommonSvg';
+import { DirectionArrowKr, DirectionArrowObj, MoreArrowLeftIcon } from '../../config/svg/CommonSvg';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
@@ -210,6 +210,12 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 														<DirectionArrowObj />
 														<Typography>Objective</Typography>
 													</Box>
+												</Box>
+												<Box className='kr-arrow'>
+													<DirectionArrowKr />
+													<Typography variant='body1' component='div'>
+														Key Result
+													</Typography>
 												</Box>
 												<List component='ul' className='keyresult-list'>
 													<ListItem>
