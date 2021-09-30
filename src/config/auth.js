@@ -175,7 +175,7 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
-			UserIdentity : userIdentity(),
+			UserIdentity: userIdentity(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -184,7 +184,7 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
-			UserIdentity : userIdentity(),
+			UserIdentity: userIdentity(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -207,14 +207,14 @@ export const putRequest = (path, data) => request(path, data, 'PUT');
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');
-	
+
 	let headers = {};
 	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,
 		TenantId: tenantId,
-		UserIdentity : userIdentity(),
+		UserIdentity: userIdentity(),
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};

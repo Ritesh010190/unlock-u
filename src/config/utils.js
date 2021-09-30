@@ -7,19 +7,25 @@ import CryptoJS from 'crypto-js'; //imports
 
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
-	if(userDetailsString)
-	{
+	if (userDetailsString) {
 		var userDetail = JSON.parse(userDetailsString);
-		var userModel = {'EmployeeId' : userDetail.employeeId,'FirstName' : userDetail.firstName, 'LastName' : userDetail.lastName, 'EmailId' : userDetail.emailId,'RoleId' : userDetail.roleId,'EmployeeCode' : userDetail.employeeCode,'OrganisationId' : userDetail.organisationId,'LastLoginDateTime' : userDetail.lastLoginTime};
+		var userModel = {
+			EmployeeId: userDetail.employeeId,
+			FirstName: userDetail.firstName,
+			LastName: userDetail.lastName,
+			EmailId: userDetail.emailId,
+			RoleId: userDetail.roleId,
+			EmployeeCode: userDetail.employeeCode,
+			OrganisationId: userDetail.organisationId,
+			LastLoginDateTime: userDetail.lastLoginTime,
+		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
 		return encryptData;
-	}
-	else
-	{
+	} else {
 		return userDetailsString;
 	}
-}
+};
 
 export const getEncryptString = (plainText) => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
@@ -31,16 +37,16 @@ export const getEncryptString = (plainText) => {
 		padding: CryptoJS.pad.Pkcs7,
 	});
 	var result = CryptoJS.enc.Base64.stringify(encryptedToken.ciphertext);
-    return result;
-}
+	return result;
+};
 
-export const getDecryptString = (ciphertextB64)=> {  
+export const getDecryptString = (ciphertextB64) => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
- 
-    var decrypted = CryptoJS.AES.decrypt(ciphertextB64, key, {iv: iv}); 
-  	return decrypted.toString(CryptoJS.enc.Utf8);                       
-} 
+
+	var decrypted = CryptoJS.AES.decrypt(ciphertextB64, key, { iv: iv });
+	return decrypted.toString(CryptoJS.enc.Utf8);
+};
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
