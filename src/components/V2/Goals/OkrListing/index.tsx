@@ -843,7 +843,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												...item,
 												isContributorOnly:
 													okr.owner != userDetail?.employeeId &&
-													okr.createdBy != userDetail?.employeeId &&
+													okr.goalTypeId == 1 &&
 													isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
@@ -877,7 +877,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												...item,
 												isContributorOnly:
 													okr.owner != userDetail?.employeeId &&
-													okr.createdBy != userDetail?.employeeId &&
+													okr.goalTypeId == 1 &&
 													isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
@@ -901,7 +901,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					? {
 							...kr,
 							isContributorOnly:
-								okr.owner != userDetail?.employeeId && okr.createdBy != userDetail?.employeeId && isContributor,
+								okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),

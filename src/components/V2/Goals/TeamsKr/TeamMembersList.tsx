@@ -136,6 +136,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
+			startValue:0,
+			targetValue:0
 		};
 	};
 	const removeChild = (user: any) => {
