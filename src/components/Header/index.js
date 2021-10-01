@@ -64,12 +64,12 @@ export default function Header(props) {
 	}
 
 	useEffect(() => {
-        if (guideTourVisible) {
-            setOpen(false);
-        }else if(guideTourVisible !== null){
+		if (guideTourVisible) {
+			setOpen(false);
+		} else if (guideTourVisible !== null) {
 			setOpen(true);
 		}
-    }, [guideTourVisible]);
+	}, [guideTourVisible]);
 
 	const handleToggle = (flag) => {
 		if (flag === 1) {
@@ -218,7 +218,7 @@ export default function Header(props) {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu}/>
+						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>
 				</Fragment>
 			)}

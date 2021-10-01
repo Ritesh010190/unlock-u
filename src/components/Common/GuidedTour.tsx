@@ -197,7 +197,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	const handleJoyrideCallback = (data: any) => {
 		const { status, type, index, action, currentIndex } = data;
 		let currentItem = navChangeSelect ? currentIndex : index;
-		if (action ===  'close') {
+		if (action === 'close') {
 			props.showGuidedTour(false);
 		}
 		setNavChangeSelect(false);

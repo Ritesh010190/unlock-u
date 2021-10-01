@@ -52,7 +52,7 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 		case actionTypes.UPDATE_GOAT_TYPE:
 			return { ...state, okrType: action.payload };
 		case actionTypes.FETCH_GUIDED_DATA_SUCCESS:
-			return { 
+			return {
 				...state,
 				guidedTour: action.payload,
 			};

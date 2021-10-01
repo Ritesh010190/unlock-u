@@ -24,4 +24,4 @@ export const AlignmentMap = `${BaseUrl}/okr/api`; //'https://okrservice-dev.comp
 export const Tenant = `${BaseUrl}/tenant`; //'https://okrservice-dev.compunnel.com/api';
 
 /**Guided Tour */
-export const GuideTour = `${BaseUrl}/guidedtour/api/GuidedTour`; 
+export const GuideTour = `${BaseUrl}/guidedtour/api/GuidedTour`;

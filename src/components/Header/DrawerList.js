@@ -150,9 +150,11 @@ export default function DrawerList(props) {
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
 					<Tooltip title={t('guidedTourTooltip')} arrow>
-						<Link onClick={(e) => {
-							props.openGuidedMenu(e);
-						}}>
+						<Link
+							onClick={(e) => {
+								props.openGuidedMenu(e);
+							}}
+						>
 							<JourneyIcon />
 							<Typography>{t('guidedTour')}</Typography>
 						</Link>
