@@ -4,7 +4,7 @@ import { TeamSelection } from './TeamSelection';
 import { ContributorSelection } from './ContributorSelection';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
-	const { keyData, kr, okr, okrMasterData, durationCycleDetail } = props;
+	const { keyData, kr, okr, okrMasterData, durationCycleDetail, setGoalTypeId, setContributorList, setTeamList } = props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
@@ -23,6 +23,25 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			setSelectedMetric({ selectedMetric: selectedMetricData });
 		}
 	}, []);
+	
+	useEffect(() => {
+		if (currentGoalId) {
+			setGoalTypeId(currentGoalId);
+		}
+	}, [currentGoalId]);
+	
+	useEffect(() => {
+		if (contributors) {
+			setContributorList(contributors);
+		}
+	}, [contributors]);
+	
+	useEffect(() => {
+		if (selectedTeams) {
+			setTeamList(selectedTeams);
+		}
+	}, [selectedTeams]);
+
 	return (
 		<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
 			<Box className='kr-field-row assigned-btn'>

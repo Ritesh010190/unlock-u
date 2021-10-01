@@ -149,6 +149,32 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		setAnchorEl(null);
 	};
 
+	const setGoalTypeId = (goalTypeId: number) => {
+		setOrphanKRData({
+			...orphanKRData,
+			GoalTypeId: goalTypeId,
+			IsSelf: goalTypeId === 2
+		});
+	}
+
+	const setTeamList = (selectedTeam: any[]) => {
+		let teamId = 0;
+		if(selectedTeam.length>0) {
+			teamId = selectedTeam[0].id;
+		}
+		setOrphanKRData({
+			...orphanKRData,
+			TeamId: teamId,
+		});
+	}
+
+	const setContributorList = (contributors: any[]) => {
+		setOrphanKRData({
+			...orphanKRData,
+			Contributors: contributors,
+		});
+	}
+
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
@@ -546,6 +572,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							okr={okr}
 							okrMasterData={okrMasterData}
 							durationCycleDetail={durationCycleDetail}
+							setGoalTypeId={setGoalTypeId}
+							setTeamList={setTeamList}
+							setContributorList={setContributorList}
 						/>
 					)}
 				</form>
