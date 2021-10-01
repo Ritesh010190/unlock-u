@@ -65,7 +65,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
-		console.log('selectedValues', selectedValues);
 	}, [selectedValues]);
 
 	const handleClose = () => {

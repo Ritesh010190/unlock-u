@@ -461,7 +461,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else {
 			goalTypeID = objectiveDetail.goalTypeId;
 		}
-		if (goalTypeID === 2 || goalDetail.kr.isContributorOnly === true) {
+		if (goalTypeID === 2 || goalDetail?.kr?.isContributorOnly === true) {
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -477,6 +477,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
 					: false;
+			
+			if(goalDetail?.kr?.isContributorOnly === true) {
+				selectedUser.assignmentTypeId = 2;
+				contributorObject.assignmentTypeId = 2;
+			}
 			if (isExist) {
 				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
@@ -823,7 +828,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			if (
 				ownerId !== null &&
 				ownerId != loggedInUserDetail.employeeId &&
-				goalDetail.kr.isContributorOnly === false &&
+				goalDetail?.kr?.isContributorOnly === false &&
 				isCoach !== true
 			) {
 				return true;
@@ -912,10 +917,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (data && data.teamEmployees) {
 			data.teamEmployees = data.teamEmployees.filter((element: any) => element.isExternal !== true);
 		}
-		console.log('contributorDetails', contributorDetails, data.teamEmployees.length, data.teamEmployees);
 		contributorDetails.forEach((contributor: any) => {
 			if (data && data.teamEmployees && contributor.isExternal === true) {
-				console.log('contributor', contributor);
 				data.teamEmployees.push(prepareTreeChild(data, contributor));
 				selVal.push(data.organisationId + '_' + contributor.employeeId);
 				nodesData[data.organisationId + '_' + contributor.employeeId] = contributor;
@@ -1682,6 +1685,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											getCurrencyIcon={getCurrencyIcon}
 											hideBackButton={true}
 											handleCancel={onHandleCancelClick}
+											goalTypeId={
+												goalDetail && goalDetail?.okr?.goalTypeId
+													? goalDetail.okr.goalTypeId
+													: objectiveDetail.goalTypeId
+											}
 										/>
 									) : (
 										<></>
