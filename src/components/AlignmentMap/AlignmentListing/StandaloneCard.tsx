@@ -11,6 +11,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserDetails,
+	getTeamFilterQueryString,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -45,8 +46,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		goalDetailObject,
 		keyDetailObject,
 		tabFilter,
-		// goalDetail,
-		// fetchOkr,
+		teamOkrFilterData,
 	} = props;
 	// const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	// const okr = data.data;
@@ -113,7 +113,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
-				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 				props.fetchTeamsAlignmentMap(data);
 			}
 		} else if (response && response.data && response.data.status === 400) {
@@ -182,7 +183,10 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
-								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else {
