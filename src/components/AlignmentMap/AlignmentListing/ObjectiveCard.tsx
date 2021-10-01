@@ -25,10 +25,6 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 import DatePicker from '../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
 
-const year = getLocalStorageItem('currentYear') || null;
-const selectedYear = getLocalStorageItem('year') || year;
-const cycleId = getLocalStorageItem('cycleId') || 0;
-
 export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
@@ -78,6 +74,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	// const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
+
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		// setShowKr(false);
