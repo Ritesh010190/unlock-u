@@ -4,58 +4,16 @@ import { Box, Typography, Select, MenuItem, OutlinedInput } from '@material-ui/c
 import { SelectArrow } from '../../config/svg/ArrowSvg';
 
 export const GuidedTour: React.FC<any> = (props: any) => {
-	const { guidedTourData, guidedTourVisible } = props;
+	const { getGuidedTourData, guidedTourData, guideTourVisible } = props;
 	const [openTour, setOpenTour] = useState<boolean>(true);
 	const [currentIndex, setCurrentIndex] = useState<number>(0);
 	const [navChangeSelect, setNavChangeSelect] = useState(false);
-	// const [guidedTourMenu, setGuidedTourMenu] = useState(false);
 
 	useEffect(() => {
-		if (guidedTourVisible) {
-			props.getGuidedTourData();
+		if (guideTourVisible) {
+			getGuidedTourData();
 		}
-	}, [guidedTourVisible]);
-
-	// useEffect(() => {
-	// 	if(guidedTourData && guidedTourData?.entity && guidedTourData?.entity?.length){
-	// 		setGuidedTourMenu(guidedTourData.entity);
-	// 	}
-	// 	setGuidedTourMenu
-	// }, [guidedTourData])
-
-	const guidedTourMenu = {
-		entity: [
-			{
-				guidedId: 1,
-				guidedTourName: 'All and Team OKRs',
-			},
-			{
-				guidedId: 2,
-				guidedTourName: 'My Progress',
-			},
-			{
-				guidedId: 3,
-				guidedTourName: 'Objective(s) and Key Result(s)',
-			},
-			{
-				guidedId: 4,
-				guidedTourName: 'Explore Navigation',
-			},
-			{
-				guidedId: 5,
-				guidedTourName: 'OKRs Cycle',
-			},
-			{
-				guidedId: 6,
-				guidedTourName: 'Create New or Contribute',
-			},
-		],
-		entityList: null,
-		messageList: {},
-		messageType: 'Success',
-		isSuccess: true,
-		status: 200,
-	};
+	}, [guideTourVisible]);
 
 	const getDropDown = (index: number) => {
 		return (
@@ -85,7 +43,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				<MenuItem disabled value='0'>
 					<em>Tell me about...</em>
 				</MenuItem>
-				{guidedTourMenu.entity.map((item: any, index: number) => (
+				{guidedTourData?.entity?.map((item: any, index: number) => (
 					<MenuItem data-set={index} key={index} value={item.guidedId}>
 						{item.guidedTourName}
 					</MenuItem>
@@ -226,7 +184,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			props.showGuidedTour(false);
 		} else if (type === EVENTS.STEP_AFTER && currentItem === 0) {
 			// setOpenTour(true);
-			props.showGuidedTour(false);
+			// props.showGuidedTour(false);
 			setCurrentIndex(currentItem + (action === ACTIONS.PREV ? -1 : 1));
 		} else if (type === EVENTS.STEP_AFTER || type === EVENTS.TARGET_NOT_FOUND) {
 			// Update state to advance the tour
@@ -253,7 +211,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				continuous={true}
 				disableScrolling={true}
 				getHelpers={getHelpers}
-				run={guidedTourVisible}
+				run={guideTourVisible}
 				disableOverlayClose={true}
 				beaconComponent={HiddenBeacon}
 				stepIndex={currentIndex}
