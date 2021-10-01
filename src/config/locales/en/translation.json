@@ -266,7 +266,8 @@
 	"marketplace": "Marketplace",
 	"settings": "Settings",
 	"shareOpinion": "Suggest improvements",
-	"productTour": "Product Tour",
+	"guidedTour": "Guided Tour",
+	"guidedTourTooltip" : "Wonderful! I am right here to help you out. You can start the tour again here.",
 	"helpCenter": "Help Center",
 
 	"givenFeedback": "Feedback has been given successfully",
