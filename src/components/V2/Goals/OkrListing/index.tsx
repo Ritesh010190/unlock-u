@@ -328,12 +328,12 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
-				TeamId:orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
-				IsSelf:orphanKRData?.IsSelf ? orphanKRData?.IsSelf: false,
-				Contributors: orphanKRData?.Contributors? orphanKRData?.Contributors : [],
-				GoalTypeId: orphanKRData?.GoalTypeId ? orphanKRData?.GoalTypeId : orphanKRData.goalTypeId
+				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
+				IsSelf: orphanKRData?.IsSelf ? orphanKRData?.IsSelf : false,
+				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
+				GoalTypeId: orphanKRData?.GoalTypeId ? orphanKRData?.GoalTypeId : orphanKRData.goalTypeId,
 			};
-			console.log('apiRequest',apiRequest);
+			console.log('apiRequest', apiRequest);
 			return false;
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);

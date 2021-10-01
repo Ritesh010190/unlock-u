@@ -153,27 +153,27 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		setOrphanKRData({
 			...orphanKRData,
 			GoalTypeId: goalTypeId,
-			IsSelf: goalTypeId === 2
+			IsSelf: goalTypeId === 2,
 		});
-	}
+	};
 
 	const setTeamList = (selectedTeam: any[]) => {
 		let teamId = 0;
-		if(selectedTeam.length>0) {
+		if (selectedTeam.length > 0) {
 			teamId = selectedTeam[0].id;
 		}
 		setOrphanKRData({
 			...orphanKRData,
 			TeamId: teamId,
 		});
-	}
+	};
 
 	const setContributorList = (contributors: any[]) => {
 		setOrphanKRData({
 			...orphanKRData,
 			Contributors: contributors,
 		});
-	}
+	};
 
 	return (
 		<Box className='okr-drawer-content'>
