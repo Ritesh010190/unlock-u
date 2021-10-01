@@ -515,12 +515,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							<Box className='quaterCycle'>
 								<Box className='date-settings alignment-date-settings'>
 									<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
-										{(isLocked ||
-											(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
-											(!okr.teamId && userDetail.employeeId !== okr.employeeId)) &&
-										!okr.isMyOkr ? (
-											getMonthDate(okr?.dueDate)
-										) : (
+										{!isLocked &&
+										!currentUser &&
+										((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
+											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+										okr.okrViewKeyResults &&
+										okr.isMyOkr &&
+										okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={null}
@@ -545,6 +546,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												disableToolbar={false}
 												handleEndOfMonthDateSelection={null}
 											/>
+										) : (
+											getMonthDate(okr?.dueDate)
 										)}
 									</Box>
 									<Typography variant='body2'>
