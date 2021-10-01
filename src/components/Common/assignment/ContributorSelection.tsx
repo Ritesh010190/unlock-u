@@ -489,7 +489,6 @@ export const ContributorSelection: React.FC<any> = (props) => {
 							hideScore={true}
 							hideLinks={true}
 							doNotAllowUserSelection={true}
-							teamDetails={getTeamData()}
 							showTeamDetails={getTeamData() !== ''}
 							onEditHeaderclick={() => {
 								setIsListEnabled(true);
