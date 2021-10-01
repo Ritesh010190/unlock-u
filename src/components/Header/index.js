@@ -32,7 +32,15 @@ import { ClientLogo } from '../Common/ClientLogo';
 export default function Header(props) {
 	const msalInstance = new PublicClientApplication(msalConfig);
 	const { enqueueSnackbar } = useSnackbar();
-	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback } = props;
+	const {
+		loaderStatus,
+		listOkrResult,
+		giveFeedbackStatus,
+		askFeedbackStatus,
+		resetFeedback,
+		showGuidedTour,
+		guideTourVisible,
+	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -55,6 +63,14 @@ export default function Header(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 
+	useEffect(() => {
+		if (guideTourVisible) {
+			setOpen(false);
+		} else if (guideTourVisible !== null) {
+			setOpen(true);
+		}
+	}, [guideTourVisible]);
+
 	const handleToggle = (flag) => {
 		if (flag === 1) {
 			setOpen((prevOpen) => !prevOpen);
@@ -62,6 +78,13 @@ export default function Header(props) {
 			setOpen(false);
 		}
 	};
+
+	const openGuidedMenu = (e) => {
+		e.preventDefault();
+		setOpen(false);
+		showGuidedTour(true);
+	};
+
 	const handleDrawerClose = () => {
 		setOpen(false);
 	};
@@ -197,7 +220,7 @@ export default function Header(props) {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle} />
+						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>
 				</Fragment>
 			)}

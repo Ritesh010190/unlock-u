@@ -3668,3 +3668,40 @@ span.text-name {
 		font-weight: 500;
 	}
 }
+span.external-user{
+	display: flex;
+    flex-direction: row;
+    font-size: 12px;
+    font-weight: 500;
+    color: #626262;
+    padding: 0.7em 0em 0.5em 1em;
+	svg{
+		margin-right: 0.6em;
+		margin-top: 0.3em;
+	}
+}
+	span.external-user::after{
+		content: '';
+		flex: 1 1;
+		border-bottom: 2px solid #efefef;
+		margin: auto;
+		margin-left: 0.5em;
+}
+
+.assigned-team-list{
+	.assigned-team-info{
+		float:left;
+	}
+	.search-user-close-icon{
+		float:right;
+		margin-top:0.7em;
+		cursor: pointer;
+	}
+}
+
+span.external-link{
+	margin-right:0.4em;
+}
+body .MuiPopover-root{
+	z-index: 99999999 !important;
+}
