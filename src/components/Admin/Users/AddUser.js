@@ -239,12 +239,12 @@ export const AddUser = (props) => {
 							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
 						</RadioGroup>
 
-						{/* {props.showBulkUpload && (
+						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />
 								{t('bulkUserUploadLabel')}
 							</Link>
-						)} */}
+						)}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
