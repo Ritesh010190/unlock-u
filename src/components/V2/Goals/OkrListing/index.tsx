@@ -889,7 +889,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					: okr;
 
 			let isContributor = false;
-			if (kr.contributors && kr.contributors.length > 0) {
+			if (kr && kr.contributors && kr.contributors.length > 0) {
 				kr.contributors.forEach((item: any) => {
 					if (item.employeeId === userDetail?.employeeId) {
 						isContributor = true;
