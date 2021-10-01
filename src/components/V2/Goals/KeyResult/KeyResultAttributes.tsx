@@ -477,8 +477,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
 					: false;
-			
-			if(goalDetail?.kr?.isContributorOnly === true) {
+
+			if (goalDetail?.kr?.isContributorOnly === true) {
 				selectedUser.assignmentTypeId = 2;
 				contributorObject.assignmentTypeId = 2;
 			}

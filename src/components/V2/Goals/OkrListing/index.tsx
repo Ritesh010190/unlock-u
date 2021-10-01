@@ -328,10 +328,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
-				TeamId:0,
-				IsSelf:true,
+				TeamId: 0,
+				IsSelf: true,
 				Contributors: [],
-				GoalTypeId: 2
+				GoalTypeId: 2,
 			};
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
