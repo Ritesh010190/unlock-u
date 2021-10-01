@@ -11,7 +11,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	// const [guidedTourMenu, setGuidedTourMenu] = useState(false);
 
 	useEffect(() => {
-		if(guidedTourVisible){
+		if (guidedTourVisible) {
 			props.getGuidedTourData();
 		}
 	}, [guidedTourVisible]);
