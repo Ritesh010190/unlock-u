@@ -35,9 +35,6 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	};
 	function NextArrow(props: any) {
 		const { className, onClick, currentSlide } = props;
-		if (currentSlide === 1) {
-			//setOkrSlide(1);
-		}
 		return (
 			<>
 				{currentSlide >= 1 ? (
@@ -263,12 +260,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											<Typography variant='h4'>
 												Here are <strong>some of the examples:</strong>
 											</Typography>
-											<Typography variant='body1'>
-												<strong>For Operations group:</strong>
-											</Typography>
+
 											<List component='ul' className='okr-list'>
 												{okrSlide === 1 && (
 													<ListItem className={okrSlide === 1 ? `slide1-active` : ''}>
+														<Typography className='subTitle fade' variant='body1' component='div'>
+															<strong>For Operations group:</strong>
+														</Typography>
 														<Box className='obj-title'>
 															<Box className='obj-title-wrap fade'>
 																<img src={OKRFlag} alt={'Okr flag'} />
@@ -320,11 +318,14 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												)}
 												{okrSlide === 2 && (
 													<ListItem className={okrSlide === 2 ? `slide2-active` : ''}>
+														<Typography className='subTitle fade' variant='body1' component='div'>
+															<strong>For Product Management group:</strong>
+														</Typography>
 														<Box className='obj-title '>
 															<Box className='obj-title-wrap fade'>
 																<img src={OKRFlag} alt={'Okr flag'} />
 																<Typography variant='body1' component='div'>
-																	Improve our IT and Infrastructure 2222
+																	Grow revenue per customer
 																</Typography>
 															</Box>
 															<Box className='objective-arrow fade'>
@@ -342,21 +343,21 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+																	<Typography>Improve LTV from $4,300 to $6,100</Typography>
 																</Box>
 															</ListItem>
 
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Lower cloud backup time by 6 hours</Typography>
+																	<Typography>Improve UpSell/CrossSelll revenue from 14% to 18%</Typography>
 																</Box>
 															</ListItem>
 
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+																	<Typography>Reduce churn to below 11%</Typography>
 																</Box>
 															</ListItem>
 														</List>
@@ -377,11 +378,14 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												)}
 												{okrSlide === 3 && (
 													<ListItem className={okrSlide === 3 ? `slide3-active` : ''}>
+														<Typography className='subTitle fade' variant='body1' component='div'>
+															<strong>For Operations group:</strong>
+														</Typography>
 														<Box className='obj-title '>
 															<Box className='obj-title-wrap fade'>
 																<img src={OKRFlag} alt={'Okr flag'} />
 																<Typography variant='body1' component='div'>
-																	Improve our IT and Infrastructure 333
+																	Improve our IT and Infrastructure
 																</Typography>
 															</Box>
 															<Box className='objective-arrow fade'>
