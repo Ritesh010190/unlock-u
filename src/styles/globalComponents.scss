@@ -1087,32 +1087,17 @@
 					z-index: 99;
 					.okr-list-slide {
 						.okr-list {
-							/*.slide1-active {
+							.slide1-active {
 								.obj-title-wrap {
-									-moz-transition-delay: 0.5s;
-									-o-transition-delay: 0.5s;
-									-webkit-transition-delay: 0.5s;
-									transition-delay: 0.5s;
-									animation-delay: 0.5s;
-									opacity: 1;
+									//	animation-delay: 0.5s;
 								}
 								.keyresult-list {
-									-moz-transition-delay: 1.5s;
-									-o-transition-delay: 1.5s;
-									-webkit-transition-delay: 1.5s;
-									transition-delay: 1.5s;
-									animation-delay: 1.5s;
-									opacity: 1;
+									//	animation-delay: 1.5s;
 								}
 								.kr-arrow {
-									-moz-transition-delay: 2.2s;
-									-o-transition-delay: 2.2s;
-									-webkit-transition-delay: 2.2s;
-									transition-delay: 2.2s;
-									animation-delay: 2.2s;
-									opacity: 1;
+									//animation-delay: 2.2s;
 								}
-							}*/
+							}
 						}
 					}
 				}
