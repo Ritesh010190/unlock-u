@@ -1,18 +1,7 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import ReactJoyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
-import {
-	Box,
-	Slide,
-	Dialog,
-	DialogContent,
-	DialogContentText,
-	Typography,
-	Select,
-	MenuItem,
-	FormControl,
-	InputLabel,
-	OutlinedInput,
-} from '@material-ui/core';
+import { Box, Typography, Select, MenuItem, OutlinedInput } from '@material-ui/core';
+import { SelectArrow } from '../../config/svg/ArrowSvg';
 
 export const GuidedTour: React.FC<any> = (props: any) => {
 	const [openTour, setOpenTour] = useState<boolean>(true);
@@ -59,9 +48,10 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				onChange={handleGuidedMenu}
 				input={<OutlinedInput />}
 				value={index}
-				className='guidedMenu'
+				className='guided-menu'
 				displayEmpty
 				style={{ width: 250 }}
+				//IconComponent={<SelectArrow />}
 				MenuProps={{
 					disableScrollLock: true,
 					anchorOrigin: {
@@ -72,6 +62,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 						vertical: 'top',
 						horizontal: 'left',
 					},
+					classes: { paper: 'guided-tour-popper' },
 				}}
 				inputProps={{ 'aria-label': 'Without label' }}
 			>
@@ -96,93 +87,97 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	const steps: Array<any> = [
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(0)}
-				</div>
+				</Box>
 			),
-			locale: { skip: <strong aria-label='skip'>SKIP</strong> },
+			locale: { skip: <Typography aria-label='skip'>SKIP</Typography> },
 
-			placement: 'center',
+			placement: 'bottom-start',
 			target: 'body',
 			disableScrolling: false,
 		},
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(1)}
-				</div>
+				</Box>
 			),
-			floaterProps: {
-				// disableAnimation: true,
-			},
-			spotlightPadding: 15,
-			target: '.tenure-stepper-text',
+			placement: 'bottom-start',
+			target: '.obj-title-wrap',
 		},
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(2)}
-				</div>
+				</Box>
 			),
-			placement: 'left',
-			styles: {
-				options: {
-					width: 300,
-				},
-			},
-			target: '.add-btn',
-			title: 'Our projects',
+			target: '.progress-cards',
+			placement: 'bottom-start',
 		},
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(3)}
-				</div>
+				</Box>
 			),
-			placement: 'top',
-			target: '.main-nav',
-			title: 'Our Mission',
+			target: '.my-obj-listing-content:first-child',
+			placement: 'top-start',
 		},
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(4)}
-				</div>
+				</Box>
 			),
-			placement: 'left',
-			target: '.primary-search-field',
+			target: '.drawer-open',
+			placement: 'bottom-start',
 		},
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(5)}
-				</div>
+				</Box>
 			),
-			placement: 'left',
-			target: '.progress-main-card',
+			target: '.tenure-navigation',
+			placement: 'bottom-end',
 		},
 		{
 			content: (
-				<div className='guidedTour'>
-					<h2>Welcome to Guided Tour</h2>
-					<Typography>This tour will help you to explore the features & navigation system.</Typography>
+				<Box className='guided-tour'>
+					<Box className='guided-step-text'>
+						<Typography variant='h4'>Welcome to Guided Tour</Typography>
+						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+					</Box>
 					{getDropDown(6)}
-				</div>
+				</Box>
 			),
-			placement: 'left',
-			target: '.notification-btn-alert',
+			target: '.add-btn',
+			placement: 'bottom-end',
 		},
 	];
 
@@ -206,6 +201,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	};
 
 	const getHelpers = (helpers: StoreHelpers) => {
+		// eslint-disable-next-line no-self-assign
 		helpers = helpers;
 	};
 
@@ -219,7 +215,6 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				hideBackButton={true}
 				callback={handleJoyrideCallback}
 				continuous={true}
-				debug={true}
 				disableScrolling={true}
 				getHelpers={getHelpers}
 				run={openTour}
@@ -228,10 +223,18 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				stepIndex={currentIndex}
 				showSkipButton={false}
 				steps={steps}
-				locale={{ last: 'Last' }}
+				locale={{ last: 'Got it!' }}
+				spotlightPadding={10}
 				styles={{
 					options: {
 						zIndex: 2000000,
+						backgroundColor: '#292929',
+						beaconSize: 30,
+						overlayColor: 'rgba(41, 41, 41, 0.5)',
+						primaryColor: '#39A3FA',
+						spotlightShadow: '0 0 15px rgba(0, 0, 0, 0.5)',
+						textColor: '#fff',
+						width: 338,
 					},
 				}}
 			/>
