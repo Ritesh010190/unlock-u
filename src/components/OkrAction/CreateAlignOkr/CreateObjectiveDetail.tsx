@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useRef } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
@@ -9,6 +9,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { CallOutTooltip } from '../CallOutTooltip';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -103,7 +104,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			clearTimeout(timeout);
 		};
 	}, [inputRef]);
+	//callout popup
+	const [open, setOpen] = useState(false);
+	const [anchorEl, setAnchorEl] = useState(null);
 
+	const handleClick = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -203,6 +211,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							) : (
 								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
+							<Typography onClick={handleClick}>test</Typography>
 						</Box>
 					) : (
 						<></>
@@ -287,6 +296,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				{/* ) : (
 					<></>
 				)} */}
+				<CallOutTooltip open={open} anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpen={setOpen} />
 			</Box>
 		</Collapse>
 	);
