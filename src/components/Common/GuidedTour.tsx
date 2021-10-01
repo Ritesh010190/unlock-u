@@ -11,7 +11,9 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	// const [guidedTourMenu, setGuidedTourMenu] = useState(false);
 
 	useEffect(() => {
-		props.getGuidedTourData();
+		if(guidedTourVisible){
+			props.getGuidedTourData();
+		}
 	}, [guidedTourVisible]);
 
 	// useEffect(() => {
@@ -220,11 +222,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		setNavChangeSelect(false);
 		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status) && openTour) {
 			// Need to set our running state to false, so we can restart if we click start again.
-			setOpenTour(false);
+			// setOpenTour(false);
 			props.showGuidedTour(false);
 		} else if (type === EVENTS.STEP_AFTER && currentItem === 0) {
-			setOpenTour(true);
-			props.showGuidedTour(true);
+			// setOpenTour(true);
+			props.showGuidedTour(false);
 			setCurrentIndex(currentItem + (action === ACTIONS.PREV ? -1 : 1));
 		} else if (type === EVENTS.STEP_AFTER || type === EVENTS.TARGET_NOT_FOUND) {
 			// Update state to advance the tour
