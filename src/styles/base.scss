@@ -2542,8 +2542,17 @@ body {
 }
 /*Guided Tour CSS*/
 body{
+	#react-joyride-step-0{
+		.__floater{
+			left: 50px!important;
+			top: auto!important;
+			bottom: 40px;
+			transform: none!important;
+		}
+	}
 	.__floater{
 		padding:0!important;
+		margin: 0 -10px;
 		.__floater__arrow{
 			display:none;
 		}
@@ -2559,8 +2568,11 @@ body{
 					max-width: calc(100% - 80px);
 					border-radius: unset;
 					padding: 0;
+					svg{
+						margin-right: 5px;
+					}
 					.MuiSelect-select{
-						padding: 0.5em 0;
+						padding: 0.5em 1em 0.5em 0;
 						color: $color10;
 					}
 					fieldset{
