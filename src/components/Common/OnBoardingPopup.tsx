@@ -36,7 +36,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	function NextArrow(props: any) {
 		const { className, onClick, currentSlide } = props;
 		if (currentSlide === 1) {
-			setOkrSlide(1);
+			//setOkrSlide(1);
 		}
 		return (
 			<>
@@ -70,6 +70,8 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		cssEase: 'linear',
 		nextArrow: <NextArrow />,
 		prevArrow: <PrevArrow />,
+		afterChange: () => setOkrSlide(1),
+		beforeChange: () => setOkrSlide(0),
 	};
 
 	return (
