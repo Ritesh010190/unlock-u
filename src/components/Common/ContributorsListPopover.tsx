@@ -20,7 +20,7 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { EditIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
+import { EditIcon, ExternalContributorIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
@@ -39,6 +39,10 @@ interface ContributorDetailsProps {
 	userType?: String;
 	scaleValue?: any;
 	alignmentMapPopover?: any;
+	isExternal?: boolean;
+	teamName?: string;
+	backGroundColorCode?: string;
+	colorCode?: string;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -63,7 +67,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		hideLinks,
 		hideScore,
 		doNotAllowUserSelection,
-		teamDetails,
 		showTeamDetails,
 	} = props;
 	const handleClose = () => {
@@ -328,16 +331,22 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='body2'>{item?.designation}</Typography>
 														)}
-														{showTeamDetails && (
+														{showTeamDetails && item.teamName && (
 															<Box className='teams-chips'>
-																<Tooltip title={teamDetails.teamName} arrow>
+																{item?.isExternal && (
+																	<span className='external-link'>
+																		{' '}
+																		<ExternalContributorIcon />{' '}
+																	</span>
+																)}
+																<Tooltip title={item.teamName} arrow>
 																	<Chip
 																		className='chip'
 																		style={{
-																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
-																			color: getRandomColor(teamDetails?.colorCode),
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
 																		}}
-																		label={teamDetails.teamName}
+																		label={item.teamName}
 																	/>
 																</Tooltip>
 															</Box>
