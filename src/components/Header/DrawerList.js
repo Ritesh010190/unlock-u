@@ -1,8 +1,8 @@
 import React, { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import { UnlockOkrIcon, OpinionIcon } from '../../config/svg/DrawerSvg';
+import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
+import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -148,6 +148,18 @@ export default function DrawerList(props) {
 				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
+				<MenuItem>
+					<Tooltip title={t('guidedTourTooltip')} arrow>
+						<Link
+							onClick={(e) => {
+								props.openGuidedMenu(e);
+							}}
+						>
+							<JourneyIcon />
+							<Typography>{t('guidedTour')}</Typography>
+						</Link>
+					</Tooltip>
+				</MenuItem>
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />

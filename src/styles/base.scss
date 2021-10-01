@@ -2544,3 +2544,95 @@ body {
 		margin-top: 2em;
 	}
 }
+/*Guided Tour CSS*/
+body{
+	#react-joyride-step-0{
+		.__floater{
+			left: 50px!important;
+			top: auto!important;
+			bottom: 40px;
+			transform: none!important;
+		}
+	}
+	.__floater{
+		padding:0!important;
+		margin: 0 -10px;
+		.__floater__arrow{
+			display:none;
+		}
+		.react-joyride__tooltip{
+			padding: 0 10px!important;
+			@include flex; 
+			.guided-tour{
+				text-align: left;
+				.guided-step-text{
+					padding-bottom: 1.25em;
+				}
+				.guided-menu{
+					max-width: calc(100% - 80px);
+					border-radius: unset;
+					padding: 0;
+					svg{
+						margin-right: 5px;
+					}
+					.MuiSelect-select{
+						padding: 0.5em 1em 0.5em 0;
+						color: $color10;
+					}
+					fieldset{
+						border:none;
+						&:hover{
+							border:none;
+						}
+						&:focus{
+							outline:none;
+						}
+					}
+				}
+			}
+		}
+		.MuiTypography-body1{
+			color: $backgroundColor1;
+		}
+		.MuiTypography-h4{
+			color: $backgroundColor1;
+			padding-bottom: 0.625em;
+		}
+		button[aria-label='Next'],
+		button[aria-label='Got it!']{
+			position: absolute;
+			right: 10px;
+			bottom: 20px;
+			min-width: 5em;
+			text-align: center;
+			padding: 0.625em!important;
+			@include border-radius(20px!important);
+		}
+		button[aria-label='Close']{
+			svg{
+				path{
+					fill: $backgroundColor1;
+					stroke: $backgroundColor1;
+				}
+			}
+		}
+	}
+	.guided-tour-popper{
+		background-color: $color9;
+		box-shadow: 0px 30px 30px $color3Light5;
+		.MuiList-root{
+			padding: 0;
+			.MuiMenuItem-root{
+				color: $color10;
+				padding-top: 0.75em;
+				padding-bottom: 0.75em;
+				border-bottom: 1.4px solid $color10Light1;
+				&:last-child{
+					border-bottom: none;
+				}
+			}
+		}
+	}
+}
+
+
