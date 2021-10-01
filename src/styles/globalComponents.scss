@@ -1056,6 +1056,12 @@
 	div[aria-hidden='true'] {
 		background: $color3Light5 !important;
 	}
+	.fade {
+		opacity: 0;
+		@include animation(fade-in-row ease-in-out 5s);
+		animation-fill-mode: forwards;
+		transition: 1s;
+	}
 	.onboarding-popup-inner {
 		position: absolute;
 		width: 50em;
@@ -1080,26 +1086,18 @@
 				&.slick-current {
 					z-index: 99;
 					.okr-list-slide {
-						.okr-list .obj-title {
-							-moz-transition-delay: 1s;
-							-o-transition-delay: 1s;
-							-webkit-transition-delay: 1s;
-							transition-delay: 1s;
-							opacity: 1;
-						}
-						.keyresult-list {
-							-moz-transition-delay: 1.5s;
-							-o-transition-delay: 1.5s;
-							-webkit-transition-delay: 1.5s;
-							transition-delay: 1.5s;
-							opacity: 1;
-						}
-						.kr-arrow {
-							-moz-transition-delay: 2s;
-							-o-transition-delay: 2s;
-							-webkit-transition-delay: 2s;
-							transition-delay: 2s;
-							opacity: 1;
+						.okr-list {
+							.slide1-active {
+								.obj-title-wrap {
+									//	animation-delay: 0.5s;
+								}
+								.keyresult-list {
+									//	animation-delay: 1.5s;
+								}
+								.kr-arrow {
+									//animation-delay: 2.2s;
+								}
+							}
 						}
 					}
 				}
@@ -1154,10 +1152,11 @@
 			&:after {
 				content: '';
 				font-family: $fontFamily;
-				background: url(../images/slick-arrow.svg) no-repeat 0 0;
+				background: url(../images/slick-arrow.svg) no-repeat 0 center;
 				width: 0.5em;
-				height: 0.5em;
+				height: 20px;
 				display: inline-block;
+				vertical-align: middle;
 			}
 			&.slick-next {
 				right: 1.125em;
@@ -1176,6 +1175,7 @@
 				&::before {
 					transform: rotate(180deg);
 					margin-right: 0.5em;
+					margin-top: -1px;
 				}
 				&::after {
 					display: none;
@@ -1296,6 +1296,13 @@
 					.MuiListItem-gutters {
 						padding: 0;
 						display: block;
+						.keyresult-list {
+							padding: 1.0625em 0 0 1.875em;
+
+							li {
+								margin-bottom: 0.875em;
+							}
+						}
 					}
 					.MuiBox-root {
 						@include flex;
@@ -1304,18 +1311,9 @@
 							margin-right: 0.625em;
 						}
 					}
-					.keyresult-list {
-						padding: 1.0625em 0 0 1.875em;
-						//opacity: 0;
-						transition: 1s;
-						li {
-							margin-bottom: 0.875em;
-						}
-					}
+
 					.obj-title {
 						position: relative;
-						opacity: 0;
-						transition: 1s;
 					}
 					.objective-arrow {
 						padding-top: 0;
@@ -1345,7 +1343,7 @@
 						left: -4.625em;
 						display: block;
 						padding-top: 2.625em;
-						opacity: 0;
+						//opacity: 0;
 						svg {
 							position: absolute;
 							top: -0.125em;
@@ -1360,11 +1358,46 @@
 							line-height: 0.9375em;
 						}
 					}
+					.slide1-active {
+						.obj-title-wrap {
+							animation-delay: 0.5s;
+						}
+						.keyresult-list {
+							animation-delay: 2.2s;
+						}
+						.kr-arrow,
+						.button-wrap {
+							animation-delay: 3s;
+						}
+						.objective-arrow {
+							animation-delay: 1.5s;
+						}
+					}
+					.slide2-active,
+					.slide3-active {
+						.obj-title-wrap {
+							animation-delay: 0.5s;
+						}
+						.objective-arrow {
+							animation-delay: 1.5s;
+						}
+						.keyresult-list {
+							animation-delay: 2.2s;
+						}
+						.kr-arrow,
+						.button-wrap {
+							animation-delay: 3s;
+						}
+					}
 				}
 				.slide-content {
 					.button-wrap {
 						padding-left: 0.9375em;
 						margin-top: 0px;
+						opacity: 0;
+						transition: opacity 1s;
+						@include flex;
+						align-items: center;
 					}
 				}
 
@@ -1397,6 +1430,7 @@
 				.back-btn {
 					text-decoration: none !important;
 					line-height: normal;
+					height: auto;
 					.icon {
 						margin-right: 0.1875em;
 					}
