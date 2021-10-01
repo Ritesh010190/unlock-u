@@ -190,6 +190,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else if (response && response.data && response.data.status === 400) {
+							setKrLoader(false);
 							const responseAPI = response.data.messageList;
 							const keys = Object.keys(responseAPI);
 							const messages = keys.map((item) => responseAPI[item]);
