@@ -91,23 +91,25 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			okrs.myGoalOkrResponses &&
 			okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 
-		let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
-		let obj = {
-			kr: getKR[0],
-			okr: currentORK[0],
-			actionType: 'editKR',
-			goalDetail: {},
-			showAttributeDrawer: true,
-		};
-		getKR[0] = {
-			...getKR[0],
-			contributors: getKR[0].contributors.filter(
-				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-			),
-		};
-		setKeyRes(true);
-		setKeyAttribute(getKR[0]);
-		setdataUpdated(obj);
+		if (currentORK) {
+			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
+			let obj = {
+				kr: getKR[0],
+				okr: currentORK[0],
+				actionType: 'editKR',
+				goalDetail: {},
+				showAttributeDrawer: true,
+			};
+			getKR[0] = {
+				...getKR[0],
+				contributors: getKR[0].contributors.filter(
+					(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+				),
+			};
+			setKeyRes(true);
+			setKeyAttribute(getKR[0]);
+			setdataUpdated(obj);
+		}
 	};
 
 	const validateAddKRForm = (formData: any) => {

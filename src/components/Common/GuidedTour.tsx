@@ -64,7 +64,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				className='guided-menu'
 				displayEmpty
 				style={{ width: 250 }}
-				//IconComponent={<SelectArrow />}
+				IconComponent={() => <SelectArrow />}
 				MenuProps={{
 					disableScrollLock: true,
 					anchorOrigin: {
@@ -78,8 +78,9 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					classes: { paper: 'guided-tour-popper' },
 				}}
 				inputProps={{ 'aria-label': 'Without label' }}
+				label={'Tell me about...'}
 			>
-				<MenuItem disabled value=''>
+				<MenuItem disabled value='0'>
 					<em>Tell me about...</em>
 				</MenuItem>
 				{guidedTourMenu.entity.map((item: any, index: number) => (
@@ -108,8 +109,8 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					{getDropDown(0)}
 				</Box>
 			),
-			locale: { skip: <Typography aria-label='skip'>SKIP</Typography> },
-			isFixed: true,
+			//locale: { skip: <Typography aria-label='skip'>SKIP</Typography> },
+
 			placement: 'center',
 			target: 'body',
 			disableScrolling: false,
@@ -118,8 +119,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			content: (
 				<Box className='guided-tour'>
 					<Box className='guided-step-text'>
-						<Typography variant='h4'>Welcome to Guided Tour</Typography>
-						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+						<Typography variant='h4'>All and Team OKRs</Typography>
+						<Typography>
+							All OKRs are OKRs you have in hand for this cycle and required to make progress on. Team OKRs are your
+							team's initiatives.
+						</Typography>
 					</Box>
 					{getDropDown(1)}
 				</Box>
@@ -131,21 +135,26 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			content: (
 				<Box className='guided-tour'>
 					<Box className='guided-step-text'>
-						<Typography variant='h4'>Welcome to Guided Tour</Typography>
-						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+						<Typography variant='h4'>My Progress</Typography>
+						<Typography>
+							This is your overall progress. The RAGS suggests areas you are doing well in and areas to focus on.
+						</Typography>
 					</Box>
 					{getDropDown(2)}
 				</Box>
 			),
-			target: '.progress-cards',
+			target: '.progress-cards-dashboard',
 			placement: 'bottom-start',
 		},
 		{
 			content: (
 				<Box className='guided-tour'>
 					<Box className='guided-step-text'>
-						<Typography variant='h4'>Welcome to Guided Tour</Typography>
-						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+						<Typography variant='h4'>Objective(s) and Key Result(s)</Typography>
+						<Typography>
+							These are OKRs created by you, or OKRs (Team, Individual) you are contributong to and required to make
+							progress on.
+						</Typography>
 					</Box>
 					{getDropDown(3)}
 				</Box>
@@ -157,34 +166,42 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			content: (
 				<Box className='guided-tour'>
 					<Box className='guided-step-text'>
-						<Typography variant='h4'>Welcome to Guided Tour</Typography>
-						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+						<Typography variant='h4'>Explore Navigation</Typography>
+						<Typography>Here you can explore, About us, Tour & many more..</Typography>
 					</Box>
 					{getDropDown(4)}
 				</Box>
 			),
 			target: '.drawer-open',
 			placement: 'bottom-start',
+			styles: {
+				options: {
+					borderRadius: '50px',
+				},
+			},
 		},
 		{
 			content: (
 				<Box className='guided-tour'>
 					<Box className='guided-step-text'>
-						<Typography variant='h4'>Welcome to Guided Tour</Typography>
-						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+						<Typography variant='h4'>OKRs Cycle</Typography>
+						<Typography>Change date from here to view previous, current cycles.</Typography>
 					</Box>
 					{getDropDown(5)}
 				</Box>
 			),
-			target: '.tenure-navigation',
+			target: '.tenure-stepper .MuiMobileStepper-root',
 			placement: 'bottom-end',
 		},
 		{
 			content: (
 				<Box className='guided-tour'>
 					<Box className='guided-step-text'>
-						<Typography variant='h4'>Welcome to Guided Tour</Typography>
-						<Typography>This tour will help you to explore the features & navigation system.</Typography>
+						<Typography variant='h4'>Create New or Contribute</Typography>
+						<Typography>
+							Create new OKRs for yourself and teams or start with contributing to your colleagues and team's existing
+							OKRs.
+						</Typography>
 					</Box>
 					{getDropDown(6)}
 				</Box>

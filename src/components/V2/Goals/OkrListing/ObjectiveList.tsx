@@ -108,11 +108,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		if (newKeyList.length > 0 && newKeyList.find((item: any) => item.keyDescription && item.keyDescription !== '')) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
-		} else if (newKeyList.length === 0) {
-			setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
-		}
+		setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
 	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
@@ -837,18 +833,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{item.keyDescription && item.keyDescription.trim() !== '' && (
 															<Box className='okr-field-actions'>
 																<OKRButton
-																	// title={t('KrAttributeText')}
+																	title={t('KrAttributeText')}
 																	className='settings-btn'
 																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
 																	icon={<SettingsIcon />}
-																	text={t('attributesLabel')}
+																	//text={t('attributesLabel')}
 																/>
 
 																<OKRButton
+																	title={t('delete')}
 																	handleClick={() => deleteNewKeyResult(okr, item)}
 																	className='delete-btn'
 																	icon={<DeleteIcon />}
-																	text={t('delete')}
+																	//text={t('delete')}
 																/>
 															</Box>
 														)}

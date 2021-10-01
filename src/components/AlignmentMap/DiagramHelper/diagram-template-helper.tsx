@@ -442,6 +442,7 @@ export class DiagramTemplateHelper {
 							this.props.fetchOkr();
 							this.props.getAlignmentData();
 						} else if (response && response.data && response.data.status === 400) {
+							this.setKrLoader(false);
 							const { enqueueSnackbar } = useSnackbar();
 							const responseAPI = response.data.messageList;
 							const keys = Object.keys(responseAPI);

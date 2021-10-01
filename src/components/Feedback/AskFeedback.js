@@ -326,7 +326,8 @@ export default function AskFeedback(props) {
 						status: 3,
 					};
 				}
-				props.giveFeedback(giveFeedback);
+				await props.giveFeedback(giveFeedback);
+				props.setOpenGiveFeedback(false);
 			} else if (props.alignmentMap) {
 				let feedTypeId = feedbackOnTypeId;
 				if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
