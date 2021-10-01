@@ -65,8 +65,9 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					classes: { paper: 'guided-tour-popper' },
 				}}
 				inputProps={{ 'aria-label': 'Without label' }}
+				label={'Tell me about...'}
 			>
-				<MenuItem disabled value=''>
+				<MenuItem disabled value='0'>
 					<em>Tell me about...</em>
 				</MenuItem>
 				{guidedTourMenu.entity.map((item: any, index: number) => (
