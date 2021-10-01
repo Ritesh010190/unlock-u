@@ -5,6 +5,7 @@ import {
 	getMasterDataApi,
 	getUsersByIdAPI,
 	getOrganizationObjectiveApi,
+	getGuidedTourDataApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -117,9 +118,41 @@ export const updateGoalType = (data) => {
 	};
 };
 
-export const showGuidedTour = (data) => {
+/**Guided Tour Data */
+
+export const showGuidedTour = (guideTourVisible) => {
 	return {
 		type: actionTypes.SHOW_GUIDED_TOUR,
-		payload: data,
+		guideTourVisible,
 	};
 };
+
+const fetchGuidedTourDataPending = () => ({
+	type: actionTypes.FETCH_GUIDED_DATA_PENDING,
+});
+const fetchGuidedTourDataCompleted = (payload) => ({
+	type: actionTypes.FETCH_GUIDED_DATA_SUCCESS,
+	payload,
+});
+const fetchGuidedTourDataFailed = (error) => ({
+	type: actionTypes.FETCH_GUIDED_DATA_FAILED,
+	error,
+});
+
+export const getGuidedTourData = () => {
+	return (dispatch) => {
+		dispatch(fetchGuidedTourDataPending());
+		return getGuidedTourDataApi()
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchGuidedTourDataCompleted(response.data));
+				} else {
+					dispatch(fetchGuidedTourDataFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchGuidedTourDataFailed(error));
+			});
+	};
+};
+

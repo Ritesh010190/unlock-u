@@ -6,6 +6,7 @@ import {
 	FEEDBACK_BASE_URL,
 	AlignmentMap,
 	Tenant,
+	GuideTour,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -156,3 +157,6 @@ export const VIRTUAL_ALIGNMENT = `${OkrManagement}/Dashboard/VirtualAlignment`;
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+
+/**Guided Tour */
+export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;

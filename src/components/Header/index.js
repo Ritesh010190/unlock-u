@@ -39,7 +39,7 @@ export default function Header(props) {
 		askFeedbackStatus,
 		resetFeedback,
 		showGuidedTour,
-		guidedTour,
+		guideTourVisible,
 	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
@@ -63,17 +63,29 @@ export default function Header(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 
+	useEffect(() => {
+        if (guideTourVisible) {
+            setOpen(false);
+        }else if(guideTourVisible !== null){
+			setOpen(true);
+		}
+    }, [guideTourVisible]);
+
 	const handleToggle = (flag) => {
 		if (flag === 1) {
 			setOpen((prevOpen) => !prevOpen);
-			showGuidedTour(false);
 		} else {
 			setOpen(false);
-			showGuidedTour(false);
 		}
 	};
+
+	const openGuidedMenu = (e) => {
+		e.preventDefault();
+		setOpen(false);
+		showGuidedTour(true);
+	};
+
 	const handleDrawerClose = () => {
-		showGuidedTour(false);
 		setOpen(false);
 	};
 
@@ -92,7 +104,6 @@ export default function Header(props) {
 	const checkDrawer = () => {
 		if (open) {
 			setOpen(false);
-			showGuidedTour(false);
 		}
 	};
 
@@ -149,12 +160,6 @@ export default function Header(props) {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		if (guidedTour) {
-			setOpen(true);
-		}
-	}, [guidedTour]);
 
 	return (
 		<Fragment>
@@ -213,7 +218,7 @@ export default function Header(props) {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle} />
+						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu}/>
 					</Drawer>
 				</Fragment>
 			)}

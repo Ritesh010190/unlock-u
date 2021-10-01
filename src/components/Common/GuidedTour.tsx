@@ -1,12 +1,25 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import ReactJoyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
 import { Box, Typography, Select, MenuItem, OutlinedInput } from '@material-ui/core';
 import { SelectArrow } from '../../config/svg/ArrowSvg';
 
 export const GuidedTour: React.FC<any> = (props: any) => {
+	const { guidedTourData, guidedTourVisible } = props;
 	const [openTour, setOpenTour] = useState<boolean>(true);
-	const [currentIndex, setCurrentIndex] = useState<number>(1);
+	const [currentIndex, setCurrentIndex] = useState<number>(0);
 	const [navChangeSelect, setNavChangeSelect] = useState(false);
+	// const [guidedTourMenu, setGuidedTourMenu] = useState(false);
+
+	useEffect(() => {
+		props.getGuidedTourData();
+	}, [guidedTourVisible]);
+
+	// useEffect(() => {
+	// 	if(guidedTourData && guidedTourData?.entity && guidedTourData?.entity?.length){
+	// 		setGuidedTourMenu(guidedTourData.entity);
+	// 	}
+	// 	setGuidedTourMenu
+	// }, [guidedTourData])
 
 	const guidedTourMenu = {
 		entity: [
@@ -96,8 +109,8 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				</Box>
 			),
 			locale: { skip: <Typography aria-label='skip'>SKIP</Typography> },
-
-			placement: 'bottom-start',
+			isFixed: true,
+			placement: 'center',
 			target: 'body',
 			disableScrolling: false,
 		},
@@ -184,13 +197,17 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	const handleJoyrideCallback = (data: any) => {
 		const { status, type, index, action, currentIndex } = data;
 		let currentItem = navChangeSelect ? currentIndex : index;
+		if (action ===  'close') {
+			props.showGuidedTour(false);
+		}
 		setNavChangeSelect(false);
 		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status) && openTour) {
 			// Need to set our running state to false, so we can restart if we click start again.
 			setOpenTour(false);
-			props.showGuidedTour(true);
+			props.showGuidedTour(false);
 		} else if (type === EVENTS.STEP_AFTER && currentItem === 0) {
 			setOpenTour(true);
+			props.showGuidedTour(true);
 			setCurrentIndex(currentItem + (action === ACTIONS.PREV ? -1 : 1));
 		} else if (type === EVENTS.STEP_AFTER || type === EVENTS.TARGET_NOT_FOUND) {
 			// Update state to advance the tour
@@ -217,7 +234,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				continuous={true}
 				disableScrolling={true}
 				getHelpers={getHelpers}
-				run={openTour}
+				run={guidedTourVisible}
 				disableOverlayClose={true}
 				beaconComponent={HiddenBeacon}
 				stepIndex={currentIndex}

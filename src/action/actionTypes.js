@@ -217,3 +217,7 @@ export const FETCH_RECENT_CONTRIBUTION__FAILED = 'FETCH_RECENT_CONTRIBUTION__FAI
 
 /** ========================= Show Guided tour =============================== */
 export const SHOW_GUIDED_TOUR = 'SHOW_GUIDED_TOUR';
+export const FETCH_GUIDED_DATA_PENDING = 'FETCH_GUIDED_DATA_PENDING';
+export const FETCH_GUIDED_DATA_SUCCESS = 'FETCH_GUIDED_DATA_SUCCESS';
+export const FETCH_GUIDED_DATA_FAILED = 'FETCH_GUIDED_DATA_FAILED';
+

@@ -847,7 +847,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{props.listOkrSuccess === 'success' && <GuidedTour {...props} />}
+			{props.guideTourVisible && <GuidedTour {...props} />}
 		</Fragment>
 	);
 };
