@@ -21,11 +21,13 @@ import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
 import { DirectionArrowKr, DirectionArrowObj, MoreArrowLeftIcon } from '../../config/svg/CommonSvg';
 import { getUserDetails } from '../../config/utils';
+import { VideoViewer } from './VideoViwer';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
 	const [selectedSlider, setSelectedSlider] = useState<string>('iKnow');
 	const [okrSlide, setOkrSlide] = useState<number>(0);
+	const [openVideo, setOpenVideo] = useState(false);
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
@@ -73,6 +75,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
+			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} />}
 			<Modal
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
@@ -151,7 +154,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner'>
+											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar1} alt='author' />
 											</Box>
