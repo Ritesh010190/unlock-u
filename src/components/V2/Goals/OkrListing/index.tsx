@@ -328,6 +328,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
+				TeamId: 0,
+				IsSelf: true,
+				Contributors: [],
+				GoalTypeId: 2,
 			};
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
@@ -827,8 +831,17 @@ export const OkrListing: React.FC<any> = (props) => {
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
 									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
+											}
 											return {
 												...item,
+												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -849,8 +862,17 @@ export const OkrListing: React.FC<any> = (props) => {
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
 									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
+											}
 											return {
 												...item,
+												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -859,10 +881,20 @@ export const OkrListing: React.FC<any> = (props) => {
 									: [],
 					  }
 					: okr;
+
+			let isContributor = false;
+			if (kr && kr.contributors && kr.contributors.length > 0) {
+				kr.contributors.forEach((item: any) => {
+					if (item.employeeId === userDetail?.employeeId) {
+						isContributor = true;
+					}
+				});
+			}
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
+							isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),

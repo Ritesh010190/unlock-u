@@ -12,7 +12,7 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, SortIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -249,16 +249,22 @@ export const KrContributorList: React.FC<any> = (props) => {
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
 														<Typography variant='body2'>{item.designation}</Typography>
-														{teamDetails && teamDetails.teamName && (
+														{item && item.teamName && (
 															<Box className='teams-chips'>
-																<Tooltip title={teamDetails.teamName} arrow>
+																{item?.isExternal && (
+																	<span className='external-link'>
+																		{' '}
+																		<ExternalContributorIcon />{' '}
+																	</span>
+																)}
+																<Tooltip title={item.teamName} arrow>
 																	<Chip
 																		className='chip'
 																		style={{
-																			backgroundColor: getRandomBackgroundColor(teamDetails?.backGroundColorCode),
-																			color: getRandomColor(teamDetails?.colorCode),
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
 																		}}
-																		label={teamDetails.teamName}
+																		label={item.teamName}
 																	/>
 																</Tooltip>
 															</Box>
