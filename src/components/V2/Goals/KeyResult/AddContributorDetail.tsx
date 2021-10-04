@@ -43,8 +43,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		krContributorDetailDashboard,
 		defaultKRDashboardDateError,
 		setAssignmentTypeId,
+		goalTypeId,
 	} = props;
-
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
@@ -88,7 +88,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		const { startDate, dueDate, metricId, keyDescription } = keyAttribute;
 		const contributorDefaultData = selectedContributorDetails ? selectedContributorDetails : krContributorDetail;
 
-		let myObj = {
+		let myObj: any = {
 			keyResult: selectedContributorDetails?.keyResult || keyData?.keyDescription,
 			objectiveName: selectedContributorDetails?.objectiveName || objectiveDetail?.objectiveName || '',
 			startDate: getDateDifference(keyData?.startDate || selectedContributorDetails?.startDate, 'startDate'),
@@ -136,6 +136,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
+		}
+		if (goalTypeId) {
+			myObj.goalTypeId = goalTypeId;
+			contributorDefaultData.goalTypeId = goalTypeId;
 		}
 		if (type === 3) {
 			setKRContributorDetail({

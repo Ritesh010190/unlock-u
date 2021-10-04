@@ -319,11 +319,30 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
+	const isKrContributor = (objective: any, kr: any) => {
+		let isContributor = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
+					objectiveKr.contributors.forEach((contributor: any) => {
+						if (
+							contributor.employeeId === userDetail.employeeId &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
+						) {
+							isContributor = true;
+						}
+					});
+				}
+			});
+		}
+		return isContributor;
+	};
 	const checkCanAddKr = (objective: any, kr: any) => {
 		if (objective.teamId > 0) {
 			if (
-				objective.importedId === 0 &&
-				(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId ||
+				isKrContributor(objective, kr)
 			) {
 				return hasPendingKr(objective, kr);
 			}
@@ -476,6 +495,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
 										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
 											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
 											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 												okr.teamId !== Enums.ZERO &&
 												okr?.createdBy === userDetail?.employeeId)) && (
@@ -656,7 +676,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) && (
+															checkCanAddKr(okr, kr)) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
