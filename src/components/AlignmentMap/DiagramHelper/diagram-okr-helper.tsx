@@ -14,7 +14,9 @@ export class DiagramOkrHelper {
 	distInfoLineDefaultStyle = DiagramHelperUtil.distInfoLineDefaultStyle;
 	distInfoNodeDefaultStyle = DiagramHelperUtil.distInfoNodeDefaultStyle;
 	ref_overview: any = null;
-	constructor() {
+	userDetail: any = null;
+	constructor(userDetail: any = null) {
+		this.userDetail = userDetail;
 		this.firstRowHeight = 178;
 		let marginIn: number = 10;
 		let iconMarginLeftIn: number = 6;
@@ -295,7 +297,10 @@ export class DiagramOkrHelper {
 	}
 	CreateVirtuaSourceIcon(node: any, diagramIns: any) {
 		let data = node.data;
-		if (data.isParentVirtualIcon && data.isMyOkr) {
+		const isOwnerLoggedIn =
+			(data.teamId && data.owner === this.userDetail.employeeId && data.owner === data.employeeId) ||
+			(!data.teamId && this.userDetail.employeeId === data.employeeId);
+		if (data.isParentVirtualIcon && data.isMyOkr && isOwnerLoggedIn) {
 			let vSourceIcon = {
 				id: node.id + '_sourceIcon_virtual',
 				height: this.iconInfo.width,
