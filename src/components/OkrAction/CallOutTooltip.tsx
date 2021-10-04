@@ -19,7 +19,12 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [open, timer]);
 	return (
-		<Popper className='callout-tooltip' open={open} anchorEl={props.anchorEl} placement='bottom-start'>
+		<Popper
+			className={`callout-tooltip  ${props.classname ? props.classname : ''}`}
+			open={open}
+			anchorEl={props.anchorEl}
+			placement={props.placement ? props.placement : 'bottom-start'}
+		>
 			{({ TransitionProps }) => (
 				<Grow {...TransitionProps}>
 					<ClickAwayListener onClickAway={handleClose}>

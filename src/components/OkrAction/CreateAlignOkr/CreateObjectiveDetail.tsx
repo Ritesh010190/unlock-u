@@ -108,7 +108,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrTitle.current);
 			setCallOut({
 				open: true,
-				timer: 10000,
+				timer: 7000,
 				text: 'Your objectives are short, clear, aspirational goals, that you, your team aim to achieve.',
 			});
 		}, 500);

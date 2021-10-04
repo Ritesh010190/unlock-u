@@ -1,5 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
+import {
+	Box,
+	Slide,
+	Dialog,
+	DialogContent,
+	DialogContentText,
+	Typography,
+	Select,
+	MenuItem,
+	FormControl,
+	InputLabel,
+	OutlinedInput,
+} from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +31,9 @@ import { Enums } from '../../../config/enums';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
+import Joyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
+import ReactJoyride from 'react-joyride';
+import GuidedTour from '../../Common/GuidedTour';
 
 export const Goals: React.FC<any> = (props) => {
 	const {
@@ -831,6 +846,8 @@ export const Goals: React.FC<any> = (props) => {
 					/>
 				</Box>
 			</Box>
+
+			{props.guideTourVisible && <GuidedTour {...props} />}
 		</Fragment>
 	);
 };

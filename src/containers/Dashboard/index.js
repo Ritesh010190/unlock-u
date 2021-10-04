@@ -62,6 +62,9 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
+	showGuidedTour,
+	getGuidedTourData,
+	currentDashboardTab,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -130,6 +133,8 @@ const mapStateToProps = (state) => {
 		deltaScoreData: state.okrReducer.deltaScoreResult,
 		recentContributorData: state.okrReducer.recentContributorResult,
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
+		guidedTourData: state.commonReducer.guidedTour,
+		guideTourVisible: state.commonReducer.guideTourVisible,
 	};
 };
 
@@ -210,6 +215,9 @@ const mapDispatchToProps = (dispatch) =>
 			getRecentContributordDetail,
 			fetchNotification,
 			virtualAlignment,
+			showGuidedTour,
+			getGuidedTourData,
+			currentDashboardTab,
 		},
 		dispatch
 	);

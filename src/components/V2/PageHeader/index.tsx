@@ -112,54 +112,55 @@ export const PageHeader: React.FC<any> = (props) => {
 				alignItems='center'
 				justifyContent='space-between'
 				id='goal-header'
+				style={{ visibility: listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
 			>
-				{listOkrSuccess === 'success' && (
-					<Box className='content-header-wrap'>
-						<Box className='content-header-left'>
-							{!currentUser && (
-								<Fragment>
-									<Box className='header-title'>
-										<Typography variant='h2' className='my-name'>
-											Hi, {userDetail.firstName}
-										</Typography>
-										<Typography>
-											{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
-										</Typography>
-									</Box>
-								</Fragment>
-							)}
-							{listOkrResult && currentUser && (
-								<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-							)}
-						</Box>
-						<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
-							{listOkrResult && listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
-							{listOkrResult && !currentUser ? (
-								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							) : (
-								<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							)}
-							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} />
-
-							{modalProps.open && (
-								<AlertDialog
-									module='myGoal'
-									message={modalProps.message}
-									handleCloseModal={handleCloseModal}
-									modalOpen={modalProps.open}
-								/>
-							)}
-						</Box>
+				{/* {listOkrSuccess === 'success' && ( */}
+				<Box className='content-header-wrap'>
+					<Box className='content-header-left'>
+						{!currentUser && (
+							<Fragment>
+								<Box className='header-title'>
+									<Typography variant='h2' className='my-name'>
+										Hi, {userDetail.firstName}
+									</Typography>
+									<Typography>
+										{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+									</Typography>
+								</Box>
+							</Fragment>
+						)}
+						{listOkrResult && currentUser && (
+							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+						)}
 					</Box>
-				)}
+					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+						{listOkrResult && listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
+						{listOkrResult && !currentUser ? (
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						) : (
+							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						)}
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} />
+
+						{modalProps.open && (
+							<AlertDialog
+								module='myGoal'
+								message={modalProps.message}
+								handleCloseModal={handleCloseModal}
+								modalOpen={modalProps.open}
+							/>
+						)}
+					</Box>
+				</Box>
+				{/* )} */}
 			</Box>
 			{/* )} */}
 			<OnBoardingPopup />

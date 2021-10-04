@@ -266,7 +266,8 @@
 	"marketplace": "Marketplace",
 	"settings": "Settings",
 	"shareOpinion": "Suggest improvements",
-	"productTour": "Product Tour",
+	"guidedTour": "Guided Tour",
+	"guidedTourTooltip" : "Wonderful! I am right here to help you out. You can start the tour again here.",
 	"helpCenter": "Help Center",
 
 	"givenFeedback": "Feedback has been given successfully",
@@ -655,7 +656,7 @@
 	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
 	"SearchTeamColleague": "Search Team or Colleague",
-	"SearchTeamMembers": "Search Team Members",
+	"SearchTeamMembers": "Search Team Members or Other Collegue",
 	"becomeAContributor": "Become a Contributor",
 	"more": "More",
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
@@ -752,5 +753,10 @@
 	"alignmentMaps": "Alignment Maps",
 	"parentsLabel": "PARENTS",
 	"sentOn": "Sent On",
-	"receivedOn": "Received On"
+	"receivedOn": "Received On",
+	"externalContributor": "External Contributor(s)",
+	"okrTitleGuidedText":"Here is the objective you added. You can edit it here.",
+	"desGuidedText":"Write something about purpose of this objective. This will be seen by everyone viewing this objective.",
+	"teamAlignGuidedText":"Now, align a team that will work toward achieving this objective. Select individual, if you want to keep it to yourself.",
+	"ownerGuidedText":"By default it will always be a Team leader for Team Obj and logged in user for Individual Obj. "
 }

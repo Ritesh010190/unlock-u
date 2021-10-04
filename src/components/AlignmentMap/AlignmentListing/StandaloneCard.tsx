@@ -11,6 +11,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserDetails,
+	getTeamFilterQueryString,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -45,8 +46,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		goalDetailObject,
 		keyDetailObject,
 		tabFilter,
-		// goalDetail,
-		// fetchOkr,
+		teamOkrFilterData,
 	} = props;
 	// const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	// const okr = data.data;
@@ -113,7 +113,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
-				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 				props.fetchTeamsAlignmentMap(data);
 			}
 		} else if (response && response.data && response.data.status === 400) {
@@ -182,7 +183,10 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
-								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else {
@@ -574,12 +578,15 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='quaterCycle'>
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
-														{(isLocked ||
-															(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
-															(!okr.teamId && userDetail.employeeId !== okr.employeeId)) &&
-														!okr.isMyOkr ? (
-															getMonthDate(okr?.dueDate)
-														) : (
+														{!isLocked &&
+														!currentUser &&
+														((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
+															(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+														okr.okrViewKeyResults &&
+														okr.isMyOkr &&
+														okr.okrViewKeyResults.find(
+															(item: any) => item.krStatusId === 0 || item.krStatusId === 2
+														) ? (
 															<DatePicker
 																currentCycleEndDate={currentCycleEndDate}
 																durationCycleDetail={null}
@@ -604,6 +611,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 																disableToolbar={false}
 																handleEndOfMonthDateSelection={null}
 															/>
+														) : (
+															getMonthDate(okr?.dueDate)
 														)}
 													</Box>
 													<Typography variant='body2'>

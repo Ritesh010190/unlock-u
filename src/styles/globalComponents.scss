@@ -1516,6 +1516,26 @@
 		background: $color1;
 		transform: rotate(45deg);
 	}
+	&[x-placement='left-start'] {
+		margin-right: 40px;
+		margin-left: 0;
+		margin-top: -45px;
+		&::before {
+			width: 0.75em;
+			height: 0.75em;
+			content: '';
+			position: absolute;
+			right: -6px;
+			top: 50%;
+			background: $color1;
+			transform: rotate(45deg);
+			margin-top: -8px;
+			left: auto;
+		}
+		&.middle-top {
+			margin-top: -115px;
+		}
+	}
 	.cancel-btn {
 		position: absolute;
 		top: 7px;

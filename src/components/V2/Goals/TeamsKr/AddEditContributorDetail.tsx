@@ -29,6 +29,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		objectiveEndDate,
 		isIndividual,
 		hideBackButton,
+		goalTypeId,
 	} = props;
 	const [selectedContributorDetailsD, setSelectedContributorDetails] = useState<any>(selectedContributorDetails);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
@@ -107,6 +108,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						onHandleCancelClick={onHandleCancelClick}
 						onSaveContributorDetailClick={() => {}}
 						getCurrencyIcon={getCurrencyIcon}
+						goalTypeId={goalTypeId}
 					/>
 				}
 				moreButton={false}
