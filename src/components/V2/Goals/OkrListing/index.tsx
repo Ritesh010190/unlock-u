@@ -75,6 +75,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		cardDashboard,
 		handleCardClick,
 		setCardDashboard,
+		currentDashboardTab,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -1013,7 +1014,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
-							: props.listOkrSuccess === 'success'
+							: props.listOkrSuccess === 'success' || props.listOkrSuccess === 'pending'
 							? getListHeader()
 							: ''}
 						<DragDropContext onDragEnd={onDragEnd}>
@@ -1769,6 +1770,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	useEffect(() => {
+		currentDashboardTab(tabValue);
+	}, [tabValue]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
@@ -1898,7 +1904,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+				style={{ visibility: !currentUser && props.listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
