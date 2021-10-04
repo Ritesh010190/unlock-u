@@ -95,8 +95,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	//callout popup
+	const [open, setOpen] = useState(false);
+	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRef: any = useRef();
 	useEffect(() => {
+		setAnchorEl(inputRef.current);
+		setOpen(true);
 		const timeout = setTimeout(() => {
 			inputRef.current.focus();
 		}, 100);
@@ -104,14 +110,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			clearTimeout(timeout);
 		};
 	}, [inputRef]);
-	//callout popup
-	const [open, setOpen] = useState(false);
-	const [anchorEl, setAnchorEl] = useState(null);
 
-	const openCallOuts = (event: any) => {
-		setAnchorEl(event.currentTarget);
-		setOpen(true);
-	};
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -293,9 +292,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 				</Box>
-				{/* ) : (
-					<></>
-				)} */}
 				<CallOutTooltip open={open} anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpen={setOpen} />
 			</Box>
 		</Collapse>

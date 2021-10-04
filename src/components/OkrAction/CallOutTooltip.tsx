@@ -10,9 +10,9 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.open) {
 			setTimeout(() => {
-				//	props.setAnchorEl(null);
-				//props.setOpen(false);
-			}, 5000);
+				props.setAnchorEl(null);
+				props.setOpen(false);
+			}, 7000);
 		}
 	});
 	return (
