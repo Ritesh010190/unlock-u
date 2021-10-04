@@ -103,6 +103,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const inputRefOkrDescription: any = useRef();
 	const inputRefOkrGoalType: any = useRef();
 	const inputRefOkrOwner: any = useRef();
+	const inputRefOkrDate: any = useRef();
 
 	useEffect(() => {
 		const timeout = setTimeout(() => {
@@ -164,6 +165,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				classname: 'middle-md',
 			});
 		}, 9000);
+
+		setTimeout(() => {
+			setAnchorEl(inputRefOkrDate.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('dateGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md',
+			});
+		}, 18000);
 	};
 
 	useEffect(() => {
@@ -1330,14 +1342,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</Box>
-						<Box className='date-settings'>
+						<Typography component='div' className='date-settings' ref={inputRefOkrDate}>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
 								value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								handleDateChange={(date: any) => {
 									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										// updateGoalStartDate(date, true);
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
@@ -1405,7 +1416,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}
 								}}
 							/>
-						</Box>
+						</Typography>
 						<Box className='link-objective pos-rel'>
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
 								<Box className='kr-field-row assigned-btn'>

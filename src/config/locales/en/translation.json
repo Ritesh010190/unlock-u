@@ -758,5 +758,6 @@
 	"okrTitleGuidedText":"Here is the objective you added. You can edit it here.",
 	"desGuidedText":"Write something about purpose of this objective. This will be seen by everyone viewing this objective.",
 	"teamAlignGuidedText":"Now, align a team that will work toward achieving this objective. Select individual, if you want to keep it to yourself.",
-	"ownerGuidedText":"By default it will always be a Team leader for Team Obj and logged in user for Individual Obj. "
+	"ownerGuidedText":"By default it will always be a Team leader for Team Obj and logged in user for Individual Obj. ",
+	"dateGuidedText": "Date Guided Text "
 }
