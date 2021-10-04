@@ -118,6 +118,14 @@ export const updateGoalType = (data) => {
 	};
 };
 
+/**current dashboard tab  */
+export const currentDashboardTab = (currentTab) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB,
+		currentTab,
+	};
+};
+
 /**Guided Tour Data */
 
 export const showGuidedTour = (guideTourVisible) => {

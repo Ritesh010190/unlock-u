@@ -66,7 +66,7 @@ export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
-
+	const currentView = getLocalStorageItem('currentRoute');
 	const handleMenuClick = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -148,7 +148,7 @@ export default function DrawerList(props) {
 				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				<MenuItem>
+				<MenuItem disabled={currentView !== '/unlock-me' || props.dashboardCurrentTab !== 0}>
 					<Tooltip title={t('guidedTourTooltip')} arrow>
 						<Link
 							onClick={(e) => {

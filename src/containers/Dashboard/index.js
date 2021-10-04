@@ -64,6 +64,7 @@ import {
 	getUserById,
 	showGuidedTour,
 	getGuidedTourData,
+	currentDashboardTab,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -216,6 +217,7 @@ const mapDispatchToProps = (dispatch) =>
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
+			currentDashboardTab,
 		},
 		dispatch
 	);
