@@ -1,5 +1,5 @@
-import React, { useState, Fragment, useEffect, useRef } from 'react';
-import { Box, Button, Link, List, ListItem, Typography } from '@material-ui/core';
+import React, { useState, Fragment, useRef } from 'react';
+import { Box, Link, List, ListItem, Typography } from '@material-ui/core';
 import Modal from '@material-ui/core/Modal';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -19,7 +19,7 @@ import videoPlaceholdar1 from '../../images/video-placeholdar-image1.svg';
 import videoPlaceholdar2 from '../../images/video-placeholdar-image2.svg';
 import OKRFlag from '../../images/okrFlag.svg';
 import krFlag from '../../images/krFlag.svg';
-import { DirectionArrowKr, DirectionArrowObj, MoreArrowLeftIcon } from '../../config/svg/CommonSvg';
+import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg';
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 
@@ -69,8 +69,15 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		cssEase: 'linear',
 		nextArrow: <NextArrow />,
 		prevArrow: <PrevArrow />,
-		afterChange: () => setOkrSlide(1),
-		beforeChange: () => setOkrSlide(0),
+		afterChange: (props: any) => {
+			if (props === 0) {
+				setSelectedSlider('iKnow');
+			}
+			setOkrSlide(1);
+		},
+		beforeChange: (props: any) => {
+			setOkrSlide(0);
+		},
 	};
 
 	return (
@@ -205,7 +212,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>Create your OKRs.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='I’m ready!' />
+												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleCloseBoard} />
 											</Box>
 										</Box>
 										<Box className='slide-image'>
@@ -487,7 +494,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>Now, let’s create your first OKR.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='I’m ready!' />
+												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleCloseBoard} />
 											</Box>
 										</Box>
 										<Box className='slide-image'>
