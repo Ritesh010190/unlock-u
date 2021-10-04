@@ -1502,7 +1502,8 @@
 	max-width: 330px;
 	//min-height: 163px;
 	margin-left: -40px;
-	margin-top: 4px;
+	margin-top: 8px;
+	@include animation(fade-in 0.8s);
 	.MuiTypography-body1 {
 		color: $backgroundColor1;
 	}
