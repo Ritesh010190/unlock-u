@@ -83,6 +83,7 @@
 		"prop-types": "^15.7.2",
 		"react": "^16.13.1",
 		"react-apexcharts": "^1.3.7",
+		"react-append-to-body": "^2.0.26",
 		"react-avatar-editor": "11.0.9",
 		"react-beautiful-dnd": "^13.0.0",
 		"react-bootstrap-typeahead": "^5.1.0",
