@@ -108,7 +108,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrTitle.current);
 			setCallOut({
 				open: true,
-				timer: 10000,
+				timer: 7000,
 				text:
 					'Show some love. Linking to organization and team goals will boost morale of the organization and teams to do the best.',
 			});
