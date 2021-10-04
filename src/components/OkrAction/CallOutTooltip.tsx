@@ -4,26 +4,26 @@ import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
+	const { open, timer } = props;
 	const handleClose = () => {
 		props.setAnchorEl(null);
+		props.setCallOut({ open: false, text: '' });
 	};
 	useEffect(() => {
-		if (props.open) {
+		if (open) {
 			setTimeout(() => {
 				props.setAnchorEl(null);
-				props.setOpen(false);
-			}, 7000);
+				props.setCallOut({ open: false, text: '', timer: 0 });
+			}, timer);
 		}
-	});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [open, timer]);
 	return (
-		<Popper className='callout-tooltip' open={props.open} anchorEl={props.anchorEl} placement='bottom-start'>
+		<Popper className='callout-tooltip' open={open} anchorEl={props.anchorEl} placement='bottom-start'>
 			<ClickAwayListener onClickAway={handleClose}>
 				<>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-					<Typography variant='body1'>
-						Show some love. Linking to organization and team goals will boost morale of the organization and teams to do
-						the best.
-					</Typography>
+					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
+					<Typography variant='body1'>{props.text}</Typography>
 				</>
 			</ClickAwayListener>
 		</Popper>
