@@ -30,6 +30,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		objectiveStartDate,
 		objectiveEndDate,
 		keyData,
+		setCompleteOrgData,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -280,6 +281,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 							isParentChecked={isParentChecked}
 							setIsParentChecked={setIsParentChecked}
 							prepareContributorList={prepareContributorList}
+							setCompleteOrgData={setCompleteOrgData}
+							keyAttribute={keyAttribute}
+							keyData={keyData}
 						/>
 					)}
 				</Box>
