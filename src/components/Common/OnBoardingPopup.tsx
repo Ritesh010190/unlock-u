@@ -87,7 +87,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
 				open={openModal}
-				onClose={handleCloseBoard}
+				// onClose={handleCloseBoard}
 				className='onboarding-popup'
 			>
 				<div className='onboarding-popup-inner'>
