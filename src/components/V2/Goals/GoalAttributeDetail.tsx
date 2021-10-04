@@ -161,7 +161,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer: 7000,
 				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
-				classname: '',
+				classname: 'middle',
 			});
 		}, 9000);
 	};
