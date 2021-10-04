@@ -148,7 +148,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const updateData =(data:any) => {
+	const updateData = (data: any) => {
 		let teamId = 0;
 		if (data.selectedTeams && data.selectedTeams.length > 0) {
 			teamId = data.selectedTeams[0].id;
@@ -158,9 +158,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 			GoalTypeId: data.currentGoalId,
 			IsSelf: data.currentGoalId === 2,
 			TeamId: teamId,
-			Contributors: data.contributors ? data.contributors: [],
+			Contributors: data.contributors ? data.contributors : [],
 		});
-	}
+	};
 
 	return (
 		<Box className='okr-drawer-content'>

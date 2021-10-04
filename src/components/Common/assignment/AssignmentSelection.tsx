@@ -4,15 +4,7 @@ import { TeamSelection } from './TeamSelection';
 import { AssignContributors } from './AssignContributors';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
-	const {
-		keyData,
-		kr,
-		okr,
-		okrMasterData,
-		durationCycleDetail,
-		updateData,
-		krAttrDateError,
-	} = props;
+	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError } = props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
@@ -32,7 +24,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-			updateData({currentGoalId, contributors, selectedTeams});
+		updateData({ currentGoalId, contributors, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
@@ -50,7 +42,10 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedTeams={selectedTeams}
 					setSelectedTeams={setSelectedTeams}
 				/>
-				<span className='error-txt'> {(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}</span>
+				<span className='error-txt'>
+					{' '}
+					{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
+				</span>
 			</Box>
 			<Box className='assign-contributor-label'>
 				<Box display='flex' alignItems='center'>

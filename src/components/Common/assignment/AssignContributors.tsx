@@ -24,7 +24,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		durationCycleDetail,
 		currentUser,
 		keyAttribute, //startDate, dueDate, keyDescription, teamId, contributors, currencyId, startValue, targetValue, goalKeyId, metricId
-		objectiveDetail,//objectiveName
+		objectiveDetail, //objectiveName
 		year,
 		goalTypeId,
 		isContributorOnly,
@@ -40,7 +40,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		isStartValueUpdated,
 		isTargetValueUpdated,
 		showAttributeDrawer,
-		contributorDetails, 
+		contributorDetails,
 		setContributorDetails,
 		checkAlignStatus,
 	} = props;
@@ -93,7 +93,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [totalCount, setTotalCount] = useState<number>(0);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
-	
+
 	useEffect(() => {
 		if (showAttributeDrawer && actionType === 'editKR') {
 			setSelectedContributorDetails({
@@ -115,7 +115,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			callTreeNodes(event);
 		}
 	};
-	
+
 	const getMinDate = (date: any, okrDate: any) => {
 		const datesDifferenceInDays = moment(new Date(okrDate)).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? okrDate : date;
@@ -124,7 +124,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const callTreeNodes = (event: any, scrollerId = '') => {
 		getUserTeams(event, scrollerId);
 	};
-	
+
 	const scrollTo = (e: any) => {
 		setTimeout(function () {
 			let element = document.getElementById(e);
@@ -329,7 +329,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		setSelectedValues(selVal);
 		setTotalCount(tCount);
 	};
-	
+
 	const onHandleShowAllContributors = (_event: any) => {
 		setIsButtonDisable(false);
 		setHideDefaultButton(false);
@@ -338,8 +338,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const getTeamData = () => {
 		let teamData: any = '';
-		if(goalTypeId === 1) {
-			if(actionType === 'editKR') {
+		if (goalTypeId === 1) {
+			if (actionType === 'editKR') {
 				teamData = okr;
 			} else {
 				teamData = objectiveDetail;
@@ -347,7 +347,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 		return teamData;
 	};
-	
+
 	const onSaveTeamContributorsDetailClick = (
 		_event: any,
 		contributorDetail: any,
@@ -644,7 +644,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setCustomStyle(true);
 		}
 	};
-	
+
 	const onDeleteContributor = (event: any, contributor: any, type: String) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -675,7 +675,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	};
 
-	
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
@@ -701,8 +700,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					) : (
 						<Fragment>
 							<OKRButton
-								className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-									}`}
+								className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 								icon={<AddIconSvg />}
 								color='primary'
 								handleClick={onHandleAddUserClick}
@@ -715,8 +713,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 				<Box>
 					{contributorDetails && contributorDetails.length > 0 ? (
 						<OKRButton
-							className={`manage-contri-btn ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-								}`}
+							className={`manage-contri-btn ${
+								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+							}`}
 							disabled={hideDefaultButton}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
@@ -724,8 +723,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 						/>
 					) : (
 						<OKRButton
-							className={`manage-contri-btn disabled ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-								}`}
+							className={`manage-contri-btn disabled ${
+								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+							}`}
 							disabled={hideDefaultButton}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
@@ -757,8 +757,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<OKRButton
-						className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-							}`}
+						className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 						icon={<AddIconSvg />}
 						color='primary'
 						title={t('AddMoreContributors')}
@@ -783,8 +782,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				open={showTeamsOkr}
 				setOpen={setShowTeamsOkr}
 				teamsLoading={teamsLoading}
-				setDataUpdated={() => { }}
-				setIsSaveDisabled={() => { }}
+				setDataUpdated={() => {}}
+				setIsSaveDisabled={() => {}}
 				totalCount={totalCount}
 				t={t}
 				selectedContributorDetails={selectedContributorDetails}
@@ -831,7 +830,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					durationCycleDetail={durationCycleDetail}
 					objectiveStartDate={objectiveStartDate}
 					objectiveEndDate={objectiveEndDate}
-					setKRContributorDetailDashboard={() => { }}
+					setKRContributorDetailDashboard={() => {}}
 					selectedContributorDetails={selectedContributorDetails}
 					onHandleCancelClick={onHandleCancelClick}
 					onSaveContributorDetailClick={onSaveContributorDetailClick}
@@ -879,4 +878,3 @@ export const AssignContributors: React.FC<any> = (props) => {
 		</Box>
 	);
 };
-

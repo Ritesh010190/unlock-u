@@ -234,7 +234,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				const target: HTMLElement | null = document.querySelector('.currency-btn');
 				setAnchorEl(target);
 				updateMetricDetails(target, modalProps.data, 2);
-			}else if (modalProps.type === 'updateDateForKR') {
+			} else if (modalProps.type === 'updateDateForKR') {
 				setKRAttrDateError({ error: '', helperText: '', type: '' });
 				if (modalProps.data.type === 'startDate') {
 					updateKeyAttrDetail('startDate', formatDate(new Date(modalProps.data.date)));
@@ -247,9 +247,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleMetricValidation = (contributorDetails: any) => {
-		if (
-			(contributorDetails && contributorDetails.length)
-		) {
+		if (contributorDetails && contributorDetails.length) {
 			return true;
 		}
 		return false;
@@ -918,8 +916,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									contributorDetails={contributorDetails}
 									setContributorDetails={setContributorDetails}
 								/>
-								)
-							}
+							)}
 						</form>
 					</Box>
 				</Box>

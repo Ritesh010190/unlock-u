@@ -278,9 +278,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 											<ListItem className='user-col3'>
 												<Typography variant='body1'>
 													{getMonthDate(item?.dueDate || objectiveEndDate)}
-													<Typography variant='body2'>
-														{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
-													</Typography>
+													<Typography variant='body2'>{dueCycle ? dueCycle : quarterSymbol + ', ' + year}</Typography>
 												</Typography>
 											</ListItem>
 
