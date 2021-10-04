@@ -223,4 +223,3 @@ export const FETCH_GUIDED_DATA_FAILED = 'FETCH_GUIDED_DATA_FAILED';
 
 /** Current Dashboard Tab */
 export const CURRENT_DASHBOARD_TAB = 'CURRENT_DASHBOARD_TAB';
-

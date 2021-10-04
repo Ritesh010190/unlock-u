@@ -1770,10 +1770,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		}
 	};
-	
+
 	useEffect(() => {
 		currentDashboardTab(tabValue);
-	}, [tabValue])
+	}, [tabValue]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		removeLocalStorageItem('teamId');
