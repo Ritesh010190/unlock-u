@@ -1226,6 +1226,7 @@
 						@include border-radius(0.375em 0px 0px 0.375em);
 						position: relative;
 						min-height: 13.5625em;
+						cursor: pointer;
 					}
 					.video-icon {
 						background: url('../images/video-icon.svg') no-repeat 0 0;
@@ -1236,6 +1237,7 @@
 						left: 50%;
 						margin-left: -0.875em;
 						margin-top: -1.375em;
+						cursor: pointer;
 					}
 				}
 			}
