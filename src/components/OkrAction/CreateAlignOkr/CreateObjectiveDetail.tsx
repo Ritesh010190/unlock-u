@@ -109,8 +109,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setCallOut({
 				open: true,
 				timer: 10000,
-				text:
-					'Show some love. Linking to organization and team goals will boost morale of the organization and teams to do the best.',
+				text: 'Your objectives are short, clear, aspirational goals, that you, your team aim to achieve.',
 			});
 		}, 500);
 		return () => {
@@ -126,7 +125,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				open: true,
 				timer: 7000,
 				text:
-					'Setting Icon ---> Show some love. Linking to organization and team goals will boost morale of the organization and teams to do the best.',
+					'Attributes include team, owner, date cycle for this objective. Not ready yet, thats okay. You can always come back and add later.',
 			});
 		}
 	}, [objectiveDetail, isAutoSaving]);

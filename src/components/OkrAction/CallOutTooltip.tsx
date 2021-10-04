@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ClickAwayListener, Popper, Typography } from '@material-ui/core';
+import { ClickAwayListener, Grow, Popper, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 
@@ -20,12 +20,16 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 	}, [open, timer]);
 	return (
 		<Popper className='callout-tooltip' open={open} anchorEl={props.anchorEl} placement='bottom-start'>
-			<ClickAwayListener onClickAway={handleClose}>
-				<>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
-					<Typography variant='body1'>{props.text}</Typography>
-				</>
-			</ClickAwayListener>
+			{({ TransitionProps }) => (
+				<Grow {...TransitionProps}>
+					<ClickAwayListener onClickAway={handleClose}>
+						<>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
+							<Typography variant='body1'>{props.text}</Typography>
+						</>
+					</ClickAwayListener>
+				</Grow>
+			)}
 		</Popper>
 	);
 };

@@ -1501,20 +1501,20 @@
 	min-width: 330px;
 	max-width: 330px;
 	//min-height: 163px;
+	margin-left: -40px;
+	margin-top: 4px;
 	.MuiTypography-body1 {
 		color: $backgroundColor1;
 	}
 	&::before {
+		width: 0.75em;
+		height: 0.75em;
 		content: '';
-		width: 0px;
-		height: 0px;
-		border-left: 8px solid transparent;
-		border-right: 8px solid transparent;
-		border-bottom: 8px solid #39a3fa;
 		position: absolute;
-		top: -8px;
 		left: 40px;
-		margin-left: -11px;
+		top: -0.4em;
+		background: $color1;
+		transform: rotate(45deg);
 	}
 	.cancel-btn {
 		position: absolute;
