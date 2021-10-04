@@ -110,8 +110,9 @@ export const PageHeader: React.FC<any> = (props) => {
 				alignItems='center'
 				justifyContent='space-between'
 				id='goal-header'
+				style={{'visibility': listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
 			>
-				{listOkrSuccess === 'success' && (
+				{/* {listOkrSuccess === 'success' && ( */}
 					<Box className='content-header-wrap'>
 						<Box className='content-header-left'>
 							{!currentUser && (
@@ -157,7 +158,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
-				)}
+				{/* )} */}
 			</Box>
 			{/* )} */}
 		</Fragment>
