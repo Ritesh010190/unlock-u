@@ -141,6 +141,8 @@ export const TeamSelection: React.FC<any> = (props) => {
 						setSelectedTeams(nodes);
 					}}
 					teamDetails={teamDetails}
+					setCompleteOrgData={setCompleteOrgData}
+					completeOrgData={completeOrgData}
 				/>
 			</Box>
 		</Box>

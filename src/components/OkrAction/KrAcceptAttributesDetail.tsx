@@ -148,32 +148,19 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-
-	const setGoalTypeId = (goalTypeId: number) => {
-		setOrphanKRData({
-			...orphanKRData,
-			GoalTypeId: goalTypeId,
-			IsSelf: goalTypeId === 2,
-		});
-	};
-
-	const setTeamList = (selectedTeam: any[]) => {
+	const updateData =(data:any) => {
 		let teamId = 0;
-		if (selectedTeam.length > 0) {
-			teamId = selectedTeam[0].id;
+		if (data.selectedTeams && data.selectedTeams.length > 0) {
+			teamId = data.selectedTeams[0].id;
 		}
 		setOrphanKRData({
 			...orphanKRData,
+			GoalTypeId: data.currentGoalId,
+			IsSelf: data.currentGoalId === 2,
 			TeamId: teamId,
+			Contributors: data.contributors ? data.contributors: [],
 		});
-	};
-
-	const setContributorList = (contributors: any[]) => {
-		setOrphanKRData({
-			...orphanKRData,
-			Contributors: contributors,
-		});
-	};
+	}
 
 	return (
 		<Box className='okr-drawer-content'>
@@ -564,7 +551,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					{okr.goalTypeId !== Enums.ONE && (
+					{okr.goalTypeId === Enums.ONE && (
 						<AssignmentSelection
 							{...props}
 							keyData={orphanKRData}
@@ -572,9 +559,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							okr={okr}
 							okrMasterData={okrMasterData}
 							durationCycleDetail={durationCycleDetail}
-							setGoalTypeId={setGoalTypeId}
-							setTeamList={setTeamList}
-							setContributorList={setContributorList}
+							krAttrDateError={krAttrDateError}
+							updateData={updateData}
 						/>
 					)}
 				</form>

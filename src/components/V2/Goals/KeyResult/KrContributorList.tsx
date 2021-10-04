@@ -40,7 +40,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onDeleteContributor,
 		onEditContributor,
 		goalTypeId,
-		teamDetails,
+		dueCycle,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -279,9 +279,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body1'>
 													{getMonthDate(item?.dueDate || objectiveEndDate)}
 													<Typography variant='body2'>
-														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-															? props.goalDetail.okr.dueCycle
-															: quarterSymbol + ', ' + year}
+														{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
 													</Typography>
 												</Typography>
 											</ListItem>

@@ -31,6 +31,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		objectiveEndDate,
 		keyData,
 		setCompleteOrgData,
+		dueCycle,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -269,6 +270,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}
 							targetValue={targetValue}
+							dueCycle={dueCycle}
 						/>
 					) : (
 						<TeamMembersList

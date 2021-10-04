@@ -759,5 +759,6 @@
 	"mySelfTab": "My Self",
 	"myTeamOkrTabToolTip": "My Team OKRs",
 	"mySelfTabToolTip": "My Self",
-	"externalContributor": "External Contributor(s)"
+	"externalContributor": "External Contributor(s)",
+	"errorTeamRequired": "Please select Team"
 }

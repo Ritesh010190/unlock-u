@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormLabel, ButtonGroup } from '@material-ui/core';
 import { TeamSelection } from './TeamSelection';
-import { ContributorSelection } from './ContributorSelection';
+import { AssignContributors } from './AssignContributors';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
 	const {
@@ -10,9 +10,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		okr,
 		okrMasterData,
 		durationCycleDetail,
-		setGoalTypeId,
-		setContributorList,
-		setTeamList,
+		updateData,
+		krAttrDateError,
 	} = props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [contributors, setContributors] = useState<any[]>([]);
@@ -28,28 +27,13 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				metricMasters && metricMasters.length
 					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
 					: null;
-			console.log('selectedMetricData', selectedMetricData);
 			setSelectedMetric({ selectedMetric: selectedMetricData });
 		}
 	}, []);
 
 	useEffect(() => {
-		if (currentGoalId) {
-			setGoalTypeId(currentGoalId);
-		}
-	}, [currentGoalId]);
-
-	useEffect(() => {
-		if (contributors) {
-			setContributorList(contributors);
-		}
-	}, [contributors]);
-
-	useEffect(() => {
-		if (selectedTeams) {
-			setTeamList(selectedTeams);
-		}
-	}, [selectedTeams]);
+			updateData({currentGoalId, contributors, selectedTeams});
+	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
 		<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
@@ -66,26 +50,45 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedTeams={selectedTeams}
 					setSelectedTeams={setSelectedTeams}
 				/>
+				<span className='error-txt'> {(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}</span>
 			</Box>
 			<Box className='assign-contributor-label'>
 				<Box display='flex' alignItems='center'>
 					{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
-						<ContributorSelection
-							{...props}
-							keyData={keyData}
-							kr={kr}
-							okr={okr}
-							currentGoalId={currentGoalId}
-							setCurrentGoalId={setCurrentGoalId}
-							contributors={contributors}
-							setContributors={setContributors}
-							selectedTeams={selectedTeams}
-							setSelectedTeams={setSelectedTeams}
-							okrMasterData={okrMasterData}
-							selectedMetric={selectedMetric}
-							setSelectedMetric={setSelectedMetric}
-							durationCycleDetail={durationCycleDetail}
-						/>
+						<Box>
+							<AssignContributors
+								updatePage={props.updatePage}
+								getOwnerTeamsData={props.getOwnerTeamsData}
+								globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+								checkAlignStatus={props.checkAlignStatus}
+								keyData={keyData}
+								kr={kr}
+								okr={okr}
+								okrMasterData={okrMasterData}
+								durationCycleDetail={durationCycleDetail}
+								currentUser={props.currentUser}
+								keyAttribute={kr}
+								objectiveDetail={okr}
+								year={props.year}
+								goalTypeId={currentGoalId}
+								isContributorOnly={false}
+								actionType={'editKR'}
+								selectedMetricDetail={selectedMetric}
+								objectiveStartDate={okr?.startDate}
+								objectiveEndDate={okr?.endDate}
+								updateKeyAttrDetail={() => {}}
+								updateMetricDetails={() => {}} // addtarget
+								setIsContributorUpdated={() => {}}
+								deleteContributor={props.deleteContributor}
+								isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
+								isBoolean={selectedMetric && selectedMetric.metricId === 4}
+								isStartValueUpdated={() => {}}
+								isTargetValueUpdated={() => {}}
+								showAttributeDrawer={true}
+								contributorDetails={contributors}
+								setContributorDetails={setContributors}
+							/>
+						</Box>
 					)}
 				</Box>
 			</Box>
