@@ -10,6 +10,7 @@ import { PeopleHeader } from './PeopleHeader';
 import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import './style.scss';
 import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
+import { TourBand } from '../../Common/TourBand';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -162,6 +163,7 @@ export const PageHeader: React.FC<any> = (props) => {
 			</Box>
 			{/* )} */}
 			<OnBoardingPopup />
+			<TourBand />
 		</Fragment>
 	);
 };
