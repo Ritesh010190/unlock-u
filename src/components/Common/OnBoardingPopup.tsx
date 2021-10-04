@@ -76,7 +76,6 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			setOkrSlide(1);
 		},
 		beforeChange: (props: any) => {
-			console.log('beforeChange', props);
 			setOkrSlide(0);
 		},
 	};
