@@ -95,6 +95,7 @@ const mapStateToProps = (state) => {
 		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
 
 		guideTourVisible: state.commonReducer.guideTourVisible,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
 
