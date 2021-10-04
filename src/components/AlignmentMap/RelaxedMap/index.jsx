@@ -31,6 +31,7 @@ import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 // import okrJsonData from '../DiagramHelper/okr_data';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
+import { getUserDetails } from '../../../config/utils';
 
 let diagramInstance;
 let template;
@@ -42,6 +43,7 @@ let alignmentData = [];
 let ref_overview;
 let diagramRendered = false;
 let scaleValue;
+let userDetail;
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -49,11 +51,12 @@ export default class RelaxedMap extends SampleBase {
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
+		userDetail = getUserDetails();
 		template = this.diagramTemplate.bind(this);
 		DiagramHelperUtil.MapType = MapTypes.Relax;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
-		diagramOkrHelper = new DiagramOkrHelper();
+		diagramOkrHelper = new DiagramOkrHelper(userDetail);
 		ref_overview = React.createRef();
 	}
 
