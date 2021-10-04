@@ -108,7 +108,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const [open, setOpen] = useState(false);
 	const [anchorEl, setAnchorEl] = useState(null);
 
-	const handleClick = (event: any) => {
+	const openCallOuts = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 	};
@@ -121,6 +121,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<Box className='okr-col1'>
 							<TextField
 								className='add-objective'
+								id={'add-objective-title-field'}
 								value={objectiveDetail?.objectiveName}
 								onChange={handleObjectiveNameChange}
 								multiline
@@ -211,7 +212,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							) : (
 								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
-							<Typography onClick={handleClick}>test</Typography>
 						</Box>
 					) : (
 						<></>
