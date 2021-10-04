@@ -6,7 +6,13 @@ export const VideoViewer = (props) => {
 	const { setOpenVideo } = props;
 	return (
 		<div className='videoViewer'>
-			<ModalVideo channel='youtube' autoplay isOpen={true} videoId='L61p2uyiMSo' onClose={() => setOpenVideo(false)} />
+			<ModalVideo
+				channel='youtube'
+				autoplay={true}
+				isOpen={true}
+				videoId='L61p2uyiMSo'
+				onClose={() => setOpenVideo(false)}
+			/>
 		</div>
 	);
 };
