@@ -130,7 +130,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer: 7000,
 				text: `${t('desGuidedText')}`,
 				placement: 'left-start',
-				classname: '',
+				classname: 'desGuided',
 			});
 		} else {
 			setAnchorEl(null);
@@ -139,7 +139,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer: 0,
 				text: '',
 				placement: 'left-start',
-				classname: '',
+				classname: 'desGuided',
 			});
 		}
 	}, [objDesc]);
@@ -151,7 +151,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			timer: 7000,
 			text: `${t('teamAlignGuidedText')}`,
 			placement: 'left-start',
-			classname: 'middle-top',
+			classname: 'middle-md-5',
 		});
 
 		setTimeout(() => {
@@ -161,7 +161,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer: 7000,
 				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle',
+				classname: 'middle-md',
 			});
 		}, 9000);
 	};
@@ -1524,6 +1524,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text={callOut.text}
 				timer={callOut.timer}
 				placement={callOut.placement}
+				classname={callOut.classname}
 			/>
 		</Fragment>
 	);

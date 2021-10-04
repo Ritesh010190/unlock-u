@@ -1532,8 +1532,14 @@
 			//margin-top: -8px;
 			left: auto;
 		}
-		&.middle-middle {
-			margin-top: 45px;
+		&.middle-md {
+			margin-top: 0px;
+		}
+		&.middle-md-5 {
+			margin-top: -5px;
+		}
+		&.desGuided {
+			margin-top: -33px;
 		}
 	}
 	.cancel-btn {
