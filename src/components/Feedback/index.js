@@ -397,17 +397,25 @@ export default function Feedback(props) {
 			handleWaringCloseModal(event, 1);
 		}
 
-		let obj = {
-			objectiveId: props.objective.objectiveId,
-			krId: props.objective.objectiveId === props.objId ? 0 : props.objId,
-		};
+		// action for prevent reload on alignmentMap
+		if (props.setAlignmentMapAction) {
+			let obj = {
+				objectiveId: props.objective.objectiveId,
+				krId: props.objective.objectiveId === props.objId ? 0 : props.objId,
+			};
 
-		const alignmentMapAction = {
-			actionType: 'VIEW_FEEDBACK',
-			status: 'PENDING',
-			value: [obj],
-		};
-		props.setAlignmentMapAction(alignmentMapAction);
+			if (props.feedbackOnData && props.feedbackOnData.feedbackItem) {
+				obj.objectiveId = props.feedbackOnData.feedbackItem.okrId || 0;
+				obj.krId = props.feedbackOnData.feedbackItem.krId || 0;
+			}
+			// console.log('obj', obj)
+			const alignmentMapAction = {
+				actionType: 'VIEW_FEEDBACK',
+				status: 'PENDING',
+				value: [obj],
+			};
+			props.setAlignmentMapAction(alignmentMapAction);
+		}
 
 		// if (props.alignmentMap) {
 		// 	if (props.tabValue === 0) {

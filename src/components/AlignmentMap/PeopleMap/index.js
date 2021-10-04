@@ -529,6 +529,7 @@ function connectorDefaults(connector, diagram) {
 		connector.targetDecorator.style = {
 			fill: '#5B708B',
 			strokeColor: '#5B708B',
+			strokeWidth: 3,
 		};
 		// connector.ports = {
 		// 	sourcePoint: { x: 400, y: -500 },

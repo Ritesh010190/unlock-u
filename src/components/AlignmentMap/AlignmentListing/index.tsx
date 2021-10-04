@@ -187,6 +187,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
+			// calling all teams API if not in store to show red dot on all tabs
+			if (!alignResult || !alignResult.length) {
+				const endpoint = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				props.getAlignmentList(endpoint);
+			}
+
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
 			// if (teamFilter !== '') {

@@ -36,7 +36,7 @@ export default function MainNavigation(props) {
 			>
 				<Link>
 					<HomeIcon />
-					<Typography variant='span' className='home-hover'>
+					<Typography variant='subtitle1' className='home-hover'>
 						<HomeHoverIcon />
 					</Typography>
 				</Link>

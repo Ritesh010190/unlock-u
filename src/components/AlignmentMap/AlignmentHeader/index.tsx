@@ -74,7 +74,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 	const [deleteTeamOkrKr, setDeleteTeamOkrKr] = useState<boolean>(false);
 	const [reloadTeam, setReloadTeam] = useState<boolean>(false);
-	const [isUnreadFeedback, setIsUnreadFeedback] = useState<boolean>(false);
+	const [isUnreadFeedback, setIsUnreadFeedback] = useState<any>({
+		allUnread: 0,
+		teamUnread: 0,
+	});
 
 	const keyDetailObject = {
 		id: createUUID(),
@@ -124,6 +127,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
+
+	// check if filter has already value then reset it
+	useEffect(() => {
+		if (props.alignmentFilterData && props.alignmentFilterData.length) {
+			props.addAlignmentFilter([]);
+		}
+	}, []);
 
 	useEffect(() => {
 		getAlignmentData();
@@ -672,6 +682,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						'activeTab',
 						activeTabName.length === 2 ? `directReport_${activeTabName[1]}` : 'directReport_compact'
 					);
+				} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'okrView') {
+					setTabValue(0);
+					setTabButtonFilter('okrView');
+					setTabFilter(activeTabName.length === 2 ? activeTabName[1] : 'compact');
+					setLocalStorageItem('activeTab', activeTabName.length === 2 ? `okr_${activeTabName[1]}` : 'okr_compact');
 				}
 				removeLocalStorageItem('backUrl');
 			}
@@ -707,9 +722,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									<Typography variant='h3' className='page-title'>
 										{currentUser.firstName}'s {t('alignmentMap')}
 									</Typography>
-									<Box className='goal-okr-filter alignment-map-filter'>
-										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
-									</Box>
+									{/*
+										<Box className='goal-okr-filter alignment-map-filter'>
+											<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
+										</Box>
+									*/}
 								</Fragment>
 							) : (
 								<Fragment>
@@ -745,12 +762,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								<LockIcon />
 							</Button>
 						)}
+
 						{props.listOkrResult && !currentUser ? (
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						{/* <CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} /> */}
+
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
