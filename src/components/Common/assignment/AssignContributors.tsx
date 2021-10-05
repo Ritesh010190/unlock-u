@@ -584,44 +584,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 			} else {
 				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
 				if (showAttributeDrawer && (actionType === 'editKR' || actionType === 'addNewKr')) {
-					const details = kr ? kr : okr;
-					const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
-					let sourceType = Enums.TWO;
-					const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
-					const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
-					const resp = await checkAlignStatus(apiData);
-					const { entity } = resp.data;
-					if (entity && entity?.isAligned === false) {
+					let isAligned = await userAligned(selectedUser);
+					if (isAligned === false) {
 						updateSelectedContributor(selectedUser, true);
 						setAddContributorAnchorEl(null);
 						setAddContributorOpen(false);
 						setHideDefaultButton(true);
 						setIsButtonDisable(false);
 						setIsListEnabled(false);
-					} else if (entity?.isAligned && entity?.alignStatus) {
-						if (entity?.alignStatus === Enums.ONE) {
-							//Pending
-							enqueueSnackbar(`${t('pendingUserMessage')}`, {
-								variant: 'info',
-								autoHideDuration: 3000,
-							});
-						} else if (entity?.alignStatus === Enums.THREE) {
-							//Declined
-							enqueueSnackbar(`${t('declinedUserMessage')}`, {
-								variant: 'info',
-								autoHideDuration: 3000,
-							});
-						} else {
-							enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-								variant: 'info',
-								autoHideDuration: 3000,
-							});
-						}
-					} else {
-						enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
-							variant: 'info',
-							autoHideDuration: 3000,
-						});
 					}
 				} else {
 					updateSelectedContributor(selectedUser, true);
@@ -636,6 +606,46 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setSelectedContributorDetails(contributorObject);
 		}
 	};
+
+	const userAligned = async (selectedUser:any) => {
+		const details = kr ? kr : okr;
+		const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
+		let sourceType = Enums.TWO;
+		const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
+		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
+		const resp = await checkAlignStatus(apiData);
+		const { entity } = resp.data;
+		let isAligned = false;
+		if (entity && entity?.isAligned === false) {
+			isAligned = false;
+		} else if (entity?.isAligned && entity?.alignStatus) {
+			isAligned = true;
+			if (entity?.alignStatus === Enums.ONE) {
+				//Pending
+				enqueueSnackbar(`${t('pendingUserMessage')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else if (entity?.alignStatus === Enums.THREE) {
+				//Declined
+				enqueueSnackbar(`${t('declinedUserMessage')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else {
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			}
+		} else {
+			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
+		}
+		return isAligned;
+	}
 
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
@@ -804,6 +814,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				onHandleCancelClick={onHandleCancelClick}
 				onSaveContributorDetailClick={onSaveContributorDetailClick}
 				dueCycle={okr?.dueCycle}
+				userAligned={userAligned}
 			/>
 
 			{addContributorOpen ? (

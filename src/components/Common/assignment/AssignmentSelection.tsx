@@ -28,7 +28,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
-		<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+		<Box className='okr-assign-btn-grp kr-assign-contributor-attr kr-accept-contributor-attr'>
 			<Box className='kr-field-row assigned-btn'>
 				<TeamSelection
 					{...props}
@@ -47,46 +47,40 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
 				</span>
 			</Box>
-			<Box className='assign-contributor-label'>
-				<Box display='flex' alignItems='center'>
-					{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
-						<Box>
-							<AssignContributors
-								updatePage={props.updatePage}
-								getOwnerTeamsData={props.getOwnerTeamsData}
-								globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
-								checkAlignStatus={props.checkAlignStatus}
-								keyData={keyData}
-								kr={kr}
-								okr={okr}
-								okrMasterData={okrMasterData}
-								durationCycleDetail={durationCycleDetail}
-								currentUser={props.currentUser}
-								keyAttribute={kr}
-								objectiveDetail={okr}
-								year={props.year}
-								goalTypeId={currentGoalId}
-								isContributorOnly={false}
-								actionType={'editKR'}
-								selectedMetricDetail={selectedMetric}
-								objectiveStartDate={okr?.startDate}
-								objectiveEndDate={okr?.endDate}
-								updateKeyAttrDetail={() => {}}
-								updateMetricDetails={() => {}} // addtarget
-								setIsContributorUpdated={() => {}}
-								deleteContributor={props.deleteContributor}
-								isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
-								isBoolean={selectedMetric && selectedMetric.metricId === 4}
-								isStartValueUpdated={() => {}}
-								isTargetValueUpdated={() => {}}
-								showAttributeDrawer={true}
-								contributorDetails={contributors}
-								setContributorDetails={setContributors}
-							/>
-						</Box>
-					)}
-				</Box>
-			</Box>
+			{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
+				<AssignContributors
+					updatePage={props.updatePage}
+					getOwnerTeamsData={props.getOwnerTeamsData}
+					globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+					checkAlignStatus={props.checkAlignStatus}
+					keyData={keyData}
+					kr={kr}
+					okr={okr}
+					okrMasterData={okrMasterData}
+					durationCycleDetail={durationCycleDetail}
+					currentUser={props.currentUser}
+					keyAttribute={{ ...kr, teamId: selectedTeams.length > 0 ? selectedTeams[0].id : 0 }}
+					objectiveDetail={okr}
+					year={props.year}
+					goalTypeId={currentGoalId}
+					isContributorOnly={false}
+					actionType={'editKR'}
+					selectedMetricDetail={selectedMetric}
+					objectiveStartDate={okr?.startDate}
+					objectiveEndDate={okr?.endDate}
+					updateKeyAttrDetail={() => { }}
+					updateMetricDetails={() => { }} // addtarget
+					setIsContributorUpdated={() => { }}
+					deleteContributor={props.deleteContributor}
+					isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
+					isBoolean={selectedMetric && selectedMetric.metricId === 4}
+					isStartValueUpdated={() => { }}
+					isTargetValueUpdated={() => { }}
+					showAttributeDrawer={true}
+					contributorDetails={contributors}
+					setContributorDetails={setContributors}
+				/>
+			)}
 		</Box>
 	);
 };

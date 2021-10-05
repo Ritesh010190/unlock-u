@@ -32,6 +32,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		keyData,
 		setCompleteOrgData,
 		dueCycle,
+		userAligned,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -286,6 +287,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							setCompleteOrgData={setCompleteOrgData}
 							keyAttribute={keyAttribute}
 							keyData={keyData}
+							userAligned={userAligned}
 						/>
 					)}
 				</Box>
