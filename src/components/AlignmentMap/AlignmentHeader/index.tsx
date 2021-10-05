@@ -36,7 +36,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<string>('compact');
+	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -198,11 +198,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setLocalStorageItem(
 			'activeTab',
 			newValue === 2
-				? 'directReport_compact'
+				? 'directReport_relaxed'
 				: newValue === 1
-				? 'teamsOkr_compact'
+				? 'teamsOkr_relaxed'
 				: newValue === 0
-				? 'okr_compact'
+				? 'okr_relaxed'
 				: ''
 		);
 	};
