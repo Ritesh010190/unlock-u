@@ -765,5 +765,11 @@
 	"krOwnerGuidedText": "Kr Owner Guided Text",
 	"krDesGuidedText": "kr Description Guided Text",
 	"krTitleGuidedText": "KR Title Text",
-	"krDateGuidedText": "Set a due date that challenges you to do your best."
+	"krDateGuidedText": "Set a due date that challenges you to do your best.",
+	"assignmentFor": "How would you like to accept this Key Result?",
+	"myTeamOkrTab": "My Team OKRs",
+	"mySelfTab": "My Self",
+	"myTeamOkrTabToolTip": "My Team OKRs",
+	"mySelfTabToolTip": "My Self",
+	"errorTeamRequired": "Please select Team"
 }
