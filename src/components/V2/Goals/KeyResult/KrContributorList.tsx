@@ -52,8 +52,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const [addOpen, setAddOpen] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 	const { year, quarterSymbol } = getCurrentQuarterAndYear();
+	const [filteredConList, setFilteredConList] = useState([]);
+
 	useEffect(() => {
 		setAddOpen(false);
+		setFilteredConList(contributorDetails);
 	}, [contributorDetails]);
 
 	const getMetricDetails = () => {
@@ -201,7 +204,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 
 	const getStatusList = () => {
-		debugger;
 		const statuses =
 			contributorDetails.length &&
 			contributorDetails.map((item: any) => {
@@ -212,16 +214,35 @@ export const KrContributorList: React.FC<any> = (props) => {
 			if (uniqueStatus.indexOf(sts) === -1) {
 				uniqueStatus.push(sts);
 			}
+			return true;
 		});
-		const statusList = uniqueStatus.map((item: any) => {
-			return <MenuItem>{item}</MenuItem>
+		return uniqueStatus.map((item: any) => {
+			return <MenuItem onClick={filterContributor(item)}>{item}</MenuItem>;
 		});
-		return statusList;
+	};
+
+	const filterContributor = (item: any) => {
+		alert(item);
+		let getFilteredList = [];
+		if (item === 'Self') {
+			getFilteredList =
+				contributorDetails.length &&
+				contributorDetails.map((i: any) => {
+					return i.isSelfCreation;
+				});
+		} else {
+			getFilteredList =
+				contributorDetails.length &&
+				contributorDetails.map((i: any) => {
+					return i.krStatusName === item;
+				});
+		}
+		setFilteredConList(getFilteredList);
 	};
 
 	return (
 		<Box className='contributors-list-panel'>
-			{contributorDetails && contributorDetails.length ? (
+			{filteredConList && filteredConList.length ? (
 				<Box className='kr-contributor-listing' onClick={() => {}}>
 					<Box className='kr-contributor-list-head'>
 						<List component='ul' disablePadding>
@@ -253,8 +274,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 						</List>
 					</Box>
 					<Box className='kr-contributor-list-content'>
-						{contributorDetails.length ? (
-							contributorDetails.map((item: any) => (
+						{filteredConList.length ? (
+							filteredConList.map((item: any) => (
 								<Box
 									key={item.employeeId}
 									className={`kr-contributor-list-row ${
