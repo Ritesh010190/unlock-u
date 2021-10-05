@@ -621,7 +621,7 @@
 	"mySelfLabel": "Myself",
 	"porgressMeasure": "How would you like to measure the progress?",
 	"linkObjeativeTitle": "Virtually Link this Objective to other users Individual or Team Objective",
-	"linkObjeativeDescription": "Remember, the progress made by you, on your Objectives will not be added up to this linked Objective i.e. there will be no roll ups to the metrics values progressed. Also, only those objectives will be shown for selection where you are not already a contributor.",
+	"linkObjeativeDescription": "You can Virtually link your OKR to another user's OKR to identify that your OKR is supporting their effort for that objective. No direct contribution will be calculated to their OKR progress.",
 	"standalone": "Standalone",
 	"withParentObjective": "With Parent Objective",
 	"goalAttributeText": "Objective Attributes",
