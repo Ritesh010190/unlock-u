@@ -267,7 +267,7 @@
 	"settings": "Settings",
 	"shareOpinion": "Suggest improvements",
 	"guidedTour": "Guided Tour",
-	"guidedTourTooltip" : "Wonderful! I am right here to help you out. You can start the tour again here.",
+	"guidedTourTooltip": "Wonderful! I am right here to help you out. You can start the tour again here.",
 	"helpCenter": "Help Center",
 
 	"givenFeedback": "Feedback has been given successfully",
@@ -755,11 +755,15 @@
 	"sentOn": "Sent On",
 	"receivedOn": "Received On",
 	"externalContributor": "External Contributor(s)",
-	"okrTitleGuidedText":"Here is the objective you added. You can edit it here.",
-	"desGuidedText":"Write something about purpose of this objective. This will be seen by everyone viewing this objective.",
-	"teamAlignGuidedText":"Now, align a team that will work toward achieving this objective. Select individual, if you want to keep it to yourself.",
-	"ownerGuidedText":"By default it will always be a Team leader for Team Obj and logged in user for Individual Obj. ",
+	"okrTitleGuidedText": "Here is the objective you added. You can edit it here.",
+	"desGuidedText": "Write something about purpose of this objective. This will be seen by everyone viewing this objective.",
+	"teamAlignGuidedText": "Now, align a team that will work toward achieving this objective. Select individual, if you want to keep it to yourself.",
+	"ownerGuidedText": "By default it will always be a Team leader for Team Obj and logged in user for Individual Obj. ",
 	"dateGuidedText": "Set a due date that challenges you to do your best.",
-	"createokrTitleGuidedText":"Your objectives are short, clear, aspirational goals, that you, your team aim to achieve.",
-	"settingGuidedText":"Attributes include team, owner, date cycle for this objective. Not ready yet, thats okay. You can always come back and add later."
+	"createokrTitleGuidedText": "Your objectives are short, clear, aspirational goals, that you, your team aim to achieve.",
+	"settingGuidedText": "Attributes include team, owner, date cycle for this objective. Not ready yet, thats okay. You can always come back and add later.",
+	"krOwnerGuidedText": "Kr Owner Guided Text",
+	"krDesGuidedText": "kr Description Guided Text",
+	"krTitleGuidedText": "KR Title Text",
+	"krDateGuidedText": "Set a due date that challenges you to do your best."
 }

@@ -139,8 +139,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				open: false,
 				timer: 0,
 				text: '',
-				placement: 'left-start',
-				classname: 'desGuided',
+				placement: '',
+				classname: '',
 			});
 		}
 	}, [objDesc]);

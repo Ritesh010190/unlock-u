@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment, useCallback } from 'react';
+import React, { useState, useEffect, Fragment, useCallback, useRef } from 'react';
 import {
 	Avatar,
 	Box,
@@ -52,6 +52,7 @@ import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { ManageContributorList } from '../TeamsKr/ManageContributorList';
 import { AddEditContributorDetail } from '../TeamsKr/AddEditContributorDetail';
+import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -294,6 +295,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		return false;
 	};
+
 	const updateMetricDetails = (event: any, data: any, type: Number) => {
 		updateKeyAttrDetail('startValue', Enums.ZERO);
 		updateKeyAttrDetail('targetValue', Enums.ZERO);
@@ -361,10 +363,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			console.error(e);
 		}
 	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpenMenu(false);
 	};
+
 	const checkNumber = (value: any, keyName: String) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
@@ -387,6 +391,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated(true);
 		setIsStartValueUpdated(true);
 	};
+
 	const handelTargetValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'targetValue');
@@ -394,6 +399,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
 	};
+
 	const handleCurrencySelection = (selectedCurrency: any) => {
 		if (Boolean(selectedCurrency)) {
 			setSelectedCurrency(selectedCurrency);
@@ -404,6 +410,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setOpenMenu(false);
 		}
 	};
+
 	const getCurrencyIcon = (currencyName: String) => {
 		switch (currencyName) {
 			case 'Dollar':
@@ -420,6 +427,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				break;
 		}
 	};
+
 	const setActiveMetric = (item: any) => {
 		let metricId = keyData.metricId;
 		if (keyAttribute.metricId) {
@@ -433,6 +441,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 		return item.activeButton;
 	};
+
 	const CurrencyList: React.FC<any> = ({ open }) => {
 		const { metricMasters } = okrMasterData;
 		const currencyMetric =
@@ -454,6 +463,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			</MenuList>
 		);
 	};
+
 	const onHandleAddUserClick = (event: any) => {
 		let goalTypeID = 2;
 		if (goalDetail && goalDetail?.okr?.goalTypeId) {
@@ -470,6 +480,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			callTreeNodes(event);
 		}
 	};
+
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const selectedUser = selected[0];
@@ -693,11 +704,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
 	};
+
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
 		setSelectedContributorDetails(contributorObject);
 	};
+
 	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
 		setOpenCalender(() => false);
 		setKeyAttribute((attr: any) => {
@@ -1163,6 +1176,77 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return <></>;
 	};
 
+	//callout popup
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
+	const inputRefKrTitle: any = useRef();
+	const inputRefKrDescription: any = useRef();
+	const inputRefKrOwner: any = useRef();
+	const inputRefKrDate: any = useRef();
+
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			//Callout for KR Title Field
+			setAnchorEl(inputRefKrTitle.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('krTitleGuidedText')}`,
+				placement: 'left-start',
+				classname: '',
+			});
+		}, 500);
+		return () => {
+			clearTimeout(timeout);
+		};
+	}, [inputRefKrTitle]);
+
+	useEffect(() => {
+		if (krDesc) {
+			//Callout for KR Description Field
+			setAnchorEl(inputRefKrDescription.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('krDesGuidedText')}`,
+				placement: 'left-start',
+				classname: 'desGuided',
+			});
+		} else {
+			setAnchorEl(null);
+			setCallOut({
+				open: false,
+				timer: 0,
+				text: '',
+				placement: '',
+				classname: '',
+			});
+		}
+	}, [krDesc]);
+
+	const callOutOwnerType = () => {
+		//Callout for Owner Field
+		setAnchorEl(inputRefKrOwner.current);
+		setCallOut({
+			open: true,
+			timer: 7000,
+			text: `${t('krOwnerGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-5',
+		});
+
+		//Callout for Owner Field
+		setTimeout(() => {
+			setAnchorEl(inputRefKrDate.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('krDateGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-10',
+			});
+		}, 9000);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -1195,6 +1279,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									rows={2}
 									placeholder={t('TypeKeyResultName')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
+									inputRef={inputRefKrTitle}
+									onBlur={callOutOwnerType}
 								/>
 							</Box>
 							<Box className='desc-action'>
@@ -1204,7 +1290,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Button>
 							</Box>
 							<Collapse in={krDesc}>
-								<Box className='obj-desc'>
+								<Typography component='div' className='obj-desc' ref={inputRefKrDescription}>
 									<OKRCKEditor
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
@@ -1218,11 +1304,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											);
 										}}
 									/>
-								</Box>
+								</Typography>
 							</Collapse>
 							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
 								<Box className='kr-field-row assigned-btn'>
-									<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
+									<FormLabel component='legend' ref={inputRefKrOwner}>
+										{t('OKROwnerDetails')}
+									</FormLabel>
 									{goalDetail.actionType === 'editKR' && keyAttribute.ownerFirstName ? (
 										<Box className=' teams-listing'>
 											<ListItemAvatar>
@@ -1298,7 +1386,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									)}
 								</Box>
 							</Box>
-							<Box className='date-settings'>
+							<Typography className='date-settings' ref={inputRefKrDate}>
 								<DatePicker
 									id={'kr-start-date'}
 									value={getMinDate(
@@ -1386,7 +1474,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									module='key-attribute'
 								/>
-							</Box>
+							</Typography>
 							<Box className='kr-measure-unit'>
 								<FormLabel component='legend'>{t('porgressMeasure')}</FormLabel>
 								<Box display='flex'>
@@ -1736,6 +1824,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
+			<CallOutTooltip
+				open={callOut.open}
+				anchorEl={anchorEl}
+				setAnchorEl={setAnchorEl}
+				setCallOut={setCallOut}
+				text={callOut.text}
+				timer={callOut.timer}
+			/>
 		</Fragment>
 	);
 };
