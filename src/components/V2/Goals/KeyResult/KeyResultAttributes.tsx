@@ -111,7 +111,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
-		if (showAttributeDrawer && actionType !== 'editKR') {
+		if (actionType !== 'editKR') {
 			setGoalTypeId(objectiveDetail.goalTypeId);
 		}
 	}, [objectiveDetail]);
@@ -891,7 +891,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									checkAlignStatus={props.checkAlignStatus}
 									keyData={keyData}
 									kr={goalDetail.kr}
-									okr={goalDetail.okr}
+									okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
 									okrMasterData={okrMasterData}
 									durationCycleDetail={durationCycleDetail}
 									currentUser={currentUser}

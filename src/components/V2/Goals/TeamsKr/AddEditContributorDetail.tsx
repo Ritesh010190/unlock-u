@@ -109,6 +109,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						onSaveContributorDetailClick={() => {}}
 						getCurrencyIcon={getCurrencyIcon}
 						goalTypeId={goalTypeId}
+						keyAttribute={keyAttribute}
 					/>
 				}
 				moreButton={false}
