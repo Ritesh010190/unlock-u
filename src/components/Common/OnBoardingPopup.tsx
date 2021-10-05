@@ -190,7 +190,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner'>
+											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -472,7 +472,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner'>
+											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
