@@ -12,24 +12,30 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	return (
 		<Box className='okr-field-actions'>
-			{isOnlyEdit === true && <OKRButton
-				className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
-				icon={<EditIcon />}
-				title={'Edit'}
-				handleClick={(e: any) => handleListAction(e, okr, kr, type)}
-			/>}
-			{!isOnlyEdit && <OKRButton
-				className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
-				icon={<EditIcon />}
-				title={'Edit'}
-				handleClick={(e: any) => handleListAction(e, okr, kr, type)}
-			/>}
-			{!isOnlyEdit && <OKRButton
-				className='settings-btn'
-				icon={<SettingsIcon />}
-				title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
-				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
-			/>}
+			{isOnlyEdit === true && (
+				<OKRButton
+					className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+					icon={<EditIcon />}
+					title={'Edit'}
+					handleClick={(e: any) => handleListAction(e, okr, kr, type)}
+				/>
+			)}
+			{!isOnlyEdit && (
+				<OKRButton
+					className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+					icon={<EditIcon />}
+					title={'Edit'}
+					handleClick={(e: any) => handleListAction(e, okr, kr, type)}
+				/>
+			)}
+			{!isOnlyEdit && (
+				<OKRButton
+					className='settings-btn'
+					icon={<SettingsIcon />}
+					title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
+					handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
+				/>
+			)}
 			{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 				<Box className='spinner'>
 					<Box className='bounce1'></Box>
