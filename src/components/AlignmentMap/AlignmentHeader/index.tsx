@@ -205,11 +205,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setLocalStorageItem(
 			'activeTab',
 			newValue === 2
-				? 'directReport_compact'
+				? 'directReport_relaxed'
 				: newValue === 1
-				? 'teamsOkr_compact'
+				? 'teamsOkr_relaxed'
 				: newValue === 0
-				? 'okr_compact'
+				? 'okr_relaxed'
 				: ''
 		);
 	};
