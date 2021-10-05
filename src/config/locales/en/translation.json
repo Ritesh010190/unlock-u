@@ -764,12 +764,14 @@
 	"settingGuidedText": "Attributes include team, owner, date cycle for this objective. Not ready yet, thats okay. You can always come back and add later.",
 	"krOwnerGuidedText": "Kr Owner Guided Text",
 	"krDesGuidedText": "kr Description Guided Text",
-	"krTitleGuidedText": "KR Title Text",
-	"krDateGuidedText": "Set a due date that challenges you to do your best.",
+	"krTitleGuidedText": "Here is the key result you added. You can edit it here.",
+	"krDateGuidedText": "Set a due date that challenges you to do your best. By default these are dates from the objective.",
 	"assignmentFor": "How would you like to accept this Key Result?",
 	"myTeamOkrTab": "My Team OKRs",
 	"mySelfTab": "My Self",
 	"myTeamOkrTabToolTip": "My Team OKRs",
 	"mySelfTabToolTip": "My Self",
-	"errorTeamRequired": "Please select Team"
+	"errorTeamRequired": "Please select Team",
+	"createkrTitleGuidedText":"Key Results define what the success of your Objectives looks like.",
+	"settingKrGuidedText":"Under KR attributes, you define the measurable metrics of success of the objective and add contributors who will be working towards achieving this goal."
 }

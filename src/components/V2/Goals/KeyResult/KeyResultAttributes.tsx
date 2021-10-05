@@ -1020,6 +1020,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setCallOut={setCallOut}
 				text={callOut.text}
 				timer={callOut.timer}
+				placement={callOut.placement}
+				classname={callOut.classname}
 			/>
 		</Fragment>
 	);

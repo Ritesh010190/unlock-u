@@ -1321,7 +1321,13 @@
 						svg {
 							position: absolute;
 							left: -0.5em;
-							top: 0.3125em;
+							top: -16px;
+							width: 40px;
+							transform: rotate(-44deg);
+							opacity: 0.9;
+							path {
+								fill: #626262;
+							}
 						}
 						.MuiTypography-body1 {
 							font-size: $textSize4;
@@ -1504,6 +1510,13 @@
 	margin-left: -40px;
 	margin-top: 8px;
 	@include animation(fade-in 0.8s);
+
+	&.create-title-guidedtext {
+		margin-left: -25px;
+	}
+	&.setting-kr-guidedtext {
+		margin-left: -15px;
+	}
 	.MuiTypography-body1 {
 		color: $backgroundColor1;
 	}
