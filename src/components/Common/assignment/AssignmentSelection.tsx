@@ -1,0 +1,86 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { Box, FormLabel, ButtonGroup } from '@material-ui/core';
+import { TeamSelection } from './TeamSelection';
+import { AssignContributors } from './AssignContributors';
+
+export const AssignmentSelection: React.FC<any> = (props) => {
+	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError } = props;
+	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
+	const [contributors, setContributors] = useState<any[]>([]);
+	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
+	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
+
+	useEffect(() => {
+		const { metricId } = keyData;
+		if (metricId) {
+			const { metricMasters } = okrMasterData;
+			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+			const selectedMetricData =
+				metricMasters && metricMasters.length
+					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+					: null;
+			setSelectedMetric({ selectedMetric: selectedMetricData });
+		}
+	}, []);
+
+	useEffect(() => {
+		updateData({ currentGoalId, contributors, selectedTeams });
+	}, [currentGoalId, contributors, selectedTeams]);
+
+	return (
+		<Box className='okr-assign-btn-grp kr-assign-contributor-attr kr-accept-contributor-attr'>
+			<Box className='kr-field-row assigned-btn'>
+				<TeamSelection
+					{...props}
+					keyData={keyData}
+					kr={kr}
+					okr={okr}
+					currentGoalId={currentGoalId}
+					setCurrentGoalId={setCurrentGoalId}
+					contributors={contributors}
+					setContributors={setContributors}
+					selectedTeams={selectedTeams}
+					setSelectedTeams={setSelectedTeams}
+				/>
+				<span className='error-txt'>
+					{' '}
+					{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
+				</span>
+			</Box>
+			{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
+				<AssignContributors
+					updatePage={props.updatePage}
+					getOwnerTeamsData={props.getOwnerTeamsData}
+					globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+					checkAlignStatus={props.checkAlignStatus}
+					keyData={keyData}
+					kr={kr}
+					okr={okr}
+					okrMasterData={okrMasterData}
+					durationCycleDetail={durationCycleDetail}
+					currentUser={props.currentUser}
+					keyAttribute={{ ...kr, teamId: selectedTeams.length > 0 ? selectedTeams[0].id : 0 }}
+					objectiveDetail={okr}
+					year={props.year}
+					goalTypeId={currentGoalId}
+					isContributorOnly={false}
+					actionType={'editKR'}
+					selectedMetricDetail={selectedMetric}
+					objectiveStartDate={okr?.startDate}
+					objectiveEndDate={okr?.endDate}
+					updateKeyAttrDetail={() => {}}
+					updateMetricDetails={() => {}} // addtarget
+					setIsContributorUpdated={() => {}}
+					deleteContributor={props.deleteContributor}
+					isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
+					isBoolean={selectedMetric && selectedMetric.metricId === 4}
+					isStartValueUpdated={() => {}}
+					isTargetValueUpdated={() => {}}
+					showAttributeDrawer={true}
+					contributorDetails={contributors}
+					setContributorDetails={setContributors}
+				/>
+			)}
+		</Box>
+	);
+};

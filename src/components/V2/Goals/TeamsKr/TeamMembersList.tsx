@@ -36,6 +36,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setCompleteOrgData,
 		keyAttribute,
 		keyData,
+		userAligned,
 	} = props;
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
 	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
@@ -157,7 +158,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			completeOrgData[0].children.length > selectedTeamIds.length ? false : isParentCheckboxClicked
 		);
 	};
-	const userSelected = (selectedUser: any) => {
+	const userSelected = async (selectedUser: any) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
 		completeOrgData[0].children.forEach((element: any) => {
@@ -167,10 +168,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			}
 		});
 		if (childExists === false) {
-			user = prepareTreeChild(completeOrgData[0], user);
-			let fullList = Object.assign([], completeOrgData);
-			fullList[0].children.push(user);
-			setCompleteOrgData(fullList);
+			let isAligned = await userAligned(user);
+			if (isAligned === false) {
+				user = prepareTreeChild(completeOrgData[0], user);
+				let fullList = Object.assign([], completeOrgData);
+				fullList[0].children.push(user);
+				setCompleteOrgData(fullList);
+			}
 		}
 		childSelected(user, { target: { checked: true } });
 		setTimeout(function () {
