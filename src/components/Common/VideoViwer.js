@@ -10,6 +10,7 @@ function MyComponent(props) {
 			<ModalVideo
 				channel='youtube'
 				autoplay={true}
+				mute={true}
 				isOpen={true}
 				videoId='Rpa_S0d-yJ0'
 				onClose={() => setOpenVideo(false)}
