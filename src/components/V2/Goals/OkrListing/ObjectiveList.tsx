@@ -327,8 +327,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					objectiveKr.contributors.forEach((contributor: any) => {
 						if (
 							contributor.employeeId === userDetail.employeeId &&
-							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId)) && 
-							(checkStatus === true && kr.krStatusId === Enums.KR_STATUS_ACCEPTED)
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId)) &&
+							checkStatus === true &&
+							kr.krStatusId === Enums.KR_STATUS_ACCEPTED
 						) {
 							isContributor = true;
 						}
