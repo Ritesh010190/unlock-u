@@ -394,6 +394,38 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isColaborator;
 	};
 
+	
+	const isKrContributor = (objective: any, kr: any) => {
+		let isContributor = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
+					objectiveKr.contributors.forEach((contributor: any) => {
+						if (
+							contributor.employeeId === userDetail.employeeId &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
+						) {
+							isContributor = true;
+						}
+					});
+				}
+			});
+		}
+		return isContributor;
+	};
+	const canEditDescription = (objective: any, kr: any) => {
+		if (objective.teamId > 0) {
+			if (
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId ||
+				isKrContributor(objective, kr)
+			) {
+				return hasPendingKr(objective, kr);
+			}
+		}
+		return false;
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -460,7 +492,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
 											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 												okr.teamId !== Enums.ZERO &&
-												okr?.createdBy === userDetail?.employeeId)) && (
+												okr?.createdBy === userDetail?.employeeId)) ? (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -468,7 +500,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												okr={okr}
 												type={1}
 											/>
-										)}
+										) : (!showArchiveList &&
+											!isLocked &&
+											!currentUser && okr.goalTypeId === 1 && canEditDescription(okr, null)) && (
+											<OkrFieldActions
+												handleListAction={handleListAction}
+												showGoalAndKrAttribute={showGoalAndKrAttribute}
+												showEditLoader={showEditLoader}
+												okr={okr}
+												type={1}
+												isOnlyEdit={true}
+											/>
+									)}
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
@@ -640,7 +683,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) && (
+															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) ? (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -649,6 +692,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																kr={kr}
 																type={2}
 															/>
+														) : (!showArchiveList &&
+															!isLocked &&
+															!currentUser && okr.goalTypeId === 1 && canEditDescription(okr, kr)) && (
+																<OkrFieldActions
+																	handleListAction={handleListAction}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	showEditLoader={showEditLoader}
+																	okr={okr}
+																	kr={kr}
+																	type={2}
+																	isOnlyEdit={true}
+																/>
 														)
 													)}
 												</Box>

@@ -6,25 +6,31 @@ import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
-	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader } = props;
+	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader, isOnlyEdit } = props;
 	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	return (
 		<Box className='okr-field-actions'>
-			<OKRButton
+			{isOnlyEdit === true && <OKRButton
 				className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 				icon={<EditIcon />}
 				title={'Edit'}
 				handleClick={(e: any) => handleListAction(e, okr, kr, type)}
-			/>
-			<OKRButton
+			/>}
+			{!isOnlyEdit && <OKRButton
+				className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+				icon={<EditIcon />}
+				title={'Edit'}
+				handleClick={(e: any) => handleListAction(e, okr, kr, type)}
+			/>}
+			{!isOnlyEdit && <OKRButton
 				className='settings-btn'
 				icon={<SettingsIcon />}
 				title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
-			/>
-			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
+			/>}
+			{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 				<Box className='spinner'>
 					<Box className='bounce1'></Box>
 					<Box className='bounce2'></Box>
