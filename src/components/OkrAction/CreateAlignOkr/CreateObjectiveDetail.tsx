@@ -109,7 +109,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setCallOut({
 				open: true,
 				timer: 7000,
-				text: 'Your objectives are short, clear, aspirational goals, that you, your team aim to achieve.',
+				text: `${t('createokrTitleGuidedText')}`,
 			});
 		}, 500);
 		return () => {
@@ -124,8 +124,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setCallOut({
 				open: true,
 				timer: 7000,
-				text:
-					'Attributes include team, owner, date cycle for this objective. Not ready yet, thats okay. You can always come back and add later.',
+				text: `${t('settingGuidedText')}`,
 			});
 		}
 	}, [objectiveDetail, isAutoSaving]);

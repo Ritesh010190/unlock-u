@@ -1500,7 +1500,7 @@
 	border: 1px solid #abd9ff;
 	min-width: 330px;
 	max-width: 330px;
-	//min-height: 163px;
+	min-height: 118px;
 	margin-left: -40px;
 	margin-top: 8px;
 	@include animation(fade-in 0.8s);
@@ -1538,6 +1538,9 @@
 		}
 		&.middle-md-5 {
 			margin-top: -5px;
+		}
+		&.middle-md-10 {
+			margin-top: -10px;
 		}
 		&.desGuided {
 			margin-top: -33px;

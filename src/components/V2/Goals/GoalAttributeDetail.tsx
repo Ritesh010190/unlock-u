@@ -173,7 +173,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer: 7000,
 				text: `${t('dateGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle-md',
+				classname: 'middle-md-10',
 			});
 		}, 18000);
 	};
