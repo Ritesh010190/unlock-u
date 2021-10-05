@@ -66,8 +66,9 @@ export default function Header(props) {
 	useEffect(() => {
 		if (guideTourVisible) {
 			setOpen(false);
-		} else if (guideTourVisible !== null) {
+		} else if (!guideTourVisible && props.isClosedByUser) {
 			setOpen(true);
+			props.userClosedGuidedTour(false);
 		}
 	}, [guideTourVisible]);
 

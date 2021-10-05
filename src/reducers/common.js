@@ -14,6 +14,7 @@ const INITIAL_STATE = {
 	guideTourVisible: null,
 	guidedTour: [],
 	dashboardCurrentTab: 0,
+	isClosedByUser: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -28,6 +29,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, globalSearchPage: action.payload };
 		case actionTypes.SHOW_GUIDED_TOUR:
 			return { ...state, guideTourVisible: action.guideTourVisible };
+		case actionTypes.USER_CLOSED_GUIDED_TOUR:
+			return { ...state, isClosedByUser: action.isClosedByUser };
 		case actionTypes.CURRENT_DASHBOARD_TAB:
 			return { ...state, dashboardCurrentTab: action.currentTab };
 		case actionTypes.FETCH_MASTER_DATA_PENDING:
