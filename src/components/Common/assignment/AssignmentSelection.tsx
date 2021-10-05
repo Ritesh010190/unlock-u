@@ -68,14 +68,14 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedMetricDetail={selectedMetric}
 					objectiveStartDate={okr?.startDate}
 					objectiveEndDate={okr?.endDate}
-					updateKeyAttrDetail={() => { }}
-					updateMetricDetails={() => { }} // addtarget
-					setIsContributorUpdated={() => { }}
+					updateKeyAttrDetail={() => {}}
+					updateMetricDetails={() => {}} // addtarget
+					setIsContributorUpdated={() => {}}
 					deleteContributor={props.deleteContributor}
 					isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
 					isBoolean={selectedMetric && selectedMetric.metricId === 4}
-					isStartValueUpdated={() => { }}
-					isTargetValueUpdated={() => { }}
+					isStartValueUpdated={() => {}}
+					isTargetValueUpdated={() => {}}
 					showAttributeDrawer={true}
 					contributorDetails={contributors}
 					setContributorDetails={setContributors}

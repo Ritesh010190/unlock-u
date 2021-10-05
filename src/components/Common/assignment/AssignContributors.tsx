@@ -607,7 +607,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	};
 
-	const userAligned = async (selectedUser:any) => {
+	const userAligned = async (selectedUser: any) => {
 		const details = kr ? kr : okr;
 		const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
 		let sourceType = Enums.TWO;
@@ -645,7 +645,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 		return isAligned;
-	}
+	};
 
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
