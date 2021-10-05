@@ -10,9 +10,12 @@ import {
 	Avatar,
 	Chip,
 	Tooltip,
+	MenuList,
+	MenuItem,
+	ListItemText,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -26,6 +29,8 @@ import {
 } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
+import { OKRPopper } from '../../../Common/OKRPopper';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -195,6 +200,25 @@ export const KrContributorList: React.FC<any> = (props) => {
 		return type === 1 ? statusName : statusName.toLowerCase();
 	};
 
+	const getStatusList = () => {
+		debugger;
+		const statuses =
+			contributorDetails.length &&
+			contributorDetails.map((item: any) => {
+				return getContributorStatus(item, 1);
+			});
+		const uniqueStatus: any = [];
+		statuses.map((sts: any) => {
+			if (uniqueStatus.indexOf(sts) === -1) {
+				uniqueStatus.push(sts);
+			}
+		});
+		const statusList = uniqueStatus.map((item: any) => {
+			return <MenuItem>{item}</MenuItem>
+		});
+		return statusList;
+	};
+
 	return (
 		<Box className='contributors-list-panel'>
 			{contributorDetails && contributorDetails.length ? (
@@ -220,6 +244,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 								<Typography variant='body2' className=''>
 									{t('acceptance')}
 								</Typography>
+								<OKRPopper
+									{...props}
+									popperClassName='popper-menu-list acceptance-menu-list'
+									children={<MenuList>{getStatusList()}</MenuList>}
+								/>
 							</ListItem>
 						</List>
 					</Box>
@@ -276,13 +305,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 												<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
 											</ListItem>
 											<ListItem className='user-col3'>
-												<Typography variant='body1'>
-													{getMonthDate(item?.dueDate || objectiveEndDate)}
-													<Typography variant='body2'>
-														{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-															? props.goalDetail.okr.dueCycle
-															: quarterSymbol + ', ' + year}
-													</Typography>
+												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+												<Typography variant='body2'>
+													{props.goalDetail && props.goalDetail?.okr?.goalTypeId
+														? props.goalDetail.okr.dueCycle
+														: quarterSymbol + ', ' + year}
 												</Typography>
 											</ListItem>
 
