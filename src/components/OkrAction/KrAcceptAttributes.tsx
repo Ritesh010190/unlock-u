@@ -8,7 +8,7 @@ import { Enums } from '../../config/enums';
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
-	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
+	const [orphanKRData, setOrphanKRData] = useState<any>({});
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
@@ -18,7 +18,11 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		const objectiveData = clone(okr);
 		const myObj =
 			KRType === 'WithParent'
-				? { objectiveName: objectiveData?.objectiveName || '', goalObjectiveId: objectiveData?.goalObjectiveId }
+				? {
+						objectiveName: objectiveData?.objectiveName || '',
+						goalObjectiveId: objectiveData?.goalObjectiveId,
+						goalTypeId: okr.goalTypeId,
+				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -57,15 +61,13 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
+		if (formData.GoalTypeId === 1 && !formData.TeamId) {
+			setKRAttrDateError({
+				error: t('errorTeamRequired'),
+				helperText: t('errorTeamRequired'),
+				type: 'assignment_error',
+			});
+			return false;
 		}
 		return true;
 	};

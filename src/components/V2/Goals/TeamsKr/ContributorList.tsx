@@ -48,6 +48,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleCancel,
 		teamDetails,
 		targetValue,
+		dueCycle,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -422,9 +423,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</Box>
 																		<Typography variant='body2'>
 																			{`${t('cycle')}: `}
-																			{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-																				? props.goalDetail.okr.dueCycle
-																				: quarterSymbol + ', ' + year}
+																			{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
 																		</Typography>
 																	</Box>
 																</ListItem>

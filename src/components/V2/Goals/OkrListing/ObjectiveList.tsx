@@ -706,7 +706,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!isLocked &&
 															!showArchiveList &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-															userDetail?.employeeId === okr?.owner
+															isKrContributor(okr, kr)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -737,7 +737,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!showArchiveList &&
 															!okr.isPrivate &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-															checkIfTeam(kr)
+															isKrContributor(okr, kr)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}

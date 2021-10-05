@@ -45,7 +45,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onDeleteContributor,
 		onEditContributor,
 		goalTypeId,
-		teamDetails,
+		dueCycle,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -214,7 +214,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			}
 		});
 		const statusList = uniqueStatus.map((item: any) => {
-			return <MenuItem>{item}</MenuItem>
+			return <MenuItem>{item}</MenuItem>;
 		});
 		return statusList;
 	};
