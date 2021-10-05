@@ -15,7 +15,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	const getDropDown = (index: number) => {
 		return (
 			<Select
-				onChange={(e:any) => handleGuidedMenu(e)}
+				onChange={(e: any) => handleGuidedMenu(e)}
 				input={<OutlinedInput />}
 				value={index}
 				className='guided-menu'
@@ -40,11 +40,13 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				<MenuItem disabled value='0'>
 					<em>Tell me about...</em>
 				</MenuItem>
-				{filterGuidedTourData && filterGuidedTourData.length > 0 && filterGuidedTourData.map((item: any, index: number) => (
-					<MenuItem data-set={index} key={index} value={item.guidedId}>
-						{item.guidedTourName}
-					</MenuItem>
-				))}
+				{filterGuidedTourData &&
+					filterGuidedTourData.length > 0 &&
+					filterGuidedTourData.map((item: any, index: number) => (
+						<MenuItem data-set={index} key={index} value={item.guidedId}>
+							{item.guidedTourName}
+						</MenuItem>
+					))}
 			</Select>
 		);
 	};
@@ -177,12 +179,12 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			//If account is locked remove lock step
 			setsteps(allSteps);
 			if (listOkrResult && listOkrResult.isLocked) {
-				allSteps = allSteps.filter((item:any) => item.dataIndex !== 6);
+				allSteps = allSteps.filter((item: any) => item.dataIndex !== 6);
 				setsteps(allSteps);
-			} 
+			}
 			//If no okrs remove okr step
-			if (listOkrResult.okrCount === 0){
-				allSteps = allSteps.filter((item:any) => item.dataIndex !== 3);
+			if (listOkrResult.okrCount === 0) {
+				allSteps = allSteps.filter((item: any) => item.dataIndex !== 3);
 				setsteps(allSteps);
 			}
 		}
@@ -199,7 +201,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	 * Filter api response
 	 */
 	useEffect(() => {
-		if(guidedTourData && guidedTourData.entity){
+		if (guidedTourData && guidedTourData.entity) {
 			let checkIfUnlocked = [];
 			setFilterGuidedTourData(guidedTourData.entity);
 			if (listOkrResult && listOkrResult.isLocked) {
@@ -222,8 +224,8 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	const handleGuidedMenu = (e: any) => {
 		const { value } = e.target;
 		//get index of selected item from select box
-		const currentIndex = filterGuidedTourData.map((item:any) => item.guidedId).indexOf(value);
-		setCurrentIndex(currentIndex+1);
+		const currentIndex = filterGuidedTourData.map((item: any) => item.guidedId).indexOf(value);
+		setCurrentIndex(currentIndex + 1);
 		setNavChangeSelect(true);
 	};
 
@@ -260,7 +262,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	};
 
 	/**
-	 * to default hide beacon element 
+	 * to default hide beacon element
 	 * @returns JSX
 	 */
 	const HiddenBeacon = () => {
