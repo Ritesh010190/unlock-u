@@ -510,8 +510,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 									{!isLocked &&
 										tabFilter === 'relaxed' &&
 										!currentUser &&
-										((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
-											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+										//((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
+										(okr.teamId || (!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 										okr.isMyOkr &&
 										okr.krStatusId !== 1 && (
 											<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
@@ -580,8 +580,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 													<Box className='calender-date'>
 														{!isLocked &&
 														!currentUser &&
-														((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
-															(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+														//((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
+														(okr.teamId || (!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 														okr.okrViewKeyResults &&
 														okr.isMyOkr &&
 														okr.okrViewKeyResults.find(
