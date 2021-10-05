@@ -319,7 +319,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const isKrContributor = (objective: any, kr: any) => {
+	const isKrContributor = (objective: any, kr: any, checkStatus = false) => {
 		let isContributor = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
@@ -327,7 +327,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					objectiveKr.contributors.forEach((contributor: any) => {
 						if (
 							contributor.employeeId === userDetail.employeeId &&
-							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId)) && 
+							(checkStatus === true && kr.krStatusId === Enums.KR_STATUS_ACCEPTED)
 						) {
 							isContributor = true;
 						}
@@ -706,7 +707,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!isLocked &&
 															!showArchiveList &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-															userDetail?.employeeId === okr?.owner
+															isKrContributor(okr, kr, true)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -737,7 +738,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!showArchiveList &&
 															!okr.isPrivate &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-															checkIfTeam(kr)
+															isKrContributor(okr, kr, true)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
