@@ -12,7 +12,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	return (
 		<Box className='okr-field-actions'>
-			<span>hii</span>
 			<OKRButton
 				className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 				icon={<EditIcon />}
