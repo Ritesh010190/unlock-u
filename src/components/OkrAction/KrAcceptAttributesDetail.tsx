@@ -13,6 +13,7 @@ import {
 	ListItem,
 	Menu,
 	Avatar,
+	ButtonGroup,
 } from '@material-ui/core';
 import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
@@ -29,6 +30,7 @@ import {
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
+import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -145,6 +147,24 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
+	};
+	const updateData = (data: any) => {
+		let teamId = 0;
+		if (data.selectedTeams && data.selectedTeams.length > 0) {
+			teamId = data.selectedTeams[0].id;
+		}
+		setKRAttrDateError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
+		setOrphanKRData({
+			...orphanKRData,
+			GoalTypeId: data.currentGoalId,
+			IsSelf: data.currentGoalId === 2,
+			TeamId: teamId,
+			Contributors: data.contributors ? data.contributors : [],
+		});
 	};
 
 	return (
@@ -535,6 +555,18 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 					) : (
 						<></>
+					)}
+					{okr.goalTypeId === Enums.ONE && (
+						<AssignmentSelection
+							{...props}
+							keyData={orphanKRData}
+							kr={kr}
+							okr={okr}
+							okrMasterData={okrMasterData}
+							durationCycleDetail={durationCycleDetail}
+							krAttrDateError={krAttrDateError}
+							updateData={updateData}
+						/>
 					)}
 				</form>
 			</Box>

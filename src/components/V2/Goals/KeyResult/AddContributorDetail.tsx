@@ -137,10 +137,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
 		}
-		if (goalTypeId) {
-			myObj.goalTypeId = goalTypeId;
-			contributorDefaultData.goalTypeId = goalTypeId;
-		}
 		if (type === 3) {
 			setKRContributorDetail({
 				...contributorDefaultData,
