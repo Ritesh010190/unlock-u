@@ -102,19 +102,21 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
 	useEffect(() => {
-		const timeout = setTimeout(() => {
-			inputRefOkrTitle.current.focus();
-			//Callout for OKR Title Field
-			setAnchorEl(inputRefOkrTitle.current);
-			setCallOut({
-				open: true,
-				timer: 7000,
-				text: `${t('createokrTitleGuidedText')}`,
-			});
-		}, 500);
-		return () => {
-			clearTimeout(timeout);
-		};
+		if (showAddGoal) {
+			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
+				//Callout for OKR Title Field
+				setAnchorEl(inputRefOkrTitle.current);
+				setCallOut({
+					open: true,
+					timer: 7000,
+					text: `${t('createokrTitleGuidedText')}`,
+				});
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
 	}, [inputRefOkrTitle]);
 
 	useEffect(() => {
