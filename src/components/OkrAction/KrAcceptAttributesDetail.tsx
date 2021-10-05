@@ -153,6 +153,11 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		if (data.selectedTeams && data.selectedTeams.length > 0) {
 			teamId = data.selectedTeams[0].id;
 		}
+		setKRAttrDateError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
 		setOrphanKRData({
 			...orphanKRData,
 			GoalTypeId: data.currentGoalId,

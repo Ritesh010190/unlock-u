@@ -42,7 +42,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedTeams={selectedTeams}
 					setSelectedTeams={setSelectedTeams}
 				/>
-				<span className='error-txt'>
+				<span className='error-txt-validation-message'>
 					{' '}
 					{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
 				</span>
