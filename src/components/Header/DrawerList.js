@@ -148,7 +148,7 @@ export default function DrawerList(props) {
 				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				<MenuItem disabled={currentView !== '/unlock-me' || props.dashboardCurrentTab !== 0}>
+				<MenuItem disabled={props.listOkrSuccess !== 'success' || currentView !== '/unlock-me' || props.dashboardCurrentTab !== 0}>
 					<Tooltip title={t('guidedTourTooltip')} arrow>
 						<Link
 							onClick={(e) => {
