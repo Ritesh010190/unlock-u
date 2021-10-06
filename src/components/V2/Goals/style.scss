@@ -850,23 +850,21 @@
 	padding: 0.125em 0.4375em;
 	color: $backgroundColor6 !important;
 	@include border-radius(3px);
-	font-weight: 700 !important;
-	opacity: 0.7;
+	font-weight: $fontWeightBold !important;
 }
 .pending-text {
 	background: rgba(98, 98, 98, 0.1);
 	padding: 0.125em 0.4375em;
 	@include border-radius(3px);
 	color: $color9 !important;
-	font-weight: 700 !important;
+	font-weight: $fontWeightBold !important;
 }
 .self-text {
-	background: $color9;
+	background: rgba(98, 98, 98, 0.2);
 	padding: 0.125em 0.4375em;
-	color: #ffffff !important;
+	color: $color9 !important;
 	@include border-radius(3px);
-	font-weight: 700 !important;
-	opacity: 0.7;
+	font-weight: $fontWeightBold !important;
 }
 .MuiPopover-root.contributor-popup {
 	z-index: 9991 !important;

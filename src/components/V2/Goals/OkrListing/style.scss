@@ -2837,7 +2837,8 @@ span.text-name {
 	overflow-y: unset;
 	.link_objective_main {
 		position: relative;
-		background-color: #fff;
+		background-color: $backgroundColor1;
+		border-radius: 6px 6px 0 0;
 		.disp-none {
 			display: none;
 		}
@@ -2897,6 +2898,7 @@ span.text-name {
 			width: 100%;
 			z-index: -1;
 			top: 3em;
+			border-radius: 0 0 6px 6px;
 			.blur-list {
 				opacity: 0.7;
 			}
