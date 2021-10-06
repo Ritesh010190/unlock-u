@@ -465,7 +465,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 									: [],
 					  }
 					: okr;
-			
+
 			let isContributor = false;
 			if (kr && kr.contributors && kr.contributors.length > 0) {
 				kr.contributors.forEach((item: any) => {
@@ -1150,7 +1150,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				>
 					<BecomeContributor
 						{...props}
-						type={becomeAContributor ? 3 : 1}	
+						type={becomeAContributor ? 3 : 1}
 						becomeAContributor={becomeAContributor}
 						myGoalList={myGoalList}
 						krContributorDetailDashboard={krContributorDetailDashboard}

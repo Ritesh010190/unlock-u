@@ -1012,10 +1012,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													handleIsPrivate(event);
 												}}
 												disabled={
-													(
-														!goalsAttribute?.goalObjectiveId ||
-														(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
-													)
+													!goalsAttribute?.goalObjectiveId ||
+													(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
 												}
 											/>
 										</Grid>
@@ -1076,7 +1074,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	disabled={
 																		!(
 																			!goalsAttribute?.goalObjectiveId ||
-																			(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
+																			(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																				!goalsAttribute.importedId)
 																		)
 																	}
 																/>
@@ -1110,10 +1109,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setShowChips={setShowChips}
 								teamsLoading={teamsLoading}
 								editEnabled={
-									(
-										!goalsAttribute?.goalObjectiveId ||
-										(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
-									)
+									!goalsAttribute?.goalObjectiveId ||
+									(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
 								}
 								callTreeNodes={callTreeNodes}
 								setDeletedNodes={setDeletedNodes}

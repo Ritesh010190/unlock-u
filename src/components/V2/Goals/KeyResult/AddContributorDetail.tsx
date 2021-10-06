@@ -562,7 +562,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									...krContributorDetailDashboard,
 									keyResult: value,
 								});
-									
 							}}
 							multiline
 							error={
