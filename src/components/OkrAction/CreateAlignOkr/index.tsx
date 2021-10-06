@@ -109,15 +109,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
-	//const createNew = getLocalStorageItem('createNew') || '';
-	useEffect(() => {
-		//const createNew = getLocalStorageItem('createNew') || '';
-		//if (createNew === 'active') {
-		//console.log(createNew);
-		//showAddGoalForm(true);
-		//removeLocalStorageItem(createNew);
-		//}
-	});
+
 	return (
 		<React.Fragment>
 			{!isLocked && !currentUser && isCurrentCycle() && (

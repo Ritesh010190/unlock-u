@@ -15,7 +15,7 @@ export const TourBand: React.FC<any> = (props) => {
 					<Box className='action-area'>
 						<Typography variant='body1'>Let’s explore together!</Typography>
 						<Typography>I am here to guide you to make the most out of OKRs.</Typography>
-						<OKRButton className='button-white-bg' text={'Guide me!'} />
+						<OKRButton className='button-white-bg' text={'Guide me!'} handleClick={props.handleClose} />
 					</Box>
 				</Box>
 			</Box>

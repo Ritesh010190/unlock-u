@@ -23,7 +23,6 @@ import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg'
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 import { TourBand } from './TourBand';
-import { setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
@@ -35,10 +34,34 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
+	const scrollTo = () => {
+		let element = document.getElementById('dashboard');
 
+		if (element) {
+			let eleHeight = element!.offsetHeight;
+			let topPos = element!.offsetTop;
+			let finalPos = topPos + eleHeight;
+			//topPos = topPos ? topPos - 50 : 0;
+
+			setTimeout(function () {
+				window.scroll({ top: finalPos - 120, left: 0, behavior: 'smooth' });
+			}, 500);
+		}
+	};
 	const handleClose = () => {
 		setOpenModal(false);
-		setLocalStorageItem('createNew', 'active');
+		scrollTo();
+		if (document.getElementById('dashboard')) {
+			scrollTo();
+		} else {
+			setTimeout(function () {
+				window.scroll({ top: 150, left: 0, behavior: 'smooth' });
+			}, 500);
+		}
+		setTimeout(() => {
+			window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
+			props.showAddGoalForm(true);
+		}, 2200);
 	};
 	const handleCloseBoard = () => {
 		setOpenModal(false);
@@ -534,7 +557,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} />
+			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} handleClose={handleClose} {...props} />
 		</Fragment>
 	);
 };
