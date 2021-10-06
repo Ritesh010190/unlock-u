@@ -839,7 +839,7 @@
 }
 .accepted-text {
 	background: rgba(3, 167, 59, 0.2);
-	padding: 0.125em 0.4375em;
+	padding: 0.125em 0.625em;
 	color: #07814f !important;
 	@include border-radius(3px);
 	font-weight: $fontWeightBold !important;
@@ -847,21 +847,21 @@
 }
 .declined-text {
 	background: rgba(255, 0, 0, 0.2);
-	padding: 0.125em 0.4375em;
+	padding: 0.125em 0.625em;
 	color: $backgroundColor6 !important;
 	@include border-radius(3px);
 	font-weight: $fontWeightBold !important;
 }
 .pending-text {
 	background: $color9Light2;
-	padding: 0.125em 0.4375em;
+	padding: 0.125em 0.625em;
 	@include border-radius(3px);
 	color: $color9 !important;
 	font-weight: $fontWeightBold !important;
 }
 .self-text {
 	background: $color9Light2;
-	padding: 0.125em 0.4375em;
+	padding: 0.125em 0.625em;
 	color: $color9 !important;
 	@include border-radius(3px);
 	font-weight: $fontWeightBold !important;
