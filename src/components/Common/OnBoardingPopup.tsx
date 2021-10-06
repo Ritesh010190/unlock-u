@@ -23,6 +23,7 @@ import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg'
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 import { TourBand } from './TourBand';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
@@ -35,6 +36,10 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
 
+	const handleClose = () => {
+		setOpenModal(false);
+		setLocalStorageItem('createNew', 'active');
+	};
 	const handleCloseBoard = () => {
 		setOpenModal(false);
 		setOpenTourBand(true);
@@ -234,7 +239,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>Create your OKRs.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleCloseBoard} />
+												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleClose} />
 											</Box>
 										</Box>
 										<Box className='slide-image'>
