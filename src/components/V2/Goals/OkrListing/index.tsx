@@ -1781,7 +1781,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if(currentDashboardTab){
+		if (currentDashboardTab) {
 			currentDashboardTab(tabValue);
 		}
 	}, [tabValue]);
