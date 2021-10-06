@@ -133,7 +133,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 					showChips={showChips}
 					setShowChips={setShowChips}
 					teamsLoading={teamsLoading}
-					editEnabled={false}
+					editEnabled={true}
 					callTreeNodes={() => {
 						setShowTeamsOkr(true);
 					}}
