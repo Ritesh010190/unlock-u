@@ -7,7 +7,7 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
-import { userIdentity } from '../config/utils';
+import { userIdentity, currentCycle } from '../config/utils';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
@@ -176,6 +176,7 @@ export const request = async (path, data, method) => {
 			OriginHost: originHost,
 			TenantId: tenantId,
 			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -185,6 +186,7 @@ export const request = async (path, data, method) => {
 			OriginHost: originHost,
 			TenantId: tenantId,
 			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -215,6 +217,7 @@ export const uploadFile = (url, formData) => {
 		Origin: originHost,
 		TenantId: tenantId,
 		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};
