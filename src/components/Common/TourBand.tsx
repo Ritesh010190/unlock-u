@@ -4,9 +4,11 @@ import { TourBandArrow } from '../../config/svg/CommonSvg';
 import author from '../../images/avatar.svg';
 import { OKRButton } from './OKRButton';
 
-export const TourBand = () => {
+export const TourBand: React.FC<any> = (props) => {
 	return (
-		<Box className='tour-band'>
+		<Box
+			className={`tour-band ${props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''}`}
+		>
 			<Box className='guide-me-tour-action'>
 				<Box className='guided-intro'>
 					<img src={author} alt='author' />

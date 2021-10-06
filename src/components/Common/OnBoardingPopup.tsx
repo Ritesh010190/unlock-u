@@ -1,4 +1,4 @@
-import React, { useState, Fragment, useRef } from 'react';
+import React, { useState, Fragment, useRef, useEffect } from 'react';
 import { Box, Link, List, ListItem, Typography } from '@material-ui/core';
 import Modal from '@material-ui/core/Modal';
 import Slider from 'react-slick';
@@ -22,19 +22,41 @@ import krFlag from '../../images/krFlag.svg';
 import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg';
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
+import { TourBand } from './TourBand';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
 	const [selectedSlider, setSelectedSlider] = useState<string>('iKnow');
 	const [okrSlide, setOkrSlide] = useState<number>(0);
 	const [openVideo, setOpenVideo] = useState(false);
+	const [openTourBand, setOpenTourBand] = useState(false);
+	const [openTourBandText, setOpenTourBandText] = useState(false);
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
 
 	const handleCloseBoard = () => {
 		setOpenModal(false);
+		setOpenTourBand(true);
 	};
+	useEffect(() => {
+		if (openTourBand) {
+			setTimeout(() => {
+				setOpenTourBand(false);
+			}, 2000);
+			setTimeout(() => {
+				setOpenTourBandText(true);
+			}, 2500);
+		}
+		if (openTourBandText) {
+			setTimeout(() => {
+				setOpenTourBandText(false);
+			}, 1500);
+		}
+		//	return () => {
+		//	clearTimeout(timeout);
+		//};
+	});
 	function NextArrow(props: any) {
 		const { className, onClick, currentSlide } = props;
 		return (
@@ -507,6 +529,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
+			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} />
 		</Fragment>
 	);
 };

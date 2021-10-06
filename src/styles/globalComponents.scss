@@ -1590,6 +1590,14 @@
 	&:hover {
 		left: 0px;
 	}
+	&.active-band {
+		left: 0;
+	}
+	&.openTourBandText {
+		.tour-band-txt {
+			opacity: 1;
+		}
+	}
 	.guide-me-tour-action {
 		z-index: 9990;
 		padding: 21px 12px 50px 12px;
@@ -1638,6 +1646,8 @@
 		max-width: 116px;
 		padding-top: 54px;
 		pointer-events: none;
+		opacity: 0;
+		transition: 0.5s;
 		svg {
 			position: absolute;
 			top: 2px;
