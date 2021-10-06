@@ -36,7 +36,7 @@ export const currentCycle = () => {
 			Symbol: cycleDetail.symbol,
 			CycleYear: cycleDetail.cycleYear,
 			CycleStartDate: cycleDetail.cycleStartDate,
-			CycleEndDate: cycleDetail.cycleEndDate
+			CycleEndDate: cycleDetail.cycleEndDate,
 		};
 		var stringifyJson = JSON.stringify(cycleModel);
 		var encryptData = getEncryptString(stringifyJson);
