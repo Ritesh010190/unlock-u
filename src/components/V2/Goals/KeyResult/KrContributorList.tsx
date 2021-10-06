@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Box,
 	List,
@@ -12,10 +12,9 @@ import {
 	Tooltip,
 	MenuList,
 	MenuItem,
-	ListItemText,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon, SortIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -46,14 +45,20 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onEditContributor,
 		goalTypeId,
 		dueCycle,
+		openPopper,
+		setOpenPopper,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 	const { year, quarterSymbol } = getCurrentQuarterAndYear();
+	const [filteredConList, setFilteredConList] = useState([]);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
 	useEffect(() => {
 		setAddOpen(false);
+		setFilteredConList(contributorDetails);
 	}, [contributorDetails]);
 
 	const getMetricDetails = () => {
@@ -192,6 +197,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 			</Box>
 		);
 	};
+	const handleToggle = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(e.currentTarget);
+		setOpenPopper((prev: any) => !prev);
+	};
 	const getContributorStatus = (item: any, type: Number) => {
 		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
 		if (item.isSelfCreation === true) {
@@ -201,27 +212,61 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 
 	const getStatusList = () => {
-		debugger;
 		const statuses =
 			contributorDetails.length &&
 			contributorDetails.map((item: any) => {
 				return getContributorStatus(item, 1);
 			});
 		const uniqueStatus: any = [];
-		statuses.map((sts: any) => {
-			if (uniqueStatus.indexOf(sts) === -1) {
-				uniqueStatus.push(sts);
-			}
-		});
-		const statusList = uniqueStatus.map((item: any) => {
-			return <MenuItem>{item}</MenuItem>;
-		});
-		return statusList;
+		statuses &&
+			statuses.map((sts: any) => {
+				if (uniqueStatus.indexOf(sts) === -1) {
+					uniqueStatus.push(sts);
+				}
+				return true;
+			});
+		return (
+			<MenuList>
+				{uniqueStatus &&
+					uniqueStatus.map((item: any) => {
+						return (
+							<MenuItem
+								key={`menu-item-${item}`}
+								onClick={(e) => {
+									setOpenPopper(false);
+									filterContributor(item);
+								}}
+							>
+								{item}
+							</MenuItem>
+						);
+					})}
+				{uniqueStatus.length > 1 && <MenuItem>{t('viewAll')}</MenuItem>}
+			</MenuList>
+		);
+	};
+
+	const filterContributor = (item: any) => {
+		let getFilteredList = [];
+		if (item === 'Self') {
+			getFilteredList =
+				contributorDetails.length &&
+				contributorDetails.filter((i: any) => {
+					return i.isSelfCreation;
+				});
+		} else {
+			getFilteredList =
+				contributorDetails.length &&
+				contributorDetails.filter((i: any) => {
+					return getKRStatus(parseInt(i?.krStatusId || 1)) === item;
+				});
+		}
+		setFilteredConList(getFilteredList);
 	};
 
 	return (
 		<Box className='contributors-list-panel'>
-			{contributorDetails && contributorDetails.length ? (
+			{filteredConList && filteredConList.length ? (
 				<Box className='kr-contributor-listing' onClick={() => {}}>
 					<Box className='kr-contributor-list-head'>
 						<List component='ul' disablePadding>
@@ -244,17 +289,19 @@ export const KrContributorList: React.FC<any> = (props) => {
 								<Typography variant='body2' className=''>
 									{t('acceptance')}
 								</Typography>
+								<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 								<OKRPopper
 									{...props}
+									open={openPopper}
 									popperClassName='popper-menu-list acceptance-menu-list'
-									children={<MenuList>{getStatusList()}</MenuList>}
+									children={getStatusList()}
 								/>
 							</ListItem>
 						</List>
 					</Box>
 					<Box className='kr-contributor-list-content'>
-						{contributorDetails.length ? (
-							contributorDetails.map((item: any) => (
+						{filteredConList.length ? (
+							filteredConList.map((item: any) => (
 								<Box
 									key={item.employeeId}
 									className={`kr-contributor-list-row ${
