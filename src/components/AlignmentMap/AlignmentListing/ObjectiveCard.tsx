@@ -457,10 +457,22 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										label={okr.teamName}
 										title={okr.teamName}
 									/>
+								</Box>
+							) : (
+								<Fragment>
+									{okr?.isPrivate === false ? (
+										<OKRButton className='button-gray-kr ' text={t('individualLabel')} icon={<IndividualSmallIcon />} />
+									) : (
+										<OKRButton className='button-gray-kr ' text={t('privateLabel')} icon={<PrivateIcon />} />
+									)}
+								</Fragment>
+							)}
+							{okr.parentTeamDetails && okr.parentTeamDetails.teamName && (
+								<Box className='teams-chips'>
 									<Chip
 										style={{
-											backgroundColor: getRandomBackgroundColor(okr.backGroundColorCode),
-											color: getRandomColor(okr.colorCode),
+											backgroundColor: getRandomBackgroundColor(okr.parentTeamDetails.backGroundColorCode),
+											color: getRandomColor(okr.parentTeamDetails.colorCode),
 										}}
 										icon={
 											<svg width='11' height='11' viewBox='0 0 11 11' fill='none' xmlns='http://www.w3.org/2000/svg'>
@@ -484,19 +496,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												/>
 											</svg>
 										}
-										label={okr.teamName}
-										title={okr.teamName}
+										label={okr.parentTeamDetails.teamName}
+										title={okr.parentTeamDetails.teamName}
 									/>
 								</Box>
-							) : (
-								<Fragment>
-									{okr?.isPrivate === false ? (
-										<OKRButton className='button-gray-kr ' text={t('individualLabel')} icon={<IndividualSmallIcon />} />
-									) : (
-										<OKRButton className='button-gray-kr ' text={t('privateLabel')} icon={<PrivateIcon />} />
-									)}
-								</Fragment>
 							)}
+
 							{okr.okrViewKeyResults &&
 								okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
 									<Box className='action-message-wrap'>
