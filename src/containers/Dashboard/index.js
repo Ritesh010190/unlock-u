@@ -51,6 +51,7 @@ import {
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter } from '../../action/alignment';
+import { getOnboarding, updateOnboarding } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -65,6 +66,7 @@ import {
 	showGuidedTour,
 	getGuidedTourData,
 	currentDashboardTab,
+	userClosedGuidedTour,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -218,6 +220,9 @@ const mapDispatchToProps = (dispatch) =>
 			showGuidedTour,
 			getGuidedTourData,
 			currentDashboardTab,
+			userClosedGuidedTour,
+			getOnboarding,
+			updateOnboarding,
 		},
 		dispatch
 	);

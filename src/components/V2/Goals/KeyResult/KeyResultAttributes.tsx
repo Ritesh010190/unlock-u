@@ -106,14 +106,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
-			setGoalTypeId(goalDetail.okr.goalTypeId);
+			setGoalTypeId(goalDetail.okr.goalTypeId ? goalDetail.okr.goalTypeId : 2);
 		}
 	}, [goalDetail]);
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
-		if (showAttributeDrawer && actionType !== 'editKR') {
-			setGoalTypeId(objectiveDetail.goalTypeId);
+		if (actionType !== 'editKR') {
+			setGoalTypeId(objectiveDetail.goalTypeId ? objectiveDetail.goalTypeId : 2);
 		}
 	}, [objectiveDetail]);
 
@@ -974,7 +974,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									checkAlignStatus={props.checkAlignStatus}
 									keyData={keyData}
 									kr={goalDetail.kr}
-									okr={goalDetail.okr}
+									okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
 									okrMasterData={okrMasterData}
 									durationCycleDetail={durationCycleDetail}
 									currentUser={currentUser}

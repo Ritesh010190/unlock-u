@@ -588,13 +588,18 @@
 		margin-right: 0.5em;
 	}
 	.teams-chips {
-		margin: 0px;
+		margin: 0 0.5em 0 0;
+
 		.MuiChip-root {
-			margin: 0 0.5em 0 0;
+			margin: 0 0 0 0;
 			&:first-child:last-child,
 			&:last-child {
 				margin-right: 0;
 			}
+		}
+		svg {
+			margin-left: 8px;
+			width: 10px;
 		}
 	}
 	.objective-section {
@@ -906,7 +911,8 @@
 	button {
 		padding: 0;
 		min-width: auto;
-		top: 0px;
+		top: 50%;
+		margin-top: -9px;
 		.MuiTouchRipple-root {
 			display: none;
 		}

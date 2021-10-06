@@ -18,7 +18,11 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		const objectiveData = clone(okr);
 		const myObj =
 			KRType === 'WithParent'
-				? { objectiveName: objectiveData?.objectiveName || '', goalObjectiveId: objectiveData?.goalObjectiveId }
+				? {
+						objectiveName: objectiveData?.objectiveName || '',
+						goalObjectiveId: objectiveData?.goalObjectiveId,
+						goalTypeId: okr.goalTypeId,
+				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
 		// eslint-disable-next-line react-hooks/exhaustive-deps

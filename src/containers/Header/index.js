@@ -21,6 +21,7 @@ import {
 	updatePrevRoute,
 	getUserById,
 	showGuidedTour,
+	userClosedGuidedTour,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -96,6 +97,7 @@ const mapStateToProps = (state) => {
 
 		guideTourVisible: state.commonReducer.guideTourVisible,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		isClosedByUser: state.commonReducer.isClosedByUser,
 	};
 };
 
@@ -154,6 +156,7 @@ const mapDispatchToProps = (dispatch) =>
 			personalFeedbackAcceptReject,
 			setAlignmentMapAction,
 			showGuidedTour,
+			userClosedGuidedTour,
 		},
 		dispatch
 	);
