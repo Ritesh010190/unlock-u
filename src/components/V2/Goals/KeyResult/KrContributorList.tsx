@@ -240,14 +240,24 @@ export const KrContributorList: React.FC<any> = (props) => {
 							</MenuItem>
 						);
 					})}
-				{uniqueStatus.length > 1 && <MenuItem>{t('viewAll')}</MenuItem>}
+				<MenuItem
+					key={`menu-item-all`}
+					onClick={(e) => {
+						setOpenPopper(false);
+						filterContributor('all');
+					}}
+				>
+					{t('viewAll')}
+				</MenuItem>
 			</MenuList>
 		);
 	};
 
 	const filterContributor = (item: any) => {
 		let getFilteredList = [];
-		if (item === 'Self') {
+		if (item === 'all') {
+			getFilteredList = contributorDetails;
+		} else if (item === 'Self') {
 			getFilteredList =
 				contributorDetails.length &&
 				contributorDetails.filter((i: any) => {
