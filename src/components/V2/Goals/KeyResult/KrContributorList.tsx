@@ -28,7 +28,6 @@ import {
 } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
-import { OkrPopperMenu } from '../../../OkrAction/OkrPopperMenu';
 import { OKRPopper } from '../../../Common/OKRPopper';
 
 export const KrContributorList: React.FC<any> = (props) => {
