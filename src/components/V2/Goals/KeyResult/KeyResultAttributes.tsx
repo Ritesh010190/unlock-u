@@ -106,14 +106,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
-			setGoalTypeId(goalDetail.okr.goalTypeId);
+			setGoalTypeId(goalDetail.okr.goalTypeId ? goalDetail.okr.goalTypeId : 2);
 		}
 	}, [goalDetail]);
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
 		if (actionType !== 'editKR') {
-			setGoalTypeId(objectiveDetail.goalTypeId);
+			setGoalTypeId(objectiveDetail.goalTypeId ? objectiveDetail.goalTypeId : 2);
 		}
 	}, [objectiveDetail]);
 
