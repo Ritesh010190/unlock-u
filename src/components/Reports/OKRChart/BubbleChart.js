@@ -195,7 +195,7 @@ const BubbleChart = ({
 							const contributorsCount = options.point.z;
 							const contributors = options.point.objectiveDetails.contributors.filter((item) => item.score > 0);
 							if (contributorsCount > 0 && contributors.length > 0) {
-								setShowDetails(true);
+								// setShowDetails(true);
 
 								storeDataBeforeHover(contributors);
 								getOKRDetails(contributors);
