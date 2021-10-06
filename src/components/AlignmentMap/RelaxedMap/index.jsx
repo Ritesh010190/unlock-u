@@ -514,7 +514,7 @@ export default class RelaxedMap extends SampleBase {
 			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
 			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			diagramOkrHelper['ref_overview'] = ref_overview;
-			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, true);
 			//this.updateOverview();
 		}
 	}
@@ -641,6 +641,16 @@ export default class RelaxedMap extends SampleBase {
 							}}
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
+							}}
+							pageSettings={{
+								// Sets the PageOrientation for the diagram to page
+								orientation: 'Landscape',
+								// Sets the Page Break for diagram
+								showPageBreaks: false,
+								// Defines the background color and image  of diagram
+								background: {
+									color: 'none',
+								},
 							}}
 							scrollChange={() => {
 								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {

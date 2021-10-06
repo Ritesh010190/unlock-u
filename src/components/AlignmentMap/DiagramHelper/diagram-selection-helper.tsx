@@ -299,19 +299,19 @@ export class DiagramSelectionHelper {
 			}
 		}
 	}
-	RefreshLayout() {
-		this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);
+	RefreshLayout(node: any, isContributor: any) {
+		this.diagramLayoutHelper.LayoutOnExpOrCOl(this.diagramIns, this.diagramOkrHelper, node, isContributor);
 		let ins = this;
-		if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
-			setTimeout(() => {
-				while (ins.laterVisibleObj.length > 0) {
-					ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
-				}
-				setTimeout(() => {
-					ins.diagramOkrHelper.updateOverview();
-				}, 20);
-			}, 20);
-		}
+		// if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
+		// 	setTimeout(() => {
+		// 		while (ins.laterVisibleObj.length > 0) {
+		// 			ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
+		// 		}
+		// 		setTimeout(() => {
+		// 			ins.diagramOkrHelper.updateOverview();
+		// 		}, 20);
+		// 	}, 20);
+		// }
 	}
 	GetToggleValue(diagramIns: any, edges: any, nodeTypeName: string, isVirtual: boolean) {
 		let virtualPropName = nodeTypeName == 'sourceID' ? 'isParentVirtualLink' : 'isVirtualLink';
@@ -319,9 +319,9 @@ export class DiagramSelectionHelper {
 			let line = diagramIns.connectors.find((n: any) => n.id === edges[i]);
 			let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
 			if (node.data[virtualPropName] === isVirtual) {
-				return node.visible;
+				return node.data.visible;
 			} else if (!node.data[virtualPropName] && !isVirtual) {
-				return node.visible;
+				return node.data.visible;
 			}
 		}
 		return false;
@@ -340,7 +340,7 @@ export class DiagramSelectionHelper {
 			) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', false);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, false, false);
-				this.RefreshLayout();
+				this.RefreshLayout(actualNode, true);
 				return;
 			}
 			if (
@@ -351,19 +351,19 @@ export class DiagramSelectionHelper {
 			) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', false);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, true, false);
-				this.RefreshLayout();
+				this.RefreshLayout(actualNode, false);
 				return;
 			}
 			if (type === 'virtualcontributor' && actualNode.data.isMyOkr) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', true);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, false, true);
-				this.RefreshLayout();
+				this.RefreshLayout(actualNode, true);
 				return;
 			}
 			if (type === 'virtualparent' && actualNode.data.isMyOkr) {
 				let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', true);
 				this.ToggleNodeVisibility(actualNode, true, !toggle, true, true);
-				this.RefreshLayout();
+				this.RefreshLayout(actualNode, true);
 				return;
 			}
 		}
@@ -411,7 +411,8 @@ export class DiagramSelectionHelper {
 		if (!visibility) {
 			this.SetObjVisibility(node, visibility);
 		} else {
-			this.laterVisibleObj.push(node);
+			//this.laterVisibleObj.push(node);
+			this.SetObjVisibility(node, visibility);
 		}
 	}
 	ToggleNodeVisibility(
@@ -449,7 +450,8 @@ export class DiagramSelectionHelper {
 			if (!toggleVisibility) {
 				this.SetElementVisibility(con.id, toggleVisibility);
 			} else {
-				this.laterVisibleObj.push(con);
+				//this.laterVisibleObj.push(con);
+				this.SetElementVisibility(con.id, toggleVisibility);
 			}
 		} else if (
 			(isVirtual && !connectedNode.data[virtualPropName]) ||
@@ -466,7 +468,8 @@ export class DiagramSelectionHelper {
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
 				con.sourceDecorator.shape = 'None';
 				con.targetDecorator.shape = 'None';
-				this.laterVisibleObj.push(con);
+				this.SetElementVisibility(con.id, toggleVisibility);
+				//this.laterVisibleObj.push(con);
 			}
 		}
 

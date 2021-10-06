@@ -464,7 +464,8 @@ export class DiagramOkrHelper {
 	//#endregion
 
 	//#region - Okr Labels Creation
-	CreateOkrLabels(diagramIns: any, myOkrData: any) {
+	CreateTopLabels(diagramIns: any, myOkrData: any) {
+		DiagramHelperUtil.TimerStart('okr label top');
 		let x = myOkrData[0].offsetX;
 		let y = myOkrData[0].offsetY;
 		let h = myOkrData[0].height;
@@ -518,7 +519,13 @@ export class DiagramOkrHelper {
 			conTitle.width,
 			conTitle.text
 		);
+		DiagramHelperUtil.TimerEnd('okr label top end');
+	}
+
+	CreateInfoLabels(diagramIns: any, myOkrData: any) {
+		DiagramHelperUtil.TimerStart('info label distance node');
 		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
+		DiagramHelperUtil.TimerEnd('info label distance node done');
 	}
 
 	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
