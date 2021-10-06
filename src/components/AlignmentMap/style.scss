@@ -906,7 +906,8 @@
 	button {
 		padding: 0;
 		min-width: auto;
-		top: 0px;
+		top: 50%;
+		margin-top: -9px;
 		.MuiTouchRipple-root {
 			display: none;
 		}
