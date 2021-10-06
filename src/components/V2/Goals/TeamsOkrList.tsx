@@ -17,6 +17,7 @@ import { AddContributorDetail } from './KeyResult/AddContributorDetail';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { OKRButton } from '../../Common/OKRButton';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
+import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 
 export const TeamsOkrList: React.FC<any> = (props) => {
 	const {
@@ -414,8 +415,17 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
 									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
+											}
 											return {
 												...item,
+												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -436,8 +446,17 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
 									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
+											}
 											return {
 												...item,
+												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -446,10 +465,20 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 									: [],
 					  }
 					: okr;
+			
+			let isContributor = false;
+			if (kr && kr.contributors && kr.contributors.length > 0) {
+				kr.contributors.forEach((item: any) => {
+					if (item.employeeId === userDetail?.employeeId) {
+						isContributor = true;
+					}
+				});
+			}
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
+							isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),
@@ -859,7 +888,19 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
 				objectiveName: contributorDetail.objectiveName,
+				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
+				IsSelf: true,
+				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
+				GoalTypeId: contributorDetail?.GoalTypeId
+					? contributorDetail?.GoalTypeId
+					: contributorDetail.goalTypeId
+					? contributorDetail.goalTypeId
+					: 2,
 			};
+			if (contributorDetail?.GoalTypeId === 1) {
+				krDetails.IsSelf = false;
+			}
+			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -1107,66 +1148,26 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<Fragment>
-						<AddContributorDetail
-							{...props}
-							type={becomeAContributor ? 3 : 1}
-							goalList={myGoalList}
-							krContributorDetailDashboard={krContributorDetailDashboard}
-							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-							defaultKRDashboardDateError={krAttrDateError}
-							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-							onSaveContributorDetailClick={onSaveContributorDetailClick}
-							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-							selectedContributorDetails={selectedContributorDetails}
-							getCurrencyIcon={getCurrencyIcon}
-							objectiveDetail={objectiveKRDetails.okrDetails}
-							setAssignmentTypeId={setAssignmentTypeId}
-							keyAttribute={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-							keyData={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-						/>
-
-						{!becomeAContributor && (
-							<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-								<OKRButton
-									className='button-blue-text'
-									text={t('cancelBtn')}
-									handleClick={(event: any) => handleAddContributor(event, 'close')}
-								/>
-								<OKRButton
-									disabled={false}
-									className='button-blue-filled'
-									text={t('send')}
-									handleClick={(event: any) => {
-										const datesDifferenceInDays = moment(
-											new Date(krContributorDetailDashboard.startDate || new Date())
-										).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
-										if (Boolean(datesDifferenceInDays)) {
-											setKRAttrDateError({
-												error: t('startDateDueDateError'),
-												helperText: t('startDateDueDateError'),
-												type: 'Date',
-											});
-										} else {
-											if (validateAddContributorForm(krContributorDetailDashboard)) {
-												setKRAttrDateError(defaultKRDateError);
-												onSaveContributorDetailClick &&
-													onSaveContributorDetailClick(event, krContributorDetailDashboard);
-											}
-										}
-									}}
-								/>
-							</Box>
-						)}
-					</Fragment>
+					<BecomeContributor
+						{...props}
+						type={becomeAContributor ? 3 : 1}	
+						becomeAContributor={becomeAContributor}
+						myGoalList={myGoalList}
+						krContributorDetailDashboard={krContributorDetailDashboard}
+						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+						krAttrDateError={krAttrDateError}
+						handleAddContributor={handleAddContributor}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+						getCurrencyIcon={getCurrencyIcon}
+						selectedContributorDetails={selectedContributorDetails}
+						objectiveKRDetails={objectiveKRDetails}
+						setAssignmentTypeId={setAssignmentTypeId}
+						t={t}
+						setKRAttrDateError={setKRAttrDateError}
+						defaultKRDateError={defaultKRDateError}
+						okrMasterData={props.okrMasterData}
+					/>
 				</OKRDrawer>
 			) : (
 				<></>

@@ -55,7 +55,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (
-			selectedMetricDetail &&
+			selectedMetricDetail && selectedMetricDetail.selectedMetric &&
 			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
