@@ -27,6 +27,25 @@ export const userIdentity = () => {
 	}
 };
 
+export const currentCycle = () => {
+	const currentCycleString = getLocalStorageItem('currentCycle');
+	if (currentCycleString) {
+		var cycleDetail = JSON.parse(currentCycleString);
+		var cycleModel = {
+			OrganisationCycleId: cycleDetail.organisationCycleId,
+			Symbol: cycleDetail.symbol,
+			CycleYear: cycleDetail.cycleYear,
+			CycleStartDate: cycleDetail.cycleStartDate,
+			CycleEndDate: cycleDetail.cycleEndDate
+		};
+		var stringifyJson = JSON.stringify(cycleModel);
+		var encryptData = getEncryptString(stringifyJson);
+		return encryptData;
+	} else {
+		return currentCycleString;
+	}
+};
+
 export const getEncryptString = (plainText) => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
