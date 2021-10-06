@@ -311,14 +311,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 				</Box>
-				<CallOutTooltip
+				{/* <CallOutTooltip
 					open={callOut.open}
 					anchorEl={anchorEl}
 					setAnchorEl={setAnchorEl}
 					setCallOut={setCallOut}
 					text={callOut.text}
 					timer={callOut.timer}
-				/>
+				/> */}
 			</Box>
 		</Collapse>
 	);
