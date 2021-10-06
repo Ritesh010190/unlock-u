@@ -45,8 +45,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onEditContributor,
 		goalTypeId,
 		dueCycle,
-		openPopper,
-		setOpenPopper,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -55,6 +53,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 	const [filteredConList, setFilteredConList] = useState([]);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [openPopper, setOpenPopper] = useState<boolean>(false);
 
 	useEffect(() => {
 		setAddOpen(false);
@@ -201,7 +200,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setAnchorEl(e.currentTarget);
-		setOpenPopper((prev: any) => !prev);
+		setOpenPopper((prev) => !prev);
 	};
 	const getContributorStatus = (item: any, type: Number) => {
 		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
@@ -292,7 +291,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 								<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 								<OKRPopper
 									{...props}
-									open={openPopper}
+									openPopper={openPopper}
+									setOpenPopper={setOpenPopper}
+									anchorEl={anchorEl}
+									setAnchorEl={setAnchorEl}
 									popperClassName='popper-menu-list acceptance-menu-list'
 									children={getStatusList()}
 								/>

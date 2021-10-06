@@ -7,12 +7,25 @@ interface OKRPopperProps {
 	children?: React.ReactNode;
 	popperPlacement?: any;
 	popperContainer?: any;
+	openPopper?: any;
+	setOpenPopper?: any;
+	anchorEl?: any;
+	setAnchorEl?: any;
 }
 
 export const OKRPopper: React.FC<OKRPopperProps> = (props) => {
-	const { popperClassName, handlePopperClose, children, popperPlacement, popperContainer } = props;
-	const [openPopper, setOpenPopper] = useState<boolean>(false);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const {
+		popperClassName,
+		handlePopperClose,
+		children,
+		popperPlacement,
+		popperContainer,
+		openPopper,
+		setOpenPopper,
+		anchorEl,
+		setAnchorEl,
+	} = props;
+	const [] = useState<HTMLElement | null>(null);
 
 	const handleClose = (event: any) => {
 		setOpenPopper(false);
@@ -20,6 +33,7 @@ export const OKRPopper: React.FC<OKRPopperProps> = (props) => {
 		handlePopperClose && handlePopperClose(event);
 	};
 
+	console.log(openPopper, 'openPopper');
 	return (
 		<Fragment>
 			<Popper
