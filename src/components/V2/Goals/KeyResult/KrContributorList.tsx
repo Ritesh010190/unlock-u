@@ -239,15 +239,17 @@ export const KrContributorList: React.FC<any> = (props) => {
 							</MenuItem>
 						);
 					})}
-				<MenuItem
-					key={`menu-item-all`}
-					onClick={(e) => {
-						setOpenPopper(false);
-						filterContributor('all');
-					}}
-				>
-					{t('viewAll')}
-				</MenuItem>
+				{uniqueStatus.length > 1 && (
+					<MenuItem
+						key={`menu-item-all`}
+						onClick={(e) => {
+							setOpenPopper(false);
+							filterContributor('all');
+						}}
+					>
+						{t('viewAll')}
+					</MenuItem>
+				)}
 			</MenuList>
 		);
 	};
