@@ -148,7 +148,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					<Box className='teams-chips'>
 						{selectedTeams.map((element: any, index: any) => {
 							if (index < 4) {
-								if (!editEnabled) {
+								if (editEnabled) {
 									return (
 										<>
 											<Tooltip title={element.fullname} arrow>
@@ -240,8 +240,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													<span className='text-name'>{element.fullname}</span>
 												</span>
 												{editEnabled ? (
-													<span></span>
-												) : (
 													<span
 														className='delete-icon'
 														onClick={() => {
@@ -251,6 +249,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 														{' '}
 														<CrossIconSvg />
 													</span>
+												) : (
+													<span></span>
 												)}
 											</div>
 										);
@@ -259,9 +259,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 								})}
 							</Menu>
 						}
-						{editEnabled ? (
-							<span></span>
-						) : selectedTeams.length > 0 ? (
+						{editEnabled && selectedTeams.length > 0 ? (
 							<Tooltip arrow title={'Edit'}>
 								<span className='edit-tree' onClick={callTreeNodes}>
 									<EditTreeIcon />

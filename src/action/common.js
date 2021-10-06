@@ -135,6 +135,13 @@ export const showGuidedTour = (guideTourVisible) => {
 	};
 };
 
+export const userClosedGuidedTour = (isClosedByUser) => {
+	return {
+		type: actionTypes.USER_CLOSED_GUIDED_TOUR,
+		isClosedByUser,
+	};
+};
+
 const fetchGuidedTourDataPending = () => ({
 	type: actionTypes.FETCH_GUIDED_DATA_PENDING,
 });
