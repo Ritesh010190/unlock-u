@@ -1527,7 +1527,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 			</Box>
-			{/* <CallOutTooltip
+			<CallOutTooltip
 				open={callOut.open}
 				anchorEl={anchorEl}
 				setAnchorEl={setAnchorEl}
@@ -1536,7 +1536,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer={callOut.timer}
 				placement={callOut.placement}
 				classname={callOut.classname}
-			/> */}
+			/>
 		</Fragment>
 	);
 };

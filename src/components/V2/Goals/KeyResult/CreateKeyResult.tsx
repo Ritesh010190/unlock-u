@@ -511,7 +511,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					)}
 				</Fragment>
 			)}
-			{/* <CallOutTooltip
+			<CallOutTooltip
 				open={callOut.open}
 				anchorEl={anchorEl}
 				setAnchorEl={setAnchorEl}
@@ -520,7 +520,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				timer={callOut.timer}
 				placement={callOut.placement}
 				classname={callOut.classname}
-			/> */}
+			/>
 		</Fragment>
 	);
 };

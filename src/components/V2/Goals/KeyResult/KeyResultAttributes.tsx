@@ -1013,7 +1013,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
-			{/* <CallOutTooltip
+			<CallOutTooltip
 				open={callOut.open}
 				anchorEl={anchorEl}
 				setAnchorEl={setAnchorEl}
@@ -1022,7 +1022,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				timer={callOut.timer}
 				placement={callOut.placement}
 				classname={callOut.classname}
-			/> */}
+			/>
 		</Fragment>
 	);
 };
