@@ -708,7 +708,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		>
 			<Box className='assign-contributor-label'>
 				<Box display='flex' alignItems='center'>
-					{!currentUser && contributorDetails && contributorDetails.length > 0 ? (
+					{contributorDetails && contributorDetails.length > 0 ? (
 						<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 					) : (
 						<Fragment>

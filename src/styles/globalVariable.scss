@@ -31,6 +31,8 @@ $color9Light1: rgba(98, 98, 98, 0.5);
 $color9Light2: rgba(98, 98, 98, 0.1);
 $color9Light3: rgba(98, 98, 98, 0.3);
 $color9Light4: rgba(98, 98, 98, 0.7);
+$color9Light5: rgba(98, 98, 98, 0.2);
+
 
 $color10: #efefef;
 $color10Light1: rgba(239, 239,239, 0.2);
@@ -69,6 +71,7 @@ $backgroundColor19: #f2f7ff;
 $backgroundColor20: #bdbdbd;
 $backgroundColor21: #e8e9a1;
 $fontFamily: 'DM Sans', sans-serif;
+$fontFamily2: 'indie_flowerregular';
 $fullWidth: 100%;
 $headerHeight: 64px;
 $heading1textSize: 32px;
@@ -80,6 +83,7 @@ $textSize1: 16px;
 $textSize2: 12px;
 $textSize3: 14px;
 $textSize4: 10px;
+$textSize5: 18px;
 $fontWeightBold: 700;
 $fontWeightMed: 500;
 $fontWeightReg: 400;
@@ -354,5 +358,48 @@ $lineHeightSmall2: 14px;
 	100% {
 		opacity: 1;
 		@include transform(translateY(0));
+	}
+}
+
+@-webkit-keyframes fade-in-row {
+	0% {
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	} /* 20% of 5 seconds = 1 second */
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@-moz-keyframes fade-in-row {
+	0% {
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	} /* 20% of 5 seconds = 1 second */
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes fade-in-row {
+	0% {
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	} /* 20% of 5 seconds = 1 second */
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
 	}
 }
