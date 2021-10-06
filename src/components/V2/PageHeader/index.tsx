@@ -162,7 +162,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				{/* )} */}
 			</Box>
 			{/* )} */}
-			<OnBoardingPopup />
+			{/* <OnBoardingPopup /> */}
 		</Fragment>
 	);
 };

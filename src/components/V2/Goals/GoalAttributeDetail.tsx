@@ -1059,9 +1059,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													handleIsPrivate(event);
 												}}
 												disabled={
-													goalsAttribute.goalObjectiveId &&
-													goalsAttribute?.goalObjectiveId != 0 &&
-													goalsAttribute.createdBy != loggedInUserDetail.employeeId
+													!goalsAttribute?.goalObjectiveId ||
+													(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
 												}
 											/>
 										</Grid>
@@ -1122,9 +1121,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	text={item.name}
 																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																	disabled={
-																		goalsAttribute.goalObjectiveId &&
-																		goalsAttribute?.goalObjectiveId !== 0 &&
-																		goalsAttribute.createdBy !== loggedInUserDetail.employeeId
+																		!(
+																			!goalsAttribute?.goalObjectiveId ||
+																			(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																				!goalsAttribute.importedId)
+																		)
 																	}
 																/>
 															)
@@ -1157,9 +1158,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setShowChips={setShowChips}
 								teamsLoading={teamsLoading}
 								editEnabled={
-									goalsAttribute.goalObjectiveId &&
-									goalsAttribute?.goalObjectiveId != 0 &&
-									goalsAttribute.createdBy != loggedInUserDetail.employeeId
+									!goalsAttribute?.goalObjectiveId ||
+									(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
 								}
 								callTreeNodes={callTreeNodes}
 								setDeletedNodes={setDeletedNodes}
@@ -1527,7 +1527,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 			</Box>
-			<CallOutTooltip
+			{/* <CallOutTooltip
 				open={callOut.open}
 				anchorEl={anchorEl}
 				setAnchorEl={setAnchorEl}
@@ -1536,7 +1536,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				timer={callOut.timer}
 				placement={callOut.placement}
 				classname={callOut.classname}
-			/>
+			/> */}
 		</Fragment>
 	);
 };

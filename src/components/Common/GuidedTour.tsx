@@ -4,21 +4,18 @@ import { Box, Typography, Select, MenuItem, OutlinedInput } from '@material-ui/c
 import { SelectArrow } from '../../config/svg/ArrowSvg';
 
 export const GuidedTour: React.FC<any> = (props: any) => {
-	const { getGuidedTourData, guidedTourData, guideTourVisible } = props;
-	const [openTour, setOpenTour] = useState<boolean>(true);
+	const { getGuidedTourData, guidedTourData, guideTourVisible, listOkrResult } = props;
 	const [currentIndex, setCurrentIndex] = useState<number>(0);
+	const [openTour, setOpenTour] = useState<boolean>(true);
 	const [navChangeSelect, setNavChangeSelect] = useState(false);
+	const [filterGuidedTourData, setFilterGuidedTourData] = useState([]);
+	const [steps, setsteps] = useState<any>([]);
 
-	useEffect(() => {
-		if (guideTourVisible) {
-			getGuidedTourData();
-		}
-	}, [guideTourVisible]);
-
+	/**Create Drop down for each Step */
 	const getDropDown = (index: number) => {
 		return (
 			<Select
-				onChange={handleGuidedMenu}
+				onChange={(e: any) => handleGuidedMenu(e)}
 				input={<OutlinedInput />}
 				value={index}
 				className='guided-menu'
@@ -43,22 +40,21 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				<MenuItem disabled value='0'>
 					<em>Tell me about...</em>
 				</MenuItem>
-				{guidedTourData?.entity?.map((item: any, index: number) => (
-					<MenuItem data-set={index} key={index} value={item.guidedId}>
-						{item.guidedTourName}
-					</MenuItem>
-				))}
+				{filterGuidedTourData &&
+					filterGuidedTourData.length > 0 &&
+					filterGuidedTourData.map((item: any, index: number) => (
+						<MenuItem data-set={index} key={index} value={item.guidedId}>
+							{item.guidedTourName}
+						</MenuItem>
+					))}
 			</Select>
 		);
 	};
 
-	const handleGuidedMenu = (e: any, selected: any) => {
-		const { value } = e.target;
-		setCurrentIndex(value);
-		setNavChangeSelect(true);
-	};
-
-	const steps: Array<any> = [
+	/**
+	 * Default steps for guided tour
+	 */
+	const listItems: Array<any> = [
 		{
 			content: (
 				<Box className='guided-tour'>
@@ -69,11 +65,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					{getDropDown(0)}
 				</Box>
 			),
-			//locale: { skip: <Typography aria-label='skip'>SKIP</Typography> },
-
 			placement: 'center',
 			target: 'body',
-			disableScrolling: false,
+			isFixed: true,
+			dataIndex: 0,
+			disableScrolling: true,
 		},
 		{
 			content: (
@@ -90,6 +86,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			),
 			placement: 'bottom-start',
 			target: '.obj-title-wrap',
+			dataIndex: 1,
 		},
 		{
 			content: (
@@ -105,6 +102,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			),
 			target: '.progress-cards-dashboard',
 			placement: 'bottom-start',
+			dataIndex: 2,
 		},
 		{
 			content: (
@@ -121,6 +119,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			),
 			target: '.my-obj-listing-content:first-child',
 			placement: 'top-start',
+			dataIndex: 3,
 		},
 		{
 			content: (
@@ -139,6 +138,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					borderRadius: '50px',
 				},
 			},
+			dataIndex: 4,
 		},
 		{
 			content: (
@@ -152,6 +152,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			),
 			target: '.tenure-stepper .MuiMobileStepper-root',
 			placement: 'bottom-end',
+			dataIndex: 5,
 		},
 		{
 			content: (
@@ -168,23 +169,83 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			),
 			target: '.add-btn',
 			placement: 'bottom-end',
+			dataIndex: 6,
 		},
 	];
 
+	useEffect(() => {
+		if (guidedTourData?.entity?.length > 0) {
+			let allSteps = Object.assign(listItems);
+			//If account is locked remove lock step
+			setsteps(allSteps);
+			if (listOkrResult && listOkrResult.isLocked) {
+				allSteps = allSteps.filter((item: any) => item.dataIndex !== 6);
+				setsteps(allSteps);
+			}
+			//If no okrs remove okr step
+			if (listOkrResult.okrCount === 0) {
+				allSteps = allSteps.filter((item: any) => item.dataIndex !== 3);
+				setsteps(allSteps);
+			}
+		}
+	}, [guidedTourData, filterGuidedTourData]);
+
+	useEffect(() => {
+		if (guideTourVisible) {
+			//GET Guided tour data via API
+			getGuidedTourData();
+		}
+	}, [guideTourVisible]);
+
+	/**
+	 * Filter api response
+	 */
+	useEffect(() => {
+		if (guidedTourData && guidedTourData.entity) {
+			let checkIfUnlocked = [];
+			setFilterGuidedTourData(guidedTourData.entity);
+			if (listOkrResult && listOkrResult.isLocked) {
+				if (guidedTourData && guidedTourData?.entity?.length && guidedTourData?.entity?.length) {
+					checkIfUnlocked = guidedTourData.entity.filter((item: any) => item.guidedId !== 6);
+					setFilterGuidedTourData(checkIfUnlocked);
+				}
+			}
+			if (listOkrResult.okrCount <= 0) {
+				let checkOkrCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 3);
+				setFilterGuidedTourData(checkOkrCount);
+			}
+		}
+	}, [guidedTourData]);
+
+	/**
+	 * Handle dropdown menu
+	 * @param e HTMLEVENT
+	 */
+	const handleGuidedMenu = (e: any) => {
+		const { value } = e.target;
+		//get index of selected item from select box
+		const currentIndex = filterGuidedTourData.map((item: any) => item.guidedId).indexOf(value);
+		setCurrentIndex(currentIndex + 1);
+		setNavChangeSelect(true);
+	};
+
+	/**
+	 * Handle Joyride callback function
+	 * @param data Object
+	 */
 	const handleJoyrideCallback = (data: any) => {
 		const { status, type, index, action, currentIndex } = data;
 		let currentItem = navChangeSelect ? currentIndex : index;
 		if (action === 'close') {
 			props.showGuidedTour(false);
+			props.userClosedGuidedTour(true);
 		}
 		setNavChangeSelect(false);
 		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status) && openTour) {
 			// Need to set our running state to false, so we can restart if we click start again.
-			// setOpenTour(false);
 			props.showGuidedTour(false);
+			props.userClosedGuidedTour(true);
 		} else if (type === EVENTS.STEP_AFTER && currentItem === 0) {
-			// setOpenTour(true);
-			// props.showGuidedTour(false);
 			setCurrentIndex(currentItem + (action === ACTIONS.PREV ? -1 : 1));
 		} else if (type === EVENTS.STEP_AFTER || type === EVENTS.TARGET_NOT_FOUND) {
 			// Update state to advance the tour
@@ -194,11 +255,16 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		}
 	};
 
+	/**Default Joyride method */
 	const getHelpers = (helpers: StoreHelpers) => {
 		// eslint-disable-next-line no-self-assign
 		helpers = helpers;
 	};
 
+	/**
+	 * to default hide beacon element
+	 * @returns JSX
+	 */
 	const HiddenBeacon = () => {
 		return <div style={{ display: 'none' }}></div>;
 	};
