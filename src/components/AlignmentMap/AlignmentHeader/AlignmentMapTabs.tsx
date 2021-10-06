@@ -65,7 +65,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					addTeamOkrFilter(null);
 					addAlignmentFilter([]);
 					setTabButtonFilter('okrView');
-					setTabFilter('compact');
+					setTabFilter('relaxed');
 				}}
 				{...a11yProps(0)}
 			/>
@@ -75,7 +75,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				onClick={() => {
 					addTeamOkrFilter(null);
 					addAlignmentFilter([]);
-					setTabFilter('compact');
+					setTabFilter('relaxed');
 				}}
 				{...a11yProps(1)}
 			/>
@@ -88,7 +88,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 						addTeamOkrFilter(null);
 						addAlignmentFilter([]);
 						addOrganisationFilter([]);
-						setTabFilter('compact');
+						setTabFilter('relaxed');
 						setTabButtonFilter('directReport');
 					}}
 					{...a11yProps(2)}
