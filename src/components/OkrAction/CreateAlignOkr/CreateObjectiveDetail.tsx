@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useRef } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
@@ -9,6 +9,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { CallOutTooltip } from '../CallOutTooltip';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -94,15 +95,41 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const inputRef: any = useRef();
+
+	//callout popup
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
+	const [anchorEl, setAnchorEl] = useState(null);
+	const inputRefOkrTitle: any = useRef();
+	const inputRefOkrSetting: any = useRef();
 	useEffect(() => {
-		const timeout = setTimeout(() => {
-			inputRef.current.focus();
-		}, 100);
-		return () => {
-			clearTimeout(timeout);
-		};
-	}, [inputRef]);
+		if (showAddGoal) {
+			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
+				//Callout for OKR Title Field
+				setAnchorEl(inputRefOkrTitle.current);
+				setCallOut({
+					open: true,
+					timer: 7000,
+					text: `${t('createokrTitleGuidedText')}`,
+				});
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+	}, [inputRefOkrTitle]);
+
+	useEffect(() => {
+		//Callout for Setting OKR Icon
+		if (objectiveDetail?.isTyped && isAutoSaving === false) {
+			setAnchorEl(inputRefOkrSetting.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('settingGuidedText')}`,
+			});
+		}
+	}, [objectiveDetail, isAutoSaving]);
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -121,7 +148,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								rows={2}
 								placeholder={listOkrResult?.isFirstTimeUser ? t('AddFirstObjective') : t('AddAnobjective')}
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
-								inputRef={inputRef}
+								inputRef={inputRefOkrTitle}
 							/>
 						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
@@ -186,7 +213,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						)}
 					</Box>
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-						<Box className='okr-field-actions'>
+						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
 								//title={t('goalAttributeText')}
 								className='settings-btn'
@@ -203,7 +230,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							) : (
 								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
-						</Box>
+						</Typography>
 					) : (
 						<></>
 					)}
@@ -284,9 +311,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 				</Box>
-				{/* ) : (
-					<></>
-				)} */}
+				{/* <CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+				/> */}
 			</Box>
 		</Collapse>
 	);

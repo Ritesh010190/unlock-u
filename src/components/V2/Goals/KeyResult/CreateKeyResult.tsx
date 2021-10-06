@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
@@ -20,6 +20,7 @@ import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
+import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -303,8 +304,40 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const [krFocus, setKrFocus] = useState(false);
-	const handleKRFocus = () => setKrFocus(true);
+	const handleKRFocus = () => {
+		setKrFocus(true);
+		callOutkrTypes();
+	};
 	const handleKRBlur = () => setKrFocus(false);
+
+	//callout popup
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
+	const [anchorEl, setAnchorEl] = useState(null);
+	const inputRefKrType: any = useRef();
+	const inputRefkrSetting: any = useRef();
+	useEffect(() => {
+		//Callout for Setting KR Icon
+		if (keyData?.isTyped && isAutoSaving === false) {
+			setAnchorEl(inputRefkrSetting.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('settingKrGuidedText')}`,
+				placement: '',
+				classname: 'setting-kr-guidedtext',
+			});
+		}
+	}, [keyData, isAutoSaving]);
+	const callOutkrTypes = () => {
+		setAnchorEl(inputRefKrType.current);
+		setCallOut({
+			open: true,
+			timer: 7000,
+			text: `${t('createkrTitleGuidedText')}`,
+			placement: '',
+			classname: 'create-title-guidedtext',
+		});
+	};
 
 	return (
 		<Fragment>
@@ -337,6 +370,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											(isAutoSaving && !keyData.isTyped) ||
 											objectiveDetail?.objectiveName?.trim() === ''
 										}
+										inputRef={inputRefKrType}
+										//onBlur={callOutkrTypes}
 									/>
 								</Box>
 								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
@@ -421,7 +456,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								)}
 							</Box>
 							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-								<Box className='okr-field-actions'>
+								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
 									<OKRButton
 										//title={t('KrAttributeText')}
 										className='settings-btn'
@@ -446,7 +481,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									) : (
 										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 									)}
-								</Box>
+								</Typography>
 							) : (
 								<></>
 							)}
@@ -476,6 +511,16 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					)}
 				</Fragment>
 			)}
+			{/* <CallOutTooltip
+				open={callOut.open}
+				anchorEl={anchorEl}
+				setAnchorEl={setAnchorEl}
+				setCallOut={setCallOut}
+				text={callOut.text}
+				timer={callOut.timer}
+				placement={callOut.placement}
+				classname={callOut.classname}
+			/> */}
 		</Fragment>
 	);
 };
