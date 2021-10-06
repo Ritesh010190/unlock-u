@@ -763,7 +763,7 @@
 	"createokrTitleGuidedText": "Your objectives are short, clear, aspirational goals, that you, your team aim to achieve.",
 	"settingGuidedText": "Attributes include team, owner, date cycle for this objective. Not ready yet, thats okay. You can always come back and add later.",
 	"krOwnerGuidedText": "Kr Owner Guided Text",
-	"krDesGuidedText": "kr Description Guided Text",
+	"krDesGuidedText": "Here is the key result you added.You can edit it here",
 	"krTitleGuidedText": "Here is the key result you added. You can edit it here.",
 	"krDateGuidedText": "Set a due date that challenges you to do your best. By default these are dates from the objective.",
 	"assignmentFor": "How would you like to accept this Key Result?",

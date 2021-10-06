@@ -559,7 +559,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				timer: 7000,
 				text: `${t('krDesGuidedText')}`,
 				placement: 'left-start',
-				classname: 'desGuided',
+				classname: 'krdesGuided',
 			});
 		} else {
 			setAnchorEl(null);
@@ -567,8 +567,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				open: false,
 				timer: 0,
 				text: '',
-				placement: '',
-				classname: '',
+				placement: 'left-start',
+				classname: 'krdesGuided',
 			});
 		}
 	}, [krDesc]);
