@@ -31,6 +31,7 @@ import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
+import { UserAvatar } from '../Common/UserAvatar';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -52,6 +53,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
 	const [sourceContributor, setSourceContributor] = useState<any>();
+	const [parentData, setParentData] = useState<any>({});
 	const filterGoal =
 		goalList &&
 		clone(goalList).filter(
@@ -103,6 +105,12 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 			const { contributors } = okr;
 			const sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
 			setSourceContributor(sourceData);
+		}
+		let contributorsList = keyData && keyData.contributors && keyData.contributors.length
+								? keyData.contributors.slice(0, 1).filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+								: [];
+		if(contributorsList.length>0) {
+			setParentData(contributorsList[0])
 		}
 	}, [okr, kr]);
 
@@ -170,6 +178,13 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
+				{
+					okr.goalTypeId === Enums.ONE && (
+						<UserAvatar
+							userDetails={parentData}
+						/>
+					)
+				}
 				<form className='okr-attributes-form kr-accept-attributes-form' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
 						<Box className='kr-field-row'>

@@ -7,6 +7,7 @@ import { OKRButton } from '../OKRButton';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { AssignmentSelection } from './AssignmentSelection';
+import { UserAvatar } from '../UserAvatar';
 
 export const BecomeContributor: React.FC<any> = (props) => {
 	const {
@@ -30,6 +31,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		type,
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
+	const [parentData, setParentData] = useState<any>({});
 	useEffect(() => {
 		const objectiveData =
 			objectiveKRDetails && objectiveKRDetails.okrDetails
@@ -44,6 +46,13 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				  }
 				: {};
 		setKRContributorDetailDashboard({ ...krContributorDetailDashboard, ...myObj });
+		let contributorsList = objectiveKRDetails && objectiveKRDetails.krDetails && 
+								objectiveKRDetails.krDetails.contributors && objectiveKRDetails.krDetails.contributors.length
+								? objectiveKRDetails.krDetails.contributors.slice(0, 1).filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+								: [];
+		if(contributorsList.length>0) {
+			setParentData(contributorsList[0])
+		}
 	}, []);
 
 	const validateAddContributorForm = (formData: any) => {
@@ -130,6 +139,13 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 			<Box className='okr-drawer-content'>
+				{
+					becomeAContributor && goalTypeId() === Enums.ONE && (
+						<UserAvatar
+							userDetails={parentData}
+						/>
+					)
+				}
 				<AddContributorDetail
 					{...props}
 					type={type}

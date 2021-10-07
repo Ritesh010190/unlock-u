@@ -1677,3 +1677,13 @@
 	}
 }
 }
+
+.user-avatar-main {
+	margin: 1em 0;
+	.user-avatar-inner {
+		display: flex;
+		.contributor-info {
+			margin-left: 1em;
+		}
+	}
+}
