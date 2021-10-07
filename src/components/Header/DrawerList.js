@@ -120,11 +120,10 @@ export default function DrawerList(props) {
 		if (props.openGuidedMenu) {
 			const timeout = setTimeout(() => {
 				inputRefGuidedTourLink.current.focus();
-				//Callout for OKR Title Field
 				setAnchorEl(inputRefGuidedTourLink.current);
 				setCallOut({
 					open: true,
-					timer: 70000000,
+					timer: 5000,
 					text: `${t('guidedTourTooltip')}`,
 				});
 			}, 500);
@@ -217,6 +216,7 @@ export default function DrawerList(props) {
 				setCallOut={setCallOut}
 				text={callOut.text}
 				timer={callOut.timer}
+				iconForText={true}
 				classname={'guided-tour-callout'}
 			/>
 		</Fragment>

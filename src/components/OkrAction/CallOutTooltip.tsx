@@ -2,9 +2,10 @@ import React, { useEffect } from 'react';
 import { ClickAwayListener, Grow, Popper, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
+import { WavingHandIcon } from '../../config/svg/CommonSvg';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
-	const { open, timer } = props;
+	const { open, timer, iconForText } = props;
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
@@ -18,19 +19,31 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [open, timer]);
+	const modifiers = iconForText
+		? {
+				applyStyle: {
+					enabled: true,
+					gpuAcceleration: false,
+				},
+		  }
+		: {};
 	return (
 		<Popper
 			className={props.classname || 'callout-tooltip'}
 			open={open}
 			anchorEl={props.anchorEl}
 			placement={props.placement ? props.placement : 'bottom-start'}
+			modifiers={modifiers}
 		>
 			{({ TransitionProps }) => (
 				<Grow {...TransitionProps}>
 					<ClickAwayListener onClickAway={handleClose}>
 						<>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
-							<Typography variant='body1'>{props.text}</Typography>
+							<Typography variant='body1'>
+								{iconForText && <WavingHandIcon />}
+								{props.text}
+							</Typography>
 						</>
 					</ClickAwayListener>
 				</Grow>

@@ -235,7 +235,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									filterContributor(item);
 								}}
 							>
-								{item}
+								{item === t('selfLabel') ? 'Self Aligned' : item}
 							</MenuItem>
 						);
 					})}
@@ -258,7 +258,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		let getFilteredList = [];
 		if (item === 'all') {
 			getFilteredList = contributorDetails;
-		} else if (item === 'Self') {
+		} else if (item === 'Self Aligned') {
 			getFilteredList =
 				contributorDetails.length &&
 				contributorDetails.filter((i: any) => {
