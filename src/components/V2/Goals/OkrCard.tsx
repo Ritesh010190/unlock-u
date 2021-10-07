@@ -21,6 +21,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getOkrProgressDetails,
+	dateDifferenceInDays,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
@@ -209,6 +210,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
+					setLocalStorageItem('teamId', JSON.stringify(entityList));
 					setTeamDetails(entityList);
 					const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
 					if (crSrTeam !== null) {
@@ -511,6 +513,16 @@ export const OkrCard: React.FC<any> = (props) => {
 		return getCount;
 	};
 
+	const isAnyOkrCreatedBefore = (daysDifference: number = 6) => {
+		const today = new Date();
+		const diff =
+			teamsOKRDetails &&
+			teamsOKRDetails.myGoalOkrResponses.filter(
+				(item: any) => dateDifferenceInDays(today, item.createdOn) > daysDifference
+			);
+		return diff.length;
+	};
+
 	return (
 		<Fragment>
 			<Box className='okr-tabpanel-actions'>
@@ -619,12 +631,16 @@ export const OkrCard: React.FC<any> = (props) => {
 				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
 					<Box className='nudge-message-box'>
 						{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
-							<Box className='nudge-bar'>
-								<Typography variant='body2'>
-									{`No progress in last 7 days. Take the next few mins to update progress.`}
-								</Typography>
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
-							</Box>
+							isAnyOkrCreatedBefore(6) ? (
+								<Box className='nudge-bar'>
+									<Typography variant='body2'>
+										{`No progress in last 7 days. Take the next few mins to update progress.`}
+									</Typography>
+									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
+								</Box>
+							) : (
+								<></>
+							)
 						) : (
 							teamDetails &&
 							teamDetails?.length > 0 && (
