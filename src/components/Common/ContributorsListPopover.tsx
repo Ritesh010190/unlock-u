@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from 'react';
+import React, { Fragment, useState } from 'react';
 import {
 	Avatar,
 	Box,
@@ -78,6 +78,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 	const loggedInUserDetail = currentUser ? currentUser : userDetail;
+	const okrOwnerInfo = okr?.contributors[0]?.designation;
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -243,14 +244,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												}
 											/>
 											{props.viewType === 'okrList' ? (
-												loginUserAvatar?.ownerDesignation && loginUserAvatar?.ownerDesignation.length > 25 ? (
-													<Tooltip title={loginUserAvatar.ownerDesignation} arrow>
-														<Typography variant='body2'>
-															{loginUserAvatar.ownerDesignation.substring(0, 25) + '...'}
-														</Typography>
+												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
+													<Tooltip title={okrOwnerInfo} arrow>
+														<Typography variant='body2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
 													</Tooltip>
 												) : (
-													<Typography variant='body2'>{loginUserAvatar?.ownerDesignation}</Typography>
+													<Typography variant='body2'>{okrOwnerInfo}</Typography>
 												)
 											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 												<Tooltip title={loginUserAvatar.designation} arrow>
