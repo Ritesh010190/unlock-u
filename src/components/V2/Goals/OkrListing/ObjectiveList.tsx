@@ -337,13 +337,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return isContributor;
 	};
-	const checkCanAddKr = (objective: any, kr: any, addbtn= false) => {
+	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
 		if (objective.teamId > 0) {
 			if (
-				objective.importedId === 0 && (
-					objective.owner === userDetail.employeeId ||
-					objective.createdBy === userDetail.employeeId
-				) || 
+				(objective.importedId === 0 &&
+					(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)) ||
 				(addbtn === false && !props.teamsOkr && isKrContributor(objective, kr))
 			) {
 				return hasPendingKr(objective, kr);
@@ -967,16 +965,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								// </Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && (
-								<Fragment>
-									<OKRButton
-										className='add-key-btn'
-										handleClick={(e: any) => addNewKeyResult(e, okr)}
-										icon={<AddIconSvg />}
-										text={'Add Key Result'}
-									/>
-								</Fragment>
-							)}
+							{!showArchiveList &&
+								!isLocked &&
+								!currentUser &&
+								!isCollaboratorOkr(okr) &&
+								checkCanAddKr(okr, null, true) && (
+									<Fragment>
+										<OKRButton
+											className='add-key-btn'
+											handleClick={(e: any) => addNewKeyResult(e, okr)}
+											icon={<AddIconSvg />}
+											text={'Add Key Result'}
+										/>
+									</Fragment>
+								)}
 						</Box>
 					</Collapse>
 					{okr.expand && (
