@@ -185,7 +185,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, [listOkrResult]);
 
-	//close progress if route not 'unlock-me' 
+	//close progress if route not 'unlock-me'
 	useEffect(() => {
 		if (currentRoute !== 'unlock-me') {
 			setLastProgressUpdate({});
