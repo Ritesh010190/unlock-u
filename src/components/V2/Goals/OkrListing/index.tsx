@@ -77,6 +77,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		handleCardClick,
 		setCardDashboard,
 		currentDashboardTab,
+		currentRoute,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -152,7 +153,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
-
+	const [lastProgressUpdate, setLastProgressUpdate] = useState<any>({});
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -183,6 +184,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			setIsListOkrResult(true);
 		}
 	}, [listOkrResult]);
+
+	//close progress if route not 'unlock-me'
+	useEffect(() => {
+		if (currentRoute !== 'unlock-me') {
+			setLastProgressUpdate({});
+			removeLocalStorageItem('lastSavedGoal');
+		}
+	}, [currentRoute]);
 
 	//Reset filter on unmount
 	// useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
@@ -708,6 +717,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			if (okr?.expand) {
 				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+				setLastProgressUpdate(okr);
 			}
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
@@ -1189,6 +1199,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		showApiMsgs={showApiMsgs}
 																		currentUser={currentUser}
 																		{...props}
+																		lastProgressUpdate={lastProgressUpdate}
 																	/>
 																)}
 															</Fragment>
@@ -1800,6 +1811,8 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [tabValue]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		setLastProgressUpdate({});
+		removeLocalStorageItem('lastSavedGoal');
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);

@@ -233,6 +233,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
 		) {
 			return true;
+		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
+			expandKeyResult(null, goal, 'expand');
+			return true;
 		} else if (localStorage.getItem('lastSavedGoal') !== null) {
 			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
 			if (currentOpened.goalObjectiveId === goal.goalObjectiveId) {

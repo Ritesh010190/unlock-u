@@ -5,7 +5,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import author from '../../images/avatar.svg';
-import wavehand from '../../images/waving-hand 1.svg';
+import wavehand from '../../images/waving-hand.svg';
 import { OKRButton } from './OKRButton';
 import slideOne from '../../images/onboarding-slide1.svg';
 import slideTwo from '../../images/onboarding-slide2.svg';

@@ -204,7 +204,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const getContributorStatus = (item: any, type: Number) => {
 		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
 		if (item.isSelfCreation === true) {
-			statusName = t('selfLabel');
+			statusName = t('selfAligned');
 		}
 		return type === 1 ? statusName : statusName.toLowerCase();
 	};
@@ -258,7 +258,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		let getFilteredList = [];
 		if (item === 'all') {
 			getFilteredList = contributorDetails;
-		} else if (item === 'Self') {
+		} else if (item === t('selfAligned')) {
 			getFilteredList =
 				contributorDetails.length &&
 				contributorDetails.filter((i: any) => {
@@ -376,7 +376,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</ListItem>
 
 											<ListItem className='user-col4'>
-												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
+												<Typography
+													variant='body2'
+													className={
+														getContributorStatus(item, 1) === t('selfAligned')
+															? 'self-text'
+															: `${getContributorStatus(item, 2)}-text`
+													}
+												>
 													{getContributorStatus(item, 1)}
 												</Typography>
 												<Box className='btn-wrap'>
