@@ -104,12 +104,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 												label={okr.teamName}
 											/>
 										</Tooltip>
-										{okr.parentTeamDetails && okr.parentTeamDetails.teamName && (
-											<Tooltip title={okr.parentTeamDetails.teamName} arrow>
+										{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
+											<Tooltip title={okr.parentTeamDetail.teamName} arrow>
 												<Chip
 													style={{
-														backgroundColor: getRandomBackgroundColor(okr.parentTeamDetails.backGroundColorCode),
-														color: getRandomColor(okr.parentTeamDetails.colorCode),
+														backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
+														color: getRandomColor(okr.parentTeamDetail.colorCode),
 													}}
 													icon={
 														<svg
@@ -139,8 +139,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 															/>
 														</svg>
 													}
-													label={okr.parentTeamDetails.teamName}
-													//title={okr.parentTeamDetails.teamName}
+													label={okr.parentTeamDetail.teamName}
+													//title={okr.parentTeamDetail.teamName}
 												/>
 											</Tooltip>
 										)}
