@@ -113,6 +113,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 									handleClick={(event: any) => {
 										onHandleAssignmentTypeClick(event, item);
 									}}
+									title={item.toolTip}
 									text={item.name}
 								/>
 							)
