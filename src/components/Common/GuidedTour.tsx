@@ -283,7 +283,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				stepIndex={currentIndex}
 				showSkipButton={false}
 				steps={steps}
-				locale={{ last: 'Got it!' }}
+				locale={{ last: 'Got it!', next: <a title=''>Next</a> }}
 				spotlightPadding={10}
 				styles={{
 					options: {
