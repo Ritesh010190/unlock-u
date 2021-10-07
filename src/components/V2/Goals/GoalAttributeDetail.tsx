@@ -104,6 +104,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const inputRefOkrGoalType: any = useRef();
 	const inputRefOkrOwner: any = useRef();
 	const inputRefOkrDate: any = useRef();
+	const virtualLinkRef: any = useRef();
 
 	useEffect(() => {
 		const timeout = setTimeout(() => {
@@ -176,6 +177,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				classname: 'middle-md-10',
 			});
 		}, 18000);
+		setTimeout(() => {
+			setAnchorEl(virtualLinkRef.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('virtuaLinkGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-10',
+			});
+		}, 36000);
 	};
 
 	useEffect(() => {
@@ -1418,7 +1429,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Typography>
 						<Box className='link-objective pos-rel'>
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+							<Typography
+								component='div'
+								className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'
+								ref={virtualLinkRef}
+							>
 								<Box className='kr-field-row assigned-btn'>
 									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
 										<ul className='objective-ul assigned-link'>
@@ -1494,7 +1509,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										)
 									)}
 								</Box>
-							</Box>
+							</Typography>
 							<LinkObjectivePopover
 								{...props}
 								popperAddClassName={'link-objective-popover'}

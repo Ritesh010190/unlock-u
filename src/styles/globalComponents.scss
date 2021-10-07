@@ -1530,6 +1530,12 @@
 		background: $color1;
 		transform: rotate(45deg);
 	}
+	&[x-placement='top-start'] {
+		&::before {
+			bottom: -0.4em;
+			top: auto;
+		}
+	}
 	&[x-placement='left-start'] {
 		margin-right: 30px;
 		margin-left: 0;

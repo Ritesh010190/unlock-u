@@ -306,7 +306,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => {
 		setKrFocus(true);
-		callOutkrTypes();
+		if (keyData.keyDescription.length === 0) {
+			callOutkrTypes();
+		}
 	};
 	const handleKRBlur = () => setKrFocus(false);
 
@@ -317,7 +319,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const inputRefkrSetting: any = useRef();
 	useEffect(() => {
 		//Callout for Setting KR Icon
-		if (keyData?.isTyped && isAutoSaving === false) {
+		if (inputRefkrSetting && keyData?.isTyped && isAutoSaving === false && keyData.keyDescription.length !== 0) {
 			setAnchorEl(inputRefkrSetting.current);
 			setCallOut({
 				open: true,
@@ -333,7 +335,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setCallOut({
 			open: true,
 			timer: 7000,
-			text: `${t('createkrTitleGuidedText')}`,
+			text: `${
+				placeHolderTxt === 'Add a key result'
+					? `${t('createkrTitleGuidedText')}`
+					: `${t('createkrTitleAnotherGuidedText')}`
+			}`,
 			placement: '',
 			classname: 'create-title-guidedtext',
 		});

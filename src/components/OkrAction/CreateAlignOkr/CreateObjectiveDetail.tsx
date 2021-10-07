@@ -6,7 +6,7 @@ import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { getReadTimer, getUserDetails, getUserName } from '../../../config/utils';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
@@ -109,7 +109,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setAnchorEl(inputRefOkrTitle.current);
 				setCallOut({
 					open: true,
-					timer: 7000,
+					timer: 7000, //`${getReadTimer(t('createokrTitleGuidedText'))}`,
 					text: `${t('createokrTitleGuidedText')}`,
 				});
 			}, 500);
