@@ -439,7 +439,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						} else if (response && response.data && response.data.status === 400) {
 							setLoader(false);
 							const responseAPIMessage = response.data.messageList;
-							setSnackbarProps({ show: true, message: responseAPIMessage, variant: 'error' });
+							const keys = Object.keys(responseAPIMessage);
+							const messages = keys.map((item) => responseAPIMessage[item]);
+							setSnackbarProps({ show: true, message: messages, variant: 'error' });
 						}
 					}
 				} else {
@@ -622,7 +624,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKR',
-				message: t('unSavedItemAlert'),
+				message: t('deleteKrAlert'),
 				module: 'user',
 				details: item,
 			});

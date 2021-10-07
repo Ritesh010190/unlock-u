@@ -109,7 +109,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					<Box className='guided-step-text'>
 						<Typography variant='h4'>Objective(s) and Key Result(s)</Typography>
 						<Typography>
-							These are OKRs created by you, or OKRs (Team, Individual) you are contributong to and required to make
+							These are OKRs created by you, or OKRs (Team, Individual) you are contributing to and required to make
 							progress on.
 						</Typography>
 					</Box>
@@ -198,6 +198,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		if (guideTourVisible) {
 			//GET Guided tour data via API
 			getGuidedTourData();
+			//Stop body scroll if show Guided Tour
+			document.body.style.overflow = 'hidden';
+		} else {
+			//Enable body scroll if hide Guided Tour
+			document.body.style.overflow = 'initial';
 		}
 	}, [guideTourVisible]);
 

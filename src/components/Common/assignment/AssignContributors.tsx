@@ -96,7 +96,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 
 	useEffect(() => {
-		if (showAttributeDrawer && actionType === 'editKR') {
+		if (actionType === 'editKR') {
 			setSelectedContributorDetails({
 				...selectedContributorDetails,
 				objectiveName: okr.objectiveName,
@@ -751,6 +751,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				<Box className='add-more-contri'>
 					<Box className='kr-attribute-avatar-list'>
 						<UserAvatarGroup
+							{...props}
+							t={t}
 							contributorDetails={contributorDetails}
 							handleAddUserClick={onHandleAddUserClick}
 							addButtonClassName='add-btn'

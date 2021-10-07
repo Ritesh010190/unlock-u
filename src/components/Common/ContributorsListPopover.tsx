@@ -334,10 +334,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														{showTeamDetails && item.teamName && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
-																	<span className='external-link'>
-																		{' '}
-																		<ExternalContributorIcon />{' '}
-																	</span>
+																	<Tooltip title={t('externalContributorTooltip')} arrow>
+																		<span className='external-link'>
+																			{' '}
+																			<ExternalContributorIcon />{' '}
+																		</span>
+																	</Tooltip>
 																)}
 																<Tooltip title={item.teamName} arrow>
 																	<Chip

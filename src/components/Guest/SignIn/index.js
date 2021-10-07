@@ -145,6 +145,13 @@ export default function Login(props) {
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
 			setLocalStorageItem('isAbleToDesign', false);
 
+			//bind current cycle data
+			if (props.entity.organisationId) {
+				props.orgCurrentCycleAction(`organisationId=${props.entity.organisationId}`).then((response) => {
+					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
+				});
+			}
+
 			let redirectUrl = getLocalStorageItem('redirectUrl');
 			if (Boolean(redirectUrl)) {
 				redirectUrl = JSON.parse(redirectUrl);
