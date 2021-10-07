@@ -337,12 +337,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return isContributor;
 	};
-	const checkCanAddKr = (objective: any, kr: any) => {
+	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
 		if (objective.teamId > 0) {
 			if (
-				objective.owner === userDetail.employeeId ||
-				objective.createdBy === userDetail.employeeId ||
-				isKrContributor(objective, kr)
+				(objective.importedId === 0 &&
+					(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)) ||
+				(addbtn === false && !props.teamsOkr && isKrContributor(objective, kr))
 			) {
 				return hasPendingKr(objective, kr);
 			}
@@ -746,7 +746,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!isLocked &&
 															!showArchiveList &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-															isKrContributor(okr, kr)
+															userDetail?.employeeId === okr?.owner
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -1005,16 +1005,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								// </Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null) && (
-								<Fragment>
-									<OKRButton
-										className='add-key-btn'
-										handleClick={(e: any) => addNewKeyResult(e, okr)}
-										icon={<AddIconSvg />}
-										text={'Add Key Result'}
-									/>
-								</Fragment>
-							)}
+							{!showArchiveList &&
+								!isLocked &&
+								!currentUser &&
+								!isCollaboratorOkr(okr) &&
+								checkCanAddKr(okr, null, true) && (
+									<Fragment>
+										<OKRButton
+											className='add-key-btn'
+											handleClick={(e: any) => addNewKeyResult(e, okr)}
+											icon={<AddIconSvg />}
+											text={'Add Key Result'}
+										/>
+									</Fragment>
+								)}
 						</Box>
 					</Collapse>
 					{okr.expand && (
