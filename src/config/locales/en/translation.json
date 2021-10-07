@@ -723,6 +723,7 @@
 	"AssignTarget": "Assign Target {{count}}",
 	"AddMoreContributors": "Add more Contributor(s)",
 	"selfLabel": "Self",
+	"selfAligned": "Self Aligned",
 	"findMatch": "I couldn't find a match.",
 	"donotBeSad": "Don't be sad",
 	"tryAgain": "let's try this again...",
