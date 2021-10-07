@@ -1663,3 +1663,10 @@
 		}
 	}
 }
+.guided-btn {
+	.add-btn {
+		transform: scale(1.05);
+		transition: 1s;
+		@include animation(pulse 0.8s infinite);
+	}
+}
