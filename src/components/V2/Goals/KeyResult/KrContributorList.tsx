@@ -376,7 +376,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</ListItem>
 
 											<ListItem className='user-col4'>
-												<Typography variant='body2' className={`${getContributorStatus(item, 2)}-text`}>
+												<Typography
+													variant='body2'
+													className={
+														getContributorStatus(item, 1) === t('selfAligned')
+															? 'self-text'
+															: `${getContributorStatus(item, 2)}-text`
+													}
+												>
 													{getContributorStatus(item, 1)}
 												</Typography>
 												<Box className='btn-wrap'>
