@@ -31,6 +31,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openVideo, setOpenVideo] = useState(false);
 	const [openTourBand, setOpenTourBand] = useState(false);
 	const [openTourBandText, setOpenTourBandText] = useState(false);
+	const [videoId, setvideoId] = useState<string>('Rpa_S0d-yJ0');
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
@@ -133,7 +134,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} />}
+			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} videoId={videoId} {...props} />}
 			<Modal
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
@@ -212,7 +213,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar1} alt='author' />
 											</Box>
@@ -241,7 +248,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -525,7 +538,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -560,6 +579,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
+
 			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} handleClose={handleClose} {...props} />
 		</Fragment>
 	);
