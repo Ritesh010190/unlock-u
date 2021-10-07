@@ -30,6 +30,7 @@ import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 import CircularProgress from './CircularProgress';
 import { NumberFormatComponent } from '../Common/NumberFormat';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const {
@@ -58,7 +59,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [showTime, setShowTime] = useState<boolean>(true);
 	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
 	// const [progressValue, setProgressValue] = useState<number | number[]>(0);
-	let { currentYear } = getQuarterStartEnd();
+	// let { currentYear } = getQuarterStartEnd();
+	let currentYear = getLocalStorageItem('currentYear');
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
 		assignmentTypeId: 0,
