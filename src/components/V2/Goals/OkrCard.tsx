@@ -518,7 +518,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		const diff =
 			teamsOKRDetails &&
 			teamsOKRDetails.myGoalOkrResponses.filter(
-				(item: any) => dateDifferenceInDays(today, item.createdOn) > daysDifference
+				(item: any) => dateDifferenceInDays(item.createdOn, today) > daysDifference
 			);
 		return diff.length;
 	};
