@@ -63,6 +63,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleKebabClick,
 		directReports,
 		openSettingsDrawer,
+		tabValue,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -750,8 +751,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												goalType === 'okr' &&
 												!currentUser &&
 												okr.objectiveType === 1 &&
-												//((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
-												(okr.teamId || (!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+												((okr.teamId &&
+													tabValue === 1 &&
+													okr.owner === userDetail.employeeId &&
+													okr.owner === okr.employeeId) ||
+													(okr.teamId && tabValue !== 1) ||
+													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'key-result-attribute'}
@@ -801,10 +806,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
 												!currentUser &&
-												((kr?.teamId && kr?.owner === userDetail.employeeId) ||
-													(!kr?.teamId && userDetail.employeeId === kr?.employeeId)) &&
-												//((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
-												(kr?.teamId || (!kr?.teamId && userDetail.employeeId === kr?.employeeId)) &&
+												((kr.teamId &&
+													tabValue === 1 &&
+													kr.owner === userDetail.employeeId &&
+													kr.owner === kr.employeeId) ||
+													(kr.teamId && tabValue !== 1) ||
+													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'req-feedback-okr2'}
