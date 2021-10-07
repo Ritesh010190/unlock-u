@@ -59,6 +59,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	};
 
 	const onEditContributor = (e: any, item: any, action: string) => {
+		item.goalTypeId = goalTypeId;
 		setSelectedContibutorD(item);
 		setCurrentScreen(1);
 	};
