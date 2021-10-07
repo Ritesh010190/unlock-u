@@ -847,7 +847,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{props.guideTourVisible && <GuidedTour {...props} />}
+			{<GuidedTour {...props} />}
 		</Fragment>
 	);
 };
