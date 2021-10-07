@@ -664,7 +664,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<Tooltip title={okr.parentTeamDetail.teamName} arrow>
 																	<Chip
 																		style={{
-																			backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
+																			backgroundColor: getRandomBackgroundColor(
+																				okr.parentTeamDetail.backGroundColorCode
+																			),
 																			color: getRandomColor(okr.parentTeamDetail.colorCode),
 																		}}
 																		icon={

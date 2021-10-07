@@ -46,12 +46,17 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				  }
 				: {};
 		setKRContributorDetailDashboard({ ...krContributorDetailDashboard, ...myObj });
-		let contributorsList = objectiveKRDetails && objectiveKRDetails.krDetails && 
-								objectiveKRDetails.krDetails.contributors && objectiveKRDetails.krDetails.contributors.length
-								? objectiveKRDetails.krDetails.contributors.slice(0, 1).filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-								: [];
-		if(contributorsList.length>0) {
-			setParentData(contributorsList[0])
+		let contributorsList =
+			objectiveKRDetails &&
+			objectiveKRDetails.krDetails &&
+			objectiveKRDetails.krDetails.contributors &&
+			objectiveKRDetails.krDetails.contributors.length
+				? objectiveKRDetails.krDetails.contributors
+						.slice(0, 1)
+						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+				: [];
+		if (contributorsList.length > 0) {
+			setParentData(contributorsList[0]);
 		}
 	}, []);
 
@@ -139,13 +144,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 			<Box className='okr-drawer-content'>
-				{
-					becomeAContributor && goalTypeId() === Enums.ONE && (
-						<UserAvatar
-							userDetails={parentData}
-						/>
-					)
-				}
+				{becomeAContributor && goalTypeId() === Enums.ONE && <UserAvatar userDetails={parentData} />}
 				<AddContributorDetail
 					{...props}
 					type={type}
