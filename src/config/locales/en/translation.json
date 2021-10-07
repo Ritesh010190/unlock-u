@@ -757,8 +757,10 @@
 	"assignmentFor": "How would you like to accept this Key Result?",
 	"myTeamOkrTab": "My Team OKRs",
 	"mySelfTab": "My Self",
-	"myTeamOkrTabToolTip": "My Team OKRs",
-	"mySelfTabToolTip": "My Self",
+	"myTeamOkrTabToolTip": "Hey! Not just you but your team members too, can contributr to this OKR if you accept this as your Teams OKR. Progress made by you and your team here will automatically rolled up to this Team OKR you are accepting.",
+	"mySelfTabToolTip": "Hey! you can contribute to this OKR yourself and further assign or request to align, individual contributors from accross the Organisation.",
+	"externalContributorTooltip": "External Contributor",
 	"externalContributor": "External Contributor(s)",
-	"errorTeamRequired": "Please select Team"
+	"errorTeamRequired": "Please select Team",
+	"deleteKrAlert": "Are you sure you wish to delete respective KR?"
 }

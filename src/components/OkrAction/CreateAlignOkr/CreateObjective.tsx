@@ -622,7 +622,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKR',
-				message: t('unSavedItemAlert'),
+				message: t('deleteKrAlert'),
 				module: 'user',
 				details: item,
 			});
