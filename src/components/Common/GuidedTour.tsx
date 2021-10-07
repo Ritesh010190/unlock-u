@@ -6,7 +6,6 @@ import { SelectArrow } from '../../config/svg/ArrowSvg';
 export const GuidedTour: React.FC<any> = (props: any) => {
 	const { getGuidedTourData, guidedTourData, guideTourVisible, listOkrResult } = props;
 	const [currentIndex, setCurrentIndex] = useState<number>(0);
-	const [openTour, setOpenTour] = useState<boolean>(true);
 	const [navChangeSelect, setNavChangeSelect] = useState(false);
 	const [filterGuidedTourData, setFilterGuidedTourData] = useState([]);
 	const [steps, setsteps] = useState<any>([]);
@@ -187,6 +186,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				allSteps = allSteps.filter((item: any) => item.dataIndex !== 3);
 				setsteps(allSteps);
 			}
+
+			if (listOkrResult.keyCount === 0) {
+				allSteps = allSteps.filter((item: any) => item.dataIndex !== 2);
+				setsteps(allSteps);
+			}
 		}
 	}, [guidedTourData, filterGuidedTourData]);
 
@@ -207,7 +211,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	 */
 	useEffect(() => {
 		if (guidedTourData && guidedTourData.entity) {
-			let checkIfUnlocked = [];
+			let checkIfUnlocked: any = [...guidedTourData.entity];
 			setFilterGuidedTourData(guidedTourData.entity);
 			if (listOkrResult && listOkrResult.isLocked) {
 				if (guidedTourData && guidedTourData?.entity?.length && guidedTourData?.entity?.length) {
@@ -218,6 +222,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			if (listOkrResult.okrCount <= 0) {
 				let checkOkrCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 3);
 				setFilterGuidedTourData(checkOkrCount);
+			}
+
+			if (!listOkrResult.keyCount) {
+				let checkKeyCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 2);
+				setFilterGuidedTourData(checkKeyCount);
 			}
 		}
 	}, [guidedTourData]);
@@ -246,7 +255,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			props.userClosedGuidedTour(true);
 		}
 		setNavChangeSelect(false);
-		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status) && openTour) {
+		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status)) {
 			// Need to set our running state to false, so we can restart if we click start again.
 			props.showGuidedTour(false);
 			props.userClosedGuidedTour(true);
@@ -288,7 +297,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				stepIndex={currentIndex}
 				showSkipButton={false}
 				steps={steps}
-				locale={{ last: 'Got it!' }}
+				locale={{ last: 'Got it!', next: <a title=''>Next</a> }}
 				spotlightPadding={10}
 				styles={{
 					options: {
