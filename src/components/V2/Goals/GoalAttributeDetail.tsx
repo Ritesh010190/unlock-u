@@ -186,7 +186,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				placement: 'left-start',
 				classname: 'middle-md-10',
 			});
-		}, 36000);
+		}, 26000);
 	};
 
 	useEffect(() => {
