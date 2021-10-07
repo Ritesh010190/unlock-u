@@ -445,7 +445,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 															<Box className='obj-title-wrap fade'>
 																<img src={OKRFlag} alt={'Okr flag'} />
 																<Typography variant='body1' component='div'>
-																	Improve our IT and Infrastructure
+																	Grow our corporate global business
 																</Typography>
 															</Box>
 															<Box className='objective-arrow fade'>
@@ -463,21 +463,23 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+																	<Typography>Achieve $100 Million in company global sales</Typography>
 																</Box>
 															</ListItem>
 
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Lower cloud backup time by 6 hours</Typography>
+																	<Typography>Achieve 100% year-to-year sales growth</Typography>
 																</Box>
 															</ListItem>
 
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+																	<Typography>
+																		Reduce annual expenditure by 5% for the current fiscal vs previous
+																	</Typography>
 																</Box>
 															</ListItem>
 														</List>
