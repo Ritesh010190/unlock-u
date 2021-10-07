@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
@@ -10,6 +10,7 @@ import Dialog from '@material-ui/core/Dialog';
 import '../../styles/about.scss';
 import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd } from '../../config/utils';
+import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -110,6 +111,28 @@ export default function DrawerList(props) {
 		e.stopPropagation();
 		setAboutUsOpen(value);
 	};
+	//callout popup
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
+	const [anchorEl, setAnchorEl] = useState(null);
+	const inputRefGuidedTourLink = useRef();
+
+	useEffect(() => {
+		if (props.openGuidedMenu) {
+			const timeout = setTimeout(() => {
+				inputRefGuidedTourLink.current.focus();
+				//Callout for OKR Title Field
+				setAnchorEl(inputRefGuidedTourLink.current);
+				setCallOut({
+					open: true,
+					timer: 70000000,
+					text: `${t('guidedTourTooltip')}`,
+				});
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+	}, [inputRefGuidedTourLink]);
 
 	return (
 		<Fragment>
@@ -152,17 +175,16 @@ export default function DrawerList(props) {
 					disabled={
 						props.listOkrSuccess !== 'success' || currentView !== '/unlock-me' || props.dashboardCurrentTab !== 0
 					}
+					ref={inputRefGuidedTourLink}
 				>
-					<Tooltip title={t('guidedTourTooltip')} arrow>
-						<Link
-							onClick={(e) => {
-								props.openGuidedMenu(e);
-							}}
-						>
-							<JourneyIcon />
-							<Typography>{t('guidedTour')}</Typography>
-						</Link>
-					</Tooltip>
+					<Link
+						onClick={(e) => {
+							props.openGuidedMenu(e);
+						}}
+					>
+						<JourneyIcon />
+						<Typography>{t('guidedTour')}</Typography>
+					</Link>
 				</MenuItem>
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
@@ -188,6 +210,15 @@ export default function DrawerList(props) {
 				</MenuItem> */}
 			</MenuList>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
+			<CallOutTooltip
+				open={callOut.open}
+				anchorEl={anchorEl}
+				setAnchorEl={setAnchorEl}
+				setCallOut={setCallOut}
+				text={callOut.text}
+				timer={callOut.timer}
+				classname={'guided-tour-callout'}
+			/>
 		</Fragment>
 	);
 }
