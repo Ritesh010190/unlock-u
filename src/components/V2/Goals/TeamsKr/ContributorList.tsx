@@ -277,10 +277,12 @@ export const ContributorList: React.FC<any> = (props) => {
 																			{selectedUser && selectedUser?.teamName && (
 																				<Box className='teams-chips'>
 																					{selectedUser?.isExternal && (
-																						<span className='external-link'>
-																							{' '}
-																							<ExternalContributorIcon />{' '}
-																						</span>
+																						<Tooltip title={t('externalContributorTooltip')} arrow>
+																							<span className='external-link'>
+																								{' '}
+																								<ExternalContributorIcon />{' '}
+																							</span>
+																						</Tooltip>
 																					)}
 																					<Tooltip title={selectedUser?.teamName} arrow>
 																						<Chip
