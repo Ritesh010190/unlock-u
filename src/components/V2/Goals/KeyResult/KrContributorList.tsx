@@ -204,7 +204,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const getContributorStatus = (item: any, type: Number) => {
 		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
 		if (item.isSelfCreation === true) {
-			statusName = t('selfLabel');
+			statusName = t('selfAligned');
 		}
 		return type === 1 ? statusName : statusName.toLowerCase();
 	};
@@ -235,7 +235,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									filterContributor(item);
 								}}
 							>
-								{item === t('selfLabel') ? t('selfAligned') : item}
+								{item}
 							</MenuItem>
 						);
 					})}
@@ -258,7 +258,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		let getFilteredList = [];
 		if (item === 'all') {
 			getFilteredList = contributorDetails;
-		} else if (item === t('selfLabel')) {
+		} else if (item === t('selfAligned')) {
 			getFilteredList =
 				contributorDetails.length &&
 				contributorDetails.filter((i: any) => {
