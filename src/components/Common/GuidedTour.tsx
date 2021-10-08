@@ -100,7 +100,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				</Box>
 			),
 			target: '.progress-cards-dashboard',
-			placement: 'bottom-start',
+			placement: 'top-start',
 			dataIndex: 2,
 		},
 		{
@@ -200,6 +200,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			getGuidedTourData();
 			//Stop body scroll if show Guided Tour
 			document.body.style.overflow = 'hidden';
+			window.scrollTo(0, 0);
 		} else {
 			//Enable body scroll if hide Guided Tour
 			document.body.style.overflow = 'initial';
