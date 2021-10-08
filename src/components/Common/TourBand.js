@@ -10,9 +10,7 @@ function MyComponent(props) {
 	const { openTourBandText } = props;
 	const { handleClose } = props;
 	return (
-		<Box
-			className={`tour-band ${props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''}`}
-		>
+		<Box className={`tour-band ${openTourBand ? 'active-band' : openTourBandText ? 'openTourBandText' : ''}`}>
 			<Box className='guide-me-tour-action'>
 				<Box className='guided-intro'>
 					<img src={author} alt='author' />
@@ -36,10 +34,11 @@ export const TourBand = (props) => {
 	const { openTourBandText } = props;
 	const { handleClose } = props;
 	const AppendedMyComponent = componentWillAppendToBody(MyComponent);
+
 	return (
 		<>
 			<AppendedMyComponent
-				subtreeContainer={'#my-named-element-to-append-with'}
+				//subtreeContainer={'#my-named-element-to-append-with'}
 				openTourBand={openTourBand}
 				openTourBandText={openTourBandText}
 				handleClose={handleClose}

@@ -1591,21 +1591,18 @@
 }
 @keyframes slide-out {
 	from {
-		//left: -379px;
-		transform: translateX(-379px);
+		left: -379px;
 	}
 	to {
-		//left: 0;
-		transform: translateX(0);
+		left: 0;
 	}
 }
 @keyframes slide-in {
 	0% {
-		transform: translateX(0px);
+		left: 0;
 	}
 	100% {
-		//	left: -379px;
-		transform: translateX(-379px);
+		left: -379px;
 	}
 }
 .no-des {
@@ -1613,7 +1610,8 @@
 		//transition: 1s;
 		//transition-delay: 1s;
 		//transition-duration: 10s;
-		//@include animation(slide-in 1s);
+		@include animation(slide-in 1s);
+		animation-delay: 0.5s;
 		//transform: translateX(-299px);
 	}
 }
@@ -1625,9 +1623,7 @@
 	transition: 1s;
 	z-index: 9999;
 	height: 203px;
-	//transform: translateX(-379px);
 	&:hover {
-		//transform: translateX(0);
 		left: 0;
 		.tour-band-txt {
 			opacity: 0;
@@ -1635,9 +1631,10 @@
 		}
 	}
 	&.active-band {
-		//transition: 1s;
-		@include animation(slide-out 1s);
+		transition: 1s;
 		left: 0;
+		//@include animation(slide-out 1s normal);
+		animation-delay: 0.5s;
 	}
 	&.openTourBandText {
 		.tour-band-txt {

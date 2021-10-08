@@ -73,14 +73,14 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 		if (type === 'skip') {
 			//skip API Call
-			await props.updateOnboarding({ actionType: Enums.skipOnboardingAction, employeeId: userDetail.employeeId });
+			//await props.updateOnboarding({ actionType: Enums.skipOnboardingAction, employeeId: userDetail.employeeId });
 		} else if (type === 'ready') {
 			//ready API Call
-			await props.updateOnboarding({ actionType: Enums.readyOnboardingAction, employeeId: userDetail.employeeId });
+			//await props.updateOnboarding({ actionType: Enums.readyOnboardingAction, employeeId: userDetail.employeeId });
 		}
 
 		//Call Update Onboarding Count
-		props.getOnboarding();
+		//props.getOnboarding();
 	};
 	useEffect(() => {
 		if (openTourBand) {
@@ -88,20 +88,21 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			setTimeout(() => {
 				setOpenTourBand(false);
 				tourBand?.classList.add('no-des');
-			}, 2000);
+				console.log('ddd');
+			}, 4000);
 			setTimeout(() => {
-				//	setOpenTourBandText(true);
-			}, 2500);
+				setOpenTourBandText(true);
+			}, 4500);
 		}
 		if (openTourBandText) {
 			setTimeout(() => {
-				//setOpenTourBandText(false);
+				setOpenTourBandText(false);
 			}, 1500);
 		}
 		//	return () => {
 		//	clearTimeout(timeout);
 		//};
-	}, [openTourBand]);
+	});
 
 	function NextArrow(props: any) {
 		const { className, onClick, currentSlide } = props;
