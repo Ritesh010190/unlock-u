@@ -90,22 +90,21 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			handleDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
 			let contributorsList = [];
-			if( KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length>0) {
-				contributorsList = okr.myGoalsDetails.filter(
-					(kr: any) =>{
-							let hasContributor = kr.contributors.filter(
-								(items: any) => items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
-							)
-							return hasContributor.length > 0;
-					 }
-				);
+			if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+				contributorsList = okr.myGoalsDetails.filter((kr: any) => {
+					let hasContributor = kr.contributors.filter(
+						(items: any) =>
+							items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+					);
+					return hasContributor.length > 0;
+				});
 			}
 			setKRAttrDateError({
 				error: '',
 				helperText: '',
 				type: '',
 			});
-			if (contributorsList.length > 0 ) {
+			if (contributorsList.length > 0) {
 				setModalProps({ open: true, data: '', message: t('alertMyKr') });
 			} else {
 				handleDrawerClose(event, type, orphanKRData);
@@ -123,7 +122,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRDrawer
 				open={open}
-				drawerClassName= {'accept-drawer okr-right-panel'}
+				drawerClassName={'accept-drawer okr-right-panel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Accepting a Key Result'}
 				children={
@@ -154,7 +153,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				isSaveButtonDisabled={false}
 				saveButtonText={'Accept'}
 			/>
-			
+
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}

@@ -144,7 +144,9 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 			<Box className='okr-drawer-content'>
-				{becomeAContributor && goalTypeId() === Enums.ONE && <UserAvatar userDetails={parentData} showParentTag={true}/>}
+				{becomeAContributor && goalTypeId() === Enums.ONE && (
+					<UserAvatar userDetails={parentData} showParentTag={true} />
+				)}
 				<AddContributorDetail
 					{...props}
 					type={type}

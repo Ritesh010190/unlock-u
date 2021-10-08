@@ -1107,8 +1107,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															!(
 																!goalsAttribute?.goalObjectiveId ||
 																(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
-																!goalsAttribute.importedId)
-															) ?
+																	!goalsAttribute.importedId)
+															) ? (
 																<OKRButton
 																	className={`teams-btn assign-${item?.name?.toLowerCase()} ${
 																		item.goalTypeId === currentGoalId ? 'active' : ''
@@ -1118,15 +1118,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	}}
 																	text={item.name}
 																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																	disabled={true
-																	}
+																	disabled={true}
 																/>
-															:
-															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
-															(loggedInUserDetail.isTeamLeader === false &&
-																goalsAttribute.isCoach !== true &&
-																item.goalTypeId === Enums.ONE) ||
-															(goalsAttribute.isCoach === true && item.goalTypeId === Enums.TWO) ? (
+															) : (item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
+															  (loggedInUserDetail.isTeamLeader === false &&
+																	goalsAttribute.isCoach !== true &&
+																	item.goalTypeId === Enums.ONE) ||
+															  (goalsAttribute.isCoach === true && item.goalTypeId === Enums.TWO) ? (
 																''
 															) : (
 																<OKRButton
