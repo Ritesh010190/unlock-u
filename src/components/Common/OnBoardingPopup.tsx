@@ -31,12 +31,12 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openVideo, setOpenVideo] = useState(false);
 	const [openTourBand, setOpenTourBand] = useState(false);
 	const [openTourBandText, setOpenTourBandText] = useState(false);
+	const [videoId, setvideoId] = useState<string>('Rpa_S0d-yJ0');
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
 	const scrollTo = () => {
 		let element = document.getElementById('dashboard');
-
 		if (element) {
 			let eleHeight = element!.offsetHeight;
 			let topPos = element!.offsetTop;
@@ -50,7 +50,8 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	};
 	const handleClose = () => {
 		setOpenModal(false);
-		scrollTo();
+		let addBtn = document.getElementById('obj-header');
+		addBtn?.classList.add('guided-btn');
 		if (document.getElementById('dashboard')) {
 			scrollTo();
 		} else {
@@ -59,9 +60,10 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			}, 500);
 		}
 		setTimeout(() => {
+			addBtn?.classList.remove('guided-btn');
 			window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
 			props.showAddGoalForm(true);
-		}, 2200);
+		}, 2000);
 	};
 	const handleCloseBoard = () => {
 		setOpenModal(false);
@@ -132,7 +134,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} />}
+			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} videoId={videoId} {...props} />}
 			<Modal
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
@@ -211,7 +213,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar1} alt='author' />
 											</Box>
@@ -240,7 +248,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -259,7 +273,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 										<Box className='slide-content'>
 											<Typography variant='body1'>
 												Now let me take you to your working space where you can
-												<strong>Create your OKRs.</strong>
+												<strong> Create your OKRs.</strong>
 											</Typography>
 											<Box className='button-wrap'>
 												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleClose} />
@@ -439,7 +453,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												{okrSlide === 3 && (
 													<ListItem className={okrSlide === 3 ? `slide3-active` : ''}>
 														<Typography className='subTitle fade' variant='body1' component='div'>
-															<strong>For Operations group:</strong>
+															<strong>For Sales group:</strong>
 														</Typography>
 														<Box className='obj-title '>
 															<Box className='obj-title-wrap fade'>
@@ -524,7 +538,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -559,6 +579,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
+
 			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} handleClose={handleClose} {...props} />
 		</Fragment>
 	);

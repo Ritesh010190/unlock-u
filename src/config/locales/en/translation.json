@@ -776,5 +776,8 @@
 	"errorTeamRequired": "Please select Team",
 	"deleteKrAlert": "Are you sure you wish to delete respective KR?",
 	"createkrTitleGuidedText":"Key Results define what the success of your Objectives looks like.",
-	"settingKrGuidedText":"Under KR attributes, you define the measurable metrics of success of the objective and add contributors who will be working towards achieving this goal."
+	"settingKrGuidedText":"Under KR attributes, you define the measurable metrics of success of the objective and add contributors who will be working towards achieving this goal.",
+	"createkrTitleAnotherGuidedText":"Now add more key results or hit Create Objective to finish creating this Objective.",
+	"virtuaLinkGuidedText":"Show some love. Linking to organization and team goals will boost morale of the organization and teams to do the best."
+	
 }

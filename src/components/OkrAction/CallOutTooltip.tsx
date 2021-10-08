@@ -29,7 +29,7 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		: {};
 	return (
 		<Popper
-			className={props.classname || 'callout-tooltip'}
+			className={iconForText ? props.classname : `callout-tooltip  ${props.classname}`}
 			open={open}
 			anchorEl={props.anchorEl}
 			placement={props.placement ? props.placement : 'bottom-start'}
