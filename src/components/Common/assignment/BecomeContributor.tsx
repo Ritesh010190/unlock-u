@@ -159,12 +159,12 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	const handleDrawerCloseClick = (event: any) => {
 		if (validateAddContributorForm(krContributorDetailDashboard)) {
 			setKRAttrDateError(defaultKRDateError);
-			if(goalTypeId() === Enums.ONE) {
+			if (goalTypeId() === Enums.ONE) {
 				let contributorsList = [];
-				if (	
-					objectiveKRDetails && 
-					objectiveKRDetails.okrDetails && 
-					objectiveKRDetails.okrDetails.myGoalsDetails && 
+				if (
+					objectiveKRDetails &&
+					objectiveKRDetails.okrDetails &&
+					objectiveKRDetails.okrDetails.myGoalsDetails &&
 					objectiveKRDetails.okrDetails.myGoalsDetails.length > 0
 				) {
 					contributorsList = objectiveKRDetails.okrDetails.myGoalsDetails.filter((kr: any) => {
@@ -295,7 +295,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 									type: 'Date',
 								});
 							} else {
-								handleDrawerCloseClick(event)
+								handleDrawerCloseClick(event);
 							}
 						}}
 					/>

@@ -16,7 +16,7 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'goalAttribute') {
 			return type === 1 ? t('cancelBtn') : t('acceptLabel');
-		}  else if (module === 'accept') {
+		} else if (module === 'accept') {
 			return type === 1 ? t('closeLabel') : t('okLabel');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
