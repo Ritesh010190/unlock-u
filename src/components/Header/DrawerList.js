@@ -117,11 +117,11 @@ export default function DrawerList(props) {
 	const inputRefGuidedTourLink = useRef();
 
 	useEffect(() => {
-		if(props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0){
+		if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
 			setCallOut({
 				open: false,
 			});
-		}else{
+		} else {
 			const timeout = setTimeout(() => {
 				inputRefGuidedTourLink.current.focus();
 				setAnchorEl(inputRefGuidedTourLink.current);
