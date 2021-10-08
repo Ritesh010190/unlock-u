@@ -486,7 +486,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (teamData !== '') {
 			return (
 				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
-					<Box className='kr-field-row assigned-btn'>
+					<Typography ref={okrTeamDetailsRef} className='kr-field-row assigned-btn'>
 						<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
 						<Box className='teams-listing'>
 							<ListItemAvatar>
@@ -519,7 +519,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Typography>
 							</Box>
 						</Box>
-					</Box>
+					</Typography>
 				</Box>
 			);
 		}
@@ -532,71 +532,86 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const inputRefKrDescription: any = useRef();
 	const inputRefKrOwner: any = useRef();
 	const inputRefKrDate: any = useRef();
+	const okrTeamDetailsRef: any = useRef();
+	const porgressMeasureRef: any = useRef();
+	const metricsFieldRef: any = useRef();
 
 	useEffect(() => {
-		const timeout = setTimeout(() => {
-			//Callout for KR Title Field
-			setAnchorEl(inputRefKrTitle.current);
-			setCallOut({
-				open: true,
-				timer: 7000,
-				text: `${t('krTitleGuidedText')}`,
-				placement: 'left-start',
-				classname: '',
-			});
-		}, 500);
-		return () => {
-			clearTimeout(timeout);
-		};
-	}, [inputRefKrTitle]);
-
-	useEffect(() => {
-		if (krDesc) {
-			//Callout for KR Description Field
-			setAnchorEl(inputRefKrDescription.current);
-			setCallOut({
-				open: true,
-				timer: 7000,
-				text: `${t('krDesGuidedText')}`,
-				placement: 'left-start',
-				classname: 'krdesGuided',
-			});
-		} else {
-			setAnchorEl(null);
-			setCallOut({
-				open: false,
-				timer: 0,
-				text: '',
-				placement: 'left-start',
-				classname: 'krdesGuided',
-			});
+		let teamData = getTeamData();
+		if (teamData !== '') {
+			const timeout = setTimeout(() => {
+				//Callout for KR Title Field
+				setAnchorEl(okrTeamDetailsRef.current);
+				setCallOut({
+					open: true,
+					timer: 7000,
+					text: `${t('krTitleGuidedText')}`,
+					placement: 'left-start',
+					classname: '',
+				});
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
 		}
-	}, [krDesc]);
+	}, [okrTeamDetailsRef]);
+
+	useEffect(() => {
+		let teamData = getTeamData();
+		if (teamData === '') {
+			const timeout = setTimeout(() => {
+				//Callout for KR Title Field
+				setAnchorEl(inputRefKrTitle.current);
+				setCallOut({
+					open: true,
+					timer: 7000,
+					text: `${t('krDesGuidedText')}`,
+					placement: 'left-start',
+					classname: 'krdesGuided',
+				});
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+	}, [inputRefKrTitle]);
 
 	const callOutOwnerType = () => {
 		//Callout for Owner Field
-		setAnchorEl(inputRefKrOwner.current);
+		setAnchorEl(inputRefKrDate.current);
 		setCallOut({
 			open: true,
 			timer: 7000,
-			text: `${t('krOwnerGuidedText')}`,
+			text: `${t('krDuedateGuidedText')}`,
 			placement: 'left-start',
 			classname: 'middle-md-5',
 		});
-
-		//Callout for Owner Field
+		//Callout for Progress Measure
 		setTimeout(() => {
-			setAnchorEl(inputRefKrDate.current);
+			setAnchorEl(porgressMeasureRef.current);
 			setCallOut({
 				open: true,
 				timer: 7000,
-				text: `${t('krDateGuidedText')}`,
+				text: `${t('measurementGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
 			});
 		}, 9000);
 	};
-
+	const callOutmetricsField = () => {
+		console.log('vvv');
+		//Callout for Progress Measure
+		if (Boolean(isNoUnitOrBoolean) && Boolean(isBoolean)) {
+			setAnchorEl(metricsFieldRef.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('matricFieldGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-5',
+			});
+		}
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -826,7 +841,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Typography>
 							<Box className='kr-measure-unit'>
-								<FormLabel component='legend'>{t('porgressMeasure')}</FormLabel>
+								<FormLabel component='legend' ref={porgressMeasureRef}>
+									{t('porgressMeasure')}
+								</FormLabel>
 								<Box display='flex'>
 									{metricData.map((item: any) => {
 										const { Component } = item;
@@ -866,6 +883,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 									<Box display='flex'>
 										<TextField
+											ref={metricsFieldRef}
 											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
 											value={
 												keyAttribute.startValue
@@ -1013,16 +1031,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
-			{/*	<CallOutTooltip
-				open={callOut.open}
-				anchorEl={anchorEl}
-				setAnchorEl={setAnchorEl}
-				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
-				placement={callOut.placement}
-				classname={callOut.classname}
-		/>*/}
+			{
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
+				/>
+			}
 		</Fragment>
 	);
 };
