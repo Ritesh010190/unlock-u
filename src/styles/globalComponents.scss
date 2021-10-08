@@ -1589,32 +1589,7 @@
 		}
 	}
 }
-@keyframes slide-out {
-	from {
-		left: -379px;
-	}
-	to {
-		left: 0;
-	}
-}
-@keyframes slide-in {
-	0% {
-		left: 0;
-	}
-	100% {
-		left: -379px;
-	}
-}
-.no-des {
-	.tour-band {
-		//transition: 1s;
-		//transition-delay: 1s;
-		//transition-duration: 10s;
-		@include animation(slide-in 1s);
-		animation-delay: 0.5s;
-		//transform: translateX(-299px);
-	}
-}
+
 .tour-band {
 	padding-left: 40px;
 	position: fixed;
@@ -1631,10 +1606,7 @@
 		}
 	}
 	&.active-band {
-		transition: 1s;
 		left: 0;
-		//@include animation(slide-out 1s normal);
-		animation-delay: 0.5s;
 	}
 	&.openTourBandText {
 		.tour-band-txt {

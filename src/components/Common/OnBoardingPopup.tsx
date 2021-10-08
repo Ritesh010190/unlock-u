@@ -22,8 +22,8 @@ import krFlag from '../../images/krFlag.svg';
 import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg';
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
-import { TourBand } from './TourBand';
 import { Enums } from '../../config/enums';
+import { TourBand } from './TourBand';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
@@ -80,19 +80,16 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		}
 
 		//Call Update Onboarding Count
-		//props.getOnboarding();
+		props.getOnboarding();
 	};
 	useEffect(() => {
 		if (openTourBand) {
-			let tourBand = document.getElementById('my-named-element-to-append-with');
 			setTimeout(() => {
 				setOpenTourBand(false);
-				tourBand?.classList.add('no-des');
-				console.log('ddd');
-			}, 4000);
+			}, 3000);
 			setTimeout(() => {
 				setOpenTourBandText(true);
-			}, 4500);
+			}, 3500);
 		}
 		if (openTourBandText) {
 			setTimeout(() => {
