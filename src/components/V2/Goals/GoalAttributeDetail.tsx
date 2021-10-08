@@ -1104,6 +1104,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												{goalTypes && goalTypes.length ? (
 													<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 														{goalTypes.map((item: any) =>
+															!(
+																!goalsAttribute?.goalObjectiveId ||
+																(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																!goalsAttribute.importedId)
+															) ?
+																<OKRButton
+																	className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+																		item.goalTypeId === currentGoalId ? 'active' : ''
+																	}`}
+																	handleClick={(event: any) => {
+																		onHandleAssignmentTypeClick(event, item);
+																	}}
+																	text={item.name}
+																	icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+																	disabled={true
+																	}
+																/>
+															:
 															(item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
 															(loggedInUserDetail.isTeamLeader === false &&
 																goalsAttribute.isCoach !== true &&

@@ -179,7 +179,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
-				{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} />}
+				{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true}/>}
 				<form className='okr-attributes-form kr-accept-attributes-form' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
 						<Box className='kr-field-row'>

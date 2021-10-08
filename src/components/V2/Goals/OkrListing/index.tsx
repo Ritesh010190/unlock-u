@@ -304,7 +304,26 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (type === 'close') {
+		if (type === 'requestOneOnOne') {
+			const { contributors } = openDrawer.kr;
+			let sourceData = []
+			if (contributors) {
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			} else {
+				const { contributors } = openDrawer.okr;
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			}
+			setFeedback({ 
+				open: true, 
+				reqType: 4, 
+				okr: openDrawer.okr, 
+				kr: openDrawer.kr,
+				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
+				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				sourceContributor: sourceData, 
+				declineMessage: '' 
+			});
+		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
 				setModalProps({
 					open: true,
