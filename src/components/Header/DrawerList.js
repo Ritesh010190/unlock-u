@@ -123,7 +123,7 @@ export default function DrawerList(props) {
 				setAnchorEl(inputRefGuidedTourLink.current);
 				setCallOut({
 					open: true,
-					timer: 5000,
+					timer: 3000,
 					text: `${t('guidedTourTooltip')}`,
 				});
 			}, 500);

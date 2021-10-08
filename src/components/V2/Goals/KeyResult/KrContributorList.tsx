@@ -269,7 +269,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			getFilteredList =
 				contributorDetails.length &&
 				contributorDetails.filter((i: any) => {
-					return getKRStatus(parseInt(i?.krStatusId || 1)) === item;
+					return getKRStatus(parseInt(i?.krStatusId || 1)) === item && !i?.isSelfCreation;
 				});
 		}
 		setFilteredConList(getFilteredList);
