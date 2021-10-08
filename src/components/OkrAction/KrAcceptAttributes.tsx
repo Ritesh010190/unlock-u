@@ -81,7 +81,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		return true;
 	};
 	const handleDrawerCloseClick = (event: any, type: any) => {
-		if (type === 'close') {
+		if (type === 'close' || type === 'requestOneOnOne') {
 			setKRAttrDateError({
 				error: '',
 				helperText: '',
@@ -156,7 +156,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 
 			{modalProps.open && (
 				<AlertDialog
-					module={modalProps.module ? modalProps.module : 'user'}
+					module={'accept'}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

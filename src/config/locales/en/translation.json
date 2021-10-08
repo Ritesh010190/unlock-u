@@ -11,6 +11,7 @@
 	"cancelBtn": "Cancel",
 	"proceedBtn": "Proceed",
 	"okLabel": "Ok",
+	"closeLabel": "Close",
 	"yesLabel": "Yes",
 	"noLabel": "No",
 	"errorUploadingFile": "Error while uploading file",
