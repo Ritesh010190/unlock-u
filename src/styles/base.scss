@@ -2579,11 +2579,15 @@ body{
 					border-radius: unset;
 					padding: 0;
 					svg{
-						margin-right: 5px;
+						position: absolute;
+						right: 5px;
+						z-index:0;
+						cursor: pointer;
 					}
 					.MuiSelect-select{
 						padding: 0.5em 1em 0.5em 0;
 						color: $color10;
+						z-index: 1;
 					}
 					fieldset{
 						border:none;
@@ -2628,6 +2632,9 @@ body{
 		box-shadow: 0px 30px 30px $color3Light5;
 		.MuiList-root{
 			padding: 0;
+			li[data-value='0']{
+				display:none;
+			}
 			.MuiMenuItem-root{
 				color: $color10;
 				padding-top: 0.75em;
