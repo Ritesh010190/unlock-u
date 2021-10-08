@@ -772,8 +772,8 @@
 	"mySelfTab": "My Self",
 	"myTeamOkrTabToolTip": "Hey! Not just you but your team members too, can contribute to this OKR if you accept this as your Teams OKR. Progress made by you and your team here will automatically rolled up to this Team OKR you are accepting.",
 	"mySelfTabToolTip": "Hey! you can contribute to this OKR yourself and further assign or request to align, individual contributors from accross the Organisation.",
-	"externalContributorTooltip": "External Contributor",
 	"errorTeamRequired": "Please select Team",
+	"externalContributorTooltip": "External Contributor",
 	"deleteKrAlert": "Are you sure you wish to delete respective KR?",
 	"createkrTitleGuidedText":"Key Results define what the success of your Objectives looks like.",
 	"settingKrGuidedText":"Under KR attributes, you define the measurable metrics of success of the objective and add contributors who will be working towards achieving this goal."
