@@ -61,6 +61,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		}
 		setTimeout(() => {
 			addBtn?.classList.remove('guided-btn');
+			scrollTo();
 			window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
 			props.showAddGoalForm(true);
 		}, 2000);
@@ -71,22 +72,25 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	};
 	useEffect(() => {
 		if (openTourBand) {
+			let tourBand = document.getElementById('my-named-element-to-append-with');
 			setTimeout(() => {
 				setOpenTourBand(false);
+				tourBand?.classList.add('no-des');
 			}, 2000);
 			setTimeout(() => {
-				setOpenTourBandText(true);
+				//	setOpenTourBandText(true);
 			}, 2500);
 		}
 		if (openTourBandText) {
 			setTimeout(() => {
-				setOpenTourBandText(false);
+				//setOpenTourBandText(false);
 			}, 1500);
 		}
 		//	return () => {
 		//	clearTimeout(timeout);
 		//};
-	});
+	}, [openTourBand]);
+
 	function NextArrow(props: any) {
 		const { className, onClick, currentSlide } = props;
 		return (
