@@ -23,6 +23,7 @@ import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg'
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 import { TourBand } from './TourBand';
+import { Enums } from '../../config/enums';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openModal, setOpenModal] = useState<boolean>(true);
@@ -66,9 +67,20 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			props.showAddGoalForm(true);
 		}, 2000);
 	};
-	const handleCloseBoard = () => {
+	const handleCloseBoard = async (type: any) => {
 		setOpenModal(false);
 		setOpenTourBand(true);
+
+		if (type === 'skip') {
+			//skip API Call
+			await props.updateOnboarding({ actionType: Enums.skipOnboardingAction, employeeId: userDetail.employeeId });
+		} else if (type === 'ready') {
+			//ready API Call
+			await props.updateOnboarding({ actionType: Enums.readyOnboardingAction, employeeId: userDetail.employeeId });
+		}
+
+		//Call Update Onboarding Count
+		props.getOnboarding();
 	};
 	useEffect(() => {
 		if (openTourBand) {
@@ -143,11 +155,10 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
 				open={openModal}
-				// onClose={handleCloseBoard}
 				className='onboarding-popup'
 			>
 				<div className='onboarding-popup-inner'>
-					<Link className='skip-btn' onClick={handleCloseBoard}>
+					<Link className='skip-btn' onClick={() => handleCloseBoard('skip')}>
 						Skip
 					</Link>
 					<Slider {...settings} ref={sliderRef}>
@@ -570,7 +581,11 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>Now, let’s create your first OKR.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleCloseBoard} />
+												<OKRButton
+													className='button-blue-border'
+													text='I’m ready!'
+													handleClick={() => handleCloseBoard('ready')}
+												/>
 											</Box>
 										</Box>
 										<Box className='slide-image'>

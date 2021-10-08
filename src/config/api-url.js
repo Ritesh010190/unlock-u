@@ -164,4 +164,4 @@ export const TENANT_DATA = `${Tenant}/Tenant`;
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
 
 export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
-export const UPDATE_ONBOARDING = `${Onboarding}/GuidedTour`;
+export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;

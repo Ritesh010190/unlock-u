@@ -137,6 +137,9 @@ const mapStateToProps = (state) => {
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
 		guidedTourData: state.commonReducer.guidedTour,
 		guideTourVisible: state.commonReducer.guideTourVisible,
+
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
 	};
 };
 
