@@ -1684,6 +1684,28 @@
 		display: flex;
 		.contributor-info {
 			margin-left: 1em;
+			.user-info-label {
+				display: flex;
+			}
+			.parent-label {
+				padding: 0 0.625em 0 0.625em;
+				color: $color9;
+				background: $color9Light2;
+				font-size: 10px;
+				line-height: 16px;
+				font-weight: $fontWeightMed;
+				border-radius: 0.1875em;
+				margin-left: 0.625em;
+				letter-spacing: 0.1px;
+				@include flex;
+				align-items: center;
+			}
 		}
+	}
+}
+.accept-drawer {
+	.drawer-area .drawer-footer-actions {
+		padding: 1em 2.5em 1.5em;
+		justify-content: space-between;
 	}
 }
