@@ -4,15 +4,24 @@ import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 import './../V2/Goals/OkrListing/style.scss';
 import { Enums } from '../../config/enums';
+import { getUserDetails } from '../../config/utils';
+import AlertDialog from '../Common/Dialog';
+import { OKRButton } from '../Common/OKRButton';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>({});
+	const loggedInUserDetail = getUserDetails();
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 		type: '',
+	});
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		data: null,
+		message: '',
 	});
 	useEffect(() => {
 		const objectiveData = clone(okr);
@@ -80,19 +89,40 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			handleDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
+			let contributorsList = [];
+			if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+				contributorsList = okr.myGoalsDetails.filter((kr: any) => {
+					let hasContributor = kr.contributors.filter(
+						(items: any) =>
+							items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+					);
+					return hasContributor.length > 0;
+				});
+			}
 			setKRAttrDateError({
 				error: '',
 				helperText: '',
 				type: '',
 			});
-			handleDrawerClose(event, type, orphanKRData);
+			if (contributorsList.length > 0) {
+				setModalProps({ open: true, data: '', message: t('alertMyKr') });
+			} else {
+				handleDrawerClose(event, type, orphanKRData);
+			}
 		}
+	};
+	const handleCloseModal = (e: any, action: any) => {
+		if (action === 1) {
+			handleDrawerClose(e, 'save', orphanKRData);
+		}
+		setModalProps({ open: false, data: '', type: '' });
 	};
 
 	return (
 		<Fragment>
 			<OKRDrawer
 				open={open}
+				drawerClassName={'accept-drawer okr-right-panel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Accepting a Key Result'}
 				children={
@@ -107,6 +137,14 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={false}
+				showBackButton={true}
+				backButton={
+					<OKRButton
+						className={'request-btn request11Btn'}
+						text={t('Request11')}
+						handleClick={(event) => handleDrawerCloseClick(event, 'requestOneOnOne')}
+					/>
+				}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
@@ -115,6 +153,16 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				isSaveButtonDisabled={false}
 				saveButtonText={'Accept'}
 			/>
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+					isCancel={false}
+				/>
+			)}
 		</Fragment>
 	);
 };
