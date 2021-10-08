@@ -223,6 +223,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 				}
 				return true;
 			});
+		uniqueStatus.sort();
 		return (
 			<MenuList>
 				{uniqueStatus &&
