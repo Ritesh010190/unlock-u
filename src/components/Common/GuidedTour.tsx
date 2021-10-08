@@ -259,6 +259,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			// Need to set our running state to false, so we can restart if we click start again.
 			props.showGuidedTour(false);
 			props.userClosedGuidedTour(true);
+			setCurrentIndex(0);
 		} else if (type === EVENTS.STEP_AFTER && currentItem === 0) {
 			setCurrentIndex(currentItem + (action === ACTIONS.PREV ? -1 : 1));
 		} else if (type === EVENTS.STEP_AFTER || type === EVENTS.TARGET_NOT_FOUND) {
