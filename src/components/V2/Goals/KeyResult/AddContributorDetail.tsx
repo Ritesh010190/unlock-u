@@ -76,7 +76,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			const filteredGoal = goals?.filter(
 				(goal: any) =>
 					(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
-					goal.assignmentTypeId !== 1
+					goal.assignmentTypeId !== 1 &&
+					goal.teamId === 0
 			);
 			setGoalList(filteredGoal);
 		} else {
