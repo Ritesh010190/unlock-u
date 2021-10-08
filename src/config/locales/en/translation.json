@@ -776,5 +776,8 @@
 	"externalContributorTooltip": "External Contributor",
 	"deleteKrAlert": "Are you sure you wish to delete respective KR?",
 	"createkrTitleGuidedText":"Key Results define what the success of your Objectives looks like.",
-	"settingKrGuidedText":"Under KR attributes, you define the measurable metrics of success of the objective and add contributors who will be working towards achieving this goal."
+	"settingKrGuidedText":"Under KR attributes, you define the measurable metrics of success of the objective and add contributors who will be working towards achieving this goal.",
+	"alertMyKr":"One of the KRs linked to this Objective is already present on your Dashboard. This KR will be tucked in/added within the same Objective",
+	"parentLabel": "Parent",
+	"Request11": "Request 1:1"
 }
