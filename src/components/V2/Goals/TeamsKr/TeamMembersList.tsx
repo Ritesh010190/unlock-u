@@ -177,7 +177,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				fullList[0].children.push(user);
 				setCompleteOrgData(fullList);
 			}
-		} else{
+		} else {
 			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
 				variant: 'info',
 				autoHideDuration: 3000,
