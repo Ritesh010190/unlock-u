@@ -531,26 +531,19 @@ export class DiagramOkrHelper {
 		DiagramHelperUtil.TimerEnd('okr label top end');
 	}
 
-	CreateInfoLabels(diagramIns: any, myOkrData: any) {
+	CreateInfoLabels(diagramIns: any, currentOkr: any, nextOkr:any, remainLength:any) {
 		DiagramHelperUtil.TimerStart('info label distance node');
-		this.CreateOkrDistanceNodes(diagramIns, myOkrData);
+		let text: string = remainLength + ' MORE OKR';
+		text += remainLength > 1 ? 's' : '';
+		this.CreateDistanceInfoNode(diagramIns, currentOkr, nextOkr, text);
 		DiagramHelperUtil.TimerEnd('info label distance node done');
-	}
-
-	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[]) {
-		for (let i = 0; i < myOkrList.length - 1; i++) {
-			let nextOkrsCount = myOkrList.length - (i + 1);
-			let text: string = nextOkrsCount + ' MORE OKR';
-			text += nextOkrsCount > 1 ? 's' : '';
-			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text);
-		}
 	}
 
 	CreateDistanceInfoNode(diagramIns: any, srcOkrNode: any, targetOkrNode: any, text: string) {
 		let topNodeId = 'topDistNode_' + srcOkrNode.id;
 		let btmNodeId = 'btmDistNode_' + srcOkrNode.id;
-		this.ClearIfExist(diagramIns, topNodeId, 'nodes');
-		this.ClearIfExist(diagramIns, btmNodeId, 'nodes');
+		let linkId = topNodeId + '_link_helper';
+		let bottomLineId = topNodeId + '_link_helper' + '_btm_line';
 
 		if (targetOkrNode.offsetY - targetOkrNode.height / 2 - (srcOkrNode.offsetY + srcOkrNode.height / 2) >= 150) {
 			let topInfoNode = {
@@ -565,10 +558,7 @@ export class DiagramOkrHelper {
 				},
 				annotations: [
 					{
-						content: text,
-						// style: {
-						// 	color: this.distInfoNodeDefaultStyle.color
-						// }
+						content: text
 					},
 				],
 				excludeFromLayout: true,
@@ -585,10 +575,33 @@ export class DiagramOkrHelper {
 				},
 				excludeFromLayout: true,
 			};
-			let linkId = topNodeId + '_link_helper';
-			this.ClearIfExist(diagramIns, linkId, 'connectors');
 
-			let link = {
+			let topdiaObj = this.GetInfoLabelsObj(diagramIns, topNodeId, 'nodes');
+			let bottomdiaObj = this.GetInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
+
+			if(topdiaObj)
+			{
+				topdiaObj.offsetY = srcOkrNode.offsetY + srcOkrNode.height / 2 + 30;
+				topdiaObj.visible = true;
+				topdiaObj.dataBind();
+			}
+			else
+			{
+				diagramIns.add(topInfoNode);
+			}
+			if(bottomdiaObj)
+			{
+				bottomdiaObj.offsetY = targetOkrNode.offsetY - targetOkrNode.height / 2 - 30;
+				bottomdiaObj.visible = true;
+				bottomdiaObj.dataBind();
+			}
+			else
+			{
+				diagramIns.add(btmInfoNode);
+			}
+			
+			let linkdiaObj = this.GetInfoLabelsObj(diagramIns, linkId, 'connectors');
+			let linkObj = {
 				id: linkId,
 				sourceID: topInfoNode.id,
 				targetID: btmInfoNode.id,
@@ -599,10 +612,16 @@ export class DiagramOkrHelper {
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
 				},
 			};
-
-			let bottomLineId = topNodeId + '_link_helper' + '_btm_line';
-			this.ClearIfExist(diagramIns, bottomLineId, 'connectors');
-			let bottomLine = {
+			if(linkdiaObj)
+			{
+				linkdiaObj.visible = true;
+				linkdiaObj.dataBind();				
+			}
+			else{
+				diagramIns.add(linkObj);
+			}
+			let bottomLine = this.GetInfoLabelsObj(diagramIns, bottomLineId, 'connectors');
+			let bottomLineObj = {
 				id: bottomLineId,
 				sourcePoint: {
 					x: topInfoNode.offsetX - topInfoNode.width / 2,
@@ -619,18 +638,44 @@ export class DiagramOkrHelper {
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
 				},
 			};
+			if(bottomLine)
+			{
+				bottomLine.sourcePoint = bottomLineObj.sourcePoint;
+				bottomLine.targetPoint = bottomLineObj.targetPoint;
+				bottomLine.visible = true;
+				bottomLine.dataBind();
+			}
+			else
+			{
+				diagramIns.add(bottomLineObj);
+			}
+		}
+		else{
+			this.HideInfoLabelsObj(diagramIns, topNodeId, 'nodes');
+			this.HideInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
+			this.HideInfoLabelsObj(diagramIns, linkId, 'connectors');
+			this.HideInfoLabelsObj(diagramIns, bottomLineId, 'connectors');
+		}
+	}
 
-			diagramIns.add(bottomLine);
-			diagramIns.add(topInfoNode);
-			diagramIns.add(btmInfoNode);
-			diagramIns.add(link);
+	GetInfoLabelsObj(diagramIns: any, id: string, type: string) {
+		let obj = diagramIns[type].find((n: any) => n.id === id);
+		if (obj) {
+			return obj;
+		}
+	}
+	HideInfoLabelsObj(diagramIns: any, id: string, type: string) {
+		let obj = diagramIns[type].find((n: any) => n.id === id);
+		if (obj) {
+			obj.visible = false;
+			obj.dataBind();
 		}
 	}
 
 	ClearIfExist(diagramIns: any, id: string, type: string) {
 		let obj = diagramIns[type].find((n: any) => n.id === id);
 		if (obj) {
-			diagramIns.remove(obj);
+			return diagramIns.remove(obj);
 		}
 	}
 
