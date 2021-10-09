@@ -17,6 +17,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
+import { useSnackbar } from 'notistack';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -38,6 +39,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		keyData,
 		userAligned,
 	} = props;
+	const { enqueueSnackbar } = useSnackbar();
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
 	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
 	const [externalUser, setExternalUser] = useState<any[]>([]);
@@ -175,6 +177,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				fullList[0].children.push(user);
 				setCompleteOrgData(fullList);
 			}
+		} else{
+			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
 		}
 		childSelected(user, { target: { checked: true } });
 		setTimeout(function () {
