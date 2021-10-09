@@ -7,7 +7,7 @@ export enum MapTypes {
 	UltraCompactViewTeam = 5,
 }
 export class DiagramHelperUtil {
-	constructor() {}
+	constructor() { }
 	static MapType: MapTypes;
 	static nodeSelectedStyle = {
 		strokeColor: 'rgba(57,158,247,255)',
@@ -85,6 +85,14 @@ export class DiagramHelperUtil {
 		var end: any;
 		end = Date.now();
 		var timeSpent = (end - this.datetime) / 1000 + 'secs';
-		console.log(message + timeSpent);
+		console.log(message + "   "+ timeSpent);
+	}
+
+	static dataBind(obj: any) {
+		if (obj && obj.dataBind) {
+			//DiagramHelperUtil.TimerStart('databind start - :' + obj.id);
+			obj.dataBind();
+			//DiagramHelperUtil.TimerEnd('databind end - :' + obj.id);
+		}
 	}
 }

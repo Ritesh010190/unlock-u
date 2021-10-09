@@ -4,7 +4,7 @@ let diagramIns: any;
 let diagramOkrHelper: DiagramOkrHelper;
 let layoutNodes;
 export class DiagramLayoutHelper {
-	constructor(diagramInstance: any) {}
+	constructor(diagramInstance: any) { }
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -32,24 +32,24 @@ export class DiagramLayoutHelper {
 		let startX = diagramInstance.scrollSettings.viewPortWidth / 2;
 		DiagramHelperUtil.TimerStart('diagram layout');
 		let nodeList = this.GetLayoutNodes(diagramInstance);
-		let myOkrData = nodeList.filter((j: any) => {
+		let myOkrNodes = nodeList.filter((j: any) => {
 			if (j.data && j.data.visible && j.data.isMyOkr) return true;
 		});
-		myOkrData = myOkrData.sort(function (n1: any, n2: any) {
+		myOkrNodes = myOkrNodes.sort(function (n1: any, n2: any) {
 			return n1.data.sIndex - n2.data.sIndex;
 		});
-		if (!isInitialLoad && myOkrData && myOkrData.length > 0) {
-			startX = myOkrData[0].offsetX; // - diagramInstance.scrollSettings.viewPortWidth / 2;
+		if (!isInitialLoad && myOkrNodes && myOkrNodes.length > 0) {
+			startX = myOkrNodes[0].offsetX; // - diagramInstance.scrollSettings.viewPortWidth / 2;
 		}
 		diagramInstance.nodes.forEach((n: any) => {
 			n.offsetX = 0;
 			n.offsetY = 0;
 		});
 		let startY = 0;
-		for (let i = 0; i < myOkrData.length; i++) {
-			startY = startY ? startY : -(myOkrData[i].height / 2) + 60;
-			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true, false);
-			this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false, true);
+		for (let i = 0; i < myOkrNodes.length; i++) {
+			startY = startY ? startY : -(myOkrNodes[i].height / 2) + 60;
+			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
+			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, false, true);
 
 			let vSpace: number = 30;
 			if (
@@ -58,27 +58,27 @@ export class DiagramLayoutHelper {
 			) {
 				vSpace = 15;
 			}
-			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrData[i], vSpace);
-			//diagramIns.dataBind();
+			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrNodes[i], vSpace);
+			//myOkrNodes[i].dataBind();
 		}
 		//if(isInitialLoad)
 		{
-			DiagramHelperUtil.TimerEnd('diagram layout end');
+			DiagramHelperUtil.TimerEnd('diagram top label start');
 			//DiagramHelperUtil.TimerStartt("okr");
-			diagramOkrHelper.CreateTopLabels(diagramInstance, myOkrData);
+			diagramOkrHelper.CreateTopLabels(diagramInstance, myOkrNodes);
 			//DiagramHelperUtil.Timerend("okr");
-			DiagramHelperUtil.TimerStart('over');
+			DiagramHelperUtil.TimerStart('diagram top label end');
 		}
 
 		DiagramHelperUtil.TimerEnd('diagram layout end');
 		//DiagramHelperUtil.TimerStartt("okr");
-		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData);
+		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrNodes);
 		//DiagramHelperUtil.Timerend("okr");
-		DiagramHelperUtil.TimerStart('over');
-		if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
-			diagramOkrHelper.ref_overview.current.updateOverview();
-		diagramInstance.dataBind();
-		DiagramHelperUtil.TimerEnd('over');
+		DiagramHelperUtil.TimerStart('overview update start');
+		// if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
+		// 	diagramOkrHelper.ref_overview.current.updateOverview();
+		//diagramInstance.dataBind();
+		DiagramHelperUtil.TimerEnd('overview update start');
 	}
 
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {
@@ -114,13 +114,12 @@ export class DiagramLayoutHelper {
 		for (let i = startIndex + 1; i < myOkrData.length; i++) {
 			var okrnode = myOkrData[i];
 			okrnode.offsetY += diffY;
-
+			setTimeout(() => {
+				DiagramHelperUtil.dataBind(okrnode);
+			}, 0);
 			diagramOkrHelper.UpdateChildOffsets(okrnode);
 			this.positionNodesForExp(diagramInstance, okrnode, diffY, true, true);
 			this.positionNodesForExp(diagramInstance, okrnode, diffY, false, true);
-			DiagramHelperUtil.TimerStart('date bind over');
-			diagramInstance.dataBind();
-			DiagramHelperUtil.TimerEnd('date bind end');
 		}
 
 		DiagramHelperUtil.TimerEnd('diagram layout end');
@@ -128,8 +127,8 @@ export class DiagramLayoutHelper {
 		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData);
 		//DiagramHelperUtil.Timerend("okr");
 		DiagramHelperUtil.TimerStart('over');
-		if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
-			diagramOkrHelper.ref_overview.current.updateOverview();
+		// if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
+		// 	diagramOkrHelper.ref_overview.current.updateOverview();
 		//diagramInstance.dataBind();
 		DiagramHelperUtil.TimerEnd('over');
 	}
@@ -145,6 +144,11 @@ export class DiagramLayoutHelper {
 			currentNode.offsetY += diffY;
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
 		}
+
+		currentNode.style.color = 'none';
+		setTimeout(() => {
+			DiagramHelperUtil.dataBind(currentNode);
+		}, 0);
 	}
 
 	PositionNodes(
@@ -160,6 +164,9 @@ export class DiagramLayoutHelper {
 			currentNode.offsetX = startX;
 			currentNode.offsetY = startY + currentNode.height / 2;
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
+			setTimeout(() => {
+				currentNode.dataBind();
+			}, 0);
 		}
 
 		let parentnodes = [];

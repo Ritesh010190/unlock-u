@@ -144,7 +144,7 @@ export class DiagramSelectionHelper {
 					}
 				}
 				c.visible = true;
-				diagramInstance.dataBind();
+				DiagramHelperUtil.dataBind(c);
 			}
 		});
 	}
@@ -274,6 +274,9 @@ export class DiagramSelectionHelper {
 						link.targetPortID = this.GetNode(link.targetID).ports[0].id;
 					}
 				}
+				setTimeout(() => {
+					link.dataBind();
+				}, -1);
 			}
 		}
 	}
@@ -296,12 +299,15 @@ export class DiagramSelectionHelper {
 						link.sourcePortID = this.GetNode(link.sourceID).ports[1].id;
 					}
 				}
+				setTimeout(() => {
+					DiagramHelperUtil.dataBind(link);
+				}, 0);
 			}
 		}
 	}
 	RefreshLayout(node: any, isContributor: any) {
 		this.diagramLayoutHelper.LayoutOnExpOrCOl(this.diagramIns, this.diagramOkrHelper, node, isContributor);
-		let ins = this;
+		//let ins = this;
 		// if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
 		// 	setTimeout(() => {
 		// 		while (ins.laterVisibleObj.length > 0) {
@@ -369,7 +375,7 @@ export class DiagramSelectionHelper {
 		}
 	}
 
-	SwapVirtualAndContributor() {}
+	SwapVirtualAndContributor() { }
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
@@ -392,7 +398,7 @@ export class DiagramSelectionHelper {
 		let node = this.diagramIns.nodes.find((n: any) => n.id === id);
 		if (node) {
 			node.data.visible = visibility;
-			node.visible = visibility;
+			//node.visible = visibility;
 		}
 		let gpId = id + '_groupElement';
 		let gpEle = document.getElementById(gpId);
@@ -415,13 +421,8 @@ export class DiagramSelectionHelper {
 			this.SetObjVisibility(node, visibility);
 		}
 	}
-	ToggleNodeVisibility(
-		node: any,
-		isStartNode: boolean,
-		toggleVisibility: boolean,
-		isParent: boolean,
-		isVirtual: boolean
-	) {
+	ToggleNodeVisibility(node: any, isStartNode: boolean, toggleVisibility: boolean,
+		isParent: boolean, isVirtual: boolean) {
 		let skipEdges = false;
 		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
 			skipEdges = true;
@@ -468,6 +469,9 @@ export class DiagramSelectionHelper {
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
 				con.sourceDecorator.shape = 'None';
 				con.targetDecorator.shape = 'None';
+				setTimeout(() => {
+					con.dataBind();
+				}, 0);
 				this.SetElementVisibility(con.id, toggleVisibility);
 				//this.laterVisibleObj.push(con);
 			}
@@ -823,7 +827,7 @@ export class DiagramSelectionHelper {
 		for (let i = 0; i < this.staHiddenIcons.length; i++) {
 			let iconnode = this.diagramIns.nodes.find((n: any) => n.id === this.staHiddenIcons[i]);
 			iconnode.visible = true;
-			this.diagramIns.dataBind();
+			DiagramHelperUtil.dataBind(iconnode);
 		}
 		this.staHiddenIcons = [];
 	}
@@ -922,7 +926,7 @@ export class DiagramSelectionHelper {
 			krFullHeight += 89;
 			parentNode.height += krFullHeight;
 			diagramOkrHelper.UpdatePorts(parentNode);
-			this.diagramIns.dataBind();
+			DiagramHelperUtil.dataBind(parentNode);
 			this.diagramLayoutHelper.DoCustomOkrLayout(diagramIns, diagramOkrHelper, true);
 		}
 	}
@@ -939,7 +943,7 @@ export class DiagramSelectionHelper {
 				}
 			}
 			this.diagramOkrHelper.UpdatePorts(parentNode);
-			this.diagramIns.dataBind();
+			parentNode.dataBind();
 			if (isLayout) {
 				this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);
 			}

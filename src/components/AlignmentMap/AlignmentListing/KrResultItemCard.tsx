@@ -30,13 +30,14 @@ const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
 	const {
 		t,
 		currentUser,
 		data,
+		tabFilter,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
@@ -225,9 +226,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${
-									userDetail && userDetail.employeeId
-								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${userDetail && userDetail.employeeId
+									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 							/* 
@@ -362,7 +362,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		<React.Fragment>
 			<Box className={`alignment-kr-card relaxed-card ${props.tabFilter === 'compact' ? 'compact-kr-view' : ''}`}>
 				<Box className='alignment-kr kr-list'>
-					{okr && okr.okrViewKeyResults && krItem && (
+					{okr && tabFilter == 'relaxed' && okr.okrViewKeyResults && krItem && (
 						<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
 							{/* {okr?.parent !== '' && (
 								<IconButton className='connect-icon connect-icon-link'>

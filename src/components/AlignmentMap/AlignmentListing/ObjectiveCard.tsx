@@ -29,13 +29,14 @@ const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
 	const {
 		t,
 		currentUser,
 		data,
+		tabFilter,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		// setOpenDrawer,
@@ -78,7 +79,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	// const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
-
+	
 	const handleCloseObjectiveAttribute = async (event: any, type: String) => {
 		// setShowKr(false);
 		setGaolAttrDateError(defaultGaolDateError);
@@ -120,9 +121,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${
-									userDetail && userDetail.employeeId
-								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${userDetail && userDetail.employeeId
+									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else if (response && response.data && response.data.status === 400) {
@@ -151,8 +151,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-									? objectiveDetail.isPrivate
-									: goalsAttribute.isPrivate,
+										? objectiveDetail.isPrivate
+										: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -357,13 +357,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Box
-				className={`alignment-card ${
-					props.tabFilter === 'compact' && okr?.activeNode !== true
-						? 'compact-view no-active'
-						: props.tabFilter === 'compact' && okr?.activeNode === true
+				className={`alignment-card ${tabFilter === 'compact' && okr?.activeNode !== true
+					? 'compact-view no-active'
+					: tabFilter === 'compact' && okr?.activeNode === true
 						? 'relaxed-card relaxed-card-active'
 						: 'relaxed-card'
-				}`}
+					}`}
 			>
 				<Box className='objective-section'>
 					<Box className='alignment-card-top'>
@@ -377,7 +376,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={props.tabFilter === 'compact' && okr?.activeNode !== true ? 68 : 86}
+										characterCount={tabFilter === 'compact' && okr?.activeNode !== true ? 68 : 86}
 										titleClassName={'cardTitle'}
 										currentUser={currentUser}
 										diagramInstance={props.diagramInstance}
@@ -386,14 +385,13 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='cardHeader-col2'>
-								{props.tabFilter === 'compact' && (
+								{tabFilter === 'compact' && (
 									<Box
-										className={`progressChart ${
-											okr.okrViewKeyResults &&
+										className={`progressChart ${okr.okrViewKeyResults &&
 											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
-												? ' '
-												: 'no-kabab'
-										}`}
+											? ' '
+											: 'no-kabab'
+											}`}
 									>
 										<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 									</Box>
@@ -423,7 +421,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									)}
 							</Box>
 						</Box>
-						{props.tabFilter === 'compact' && (
+						{tabFilter === 'compact' && (
 							<Box className='card-toggle card-toggle-compact'>
 								<List className='card-key-result'>
 									<ListItem>
@@ -518,7 +516,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										{(isLocked ||
 											(okr.teamId && okr.owner !== userDetail.employeeId && okr.owner !== okr.employeeId) ||
 											(!okr.teamId && userDetail.employeeId !== okr.employeeId)) &&
-										!okr.isMyOkr ? (
+											!okr.isMyOkr ? (
 											getMonthDate(okr?.dueDate)
 										) : (
 											<DatePicker
@@ -541,7 +539,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												error={''}
 												helperText={''}
 												format='MMM d'
-												handleKeyboardButtonClick={() => {}}
+												handleKeyboardButtonClick={() => { }}
 												disableToolbar={false}
 												handleEndOfMonthDateSelection={null}
 											/>

@@ -44,6 +44,8 @@ let ref_overview;
 let diagramRendered = false;
 let scaleValue;
 let userDetail;
+let setStateList = [];
+
 export default class RelaxedMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -89,8 +91,8 @@ export default class RelaxedMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -176,6 +178,46 @@ export default class RelaxedMap extends SampleBase {
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
+		if (nextProps.tabFilter !== this.props.tabFilter) {
+			switch (nextProps.tabFilter) {
+				case 'relaxed':
+					DiagramHelperUtil.MapType = MapTypes.Relax;
+					break;
+				case 'compact':
+					DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
+					break;
+			}
+			diagramOkrHelper.Reset();
+
+			// let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
+			// for (let i = 0; i < templateNodes.length; i++) {
+			// 	let n = templateNodes[i];
+			// 	debugger;
+			// 	//if (n.refreshMe) {
+			// 	//n.data.name = 'test';					
+			// 	n.data.tabFilter = nextProps.tabFilter;
+			// 	//this.refreshNode(n, n.data);
+			// 	//}
+
+			// 	// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			// 	// for (let i = 0; i < nodes.length; i++) {
+			// 	// 	let n = nodes[i];
+			// 	// 	nodeDefaults(n, diagramInstance);
+			// 	// 	n.style.strokeColor = '#9CD3FF';
+			// 	// 	n.style.fill = 'white';
+			// 	// }
+			// }
+			//setStateStarted = true;
+			var oldsetstateList = setStateList;
+			var len = setStateList.length;
+			for (let i = 0; setStateList && i < len; i++) {
+				setStateList[0](nextProps.tabFilter);
+				setStateList.splice(0, 1);
+			}
+			//setStateStarted = false;
+
+			return false;
+		}
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
 			diagramInstance &&
@@ -275,22 +317,25 @@ export default class RelaxedMap extends SampleBase {
 		if (diagramInstance && objectiveUniqueId) {
 			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
 			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
-			if (nodeToUpdate) {
-				nodeToUpdate.data = data;
-				let reactProps = nodeToUpdate.reactProps;
-				reactProps.setOkrData.forEach((f) => {
-					console.log('react props');
+			this.refreshNode(nodeToUpdate, data);
+		}
+	}
+	refreshNode(nodeToUpdate, data) {
+		if (nodeToUpdate) {
+			nodeToUpdate.data = data;
+			let reactProps = nodeToUpdate.reactProps;
+			reactProps.setOkrData.forEach((f) => {
+				console.log('react props');
+				f({ data: {} });
+				f(nodeToUpdate);
+			});
+			if (reactProps.setKrData) {
+				reactProps.setKrData.forEach((f) => {
 					f({ data: {} });
 					f(nodeToUpdate);
 				});
-				if (reactProps.setKrData) {
-					reactProps.setKrData.forEach((f) => {
-						f({ data: {} });
-						f(nodeToUpdate);
-					});
-				}
-				this.refreshKrHelpers(nodeToUpdate.data);
 			}
+			this.refreshKrHelpers(nodeToUpdate.data);
 		}
 	}
 	refreshKrHelpers(data) {
@@ -311,13 +356,13 @@ export default class RelaxedMap extends SampleBase {
 				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
-					diagramInstance.dataBind();
+					helperNode.dataBind();
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
-					diagramInstance.dataBind();
+					helperNode.dataBind();
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 			}
@@ -401,12 +446,16 @@ export default class RelaxedMap extends SampleBase {
 				}
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+				//return '';
+				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
+				setStateList.push(setTabFiter);
 				const [nodeObj, setKrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
 				return (
 					<KrResultItemCard
 						{...this.props}
 						data={nodeObj}
+						tabFilter={tabFilter}
 						krItemId={node.data.krItemId}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
@@ -430,19 +479,23 @@ export default class RelaxedMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
 			if (node.id.indexOf('okrItem') >= 0) {
+				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
+				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
+						setCount={this.props.setCount}
+						tabFilter={tabFilter}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
@@ -468,10 +521,10 @@ export default class RelaxedMap extends SampleBase {
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -491,7 +544,7 @@ export default class RelaxedMap extends SampleBase {
 	}
 	onAfterDiagramCreated() {
 		if (diagramInstance && diagramInstance.nodes) {
-			diagramInstance.layout.type = null;
+			diagramInstance.layout.type = "None";
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
 			diagramOkrHelper.CreateOkrNodes(diagramInstance);
 			this.layoutDiagram();
@@ -500,11 +553,12 @@ export default class RelaxedMap extends SampleBase {
 				let n = nodes[i];
 				n.style.strokeColor = '#9CD3FF';
 				n.style.fill = 'white';
+				n.dataBind();
 			}
 			diagramInstance.reset();
 			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			//setScaleValuePopper(diagramInstance);
-			diagramInstance.dataBind();
+			//diagramInstance.dataBind();
 			scaleValue = diagramInstance.scrollSettings.currentZoom;
 			//console.log('Dynamic creation done');
 		}
@@ -547,6 +601,7 @@ export default class RelaxedMap extends SampleBase {
 				alignmentData.length > 0 &&
 				alignmentData.map((item, i) => {
 					//item.index = i + 1;
+					item.tabFilter = this.props.tabFilter;
 					if (item.parent.length === 0) {
 						item.parent = '';
 					}
@@ -625,13 +680,13 @@ export default class RelaxedMap extends SampleBase {
 									nodeDefaults(nodeModel, diagram);
 								},
 							}}
-							layout={{
-								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-								type: 'ComplexHierarchicalTree',
-								arrangement: ChildArrangement.Linear,
-								horizontalSpacing: 200,
-								verticalSpacing: 130,
-							}}
+							// layout={{
+							// 	connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+							// 	type: 'ComplexHierarchicalTree',
+							// 	arrangement: ChildArrangement.Linear,
+							// 	horizontalSpacing: 200,
+							// 	verticalSpacing: 130,
+							// }}
 							//Disables all interactions except zoom/pan
 							tool={DiagramTools.ZoomPan}
 							//Defines the default node and connector properties

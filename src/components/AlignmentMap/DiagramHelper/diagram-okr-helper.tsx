@@ -17,6 +17,9 @@ export class DiagramOkrHelper {
 	userDetail: any = null;
 	constructor(userDetail: any = null) {
 		this.userDetail = userDetail;
+		this.Reset();
+	}
+	Reset() {
 		this.firstRowHeight = 178;
 		let marginIn: number = 10;
 		let iconMarginLeftIn: number = 6;
@@ -77,9 +80,9 @@ export class DiagramOkrHelper {
 		let pt = this.getPortPoints(node, type);
 		style = !style
 			? {
-					strokeColor: 'none',
-					fill: 'none',
-			  }
+				strokeColor: 'none',
+				fill: 'none',
+			}
 			: style;
 		//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 		let port = {
@@ -378,6 +381,7 @@ export class DiagramOkrHelper {
 			if (okrFirstRow) {
 				okrFirstRow.offsetX = node.offsetX;
 				okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
+				DiagramHelperUtil.dataBind(okrFirstRow);
 				this.UpdateKrResultNodeOffsets(node, this.diagramIns);
 			}
 			this.UpdateContributorIconOffsets(node, margin);
@@ -398,6 +402,7 @@ export class DiagramOkrHelper {
 			}
 			contributorIcon.offsetY =
 				node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			contributorIcon.dataBind();
 		}
 	}
 	UpdateVirtualContributorIconOffsets(node: any, margin: any) {
@@ -414,6 +419,7 @@ export class DiagramOkrHelper {
 				node.offsetY - node.height / 2 + vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			if (vContributorIcon.data && vContributorIcon.data.isContributorExist)
 				vContributorIcon.offsetY += vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			DiagramHelperUtil.dataBind(vContributorIcon);
 		}
 	}
 	UpdateSourceIconOffsets(node: any, margin: any) {
@@ -422,6 +428,7 @@ export class DiagramOkrHelper {
 			sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
 			sourceIcon.offsetY =
 				node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			DiagramHelperUtil.dataBind(sourceIcon);
 		}
 	}
 	UpdateVirtualSourceIconOffsets(node: any, margin: any) {
@@ -433,6 +440,7 @@ export class DiagramOkrHelper {
 
 			if (vSourceIcon.data && vSourceIcon.data.isSourceExist)
 				vSourceIcon.offsetY += vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			DiagramHelperUtil.dataBind(vSourceIcon);
 		}
 	}
 	UpdateKrResultNodeOffsets(node: any, diagramIns: any) {
@@ -456,6 +464,7 @@ export class DiagramOkrHelper {
 					krItemNode.offsetY = startY;
 					startY += krItemNode.height + this.krSpace;
 					krFullHeight += krItemNode.height + this.krSpace;
+					DiagramHelperUtil.dataBind(krItemNode);
 				}
 			}
 		}
