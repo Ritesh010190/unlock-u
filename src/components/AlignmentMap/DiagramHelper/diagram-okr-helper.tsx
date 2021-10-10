@@ -531,12 +531,19 @@ export class DiagramOkrHelper {
 		DiagramHelperUtil.TimerEnd('okr label top end');
 	}
 
-	CreateInfoLabels(diagramIns: any, currentOkr: any, nextOkr:any, remainLength:any) {
-		DiagramHelperUtil.TimerStart('info label distance node');
-		let text: string = remainLength + ' MORE OKR';
-		text += remainLength > 1 ? 's' : '';
-		this.CreateDistanceInfoNode(diagramIns, currentOkr, nextOkr, text);
+	CreateInfoLabels(diagramIns: any, myOkrDataList: any, startIndex:any) {
+		DiagramHelperUtil.TimerStart('info label distance node');		
+		this.CreateOkrDistanceNodes(diagramIns,myOkrDataList,startIndex);
 		DiagramHelperUtil.TimerEnd('info label distance node done');
+	}
+
+	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[], startIndex:any) {
+		for (let i = startIndex; i < myOkrList.length - 1; i++) {
+			let nextOkrsCount = myOkrList.length - (i + 1);
+			let text: string = nextOkrsCount + ' MORE OKR';
+			text += nextOkrsCount > 1 ? 's' : '';
+			this.CreateDistanceInfoNode(diagramIns, myOkrList[i], myOkrList[i + 1], text);
+		}
 	}
 
 	CreateDistanceInfoNode(diagramIns: any, srcOkrNode: any, targetOkrNode: any, text: string) {

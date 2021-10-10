@@ -127,7 +127,7 @@ export class DiagramLayoutHelper {
 			var remainLength  = myOkrData.length - startIndex - 1;
 			DiagramHelperUtil.TimerEnd('diagram layout end');
 			//DiagramHelperUtil.TimerStartt("okr");
-			diagramOkrHelper.CreateInfoLabels(diagramInstance, selectedMyOKR, nextOkr, remainLength);
+			diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData, startIndex);
 		}
 		
 		//DiagramHelperUtil.Timerend("okr");
