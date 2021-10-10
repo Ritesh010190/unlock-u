@@ -18,6 +18,7 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
+			RolePermissions: userDetail.rolePermissions,
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);

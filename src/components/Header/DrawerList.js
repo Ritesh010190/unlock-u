@@ -117,13 +117,17 @@ export default function DrawerList(props) {
 	const inputRefGuidedTourLink = useRef();
 
 	useEffect(() => {
-		if (props.openGuidedMenu) {
+		if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
+			setCallOut({
+				open: false,
+			});
+		} else {
 			const timeout = setTimeout(() => {
 				inputRefGuidedTourLink.current.focus();
 				setAnchorEl(inputRefGuidedTourLink.current);
 				setCallOut({
 					open: true,
-					timer: 5000,
+					timer: 3000,
 					text: `${t('guidedTourTooltip')}`,
 				});
 			}, 500);
@@ -131,7 +135,7 @@ export default function DrawerList(props) {
 				clearTimeout(timeout);
 			};
 		}
-	}, [inputRefGuidedTourLink]);
+	}, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
 
 	return (
 		<Fragment>
@@ -172,7 +176,7 @@ export default function DrawerList(props) {
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem
 					disabled={
-						props.listOkrSuccess !== 'success' || currentView !== '/unlock-me' || props.dashboardCurrentTab !== 0
+						props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0
 					}
 					ref={inputRefGuidedTourLink}
 				>

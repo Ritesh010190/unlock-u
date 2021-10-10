@@ -332,7 +332,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (type === 'close') {
+		if (type === 'requestOneOnOne') {
+			const { contributors } = openDrawer.kr;
+			let sourceData = [];
+			if (contributors) {
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			} else {
+				const { contributors } = openDrawer.okr;
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			}
+			setFeedback({
+				open: true,
+				reqType: 4,
+				okr: openDrawer.okr,
+				kr: openDrawer.kr,
+				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
+				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				sourceContributor: sourceData,
+				declineMessage: '',
+			});
+		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
 				setModalProps({
 					open: true,
@@ -368,7 +387,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
 				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
-				IsSelf: orphanKRData?.IsSelf && orphanKRData?.IsSelf !== undefined ? orphanKRData?.IsSelf : true,
+				IsSelf: true,
 				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
 				GoalTypeId: orphanKRData?.GoalTypeId
 					? orphanKRData?.GoalTypeId
@@ -376,6 +395,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					? orphanKRData.goalTypeId
 					: 2,
 			};
+			if (orphanKRData?.GoalTypeId === 1) {
+				apiRequest.IsSelf = false;
+			}
+			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
 			const response = await acceptKr(apiRequest);
