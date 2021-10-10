@@ -109,6 +109,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
+			setObjDesc(true);
 			setAnchorEl(inputRefOkrTitle.current);
 			setCallOut({
 				open: true,
@@ -123,7 +124,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		};
 	}, [inputRefOkrTitle]);
 
-	useEffect(() => {
+	const blurTitle = () => {
 		if (objDesc) {
 			//Callout for OKR Title Field
 			setAnchorEl(inputRefOkrDescription.current);
@@ -144,9 +145,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				classname: '',
 			});
 		}
-	}, [objDesc]);
+	};
 
-	const callOutGoalTypes = () => {
+	const blurDesc = () => {
 		setAnchorEl(inputRefOkrGoalType.current);
 		setCallOut({
 			open: true,
@@ -1043,7 +1044,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 								inputRef={inputRefOkrTitle}
-								onBlur={callOutGoalTypes}
+								onBlur={blurTitle}
 							/>
 						</Box>
 						<Box className='desc-action'>
@@ -1099,6 +1100,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
 										});
 									}}
+									onBlurDesc={blurDesc}
 								/>
 							</Typography>
 						</Collapse>

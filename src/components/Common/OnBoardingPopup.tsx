@@ -79,11 +79,11 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			//ready API Call
 			actionType = Enums.readyOnboardingAction;
 		}
-		const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
-		if (response.data && response.data.status === 200) {
-			//Call Update Onboarding Count
-		} else {
-		}
+		//const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
+		// if (response.data && response.data.status === 200) {
+		// 	//Call Update Onboarding Count
+		// } else {
+		// }
 	};
 	useEffect(() => {
 		if (openTourBand) {

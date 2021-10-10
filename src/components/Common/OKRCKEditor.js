@@ -26,7 +26,7 @@ const useStyles = makeStyles(() => ({
 
 export const OKRCKEditor = (props) => {
 	const classes = useStyles();
-	const { label, placeholder, description, handleEditorChange } = props;
+	const { label, placeholder, description, handleEditorChange, onBlurDesc } = props;
 	const [value, setValue] = useState(description);
 
 	useEffect(() => {
@@ -53,6 +53,7 @@ export const OKRCKEditor = (props) => {
 					setValue(data);
 					handleEditorChange(data);
 				}}
+				onBlur={onBlurDesc ? onBlurDesc : () => {}}
 			/>
 		</Box>
 	);

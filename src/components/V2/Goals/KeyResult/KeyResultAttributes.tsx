@@ -539,6 +539,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		let teamData = getTeamData();
 		if (teamData !== '') {
+			setKrDesc(true);
 			const timeout = setTimeout(() => {
 				//Callout for KR Title Field
 				setAnchorEl(okrTeamDetailsRef.current);
@@ -549,6 +550,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					placement: 'left-start',
 					classname: '',
 				});
+				setTimeout(() => {
+					calloutForTitle();
+				}, 9000);
 			}, 500);
 			return () => {
 				clearTimeout(timeout);
@@ -558,23 +562,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let teamData = getTeamData();
+		setKrDesc(true);
 		if (teamData === '') {
 			const timeout = setTimeout(() => {
-				//Callout for KR Title Field
-				setAnchorEl(inputRefKrTitle.current);
-				setCallOut({
-					open: true,
-					timer: 7000,
-					text: `${t('krDesGuidedText')}`,
-					placement: 'left-start',
-					classname: 'krdesGuided',
-				});
+				calloutForTitle();
 			}, 500);
 			return () => {
 				clearTimeout(timeout);
 			};
 		}
 	}, [inputRefKrTitle]);
+
+	const calloutForTitle = () => {
+		//Callout for KR Title Field
+		inputRefKrTitle.current.focus();
+		setAnchorEl(inputRefKrTitle.current);
+		setCallOut({
+			open: true,
+			timer: 7000,
+			text: `${t('krDesGuidedText')}`,
+			placement: 'left-start',
+			classname: 'krdesGuided',
+		});
+	};
 
 	const callOutOwnerType = () => {
 		//Callout for Owner Field
@@ -598,7 +608,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			});
 		}, 9000);
 	};
-	const callOutmetricsField = () => {
+	const callOutMetricsField = () => {
 		console.log('vvv');
 		//Callout for Progress Measure
 		if (Boolean(isNoUnitOrBoolean) && Boolean(isBoolean)) {
