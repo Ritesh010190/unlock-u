@@ -71,16 +71,19 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		setOpenModal(false);
 		setOpenTourBand(true);
 
+		let actionType = 0;
 		if (type === 'skip') {
 			//skip API Call
-			//await props.updateOnboarding({ actionType: Enums.skipOnboardingAction, employeeId: userDetail.employeeId });
+			actionType = Enums.skipOnboardingAction;
 		} else if (type === 'ready') {
 			//ready API Call
-			//await props.updateOnboarding({ actionType: Enums.readyOnboardingAction, employeeId: userDetail.employeeId });
+			actionType = Enums.readyOnboardingAction;
 		}
-
-		//Call Update Onboarding Count
-		props.getOnboarding();
+		const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
+		if (response.data && response.data.status === 200) {
+			//Call Update Onboarding Count
+		} else {
+		}
 	};
 	useEffect(() => {
 		if (openTourBand) {

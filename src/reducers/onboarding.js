@@ -3,6 +3,7 @@ import * as actionTypes from './../action/actionTypes';
 const INITIAL_STATE = {
 	onboardingResult: [],
 	onboardingStatus: '',
+	onboardingCount: { skipCount: 0, readyCount: 0 },
 };
 
 export default function onboardingReducer(state = INITIAL_STATE, action) {
@@ -23,6 +24,8 @@ export default function onboardingReducer(state = INITIAL_STATE, action) {
 				...state,
 				onboardingStatus: 'error',
 			};
+		case actionTypes.UPDATE_ONBOARDING_COUNT:
+			return { ...state, onboardingCount: action.payload };
 		default:
 			return state;
 	}

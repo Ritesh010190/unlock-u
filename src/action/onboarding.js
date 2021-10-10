@@ -30,3 +30,10 @@ export const updateOnboarding = (data) => {
 		return updateOnboardingAPI(data);
 	};
 };
+
+export const updateOnboardingCount = (data) => {
+	return {
+		type: actionTypes.UPDATE_ONBOARDING_COUNT,
+		data,
+	};
+};

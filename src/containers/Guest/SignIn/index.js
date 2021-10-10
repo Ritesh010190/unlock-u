@@ -11,6 +11,7 @@ import {
 } from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../../action/common';
+import { getOnboarding, updateOnboardingCount } from '../../../action/onboarding';
 
 const mapStateToProps = (state) => {
 	return {
@@ -33,6 +34,8 @@ const mapDispatchToProps = (dispatch) =>
 			updatePage,
 			updateStatus,
 			getCycleDetails,
+			getOnboarding,
+			updateOnboardingCount,
 		},
 		dispatch
 	);
