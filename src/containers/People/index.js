@@ -6,12 +6,17 @@ import { getPeopleViewList, resetPeople } from '../../action/people';
 import People from '../../components/People';
 import { updatePage, updateRoute, updatePrevRoute } from '../../action/common';
 import { fetchNotification } from '../../action/notification';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 
 const mapStateToProps = (state) => {
 	return {
 		peopleViewStatus: state.peopleReducer.peopleViewStatus,
 		peopleViewResult: state.peopleReducer.peopleViewResult,
 		currentRoute: state.commonReducer.currentRoute,
+
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
+		onboardingCount: state.onboardingReducer.onboardingCount,
 	};
 };
 
@@ -24,6 +29,10 @@ const mapDispatchToProps = (dispatch) =>
 			updatePrevRoute,
 			resetPeople,
 			fetchNotification,
+			getOnboarding,
+			updateOnboarding,
+			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);
