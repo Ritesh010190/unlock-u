@@ -26,7 +26,7 @@ import { Enums } from '../../config/enums';
 import { TourBand } from './TourBand';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
-	const [openModal, setOpenModal] = useState<boolean>(true);
+	const [openOnboarding, setOpenOnboarding] = useState<boolean>(false);
 	const [selectedSlider, setSelectedSlider] = useState<string>('iKnow');
 	const [okrSlide, setOkrSlide] = useState<number>(0);
 	const [openVideo, setOpenVideo] = useState(false);
@@ -50,7 +50,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		}
 	};
 	const handleClose = () => {
-		setOpenModal(false);
+		setOpenOnboarding(false);
 		let addBtn = document.getElementById('obj-header');
 		addBtn?.classList.add('guided-btn');
 		if (document.getElementById('dashboard')) {
@@ -68,25 +68,26 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		}, 2000);
 	};
 	const handleCloseBoard = async (type: any) => {
-		setOpenModal(false);
+		setOpenOnboarding(false);
 		setOpenTourBand(true);
 
-		props.getOnboarding();
 		let actionType = 0;
 		if (type === 'skip') {
 			//skip API Call
 			actionType = Enums.skipOnboardingAction;
-			console.log('props.onboardingCount ============>', props.onboardingCount);
-			//props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readCount });
 		} else if (type === 'ready') {
 			//ready API Call
 			actionType = Enums.readyOnboardingAction;
 		}
-		//const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
-		// if (response.data && response.data.status === 200) {
-		// 	//Call Update Onboarding Count
-		// } else {
-		// }
+		const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
+		if (response.data && response.data.status === 200) {
+			//Call Update Onboarding Count
+			props.updateOnboardingCount({
+				skipCount: response.data.entity.skipCount,
+				readyCount: response.data.entity.readyCount,
+			});
+		} else {
+		}
 	};
 	useEffect(() => {
 		if (openTourBand) {
@@ -152,13 +153,24 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		},
 	};
 
+	useEffect(() => {
+		if (
+			props.onboardingCount &&
+			props.onboardingCount.readyCount < 2 &&
+			props.onboardingCount.skipCount < 2 &&
+			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
+		) {
+			setOpenOnboarding(true);
+		}
+	}, [props.onboardingCount]);
+
 	return (
 		<Fragment>
 			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} videoId={videoId} {...props} />}
 			<Modal
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
-				open={openModal}
+				open={openOnboarding}
 				className='onboarding-popup'
 			>
 				<div className='onboarding-popup-inner'>

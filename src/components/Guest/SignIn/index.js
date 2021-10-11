@@ -153,14 +153,13 @@ export default function Login(props) {
 			}
 
 			//== update onboarding count and call onboarding API if applicable
-			props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readCount });
+			props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readyCount });
 			if (
 				!props.entity.lastLoginTime ||
-				(props.entity.readCount &&
-					props.entity.skipCount &&
-					props.entity.readCount < 2 &&
+				(props.entity &&
+					props.entity.readyCount < 2 &&
 					props.entity.skipCount < 2 &&
-					parseInt(props.entity.readCount) + parseInt(props.entity.skipCount) < 2)
+					parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
 			) {
 				props.getOnboarding();
 			}
