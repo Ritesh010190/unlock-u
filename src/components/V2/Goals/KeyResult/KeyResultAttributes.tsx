@@ -27,6 +27,7 @@ import {
 	getFullName,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../../config/utils';
@@ -545,7 +546,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAnchorEl(okrTeamDetailsRef.current);
 				setCallOut({
 					open: true,
-					timer: 7000,
+					timer: getReadTimer(t('krTitleGuidedText')),
 					text: `${t('krTitleGuidedText')}`,
 					placement: 'left-start',
 					classname: '',
@@ -579,7 +580,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setAnchorEl(inputRefKrTitle.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
+			timer: getReadTimer(t('krDesGuidedText')),
 			text: `${t('krDesGuidedText')}`,
 			placement: 'left-start',
 			classname: 'krdesGuided',
@@ -591,7 +592,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setAnchorEl(inputRefKrDate.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
+			timer: getReadTimer(t('krDuedateGuidedText')),
 			text: `${t('krDuedateGuidedText')}`,
 			placement: 'left-start',
 			classname: 'middle-md-5',
@@ -601,7 +602,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAnchorEl(porgressMeasureRef.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('measurementGuidedText')),
 				text: `${t('measurementGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
@@ -615,7 +616,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAnchorEl(metricsFieldRef.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('matricFieldGuidedText')),
 				text: `${t('matricFieldGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',

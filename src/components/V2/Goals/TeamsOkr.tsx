@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { Avatar, Box, Typography, Chip, Menu, Tooltip } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor, getReadTimer } from '../../../config/utils';
 import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
@@ -82,7 +82,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrDescription.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('teamListGuidedText')),
 				text: `${t('teamListGuidedText')}`,
 				placement: 'left-start',
 				classname: 'desGuided',

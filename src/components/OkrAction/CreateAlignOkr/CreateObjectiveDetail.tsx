@@ -109,7 +109,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setAnchorEl(inputRefOkrTitle.current);
 				setCallOut({
 					open: true,
-					timer: 7000, //`${getReadTimer(t('createokrTitleGuidedText'))}`,
+					timer: getReadTimer(t('createokrTitleGuidedText')),
 					text: `${t('createokrTitleGuidedText')}`,
 				});
 			}, 500);
@@ -125,7 +125,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrSetting.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('settingGuidedText')),
 				text: `${t('settingGuidedText')}`,
 			});
 		}

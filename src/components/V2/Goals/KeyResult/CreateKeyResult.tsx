@@ -10,6 +10,7 @@ import {
 	formatDate,
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../../config/utils';
@@ -323,7 +324,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			setAnchorEl(inputRefkrSetting.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('settingKrGuidedText')),
 				text: `${t('settingKrGuidedText')}`,
 				placement: '',
 				classname: 'setting-kr-guidedtext',
@@ -334,7 +335,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setAnchorEl(inputRefKrType.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
+			timer:
+				placeHolderTxt === 'Add a key result'
+					? getReadTimer(t('createkrTitleGuidedText'))
+					: getReadTimer(t('createkrTitleAnotherGuidedText')),
 			text: `${
 				placeHolderTxt === 'Add a key result'
 					? `${t('createkrTitleGuidedText')}`

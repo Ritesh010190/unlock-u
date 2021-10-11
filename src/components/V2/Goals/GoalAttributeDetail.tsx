@@ -30,6 +30,7 @@ import {
 	formatDate,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -113,7 +114,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrTitle.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('okrTitleGuidedText')),
 				text: `${t('okrTitleGuidedText')}`,
 				placement: 'left-start',
 				classname: '',
@@ -130,7 +131,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrDescription.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('desGuidedText')),
 				text: `${t('desGuidedText')}`,
 				placement: 'left-start',
 				classname: 'desGuided',
@@ -151,7 +152,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setAnchorEl(inputRefOkrGoalType.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
+			timer: getReadTimer(t('teamAlignGuidedText')),
 			text: `${t('teamAlignGuidedText')}`,
 			placement: 'left-start',
 			classname: 'middle-md-5',
@@ -161,7 +162,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrOwner.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('ownerGuidedText')),
 				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md',
@@ -172,7 +173,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrDate.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('dateGuidedText')),
 				text: `${t('dateGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
@@ -182,7 +183,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(virtualLinkRef.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('virtuaLinkGuidedText')),
 				text: `${t('virtuaLinkGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
