@@ -6,10 +6,11 @@ import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { getReadTimer, getUserDetails, getUserName } from '../../../config/utils';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -97,6 +98,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	};
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, []);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -109,7 +116,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setAnchorEl(inputRefOkrTitle.current);
 				setCallOut({
 					open: true,
-					timer: 7000,
+					timer: getReadTimer(t('createokrTitleGuidedText')),
 					text: `${t('createokrTitleGuidedText')}`,
 				});
 			}, 500);
@@ -125,7 +132,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrSetting.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('settingGuidedText')),
 				text: `${t('settingGuidedText')}`,
 			});
 		}
@@ -311,14 +318,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 				</Box>
-				{/* <CallOutTooltip
-					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
-					setCallOut={setCallOut}
-					text={callOut.text}
-					timer={callOut.timer}
-				/> */}
+				{showCallouts && (
+					<CallOutTooltip
+						open={callOut.open}
+						anchorEl={anchorEl}
+						setAnchorEl={setAnchorEl}
+						setCallOut={setCallOut}
+						text={callOut.text}
+						timer={callOut.timer}
+					/>
+				)}
 			</Box>
 		</Collapse>
 	);

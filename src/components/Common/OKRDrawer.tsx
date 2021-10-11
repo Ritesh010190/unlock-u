@@ -1,9 +1,11 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useRef, useState } from 'react';
 import { Drawer, Button, Box, Typography, Grid, Switch } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from './Loader';
-import { DrawerTransitionSetting } from '../../config/utils';
+import { DrawerTransitionSetting, getReadTimer } from '../../config/utils';
+import { CallOutTooltip } from '../OkrAction/CallOutTooltip';
+import { useTranslation } from 'react-i18next';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -65,6 +67,24 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		headerPostFix,
 		hideCloseIcon,
 	} = props;
+	const { t } = useTranslation();
+	//callout popup
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
+	const saveButtonRef: any = useRef();
+	const [anchorElCallout, setAnchorElCallout] = useState(null);
+	const callOutSaveButton = () => {
+		//Callout for Save Button
+		if (props.headerTitle === 'Objective Attributes') {
+			setAnchorElCallout(saveButtonRef.current);
+			setCallOut({
+				open: true,
+				timer: 5000,
+				text: `${t('submitGuidedText')}`,
+				placement: 'top-start',
+				classname: 'submitGuidedText',
+			});
+		}
+	};
 
 	return (
 		<Drawer
@@ -119,7 +139,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						{Boolean(showBackButton) && backButton}
 						{/* Two button will be default */}
 						{!Boolean(hideDefaultButton) ? (
-							<Box>
+							<Typography component='div' ref={saveButtonRef}>
 								<OKRButton
 									icon={cancelBtnIcon}
 									disabled={isCancelButtonDisabled || false}
@@ -132,8 +152,10 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 									className='button-blue-filled'
 									text={saveButtonText || 'Save'}
 									handleClick={handleSaveClick}
+									handleOver={callOutSaveButton}
+									//handleLeave={callOutClose}
 								/>
-							</Box>
+							</Typography>
 						) : (
 							<></>
 						)}
@@ -142,6 +164,16 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					</Box>
 				</Box>
 			</Box>
+			<CallOutTooltip
+				open={callOut.open}
+				anchorEl={anchorElCallout}
+				setAnchorEl={setAnchorElCallout}
+				setCallOut={setCallOut}
+				text={callOut.text}
+				timer={callOut.timer}
+				placement={callOut.placement}
+				classname={callOut.classname}
+			/>
 		</Drawer>
 	);
 };

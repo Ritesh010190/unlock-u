@@ -30,6 +30,7 @@ import {
 	formatDate,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -97,6 +98,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -104,14 +111,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const inputRefOkrGoalType: any = useRef();
 	const inputRefOkrOwner: any = useRef();
 	const inputRefOkrDate: any = useRef();
+	const virtualLinkRef: any = useRef();
 
 	useEffect(() => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
+			setObjDesc(true);
 			setAnchorEl(inputRefOkrTitle.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('okrTitleGuidedText')),
 				text: `${t('okrTitleGuidedText')}`,
 				placement: 'left-start',
 				classname: '',
@@ -122,13 +131,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		};
 	}, [inputRefOkrTitle]);
 
-	useEffect(() => {
+	const blurTitle = () => {
 		if (objDesc) {
 			//Callout for OKR Title Field
 			setAnchorEl(inputRefOkrDescription.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('desGuidedText')),
 				text: `${t('desGuidedText')}`,
 				placement: 'left-start',
 				classname: 'desGuided',
@@ -143,13 +152,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				classname: '',
 			});
 		}
-	}, [objDesc]);
+	};
 
-	const callOutGoalTypes = () => {
+	const blurDesc = () => {
 		setAnchorEl(inputRefOkrGoalType.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
+			timer: getReadTimer(t('teamAlignGuidedText')),
 			text: `${t('teamAlignGuidedText')}`,
 			placement: 'left-start',
 			classname: 'middle-md-5',
@@ -159,7 +168,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrOwner.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('ownerGuidedText')),
 				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md',
@@ -170,12 +179,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorEl(inputRefOkrDate.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('dateGuidedText')),
 				text: `${t('dateGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
 			});
 		}, 18000);
+		setTimeout(() => {
+			setAnchorEl(virtualLinkRef.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('virtuaLinkGuidedText')),
+				text: `${t('virtuaLinkGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-10',
+			});
+		}, 26000);
 	};
 
 	useEffect(() => {
@@ -1032,7 +1051,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 								inputRef={inputRefOkrTitle}
-								onBlur={callOutGoalTypes}
+								onBlur={blurTitle}
 							/>
 						</Box>
 						<Box className='desc-action'>
@@ -1088,6 +1107,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
 										});
 									}}
+									onBlurDesc={blurDesc}
 								/>
 							</Typography>
 						</Collapse>
@@ -1434,7 +1454,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Typography>
 						<Box className='link-objective pos-rel'>
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+							<Typography
+								component='div'
+								className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'
+								ref={virtualLinkRef}
+							>
 								<Box className='kr-field-row assigned-btn'>
 									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
 										<ul className='objective-ul assigned-link'>
@@ -1510,7 +1534,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										)
 									)}
 								</Box>
-							</Box>
+							</Typography>
 							<LinkObjectivePopover
 								{...props}
 								popperAddClassName={'link-objective-popover'}
@@ -1543,16 +1567,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 			</Box>
-			{/* <CallOutTooltip
-				open={callOut.open}
-				anchorEl={anchorEl}
-				setAnchorEl={setAnchorEl}
-				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
-				placement={callOut.placement}
-				classname={callOut.classname}
-			/> */}
+			{showCallouts && (
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
+				/>
+			)}
 		</Fragment>
 	);
 };

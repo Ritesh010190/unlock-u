@@ -1530,6 +1530,21 @@
 		background: $color1;
 		transform: rotate(45deg);
 	}
+	&[x-placement='top-start'] {
+		&::before {
+			bottom: -0.1em;
+			top: auto;
+		}
+		&.submitGuidedText {
+			//margin-right: 30px;
+			margin-top: 0px;
+			margin-bottom: 15px;
+			&::before {
+				left: auto;
+				right: 130px;
+			}
+		}
+	}
 	&[x-placement='left-start'] {
 		margin-right: 30px;
 		margin-left: 0;
@@ -1558,10 +1573,6 @@
 		&.desGuided {
 			margin-top: -33px;
 		}
-		&.krdesGuided {
-			margin-right: 30px;
-			margin-top: -33px;
-		}
 	}
 	.cancel-btn {
 		position: absolute;
@@ -1583,6 +1594,7 @@
 		}
 	}
 }
+
 .tour-band {
 	padding-left: 40px;
 	position: fixed;
@@ -1592,7 +1604,11 @@
 	z-index: 9999;
 	height: 203px;
 	&:hover {
-		left: 0px;
+		left: 0;
+		.tour-band-txt {
+			opacity: 0;
+			display: none;
+		}
 	}
 	&.active-band {
 		left: 0;
@@ -1652,10 +1668,17 @@
 		pointer-events: none;
 		opacity: 0;
 		transition: 0.5s;
+		//@include animation(fade-out 1s);
 		svg {
 			position: absolute;
 			top: 2px;
 			left: -14px;
+		}
+		&.openTourBandText {
+			//.tour-band-txt {
+			//opacity: 1;
+			//@include animation(fade-in 1s);
+			//}
 		}
 	}
 }
@@ -1713,15 +1736,22 @@
 		transform: rotate(45deg);
 	}
 
-	.cancel-btn{
+	.cancel-btn {
 		display: none;
 	}
-	.MuiTypography-body1{
+	.MuiTypography-body1 {
 		color: $backgroundColor1;
 		line-height: 24px;
-		svg{
+		svg {
 			vertical-align: text-bottom;
 		}
 	}
 }
 
+.guided-btn {
+	.add-btn {
+		transform: scale(1.05);
+		transition: 1s;
+		@include animation(pulse 0.8s infinite);
+	}
+}

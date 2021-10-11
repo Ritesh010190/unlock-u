@@ -10,6 +10,7 @@ import {
 	formatDate,
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../../config/utils';
@@ -57,6 +58,7 @@ interface CreateKeyResultProps {
 	quarterSymbol?: any;
 	setIsDataSaved?: any;
 	setParentKeyAttribute?: (item: any) => void;
+	onboardingCount?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -306,22 +308,30 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => {
 		setKrFocus(true);
-		callOutkrTypes();
+		if (keyData.keyDescription.length === 0) {
+			callOutkrTypes();
+		}
 	};
 	const handleKRBlur = () => setKrFocus(false);
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefKrType: any = useRef();
 	const inputRefkrSetting: any = useRef();
 	useEffect(() => {
 		//Callout for Setting KR Icon
-		if (keyData?.isTyped && isAutoSaving === false) {
+		if (inputRefkrSetting && keyData?.isTyped && isAutoSaving === false && keyData.keyDescription.length !== 0) {
 			setAnchorEl(inputRefkrSetting.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('settingKrGuidedText')),
 				text: `${t('settingKrGuidedText')}`,
 				placement: '',
 				classname: 'setting-kr-guidedtext',
@@ -332,8 +342,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setAnchorEl(inputRefKrType.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
-			text: `${t('createkrTitleGuidedText')}`,
+			timer:
+				placeHolderTxt === 'Add a key result'
+					? getReadTimer(t('createkrTitleGuidedText'))
+					: getReadTimer(t('createkrTitleAnotherGuidedText')),
+			text: `${
+				placeHolderTxt === 'Add a key result'
+					? `${t('createkrTitleGuidedText')}`
+					: `${t('createkrTitleAnotherGuidedText')}`
+			}`,
 			placement: '',
 			classname: 'create-title-guidedtext',
 		});
@@ -511,16 +528,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					)}
 				</Fragment>
 			)}
-			{/* <CallOutTooltip
-				open={callOut.open}
-				anchorEl={anchorEl}
-				setAnchorEl={setAnchorEl}
-				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
-				placement={callOut.placement}
-				classname={callOut.classname}
-			/> */}
+			{showCallouts && (
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
+				/>
+			)}
 		</Fragment>
 	);
 };

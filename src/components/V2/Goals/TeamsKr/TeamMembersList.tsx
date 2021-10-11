@@ -17,6 +17,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
+import { useSnackbar } from 'notistack';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -38,6 +39,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		keyData,
 		userAligned,
 	} = props;
+	const { enqueueSnackbar } = useSnackbar();
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
 	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
 	const [externalUser, setExternalUser] = useState<any[]>([]);
@@ -174,9 +176,20 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				let fullList = Object.assign([], completeOrgData);
 				fullList[0].children.push(user);
 				setCompleteOrgData(fullList);
+				childSelected(user, { target: { checked: true } });
+			}
+		} else if (selectedTeamIds.indexOf(completeOrgData[0].id + '_' + user.employeeId) > 0) {
+			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
+		} else {
+			let isAligned = await userAligned(user);
+			if (isAligned === false) {
+				childSelected(user, { target: { checked: true } });
+			} else {
 			}
 		}
-		childSelected(user, { target: { checked: true } });
 		setTimeout(function () {
 			let element = document.getElementById('custom-scroll-id-' + user.id);
 			if (element) {

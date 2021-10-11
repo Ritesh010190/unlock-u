@@ -41,4 +41,7 @@ export enum Enums {
 	GOAL_STATUS_DRAFT = 1, //"DRAFT"
 	GOAL_STATUS_PUBLIC = 2, //"PUBLIC"
 	GOAL_STATUS_ARCHIVE = 3, // "ARCHIVE"
+
+	skipOnboardingAction = 1,
+	readyOnboardingAction = 2,
 }
