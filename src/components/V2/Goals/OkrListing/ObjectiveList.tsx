@@ -220,8 +220,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			e.preventDefault();
 			e.stopPropagation();
 		}
-		setNewKeyList([]);
-		setIsAddClicked(false);
+		// setNewKeyList([]);
+		// setIsAddClicked(false);
 		showActionButton(e, okr, expand);
 	};
 
