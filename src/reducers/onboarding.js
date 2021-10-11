@@ -26,8 +26,6 @@ export default function onboardingReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.UPDATE_ONBOARDING_COUNT:
 			return { ...state, onboardingCount: action };
-		case actionTypes.ONBOARDING_COUNT_SUCCESS:
-			return { ...state, onboardingCount: action.payload.entity };
 		default:
 			return state;
 	}
