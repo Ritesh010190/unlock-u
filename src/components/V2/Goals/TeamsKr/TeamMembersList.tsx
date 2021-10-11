@@ -178,7 +178,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				setCompleteOrgData(fullList);
 				childSelected(user, { target: { checked: true } });
 			}
-		} else if(selectedTeamIds.indexOf(completeOrgData[0].id + '_' + user.employeeId) > 0) {
+		} else if (selectedTeamIds.indexOf(completeOrgData[0].id + '_' + user.employeeId) > 0) {
 			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
 				variant: 'info',
 				autoHideDuration: 3000,
@@ -188,7 +188,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			if (isAligned === false) {
 				childSelected(user, { target: { checked: true } });
 			} else {
-				
 			}
 		}
 		setTimeout(function () {
