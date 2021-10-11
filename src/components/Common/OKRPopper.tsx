@@ -33,7 +33,6 @@ export const OKRPopper: React.FC<OKRPopperProps> = (props) => {
 		handlePopperClose && handlePopperClose(event);
 	};
 
-	console.log(openPopper, 'openPopper');
 	return (
 		<Fragment>
 			<Popper

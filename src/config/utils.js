@@ -18,6 +18,7 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
+			RolePermissions: userDetail.rolePermissions,
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
@@ -651,6 +652,10 @@ export const getTeamFilterQueryString = (filterArray) => {
 	return (filters = filters ? `&${filters}` : '');
 };
 
+export const getReadTimer = (text) => {
+	const textLength = text.length;
+	return (textLength / 15) * 1000;
+};
 export const dateDifferenceInDays = (startDate, endDate) => {
 	const sDate = new Date(startDate);
 	const eDate = new Date(endDate);

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -15,7 +15,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 

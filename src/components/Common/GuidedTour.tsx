@@ -6,7 +6,6 @@ import { SelectArrow } from '../../config/svg/ArrowSvg';
 export const GuidedTour: React.FC<any> = (props: any) => {
 	const { getGuidedTourData, guidedTourData, guideTourVisible, listOkrResult } = props;
 	const [currentIndex, setCurrentIndex] = useState<number>(0);
-	const [openTour, setOpenTour] = useState<boolean>(true);
 	const [navChangeSelect, setNavChangeSelect] = useState(false);
 	const [filterGuidedTourData, setFilterGuidedTourData] = useState([]);
 	const [steps, setsteps] = useState<any>([]);
@@ -101,7 +100,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				</Box>
 			),
 			target: '.progress-cards-dashboard',
-			placement: 'bottom-start',
+			placement: 'top-start',
 			dataIndex: 2,
 		},
 		{
@@ -110,7 +109,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 					<Box className='guided-step-text'>
 						<Typography variant='h4'>Objective(s) and Key Result(s)</Typography>
 						<Typography>
-							These are OKRs created by you, or OKRs (Team, Individual) you are contributong to and required to make
+							These are OKRs created by you, or OKRs (Team, Individual) you are contributing to and required to make
 							progress on.
 						</Typography>
 					</Box>
@@ -187,6 +186,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				allSteps = allSteps.filter((item: any) => item.dataIndex !== 3);
 				setsteps(allSteps);
 			}
+
+			if (listOkrResult.keyCount === 0) {
+				allSteps = allSteps.filter((item: any) => item.dataIndex !== 2);
+				setsteps(allSteps);
+			}
 		}
 	}, [guidedTourData, filterGuidedTourData]);
 
@@ -194,6 +198,12 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		if (guideTourVisible) {
 			//GET Guided tour data via API
 			getGuidedTourData();
+			//Stop body scroll if show Guided Tour
+			document.body.style.overflow = 'hidden';
+			window.scrollTo(0, 0);
+		} else {
+			//Enable body scroll if hide Guided Tour
+			document.body.style.overflow = 'initial';
 		}
 	}, [guideTourVisible]);
 
@@ -202,7 +212,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 	 */
 	useEffect(() => {
 		if (guidedTourData && guidedTourData.entity) {
-			let checkIfUnlocked = [];
+			let checkIfUnlocked: any = [...guidedTourData.entity];
 			setFilterGuidedTourData(guidedTourData.entity);
 			if (listOkrResult && listOkrResult.isLocked) {
 				if (guidedTourData && guidedTourData?.entity?.length && guidedTourData?.entity?.length) {
@@ -213,6 +223,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			if (listOkrResult.okrCount <= 0) {
 				let checkOkrCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 3);
 				setFilterGuidedTourData(checkOkrCount);
+			}
+
+			if (!listOkrResult.keyCount) {
+				let checkKeyCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 2);
+				setFilterGuidedTourData(checkKeyCount);
 			}
 		}
 	}, [guidedTourData]);
@@ -241,10 +256,11 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			props.userClosedGuidedTour(true);
 		}
 		setNavChangeSelect(false);
-		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status) && openTour) {
+		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status)) {
 			// Need to set our running state to false, so we can restart if we click start again.
 			props.showGuidedTour(false);
 			props.userClosedGuidedTour(true);
+			setCurrentIndex(0);
 		} else if (type === EVENTS.STEP_AFTER && currentItem === 0) {
 			setCurrentIndex(currentItem + (action === ACTIONS.PREV ? -1 : 1));
 		} else if (type === EVENTS.STEP_AFTER || type === EVENTS.TARGET_NOT_FOUND) {
@@ -283,7 +299,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				stepIndex={currentIndex}
 				showSkipButton={false}
 				steps={steps}
-				locale={{ last: 'Got it!' }}
+				locale={{ last: <Typography title=''>Got it!</Typography>, next: <Typography title=''>Next</Typography> }}
 				spotlightPadding={10}
 				styles={{
 					options: {

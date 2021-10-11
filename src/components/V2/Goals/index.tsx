@@ -146,6 +146,11 @@ export const Goals: React.FC<any> = (props) => {
 			removeLocalStorageItem('activeTab');
 		}
 
+		props.getOnboardingCount();
+		// props.updateOnboardingCount({
+		// 	skipCount: 0,
+		// 	readyCount: 1,
+		// });
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
@@ -847,7 +852,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{props.guideTourVisible && <GuidedTour {...props} />}
+			{<GuidedTour {...props} />}
 		</Fragment>
 	);
 };

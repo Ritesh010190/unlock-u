@@ -7,6 +7,9 @@ import { OKRButton } from '../OKRButton';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { AssignmentSelection } from './AssignmentSelection';
+import { UserAvatar } from '../UserAvatar';
+import { getUserDetails } from '../../../config/utils';
+import AlertDialog from '../Dialog';
 
 export const BecomeContributor: React.FC<any> = (props) => {
 	const {
@@ -30,6 +33,13 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		type,
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
+	const [parentData, setParentData] = useState<any>({});
+	const loggedInUserDetail = getUserDetails();
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		data: null,
+		message: '',
+	});
 	useEffect(() => {
 		const objectiveData =
 			objectiveKRDetails && objectiveKRDetails.okrDetails
@@ -44,6 +54,18 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				  }
 				: {};
 		setKRContributorDetailDashboard({ ...krContributorDetailDashboard, ...myObj });
+		let contributorsList =
+			objectiveKRDetails &&
+			objectiveKRDetails.krDetails &&
+			objectiveKRDetails.krDetails.contributors &&
+			objectiveKRDetails.krDetails.contributors.length
+				? objectiveKRDetails.krDetails.contributors
+						.slice(0, 1)
+						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+				: [];
+		if (contributorsList.length > 0) {
+			setParentData(contributorsList[0]);
+		}
 	}, []);
 
 	const validateAddContributorForm = (formData: any) => {
@@ -127,9 +149,49 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		});
 	};
 
+	const handleCloseModal = (event: any, action: any) => {
+		if (action === 1) {
+			onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
+		}
+		setModalProps({ open: false, data: '', type: '' });
+	};
+
+	const handleDrawerCloseClick = (event: any) => {
+		if (validateAddContributorForm(krContributorDetailDashboard)) {
+			setKRAttrDateError(defaultKRDateError);
+			if (goalTypeId() === Enums.ONE) {
+				let contributorsList = [];
+				if (
+					objectiveKRDetails &&
+					objectiveKRDetails.okrDetails &&
+					objectiveKRDetails.okrDetails.myGoalsDetails &&
+					objectiveKRDetails.okrDetails.myGoalsDetails.length > 0
+				) {
+					contributorsList = objectiveKRDetails.okrDetails.myGoalsDetails.filter((kr: any) => {
+						let hasContributor = kr?.contributors.filter(
+							(items: any) =>
+								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+						);
+						return hasContributor.length > 0;
+					});
+				}
+				if (contributorsList.length > 0) {
+					setModalProps({ open: true, data: '', message: t('alertMyKr') });
+				} else {
+					onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
+				}
+			} else {
+				onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
+			}
+		}
+	};
+
 	return (
 		<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 			<Box className='okr-drawer-content'>
+				{becomeAContributor && goalTypeId() === Enums.ONE && (
+					<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
+				)}
 				<AddContributorDetail
 					{...props}
 					type={type}
@@ -233,14 +295,20 @@ export const BecomeContributor: React.FC<any> = (props) => {
 									type: 'Date',
 								});
 							} else {
-								if (validateAddContributorForm(krContributorDetailDashboard)) {
-									setKRAttrDateError(defaultKRDateError);
-									onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
-								}
+								handleDrawerCloseClick(event);
 							}
 						}}
 					/>
 				</Box>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={'accept'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+					isCancel={false}
+				/>
 			)}
 		</Box>
 	);
