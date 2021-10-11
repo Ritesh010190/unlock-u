@@ -16,7 +16,7 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
 import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../V2/Goals/CommonMessages';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -730,6 +730,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setIsAutoSaving(true);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
+				removeLocalStorageItem('showCallouts');
 				setShowKr(false);
 				setAutoSaveData({});
 				setIsAutoSaving(null);

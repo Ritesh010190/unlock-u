@@ -10,6 +10,7 @@ import { getReadTimer, getUserDetails, getUserName } from '../../../config/utils
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -99,15 +100,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
-		if (
-			props.onboardingCount &&
-			props.onboardingCount.readyCount < 2 &&
-			props.onboardingCount.skipCount < 2 &&
-			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
-		) {
+		if (getLocalStorageItem('showCallouts')) {
 			setShowCallouts(true);
 		}
-	}, [props.onboardingCount]);
+	}, []);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefOkrTitle: any = useRef();

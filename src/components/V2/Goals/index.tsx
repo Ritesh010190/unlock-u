@@ -147,6 +147,10 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		//props.getOnboardingCount();
+		props.updateOnboardingCount({
+			skipCount: 0,
+			readyCount: 1,
+		});
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);

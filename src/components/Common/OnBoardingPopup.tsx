@@ -24,6 +24,7 @@ import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 import { Enums } from '../../config/enums';
 import { TourBand } from './TourBand';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openOnboarding, setOpenOnboarding] = useState<boolean>(false);
@@ -50,7 +51,8 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		}
 	};
 	const handleClose = () => {
-		setOpenOnboarding(false);
+		handleCloseBoard('ready');
+		setLocalStorageItem('showCallouts', true);
 		let addBtn = document.getElementById('obj-header');
 		addBtn?.classList.add('guided-btn');
 		if (document.getElementById('dashboard')) {
@@ -69,12 +71,10 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	};
 	const handleCloseBoard = async (type: any) => {
 		setOpenOnboarding(false);
-		setOpenTourBand(true);
-
-		props.getOnboarding();
 		let actionType = 0;
 		if (type === 'skip') {
 			//skip API Call
+			setOpenTourBand(true);
 			actionType = Enums.skipOnboardingAction;
 		} else if (type === 'ready') {
 			//ready API Call
@@ -87,7 +87,6 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				skipCount: response.data.entity.skipCount,
 				readyCount: response.data.entity.readyCount,
 			});
-		} else {
 		}
 	};
 	useEffect(() => {
@@ -157,10 +156,12 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (
 			props.listOkrSuccess === 'success' &&
+			props.listOkrResult &&
+			!props.listOkrResult.isLocked &&
 			props.onboardingCount &&
-			props.onboardingCount.readyCount < 2 &&
-			props.onboardingCount.skipCount < 2 &&
-			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
+			props.onboardingCount.data.readyCount < 2 &&
+			props.onboardingCount.data.skipCount < 2 &&
+			parseInt(props.onboardingCount.data.readyCount) + parseInt(props.onboardingCount.data.skipCount) < 2
 		) {
 			setOpenOnboarding(true);
 		}
@@ -599,11 +600,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>Now, let’s create your first OKR.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton
-													className='button-blue-border'
-													text='I’m ready!'
-													handleClick={() => handleCloseBoard('ready')}
-												/>
+												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleClose} />
 											</Box>
 										</Box>
 										<Box className='slide-image'>
@@ -617,7 +614,14 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				</div>
 			</Modal>
 
-			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} handleClose={handleClose} {...props} />
+			{props.listOkrResult && !props.listOkrResult.isLocked && (
+				<TourBand
+					openTourBand={openTourBand}
+					openTourBandText={openTourBandText}
+					handleClose={handleClose}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 };

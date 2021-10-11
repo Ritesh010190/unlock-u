@@ -8,6 +8,7 @@ import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {
@@ -75,12 +76,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
-		if (
-			props.onboardingCount &&
-			props.onboardingCount.readyCount < 2 &&
-			props.onboardingCount.skipCount < 2 &&
-			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
-		) {
+		if (getLocalStorageItem('showCallouts')) {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
