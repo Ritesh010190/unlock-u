@@ -220,8 +220,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			e.preventDefault();
 			e.stopPropagation();
 		}
-		setNewKeyList([]);
-		setIsAddClicked(false);
+		if (newKeyList && newKeyList.length > 0) {
+			let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
+			setNewKeyList(newKeyListFiltered);
+		}
+		// setNewKeyList([]);
+		// setIsAddClicked(false);
 		showActionButton(e, okr, expand);
 	};
 
