@@ -25,7 +25,7 @@ export default function onboardingReducer(state = INITIAL_STATE, action) {
 				onboardingStatus: 'error',
 			};
 		case actionTypes.UPDATE_ONBOARDING_COUNT:
-			return { ...state, onboardingCount: action.payload };
+			return { ...state, onboardingCount: action };
 		default:
 			return state;
 	}

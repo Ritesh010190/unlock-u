@@ -71,10 +71,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		setOpenModal(false);
 		setOpenTourBand(true);
 
+		props.getOnboarding();
 		let actionType = 0;
 		if (type === 'skip') {
 			//skip API Call
 			actionType = Enums.skipOnboardingAction;
+			console.log('props.onboardingCount ============>', props.onboardingCount);
+			//props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readCount });
 		} else if (type === 'ready') {
 			//ready API Call
 			actionType = Enums.readyOnboardingAction;
