@@ -5,6 +5,7 @@ import { componentWillAppendToBody } from 'react-append-to-body';
 
 function MyComponent(props) {
 	const { setOpenVideo } = props;
+	const { videoId } = props;
 	return (
 		<div className='videoViewer'>
 			<ModalVideo
@@ -12,7 +13,7 @@ function MyComponent(props) {
 				autoplay={true}
 				mute={true}
 				isOpen={true}
-				videoId='Rpa_S0d-yJ0'
+				videoId={videoId}
 				onClose={() => setOpenVideo(false)}
 			/>
 		</div>
@@ -21,6 +22,7 @@ function MyComponent(props) {
 
 export const VideoViewer = (props) => {
 	const { setOpenVideo } = props;
+	const { videoId } = props;
 	const AppendedMyComponent = componentWillAppendToBody(MyComponent);
 	return (
 		<>
@@ -34,7 +36,7 @@ export const VideoViewer = (props) => {
 			/>
 	</div>*/}
 			<div>
-				<AppendedMyComponent setOpenVideo={setOpenVideo} />
+				<AppendedMyComponent setOpenVideo={setOpenVideo} videoId={videoId} />
 			</div>
 		</>
 	);

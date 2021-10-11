@@ -651,3 +651,14 @@ export const getTeamFilterQueryString = (filterArray) => {
 	let filters = filterArray && filterArray.length ? filterArray.map((item) => `teamId=${item.teamId}`).join('&') : '';
 	return (filters = filters ? `&${filters}` : '');
 };
+
+export const getReadTimer = (text) => {
+	const textLength = text.length;
+	return (textLength / 15) * 1000;
+};
+export const dateDifferenceInDays = (startDate, endDate) => {
+	const sDate = new Date(startDate);
+	const eDate = new Date(endDate);
+	const diff = (eDate - sDate) / (1000 * 60 * 60 * 24);
+	return diff;
+};
