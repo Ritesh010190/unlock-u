@@ -160,6 +160,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
+
 		if (newKeyList && newKeyList.length > 0) {
 			let isError: boolean = false;
 			if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
@@ -216,9 +217,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		if (e) {
+		if (e) {	
 			e.preventDefault();
 			e.stopPropagation();
+		}
+		if (newKeyList && newKeyList.length > 0) {
+			let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
+			setNewKeyList(newKeyListFiltered);
 		}
 		// setNewKeyList([]);
 		// setIsAddClicked(false);
