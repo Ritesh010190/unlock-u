@@ -27,4 +27,4 @@ export const Tenant = `${BaseUrl}/tenant`; //'https://okrservice-dev.compunnel.c
 export const GuideTour = `${BaseUrl}/guidedtour/api/GuidedTour`;
 
 /**Onboarding */
-export const Onboarding = `${BaseUrl}/api/OnBoarding`;
+export const Onboarding = `${BaseUrl}/guidedtour/api/OnBoarding`;

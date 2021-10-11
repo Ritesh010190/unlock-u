@@ -32,6 +32,7 @@ export const updateOnboarding = (data) => {
 };
 
 export const updateOnboardingCount = (data) => {
+	alert('hererre');
 	return {
 		type: actionTypes.UPDATE_ONBOARDING_COUNT,
 		data,
