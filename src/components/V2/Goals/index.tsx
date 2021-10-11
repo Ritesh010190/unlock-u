@@ -146,6 +146,7 @@ export const Goals: React.FC<any> = (props) => {
 			removeLocalStorageItem('activeTab');
 		}
 
+		//props.getOnboardingCount();
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);

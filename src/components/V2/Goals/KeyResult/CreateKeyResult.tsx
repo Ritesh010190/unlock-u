@@ -58,6 +58,7 @@ interface CreateKeyResultProps {
 	quarterSymbol?: any;
 	setIsDataSaved?: any;
 	setParentKeyAttribute?: (item: any) => void;
+	onboardingCount?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -314,6 +315,17 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const handleKRBlur = () => setKrFocus(false);
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (
+			props.onboardingCount &&
+			props.onboardingCount.readyCount < 2 &&
+			props.onboardingCount.skipCount < 2 &&
+			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
+		) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefKrType: any = useRef();
@@ -521,16 +533,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					)}
 				</Fragment>
 			)}
-			<CallOutTooltip
-				open={callOut.open}
-				anchorEl={anchorEl}
-				setAnchorEl={setAnchorEl}
-				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
-				placement={callOut.placement}
-				classname={callOut.classname}
-			/>
+			{showCallouts && (
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
+				/>
+			)}
 		</Fragment>
 	);
 };

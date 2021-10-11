@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { getOnboardingAPI, updateOnboardingAPI } from '../services/OnboardingService';
+import { getOnboardingAPI, updateOnboardingAPI, getOnboardingCountAPI } from '../services/OnboardingService';
 
 const fetchOnboardingPending = () => ({
 	type: actionTypes.FETCH_ONBOARDING_PENDING,
@@ -32,9 +32,33 @@ export const updateOnboarding = (data) => {
 };
 
 export const updateOnboardingCount = (data) => {
-	alert('hererre');
 	return {
 		type: actionTypes.UPDATE_ONBOARDING_COUNT,
 		data,
+	};
+};
+
+const fetchOnboardingCountPending = () => ({
+	type: actionTypes.ONBOARDING_COUNT_PENDING,
+});
+const fetchOnboardingCountCompleted = (payload) => ({
+	type: actionTypes.ONBOARDING_COUNT_SUCCESS,
+	payload,
+});
+const fetchOnboardingCountFailed = (error) => ({
+	type: actionTypes.ONBOARDING_COUNT_FAILED,
+	error,
+});
+
+export const getOnboardingCount = (data) => {
+	return (dispatch) => {
+		dispatch(fetchOnboardingCountPending());
+		return getOnboardingCountAPI(data)
+			.then((response) => {
+				dispatch(fetchOnboardingCountCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchOnboardingCountFailed(error));
+			});
 	};
 };

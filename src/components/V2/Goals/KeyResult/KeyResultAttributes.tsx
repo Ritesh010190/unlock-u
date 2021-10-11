@@ -528,6 +528,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (
+			props.onboardingCount &&
+			props.onboardingCount.readyCount < 2 &&
+			props.onboardingCount.skipCount < 2 &&
+			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
+		) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const inputRefKrTitle: any = useRef();
 	const [anchorElCallout, setAnchorElCallout] = useState(null);
@@ -1054,18 +1065,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
-			{
+			{showCallouts && (
 				<CallOutTooltip
 					open={callOut.open}
-					anchorEl={anchorElCallout}
-					setAnchorEl={setAnchorElCallout}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
 					setCallOut={setCallOut}
 					text={callOut.text}
 					timer={callOut.timer}
 					placement={callOut.placement}
 					classname={callOut.classname}
 				/>
-			}
+			)}
 		</Fragment>
 	);
 };

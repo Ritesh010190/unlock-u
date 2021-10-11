@@ -51,7 +51,7 @@ import {
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter } from '../../action/alignment';
-import { getOnboarding, updateOnboarding, updateOnboardingCount } from '../../action/onboarding';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -228,6 +228,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOnboarding,
 			updateOnboarding,
 			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);

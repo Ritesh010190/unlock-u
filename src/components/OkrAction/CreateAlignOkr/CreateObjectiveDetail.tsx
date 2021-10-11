@@ -97,6 +97,17 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	};
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (
+			props.onboardingCount &&
+			props.onboardingCount.readyCount < 2 &&
+			props.onboardingCount.skipCount < 2 &&
+			parseInt(props.onboardingCount.readyCount) + parseInt(props.onboardingCount.skipCount) < 2
+		) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -311,14 +322,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 				</Box>
-				<CallOutTooltip
-					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
-					setCallOut={setCallOut}
-					text={callOut.text}
-					timer={callOut.timer}
-				/>
+				{showCallouts && (
+					<CallOutTooltip
+						open={callOut.open}
+						anchorEl={anchorEl}
+						setAnchorEl={setAnchorEl}
+						setCallOut={setCallOut}
+						text={callOut.text}
+						timer={callOut.timer}
+					/>
+				)}
 			</Box>
 		</Collapse>
 	);

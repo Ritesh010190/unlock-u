@@ -71,6 +71,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		setOpenOnboarding(false);
 		setOpenTourBand(true);
 
+		props.getOnboarding();
 		let actionType = 0;
 		if (type === 'skip') {
 			//skip API Call
@@ -155,6 +156,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (
+			props.listOkrSuccess === 'success' &&
 			props.onboardingCount &&
 			props.onboardingCount.readyCount < 2 &&
 			props.onboardingCount.skipCount < 2 &&
@@ -162,7 +164,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		) {
 			setOpenOnboarding(true);
 		}
-	}, [props.onboardingCount]);
+	}, [props.onboardingCount, props.listOkrSuccess]);
 
 	return (
 		<Fragment>

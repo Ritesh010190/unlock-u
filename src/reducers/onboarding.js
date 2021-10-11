@@ -17,7 +17,7 @@ export default function onboardingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				onboardingStatus: 'success',
-				onboardingResult: action.payload.entityList,
+				onboardingResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_ONBOARDING_FAILED:
 			return {
@@ -26,6 +26,8 @@ export default function onboardingReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.UPDATE_ONBOARDING_COUNT:
 			return { ...state, onboardingCount: action };
+		case actionTypes.ONBOARDING_COUNT_SUCCESS:
+			return { ...state, onboardingCount: action.payload.entity };
 		default:
 			return state;
 	}
