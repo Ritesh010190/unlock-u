@@ -22,31 +22,88 @@ import krFlag from '../../images/krFlag.svg';
 import { DirectionArrowKr, DirectionArrowObj } from '../../config/svg/CommonSvg';
 import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
+import { Enums } from '../../config/enums';
 import { TourBand } from './TourBand';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
-	const [openModal, setOpenModal] = useState<boolean>(true);
+	const [openOnboarding, setOpenOnboarding] = useState<boolean>(false);
 	const [selectedSlider, setSelectedSlider] = useState<string>('iKnow');
 	const [okrSlide, setOkrSlide] = useState<number>(0);
 	const [openVideo, setOpenVideo] = useState(false);
 	const [openTourBand, setOpenTourBand] = useState(false);
 	const [openTourBandText, setOpenTourBandText] = useState(false);
+	const [videoId, setvideoId] = useState<string>('Rpa_S0d-yJ0');
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
+	const scrollTo = () => {
+		let element = document.getElementById('dashboard');
+		if (element) {
+			let eleHeight = element!.offsetHeight;
+			let topPos = element!.offsetTop;
+			let finalPos = topPos + eleHeight;
+			//topPos = topPos ? topPos - 50 : 0;
 
-	const handleCloseBoard = () => {
-		setOpenModal(false);
-		setOpenTourBand(true);
+			setTimeout(function () {
+				window.scroll({ top: finalPos - 120, left: 0, behavior: 'smooth' });
+			}, 500);
+		}
+	};
+	const handleClose = () => {
+		handleCloseBoard('ready');
+		setLocalStorageItem('showCallouts', true);
+		let addBtn = document.getElementById('obj-header');
+		addBtn?.classList.add('guided-btn');
+		if (document.getElementById('dashboard')) {
+			scrollTo();
+		} else {
+			setTimeout(function () {
+				window.scroll({ top: 150, left: 0, behavior: 'smooth' });
+			}, 500);
+		}
+		setTimeout(() => {
+			addBtn?.classList.remove('guided-btn');
+			scrollTo();
+			window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
+			props.showAddGoalForm(true);
+		}, 2000);
+	};
+	const handleCloseBoard = async (type: any) => {
+		setOpenOnboarding(false);
+		let actionType = 0;
+		if (type === 'skip') {
+			//skip API Call
+			setOpenTourBand(true);
+			actionType = Enums.skipOnboardingAction;
+		} else if (type === 'ready') {
+			//ready API Call
+			actionType = Enums.readyOnboardingAction;
+		}
+		const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
+		if (response.data && response.data.status === 200) {
+			//Call Update Onboarding Count
+			if (response.data.entity.employeeId) {
+				props.updateOnboardingCount({
+					skipCount: response.data.entity.skipCount,
+					readyCount: response.data.entity.readyCount,
+				});
+			} else {
+				props.updateOnboardingCount({
+					skipCount: 3,
+					readyCount: 3,
+				});
+			}
+		}
 	};
 	useEffect(() => {
 		if (openTourBand) {
 			setTimeout(() => {
 				setOpenTourBand(false);
-			}, 2000);
+			}, 3000);
 			setTimeout(() => {
 				setOpenTourBandText(true);
-			}, 2500);
+			}, 3500);
 		}
 		if (openTourBandText) {
 			setTimeout(() => {
@@ -57,6 +114,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		//	clearTimeout(timeout);
 		//};
 	});
+
 	function NextArrow(props: any) {
 		const { className, onClick, currentSlide } = props;
 		return (
@@ -102,18 +160,31 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		},
 	};
 
+	useEffect(() => {
+		if (
+			props.listOkrSuccess === 'success' &&
+			props.listOkrResult &&
+			!props.listOkrResult.isLocked &&
+			props.onboardingCount &&
+			props.onboardingCount.data.readyCount < 2 &&
+			props.onboardingCount.data.skipCount < 2 &&
+			parseInt(props.onboardingCount.data.readyCount) + parseInt(props.onboardingCount.data.skipCount) < 2
+		) {
+			setOpenOnboarding(true);
+		}
+	}, [props.onboardingCount, props.listOkrSuccess]);
+
 	return (
 		<Fragment>
-			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} />}
+			{openVideo && <VideoViewer setOpenVideo={setOpenVideo} videoId={videoId} {...props} />}
 			<Modal
 				aria-labelledby='simple-modal-title'
 				aria-describedby='simple-modal-description'
-				open={openModal}
-				// onClose={handleCloseBoard}
+				open={openOnboarding}
 				className='onboarding-popup'
 			>
 				<div className='onboarding-popup-inner'>
-					<Link className='skip-btn' onClick={handleCloseBoard}>
+					<Link className='skip-btn' onClick={() => handleCloseBoard('skip')}>
 						Skip
 					</Link>
 					<Slider {...settings} ref={sliderRef}>
@@ -183,7 +254,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar1} alt='author' />
 											</Box>
@@ -212,7 +289,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -231,10 +314,10 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 										<Box className='slide-content'>
 											<Typography variant='body1'>
 												Now let me take you to your working space where you can
-												<strong>Create your OKRs.</strong>
+												<strong> Create your OKRs.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleCloseBoard} />
+												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleClose} />
 											</Box>
 										</Box>
 										<Box className='slide-image'>
@@ -411,13 +494,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												{okrSlide === 3 && (
 													<ListItem className={okrSlide === 3 ? `slide3-active` : ''}>
 														<Typography className='subTitle fade' variant='body1' component='div'>
-															<strong>For Operations group:</strong>
+															<strong>For Sales group:</strong>
 														</Typography>
 														<Box className='obj-title '>
 															<Box className='obj-title-wrap fade'>
 																<img src={OKRFlag} alt={'Okr flag'} />
 																<Typography variant='body1' component='div'>
-																	Improve our IT and Infrastructure
+																	Grow our corporate global business
 																</Typography>
 															</Box>
 															<Box className='objective-arrow fade'>
@@ -435,21 +518,23 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Improve inhouse IT services satisfaction by 15 points</Typography>
+																	<Typography>Achieve $100 Million in company global sales</Typography>
 																</Box>
 															</ListItem>
 
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Lower cloud backup time by 6 hours</Typography>
+																	<Typography>Achieve 100% year-to-year sales growth</Typography>
 																</Box>
 															</ListItem>
 
 															<ListItem>
 																<Box>
 																	<img src={krFlag} alt='kr flag' />
-																	<Typography>Reduce systems downtime from 3% to 0.1%</Typography>
+																	<Typography>
+																		Reduce annual expenditure by 5% for the current fiscal vs previous
+																	</Typography>
 																</Box>
 															</ListItem>
 														</List>
@@ -494,7 +579,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='slide-video'>
-											<Box className='slide-video-inner' onClick={() => setOpenVideo(true)}>
+											<Box
+												className='slide-video-inner'
+												onClick={() => {
+													setOpenVideo(true);
+													setvideoId('Rpa_S0d-yJ0');
+												}}
+											>
 												<Box className='video-icon'></Box>
 												<img src={videoPlaceholdar2} alt='author' />
 											</Box>
@@ -516,7 +607,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												<strong>Now, let’s create your first OKR.</strong>
 											</Typography>
 											<Box className='button-wrap'>
-												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleCloseBoard} />
+												<OKRButton className='button-blue-border' text='I’m ready!' handleClick={handleClose} />
 											</Box>
 										</Box>
 										<Box className='slide-image'>
@@ -529,7 +620,15 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-			<TourBand openTourBand={openTourBand} openTourBandText={openTourBandText} />
+
+			{props.listOkrResult && !props.listOkrResult.isLocked && (
+				<TourBand
+					openTourBand={openTourBand}
+					openTourBandText={openTourBandText}
+					handleClose={handleClose}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 };

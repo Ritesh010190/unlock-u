@@ -51,6 +51,7 @@ import {
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter } from '../../action/alignment';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -136,6 +137,10 @@ const mapStateToProps = (state) => {
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
 		guidedTourData: state.commonReducer.guidedTour,
 		guideTourVisible: state.commonReducer.guideTourVisible,
+
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
+		onboardingCount: state.onboardingReducer.onboardingCount,
 	};
 };
 
@@ -220,6 +225,10 @@ const mapDispatchToProps = (dispatch) =>
 			getGuidedTourData,
 			currentDashboardTab,
 			userClosedGuidedTour,
+			getOnboarding,
+			updateOnboarding,
+			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);

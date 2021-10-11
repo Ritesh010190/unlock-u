@@ -54,7 +54,7 @@ export default function Login(props) {
 							.tenantAction({ subDomain: origin, emailId: accounts[0] && accounts[0].username })
 							.then((resp) => {
 								//avoid multiple calls
-								if (resp.data.status == 200) {
+								if (resp.data.status === 200) {
 									setFormData({ ...formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 									setTimeout(() => {
 										props.azureSignInAction({});
@@ -150,6 +150,18 @@ export default function Login(props) {
 				props.orgCurrentCycleAction(`organisationId=${props.entity.organisationId}`).then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 				});
+			}
+
+			//== update onboarding count and call onboarding API if applicable
+			props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readyCount });
+			if (
+				!props.entity.lastLoginTime ||
+				(props.entity &&
+					props.entity.readyCount < 2 &&
+					props.entity.skipCount < 2 &&
+					parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
+			) {
+				props.getOnboarding();
 			}
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');

@@ -14,14 +14,23 @@ interface OKRButtonProps {
 	color?: Color;
 	percentage?: any;
 	style?: any;
+	handleOver?: (event: any) => void;
+	handleLeave?: (event: any) => void;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
-	const { className, percentage, text, handleClick, disabled, icon, title, style } = props;
+	const { className, percentage, text, handleClick, disabled, icon, title, style, handleOver, handleLeave } = props;
 
 	return (
 		<Tooltip title={title || ''} arrow>
-			<Button className={className || ''} onClick={handleClick} disabled={disabled || false} style={style || {}}>
+			<Button
+				className={className || ''}
+				onClick={handleClick}
+				disabled={disabled || false}
+				style={style || {}}
+				onMouseOver={handleOver}
+				onMouseLeave={handleLeave}
+			>
 				<span className='icon'>{icon}</span> {text || ''}
 				{percentage && !isNaN(percentage?.teamScore) && (
 					<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>

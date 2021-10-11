@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import './style.scss';
@@ -17,8 +17,6 @@ export const Dashboard: React.FC<any> = (props) => {
 	const [popupView, setPopupView] = useState<number>(0);
 
 	const contributorDetails = deltaScoreData.contributorsLastSevenDaysProgress;
-	const userDetail = getUserDetails();
-
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
 		if (progress) {

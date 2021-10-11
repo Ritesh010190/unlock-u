@@ -9,7 +9,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../styles/about.scss';
 import Logo from '../../images/okr-logo.svg';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, getReadTimer } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 
 function SimpleDialog(props) {
@@ -127,7 +127,7 @@ export default function DrawerList(props) {
 				setAnchorEl(inputRefGuidedTourLink.current);
 				setCallOut({
 					open: true,
-					timer: 3000,
+					timer: getReadTimer(t('guidedTourTooltip')),
 					text: `${t('guidedTourTooltip')}`,
 				});
 			}, 500);
