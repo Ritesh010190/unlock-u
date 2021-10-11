@@ -7,6 +7,7 @@ import {
 	AlignmentMap,
 	Tenant,
 	GuideTour,
+	Onboarding,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -161,3 +162,7 @@ export const TENANT_DATA = `${Tenant}/Tenant`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
+
+export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
+export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;
+export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;

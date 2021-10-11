@@ -27,6 +27,7 @@ import {
 	getFullName,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../../config/utils';
@@ -320,6 +321,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} catch (e) {
 			console.error(e);
 		}
+		console.log('data', data);
 	};
 
 	const handleClose = () => {
@@ -486,7 +488,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (teamData !== '') {
 			return (
 				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
-					<Box className='kr-field-row assigned-btn'>
+					<Typography ref={okrTeamDetailsRef} className='kr-field-row assigned-btn'>
 						<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
 						<Box className='teams-listing'>
 							<ListItemAvatar>
@@ -519,7 +521,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Typography>
 							</Box>
 						</Box>
-					</Box>
+					</Typography>
 				</Box>
 			);
 		}
@@ -527,76 +529,120 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const inputRefKrTitle: any = useRef();
+	const [anchorElCallout, setAnchorElCallout] = useState(null);
 	const inputRefKrDescription: any = useRef();
 	const inputRefKrOwner: any = useRef();
 	const inputRefKrDate: any = useRef();
+	const okrTeamDetailsRef: any = useRef();
+	const porgressMeasureRef: any = useRef();
+	const metricsFieldRef: any = useRef();
+	const inputRefAssign: any = useRef();
 
 	useEffect(() => {
-		const timeout = setTimeout(() => {
-			//Callout for KR Title Field
-			setAnchorEl(inputRefKrTitle.current);
-			setCallOut({
-				open: true,
-				timer: 7000,
-				text: `${t('krTitleGuidedText')}`,
-				placement: 'left-start',
-				classname: '',
-			});
-		}, 500);
-		return () => {
-			clearTimeout(timeout);
-		};
+		let teamData = getTeamData();
+		if (teamData !== '') {
+			setKrDesc(true);
+			const timeout = setTimeout(() => {
+				//Callout for KR Title Field
+				setAnchorElCallout(okrTeamDetailsRef.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('krTeamGuidedText')),
+					text: `${t('krTeamGuidedText')}`,
+					placement: 'left-start',
+					classname: 'krTeamGuidedText middle-md',
+				});
+				setTimeout(() => {
+					calloutForTitle();
+				}, 9000);
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+	}, [okrTeamDetailsRef]);
+
+	useEffect(() => {
+		let teamData = getTeamData();
+		setKrDesc(true);
+		if (teamData === '') {
+			const timeout = setTimeout(() => {
+				calloutForTitle();
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
 	}, [inputRefKrTitle]);
 
-	useEffect(() => {
-		if (krDesc) {
-			//Callout for KR Description Field
-			setAnchorEl(inputRefKrDescription.current);
-			setCallOut({
-				open: true,
-				timer: 7000,
-				text: `${t('krDesGuidedText')}`,
-				placement: 'left-start',
-				classname: 'krdesGuided',
-			});
-		} else {
-			setAnchorEl(null);
-			setCallOut({
-				open: false,
-				timer: 0,
-				text: '',
-				placement: 'left-start',
-				classname: 'krdesGuided',
-			});
+	const calloutForTitle = () => {
+		//Callout for KR Title Fiel
+		if (inputRefKrTitle) {
+			inputRefKrTitle.current.focus();
 		}
-	}, [krDesc]);
+		setAnchorElCallout(inputRefKrTitle.current);
+		setCallOut({
+			open: true,
+			timer: getReadTimer(t('krTitleGuidedText')),
+			text: `${t('krTitleGuidedText')}`,
+			placement: 'left-start',
+			classname: '',
+		});
+	};
 
 	const callOutOwnerType = () => {
 		//Callout for Owner Field
-		setAnchorEl(inputRefKrOwner.current);
+		setAnchorElCallout(inputRefKrDate.current);
 		setCallOut({
 			open: true,
-			timer: 7000,
-			text: `${t('krOwnerGuidedText')}`,
+			timer: getReadTimer(t('krDuedateGuidedText')),
+			text: `${t('krDuedateGuidedText')}`,
 			placement: 'left-start',
-			classname: 'middle-md-5',
+			classname: 'middle-md-10',
 		});
-
-		//Callout for Owner Field
+		//Callout for Progress Measure
 		setTimeout(() => {
-			setAnchorEl(inputRefKrDate.current);
+			setAnchorElCallout(porgressMeasureRef.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('measurementGuidedText')),
+				text: `${t('measurementGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md',
+			});
+		}, 9000);
+		setTimeout(() => {
+			setAnchorElCallout(inputRefAssign.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('krcontributorsGuidedText')),
+				text: `${t('krcontributorsGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md',
+			});
+		}, 18000);
+	};
+	const callOutMetricsField = (data: any) => {
+		//Callout for Progress Measure
+		if (data.metricId !== 5 && data.metricId !== 6) {
+			setAnchorElCallout(metricsFieldRef.current);
 			setCallOut({
 				open: true,
 				timer: 7000,
-				text: `${t('krDateGuidedText')}`,
+				text: `${t('matricFieldGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle-md-10',
+				classname: 'middle-md-5',
 			});
-		}, 9000);
+		}
 	};
-
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -826,14 +872,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Typography>
 							<Box className='kr-measure-unit'>
-								<FormLabel component='legend'>{t('porgressMeasure')}</FormLabel>
+								<FormLabel component='legend' ref={porgressMeasureRef}>
+									{t('porgressMeasure')}
+								</FormLabel>
 								<Box display='flex'>
 									{metricData.map((item: any) => {
 										const { Component } = item;
 										return (
 											<OKRButton
 												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
-												handleClick={(event: any) => handleMetric(event, item)}
+												handleClick={(event: any) => {
+													handleMetric(event, item);
+													//callOutMetricsField(item);
+												}}
 												icon={<Component />}
 												text={item.description}
 												disabled={
@@ -862,143 +913,146 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-							<Box className='kr-metrics-fileds'>
+							<Typography component='div' className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
-									<Box display='flex'>
-										<TextField
-											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-											value={
-												keyAttribute.startValue
-													? keyAttribute.startValue
-													: isStartValueUpdated
-													? keyAttribute.startValue
+									<Typography component='div' ref={metricsFieldRef}>
+										<Box display='flex'>
+											<TextField
+												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												value={
+													keyAttribute.startValue
 														? keyAttribute.startValue
-														: ''
-													: keyData.startValue || ''
-											}
-											className='current-value'
-											label={t('start')}
-											placeholder={selectedCurrency ? '0' : '0'}
-											fullWidth
-											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-											helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
-											onChange={handelCurrentValueChange}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={{
-												...(selectedMetricDetail &&
-													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
-												startAdornment: (
-													<InputAdornment position='start'>
-														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
-															<PercentageIcon />
-														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
-															<NumbersIcon />
-														) : (
-															getCurrencyIcon(
-																selectedMetricDetail?.selectedCurrencyDetail?.name
-																	? selectedMetricDetail?.selectedCurrencyDetail.name
-																	: 'Dollar'
-															)
-														)}
-													</InputAdornment>
-												),
-											}}
-										/>
-										<Box className='matrics-field-seprator' component='span'>
-											{'/'}
-										</Box>
-										<TextField
-											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-											value={
-												keyAttribute.targetValue
-													? keyAttribute.targetValue
-													: isTargetValueUpdated
-													? keyAttribute.targetValue
+														: isStartValueUpdated
+														? keyAttribute.startValue
+															? keyAttribute.startValue
+															: ''
+														: keyData.startValue || ''
+												}
+												className='current-value'
+												label={t('start')}
+												placeholder={selectedCurrency ? '0' : '0'}
+												fullWidth
+												error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
+												helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
+												onChange={handelCurrentValueChange}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+												InputProps={{
+													...(selectedMetricDetail &&
+														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+															inputComponent: NumberFormatComponent,
+														}),
+													startAdornment: (
+														<InputAdornment position='start'>
+															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+																<PercentageIcon />
+															) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+																<NumbersIcon />
+															) : (
+																getCurrencyIcon(
+																	selectedMetricDetail?.selectedCurrencyDetail?.name
+																		? selectedMetricDetail?.selectedCurrencyDetail.name
+																		: 'Dollar'
+																)
+															)}
+														</InputAdornment>
+													),
+												}}
+											/>
+											<Box className='matrics-field-seprator' component='span'>
+												{'/'}
+											</Box>
+											<TextField
+												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												value={
+													keyAttribute.targetValue
 														? keyAttribute.targetValue
-														: ''
-													: keyData.targetValue || ''
-											}
-											className='target-value'
-											label={t('target')}
-											placeholder={selectedCurrency ? '0' : '0'}
-											fullWidth
-											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
-											onChange={handelTargetValueChange}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={{
-												...(selectedMetricDetail &&
-													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
-												startAdornment: (
-													<InputAdornment position='start'>
-														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
-															<PercentageIcon />
-														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
-															<NumbersIcon />
-														) : (
-															getCurrencyIcon(
-																selectedMetricDetail?.selectedCurrencyDetail?.name
-																	? selectedMetricDetail?.selectedCurrencyDetail.name
-																	: 'Dollar'
-															)
-														)}
-													</InputAdornment>
-												),
-											}}
-										/>
-									</Box>
+														: isTargetValueUpdated
+														? keyAttribute.targetValue
+															? keyAttribute.targetValue
+															: ''
+														: keyData.targetValue || ''
+												}
+												className='target-value'
+												label={t('target')}
+												placeholder={selectedCurrency ? '0' : '0'}
+												fullWidth
+												error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
+												helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
+												onChange={handelTargetValueChange}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+												InputProps={{
+													...(selectedMetricDetail &&
+														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+															inputComponent: NumberFormatComponent,
+														}),
+													startAdornment: (
+														<InputAdornment position='start'>
+															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+																<PercentageIcon />
+															) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+																<NumbersIcon />
+															) : (
+																getCurrencyIcon(
+																	selectedMetricDetail?.selectedCurrencyDetail?.name
+																		? selectedMetricDetail?.selectedCurrencyDetail.name
+																		: 'Dollar'
+																)
+															)}
+														</InputAdornment>
+													),
+												}}
+											/>
+										</Box>
+									</Typography>
 								) : Boolean(isBoolean) ? (
 									<></>
 								) : (
 									<> </>
 								)}
-							</Box>
-
+							</Typography>
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<AssignContributors
-									updatePage={props.updatePage}
-									getOwnerTeamsData={props.getOwnerTeamsData}
-									globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
-									checkAlignStatus={props.checkAlignStatus}
-									keyData={keyData}
-									kr={goalDetail.kr}
-									okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
-									okrMasterData={okrMasterData}
-									durationCycleDetail={durationCycleDetail}
-									currentUser={currentUser}
-									keyAttribute={keyAttribute}
-									objectiveDetail={objectiveDetail}
-									year={year}
-									goalTypeId={goalTypeId}
-									isContributorOnly={goalDetail?.kr?.isContributorOnly}
-									actionType={goalDetail.actionType}
-									selectedMetricDetail={selectedMetricDetail}
-									objectiveStartDate={objectiveStartDate}
-									objectiveEndDate={objectiveEndDate}
-									updateKeyAttrDetail={updateKeyAttrDetail}
-									updateMetricDetails={updateMetricDetails} // addtarget
-									setIsContributorUpdated={setIsContributorUpdated}
-									deleteContributor={deleteContributor}
-									isNoUnitOrBoolean={isNoUnitOrBoolean}
-									isBoolean={isBoolean}
-									isStartValueUpdated={isStartValueUpdated}
-									isTargetValueUpdated={isTargetValueUpdated}
-									showAttributeDrawer={goalDetail.showAttributeDrawer}
-									contributorDetails={contributorDetails}
-									setContributorDetails={setContributorDetails}
-								/>
+								<Typography ref={inputRefAssign}>
+									<AssignContributors
+										updatePage={props.updatePage}
+										getOwnerTeamsData={props.getOwnerTeamsData}
+										globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+										checkAlignStatus={props.checkAlignStatus}
+										keyData={keyData}
+										kr={goalDetail.kr}
+										okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
+										okrMasterData={okrMasterData}
+										durationCycleDetail={durationCycleDetail}
+										currentUser={currentUser}
+										keyAttribute={keyAttribute}
+										objectiveDetail={objectiveDetail}
+										year={year}
+										goalTypeId={goalTypeId}
+										isContributorOnly={goalDetail?.kr?.isContributorOnly}
+										actionType={goalDetail.actionType}
+										selectedMetricDetail={selectedMetricDetail}
+										objectiveStartDate={objectiveStartDate}
+										objectiveEndDate={objectiveEndDate}
+										updateKeyAttrDetail={updateKeyAttrDetail}
+										updateMetricDetails={updateMetricDetails} // addtarget
+										setIsContributorUpdated={setIsContributorUpdated}
+										deleteContributor={deleteContributor}
+										isNoUnitOrBoolean={isNoUnitOrBoolean}
+										isBoolean={isBoolean}
+										isStartValueUpdated={isStartValueUpdated}
+										isTargetValueUpdated={isTargetValueUpdated}
+										showAttributeDrawer={goalDetail.showAttributeDrawer}
+										contributorDetails={contributorDetails}
+										setContributorDetails={setContributorDetails}
+									/>
+								</Typography>
 							)}
 						</form>
 					</Box>
@@ -1013,16 +1067,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
-			{/* <CallOutTooltip
-				open={callOut.open}
-				anchorEl={anchorEl}
-				setAnchorEl={setAnchorEl}
-				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
-				placement={callOut.placement}
-				classname={callOut.classname}
-			/> */}
+			{showCallouts && (
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
+				/>
+			)}
 		</Fragment>
 	);
 };

@@ -1,12 +1,14 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { Avatar, Box, Typography, Chip, Menu, Tooltip } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor, getReadTimer } from '../../../config/utils';
 import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {
@@ -71,13 +73,39 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		}
 		setModalProps({ modalOpen: false, deleteNodeId: 0, anchorEl: null });
 	};
-
+	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
+	const [anchorEl, setAnchorEl] = useState(null);
+	const inputRefOkrDescription: any = useRef();
+	useEffect(() => {
+		if (open) {
+			//Callout for OKR Title Field
+			setAnchorEl(inputRefOkrDescription.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('teamListGuidedText')),
+				text: `${t('teamListGuidedText')}`,
+				placement: 'left-start',
+				classname: 'desGuided',
+			});
+		}
+	}, [open]);
 	return (
 		<Fragment>
 			{open ? (
 				<Box className=' teamPopover'>
 					<ClickAwayListener onClickAway={handleClose}>
-						<Box className='contributors contibutor-score teams-data'>
+						<Typography
+							component='div'
+							ref={inputRefOkrDescription}
+							className='contributors contibutor-score teams-data'
+						>
 							<Box className='tree-view-popover contributor-details-popover'>
 								{treeNodesData != null && treeNodesData.length > 0 ? (
 									<Box>
@@ -136,7 +164,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									</Box>
 								)}
 							</Box>
-						</Box>
+						</Typography>
 					</ClickAwayListener>
 				</Box>
 			) : (
@@ -280,6 +308,18 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					message={t('deleteTeamMemberAlertMessage')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.modalOpen}
+				/>
+			)}
+			{showCallouts && (
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
 				/>
 			)}
 		</Fragment>
