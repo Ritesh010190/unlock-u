@@ -663,14 +663,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	label={kr.teamName}
 																/>
 															</Tooltip>
-															{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
-																<Tooltip title={okr.parentTeamDetail.teamName} arrow>
+															{kr.parentTeamDetail && kr.parentTeamDetail.teamName && (
+																<Tooltip title={kr.parentTeamDetail.teamName} arrow>
 																	<Chip
 																		style={{
 																			backgroundColor: getRandomBackgroundColor(
-																				okr.parentTeamDetail.backGroundColorCode
+																				kr.parentTeamDetail.backGroundColorCode
 																			),
-																			color: getRandomColor(okr.parentTeamDetail.colorCode),
+																			color: getRandomColor(kr.parentTeamDetail.colorCode),
 																		}}
 																		icon={
 																			<svg
@@ -700,7 +700,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																				/>
 																			</svg>
 																		}
-																		label={okr.parentTeamDetail.teamName}
+																		label={kr.parentTeamDetail.teamName}
 																		//title={okr.parentTeamDetail.teamName}
 																	/>
 																</Tooltip>
