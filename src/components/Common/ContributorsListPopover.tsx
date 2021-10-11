@@ -81,7 +81,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 	const loggedInUserDetail = currentUser ? currentUser : userDetail;
-	const okrOwnerInfo = okr?.contributors && okr?.contributors.length> 0 ? okr?.contributors[0]?.designation : '';
+	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.designation : '';
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
