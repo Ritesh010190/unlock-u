@@ -321,6 +321,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} catch (e) {
 			console.error(e);
 		}
+		console.log('data', data);
 	};
 
 	const handleClose = () => {
@@ -588,8 +589,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, [inputRefKrTitle]);
 
 	const calloutForTitle = () => {
-		//Callout for KR Title Field
-		inputRefKrTitle.current.focus();
+		//Callout for KR Title Fiel
+		if (inputRefKrTitle) {
+			inputRefKrTitle.current.focus();
+		}
 		setAnchorElCallout(inputRefKrTitle.current);
 		setCallOut({
 			open: true,
@@ -625,20 +628,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAnchorElCallout(inputRefAssign.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: getReadTimer(t('krcontributorsGuidedText')),
 				text: `${t('krcontributorsGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md',
 			});
 		}, 18000);
 	};
-	const callOutMetricsField = () => {
+	const callOutMetricsField = (data: any) => {
 		//Callout for Progress Measure
-		if (Boolean(isNoUnitOrBoolean) && Boolean(isBoolean)) {
+		if (data.metricId !== 5 && data.metricId !== 6) {
 			setAnchorElCallout(metricsFieldRef.current);
 			setCallOut({
 				open: true,
-				timer: getReadTimer(t('matricFieldGuidedText')),
+				timer: 7000,
 				text: `${t('matricFieldGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',
@@ -883,7 +886,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										return (
 											<OKRButton
 												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
-												handleClick={(event: any) => handleMetric(event, item)}
+												handleClick={(event: any) => {
+													handleMetric(event, item);
+													//callOutMetricsField(item);
+												}}
 												icon={<Component />}
 												text={item.description}
 												disabled={
@@ -912,108 +918,109 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-							<Box className='kr-metrics-fileds'>
+							<Typography component='div' className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
-									<Box display='flex'>
-										<TextField
-											ref={metricsFieldRef}
-											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-											value={
-												keyAttribute.startValue
-													? keyAttribute.startValue
-													: isStartValueUpdated
-													? keyAttribute.startValue
+									<Typography component='div' ref={metricsFieldRef}>
+										<Box display='flex'>
+											<TextField
+												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												value={
+													keyAttribute.startValue
 														? keyAttribute.startValue
-														: ''
-													: keyData.startValue || ''
-											}
-											className='current-value'
-											label={t('start')}
-											placeholder={selectedCurrency ? '0' : '0'}
-											fullWidth
-											error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-											helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
-											onChange={handelCurrentValueChange}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={{
-												...(selectedMetricDetail &&
-													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
-												startAdornment: (
-													<InputAdornment position='start'>
-														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
-															<PercentageIcon />
-														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
-															<NumbersIcon />
-														) : (
-															getCurrencyIcon(
-																selectedMetricDetail?.selectedCurrencyDetail?.name
-																	? selectedMetricDetail?.selectedCurrencyDetail.name
-																	: 'Dollar'
-															)
-														)}
-													</InputAdornment>
-												),
-											}}
-										/>
-										<Box className='matrics-field-seprator' component='span'>
-											{'/'}
-										</Box>
-										<TextField
-											disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-											value={
-												keyAttribute.targetValue
-													? keyAttribute.targetValue
-													: isTargetValueUpdated
-													? keyAttribute.targetValue
+														: isStartValueUpdated
+														? keyAttribute.startValue
+															? keyAttribute.startValue
+															: ''
+														: keyData.startValue || ''
+												}
+												className='current-value'
+												label={t('start')}
+												placeholder={selectedCurrency ? '0' : '0'}
+												fullWidth
+												error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
+												helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
+												onChange={handelCurrentValueChange}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+												InputProps={{
+													...(selectedMetricDetail &&
+														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+															inputComponent: NumberFormatComponent,
+														}),
+													startAdornment: (
+														<InputAdornment position='start'>
+															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+																<PercentageIcon />
+															) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+																<NumbersIcon />
+															) : (
+																getCurrencyIcon(
+																	selectedMetricDetail?.selectedCurrencyDetail?.name
+																		? selectedMetricDetail?.selectedCurrencyDetail.name
+																		: 'Dollar'
+																)
+															)}
+														</InputAdornment>
+													),
+												}}
+											/>
+											<Box className='matrics-field-seprator' component='span'>
+												{'/'}
+											</Box>
+											<TextField
+												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												value={
+													keyAttribute.targetValue
 														? keyAttribute.targetValue
-														: ''
-													: keyData.targetValue || ''
-											}
-											className='target-value'
-											label={t('target')}
-											placeholder={selectedCurrency ? '0' : '0'}
-											fullWidth
-											error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-											helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
-											onChange={handelTargetValueChange}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={{
-												...(selectedMetricDetail &&
-													selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
-												startAdornment: (
-													<InputAdornment position='start'>
-														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
-															<PercentageIcon />
-														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
-															<NumbersIcon />
-														) : (
-															getCurrencyIcon(
-																selectedMetricDetail?.selectedCurrencyDetail?.name
-																	? selectedMetricDetail?.selectedCurrencyDetail.name
-																	: 'Dollar'
-															)
-														)}
-													</InputAdornment>
-												),
-											}}
-										/>
-									</Box>
+														: isTargetValueUpdated
+														? keyAttribute.targetValue
+															? keyAttribute.targetValue
+															: ''
+														: keyData.targetValue || ''
+												}
+												className='target-value'
+												label={t('target')}
+												placeholder={selectedCurrency ? '0' : '0'}
+												fullWidth
+												error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
+												helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
+												onChange={handelTargetValueChange}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+												InputProps={{
+													...(selectedMetricDetail &&
+														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
+															inputComponent: NumberFormatComponent,
+														}),
+													startAdornment: (
+														<InputAdornment position='start'>
+															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+																<PercentageIcon />
+															) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+																<NumbersIcon />
+															) : (
+																getCurrencyIcon(
+																	selectedMetricDetail?.selectedCurrencyDetail?.name
+																		? selectedMetricDetail?.selectedCurrencyDetail.name
+																		: 'Dollar'
+																)
+															)}
+														</InputAdornment>
+													),
+												}}
+											/>
+										</Box>
+									</Typography>
 								) : Boolean(isBoolean) ? (
 									<></>
 								) : (
 									<> </>
 								)}
-							</Box>
+							</Typography>
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (

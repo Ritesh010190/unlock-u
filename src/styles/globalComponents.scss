@@ -1532,8 +1532,17 @@
 	}
 	&[x-placement='top-start'] {
 		&::before {
-			bottom: -0.4em;
+			bottom: -0.1em;
 			top: auto;
+		}
+		&.submitGuidedText {
+			//margin-right: 30px;
+			margin-top: 0px;
+			margin-bottom: 15px;
+			&::before {
+				left: auto;
+				right: 130px;
+			}
 		}
 	}
 	&[x-placement='left-start'] {
@@ -1563,10 +1572,6 @@
 		}
 		&.desGuided {
 			margin-top: -33px;
-		}
-		&.krdesGuided {
-			//margin-right: 30px;
-			//margin-top: -44px;
 		}
 	}
 	.cancel-btn {
