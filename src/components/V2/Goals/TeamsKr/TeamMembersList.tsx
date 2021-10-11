@@ -176,14 +176,20 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				let fullList = Object.assign([], completeOrgData);
 				fullList[0].children.push(user);
 				setCompleteOrgData(fullList);
+				childSelected(user, { target: { checked: true } });
 			}
-		} else {
+		} else if (selectedTeamIds.indexOf(completeOrgData[0].id + '_' + user.employeeId) > 0) {
 			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
 				variant: 'info',
 				autoHideDuration: 3000,
 			});
+		} else {
+			let isAligned = await userAligned(user);
+			if (isAligned === false) {
+				childSelected(user, { target: { checked: true } });
+			} else {
+			}
 		}
-		childSelected(user, { target: { checked: true } });
 		setTimeout(function () {
 			let element = document.getElementById('custom-scroll-id-' + user.id);
 			if (element) {
