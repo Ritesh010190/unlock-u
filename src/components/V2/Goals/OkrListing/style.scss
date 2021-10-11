@@ -3280,6 +3280,11 @@ span.text-name {
 		.drawer-footer-actions{
 			padding: 1em 2.5em 1.5em;
 			justify-content: space-between;
+			.MuiTypography-body1 {
+				width: 100%;
+				@include flex;
+				justify-content: flex-end;
+			}
 			.MuiBox-root{
 				width:100%;
 				@include flex;
