@@ -83,10 +83,17 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		const response = await props.updateOnboarding({ actionType: actionType, employeeId: userDetail.employeeId });
 		if (response.data && response.data.status === 200) {
 			//Call Update Onboarding Count
-			props.updateOnboardingCount({
-				skipCount: response.data.entity.skipCount,
-				readyCount: response.data.entity.readyCount,
-			});
+			if (response.data.entity.employeeId) {
+				props.updateOnboardingCount({
+					skipCount: response.data.entity.skipCount,
+					readyCount: response.data.entity.readyCount,
+				});
+			} else {
+				props.updateOnboardingCount({
+					skipCount: 3,
+					readyCount: 3,
+				});
+			}
 		}
 	};
 	useEffect(() => {

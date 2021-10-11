@@ -56,12 +56,21 @@ export const getOnboardingCount = (data) => {
 		return getOnboardingCountAPI(data)
 			.then((response) => {
 				dispatch(fetchOnboardingCountCompleted(response.data));
-				dispatch(
-					updateOnboardingCount({
-						skipCount: response.data.entity.skipCount,
-						readyCount: response.data.entity.readyCount,
-					})
-				);
+				if (response.data.entity.employeeId) {
+					dispatch(
+						updateOnboardingCount({
+							skipCount: response.data.entity.skipCount,
+							readyCount: response.data.entity.readyCount,
+						})
+					);
+				} else {
+					dispatch(
+						updateOnboardingCount({
+							skipCount: 3,
+							readyCount: 3,
+						})
+					);
+				}
 			})
 			.catch((error) => {
 				dispatch(fetchOnboardingCountFailed(error));
