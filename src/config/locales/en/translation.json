@@ -785,5 +785,7 @@
 	"matricFieldGuidedText": "Choose a type that best measures success of this key result and give it a start and target value.",
 	"alertMyKr": "One of the KRs linked to this Objective is already present on your Dashboard. This KR will be tucked in/added within the same Objective",
 	"parentLabel": "Parent",
-	"Request11": "Request 1:1"
+	"Request11": "Request 1:1",
+	"krTeamGuidedText":"Selected team for which this key result is being created"
+	
 }

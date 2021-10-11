@@ -546,9 +546,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setCallOut({
 					open: true,
 					timer: 7000,
-					text: `${t('krTitleGuidedText')}`,
+					text: `${t('krTeamGuidedText')}`,
 					placement: 'left-start',
-					classname: '',
+					classname: 'krTeamGuidedText middle-md',
 				});
 				setTimeout(() => {
 					calloutForTitle();
@@ -580,9 +580,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setCallOut({
 			open: true,
 			timer: 7000,
-			text: `${t('krDesGuidedText')}`,
+			text: `${t('krTitleGuidedText')}`,
 			placement: 'left-start',
-			classname: 'krdesGuided',
+			classname: '',
 		});
 	};
 
@@ -594,7 +594,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			timer: 7000,
 			text: `${t('krDuedateGuidedText')}`,
 			placement: 'left-start',
-			classname: 'middle-md-5',
+			classname: 'middle-md-10',
 		});
 		//Callout for Progress Measure
 		setTimeout(() => {
@@ -604,12 +604,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				timer: 7000,
 				text: `${t('measurementGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle-md-10',
+				classname: 'middle-md',
 			});
 		}, 9000);
+		//Callout for assignContributor
 	};
 	const callOutMetricsField = () => {
-		console.log('vvv');
 		//Callout for Progress Measure
 		if (Boolean(isNoUnitOrBoolean) && Boolean(isBoolean)) {
 			setAnchorEl(metricsFieldRef.current);
