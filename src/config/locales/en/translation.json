@@ -786,6 +786,7 @@
 	"alertMyKr": "One of the KRs linked to this Objective is already present on your Dashboard. This KR will be tucked in/added within the same Objective",
 	"parentLabel": "Parent",
 	"Request11": "Request 1:1",
-	"krTeamGuidedText":"Selected team for which this key result is being created"
+	"krTeamGuidedText":"Selected team for which this key result is being created",
+	"krcontributorsGuidedText":"Now, Let's add some contributors. These are people who will help you in achieving this key result."
 	
 }

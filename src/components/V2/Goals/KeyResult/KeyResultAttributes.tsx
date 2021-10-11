@@ -529,12 +529,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	//callout popup
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const inputRefKrTitle: any = useRef();
+	const [anchorElCallout, setAnchorElCallout] = useState(null);
 	const inputRefKrDescription: any = useRef();
 	const inputRefKrOwner: any = useRef();
 	const inputRefKrDate: any = useRef();
 	const okrTeamDetailsRef: any = useRef();
 	const porgressMeasureRef: any = useRef();
 	const metricsFieldRef: any = useRef();
+	const inputRefAssign: any = useRef();
 
 	useEffect(() => {
 		let teamData = getTeamData();
@@ -542,7 +544,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setKrDesc(true);
 			const timeout = setTimeout(() => {
 				//Callout for KR Title Field
-				setAnchorEl(okrTeamDetailsRef.current);
+				setAnchorElCallout(okrTeamDetailsRef.current);
 				setCallOut({
 					open: true,
 					timer: 7000,
@@ -576,7 +578,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const calloutForTitle = () => {
 		//Callout for KR Title Field
 		inputRefKrTitle.current.focus();
-		setAnchorEl(inputRefKrTitle.current);
+		setAnchorElCallout(inputRefKrTitle.current);
 		setCallOut({
 			open: true,
 			timer: 7000,
@@ -588,7 +590,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const callOutOwnerType = () => {
 		//Callout for Owner Field
-		setAnchorEl(inputRefKrDate.current);
+		setAnchorElCallout(inputRefKrDate.current);
 		setCallOut({
 			open: true,
 			timer: 7000,
@@ -598,7 +600,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		});
 		//Callout for Progress Measure
 		setTimeout(() => {
-			setAnchorEl(porgressMeasureRef.current);
+			setAnchorElCallout(porgressMeasureRef.current);
 			setCallOut({
 				open: true,
 				timer: 7000,
@@ -607,12 +609,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				classname: 'middle-md',
 			});
 		}, 9000);
-		//Callout for assignContributor
+		setTimeout(() => {
+			setAnchorElCallout(inputRefAssign.current);
+			setCallOut({
+				open: true,
+				timer: 7000,
+				text: `${t('krcontributorsGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md',
+			});
+		}, 18000);
 	};
 	const callOutMetricsField = () => {
 		//Callout for Progress Measure
 		if (Boolean(isNoUnitOrBoolean) && Boolean(isBoolean)) {
-			setAnchorEl(metricsFieldRef.current);
+			setAnchorElCallout(metricsFieldRef.current);
 			setCallOut({
 				open: true,
 				timer: 7000,
@@ -991,42 +1002,43 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<> </>
 								)}
 							</Box>
-
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<AssignContributors
-									updatePage={props.updatePage}
-									getOwnerTeamsData={props.getOwnerTeamsData}
-									globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
-									checkAlignStatus={props.checkAlignStatus}
-									keyData={keyData}
-									kr={goalDetail.kr}
-									okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
-									okrMasterData={okrMasterData}
-									durationCycleDetail={durationCycleDetail}
-									currentUser={currentUser}
-									keyAttribute={keyAttribute}
-									objectiveDetail={objectiveDetail}
-									year={year}
-									goalTypeId={goalTypeId}
-									isContributorOnly={goalDetail?.kr?.isContributorOnly}
-									actionType={goalDetail.actionType}
-									selectedMetricDetail={selectedMetricDetail}
-									objectiveStartDate={objectiveStartDate}
-									objectiveEndDate={objectiveEndDate}
-									updateKeyAttrDetail={updateKeyAttrDetail}
-									updateMetricDetails={updateMetricDetails} // addtarget
-									setIsContributorUpdated={setIsContributorUpdated}
-									deleteContributor={deleteContributor}
-									isNoUnitOrBoolean={isNoUnitOrBoolean}
-									isBoolean={isBoolean}
-									isStartValueUpdated={isStartValueUpdated}
-									isTargetValueUpdated={isTargetValueUpdated}
-									showAttributeDrawer={goalDetail.showAttributeDrawer}
-									contributorDetails={contributorDetails}
-									setContributorDetails={setContributorDetails}
-								/>
+								<Typography ref={inputRefAssign}>
+									<AssignContributors
+										updatePage={props.updatePage}
+										getOwnerTeamsData={props.getOwnerTeamsData}
+										globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+										checkAlignStatus={props.checkAlignStatus}
+										keyData={keyData}
+										kr={goalDetail.kr}
+										okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
+										okrMasterData={okrMasterData}
+										durationCycleDetail={durationCycleDetail}
+										currentUser={currentUser}
+										keyAttribute={keyAttribute}
+										objectiveDetail={objectiveDetail}
+										year={year}
+										goalTypeId={goalTypeId}
+										isContributorOnly={goalDetail?.kr?.isContributorOnly}
+										actionType={goalDetail.actionType}
+										selectedMetricDetail={selectedMetricDetail}
+										objectiveStartDate={objectiveStartDate}
+										objectiveEndDate={objectiveEndDate}
+										updateKeyAttrDetail={updateKeyAttrDetail}
+										updateMetricDetails={updateMetricDetails} // addtarget
+										setIsContributorUpdated={setIsContributorUpdated}
+										deleteContributor={deleteContributor}
+										isNoUnitOrBoolean={isNoUnitOrBoolean}
+										isBoolean={isBoolean}
+										isStartValueUpdated={isStartValueUpdated}
+										isTargetValueUpdated={isTargetValueUpdated}
+										showAttributeDrawer={goalDetail.showAttributeDrawer}
+										contributorDetails={contributorDetails}
+										setContributorDetails={setContributorDetails}
+									/>
+								</Typography>
 							)}
 						</form>
 					</Box>
@@ -1044,8 +1056,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			{
 				<CallOutTooltip
 					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
+					anchorEl={anchorElCallout}
+					setAnchorEl={setAnchorElCallout}
 					setCallOut={setCallOut}
 					text={callOut.text}
 					timer={callOut.timer}
