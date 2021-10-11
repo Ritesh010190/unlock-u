@@ -548,13 +548,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAnchorElCallout(okrTeamDetailsRef.current);
 				setCallOut({
 					open: true,
-<<<<<<< HEAD
-					timer: getReadTimer(t('krTitleGuidedText')),
-					text: `${t('krTitleGuidedText')}`,
-=======
-					timer: 7000,
+					timer: getReadTimer(t('krTeamGuidedText')),
 					text: `${t('krTeamGuidedText')}`,
->>>>>>> bacc9e1c488284a1dcd0a4e7e76983f85bd5c08b
 					placement: 'left-start',
 					classname: 'krTeamGuidedText middle-md',
 				});
@@ -587,8 +582,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setAnchorElCallout(inputRefKrTitle.current);
 		setCallOut({
 			open: true,
-			timer: getReadTimer(t('krDesGuidedText')),
-			text: `${t('krDesGuidedText')}`,
+			timer: getReadTimer(t('krTitleGuidedText')),
+			text: `${t('krTitleGuidedText')}`,
 			placement: 'left-start',
 			classname: '',
 		});
