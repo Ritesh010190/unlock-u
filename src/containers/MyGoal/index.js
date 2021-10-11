@@ -81,6 +81,7 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
@@ -123,6 +124,10 @@ const mapStateToProps = (state) => {
 		okrType: state.commonReducer.okrType,
 		recentContributorData: state.okrReducer.recentContributorResult,
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
+
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
+		onboardingCount: state.onboardingReducer.onboardingCount,
 	};
 };
 
@@ -202,6 +207,10 @@ const mapDispatchToProps = (dispatch) =>
 			addAlignmentFilter,
 			getRecentContributordDetail,
 			fetchNotification,
+			getOnboarding,
+			updateOnboarding,
+			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);
