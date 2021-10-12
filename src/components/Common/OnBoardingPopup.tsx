@@ -33,10 +33,27 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openVideo, setOpenVideo] = useState(false);
 	const [openTourBand, setOpenTourBand] = useState(false);
 	const [openTourBandText, setOpenTourBandText] = useState(false);
+	const [showTourBand, setShowTourBand] = useState(false);
 	const [videoId, setvideoId] = useState<string>('Rpa_S0d-yJ0');
+	const [actionType, setActionType] = useState('');
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
+
+	useEffect(() => {
+		if (
+			props.listOkrSuccess === 'success' &&
+			props.listOkrResult &&
+			!props.listOkrResult.isLocked &&
+			props.currentRoute === '/unlock-me' &&
+			props.dashboardCurrentTab === 0
+		) {
+			setShowTourBand(true);
+		} else {
+			setShowTourBand(false);
+		}
+	}, [props.listOkrResult, props.listOkrSuccess, props.currentRoute, props.dashboardCurrentTab]);
+
 	const scrollTo = () => {
 		let element = document.getElementById('dashboard');
 		if (element) {
@@ -57,6 +74,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleCloseBoard = async (type: any) => {
 		setOpenOnboarding(false);
 		let actionType = 0;
+		setActionType(type);
 		if (type === 'skip') {
 			//skip API Call
 			setOpenTourBand(true);
@@ -165,17 +183,17 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (
 			props.listOkrSuccess === 'success' &&
+			actionType === '' &&
 			props.listOkrResult &&
 			!props.listOkrResult.isLocked &&
 			props.onboardingCount &&
 			props.onboardingCount.data &&
-			props.onboardingCount.data.readyCount < 2 &&
-			props.onboardingCount.data.skipCount < 2 &&
 			parseInt(props.onboardingCount.data.readyCount) + parseInt(props.onboardingCount.data.skipCount) < 2
 		) {
 			setOpenOnboarding(true);
 		}
-	}, [props.onboardingCount, props.listOkrSuccess]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.onboardingCount, props.listOkrSuccess, actionType]);
 
 	return (
 		<Fragment>
@@ -296,7 +314,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												className='slide-video-inner'
 												onClick={() => {
 													setOpenVideo(true);
-													setvideoId('Rpa_S0d-yJ0');
+													setvideoId('L4N1q4RNi9I');
 												}}
 											>
 												<Box className='video-icon'></Box>
@@ -586,7 +604,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												className='slide-video-inner'
 												onClick={() => {
 													setOpenVideo(true);
-													setvideoId('Rpa_S0d-yJ0');
+													setvideoId('rQ6OcIPsktI');
 												}}
 											>
 												<Box className='video-icon'></Box>
@@ -623,15 +641,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-
-			{props.listOkrSuccess === 'success' && props.listOkrResult && !props.listOkrResult.isLocked && (
-				<TourBand
-					openTourBand={openTourBand}
-					openTourBandText={openTourBandText}
-					handleClose={handleClose}
-					{...props}
-				/>
-			)}
+			<TourBand
+				openTourBand={openTourBand}
+				showTourBand={showTourBand}
+				openTourBandText={openTourBandText}
+				handleClose={handleClose}
+				{...props}
+			/>
 		</Fragment>
 	);
 };
