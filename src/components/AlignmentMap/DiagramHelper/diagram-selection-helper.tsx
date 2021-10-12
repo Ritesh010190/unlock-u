@@ -308,15 +308,15 @@ export class DiagramSelectionHelper {
 	RefreshLayout(node: any, isContributor: any) {
 		let ins = this;
 		if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
-			//setTimeout(() => {
-			//while (ins.laterVisibleObj.length > 0) {
-			//	let con = ins.laterVisibleObj.pop()
-				//ins.SetElementVisibility(con.id, true);
-			// 	setTimeout(() => {
-			// 		con.dataBind();
-			// 	}, 0);
-			// }
-			//}, 0);
+			setTimeout(() => {
+				while (ins.laterVisibleObj.length > 0) {
+					let con = ins.laterVisibleObj.pop()
+					ins.SetElementVisibility(con.id, true);
+					setTimeout(() => {
+						con.dataBind();
+					}, 0.01);
+				}
+			}, 0);
 		}
 		this.diagramLayoutHelper.LayoutOnExpOrCOl(this.diagramIns, this.diagramOkrHelper, node, isContributor);
 
@@ -470,11 +470,13 @@ export class DiagramSelectionHelper {
 			(!isVirtual && connectedNode.data[virtualPropName])
 		) {
 			this.ToggleNodeVisibility(connectedNode, false, false, isParent, isVirtual);
-			this.SetElementVisibility(con.id, false);
+			this.laterVisibleObj.push(con);
+			// this.SetElementVisibility(con.id, false);
 		} else if (isVirtual && connectedNode.data[virtualPropName]) {
 			if (!toggleVisibility) {
 				this.SetNodeVisibility(connectedNode, toggleVisibility);
-				this.SetElementVisibility(con.id, toggleVisibility);
+				this.laterVisibleObj.push(con);
+				// this.SetElementVisibility(con.id, toggleVisibility);
 			} else {
 				this.SetNodeVisibility(connectedNode, toggleVisibility);
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };

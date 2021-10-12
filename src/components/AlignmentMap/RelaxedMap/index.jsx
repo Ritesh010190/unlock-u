@@ -179,43 +179,37 @@ export default class RelaxedMap extends SampleBase {
 
 	shouldComponentUpdate(nextProps, nextState) {
 		if (nextProps.tabFilter !== this.props.tabFilter) {
-
-			// let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
-			// for (let i = 0; i < templateNodes.length; i++) {
-			// 	let n = templateNodes[i];
-			// 	debugger;
-			// 	//if (n.refreshMe) {
-			// 	//n.data.name = 'test';					
-			// 	n.data.tabFilter = nextProps.tabFilter;
-			// 	//this.refreshNode(n, n.data);
-			// 	//}
-
-
-			// }
-			//setStateStarted = true;
+			let diagramEl = document.getElementById('diagram')
+			let display = diagramEl.style.display;
 			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 			this.setMapType(nextProps.tabFilter);
 			DiagramHelperUtil.TimerStart('new bind');
 			for (let i = 0; i < nodes.length; i++) {
 				let n = nodes[i];
 				nodeDefaults(n, diagramInstance);
-				n.style.strokeColor = '#9CD3FF';							
-				n.style.fill = 'white';	
-				setStateList[0](nextProps.tabFilter);
-				setStateList.splice(0, 1);
+				n.style.strokeColor = '#9CD3FF';
+				n.style.fill = 'white';
+				let nodeSetState = setStateList.pop();
+				if (nodeSetState) {
+					nodeSetState(nextProps.tabFilter);
+				}
 				n.dataBind();
 			}
+			while (setStateList && setStateList.length > 0) {
+				let nodeSetState = setStateList.pop();
+				if (nodeSetState) {
+					nodeSetState(nextProps.tabFilter);
+				}
+			}
+
 			DiagramHelperUtil.TimerEnd('new bind');
-
-			// var oldsetstateList = setStateList;
-			// var len = setStateList.length;
-			// for (let i = 0; setStateList && i < len; i++) {
-				
-			// }
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false);
-			
-			//setStateStarted = false;
-
+			diagramEl.style.visibility = 'hidden';
+			diagramEl.style.display = 'inline';
+			setTimeout(() => {
+				diagramEl.style.visibility = 'visible';
+				document.getElementById('diagram').style.display = display;
+			}, 0);
 			return false;
 		}
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);

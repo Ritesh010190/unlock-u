@@ -199,7 +199,7 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
+			if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||  DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 				this.CreateKrResultItems(node, diagramIns);
 			}
 		}
