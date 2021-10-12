@@ -185,8 +185,6 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			!props.listOkrResult.isLocked &&
 			props.onboardingCount &&
 			props.onboardingCount.data &&
-			props.onboardingCount.data.readyCount < 2 &&
-			props.onboardingCount.data.skipCount < 2 &&
 			parseInt(props.onboardingCount.data.readyCount) + parseInt(props.onboardingCount.data.skipCount) < 2
 		) {
 			setOpenOnboarding(true);
