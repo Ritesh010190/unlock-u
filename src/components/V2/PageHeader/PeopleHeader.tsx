@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -34,6 +34,9 @@ export const PeopleHeader: React.FC<any> = (props) => {
 			</Fragment>
 		);
 	};
+	useEffect(() => {
+		document.body.classList.remove('guideme-home');
+	});
 	return (
 		<Fragment>
 			<Box className='view-people-info'>
