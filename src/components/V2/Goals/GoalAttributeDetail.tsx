@@ -173,7 +173,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				classname: 'middle-md-5',
 			});
 		}
-		
 
 		setTimeout(() => {
 			setAnchorEl(inputRefOkrOwner.current);
@@ -235,6 +234,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		await setGoalsAttribute({
 			...goalsAttribute,
 			isCoach: isCoachValue,
+			isPrivate: false,
 			teamOkrRequests: [],
 			teamId: 0,
 			teamName: '',
@@ -1089,8 +1089,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													handleIsPrivate(event);
 												}}
 												disabled={
-													!goalsAttribute?.goalObjectiveId ||
-													(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
+													!(
+														!goalsAttribute?.goalObjectiveId ||
+														(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
+													)
 												}
 											/>
 										</Grid>
