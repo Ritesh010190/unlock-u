@@ -49,12 +49,15 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (listOkrResult.isAlreadyCreatedOkr && (onboardingCount &&
-            onboardingCount.data &&
-            onboardingCount.data.readyCount < 2 &&
-            onboardingCount.data.skipCount < 2 &&
-            parseInt(onboardingCount.data.readyCount) + parseInt(onboardingCount.data.skipCount) < 2)) {
-				showGuidedTour(true);
+		if (
+			listOkrResult.isAlreadyCreatedOkr &&
+			onboardingCount &&
+			onboardingCount.data &&
+			onboardingCount.data.readyCount < 2 &&
+			onboardingCount.data.skipCount < 2 &&
+			parseInt(onboardingCount.data.readyCount) + parseInt(onboardingCount.data.skipCount) < 2
+		) {
+			showGuidedTour(true);
 		}
 	}, [onboardingCount, listOkrResult]);
 
