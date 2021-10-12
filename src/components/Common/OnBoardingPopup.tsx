@@ -35,6 +35,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openTourBandText, setOpenTourBandText] = useState(false);
 	const [showTourBand, setShowTourBand] = useState(false);
 	const [videoId, setvideoId] = useState<string>('Rpa_S0d-yJ0');
+	const [actionType, setActionType] = useState('');
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
@@ -73,6 +74,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleCloseBoard = async (type: any) => {
 		setOpenOnboarding(false);
 		let actionType = 0;
+		setActionType(type);
 		if (type === 'skip') {
 			//skip API Call
 			setOpenTourBand(true);
@@ -181,6 +183,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (
 			props.listOkrSuccess === 'success' &&
+			actionType === '' &&
 			props.listOkrResult &&
 			!props.listOkrResult.isLocked &&
 			props.onboardingCount &&
@@ -189,7 +192,8 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		) {
 			setOpenOnboarding(true);
 		}
-	}, [props.onboardingCount, props.listOkrSuccess]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.onboardingCount, props.listOkrSuccess, actionType]);
 
 	return (
 		<Fragment>
