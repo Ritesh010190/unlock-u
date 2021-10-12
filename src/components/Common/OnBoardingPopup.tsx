@@ -312,7 +312,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												className='slide-video-inner'
 												onClick={() => {
 													setOpenVideo(true);
-													setvideoId('Rpa_S0d-yJ0');
+													setvideoId('L4N1q4RNi9I');
 												}}
 											>
 												<Box className='video-icon'></Box>
@@ -602,7 +602,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 												className='slide-video-inner'
 												onClick={() => {
 													setOpenVideo(true);
-													setvideoId('Rpa_S0d-yJ0');
+													setvideoId('rQ6OcIPsktI');
 												}}
 											>
 												<Box className='video-icon'></Box>
