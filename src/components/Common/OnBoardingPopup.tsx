@@ -623,15 +623,17 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-
-			{props.listOkrSuccess === 'success' && props.listOkrResult && !props.listOkrResult.isLocked && (
-				<TourBand
-					openTourBand={openTourBand}
-					openTourBandText={openTourBandText}
-					handleClose={handleClose}
-					{...props}
-				/>
-			)}
+			{props.listOkrSuccess === 'success' &&
+				props.listOkrResult &&
+				!props.listOkrResult.isLocked &&
+				props.currentRoute === '/unlock-me' && (
+					<TourBand
+						openTourBand={openTourBand}
+						openTourBandText={openTourBandText}
+						handleClose={handleClose}
+						{...props}
+					/>
+				)}
 		</Fragment>
 	);
 };

@@ -13,7 +13,7 @@ import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess } = props;
+	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute } = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -162,7 +162,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				{/* )} */}
 			</Box>
 			{/* )} */}
-			<OnBoardingPopup showAddGoalForm={showAddGoalForm} {...props} />
+			<OnBoardingPopup showAddGoalForm={showAddGoalForm} currentRoute={currentRoute} {...props} />
 		</Fragment>
 	);
 };
