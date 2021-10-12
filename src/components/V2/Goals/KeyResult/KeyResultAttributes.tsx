@@ -913,7 +913,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-							<Typography component='div' className='kr-metrics-fileds'>
+							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 									<Typography component='div' ref={metricsFieldRef}>
 										<Box display='flex'>
@@ -1015,7 +1015,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								) : (
 									<> </>
 								)}
-							</Typography>
+							</Box>
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (

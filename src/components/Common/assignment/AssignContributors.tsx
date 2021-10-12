@@ -389,6 +389,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
 				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
+				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
 				score: 0,
 				startDate: isParent === true ? contributorDetail.startDate : selectedTeam.startDate,
 				dueDate: isParent === true ? contributorDetail.dueDate : selectedTeam.dueDate,
