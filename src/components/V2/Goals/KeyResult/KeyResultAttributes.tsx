@@ -626,7 +626,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				timer: getReadTimer(t('krcontributorsGuidedText')),
 				text: `${t('krcontributorsGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle-md',
+				classname: '',
 			});
 		}, 18000);
 	};
