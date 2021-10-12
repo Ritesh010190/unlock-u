@@ -563,7 +563,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setTimeout(() => {
 					calloutForTitle();
 				}, 9000);
-			}, 500);
+			}, 1000);
 			return () => {
 				clearTimeout(timeout);
 			};
@@ -576,7 +576,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (teamData === '') {
 			const timeout = setTimeout(() => {
 				calloutForTitle();
-			}, 500);
+			}, 1000);
 			return () => {
 				clearTimeout(timeout);
 			};
@@ -610,6 +610,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		});
 		//Callout for Progress Measure
 		setTimeout(() => {
+			var element = document.getElementById('inputRefAssignContributor');
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
 			setAnchorElCallout(porgressMeasureRef.current);
 			setCallOut({
 				open: true,
@@ -626,17 +630,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				timer: getReadTimer(t('krcontributorsGuidedText')),
 				text: `${t('krcontributorsGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle-md',
+				classname: '',
 			});
 		}, 18000);
 	};
 	const callOutMetricsField = (data: any) => {
 		//Callout for Progress Measure
-		if (data.metricId !== 5 && data.metricId !== 6) {
+		if (data.metricId === 1 || data.metricId === 2 || data.metricId === 3) {
 			setAnchorElCallout(metricsFieldRef.current);
 			setCallOut({
 				open: true,
-				timer: 7000,
+				timer: 10000,
 				text: `${t('matricFieldGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',
@@ -882,8 +886,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<OKRButton
 												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
 												handleClick={(event: any) => {
+													setCallOut({ open: false, text: '', timer: 0, placement: '', classname: '' });
 													handleMetric(event, item);
-													//callOutMetricsField(item);
+													callOutMetricsField(item);
 												}}
 												icon={<Component />}
 												text={item.description}
@@ -1019,7 +1024,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<Typography ref={inputRefAssign}>
+								<Typography ref={inputRefAssign} id='inputRefAssignContributor'>
 									<AssignContributors
 										updatePage={props.updatePage}
 										getOwnerTeamsData={props.getOwnerTeamsData}
@@ -1070,8 +1075,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			{showCallouts && (
 				<CallOutTooltip
 					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
+					anchorEl={anchorElCallout}
+					setAnchorEl={setAnchorElCallout}
 					setCallOut={setCallOut}
 					text={callOut.text}
 					timer={callOut.timer}

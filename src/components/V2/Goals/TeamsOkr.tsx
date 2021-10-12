@@ -92,7 +92,16 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				timer: getReadTimer(t('teamListGuidedText')),
 				text: `${t('teamListGuidedText')}`,
 				placement: 'left-start',
-				classname: 'desGuided',
+				classname: 'middle-md',
+			});
+		} else {
+			setAnchorEl(null);
+			setCallOut({
+				open: false,
+				timer: 0,
+				text: '',
+				placement: '',
+				classname: '',
 			});
 		}
 	}, [open]);

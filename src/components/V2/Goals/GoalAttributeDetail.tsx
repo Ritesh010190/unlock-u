@@ -125,7 +125,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				placement: 'left-start',
 				classname: '',
 			});
-		}, 500);
+		}, 1000);
 		return () => {
 			clearTimeout(timeout);
 		};
