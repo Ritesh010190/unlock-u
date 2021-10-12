@@ -92,7 +92,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				timer: getReadTimer(t('teamListGuidedText')),
 				text: `${t('teamListGuidedText')}`,
 				placement: 'left-start',
-				classname: 'desGuided',
+				classname: 'middle-md',
 			});
 		}
 	}, [open]);
