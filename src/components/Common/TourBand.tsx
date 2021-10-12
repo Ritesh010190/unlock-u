@@ -13,24 +13,30 @@ const getTourBand = (props: any) => {
 	});
 	return (
 		<ThemeProvider theme={theme}>
-			<Box
-				className={`tour-band ${props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''}`}
-			>
-				<Box className='guide-me-tour-action'>
-					<Box className='guided-intro'>
-						<img src={author} alt='author' />
-						<Box className='action-area'>
-							<Typography variant='body1'>Let’s explore together!</Typography>
-							<Typography>I am here to guide you to make the most out of OKRs.</Typography>
-							<OKRButton className='button-white-bg' text={'Guide me!'} handleClick={props.handleClose} />
+			{props.showTourBand ? (
+				<Box
+					className={`tour-band ${
+						props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''
+					}`}
+				>
+					<Box className='guide-me-tour-action'>
+						<Box className='guided-intro'>
+							<img src={author} alt='author' />
+							<Box className='action-area'>
+								<Typography variant='body1'>Let’s explore together!</Typography>
+								<Typography>I am here to guide you to make the most out of OKRs.</Typography>
+								<OKRButton className='button-white-bg' text={'Guide me!'} handleClick={props.handleClose} />
+							</Box>
 						</Box>
 					</Box>
+					<Box className={`tour-band-txt`}>
+						<TourBandArrow />
+						<Typography variant='body2'>You can always start your tour from here!</Typography>
+					</Box>
 				</Box>
-				<Box className={`tour-band-txt`}>
-					<TourBandArrow />
-					<Typography variant='body2'>You can always start your tour from here!</Typography>
-				</Box>
-			</Box>
+			) : (
+				<></>
+			)}
 		</ThemeProvider>
 	);
 };

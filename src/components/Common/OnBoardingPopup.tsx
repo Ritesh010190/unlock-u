@@ -33,10 +33,26 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openVideo, setOpenVideo] = useState(false);
 	const [openTourBand, setOpenTourBand] = useState(false);
 	const [openTourBandText, setOpenTourBandText] = useState(false);
+	const [showTourBand, setShowTourBand] = useState(false);
 	const [videoId, setvideoId] = useState<string>('Rpa_S0d-yJ0');
 
 	const userDetail = getUserDetails();
 	const sliderRef: any = useRef(null);
+
+	useEffect(() => {
+		if (
+			props.listOkrSuccess === 'success' &&
+			props.listOkrResult &&
+			!props.listOkrResult.isLocked &&
+			props.currentRoute === '/unlock-me' &&
+			props.dashboardCurrentTab === 0
+		) {
+			setShowTourBand(true);
+		} else {
+			setShowTourBand(false);
+		}
+	}, [props.listOkrResult, props.listOkrSuccess, props.currentRoute, props.dashboardCurrentTab]);
+
 	const scrollTo = () => {
 		let element = document.getElementById('dashboard');
 		if (element) {
@@ -623,17 +639,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-			{props.listOkrSuccess === 'success' &&
-				props.listOkrResult &&
-				!props.listOkrResult.isLocked &&
-				props.currentRoute === '/unlock-me' && (
-					<TourBand
-						openTourBand={openTourBand}
-						openTourBandText={openTourBandText}
-						handleClose={handleClose}
-						{...props}
-					/>
-				)}
+			<TourBand
+				openTourBand={openTourBand}
+				showTourBand={showTourBand}
+				openTourBandText={openTourBandText}
+				handleClose={handleClose}
+				{...props}
+			/>
 		</Fragment>
 	);
 };
