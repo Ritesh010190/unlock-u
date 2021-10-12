@@ -637,14 +637,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const callOutMetricsField = (data: any) => {
 		//Callout for Progress Measure
 		if (data.metricId === 1 || data.metricId === 2 || data.metricId === 3) {
-			setAnchorElCallout(metricsFieldRef.current);
-			setCallOut({
-				open: true,
-				timer: 10000,
-				text: `${t('matricFieldGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-5',
-			});
+			setTimeout(() => {
+				setAnchorElCallout(metricsFieldRef.current);
+				setCallOut({
+					open: true,
+					timer: 10000,
+					text: `${t('matricFieldGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-5',
+				});
+			}, 500);
 		}
 	};
 	return (
