@@ -168,6 +168,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			props.listOkrResult &&
 			!props.listOkrResult.isLocked &&
 			props.onboardingCount &&
+			props.onboardingCount.data &&
 			props.onboardingCount.data.readyCount < 2 &&
 			props.onboardingCount.data.skipCount < 2 &&
 			parseInt(props.onboardingCount.data.readyCount) + parseInt(props.onboardingCount.data.skipCount) < 2
@@ -623,7 +624,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				</div>
 			</Modal>
 
-			{props.listOkrResult && !props.listOkrResult.isLocked && (
+			{props.listOkrSuccess === 'success' && props.listOkrResult && !props.listOkrResult.isLocked && (
 				<TourBand
 					openTourBand={openTourBand}
 					openTourBandText={openTourBandText}
