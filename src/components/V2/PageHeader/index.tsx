@@ -1,5 +1,6 @@
 import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
@@ -13,7 +14,7 @@ import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess } = props;
+	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute } = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -50,6 +51,14 @@ export const PageHeader: React.FC<any> = (props) => {
 	/**
 	 *
 	 */
+
+	const history = useHistory();
+	useEffect(() => {
+		document.body.classList.add('guideme-home');
+		return () => {
+			document.body.classList.remove('guideme-home');
+		};
+	}, [history.location]);
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
@@ -162,7 +171,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				{/* )} */}
 			</Box>
 			{/* )} */}
-			<OnBoardingPopup showAddGoalForm={showAddGoalForm} {...props} />
+			<OnBoardingPopup showAddGoalForm={showAddGoalForm} currentRoute={currentRoute} {...props} />
 		</Fragment>
 	);
 };
