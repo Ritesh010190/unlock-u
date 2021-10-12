@@ -67,6 +67,28 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			}, 500);
 		}
 	};
+
+	const handleCloseGuideMe = () => {
+		setLocalStorageItem('showCallouts', true);
+		setOpenOnboarding(false);
+
+		let addBtn = document.getElementById('obj-header');
+		addBtn?.classList.add('guided-btn');
+		if (document.getElementById('dashboard')) {
+			scrollTo();
+		} else {
+			setTimeout(function () {
+				window.scroll({ top: 150, left: 0, behavior: 'smooth' });
+			}, 500);
+		}
+		setTimeout(() => {
+			addBtn?.classList.remove('guided-btn');
+			scrollTo();
+			window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
+			props.showAddGoalForm(true);
+		}, 2000);
+	};
+
 	const handleClose = () => {
 		handleCloseBoard('ready');
 		setLocalStorageItem('showCallouts', true);
@@ -645,7 +667,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 				openTourBand={openTourBand}
 				showTourBand={showTourBand}
 				openTourBandText={openTourBandText}
-				handleClose={handleClose}
+				handleClose={handleCloseGuideMe}
 				{...props}
 			/>
 		</Fragment>
