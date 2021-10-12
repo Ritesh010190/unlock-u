@@ -75,7 +75,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		const { name, value, id, checked } = e.target;
 		let newItem = [...selectArrayId];
 		let item = newItem.indexOf(obj.id);
-		setcarddashboard({});
+		if (setcarddashboard) {
+			setcarddashboard({});
+		}
 		if (newItem.includes(obj.id)) {
 			newItem.splice(item, 1);
 			setSelectArrayId(newItem);
