@@ -321,7 +321,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} catch (e) {
 			console.error(e);
 		}
-		console.log('data', data);
+		//console.log('data', data);
 	};
 
 	const handleClose = () => {

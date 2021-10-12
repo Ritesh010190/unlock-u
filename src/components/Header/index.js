@@ -71,6 +71,13 @@ export default function Header(props) {
 			props.userClosedGuidedTour(false);
 		}
 	}, [guideTourVisible]);
+	useEffect(() => {
+		if (open) {
+			document.body.classList.add('guide-me-check');
+		} else {
+			document.body.classList.remove('guide-me-check');
+		}
+	}, [open]);
 
 	const handleToggle = (flag) => {
 		if (flag === 1) {
