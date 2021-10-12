@@ -94,6 +94,15 @@ export const TeamsOkr: React.FC<any> = (props) => {
 				placement: 'left-start',
 				classname: 'middle-md',
 			});
+		} else {
+			setAnchorEl(null);
+			setCallOut({
+				open: false,
+				timer: 0,
+				text: '',
+				placement: '',
+				classname: '',
+			});
 		}
 	}, [open]);
 	return (
