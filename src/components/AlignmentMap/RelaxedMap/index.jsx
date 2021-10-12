@@ -179,15 +179,6 @@ export default class RelaxedMap extends SampleBase {
 
 	shouldComponentUpdate(nextProps, nextState) {
 		if (nextProps.tabFilter !== this.props.tabFilter) {
-			switch (nextProps.tabFilter) {
-				case 'relaxed':
-					DiagramHelperUtil.MapType = MapTypes.Relax;
-					break;
-				case 'compact':
-					DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
-					break;
-			}
-			diagramOkrHelper.Reset();
 
 			// let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
 			// for (let i = 0; i < templateNodes.length; i++) {
@@ -199,21 +190,30 @@ export default class RelaxedMap extends SampleBase {
 			// 	//this.refreshNode(n, n.data);
 			// 	//}
 
-			// 	// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-			// 	// for (let i = 0; i < nodes.length; i++) {
-			// 	// 	let n = nodes[i];
-			// 	// 	nodeDefaults(n, diagramInstance);
-			// 	// 	n.style.strokeColor = '#9CD3FF';
-			// 	// 	n.style.fill = 'white';
-			// 	// }
+
 			// }
 			//setStateStarted = true;
-			var oldsetstateList = setStateList;
-			var len = setStateList.length;
-			for (let i = 0; setStateList && i < len; i++) {
+			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			this.setMapType(nextProps.tabFilter);
+			DiagramHelperUtil.TimerStart('new bind');
+			for (let i = 0; i < nodes.length; i++) {
+				let n = nodes[i];
+				nodeDefaults(n, diagramInstance);
+				n.style.strokeColor = '#9CD3FF';							
+				n.style.fill = 'white';	
 				setStateList[0](nextProps.tabFilter);
 				setStateList.splice(0, 1);
+				n.dataBind();
 			}
+			DiagramHelperUtil.TimerEnd('new bind');
+
+			// var oldsetstateList = setStateList;
+			// var len = setStateList.length;
+			// for (let i = 0; setStateList && i < len; i++) {
+				
+			// }
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false);
+			
 			//setStateStarted = false;
 
 			return false;
@@ -581,9 +581,21 @@ export default class RelaxedMap extends SampleBase {
 			wText.style.display = isShow ? '' : 'none';
 		}
 	}
+	setMapType(tabFilter) {
+		tabFilter = tabFilter ? tabFilter : this.props.tabFilter;
+		switch (tabFilter) {
+			case 'relaxed':
+				DiagramHelperUtil.MapType = MapTypes.Relax;
+				break;
+			case 'compact':
+				DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
+				break;
+		}
+		diagramOkrHelper.Reset();
 
+	}
 	render() {
-		DiagramHelperUtil.MapType = MapTypes.Relax;
+		this.setMapType()
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
 		if (alignResult.length <= 0) {

@@ -306,9 +306,20 @@ export class DiagramSelectionHelper {
 		}
 	}
 	RefreshLayout(node: any, isContributor: any) {
+		let ins = this;
+		if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
+			//setTimeout(() => {
+			//while (ins.laterVisibleObj.length > 0) {
+			//	let con = ins.laterVisibleObj.pop()
+				//ins.SetElementVisibility(con.id, true);
+			// 	setTimeout(() => {
+			// 		con.dataBind();
+			// 	}, 0);
+			// }
+			//}, 0);
+		}
 		this.diagramLayoutHelper.LayoutOnExpOrCOl(this.diagramIns, this.diagramOkrHelper, node, isContributor);
-		//let ins = this;
-		// if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
+
 		// 	setTimeout(() => {
 		// 		while (ins.laterVisibleObj.length > 0) {
 		// 			ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
@@ -451,8 +462,8 @@ export class DiagramSelectionHelper {
 			if (!toggleVisibility) {
 				this.SetElementVisibility(con.id, toggleVisibility);
 			} else {
-				//this.laterVisibleObj.push(con);
-				this.SetElementVisibility(con.id, toggleVisibility);
+				this.laterVisibleObj.push(con);
+				//this.SetElementVisibility(con.id, toggleVisibility);
 			}
 		} else if (
 			(isVirtual && !connectedNode.data[virtualPropName]) ||
@@ -469,11 +480,9 @@ export class DiagramSelectionHelper {
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
 				con.sourceDecorator.shape = 'None';
 				con.targetDecorator.shape = 'None';
-				setTimeout(() => {
-					con.dataBind();
-				}, 0);
-				this.SetElementVisibility(con.id, toggleVisibility);
-				//this.laterVisibleObj.push(con);
+
+				//this.SetElementVisibility(con.id, toggleVisibility);
+				this.laterVisibleObj.push(con);
 			}
 		}
 

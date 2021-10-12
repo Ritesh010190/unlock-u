@@ -30,6 +30,7 @@ export class DiagramLayoutHelper {
 	DoCustomOkrLayout(diagramInstance: any, diagramOkrHelper: any, isInitialLoad: boolean = false) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
 		let startX = diagramInstance.scrollSettings.viewPortWidth / 2;
+		let startY = 0;
 		DiagramHelperUtil.TimerStart('diagram layout');
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let myOkrNodes = nodeList.filter((j: any) => {
@@ -39,15 +40,18 @@ export class DiagramLayoutHelper {
 			return n1.data.sIndex - n2.data.sIndex;
 		});
 		if (!isInitialLoad && myOkrNodes && myOkrNodes.length > 0) {
-			startX = myOkrNodes[0].offsetX; // - diagramInstance.scrollSettings.viewPortWidth / 2;
+			startX = myOkrNodes[0].offsetX; 
 		}
-		diagramInstance.nodes.forEach((n: any) => {
-			n.offsetX = 0;
-			n.offsetY = 0;
-		});
-		let startY = 0;
+		if(isInitialLoad)
+		{
+			diagramInstance.nodes.forEach((n: any) => {
+				n.offsetX = 0;
+				n.offsetY = 0;
+			});
+		}
+		
 		for (let i = 0; i < myOkrNodes.length; i++) {
-			startY = startY ? startY : -(myOkrNodes[i].height / 2) + 60;
+			startY = startY ? startY : 60;
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, false, true);
 
@@ -61,7 +65,7 @@ export class DiagramLayoutHelper {
 			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrNodes[i], vSpace);
 			//myOkrNodes[i].dataBind();
 		}
-		//if(isInitialLoad)
+		if(isInitialLoad)
 		{
 			DiagramHelperUtil.TimerEnd('diagram top label start');
 			//DiagramHelperUtil.TimerStartt("okr");
@@ -97,9 +101,11 @@ export class DiagramLayoutHelper {
 		let startX = selectedMyOKR.offsetX;
 		let startY = selectedMyOKR.offsetY - selectedMyOKR.height / 2;
 		var startIndex = selectedMyOKR.data.sIndex;
-		
-		this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, true, false);
+		if(isContributor)
 		this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, false, true);
+		else
+		this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, true, true);
+		
 		let vSpace: number = 30;
 		if (
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
