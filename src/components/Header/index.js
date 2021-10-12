@@ -40,7 +40,7 @@ export default function Header(props) {
 		resetFeedback,
 		showGuidedTour,
 		guideTourVisible,
-		onboardingCount,
+		listOkrSuccess,
 	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
@@ -49,17 +49,10 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (
-			listOkrResult.isAlreadyCreatedOkr &&
-			onboardingCount &&
-			onboardingCount.data &&
-			onboardingCount.data.readyCount < 2 &&
-			onboardingCount.data.skipCount < 2 &&
-			parseInt(onboardingCount.data.readyCount) + parseInt(onboardingCount.data.skipCount) < 2
-		) {
+		if (listOkrSuccess === 'success' && listOkrResult.toShowGuidedTour) {
 			showGuidedTour(true);
 		}
-	}, [onboardingCount, listOkrResult]);
+	}, [listOkrResult]);
 
 	if (!userDetail) {
 		//==== if clearing storage then
