@@ -1603,6 +1603,7 @@
 	transition: 1s;
 	z-index: 9999;
 	height: 203px;
+	display: none;
 	&:hover {
 		left: 0;
 		.tour-band-txt {
@@ -1682,6 +1683,17 @@
 		}
 	}
 }
+.guideme-home {
+	.tour-band {
+		display: block;
+	}
+	&.guide-me-check {
+		.tour-band {
+			display: none;
+		}
+	}
+}
+
 @keyframes bounce {
 	from,
 	20%,

@@ -1,5 +1,6 @@
 import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
@@ -50,6 +51,14 @@ export const PageHeader: React.FC<any> = (props) => {
 	/**
 	 *
 	 */
+
+	const history = useHistory();
+	useEffect(() => {
+		document.body.classList.add('guideme-home');
+		return () => {
+			document.body.classList.remove('guideme-home');
+		};
+	}, [history.location]);
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
