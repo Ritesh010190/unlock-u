@@ -156,13 +156,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const blurDesc = () => {
 		setAnchorEl(inputRefOkrGoalType.current);
-		setCallOut({
-			open: true,
-			timer: getReadTimer(t('teamAlignGuidedText')),
-			text: `${t('teamAlignGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-5',
-		});
+		if (loggedInUserDetail.isTeamLeader) {
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('teamAlignGuidedText')),
+				text: `${t('teamAlignGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-5',
+			});
+		} else {
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('individualAlignGuidedText')),
+				text: `${t('individualAlignGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-5',
+			});
+		}
+		
 
 		setTimeout(() => {
 			setAnchorEl(inputRefOkrOwner.current);
