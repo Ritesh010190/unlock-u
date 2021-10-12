@@ -626,7 +626,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				timer: getReadTimer(t('krcontributorsGuidedText')),
 				text: `${t('krcontributorsGuidedText')}`,
 				placement: 'left-start',
-				classname: 'middle-md',
+				classname: '',
 			});
 		}, 18000);
 	};
@@ -1070,8 +1070,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			{showCallouts && (
 				<CallOutTooltip
 					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
+					anchorEl={anchorElCallout}
+					setAnchorEl={setAnchorElCallout}
 					setCallOut={setCallOut}
 					text={callOut.text}
 					timer={callOut.timer}
