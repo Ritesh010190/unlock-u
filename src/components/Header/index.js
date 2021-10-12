@@ -40,12 +40,23 @@ export default function Header(props) {
 		resetFeedback,
 		showGuidedTour,
 		guideTourVisible,
+		onboardingCount,
 	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		if (listOkrResult.isAlreadyCreatedOkr && (onboardingCount &&
+            onboardingCount.data &&
+            onboardingCount.data.readyCount < 2 &&
+            onboardingCount.data.skipCount < 2 &&
+            parseInt(onboardingCount.data.readyCount) + parseInt(onboardingCount.data.skipCount) < 2)) {
+				showGuidedTour(true);
+		}
+	}, [onboardingCount, listOkrResult]);
 
 	if (!userDetail) {
 		//==== if clearing storage then
