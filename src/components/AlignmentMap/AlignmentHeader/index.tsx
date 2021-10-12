@@ -38,7 +38,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
-	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
+	const defaultModalProps = {
+		open: false,
+		message: '',
+		unlockRequest: false,
+		type: '',
+		module: '',
+	};
+	const [modalProps, setModalProps] = useState<any>(defaultModalProps);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
@@ -319,13 +326,32 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				}
 			}
 		}
-		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
+		setObjectiveModalProps(defaultModalProps);
 	};
 
 	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (type === 'close') {
+		if (type === 'requestOneOnOne') {
+			const { contributors } = openDrawer.kr;
+			let sourceData = [];
+			if (contributors) {
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			} else {
+				const { contributors } = openDrawer.okr;
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			}
+			setFeedback({
+				open: true,
+				reqType: 4,
+				okr: openDrawer.okr,
+				kr: openDrawer.kr,
+				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
+				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				sourceContributor: sourceData,
+				declineMessage: '',
+			});
+		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
 				setModalProps({
 					open: true,
@@ -336,7 +362,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			} else {
 				setIsAcceptKRFormUpdated(false);
 				setOpenDrawer({ open: false });
-				setModalProps({ open: false, type: '', message: '', module: '' });
+				setModalProps(defaultModalProps);
 			}
 		} else {
 			const apiRequest = {
@@ -360,14 +386,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
+				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
+				IsSelf: true,
+				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
+				GoalTypeId: orphanKRData?.GoalTypeId
+					? orphanKRData?.GoalTypeId
+					: orphanKRData.goalTypeId
+					? orphanKRData.goalTypeId
+					: 2,
 			};
+			if (orphanKRData?.GoalTypeId === 1) {
+				apiRequest.IsSelf = false;
+			}
+			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
 			const response = await acceptKr(apiRequest);
 			setLoader(false);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setOpenDrawer({ open: false });
-				setModalProps({ open: false, type: '', message: '', module: '' });
+				setModalProps(defaultModalProps);
 				enqueueSnackbar(response?.data?.messageList?.Result, {
 					variant: 'success',
 					autoHideDuration: 5000,
@@ -396,7 +434,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const resetDecline = () => {
 		setFeedback({ type: 0, open: false });
 		setOpenDrawer({ open: false });
-		setModalProps({ open: false, type: '', message: '', module: '' });
+		setModalProps(defaultModalProps);
 	};
 	/** handle drawer close */
 	const handleDeclineDrawerClose = async (
@@ -424,7 +462,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				});
 			} else {
 				setOpenDrawer({ open: false });
-				setModalProps({ open: false, type: '', message: '', module: '' });
+				setModalProps(defaultModalProps);
 			}
 		} else {
 			const declineMessageValue = clone(declineMessage);
@@ -455,7 +493,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			setLoader(false);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setOpenDrawer({ open: false });
-				setModalProps({ open: false, type: '', message: '', module: '' });
+				setModalProps(defaultModalProps);
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
 				getAlignmentData();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
@@ -478,9 +516,36 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'AcceptKR') {
 				setOpenDrawer({ open: false });
 				setIsAcceptKRFormUpdated(false);
+			} else if (modalProps.type === 'myGoal') {
+				const data = {
+					year: year,
+					cycle: currentCycleId,
+					employeeId: userDetail.employeeId,
+				};
+				try {
+					setModalProps(defaultModalProps);
+					const response = await props.unlockRequest(data);
+					if (response.data.status === 200) {
+						setIsUnLockRequested(true);
+						enqueueSnackbar(response.data.messageList.unlockStatus, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(t('unlockRequest'), {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+				} catch (err) {
+					enqueueSnackbar(t('unlockRequest'), {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
 			}
 		}
-		setModalProps({ open: false, type: '', message: '', module: '' });
+		setModalProps(defaultModalProps);
 	};
 
 	const setDefaultData = (data: any, masterData: any, type: number) => {
@@ -630,6 +695,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			open: true,
 			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
 			unlockRequest: true,
+			type: 'myGoal',
+			module: 'myGoal',
 		});
 	};
 
@@ -767,15 +834,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						)}
-
-						{modalProps.open && (
-							<AlertDialog
-								module='myGoal'
-								message={modalProps.message}
-								handleCloseModal={handleCloseModal}
-								modalOpen={modalProps.open}
-							/>
 						)}
 					</Box>
 				</Box>

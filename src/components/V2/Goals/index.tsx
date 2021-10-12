@@ -1,5 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
+import {
+	Box,
+	Slide,
+	Dialog,
+	DialogContent,
+	DialogContentText,
+	Typography,
+	Select,
+	MenuItem,
+	FormControl,
+	InputLabel,
+	OutlinedInput,
+} from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +31,9 @@ import { Enums } from '../../../config/enums';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
+import Joyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
+import ReactJoyride from 'react-joyride';
+import GuidedTour from '../../Common/GuidedTour';
 
 export const Goals: React.FC<any> = (props) => {
 	const {
@@ -131,6 +146,11 @@ export const Goals: React.FC<any> = (props) => {
 			removeLocalStorageItem('activeTab');
 		}
 
+		props.getOnboardingCount();
+		// props.updateOnboardingCount({
+		// 	skipCount: 0,
+		// 	readyCount: 0,
+		// });
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
@@ -234,6 +254,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		//check if user update any okrs
 		if (alignmentFilterData && alignmentFilterData.length > 0) {
+			setCardDashboard({});
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const scoreArray = alignmentFilterData;
 				const checkedProgress = scoreArray?.filter((it: any) => it.isChecked);
@@ -705,7 +726,7 @@ export const Goals: React.FC<any> = (props) => {
 		setOpenDialog(false);
 	};
 
-	const [carddashboard, setcarddashboard] = useState<any>({});
+	const [cardDashboard, setCardDashboard] = useState<any>({});
 
 	/**
 	 * Handle card on all dashboard
@@ -714,27 +735,29 @@ export const Goals: React.FC<any> = (props) => {
 	 */
 	const handleCardClick = (e: any, cardType: string) => {
 		e.preventDefault();
-		let test = { ...carddashboard };
+		let dashboardData = { ...cardDashboard };
 		props.addAlignmentFilter([]);
-		setcarddashboard({
-			...test,
-			[cardType]: !test[cardType],
+		setCardDashboard({
+			...dashboardData,
+			[cardType]: !dashboardData[cardType],
 		});
 	};
 
 	useEffect(() => {
 		let isFilter = 0;
-		const filteredArray = originalGoalList.filter((item: any) => {
-			const filterObj = carddashboard;
-			for (const property in filterObj) {
-				isFilter += filterObj[property] ? 1 : 0;
-				if (filterObj[property] && property === item.okrProgress) {
-					return item;
+		if (Object.keys(cardDashboard).length) {
+			const filteredArray = originalGoalList.filter((item: any) => {
+				const filterObj = cardDashboard;
+				for (const property in filterObj) {
+					isFilter += filterObj[property] ? 1 : 0;
+					if (filterObj[property] && property === item.okrProgress) {
+						return item;
+					}
 				}
-			}
-		});
-		setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
-	}, [carddashboard]);
+			});
+			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+		}
+	}, [cardDashboard]);
 
 	return (
 		<Fragment>
@@ -823,11 +846,13 @@ export const Goals: React.FC<any> = (props) => {
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}
 						handleCardClick={handleCardClick}
-						carddashboard={carddashboard}
-						setcarddashboard={setcarddashboard}
+						cardDashboard={cardDashboard}
+						setCardDashboard={setCardDashboard}
 					/>
 				</Box>
 			</Box>
+
+			{<GuidedTour {...props} />}
 		</Fragment>
 	);
 };

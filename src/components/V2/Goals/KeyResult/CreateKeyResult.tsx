@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
@@ -10,6 +10,7 @@ import {
 	formatDate,
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../../config/utils';
@@ -20,6 +21,7 @@ import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
+import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -56,6 +58,7 @@ interface CreateKeyResultProps {
 	quarterSymbol?: any;
 	setIsDataSaved?: any;
 	setParentKeyAttribute?: (item: any) => void;
+	onboardingCount?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -102,7 +105,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				contributors:
 					keyDetails?.contributors && keyDetails.contributors.length > 0
 						? keyDetails.contributors.map((item: any) => {
-								item.objectiveName = goalDetail.okr.objectiveName;
+								//item.objectiveName = goalDetail.okr.objectiveName;
 								if (!item.goalId) {
 									item.krStatusId = Enums.KR_STATUS_PENDING;
 								}
@@ -303,8 +306,55 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const [krFocus, setKrFocus] = useState(false);
-	const handleKRFocus = () => setKrFocus(true);
+	const handleKRFocus = () => {
+		setKrFocus(true);
+		if (keyData.keyDescription.length === 0) {
+			callOutkrTypes();
+		}
+	};
 	const handleKRBlur = () => setKrFocus(false);
+
+	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
+	const [anchorEl, setAnchorEl] = useState(null);
+	const inputRefKrType: any = useRef();
+	const inputRefkrSetting: any = useRef();
+	useEffect(() => {
+		//Callout for Setting KR Icon
+		if (inputRefkrSetting && keyData?.isTyped && isAutoSaving === false && keyData.keyDescription.length !== 0) {
+			setAnchorEl(inputRefkrSetting.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('settingKrGuidedText')),
+				text: `${t('settingKrGuidedText')}`,
+				placement: '',
+				classname: 'setting-kr-guidedtext',
+			});
+		}
+	}, [keyData, isAutoSaving]);
+	const callOutkrTypes = () => {
+		setAnchorEl(inputRefKrType.current);
+		setCallOut({
+			open: true,
+			timer:
+				placeHolderTxt === 'Add a key result'
+					? getReadTimer(t('createkrTitleGuidedText'))
+					: getReadTimer(t('createkrTitleAnotherGuidedText')),
+			text: `${
+				placeHolderTxt === 'Add a key result'
+					? `${t('createkrTitleGuidedText')}`
+					: `${t('createkrTitleAnotherGuidedText')}`
+			}`,
+			placement: '',
+			classname: 'create-title-guidedtext',
+		});
+	};
 
 	return (
 		<Fragment>
@@ -337,6 +387,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											(isAutoSaving && !keyData.isTyped) ||
 											objectiveDetail?.objectiveName?.trim() === ''
 										}
+										inputRef={inputRefKrType}
+										//onBlur={callOutkrTypes}
 									/>
 								</Box>
 								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
@@ -414,13 +466,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													<Typography variant='body2'>{t('noMetricSelected')}</Typography>
 												</Box>
 											)}
-
-											<OKRButton
-												title={t('deleteKeyResult')}
-												className='delete-btn'
-												handleClick={(event) => deleteAddedKR(event, keyData)}
-												icon={<DeleteIcon />}
-											/>
 										</Box>
 									</Fragment>
 								) : (
@@ -428,12 +473,20 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								)}
 							</Box>
 							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-								<Box className='okr-field-actions'>
+								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
 									<OKRButton
-										title={t('KrAttributeText')}
+										//title={t('KrAttributeText')}
 										className='settings-btn'
 										handleClick={handleDrawerOpen}
 										icon={<SettingsIcon />}
+										text={t('attributesLabel')}
+									/>
+									<OKRButton
+										//title={t('deleteKeyResult')}
+										className='delete-btn'
+										handleClick={(event) => deleteAddedKR(event, keyData)}
+										icon={<DeleteIcon />}
+										text={t('delete')}
 									/>
 									{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 									{keyData?.isTyped && isAutoSaving ? (
@@ -445,7 +498,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									) : (
 										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 									)}
-								</Box>
+								</Typography>
 							) : (
 								<></>
 							)}
@@ -474,6 +527,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						/>
 					)}
 				</Fragment>
+			)}
+			{showCallouts && (
+				<CallOutTooltip
+					open={callOut.open}
+					anchorEl={anchorEl}
+					setAnchorEl={setAnchorEl}
+					setCallOut={setCallOut}
+					text={callOut.text}
+					timer={callOut.timer}
+					placement={callOut.placement}
+					classname={callOut.classname}
+				/>
 			)}
 		</Fragment>
 	);

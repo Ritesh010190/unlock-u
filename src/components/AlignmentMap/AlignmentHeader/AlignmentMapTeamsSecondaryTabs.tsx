@@ -6,10 +6,12 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import TeamOkrFilters from '../AlignmentMapFilter/teamOkrFilters';
 import { setLocalStorageItem } from '../../../services/StorageService';
+import { useTranslation } from 'react-i18next';
 
 export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 	const { setTabFilter, tabFilter, teamResult } = props;
 	const [showNudgeBar, setShowNudgeBar] = useState<any>(false);
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		setShowNudgeBar(true);
@@ -33,7 +35,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
 						<OKRButton
 							icon={<RelaxedIcon />}
-							title={'Relaxed'}
+							title={t('relaxed')}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
 								setLocalStorageItem('activeTab', 'teamsOkr_relaxed');
@@ -44,7 +46,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
 						<OKRButton
 							icon={<CompactIcon />}
-							title={'Compact'}
+							title={t('compact')}
 							handleClick={() => {
 								setTabFilter('compact');
 								setLocalStorageItem('activeTab', 'teamsOkr_compact');
@@ -55,7 +57,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
-							title={'Ultra Compact'}
+							title={t('ultraCompact')}
 							handleClick={() => {
 								setTabFilter('ultracompact');
 								setLocalStorageItem('activeTab', 'teamsOkr_ultracompact');

@@ -11,6 +11,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserDetails,
+	getTeamFilterQueryString,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -45,8 +46,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		goalDetailObject,
 		keyDetailObject,
 		tabFilter,
-		// goalDetail,
-		// fetchOkr,
+		teamOkrFilterData,
 	} = props;
 	// const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	// const okr = data.data;
@@ -113,7 +113,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
-				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+				const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 				props.fetchTeamsAlignmentMap(data);
 			}
 		} else if (response && response.data && response.data.status === 400) {
@@ -182,15 +183,14 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
-								const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else {
-							setSnackbarProps({
-								show: true,
-								message: t('someErrorOccurred'),
-								variant: 'error',
-							});
+							setSnackbarProps({ show: true, message: response?.data?.messageList, variant: 'error' });
 							setKrLoader(false);
 						}
 						setKRAttrDateError(defaultKRDateError);
@@ -250,7 +250,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;
 	};
@@ -412,12 +412,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='orphen-action-btn'>
 												<OKRButton
 													className='button-accept'
-													text={'Accept'}
+													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
 													className='button-decline'
-													text={'Decline'}
+													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
 											</Box>
@@ -491,30 +491,78 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='card-toggle'>
 									{tabFilter === 'relaxed' && (
-										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={t('keyResult')} />
 									)}
 									{okr?.teamName && okr?.teamName.length > 0 ? (
 										<Box className='teams-chips'>
-											<Chip
-												style={{
-													backgroundColor: getRandomBackgroundColor(),
-													color: getRandomColor(),
-												}}
-												label={okr.teamName}
-												title={okr.teamName}
-											/>
+											<Tooltip title={okr.teamName} arrow>
+												<Chip
+													style={{
+														backgroundColor: getRandomBackgroundColor(okr.backGroundColorCode),
+														color: getRandomColor(okr.colorCode),
+													}}
+													label={okr.teamName}
+													//title={okr.teamName}
+												/>
+											</Tooltip>
+											{okr.parentTeamDetails && okr.parentTeamDetails.teamName && (
+												<Tooltip title={okr.parentTeamDetails.teamName} arrow>
+													<Chip
+														style={{
+															backgroundColor: getRandomBackgroundColor(okr.parentTeamDetails.backGroundColorCode),
+															color: getRandomColor(okr.parentTeamDetails.colorCode),
+														}}
+														icon={
+															<svg
+																width='11'
+																height='11'
+																viewBox='0 0 11 11'
+																fill='none'
+																xmlns='http://www.w3.org/2000/svg'
+															>
+																<path
+																	d='M6.71854 6.18852L4.52411 3.9941C4.35506 3.82488 4.08076 3.82488 3.91168 3.9941C3.74249 4.16315 3.74249 4.43745 3.91168 4.60652L6.10611 6.80094C6.19072 6.88555 6.30144 6.92784 6.41233 6.92784C6.52321 6.92784 6.63393 6.88555 6.71854 6.80094C6.88773 6.63187 6.88773 6.35757 6.71854 6.18852Z'
+																	fill='#626262'
+																	stroke='#626262'
+																	strokeWidth='0.5'
+																/>
+																<path
+																	d='M9.30956 5.10748L8.50042 4.2982C8.33967 4.13758 8.07932 4.13758 7.91856 4.2982C7.75779 4.45895 7.75779 4.71958 7.91856 4.8802L8.72769 5.68948C9.58252 6.54444 9.5817 7.94559 8.72769 8.81111C7.873 9.6658 6.47184 9.66512 5.60605 8.81111L4.79676 8.00198C4.63614 7.84123 4.37552 7.84123 4.21475 8.00198C4.05398 8.16275 4.05398 8.42321 4.21475 8.58385L5.02595 9.39504C5.61947 9.9806 6.39611 10.2736 7.1711 10.2736C7.94773 10.2736 8.72301 9.97936 9.31158 9.39106C10.4841 8.20251 10.4833 6.28108 9.30956 5.10748Z'
+																	fill='#626262'
+																	stroke='#626262'
+																	strokeWidth='0.5'
+																/>
+																<path
+																	d='M6.41524 2.2132L5.60405 1.40185C4.41579 0.229494 2.49423 0.230447 1.31857 1.40583C0.146083 2.59424 0.147035 4.51566 1.32063 5.68925L2.12992 6.49854C2.21017 6.57892 2.3155 6.6191 2.42085 6.6191C2.52605 6.6191 2.6314 6.57892 2.71178 6.4984C2.87253 6.33779 2.87253 6.07717 2.71178 5.91654L1.9025 5.10725C1.04768 4.25243 1.04849 2.85128 1.9025 1.98576C2.75745 1.13107 4.1586 1.13191 5.02413 1.98576L5.83341 2.79504C5.99418 2.95581 6.25451 2.95581 6.41528 2.79504C6.57601 2.63443 6.57601 2.37381 6.41524 2.2132Z'
+																	fill='#626262'
+																	stroke='#626262'
+																	strokeWidth='0.5'
+																/>
+															</svg>
+														}
+														label={okr.parentTeamDetails.teamName}
+														//title={okr.parentTeamDetails.teamName}
+													/>
+												</Tooltip>
+											)}
 										</Box>
 									) : (
 										<></>
 									)}
+
 									{!isLocked &&
 										tabFilter === 'relaxed' &&
 										!currentUser &&
-										((okr.teamId && okr.owner === userDetail.employeeId && okr.owner === okr.employeeId) ||
+										((okr.teamId &&
+											props.tabValue === 1 &&
+											okr.owner === userDetail.employeeId &&
+											okr.owner === okr.employeeId) ||
+											(okr.teamId && props.tabValue !== 1) ||
 											(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-										okr.isMyOkr && (
+										okr.isMyOkr &&
+										okr.krStatusId !== 1 && (
 											<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+												<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 											</Box>
 										)}
 									{!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING && (
@@ -527,12 +575,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='orphen-action-btn'>
 												<OKRButton
 													className='button-accept'
-													text={'Accept'}
+													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
 													className='button-decline'
-													text={'Decline'}
+													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
 											</Box>
@@ -577,9 +625,19 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<Box className='quaterCycle'>
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
-														{isLocked ? (
-															getMonthDate(okr?.dueDate)
-														) : (
+														{!isLocked &&
+														!currentUser &&
+														((okr.teamId &&
+															props.tabValue === 1 &&
+															okr.owner === userDetail.employeeId &&
+															okr.owner === okr.employeeId) ||
+															(okr.teamId && props.tabValue !== 1) ||
+															(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+														okr.okrViewKeyResults &&
+														okr.isMyOkr &&
+														okr.okrViewKeyResults.find(
+															(item: any) => item.krStatusId === 0 || item.krStatusId === 2
+														) ? (
 															<DatePicker
 																currentCycleEndDate={currentCycleEndDate}
 																durationCycleDetail={null}
@@ -604,9 +662,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 																disableToolbar={false}
 																handleEndOfMonthDateSelection={null}
 															/>
+														) : (
+															getMonthDate(okr?.dueDate)
 														)}
 													</Box>
-													<Typography variant='body2'>Cycle: {okr?.cycle}</Typography>
+													<Typography variant='body2'>
+														{t('cycle')}: {okr?.cycle}
+													</Typography>
 												</Box>
 											</Box>
 

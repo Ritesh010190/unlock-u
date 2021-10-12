@@ -16,7 +16,7 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
 import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../V2/Goals/CommonMessages';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -436,6 +436,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setGoalsAttribute({});
 							setGoalDetail({});
 							fetchOkr();
+						} else if (response && response.data && response.data.status === 400) {
+							setLoader(false);
+							const responseAPIMessage = response.data.messageList;
+							const keys = Object.keys(responseAPIMessage);
+							const messages = keys.map((item) => responseAPIMessage[item]);
+							setSnackbarProps({ show: true, message: messages, variant: 'error' });
 						}
 					}
 				} else {
@@ -618,7 +624,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKR',
-				message: t('unSavedItemAlert'),
+				message: t('deleteKrAlert'),
 				module: 'user',
 				details: item,
 			});
@@ -724,6 +730,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setIsAutoSaving(true);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
+				removeLocalStorageItem('showCallouts');
 				setShowKr(false);
 				setAutoSaveData({});
 				setIsAutoSaving(null);

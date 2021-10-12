@@ -19,8 +19,9 @@ import {
 	formatDate,
 	getMonthDate,
 	abbreviateNumber,
+	getCurrentQuarterAndYear,
 } from '../../../../config/utils';
-import { AddIconSvg, EditIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, EditIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import DatePicker from '../../../../components/Common/DatePicker';
@@ -47,6 +48,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleCancel,
 		teamDetails,
 		targetValue,
+		dueCycle,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -54,6 +56,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [prevValue, setPrevValue] = useState<any>({});
 	const [hasError, setHasError] = useState<boolean>(false);
+	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
@@ -271,18 +274,26 @@ export const ContributorList: React.FC<any> = (props) => {
 																					''
 																				)}
 																			</Typography>
-																			{teamDetails && (
+																			{selectedUser && selectedUser?.teamName && (
 																				<Box className='teams-chips'>
-																					<Tooltip title={teamDetails.fullName} arrow>
+																					{selectedUser?.isExternal && (
+																						<Tooltip title={t('externalContributorTooltip')} arrow>
+																							<span className='external-link'>
+																								{' '}
+																								<ExternalContributorIcon />{' '}
+																							</span>
+																						</Tooltip>
+																					)}
+																					<Tooltip title={selectedUser?.teamName} arrow>
 																						<Chip
 																							className='chip'
 																							style={{
 																								backgroundColor: getRandomBackgroundColor(
-																									teamDetails?.backGroundColorCode
+																									selectedUser?.teambackGroundColorCode
 																								),
-																								color: getRandomColor(teamDetails?.colorCode),
+																								color: getRandomColor(selectedUser?.teamcolorCode),
 																							}}
-																							label={teamDetails.fullName}
+																							label={selectedUser?.teamName}
 																						/>
 																					</Tooltip>
 																				</Box>
@@ -414,9 +425,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</Box>
 																		<Typography variant='body2'>
 																			{`${t('cycle')}: `}
-																			{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-																				? props.goalDetail.okr.dueCycle
-																				: props.objectiveDetail.dueCycle}
+																			{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
 																		</Typography>
 																	</Box>
 																</ListItem>
@@ -465,7 +474,7 @@ export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
 			className='current-value'
-			label={'Current'}
+			label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
 			fullWidth

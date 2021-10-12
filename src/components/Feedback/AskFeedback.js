@@ -285,10 +285,12 @@ export default function AskFeedback(props) {
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser')) || props.currentUser;
 				let feedTypeId = feedbackOnTypeId;
 				let feedbackOnId = 0;
-				if ((type === 'okr' || objective.feedbackOnTypeId === 1) && objective.assignmentTypeId) {
-					feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
-				} else if ((type === 'okr' || objective.feedbackOnTypeId === 1) && objective.objectiveType) {
-					feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+				if (type === 'okr' || objective.feedbackOnTypeId === 1) {
+					if (objective.objectiveType) {
+						feedbackOnId = objective.objectiveType === 2 ? objective.krId : objective.objectiveId;
+					} else if (objective.assignmentTypeId) {
+						feedbackOnId = objective.assignmentTypeId === 1 ? objective.goalKeyId : objective.goalObjectiveId;
+					}
 				} else {
 					feedbackOnId = getSelectedKR();
 				}
@@ -324,7 +326,8 @@ export default function AskFeedback(props) {
 						status: 3,
 					};
 				}
-				props.giveFeedback(giveFeedback);
+				await props.giveFeedback(giveFeedback);
+				props.setOpenGiveFeedback(false);
 			} else if (props.alignmentMap) {
 				let feedTypeId = feedbackOnTypeId;
 				if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {

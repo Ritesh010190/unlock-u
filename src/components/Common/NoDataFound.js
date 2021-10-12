@@ -1,32 +1,33 @@
 import React, { Fragment } from 'react';
-import { List, ListItem, Typography, Button, Avatar } from '@material-ui/core';
+import { List, ListItem, Typography, Button, Avatar, Box } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { Skeleton } from '@material-ui/lab';
-import noRecordFound from '../../images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
+import noRecordFound from '../../images/search-placeholder.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 export default function NoDataFound(props) {
 	const { t } = useTranslation();
 	return (
 		<Fragment>
 			{props.loader ? (
-				<div className='okr-listing-content okr-no-listing'>
+				<Box className='okr-listing-content okr-no-listing'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>
-							<div className='okr-objective'>
+							<Box className='okr-objective'>
 								<Skeleton width='100%'>
 									<Typography>.</Typography>
 								</Skeleton>
-							</div>
-							<div className='okr-keys'>
+							</Box>
+							<Box className='okr-keys'>
 								<Skeleton width='25%'>
 									<Button className='btn3'></Button>
 								</Skeleton>
-							</div>
+							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<div className='contributors'>
-								<div className='contributors-avatar-group'>
+							<Box className='contributors'>
+								<Box className='contributors-avatar-group'>
 									<Skeleton variant='circle'>
 										<Avatar className='contributor-owner' />
 									</Skeleton>
@@ -41,11 +42,11 @@ export default function NoDataFound(props) {
 											<Avatar />
 										</Skeleton>
 									</AvatarGroup>
-								</div>
+								</Box>
 								<Skeleton variant='circle' width={30} height={30}>
 									<Button className='add-btn2'></Button>
 								</Skeleton>
-							</div>
+							</Box>
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Skeleton width='40%'>
@@ -56,7 +57,7 @@ export default function NoDataFound(props) {
 							</Skeleton>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<div className='okr-progress'>
+							<Box className='okr-progress'>
 								<Skeleton width='10%'>
 									<Typography>.</Typography>
 								</Skeleton>
@@ -64,19 +65,25 @@ export default function NoDataFound(props) {
 								<Skeleton width='60%'>
 									<Typography>.</Typography>
 								</Skeleton>
-							</div>
+							</Box>
 						</ListItem>
 					</List>
-				</div>
+				</Box>
 			) : (
-				<div className='no-record-message' align='center'>
+				<Box className='no-record-message' align='center'>
 					<Typography variant='h2' component='h2'>
 						{t('NoRecord')}
 					</Typography>
 					<Typography variant='h3'>{t('allDone')}</Typography>
 					<Typography>{t('noOkr')}</Typography>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-				</div>
+					<AnimatedIcon
+						className='no-record-img'
+						width='250'
+						type='image/svg+xml'
+						alt={t('globalSearchNoRecord')}
+						imagePath={noRecordFound}
+					/>
+				</Box>
 			)}
 		</Fragment>
 	);

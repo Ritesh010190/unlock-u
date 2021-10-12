@@ -1,15 +1,16 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import { UnlockOkrIcon, OpinionIcon } from '../../config/svg/DrawerSvg';
+import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
+import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../styles/about.scss';
 import Logo from '../../images/okr-logo.svg';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, getReadTimer } from '../../config/utils';
+import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -66,7 +67,7 @@ export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
-
+	const currentView = getLocalStorageItem('currentRoute');
 	const handleMenuClick = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -110,6 +111,31 @@ export default function DrawerList(props) {
 		e.stopPropagation();
 		setAboutUsOpen(value);
 	};
+	//callout popup
+	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
+	const [anchorEl, setAnchorEl] = useState(null);
+	const inputRefGuidedTourLink = useRef();
+
+	useEffect(() => {
+		if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
+			setCallOut({
+				open: false,
+			});
+		} else {
+			const timeout = setTimeout(() => {
+				inputRefGuidedTourLink.current.focus();
+				setAnchorEl(inputRefGuidedTourLink.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('guidedTourTooltip')),
+					text: `${t('guidedTourTooltip')}`,
+				});
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+	}, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
 
 	return (
 		<Fragment>
@@ -148,6 +174,21 @@ export default function DrawerList(props) {
 				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
+				<MenuItem
+					disabled={
+						props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0
+					}
+					ref={inputRefGuidedTourLink}
+				>
+					<Link
+						onClick={(e) => {
+							props.openGuidedMenu(e);
+						}}
+					>
+						<JourneyIcon />
+						<Typography>{t('guidedTour')}</Typography>
+					</Link>
+				</MenuItem>
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
@@ -172,6 +213,16 @@ export default function DrawerList(props) {
 				</MenuItem> */}
 			</MenuList>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
+			<CallOutTooltip
+				open={callOut.open}
+				anchorEl={anchorEl}
+				setAnchorEl={setAnchorEl}
+				setCallOut={setCallOut}
+				text={callOut.text}
+				timer={callOut.timer}
+				iconForText={true}
+				classname={'guided-tour-callout'}
+			/>
 		</Fragment>
 	);
 }

@@ -199,9 +199,6 @@ export default function Feedback(props) {
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
-	const year = getLocalStorageItem('currentYear') || null;
-	const selectedYear = getLocalStorageItem('year') || year;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {

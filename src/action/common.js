@@ -5,6 +5,7 @@ import {
 	getMasterDataApi,
 	getUsersByIdAPI,
 	getOrganizationObjectiveApi,
+	getGuidedTourDataApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -114,5 +115,58 @@ export const updateGoalType = (data) => {
 	return {
 		type: actionTypes.UPDATE_GOAT_TYPE,
 		payload: data,
+	};
+};
+
+/**current dashboard tab  */
+export const currentDashboardTab = (currentTab) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB,
+		currentTab,
+	};
+};
+
+/**Guided Tour Data */
+
+export const showGuidedTour = (guideTourVisible) => {
+	return {
+		type: actionTypes.SHOW_GUIDED_TOUR,
+		guideTourVisible,
+	};
+};
+
+export const userClosedGuidedTour = (isClosedByUser) => {
+	return {
+		type: actionTypes.USER_CLOSED_GUIDED_TOUR,
+		isClosedByUser,
+	};
+};
+
+const fetchGuidedTourDataPending = () => ({
+	type: actionTypes.FETCH_GUIDED_DATA_PENDING,
+});
+const fetchGuidedTourDataCompleted = (payload) => ({
+	type: actionTypes.FETCH_GUIDED_DATA_SUCCESS,
+	payload,
+});
+const fetchGuidedTourDataFailed = (error) => ({
+	type: actionTypes.FETCH_GUIDED_DATA_FAILED,
+	error,
+});
+
+export const getGuidedTourData = () => {
+	return (dispatch) => {
+		dispatch(fetchGuidedTourDataPending());
+		return getGuidedTourDataApi()
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchGuidedTourDataCompleted(response.data));
+				} else {
+					dispatch(fetchGuidedTourDataFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchGuidedTourDataFailed(error));
+			});
 	};
 };

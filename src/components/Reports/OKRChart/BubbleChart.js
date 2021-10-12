@@ -15,6 +15,7 @@ const BubbleChart = ({
 	getDetailOnMouseHover,
 	storeDataBeforeHover,
 	contributorDetail,
+	showActive,
 }) => {
 	const { t } = useTranslation();
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
@@ -194,7 +195,7 @@ const BubbleChart = ({
 							const contributorsCount = options.point.z;
 							const contributors = options.point.objectiveDetails.contributors.filter((item) => item.score > 0);
 							if (contributorsCount > 0 && contributors.length > 0) {
-								setShowDetails(true);
+								// setShowDetails(true);
 
 								storeDataBeforeHover(contributors);
 								getOKRDetails(contributors);
@@ -234,7 +235,7 @@ const BubbleChart = ({
 							textOutline: 0,
 						},
 						formatter: function () {
-							return `<div class="bubble-wrapper bubble-wrapper-firstlvl">
+							return `<div class='bubble-wrapper bubble-wrapper-firstlvl'>
 							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
 							<p class="bubble-label-2"><span>${this.point.z ? this.point.z : 0}</span></p>
 							<div/>`;

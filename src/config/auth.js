@@ -2,13 +2,12 @@ import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
 import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
-import { showHideSnackbar } from '../action/common';
-import { checkSessionExpiration } from './utils';
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
-import { DefaultOrigin } from '../config/constant';
+import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
+import { userIdentity, currentCycle } from '../config/utils';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
@@ -86,7 +85,7 @@ axios.interceptors.response.use(
 						return axios(originalRequest);
 					})
 					.catch((err) => {
-						logoutUser();
+						//logoutUser();
 						return Promise.reject(err);
 					});
 			}
@@ -110,7 +109,7 @@ axios.interceptors.response.use(
 					.catch((err) => {
 						processQueue(err, null);
 						reject(err);
-						logoutUser();
+						//logoutUser();
 					})
 					.finally(() => {
 						isRefreshing = false;
@@ -121,23 +120,6 @@ axios.interceptors.response.use(
 		return Promise.reject(error);
 	}
 );
-
-const showErrorDialog = (error) => {
-	const loginRequired = getLocalStorageItem('signInStatus');
-	if (error && error.response && error.response.status === 401 && loginRequired) {
-		//clearAllStorage();
-		refreshToken();
-		setTimeout(() => {
-			error.config.__isRetryRequest = true;
-			return axios.request(error.config);
-		}, 3000);
-	} else if (error && error.response.status === 403 && loginRequired) {
-		window.location = '/forbidden';
-	}
-	//  else if (checkSessionExpiration() && loginRequired) {
-	// 	//clearAllStorage();
-	// }
-};
 
 const refreshToken = () => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
@@ -157,18 +139,21 @@ const refreshToken = () => {
 const logoutUser = () => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	if (msalAccounts) {
-		msalInstance.logoutRedirect({
-			account: msalAccounts,
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		});
+		msalInstance
+			.logoutRedirect({
+				account: msalAccounts,
+				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+			})
+			.catch((err) => {
+				clearLocalStorage();
+				sessionStorage.clear();
+				window.location.href = AZURE_LOGOUTURI;
+			});
 	} else {
-		msalInstance.logoutRedirect({
-			postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		});
+		clearLocalStorage();
+		sessionStorage.clear();
+		window.location.href = AZURE_LOGOUTURI;
 	}
-	clearAllStorage();
-	//props.logoutAction();
-	//clearLocalStorage();
 };
 
 const toDate = (eObj) => {
@@ -178,15 +163,6 @@ const toDate = (eObj) => {
 
 	currentDate.setTime(mEpoch);
 	return currentDate;
-};
-
-const clearAllStorage = () => {
-	store.dispatch(showHideSnackbar(true));
-	setTimeout(() => {
-		store.dispatch(showHideSnackbar(false));
-		clearLocalStorage();
-		window.location.reload();
-	}, 1000);
 };
 
 export const request = async (path, data, method) => {
@@ -199,6 +175,8 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
+			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -207,6 +185,8 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
+			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -229,12 +209,15 @@ export const putRequest = (path, data) => request(path, data, 'PUT');
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');
+
 	let headers = {};
 	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,
 		TenantId: tenantId,
+		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};

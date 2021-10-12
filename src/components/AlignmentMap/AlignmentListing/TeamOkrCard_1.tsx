@@ -85,7 +85,7 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 							<Typography variant='h4'>{teamOkr?.teamName}</Typography>
 							{props.tabFilter !== 'ultracompact' && (
 								<Typography variant='body2'>
-									{`Leader - `}
+									{t('leaderLabel')}
 									<Link
 										href='#'
 										onClick={(event: any) => {
@@ -137,15 +137,15 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 						<Box className='user-progress-text'>
 							{teamOkr?.teamScore === 0 ? (
 								<Typography variant='body2' className='progress-not-started'>
-									{teamOkr?.teamScore || 0}% Progress in last 7 Days
+									{teamOkr?.teamScore || 0}% {t('progressLastSevenDays')}
 								</Typography>
 							) : teamOkr?.teamScore > 0 ? (
 								<Typography variant='body2' className='progress-started'>
 									<PolygonIcon />
-									{`${teamOkr?.teamScore || 0}% Progress in last 7 Days`}
+									{`${teamOkr?.teamScore || 0}% ${t('progressLastSevenDays')}`}
 								</Typography>
 							) : (
-								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+								<Typography variant='body2'>{t('okrsNotCreated')}</Typography>
 							)}
 							{props.tabFilter !== 'compact' && <Typography variant='h2'>{teamOkr?.teamScore}%</Typography>}
 						</Box>
@@ -163,8 +163,8 @@ const TeamOkrCard: React.FC<TeamOkrCardProps> = (props: any) => {
 								</Box>
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
-										<Typography variant='body2'>{`${teamOkr?.objectiveCount || 0} Objective(s)`}</Typography>
-										<Typography variant='body2'>{`${teamOkr?.keyResultCount || 0} Key Result(s)`}</Typography>
+										<Typography variant='body2'>{`${teamOkr?.objectiveCount || 0} ${t('objectives')}`}</Typography>
+										<Typography variant='body2'>{`${teamOkr?.keyResultCount || 0} ${t('keyResults')}`}</Typography>
 									</Box>
 									<Box className='user-count-txt'>
 										<ProfileIcon />

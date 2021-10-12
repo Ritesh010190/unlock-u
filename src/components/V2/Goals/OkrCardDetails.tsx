@@ -143,7 +143,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					{showAddGoal ? (
 						<Fragment>
 							<OkrListingHead showAddGoal={showAddGoal} />
-							<NoListFound t={t} showSkeleton={true} />
+							<NoListFound showSkeleton={true} />
 						</Fragment>
 					) : currentUser ? (
 						<Box textAlign='center'>

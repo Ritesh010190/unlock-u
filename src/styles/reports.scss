@@ -114,6 +114,22 @@
 					cursor: pointer;
 				}
 				.bubble-wrapper {
+					transition: none;
+					&.active{
+						width: 83px;
+						left: -1px;
+						border: 6px solid $color1Light6;
+						top: 0;
+						height: 83px;
+						line-height: 32;
+						display: flex;
+						border-radius: 50%;
+						background: $color1Light7;
+						.bubble-label-1{
+							transition: none;
+							line-height: 4.5rem;
+						}
+					}
 					&.bubble-wrapper-firstlvl {
 						.bubble-label-2 {
 							font-size: 16px;
