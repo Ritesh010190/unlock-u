@@ -59,6 +59,9 @@ interface CreateKeyResultProps {
 	setIsDataSaved?: any;
 	setParentKeyAttribute?: (item: any) => void;
 	onboardingCount?: any;
+	setCallOut: (item: any) => void;
+	setAnchorElCallouts: (item: any) => void;
+	initialCallout?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -80,6 +83,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		placeHolderTxt,
 		quarterSymbol,
 		setIsDataSaved,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -315,20 +321,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const handleKRBlur = () => setKrFocus(false);
 
 	//callout popup
-	const [showCallouts, setShowCallouts] = useState<boolean>(false);
-	useEffect(() => {
-		if (getLocalStorageItem('showCallouts')) {
-			setShowCallouts(true);
-		}
-	}, [props.onboardingCount]);
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
-	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefKrType: any = useRef();
 	const inputRefkrSetting: any = useRef();
 	useEffect(() => {
 		//Callout for Setting KR Icon
 		if (inputRefkrSetting && keyData?.isTyped && isAutoSaving === false && keyData.keyDescription.length !== 0) {
-			setAnchorEl(inputRefkrSetting.current);
+			setAnchorElCallouts(inputRefkrSetting.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('settingKrGuidedText')),
@@ -339,7 +337,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 	}, [keyData, isAutoSaving]);
 	const callOutkrTypes = () => {
-		setAnchorEl(inputRefKrType.current);
+		setAnchorElCallouts(inputRefKrType.current);
 		setCallOut({
 			open: true,
 			timer:
@@ -475,14 +473,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
 									<OKRButton
-										//title={t('KrAttributeText')}
 										className='settings-btn'
-										handleClick={handleDrawerOpen}
+										handleClick={(e) => {
+											setCallOut(initialCallout);
+											handleDrawerOpen(e);
+										}}
 										icon={<SettingsIcon />}
 										text={t('attributesLabel')}
 									/>
 									<OKRButton
-										//title={t('deleteKeyResult')}
 										className='delete-btn'
 										handleClick={(event) => deleteAddedKR(event, keyData)}
 										icon={<DeleteIcon />}
@@ -527,18 +526,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						/>
 					)}
 				</Fragment>
-			)}
-			{showCallouts && (
-				<CallOutTooltip
-					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
-					setCallOut={setCallOut}
-					text={callOut.text}
-					timer={callOut.timer}
-					placement={callOut.placement}
-					classname={callOut.classname}
-				/>
 			)}
 		</Fragment>
 	);

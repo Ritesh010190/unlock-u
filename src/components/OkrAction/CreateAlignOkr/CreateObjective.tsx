@@ -894,6 +894,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					isAutoSaving={isAutoSaving}
 					quarterSymbol={quarterSymbol}
 					setParentKeyAttribute={setParentKeyAttribute}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 					{...props}
 				/>
 			)}

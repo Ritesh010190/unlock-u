@@ -104,8 +104,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, []);
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
-	const [anchorEl, setAnchorEl] = useState(null);
+	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+	const [callOut, setCallOut] = useState(initialCallout);
+	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
 	useEffect(() => {
@@ -113,11 +114,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field
-				setAnchorEl(inputRefOkrTitle.current);
+				setAnchorElCallouts(inputRefOkrTitle.current);
 				setCallOut({
 					open: true,
 					timer: getReadTimer(t('createokrTitleGuidedText')),
 					text: `${t('createokrTitleGuidedText')}`,
+					placement: '',
+					classname: '',
 				});
 			}, 500);
 			return () => {
@@ -129,11 +132,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		//Callout for Setting OKR Icon
 		if (objectiveDetail?.isTyped && isAutoSaving === false) {
-			setAnchorEl(inputRefOkrSetting.current);
+			setAnchorElCallouts(inputRefOkrSetting.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('settingGuidedText')),
 				text: `${t('settingGuidedText')}`,
+				placement: '',
+				classname: '',
 			});
 		}
 	}, [objectiveDetail, isAutoSaving]);
@@ -225,7 +230,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								//title={t('goalAttributeText')}
 								className='settings-btn'
 								icon={<SettingsIcon />}
-								handleClick={handleDrawerOpen}
+								handleClick={(e) => {
+									setCallOut(initialCallout);
+									handleDrawerOpen(e);
+								}}
 								text={t('attributesLabel')}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
@@ -264,6 +272,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							autoSaveData={autoSaveData}
 							isAutoSaving={isAutoSaving}
 							setIsDataSaved={setIsDataSaved}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
 							{...props}
 						/>
 					))
@@ -321,11 +332,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				{showCallouts && (
 					<CallOutTooltip
 						open={callOut.open}
-						anchorEl={anchorEl}
-						setAnchorEl={setAnchorEl}
+						anchorEl={anchorElCallouts}
+						setAnchorEl={setAnchorElCallouts}
 						setCallOut={setCallOut}
 						text={callOut.text}
 						timer={callOut.timer}
+						placement={callOut.placement}
+						classname={callOut.classname}
 					/>
 				)}
 			</Box>
