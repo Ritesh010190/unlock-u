@@ -15,7 +15,7 @@ import React, { useState, useEffect } from 'react';
 import { Fragment } from 'react';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName, getUserDetails } from '../../../config/utils';
 import uniqBy from 'lodash/uniqBy';
 
 const OrganisationFilters: React.FC<any> = (props) => {
@@ -23,17 +23,20 @@ const OrganisationFilters: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [organisations, setOrganisations] = useState<any[]>([]);
+	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
 			const copy = JSON.parse(JSON.stringify(directReportResult));
-			copy.shift();
-			let filters = copy.map((item: any) => ({
-				organisationId: item.organisationId,
-				organisationName: item.organizationName,
-				backGroundColorCode: item.backGroundColorCode,
-				colorCode: item.colorCode,
-			}));
+			// copy.shift();
+			let filters = copy
+				.filter((item: any) => item.employeeId !== userDetail.employeeId)
+				.map((item: any) => ({
+					organisationId: item.organisationId,
+					organisationName: item.organizationName,
+					backGroundColorCode: item.backGroundColorCode,
+					colorCode: item.colorCode,
+				}));
 			filters = uniqBy(filters, 'organisationId');
 			setOrganisations(filters);
 		}
