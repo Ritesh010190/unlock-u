@@ -146,6 +146,7 @@ export const Goals: React.FC<any> = (props) => {
 			removeLocalStorageItem('activeTab');
 		}
 
+		removeLocalStorageItem('showCallouts');
 		props.getOnboardingCount();
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
