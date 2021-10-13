@@ -6,6 +6,7 @@ import LinearLoader from './Loader';
 import { DrawerTransitionSetting, getReadTimer } from '../../config/utils';
 import { CallOutTooltip } from '../OkrAction/CallOutTooltip';
 import { useTranslation } from 'react-i18next';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -74,7 +75,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 	const [anchorElCallout, setAnchorElCallout] = useState(null);
 	const callOutSaveButton = () => {
 		//Callout for Save Button
-		if (props.headerTitle === 'Objective Attributes') {
+		if (props.headerTitle === 'Objective Attributes' && getLocalStorageItem('showCallouts')) {
 			setAnchorElCallout(saveButtonRef.current);
 			setCallOut({
 				open: true,
