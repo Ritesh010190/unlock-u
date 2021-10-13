@@ -42,7 +42,6 @@ import {
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
-import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
@@ -648,9 +647,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => {
+					setCallOut && setCallOut(initialCallout);
+					handleDrawerClose(event, 'close');
+				}}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleCancelClick={(event: any) => {
+					setCallOut && setCallOut(initialCallout);
+					handleDrawerClose(event, 'close');
+				}}
 				hideDefaultButton={false}
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
