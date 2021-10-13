@@ -98,6 +98,7 @@ const mapStateToProps = (state) => {
 		guideTourVisible: state.commonReducer.guideTourVisible,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 		isClosedByUser: state.commonReducer.isClosedByUser,
+		onboardingCount: state.onboardingReducer.onboardingCount,
 	};
 };
 

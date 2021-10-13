@@ -7,7 +7,6 @@ import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const TeamsOkr: React.FC<any> = (props) => {
@@ -25,6 +24,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		callTreeNodes,
 		setDeletedNodes,
 		teamDetails,
+		setCallOut,
+		setAnchorElCallouts,
 	} = props;
 
 	const [modalProps, setModalProps] = useState<any>({
@@ -80,29 +81,29 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
-	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefOkrDescription: any = useRef();
 	useEffect(() => {
 		if (open) {
 			//Callout for OKR Title Field
-			setAnchorEl(inputRefOkrDescription.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('teamListGuidedText')),
-				text: `${t('teamListGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md',
-			});
+			setAnchorElCallouts && setAnchorElCallouts(inputRefOkrDescription.current);
+			setCallOut &&
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('teamListGuidedText')),
+					text: `${t('teamListGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md',
+				});
 		} else {
-			setAnchorEl(null);
-			setCallOut({
-				open: false,
-				timer: 0,
-				text: '',
-				placement: '',
-				classname: '',
-			});
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut &&
+				setCallOut({
+					open: false,
+					timer: 0,
+					text: '',
+					placement: '',
+					classname: '',
+				});
 		}
 	}, [open]);
 	return (
@@ -317,18 +318,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					message={t('deleteTeamMemberAlertMessage')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.modalOpen}
-				/>
-			)}
-			{showCallouts && (
-				<CallOutTooltip
-					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
-					setCallOut={setCallOut}
-					text={callOut.text}
-					timer={callOut.timer}
-					placement={callOut.placement}
-					classname={callOut.classname}
 				/>
 			)}
 		</Fragment>

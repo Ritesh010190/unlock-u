@@ -40,12 +40,19 @@ export default function Header(props) {
 		resetFeedback,
 		showGuidedTour,
 		guideTourVisible,
+		listOkrSuccess,
 	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		if (listOkrSuccess === 'success' && listOkrResult.toShowGuidedTour) {
+			showGuidedTour(true);
+		}
+	}, [listOkrResult]);
 
 	if (!userDetail) {
 		//==== if clearing storage then
