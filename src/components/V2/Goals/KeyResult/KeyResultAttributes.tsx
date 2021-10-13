@@ -18,13 +18,11 @@ import {
 	TextField,
 	Typography,
 } from '@material-ui/core';
-import { useSnackbar } from 'notistack';
 import moment from 'moment';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import {
 	formatDate,
-	getFullName,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getReadTimer,
@@ -43,16 +41,10 @@ import {
 	PercentageIcon,
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
-import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import AlertDialog from '../../../Common/Dialog';
-import { SearchUserPopover } from '../SearchUserPopover';
-import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, DashIcon, EditIcon } from '../../../../config/svg/CommonSvg';
-import { TeamsKr } from '../../../V2/Goals/TeamsKr/TeamsKr';
+import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
-import { ManageContributorList } from '../TeamsKr/ManageContributorList';
-import { AddEditContributorDetail } from '../TeamsKr/AddEditContributorDetail';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
 
@@ -77,6 +69,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		deleteContributor,
 		goalDetail,
 		year,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -105,14 +100,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [goalTypeId, setGoalTypeId] = useState<number>(0);
 
 	useEffect(() => {
-		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+		const { showAttributeDrawer, actionType } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
 			setGoalTypeId(goalDetail.okr.goalTypeId ? goalDetail.okr.goalTypeId : 2);
 		}
 	}, [goalDetail]);
 
 	useEffect(() => {
-		const { showAttributeDrawer, actionType } = goalDetail || {};
+		const { actionType } = goalDetail || {};
 		if (actionType !== 'editKR') {
 			setGoalTypeId(objectiveDetail.goalTypeId ? objectiveDetail.goalTypeId : 2);
 		}
@@ -529,15 +524,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	//callout popup
-	const [showCallouts, setShowCallouts] = useState<boolean>(false);
-	useEffect(() => {
-		if (getLocalStorageItem('showCallouts')) {
-			setShowCallouts(true);
-		}
-	}, [props.onboardingCount]);
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
 	const inputRefKrTitle: any = useRef();
-	const [anchorElCallout, setAnchorElCallout] = useState(null);
 	const inputRefKrDescription: any = useRef();
 	const inputRefKrOwner: any = useRef();
 	const inputRefKrDate: any = useRef();
@@ -552,7 +539,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setKrDesc(true);
 			const timeout = setTimeout(() => {
 				//Callout for KR Title Field
-				setAnchorElCallout(okrTeamDetailsRef.current);
+				setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
 				setCallOut({
 					open: true,
 					timer: getReadTimer(t('krTeamGuidedText')),
@@ -588,7 +575,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (inputRefKrTitle) {
 			inputRefKrTitle.current.focus();
 		}
-		setAnchorElCallout(inputRefKrTitle.current);
+		setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
 		setCallOut({
 			open: true,
 			timer: getReadTimer(t('krTitleGuidedText')),
@@ -600,52 +587,62 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const callOutOwnerType = () => {
 		//Callout for Owner Field
-		setAnchorElCallout(inputRefKrDate.current);
-		setCallOut({
-			open: true,
-			timer: getReadTimer(t('krDuedateGuidedText')),
-			text: `${t('krDuedateGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10',
-		});
+		if (inputRefKrDate.current) {
+			setAnchorElCallouts && setAnchorElCallouts(inputRefKrDate.current);
+			setCallOut &&
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('krDuedateGuidedText')),
+					text: `${t('krDuedateGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-10',
+				});
+		}
 		//Callout for Progress Measure
 		setTimeout(() => {
 			var element = document.getElementById('inputRefAssignContributor');
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
-			setAnchorElCallout(porgressMeasureRef.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('measurementGuidedText')),
-				text: `${t('measurementGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md',
-			});
+			if (porgressMeasureRef.current) {
+				setAnchorElCallouts && setAnchorElCallouts(porgressMeasureRef.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: getReadTimer(t('measurementGuidedText')),
+						text: `${t('measurementGuidedText')}`,
+						placement: 'left-start',
+						classname: 'middle-md',
+					});
+			}
 		}, 9000);
 		setTimeout(() => {
-			setAnchorElCallout(inputRefAssign.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('krcontributorsGuidedText')),
-				text: `${t('krcontributorsGuidedText')}`,
-				placement: 'left-start',
-				classname: '',
-			});
+			if (inputRefAssign.current) {
+				setAnchorElCallouts && setAnchorElCallouts(inputRefAssign.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: getReadTimer(t('krcontributorsGuidedText')),
+						text: `${t('krcontributorsGuidedText')}`,
+						placement: 'left-start',
+						classname: '',
+					});
+			}
 		}, 18000);
 	};
 	const callOutMetricsField = (data: any) => {
 		//Callout for Progress Measure
 		if (data.metricId === 1 || data.metricId === 2 || data.metricId === 3) {
 			setTimeout(() => {
-				setAnchorElCallout(metricsFieldRef.current);
-				setCallOut({
-					open: true,
-					timer: 10000,
-					text: `${t('matricFieldGuidedText')}`,
-					placement: 'left-start',
-					classname: 'middle-md-5',
-				});
+				setAnchorElCallouts && setAnchorElCallouts(metricsFieldRef.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: 10000,
+						text: `${t('matricFieldGuidedText')}`,
+						placement: 'left-start',
+						classname: 'middle-md-5',
+					});
 			}, 500);
 		}
 	};
@@ -656,9 +653,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => {
+					setCallOut && setCallOut(initialCallout);
+					handleDrawerClose(event, 'close');
+				}}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleCancelClick={(event: any) => {
+					setCallOut && setCallOut(initialCallout);
+					handleDrawerClose(event, 'close');
+				}}
 				hideDefaultButton={false}
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
@@ -888,7 +891,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<OKRButton
 												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
 												handleClick={(event: any) => {
-													setCallOut({ open: false, text: '', timer: 0, placement: '', classname: '' });
+													setCallOut && setCallOut(initialCallout);
 													handleMetric(event, item);
 													callOutMetricsField(item);
 												}}
@@ -1072,18 +1075,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
 					isCancel={false}
-				/>
-			)}
-			{showCallouts && (
-				<CallOutTooltip
-					open={callOut.open}
-					anchorEl={anchorElCallout}
-					setAnchorEl={setAnchorElCallout}
-					setCallOut={setCallOut}
-					text={callOut.text}
-					timer={callOut.timer}
-					placement={callOut.placement}
-					classname={callOut.classname}
 				/>
 			)}
 		</Fragment>

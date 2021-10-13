@@ -104,8 +104,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
-	const [anchorEl, setAnchorEl] = useState(null);
+	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+	const [callOut, setCallOut] = useState(initialCallout);
+	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrDescription: any = useRef();
 	const inputRefOkrGoalType: any = useRef();
@@ -117,7 +118,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
 			setObjDesc(true);
-			setAnchorEl(inputRefOkrTitle.current);
+			setAnchorElCallouts(inputRefOkrTitle.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('okrTitleGuidedText')),
@@ -134,7 +135,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const blurTitle = () => {
 		if (objDesc) {
 			//Callout for OKR Title Field
-			setAnchorEl(inputRefOkrDescription.current);
+			setAnchorElCallouts(inputRefOkrDescription.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('desGuidedText')),
@@ -143,7 +144,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				classname: 'desGuided',
 			});
 		} else {
-			setAnchorEl(null);
+			setAnchorElCallouts(null);
 			setCallOut({
 				open: false,
 				timer: 0,
@@ -155,7 +156,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const blurDesc = () => {
-		setAnchorEl(inputRefOkrGoalType.current);
+		setAnchorElCallouts(inputRefOkrGoalType.current);
 		if (loggedInUserDetail.isTeamLeader) {
 			setCallOut({
 				open: true,
@@ -175,7 +176,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 
 		setTimeout(() => {
-			setAnchorEl(inputRefOkrOwner.current);
+			setAnchorElCallouts(inputRefOkrOwner.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('ownerGuidedText')),
@@ -186,7 +187,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}, 9000);
 
 		setTimeout(() => {
-			setAnchorEl(inputRefOkrDate.current);
+			var element = document.getElementById('inputRefAVirtualLink');
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+			setAnchorElCallouts(inputRefOkrDate.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('dateGuidedText')),
@@ -196,7 +201,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			});
 		}, 18000);
 		setTimeout(() => {
-			setAnchorEl(virtualLinkRef.current);
+			setAnchorElCallouts(virtualLinkRef.current);
 			setCallOut({
 				open: true,
 				timer: getReadTimer(t('virtuaLinkGuidedText')),
@@ -1213,6 +1218,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								callTreeNodes={callTreeNodes}
 								setDeletedNodes={setDeletedNodes}
 								teamDetails={teamDetails}
+								setCallOut={setCallOut}
+								setAnchorElCallouts={setAnchorElCallouts}
+								initialCallout={initialCallout}
 							></TeamsOkr>
 						</Box>
 
@@ -1470,6 +1478,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							<Typography
 								component='div'
 								className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'
+								id='inputRefAVirtualLink'
 								ref={virtualLinkRef}
 							>
 								<Box className='kr-field-row assigned-btn'>
@@ -1583,8 +1592,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			{showCallouts && (
 				<CallOutTooltip
 					open={callOut.open}
-					anchorEl={anchorEl}
-					setAnchorEl={setAnchorEl}
+					anchorEl={anchorElCallouts}
+					setAnchorEl={setAnchorElCallouts}
 					setCallOut={setCallOut}
 					text={callOut.text}
 					timer={callOut.timer}
