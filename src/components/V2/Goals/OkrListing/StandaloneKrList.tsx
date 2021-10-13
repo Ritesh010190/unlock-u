@@ -18,6 +18,7 @@ import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import DeltaKrPopper from '../../../Common/DeltaKrPopper';
+import DatePicker from '../../../Common/DatePicker';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -43,9 +44,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		currentCycleEndDate,
 	} = props;
-	const userDetail: any = getUserDetails();
 
+	const userDetail: any = getUserDetails();
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
 	};
@@ -256,7 +258,28 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
-								<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+								<Box className='calender-date'>
+									{
+										<DatePicker
+											currentCycleEndDate={currentCycleEndDate}
+											minDate={okr?.startDate}
+											maxDate={new Date(currentCycleEndDate)}
+											durationCycleDetail={null}
+											value={okr.dueDate}
+											handleDateChange={(date: any) => {
+												console.log(date);
+											}}
+											name={''}
+											showLabel={false}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											handleKeyboardButtonClick={() => {}}
+											disableToolbar={false}
+											handleEndOfMonthDateSelection={null}
+										/>
+									}
+								</Box>
 								<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>

@@ -59,6 +59,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		objectiveName: '',
 	};
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const [myArchiveGoalList, setArchiveMyGoalList] = useState<any>([]);
@@ -1062,6 +1063,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																currentUser={currentUser}
 																teamsOkr={true}
+																currentCycleEndDate={currentCycleEndDate}
 															/>
 														) : (
 															<ObjectiveList
@@ -1096,6 +1098,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																showArchiveList={showArchiveList}
 																ObjectiveList={ObjectiveList}
 																teamsOkr={true}
+																currentCycleEndDate={currentCycleEndDate}
 																{...props}
 															/>
 														)}
