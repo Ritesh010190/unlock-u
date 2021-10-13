@@ -546,6 +546,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
 		}
+		removeLocalStorageItem('showCallouts');
 		setIsTabChanged(false);
 	};
 
@@ -730,7 +731,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setIsAutoSaving(true);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
-				removeLocalStorageItem('showCallouts');
+				if (type !== 4) {
+					removeLocalStorageItem('showCallouts');
+				}
+
 				setShowKr(false);
 				setAutoSaveData({});
 				setIsAutoSaving(null);
