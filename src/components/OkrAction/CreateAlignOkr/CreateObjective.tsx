@@ -851,27 +851,27 @@ export const CreateObjective: React.FC<any> = (props) => {
 				isDataSaved={isDataSaved}
 				setIsDataSaved={setIsDataSaved}
 			/>
-			{/* {openDrawer && ( */}
-			<GoalAttributes
-				durationCycleDetail={durationCycleDetail}
-				currentCycleEndDate={currentCycleEndDate}
-				open={openDrawer}
-				handleDrawerClose={handleDrawerClose}
-				objectiveDetail={objectiveDetail}
-				t={t}
-				{...props}
-				isGoalAttributeUpdated={isGoalAttributeUpdated}
-				goalAttrDateError={goalAttrDateError}
-				setIsSaveDisabled={setIsSaveDisabled}
-				setGoalsAttribute={setGoalsAttribute}
-				goalsAttribute={goalsAttribute}
-				setGaolAttrDateError={setGaolAttrDateError}
-				loader={loader}
-				updateFormDetail={updateFormDetail}
-				keyData={goalDetail.kr}
-				parentKeyAttribute={parentKeyAttribute}
-			/>
-			{/* )} */}
+			{openDrawer && (
+				<GoalAttributes
+					durationCycleDetail={durationCycleDetail}
+					currentCycleEndDate={currentCycleEndDate}
+					open={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					objectiveDetail={objectiveDetail}
+					t={t}
+					{...props}
+					isGoalAttributeUpdated={isGoalAttributeUpdated}
+					goalAttrDateError={goalAttrDateError}
+					setIsSaveDisabled={setIsSaveDisabled}
+					setGoalsAttribute={setGoalsAttribute}
+					goalsAttribute={goalsAttribute}
+					setGaolAttrDateError={setGaolAttrDateError}
+					loader={loader}
+					updateFormDetail={updateFormDetail}
+					keyData={goalDetail.kr}
+					parentKeyAttribute={parentKeyAttribute}
+				/>
+			)}
 			{showKr && (
 				<CreateKeyResult
 					currentCycleEndDate={currentCycleEndDate}
