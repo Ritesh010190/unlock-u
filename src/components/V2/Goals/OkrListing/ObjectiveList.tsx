@@ -641,7 +641,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
-													) : kr.isContributor ? (
+													) : kr.isContributor &&
+													  userDetail &&
+													  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 														<Fragment>
 															<OKRButton
 																className='button-transparent-border'
