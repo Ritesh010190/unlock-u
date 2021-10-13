@@ -42,7 +42,6 @@ import {
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
-import { getLocalStorageItem } from '../../../../services/StorageService';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
 import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
@@ -588,41 +587,47 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const callOutOwnerType = () => {
 		//Callout for Owner Field
-		setAnchorElCallouts && setAnchorElCallouts(inputRefKrDate.current);
-		setCallOut &&
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('krDuedateGuidedText')),
-				text: `${t('krDuedateGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-			});
+		if (inputRefKrDate.current) {
+			setAnchorElCallouts && setAnchorElCallouts(inputRefKrDate.current);
+			setCallOut &&
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('krDuedateGuidedText')),
+					text: `${t('krDuedateGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-10',
+				});
+		}
 		//Callout for Progress Measure
 		setTimeout(() => {
 			var element = document.getElementById('inputRefAssignContributor');
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
-			setAnchorElCallouts && setAnchorElCallouts(porgressMeasureRef.current);
-			setCallOut &&
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('measurementGuidedText')),
-					text: `${t('measurementGuidedText')}`,
-					placement: 'left-start',
-					classname: 'middle-md',
-				});
+			if (porgressMeasureRef.current) {
+				setAnchorElCallouts && setAnchorElCallouts(porgressMeasureRef.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: getReadTimer(t('measurementGuidedText')),
+						text: `${t('measurementGuidedText')}`,
+						placement: 'left-start',
+						classname: 'middle-md',
+					});
+			}
 		}, 9000);
 		setTimeout(() => {
-			setAnchorElCallouts && setAnchorElCallouts(inputRefAssign.current);
-			setCallOut &&
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('krcontributorsGuidedText')),
-					text: `${t('krcontributorsGuidedText')}`,
-					placement: 'left-start',
-					classname: '',
-				});
+			if (inputRefAssign.current) {
+				setAnchorElCallouts && setAnchorElCallouts(inputRefAssign.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: getReadTimer(t('krcontributorsGuidedText')),
+						text: `${t('krcontributorsGuidedText')}`,
+						placement: 'left-start',
+						classname: '',
+					});
+			}
 		}, 18000);
 	};
 	const callOutMetricsField = (data: any) => {
@@ -648,9 +653,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => {
+					setCallOut && setCallOut(initialCallout);
+					handleDrawerClose(event, 'close');
+				}}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleCancelClick={(event: any) => {
+					setCallOut && setCallOut(initialCallout);
+					handleDrawerClose(event, 'close');
+				}}
 				hideDefaultButton={false}
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
