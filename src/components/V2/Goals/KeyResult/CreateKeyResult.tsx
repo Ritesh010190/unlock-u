@@ -59,8 +59,8 @@ interface CreateKeyResultProps {
 	setIsDataSaved?: any;
 	setParentKeyAttribute?: (item: any) => void;
 	onboardingCount?: any;
-	setCallOut: (item: any) => void;
-	setAnchorElCallouts: (item: any) => void;
+	setCallOut?: (item: any) => void;
+	setAnchorElCallouts?: (item: any) => void;
 	initialCallout?: any;
 }
 
@@ -326,32 +326,34 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	useEffect(() => {
 		//Callout for Setting KR Icon
 		if (inputRefkrSetting && keyData?.isTyped && isAutoSaving === false && keyData.keyDescription.length !== 0) {
-			setAnchorElCallouts(inputRefkrSetting.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('settingKrGuidedText')),
-				text: `${t('settingKrGuidedText')}`,
-				placement: '',
-				classname: 'setting-kr-guidedtext',
-			});
+			setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
+			setCallOut &&
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('settingKrGuidedText')),
+					text: `${t('settingKrGuidedText')}`,
+					placement: '',
+					classname: 'setting-kr-guidedtext',
+				});
 		}
 	}, [keyData, isAutoSaving]);
 	const callOutkrTypes = () => {
-		setAnchorElCallouts(inputRefKrType.current);
-		setCallOut({
-			open: true,
-			timer:
-				placeHolderTxt === 'Add a key result'
-					? getReadTimer(t('createkrTitleGuidedText'))
-					: getReadTimer(t('createkrTitleAnotherGuidedText')),
-			text: `${
-				placeHolderTxt === 'Add a key result'
-					? `${t('createkrTitleGuidedText')}`
-					: `${t('createkrTitleAnotherGuidedText')}`
-			}`,
-			placement: '',
-			classname: 'create-title-guidedtext',
-		});
+		setAnchorElCallouts && setAnchorElCallouts(inputRefKrType.current);
+		setCallOut &&
+			setCallOut({
+				open: true,
+				timer:
+					placeHolderTxt === 'Add a key result'
+						? getReadTimer(t('createkrTitleGuidedText'))
+						: getReadTimer(t('createkrTitleAnotherGuidedText')),
+				text: `${
+					placeHolderTxt === 'Add a key result'
+						? `${t('createkrTitleGuidedText')}`
+						: `${t('createkrTitleAnotherGuidedText')}`
+				}`,
+				placement: '',
+				classname: 'create-title-guidedtext',
+			});
 	};
 
 	return (
@@ -475,7 +477,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<OKRButton
 										className='settings-btn'
 										handleClick={(e) => {
-											setCallOut(initialCallout);
+											setCallOut && setCallOut(initialCallout);
 											handleDrawerOpen(e);
 										}}
 										icon={<SettingsIcon />}
@@ -514,6 +516,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							keyAttribute={keyAttribute}
 							setKRAttrDateError={setKRAttrDateError}
 							loader={krLoader}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
 							{...props}
 						/>
 					)}
