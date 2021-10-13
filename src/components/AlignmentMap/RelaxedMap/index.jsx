@@ -27,8 +27,8 @@ import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-// import okrJsonData from '../DiagramHelper/okr_data';
+import { DiagramJsonHelper, TemplateType } from '../DiagramHelper/diagram-json-helper';
+import okrJsonData from '../DiagramHelper/okr_data_1';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 import { getUserDetails } from '../../../config/utils';
@@ -186,14 +186,11 @@ export default class RelaxedMap extends SampleBase {
 			DiagramHelperUtil.TimerStart('new bind');
 			for (let i = 0; i < nodes.length; i++) {
 				let n = nodes[i];
-				nodeDefaults(n, diagramInstance);
-				n.style.strokeColor = '#9CD3FF';
-				n.style.fill = 'white';
+				updateSizeOnTabSwitch(n, diagramInstance);
 				let nodeSetState = setStateList.pop();
 				if (nodeSetState) {
 					nodeSetState(nextProps.tabFilter);
 				}
-				n.dataBind();
 			}
 			while (setStateList && setStateList.length > 0) {
 				let nodeSetState = setStateList.pop();
@@ -203,13 +200,21 @@ export default class RelaxedMap extends SampleBase {
 			}
 
 			DiagramHelperUtil.TimerEnd('new bind');
+
+			DiagramHelperUtil.TimerStart('new bind layout');
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false);
-			diagramEl.style.visibility = 'hidden';
-			diagramEl.style.display = 'inline';
-			setTimeout(() => {
-				diagramEl.style.visibility = 'visible';
-				document.getElementById('diagram').style.display = display;
-			}, 0);
+			DiagramHelperUtil.TimerEnd('new bind layout end');
+
+			DiagramHelperUtil.TimerStart('new bind dia ins start');
+			// diagramInstance.dataBind();
+			DiagramHelperUtil.TimerEnd('new bind dia ins  end');
+
+			// diagramEl.style.display = 'inline';
+			// diagramEl.style.visibility = 'hidden';
+			// setTimeout(() => {
+			// 	// diagramEl.style.visibility = 'visible';
+			// 	document.getElementById('diagram').style.display = display;
+			// }, 0);
 			return false;
 		}
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
@@ -441,46 +446,15 @@ export default class RelaxedMap extends SampleBase {
 			}
 			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				//return '';
-				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
-				setStateList.push(setTabFiter);
-				const [nodeObj, setKrData] = React.useState(node);
-				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
-				return (
-					<KrResultItemCard
-						{...this.props}
-						data={nodeObj}
-						tabFilter={tabFilter}
-						krItemId={node.data.krItemId}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						showAddGoalForm={this.props.showAddGoalForm}
-						showAddGoal={this.props.showAddGoal}
-						durationCycleDetail={this.props.durationCycleDetail}
-						currentCycleEndDate={this.props.currentCycleEndDate}
-						currentCycleId={this.props.currentCycleId}
-						year={this.props.year}
-						t={this.props.t}
-						fetchOkr={this.props.fetchOkr}
-						setGoalDetail={this.props.setGoalDetail}
-						setIsGoalCreated={this.props.setIsGoalCreated}
-						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
-						setFormSubmit={this.props.setFormSubmit}
-						formSubmit={this.props.formSubmit}
-						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
-						diagramInstance={diagramInstance}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
+				// const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
+				// setStateList.push(setTabFiter);
+				// const [nodeObj, setKrData] = React.useState(node);
+				// this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
+				// return (
+				// 	<div>old kr</div>
+				// );
 			}
-			if (node.id.indexOf('okrItem') >= 0) {
+			if (node.data.templateType == TemplateType.Okr) {
 				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
@@ -515,10 +489,6 @@ export default class RelaxedMap extends SampleBase {
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
-					// showApiMsgs={showApiMsgs}
-					// isTabChanged={isTabChanged}
-					// setIsTabChanged={setIsTabChanged}
-					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -542,19 +512,19 @@ export default class RelaxedMap extends SampleBase {
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
 			diagramOkrHelper.CreateOkrNodes(diagramInstance);
 			this.layoutDiagram();
-			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-			for (let i = 0; i < nodes.length; i++) {
-				let n = nodes[i];
-				n.style.strokeColor = '#9CD3FF';
-				n.style.fill = 'white';
-				n.dataBind();
-			}
-			diagramInstance.reset();
-			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-			//setScaleValuePopper(diagramInstance);
-			//diagramInstance.dataBind();
-			scaleValue = diagramInstance.scrollSettings.currentZoom;
-			//console.log('Dynamic creation done');
+			// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+			// for (let i = 0; i < nodes.length; i++) {
+			// 	let n = nodes[i];
+			// 	n.style.strokeColor = '#9CD3FF';
+			// 	n.style.fill = 'white';
+			// 	n.dataBind();
+			// }
+			// diagramInstance.reset();
+			// diagramLayoutHelper.FocusMyOkrs(diagramInstance);
+			// //setScaleValuePopper(diagramInstance);
+			// //diagramInstance.dataBind();
+			// scaleValue = diagramInstance.scrollSettings.currentZoom;
+			// //console.log('Dynamic creation done');
 		}
 	}
 	layoutDiagram() {
@@ -601,7 +571,7 @@ export default class RelaxedMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult; //!alignmentData.length ? alignResult : alignmentData;
+			alignmentData = alignResult;//okrJsonData; //!alignmentData.length ? alignResult : alignmentData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -686,13 +656,13 @@ export default class RelaxedMap extends SampleBase {
 									nodeDefaults(nodeModel, diagram);
 								},
 							}}
-							// layout={{
-							// 	connectionPointOrigin: ConnectionPointOrigin.SamePoint,
-							// 	type: 'ComplexHierarchicalTree',
-							// 	arrangement: ChildArrangement.Linear,
-							// 	horizontalSpacing: 200,
-							// 	verticalSpacing: 130,
-							// }}
+							layout={{
+								connectionPointOrigin: ConnectionPointOrigin.SamePoint,
+								type: 'ComplexHierarchicalTree',
+								arrangement: ChildArrangement.Linear,
+								horizontalSpacing: 200,
+								verticalSpacing: 130,
+							}}
 							//Disables all interactions except zoom/pan
 							tool={DiagramTools.ZoomPan}
 							//Defines the default node and connector properties
@@ -730,11 +700,21 @@ export default class RelaxedMap extends SampleBase {
 	}
 }
 
+function updateSizeOnTabSwitch(obj) {
+	obj.height = diagramOkrHelper.GetOkrHeight(obj);
+	obj.ports = [
+		diagramOkrHelper.getLeftPort(obj),
+		diagramOkrHelper.getRightPort(obj),
+		diagramOkrHelper.getVLeftPort(obj),
+		diagramOkrHelper.getVRightPort(obj),
+	];	
+	// obj.dataBind();
+}
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
-		//obj.visible = false;
+		obj.data.templateType = TemplateType.Okr;
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
@@ -742,9 +722,10 @@ function nodeDefaults(obj, diagram) {
 			color: 'white',
 		};
 		obj.shape = {
+			type: 'HTML',
 			cornerRadius: 6,
 		};
-		obj.width = 500;
+		obj.width = obj.data.width = 500;
 		if (obj.data.objectiveType === 2) {
 			if (obj.data.krUniqueId) {
 				obj.id = 'sta-' + obj.data.krUniqueId;
@@ -752,7 +733,7 @@ function nodeDefaults(obj, diagram) {
 				obj.id = 'sta-' + obj.data.objectiveUniqueId;
 			}
 		}
-		obj.height = diagramOkrHelper.GetOkrHeight(obj);
+		obj.height = obj.data.height = diagramOkrHelper.GetOkrHeight(obj);
 		obj.ports = [
 			diagramOkrHelper.getLeftPort(obj),
 			diagramOkrHelper.getRightPort(obj),

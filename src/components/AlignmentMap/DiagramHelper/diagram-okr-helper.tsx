@@ -199,7 +199,7 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||  DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
+			if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.CompactViewOkr || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 				this.CreateKrResultItems(node, diagramIns);
 			}
 		}
@@ -210,21 +210,21 @@ export class DiagramOkrHelper {
 		let margin = this.margin;
 		let data = nodeModel.data;
 		data.diagramParentNodeId = nodeModel.id;
-		let okrTopItem = {
-			id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
-			data: data,
-			height: this.firstRowHeight,
-			width: nodeModel.width - margin.right - margin.left,
-			shape: {
-				type: 'HTML',
-			},
-			style: {
-				fill: 'green',
-			},
-			excludeFromLayout: true,
-		};
+		// let okrTopItem = {
+		// 	id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
+		// 	data: data,
+		// 	height: this.firstRowHeight,
+		// 	width: nodeModel.width - margin.right - margin.left,
+		// 	shape: {
+		// 		type: 'HTML',
+		// 	},
+		// 	style: {
+		// 		fill: 'green',
+		// 	},
+		// 	excludeFromLayout: true,
+		// };
 
-		this.AddChildren(nodeModel, okrTopItem, diagramIns);
+		// this.AddChildren(nodeModel, okrTopItem, diagramIns);
 		if (DiagramHelperUtil.MapType === MapTypes.Relax) {
 			this.CreateVirtualContributorIcon(nodeModel, diagramIns);
 			this.CreateVirtuaSourceIcon(nodeModel, diagramIns);
@@ -360,10 +360,11 @@ export class DiagramOkrHelper {
 					height: this.krHeight,
 					width: krWidth,
 					shape: {
-						type: 'HTML',
+						// type: 'HTML',
 					},
 					style: {
-						fill: 'none',
+						strokeColor: 'none',
+						fill: 'none'
 					},
 					//margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
 					excludeFromLayout: true,
@@ -377,13 +378,13 @@ export class DiagramOkrHelper {
 	UpdateChildOffsets(node: any) {
 		if (this.diagramIns) {
 			let margin = this.margin;
-			let okrFirstRow = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_okrItem');
-			if (okrFirstRow) {
-				okrFirstRow.offsetX = node.offsetX;
-				okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
-				DiagramHelperUtil.dataBind(okrFirstRow);
-				this.UpdateKrResultNodeOffsets(node, this.diagramIns);
-			}
+			// let okrFirstRow = this.diagramIns.nodes.find((n: any) => n.id === node.id + DiagramJsonHelper.Ids.jsonNode);
+			// if (okrFirstRow) {
+			//okrFirstRow.offsetX = node.offsetX;
+			//okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
+			// DiagramHelperUtil.dataBind(node);
+			this.UpdateKrResultNodeOffsets(node, this.diagramIns);
+			// }
 			this.UpdateContributorIconOffsets(node, margin);
 			this.UpdateVirtualContributorIconOffsets(node, margin);
 			this.UpdateSourceIconOffsets(node, margin);
@@ -531,13 +532,13 @@ export class DiagramOkrHelper {
 		DiagramHelperUtil.TimerEnd('okr label top end');
 	}
 
-	CreateInfoLabels(diagramIns: any, myOkrDataList: any, startIndex:any) {
-		DiagramHelperUtil.TimerStart('info label distance node');		
-		this.CreateOkrDistanceNodes(diagramIns,myOkrDataList,startIndex);
+	CreateInfoLabels(diagramIns: any, myOkrDataList: any, startIndex: any) {
+		DiagramHelperUtil.TimerStart('info label distance node');
+		this.CreateOkrDistanceNodes(diagramIns, myOkrDataList, startIndex);
 		DiagramHelperUtil.TimerEnd('info label distance node done');
 	}
 
-	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[], startIndex:any) {
+	CreateOkrDistanceNodes(diagramIns: any, myOkrList: any[], startIndex: any) {
 		for (let i = startIndex; i < myOkrList.length - 1; i++) {
 			let nextOkrsCount = myOkrList.length - (i + 1);
 			let text: string = nextOkrsCount + ' MORE OKR';
@@ -586,27 +587,23 @@ export class DiagramOkrHelper {
 			let topdiaObj = this.GetInfoLabelsObj(diagramIns, topNodeId, 'nodes');
 			let bottomdiaObj = this.GetInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
 
-			if(topdiaObj)
-			{
+			if (topdiaObj) {
 				topdiaObj.offsetY = srcOkrNode.offsetY + srcOkrNode.height / 2 + 30;
 				topdiaObj.visible = true;
 				topdiaObj.dataBind();
 			}
-			else
-			{
+			else {
 				diagramIns.add(topInfoNode);
 			}
-			if(bottomdiaObj)
-			{
+			if (bottomdiaObj) {
 				bottomdiaObj.offsetY = targetOkrNode.offsetY - targetOkrNode.height / 2 - 30;
 				bottomdiaObj.visible = true;
 				bottomdiaObj.dataBind();
 			}
-			else
-			{
+			else {
 				diagramIns.add(btmInfoNode);
 			}
-			
+
 			let linkdiaObj = this.GetInfoLabelsObj(diagramIns, linkId, 'connectors');
 			let linkObj = {
 				id: linkId,
@@ -619,12 +616,11 @@ export class DiagramOkrHelper {
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
 				},
 			};
-			if(linkdiaObj)
-			{
+			if (linkdiaObj) {
 				linkdiaObj.visible = true;
-				linkdiaObj.dataBind();				
+				linkdiaObj.dataBind();
 			}
-			else{
+			else {
 				diagramIns.add(linkObj);
 			}
 			let bottomLine = this.GetInfoLabelsObj(diagramIns, bottomLineId, 'connectors');
@@ -645,19 +641,17 @@ export class DiagramOkrHelper {
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
 				},
 			};
-			if(bottomLine)
-			{
+			if (bottomLine) {
 				bottomLine.sourcePoint = bottomLineObj.sourcePoint;
 				bottomLine.targetPoint = bottomLineObj.targetPoint;
 				bottomLine.visible = true;
 				bottomLine.dataBind();
 			}
-			else
-			{
+			else {
 				diagramIns.add(bottomLineObj);
 			}
 		}
-		else{
+		else {
 			this.HideInfoLabelsObj(diagramIns, topNodeId, 'nodes');
 			this.HideInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
 			this.HideInfoLabelsObj(diagramIns, linkId, 'connectors');

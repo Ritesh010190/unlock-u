@@ -1,3 +1,6 @@
+export enum TemplateType {
+	Okr = 1
+}
 export class DiagramJsonHelper {
 	static bindProps = {
 		okrId: 'objectiveUniqueId',
@@ -10,7 +13,7 @@ export class DiagramJsonHelper {
 	static jsonData: any;
 	static allKrNodes = [];
 	static allKrLink = [];
-	constructor() {}
+	constructor() { }
 	static SetDiagramIns(diagramIns: any) {
 		this.diagramIns = diagramIns;
 	}

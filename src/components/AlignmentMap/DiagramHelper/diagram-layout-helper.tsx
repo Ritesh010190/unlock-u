@@ -47,6 +47,7 @@ export class DiagramLayoutHelper {
 			diagramInstance.nodes.forEach((n: any) => {
 				n.offsetX = 0;
 				n.offsetY = 0;
+				// n.dataBind();
 			});
 		}
 		
@@ -74,15 +75,15 @@ export class DiagramLayoutHelper {
 			DiagramHelperUtil.TimerStart('diagram top label end');
 		}
 
-		DiagramHelperUtil.TimerEnd('diagram layout end');
-		//DiagramHelperUtil.TimerStartt("okr");
-		//diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrNodes);
-		//DiagramHelperUtil.Timerend("okr");
-		DiagramHelperUtil.TimerStart('overview update start');
-		// if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
-		// 	diagramOkrHelper.ref_overview.current.updateOverview();
-		//diagramInstance.dataBind();
-		DiagramHelperUtil.TimerEnd('overview update start');
+		// DiagramHelperUtil.TimerEnd('diagram layout end');
+		// //DiagramHelperUtil.TimerStartt("okr");
+		// //diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrNodes);
+		// //DiagramHelperUtil.Timerend("okr");
+		// DiagramHelperUtil.TimerStart('overview update start');
+		// // if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
+		// // 	diagramOkrHelper.ref_overview.current.updateOverview();
+		// //diagramInstance.dataBind();
+		// DiagramHelperUtil.TimerEnd('overview update start');
 	}
 
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {
@@ -174,10 +175,10 @@ export class DiagramLayoutHelper {
 		if (!myOkrRendered) {
 			currentNode.offsetX = startX;
 			currentNode.offsetY = startY + currentNode.height / 2;
+			currentNode.dataBind();
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
-			setTimeout(() => {
-				currentNode.dataBind();
-			}, 0);
+			// setTimeout(() => {
+			// }, 0);
 		}
 
 		let parentnodes = [];
