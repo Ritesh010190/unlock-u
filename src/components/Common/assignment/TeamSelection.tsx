@@ -144,6 +144,8 @@ export const TeamSelection: React.FC<any> = (props) => {
 					teamDetails={teamDetails}
 					setCompleteOrgData={setCompleteOrgData}
 					completeOrgData={completeOrgData}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 				/>
 			</Box>
 		</Box>
