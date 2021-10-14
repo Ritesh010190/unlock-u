@@ -707,13 +707,14 @@ function updateSizeOnTabSwitch(obj) {
 		diagramOkrHelper.getRightPort(obj),
 		diagramOkrHelper.getVLeftPort(obj),
 		diagramOkrHelper.getVRightPort(obj),
-	];	
+	];
 	// obj.dataBind();
 }
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
+		obj.visible = false;
 		obj.data.templateType = TemplateType.Okr;
 		obj.style = {
 			fill: 'none',

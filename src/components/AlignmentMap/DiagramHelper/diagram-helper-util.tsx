@@ -7,6 +7,7 @@ export enum MapTypes {
 	UltraCompactViewTeam = 5,
 }
 export class DiagramHelperUtil {
+	
 	constructor() { }
 	static MapType: MapTypes;
 	static nodeSelectedStyle = {
@@ -85,7 +86,7 @@ export class DiagramHelperUtil {
 		var end: any;
 		end = Date.now();
 		var timeSpent = (end - this.datetime) / 1000 + 'secs';
-		console.log(message + "   "+ timeSpent);
+		console.log(message + "   " + timeSpent);
 	}
 
 	static dataBind(obj: any) {
@@ -93,6 +94,15 @@ export class DiagramHelperUtil {
 			//DiagramHelperUtil.TimerStart('databind start - :' + obj.id);
 			obj.dataBind();
 			//DiagramHelperUtil.TimerEnd('databind end - :' + obj.id);
+		}
+	}
+
+	static connectorCollections: any[] = [];
+	
+	static SetVisibility(n: any, visibility: boolean) {
+		if (n) {
+			n.visible = visibility;			
+			n.dataBind();
 		}
 	}
 }

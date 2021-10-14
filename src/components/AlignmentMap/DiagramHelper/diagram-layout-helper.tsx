@@ -40,17 +40,16 @@ export class DiagramLayoutHelper {
 			return n1.data.sIndex - n2.data.sIndex;
 		});
 		if (!isInitialLoad && myOkrNodes && myOkrNodes.length > 0) {
-			startX = myOkrNodes[0].offsetX; 
+			startX = myOkrNodes[0].offsetX;
 		}
-		if(isInitialLoad)
-		{
+		if (isInitialLoad) {
 			diagramInstance.nodes.forEach((n: any) => {
 				n.offsetX = 0;
 				n.offsetY = 0;
 				// n.dataBind();
 			});
 		}
-		
+
 		for (let i = 0; i < myOkrNodes.length; i++) {
 			startY = startY ? startY : 60;
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
@@ -66,8 +65,7 @@ export class DiagramLayoutHelper {
 			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrNodes[i], vSpace);
 			//myOkrNodes[i].dataBind();
 		}
-		if(isInitialLoad)
-		{
+		if (isInitialLoad) {
 			DiagramHelperUtil.TimerEnd('diagram top label start');
 			//DiagramHelperUtil.TimerStartt("okr");
 			diagramOkrHelper.CreateTopLabels(diagramInstance, myOkrNodes);
@@ -102,11 +100,11 @@ export class DiagramLayoutHelper {
 		let startX = selectedMyOKR.offsetX;
 		let startY = selectedMyOKR.offsetY - selectedMyOKR.height / 2;
 		var startIndex = selectedMyOKR.data.sIndex;
-		if(isContributor)
-		this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, false, true);
+		if (isContributor)
+			this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, false, true);
 		else
-		this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, true, true);
-		
+			this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, true, true);
+
 		let vSpace: number = 30;
 		if (
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
@@ -116,8 +114,7 @@ export class DiagramLayoutHelper {
 		}
 
 		var nextOkr = myOkrData.find((n: any) => n.data.sIndex === startIndex + 1);
-		if(nextOkr!=null && nextOkr!=undefined)
-		{
+		if (nextOkr != null && nextOkr != undefined) {
 			var nextokrY = nextOkr.offsetY - nextOkr.height / 2;
 			var nextStartY = this.GetMaxHeightOFOKR(diagramInstance, selectedMyOKR, vSpace);
 			var diffY = nextStartY - nextokrY;
@@ -131,12 +128,12 @@ export class DiagramLayoutHelper {
 				this.positionNodesForExp(diagramInstance, okrnode, diffY, true, true);
 				this.positionNodesForExp(diagramInstance, okrnode, diffY, false, true);
 			}
-			var remainLength  = myOkrData.length - startIndex - 1;
+			var remainLength = myOkrData.length - startIndex - 1;
 			DiagramHelperUtil.TimerEnd('diagram layout end');
 			//DiagramHelperUtil.TimerStartt("okr");
 			diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData, startIndex);
 		}
-		
+		DiagramHelperUtil.connectorCollections = [];
 		//DiagramHelperUtil.Timerend("okr");
 		DiagramHelperUtil.TimerStart('over');
 		// if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
@@ -175,10 +172,19 @@ export class DiagramLayoutHelper {
 		if (!myOkrRendered) {
 			currentNode.offsetX = startX;
 			currentNode.offsetY = startY + currentNode.height / 2;
-			currentNode.dataBind();
+			DiagramHelperUtil.SetVisibility(currentNode, true);
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
-			// setTimeout(() => {
-			// }, 0);
+
+			if (DiagramHelperUtil) {
+				var con = DiagramHelperUtil.connectorCollections[currentNode.id];
+				if (con) {
+					con.visible = true;
+					con.dataBind();
+					// DiagramHelperUtil.SetElementVisibility(currentNode, true);
+					//  DiagramHelperUtil.SetElementVisibility(con,true);
+				}
+			}
+
 		}
 
 		let parentnodes = [];

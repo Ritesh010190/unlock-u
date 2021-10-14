@@ -252,6 +252,7 @@ export class DiagramOkrHelper {
 				shape: {
 					type: 'HTML',
 				},
+				visible: false,
 				excludeFromLayout: true,
 			};
 			diagramIns.add(contributorIcon);
@@ -278,6 +279,7 @@ export class DiagramOkrHelper {
 				shape: {
 					type: 'HTML',
 				},
+				visible: false,
 				excludeFromLayout: true,
 			};
 			diagramIns.add(sourceIcon);
@@ -303,6 +305,7 @@ export class DiagramOkrHelper {
 				shape: {
 					type: 'HTML',
 				},
+				visible: false,
 				excludeFromLayout: true,
 			};
 			diagramIns.add(vContributorIcon);
@@ -329,6 +332,7 @@ export class DiagramOkrHelper {
 					strokeColor: 'none',
 					fill: 'none',
 				},
+				visible: false,
 				shape: {
 					type: 'HTML',
 				},
@@ -403,6 +407,7 @@ export class DiagramOkrHelper {
 			}
 			contributorIcon.offsetY =
 				node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			contributorIcon.visible = true;
 			contributorIcon.dataBind();
 		}
 	}
@@ -420,6 +425,7 @@ export class DiagramOkrHelper {
 				node.offsetY - node.height / 2 + vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 			if (vContributorIcon.data && vContributorIcon.data.isContributorExist)
 				vContributorIcon.offsetY += vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			vContributorIcon.visible = true;
 			DiagramHelperUtil.dataBind(vContributorIcon);
 		}
 	}
@@ -429,6 +435,7 @@ export class DiagramOkrHelper {
 			sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
 			sourceIcon.offsetY =
 				node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			sourceIcon.visible = true;
 			DiagramHelperUtil.dataBind(sourceIcon);
 		}
 	}
@@ -441,6 +448,7 @@ export class DiagramOkrHelper {
 
 			if (vSourceIcon.data && vSourceIcon.data.isSourceExist)
 				vSourceIcon.offsetY += vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			vSourceIcon.visible = true;
 			DiagramHelperUtil.dataBind(vSourceIcon);
 		}
 	}
