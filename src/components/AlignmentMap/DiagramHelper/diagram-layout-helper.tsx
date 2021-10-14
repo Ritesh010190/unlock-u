@@ -20,7 +20,7 @@ export class DiagramLayoutHelper {
 	GetLayoutNodes(diagramIns: any) {
 		let ins = this;
 		layoutNodes = diagramIns.nodes.filter((j: any) => {
-			if (!ins.IsHelperNode(j) && j.data && j.data.visible && j.data.jsonNode) return true;
+			if (!ins.IsHelperNode(j) && j.data && ins.IsVisible(j) && j.data.jsonNode) return true;
 		});
 		return layoutNodes;
 	}
@@ -33,8 +33,9 @@ export class DiagramLayoutHelper {
 		let startY = 0;
 		DiagramHelperUtil.TimerStart('diagram layout');
 		let nodeList = this.GetLayoutNodes(diagramInstance);
+		let ins = this;
 		let myOkrNodes = nodeList.filter((j: any) => {
-			if (j.data && j.data.visible && j.data.isMyOkr) return true;
+			if (j.data && ins.IsVisible(j) && j.data.isMyOkr) return true;
 		});
 		myOkrNodes = myOkrNodes.sort(function (n1: any, n2: any) {
 			return n1.data.sIndex - n2.data.sIndex;
@@ -90,8 +91,9 @@ export class DiagramLayoutHelper {
 
 		DiagramHelperUtil.TimerStart('diagram layout');
 		let nodeList = this.GetLayoutNodes(diagramInstance);
+		let ins = this;
 		let myOkrData = nodeList.filter((j: any) => {
-			if (j.data && j.data.visible && j.data.isMyOkr) return true;
+			if (j.data && ins.IsVisible(j) && j.data.isMyOkr) return true;
 		});
 		myOkrData = myOkrData.sort(function (n1: any, n2: any) {
 			return n1.data.sIndex - n2.data.sIndex;
@@ -236,9 +238,10 @@ export class DiagramLayoutHelper {
 	GetParentNodes(diagramInstance: any, currentnode: any) {
 		var ns = [];
 		var ps = currentnode.data.parent;
+		let ins = this;
 		for (let i = 0; i < ps.length; i++) {
 			var node = this.GetLayoutNodes(diagramInstance).find(
-				(n: any) => n.data && n.data.visible && !n.data.isMyOkr && n.data.objectiveUniqueId === ps[i].toString()
+				(n: any) => n.data && ins.IsVisible(n) && !n.data.isMyOkr && n.data.objectiveUniqueId === ps[i].toString()
 			);
 			if (node) {
 				ns.push(node);
@@ -246,14 +249,17 @@ export class DiagramLayoutHelper {
 		}
 		return ns;
 	}
-
+	IsVisible(obj: any) {
+		return (obj && (obj.visible || (obj.data && obj.data.visible)))
+	}
 	GetChildNodes(diagramInstance: any, currentnode: any) {
 		var ns = [];
 		var oEdges = currentnode.outEdges;
+		let ins = this;
 		for (let i = 0; i < oEdges.length; i++) {
 			var con = diagramInstance.connectors.find((n: any) => n.id === oEdges[i]);
 			var node = this.GetLayoutNodes(diagramInstance).find(
-				(n: any) => n.data && n.data.visible && !n.data.isMyOkr && n.id === con.targetID
+				(n: any) => n.data && ins.IsVisible(n) && !n.data.isMyOkr && n.id === con.targetID
 			);
 			if (node) {
 				ns.push(node);
@@ -263,18 +269,19 @@ export class DiagramLayoutHelper {
 	}
 
 	GetMyOkrNode(diagramInstance: any, selectednode: any, isContributor: any) {
+		let ins = this;
 		if (selectednode.data.isMyOkr) return selectednode;
 		else if (isContributor) {
 			var ps = selectednode.data.parent;
 			var Parentnode = this.GetLayoutNodes(diagramInstance).find(
-				(n: any) => n.data && n.data.visible && n.data.objectiveUniqueId === ps[0].toString()
+				(n: any) => n.data && ins.IsVisible(n) && n.data.objectiveUniqueId === ps[0].toString()
 			);
 			selectednode = this.GetMyOkrNode(diagramInstance, Parentnode, isContributor);
 		} else {
 			var oEdges = selectednode.outEdges;
 			var con = diagramInstance.connectors.find((n: any) => n.id === oEdges[0]);
 			var childnode = this.GetLayoutNodes(diagramInstance).find(
-				(n: any) => n.data && n.data.visible && n.id === con.targetID
+				(n: any) => n.data && ins.IsVisible(n) && n.id === con.targetID
 			);
 			selectednode = this.GetMyOkrNode(diagramInstance, childnode, isContributor);
 		}
@@ -295,8 +302,9 @@ export class DiagramLayoutHelper {
 	//#region -- Focus Okr Secion
 	FocusMyOkrs(diagramInstance: any) {
 		let nodeList = this.GetLayoutNodes(diagramInstance);
+		let ins = this;
 		let myOkrData = nodeList.filter((j: any) => {
-			return j.data && j.data.visible && j.data.isMyOkr;
+			return j.data && ins.IsVisible(j) && j.data.isMyOkr;
 		});
 		if (myOkrData && myOkrData.length > 0) {
 			let layoutHSpace = diagramInstance.layout.horizontalSpacing;
