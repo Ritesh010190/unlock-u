@@ -328,12 +328,12 @@ export default class RelaxedMap extends SampleBase {
 				f({ data: {} });
 				f(nodeToUpdate);
 			});
-			if (reactProps.setKrData) {
-				reactProps.setKrData.forEach((f) => {
-					f({ data: {} });
-					f(nodeToUpdate);
-				});
-			}
+			// if (reactProps.setKrData) {
+			// 	reactProps.setKrData.forEach((f) => {
+			// 		f({ data: {} });
+			// 		f(nodeToUpdate);
+			// 	});
+			// }
 			this.refreshKrHelpers(nodeToUpdate.data);
 		}
 	}
@@ -444,7 +444,7 @@ export default class RelaxedMap extends SampleBase {
 					);
 				}
 			}
-			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
+			// if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
 				//return '';
 				// const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				// setStateList.push(setTabFiter);
@@ -453,12 +453,12 @@ export default class RelaxedMap extends SampleBase {
 				// return (
 				// 	<div>old kr</div>
 				// );
-			}
+			// }
 			if (node.data.templateType == TemplateType.Okr) {
 				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
+				this.setReactProps(node.id, 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}

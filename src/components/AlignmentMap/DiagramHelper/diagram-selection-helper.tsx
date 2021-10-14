@@ -425,7 +425,7 @@ export class DiagramSelectionHelper {
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
-		let childs = ['', '_contributorIcon', '_sourceIcon', '_okrItem'];
+		let childs = ['', '_contributorIcon', '_sourceIcon'];
 		for (let i = 0; i < childs.length; i++) {
 			let n1 = this.diagramIns.nodes.find((n: any) => n.id === node.id + childs[i]);
 			if (n1) {
