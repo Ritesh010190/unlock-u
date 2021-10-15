@@ -123,9 +123,7 @@ export class DiagramLayoutHelper {
 			for (let i = startIndex + 1; i < myOkrData.length; i++) {
 				var okrnode = myOkrData[i];
 				okrnode.offsetY += diffY;
-				setTimeout(() => {
-					DiagramHelperUtil.dataBind(okrnode);
-				}, 0);
+				DiagramHelperUtil.SetVisibility(okrnode, true);
 				diagramOkrHelper.UpdateChildOffsets(okrnode);
 				this.positionNodesForExp(diagramInstance, okrnode, diffY, true, true);
 				this.positionNodesForExp(diagramInstance, okrnode, diffY, false, true);
@@ -182,8 +180,6 @@ export class DiagramLayoutHelper {
 				if (con) {
 					con.visible = true;
 					con.dataBind();
-					// DiagramHelperUtil.SetElementVisibility(currentNode, true);
-					//  DiagramHelperUtil.SetElementVisibility(con,true);
 				}
 			}
 
@@ -250,7 +246,13 @@ export class DiagramLayoutHelper {
 		return ns;
 	}
 	IsVisible(obj: any) {
-		return (obj && (obj.visible || (obj.data && obj.data.visible)))
+		if (obj) {
+			if (obj.visible)
+				return true;
+			if (obj.data && obj.data.visible)
+				return true
+		}
+		return false;
 	}
 	GetChildNodes(diagramInstance: any, currentnode: any) {
 		var ns = [];

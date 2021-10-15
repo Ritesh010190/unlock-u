@@ -312,19 +312,19 @@ export class DiagramSelectionHelper {
 	}
 	RefreshLayout(node: any, isContributor: any) {
 		let ins = this;
-		if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
-			setTimeout(() => {
-				while (ins.laterVisibleObj.length > 0) {
-					let con = ins.laterVisibleObj.pop()
-					ins.SetElementVisibility(con, true);
-					setTimeout(() => {
-						con.dataBind();
-					}, 0.01);
-				}
-			}, 0);
-		}
+		// if (this.laterVisibleObj && this.laterVisibleObj.length > 0) {
+		// 	setTimeout(() => {
+		// 		while (ins.laterVisibleObj.length > 0) {
+		// 			let con = ins.laterVisibleObj.pop()
+		// 			ins.SetElementVisibility(con, true);
+		// 			setTimeout(() => {
+		// 				con.dataBind();
+		// 			}, 0.01);
+		// 		}
+		// 	}, 0);
+		// }
 		this.diagramLayoutHelper.LayoutOnExpOrCOl(this.diagramIns, this.diagramOkrHelper, node, isContributor);
-
+		this.diagramIns.dataBind();
 		// 	setTimeout(() => {
 		// 		while (ins.laterVisibleObj.length > 0) {
 		// 			ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
@@ -341,9 +341,9 @@ export class DiagramSelectionHelper {
 			let line = diagramIns.connectors.find((n: any) => n.id === edges[i]);
 			let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
 			if (node.data[virtualPropName] === isVirtual) {
-				return node.data.visible;
+				return node.visible;
 			} else if (!node.data[virtualPropName] && !isVirtual) {
-				return node.data.visible;
+				return node.visible;
 			}
 		}
 		return false;
@@ -397,7 +397,7 @@ export class DiagramSelectionHelper {
 			this.ToggleVisibilityTrue(node, isParent, isVirtual);
 		}
 		else {
-			this.ToggleNodeVisibility(node, isStartNode, toggleVisibility, isParent, isVirtual);
+			this.ToggleNodeVisibilityFalse(node, isStartNode, isParent, isVirtual);
 		}
 	}
 
@@ -411,11 +411,14 @@ export class DiagramSelectionHelper {
 			let con = this.diagramIns.connectors.find((c: any) => c.id === cId);
 			let connectedNode = this.diagramIns.nodes.find((n: any) => n.id === con[edgeNodePropName]);
 			if (isVirtual && connectedNode.data[virtualPropName]) {
-				connectedNode.data.visible = true;
+				connectedNode.visible = true;
 				DiagramHelperUtil.connectorCollections[connectedNode.id] = con;
+				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
+				con.sourceDecorator.shape = 'None';
+				con.targetDecorator.shape = 'None';
 			}
 			else if (!isVirtual && !connectedNode.data[virtualPropName]) {
-				connectedNode.data.visible = true;
+				connectedNode.visible = true;
 				DiagramHelperUtil.connectorCollections[connectedNode.id] = con;
 			}
 		}
@@ -433,17 +436,6 @@ export class DiagramSelectionHelper {
 				n1.dataBind();
 			}
 		}
-		// let okrData = node.data;
-		// if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-		// 	for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
-		// 		let kr = okrData.okrViewKeyResults[i];
-		// 		let krId = this.GetKrId(kr);
-		// 		let krNode = this.diagramIns.nodes.find((n: any) => n.id === 'krResItem_' + krId);
-		// 		this.SetElementVisibility(krNode, visibility);
-		// 	}
-		// }
-		//}
-		//this.SetElementVisibility(node.id, visibility);
 	}
 	SetElementVisibility(n: any, visibility: boolean) {
 		if (n) {
@@ -463,63 +455,47 @@ export class DiagramSelectionHelper {
 		}
 		node.dataBind();
 	}
-	ToggleNodeVisibility(node: any, isStartNode: boolean, toggleVisibility: boolean,
+	ToggleNodeVisibilityFalse(node: any, isStartNode: boolean,
 		isParent: boolean, isVirtual: boolean) {
 		let skipEdges = false;
-		if (!isStartNode && toggleVisibility && !node.data.isExpanded) {
+		if (!isStartNode && !node.data.isExpanded) {
 			skipEdges = true;
 		}
 		if (!skipEdges) {
-			if (!toggleVisibility || isStartNode) {
+			if (isStartNode) {
 				let edgePropName = isParent ? 'inEdges' : 'outEdges';
 				let edges = node[edgePropName];
 				for (let i = 0; edges && i < edges.length; i++) {
-					this.ToggleEdges(edges[i], toggleVisibility, isParent, isVirtual);
+					this.ToggleEdges(edges[i], isParent, isVirtual);
 				}
 			}
 		}
 		if (!isStartNode) {
-			this.SetNodeVisibility(node, toggleVisibility);
+			this.SetNodeVisibility(node, false);
 		}
 	}
-	ToggleEdges(cId: string, toggleVisibility: boolean, isParent: boolean, isVirtual: boolean) {
+	ToggleEdges(cId: string, isParent: boolean, isVirtual: boolean) {
 		let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
 		let virtualPropName = isParent ? 'isParentVirtualLink' : 'isVirtualLink';
 		let con = this.diagramIns.connectors.find((c: any) => c.id === cId);
 		let connectedNode = this.diagramIns.nodes.find((n: any) => n.id === con[edgeNodePropName]);
 
 		if (!isVirtual && !connectedNode.data[virtualPropName]) {
-			this.ToggleNodeVisibility(connectedNode, false, toggleVisibility, isParent, isVirtual);
-			if (!toggleVisibility) {
-				this.SetConVisibility(con, toggleVisibility);
-			} else {
-				//this.laterVisibleObj.push(con);
-				this.SetConVisibility(con, toggleVisibility);
-			}
+			this.ToggleNodeVisibilityFalse(connectedNode, false, isParent, isVirtual);			
+			this.SetConVisibility(con, false);
 		} else if (
 			(isVirtual && !connectedNode.data[virtualPropName]) ||
 			(!isVirtual && connectedNode.data[virtualPropName])
 		) {
-			this.ToggleNodeVisibility(connectedNode, false, false, isParent, isVirtual);
+			this.ToggleNodeVisibilityFalse(connectedNode, false, isParent, isVirtual);
 			//this.laterVisibleObj.push(con);
 			this.SetConVisibility(con, false);
 		} else if (isVirtual && connectedNode.data[virtualPropName]) {
-			if (!toggleVisibility) {
-				this.SetNodeVisibility(connectedNode, toggleVisibility);
+			
+				this.SetNodeVisibility(connectedNode, false);
 				//this.laterVisibleObj.push(con);
 
-			} else {
-				this.SetNodeVisibility(connectedNode, toggleVisibility);
-				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
-				con.sourceDecorator.shape = 'None';
-				con.targetDecorator.shape = 'None';
-
-				this.SetConVisibility(con, toggleVisibility);
-				//this.laterVisibleObj.push(con);
-			}
-		}
-
-		//con.visible = toggleVisibility;
+			} 
 	}
 	SetConVisibility(con: any, visibility: boolean) {
 		this.SetElementVisibility(con, visibility);
