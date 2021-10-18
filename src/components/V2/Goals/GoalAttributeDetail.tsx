@@ -1313,7 +1313,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																>
 																	<Box className='owner-info'>
 																		<ListItemAvatar>
-																			{loggedInUserDetail.ownerImagePath ? (
+																			{loggedInUserDetail.imagePath ? (
 																				<Avatar
 																					className='avatar-default'
 																					alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
