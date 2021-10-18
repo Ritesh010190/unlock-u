@@ -237,11 +237,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expendKeyResult = (goal: any) => {
+		let hightLghtKr: any = getLocalStorageItem('highlightGoalKey') || 0;
+
 		if (
 			getLocalStorageItem('goalType') &&
-			getLocalStorageItem('goalType') === '2' &&
+			getLocalStorageItem('goalType') === '1' &&
 			goal.myGoalsDetails.length > 0 &&
-			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
 		) {
 			return true;
 		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
