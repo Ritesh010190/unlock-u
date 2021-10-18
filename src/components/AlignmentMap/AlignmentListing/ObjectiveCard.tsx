@@ -25,6 +25,7 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 import DatePicker from '../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
 import KrResultItemCard from './KrResultItemCard';
+import UltraCompactObjectiveCard from './UltraCompactObjectiveCard';
 
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
@@ -358,7 +359,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Box className={'bg'}>
-				<Box
+				{(tabFilter === 'compact' || tabFilter === 'relaxed') && <Box
 					className={`alignment-card ${tabFilter === 'compact' && okr?.activeNode !== true
 						? 'compact-view no-active'
 						: tabFilter === 'compact' && okr?.activeNode === true
@@ -591,6 +592,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
+				}
+				{tabFilter === 'ultracompact' &&
+					<UltraCompactObjectiveCard
+						{...props}
+					/>
+				}
 			</Box>
 
 			{modalDate.open && (

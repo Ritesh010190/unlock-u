@@ -444,16 +444,6 @@ export default class RelaxedMap extends SampleBase {
 					);
 				}
 			}
-			// if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
-				//return '';
-				// const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
-				// setStateList.push(setTabFiter);
-				// const [nodeObj, setKrData] = React.useState(node);
-				// this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
-				// return (
-				// 	<div>old kr</div>
-				// );
-			// }
 			if (node.data.templateType == TemplateType.Okr) {
 				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				setStateList.push(setTabFiter);
@@ -553,6 +543,9 @@ export default class RelaxedMap extends SampleBase {
 				break;
 			case 'compact':
 				DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
+				break;
+			case 'ultracompact':
+				DiagramHelperUtil.MapType = MapTypes.UltraCompactViewOkr;
 				break;
 		}
 		diagramOkrHelper.Reset();
@@ -726,7 +719,11 @@ function nodeDefaults(obj, diagram) {
 			type: 'HTML',
 			cornerRadius: 6,
 		};
-		obj.width = obj.data.width = 500;
+		obj.width = 500;
+		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+			obj.width = 300;
+		}
+		obj.data.width = obj.width;
 		if (obj.data.objectiveType === 2) {
 			if (obj.data.krUniqueId) {
 				obj.id = 'sta-' + obj.data.krUniqueId;
