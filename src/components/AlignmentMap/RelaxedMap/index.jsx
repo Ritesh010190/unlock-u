@@ -701,6 +701,10 @@ function updateSizeOnTabSwitch(obj) {
 		diagramOkrHelper.getVLeftPort(obj),
 		diagramOkrHelper.getVRightPort(obj),
 	];
+	obj.width = 500;
+	if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+		obj.width = 300;
+	}
 	// obj.dataBind();
 }
 //sets default value for Node.
