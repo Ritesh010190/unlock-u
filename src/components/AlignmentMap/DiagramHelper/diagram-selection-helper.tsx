@@ -324,7 +324,9 @@ export class DiagramSelectionHelper {
 		// 	}, 0);
 		// }
 		this.diagramLayoutHelper.LayoutOnExpOrCOl(this.diagramIns, this.diagramOkrHelper, node, isContributor);
+		DiagramHelperUtil.TimerStart('diagram Databind');
 		this.diagramIns.dataBind();
+		DiagramHelperUtil.TimerEnd('diagram Databind over');
 		// 	setTimeout(() => {
 		// 		while (ins.laterVisibleObj.length > 0) {
 		// 			ins.SetObjVisibility(ins.laterVisibleObj.pop(), true);
@@ -572,7 +574,16 @@ export class DiagramSelectionHelper {
 		if (krNode && krNode.data && krNode.data.diagramParentNodeId) {
 			let parentNodeId = krNode.data.diagramParentNodeId;
 			let parentNode = this.GetNode(parentNodeId);
-			return parentNode.data.visible;
+			return this.IsVisible(parentNode);
+		}
+		return false;
+	}
+	IsVisible(obj: any) {
+		if (obj) {
+			if (obj.visible)
+				return true;
+			if (obj.data && obj.data.visible)
+				return true
 		}
 		return false;
 	}
@@ -772,7 +783,7 @@ export class DiagramSelectionHelper {
 					+ '<div class="text-div">'
 					+ krOutText
 					+ '</div>'
-					+ '<svg width="60" height="20" fill="white" xmlns="http://www.w3.org/2000/svg">'
+					+ '<svg width="60" height="22" fill="white" xmlns="http://www.w3.org/2000/svg">'
 					+ '<path d="M0,10 L15,0 L60,0 L60,20 L15,20 Z " visibility="visible" opacity="1" aria-label="0" stroke="rgba(57,158,247,255)" stroke-width="1" stroke-dasharray="none" fill="white"></path>'
 					+ '</svg> '
 					+ '</div> '
