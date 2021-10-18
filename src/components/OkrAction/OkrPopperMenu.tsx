@@ -726,7 +726,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											goalType === 'kr' &&
 												!kr.isVirtualLink &&
 												!kr.isParentVirtualLink &&
-												(kr.teamName === '' || kr.isCollaborator) &&
+												// (kr.teamName === '' || kr.isCollaborator) &&  // discussed with Pragya
 												!kr.isContributor && (
 													<MenuItem
 														key={'become-a-contributor'}
