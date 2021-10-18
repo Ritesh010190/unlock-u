@@ -482,8 +482,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				id={`myGoal${okr.goalObjectiveId}`}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 			>
-				<Box className='my-obj-listing-inner'>
-					{/* onClick={(e) => expandKeyResult(e, okr, 'expand')} */}
+				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
