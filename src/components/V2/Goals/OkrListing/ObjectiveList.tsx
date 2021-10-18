@@ -446,13 +446,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const updateDashboardDueDate = async (dueDate: any, okr: any) => {
 		const data = {
 			goalType: 1,
-			goalId: okr.objectiveId,
+			goalId: okr.goalObjectiveId,
 			endDate: formatDate(dueDate),
 			startDate: formatDate(okr.startDate),
 		};
 		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
 			//fetch OKR
+			props.fetchOkr();
 		} else if (response && response.data && response.data.status === 400) {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
