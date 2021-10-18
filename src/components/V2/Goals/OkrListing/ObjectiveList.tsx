@@ -230,7 +230,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expendKeyResult = (goal: any) => {
-		let hightLghtKr:any = getLocalStorageItem('highlightGoalKey') || 0;
+		let hightLghtKr: any = getLocalStorageItem('highlightGoalKey') || 0;
 
 		if (
 			getLocalStorageItem('goalType') &&
