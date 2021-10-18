@@ -624,7 +624,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
 									<Box className='calender-date'>
-										{
+										{!showArchiveList &&
+										!isLocked &&
+										!currentUser &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+												okr.teamId !== Enums.ZERO &&
+												okr?.createdBy === userDetail?.employeeId)) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={null}
@@ -649,8 +660,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												disableToolbar={false}
 												handleEndOfMonthDateSelection={null}
 											/>
-											//getMonthDate(okr.dueDate)
-										}
+										) : (
+											getMonthDate(okr.dueDate)
+										)}
 									</Box>
 									<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 								</Box>

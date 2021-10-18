@@ -9,7 +9,13 @@ import {
 } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { formatDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
+import {
+	formatDate,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -293,7 +299,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{
+									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									!isLocked &&
+									!currentUser &&
+									okr?.goalStatusId !== Enums.THREE &&
+									okr.teamId === Enums.ZERO &&
+									okr?.employeeId === userDetail?.employeeId ? (
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
 											durationCycleDetail={null}
@@ -318,8 +329,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											disableToolbar={false}
 											handleEndOfMonthDateSelection={null}
 										/>
-										//getMonthDate(okr.dueDate)
-									}
+									) : (
+										getMonthDate(okr.dueDate)
+									)}
 								</Box>
 								<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
