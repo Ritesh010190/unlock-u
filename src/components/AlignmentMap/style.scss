@@ -738,7 +738,7 @@
 			.kr-item-col1 {
 				@include flex;
 				align-items: flex-start;
-				padding-right: 1.25em;
+				padding-right: 15px; //1.25em;
 				.kr-details {
 					overflow: hidden;
 					padding-left: 0.4375em;
@@ -766,6 +766,21 @@
 					width: 20px;
 					height: 20px;
 					margin: 0px;
+				}
+
+				.contributors {
+					.MuiAvatar-root {
+						width: 26px;
+						height: 26px;
+						font-size: 12px;
+					}
+					.contributor-list {
+						.MuiAvatarGroup-avatar {
+							width: 22px;
+							height: 22px;
+							font-size: 12px;
+						}
+					}
 				}
 			}
 		}
@@ -1798,6 +1813,12 @@
 			.contributor-details-inner {
 				transform-origin: bottom left;
 			}
+		}
+	}
+	&.contributorPopup-krLevel {
+		.contributor-details-inner {
+			min-width: 440px !important;
+			max-width: 627px !important;
 		}
 	}
 	&.alignment-direct-contributor {
