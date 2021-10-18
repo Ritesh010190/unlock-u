@@ -19,6 +19,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserName,
+	formatDate,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -35,6 +36,7 @@ import { VirtualAlignment } from '../../../Common/VirtualAlignment';
 import _ from 'lodash';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import DatePicker from '../../../Common/DatePicker';
+import { useSnackbar } from 'notistack';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -84,6 +86,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => setKrFocus(true);
 	const handleKRBlur = () => setKrFocus(false);
+
+	const { enqueueSnackbar } = useSnackbar();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -428,6 +433,34 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isColaborator;
 	};
 
+	const handleCloseModal = async (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForOKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr);
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
+	};
+
+	const updateDashboardDueDate = async (dueDate: any, okr: any) => {
+		const data = {
+			goalType: 1,
+			goalId: okr.objectiveId,
+			endDate: formatDate(dueDate),
+			startDate: formatDate(okr.startDate),
+		};
+		const response = await props.updateObjetciveDueDate(data);
+		if (response && response.data && response.data.status === 200) {
+			//fetch OKR
+		} else if (response && response.data && response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -446,7 +479,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				id={`myGoal${okr.goalObjectiveId}`}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 			>
-				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
+				<Box className='my-obj-listing-inner'>
+					{/* onClick={(e) => expandKeyResult(e, okr, 'expand')} */}
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
@@ -593,7 +627,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={null}
 												value={okr.dueDate}
-												handleDateChange={(date: any) => {}}
+												handleDateChange={(date: any) => {
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: t('updateObjectiveAttribute'),
+														module: 'user',
+														data: { date: date, okr: okr },
+													});
+												}}
 												name={''}
 												showLabel={false}
 												minDate={okr?.startDate}
@@ -1187,6 +1229,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				hideDefaultButton={true}
 				// isSaveButtonDisabled={isGoalAttributeUpdated()}
 			/>
+			{modalPropsOKR.open && (
+				<AlertDialog
+					module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+					message={modalPropsOKR.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalPropsOKR.open}
+				/>
+			)}
 		</Fragment>
 	);
 };
