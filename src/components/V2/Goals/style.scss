@@ -106,7 +106,7 @@
 			}
 		}
 		.drawer-content {
-			max-height: calc(100vh - 4em);
+			max-height: calc(100vh - 9.5em);
 			overflow-y: scroll;
 			@include custom-scrollbar;
 			.okr-drawer-content {
