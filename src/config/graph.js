@@ -21,26 +21,24 @@ export async function callMsGraph(accessToken) {
 }
 
 export async function callMsGraphPostAPI(accessToken) {
-    debugger
-    const headers = new Headers();
-    const bearer = `Bearer ${accessToken}`;
+	debugger;
+	const headers = new Headers();
+	const bearer = `Bearer ${accessToken}`;
 
-    headers.append("Authorization", bearer);
-    headers.append("Content-Type", 'application/json');
+	headers.append('Authorization', bearer);
+	headers.append('Content-Type', 'application/json');
 
-    var body = {
-        currentPassword:'Happy@100',
-        newPassword: 'Puja@123'       
-    };
-    const options = {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify(body)
-    };
+	var body = {
+		currentPassword: 'Happy@100',
+		newPassword: 'Puja@123',
+	};
+	const options = {
+		method: 'POST',
+		headers: headers,
+		body: JSON.stringify(body),
+	};
 
-    return fetch("https://graph.microsoft.com/beta/me/changePassword", options)
-        .then(response =>           
-            response.json())
-        .catch(error => 
-            console.log(error));
+	return fetch('https://graph.microsoft.com/beta/me/changePassword', options)
+		.then((response) => response.json())
+		.catch((error) => console.log(error));
 }
