@@ -690,26 +690,35 @@ export class DiagramOkrHelper {
 
 	CreateOkrLabel(diagramIns: any, okrNode: any, id: string, x: number, y: number, w: number, label: string) {
 		let node = diagramIns.nodes.find((n: any) => n.id === id);
+		let isUpdate = false;
 		if (node) {
-			diagramIns.remove(node);
+			node.height = 20;
+			node.offsetX = x;
+			node.offsetY = y;
+			node.width = w;
+			isUpdate = true;
+			node.dataBind();
 		}
-		node = {
-			id: id,
-			height: 20,
-			offsetX: x,
-			offsetY: y,
-			width: w,
-			style: {
-				strokeColor: 'none',
-				fill: 'none',
-			},
-			annotations: [
-				{
-					content: label,
+		else {
+			node = {
+				id: id,
+				height: 20,
+				offsetX: x,
+				offsetY: y,
+				width: w,
+				style: {
+					strokeColor: 'none',
+					fill: 'none',
 				},
-			],
-			excludeFromLayout: true,
-		};
+				annotations: [
+					{
+						content: label,
+					},
+				],
+				excludeFromLayout: true,
+			};
+			diagramIns.add(node);
+		}
 		if (
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
@@ -719,42 +728,57 @@ export class DiagramOkrHelper {
 			};
 		}
 		let leftLineId = node.id + '_link_helper' + '_left _line';
-		this.ClearIfExist(diagramIns, leftLineId, 'connectors');
-		let leftLine = {
-			id: leftLineId,
-			sourcePoint: {
+		let rightLineId = node.id + '_link_helper' + '_right _line';
+		let leftLine, rightLine;
+		if (isUpdate) {
+			leftLine = diagramIns.connectors.find((c: any) => c.id === leftLineId);
+			leftLine.sourcePoint = {
 				x: node.offsetX - okrNode.width / 2 - 30,
 				y: node.offsetY,
-			},
-			targetID: node.id,
-			sourceDecorator: { shape: 'None' },
-			targetDecorator: { shape: 'None' },
-			style: {
-				strokeColor: this.distInfoLineDefaultStyle.strokeColor,
-				strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-			},
-		};
+			}
+			leftLine.dataBind();
 
-		let rightLineId = node.id + '_link_helper' + '_right _line';
-		this.ClearIfExist(diagramIns, rightLineId, 'connectors');
-		let rightLine = {
-			id: rightLineId,
-			sourceID: node.id,
-			targetPoint: {
+			rightLine = diagramIns.connectors.find((c: any) => c.id === rightLineId);
+			rightLine.targetPoint = {
 				x: node.offsetX + okrNode.width / 2 + 30,
 				y: node.offsetY,
-			},
-			sourceDecorator: { shape: 'None' },
-			targetDecorator: { shape: 'None' },
-			style: {
-				strokeColor: this.distInfoLineDefaultStyle.strokeColor,
-				strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-			},
-		};
+			}
+			rightLine.dataBind();
+		} else {
 
-		diagramIns.add(node);
-		diagramIns.add(leftLine);
-		diagramIns.add(rightLine);
+			leftLine = {
+				id: leftLineId,
+				sourcePoint: {
+					x: node.offsetX - okrNode.width / 2 - 30,
+					y: node.offsetY,
+				},
+				targetID: node.id,
+				sourceDecorator: { shape: 'None' },
+				targetDecorator: { shape: 'None' },
+				style: {
+					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+				},
+			};
+
+
+			rightLine = {
+				id: rightLineId,
+				sourceID: node.id,
+				targetPoint: {
+					x: node.offsetX + okrNode.width / 2 + 30,
+					y: node.offsetY,
+				},
+				sourceDecorator: { shape: 'None' },
+				targetDecorator: { shape: 'None' },
+				style: {
+					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+				},
+			};
+			diagramIns.add(leftLine);
+			diagramIns.add(rightLine);
+		}
 	}
 	//#endregion
 }

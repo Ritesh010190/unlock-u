@@ -694,17 +694,17 @@ export default class RelaxedMap extends SampleBase {
 }
 
 function updateSizeOnTabSwitch(obj) {
-	obj.height = diagramOkrHelper.GetOkrHeight(obj);
+	obj.height = diagramOkrHelper.GetOkrHeight(obj);	
+	obj.width = 500;
+	if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+		obj.width = 300;
+	}
 	obj.ports = [
 		diagramOkrHelper.getLeftPort(obj),
 		diagramOkrHelper.getRightPort(obj),
 		diagramOkrHelper.getVLeftPort(obj),
 		diagramOkrHelper.getVRightPort(obj),
 	];
-	obj.width = 500;
-	if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
-		obj.width = 300;
-	}
 	// obj.dataBind();
 }
 //sets default value for Node.
