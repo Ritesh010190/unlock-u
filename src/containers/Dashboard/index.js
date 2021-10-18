@@ -50,7 +50,7 @@ import {
 	virtualAlignment,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-import { addAlignmentFilter } from '../../action/alignment';
+import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
 import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
@@ -230,6 +230,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateObjetciveDueDate,
 		},
 		dispatch
 	);

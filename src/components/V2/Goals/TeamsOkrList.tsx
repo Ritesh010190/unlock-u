@@ -2,7 +2,6 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
-import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { DurationCycleDetailProps } from './dataTypes';
 import { ObjectiveList } from './OkrListing/ObjectiveList';
@@ -13,9 +12,7 @@ import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
 import { SearchUserPopover } from './SearchUserPopover';
-import { AddContributorDetail } from './KeyResult/AddContributorDetail';
 import { OKRDrawer } from '../../Common/OKRDrawer';
-import { OKRButton } from '../../Common/OKRButton';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 
@@ -30,7 +27,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		currentCycleId,
 		saveAndEditObjectiveAndKr,
 		showArchiveList,
-		showAddGoal,
 		getMyTeamOKR,
 		teamsOKR,
 		deleteContributor,
@@ -59,6 +55,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		objectiveName: '',
 	};
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const [myArchiveGoalList, setArchiveMyGoalList] = useState<any>([]);
@@ -1062,6 +1059,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																currentUser={currentUser}
 																teamsOkr={true}
+																currentCycleEndDate={currentCycleEndDate}
 															/>
 														) : (
 															<ObjectiveList
@@ -1096,6 +1094,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																showArchiveList={showArchiveList}
 																ObjectiveList={ObjectiveList}
 																teamsOkr={true}
+																currentCycleEndDate={currentCycleEndDate}
 																{...props}
 															/>
 														)}
