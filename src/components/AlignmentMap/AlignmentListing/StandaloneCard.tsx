@@ -464,7 +464,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												objName={okr?.name || ''}
 												description={okr?.keyNotes || ''}
 												alignmentMapDescription={true}
-												characterCount={92}
+												characterCount={tabFilter === 'compact' ? 78 : 92}
 												titleClassName={'cardTitle'}
 												diagramInstance={props.diagramInstance}
 											/>
