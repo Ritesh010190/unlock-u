@@ -626,6 +626,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
 														{!isLocked &&
+														tabFilter === 'relaxed' &&
 														!currentUser &&
 														((okr.teamId &&
 															props.tabValue === 1 &&
@@ -633,11 +634,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 															okr.owner === okr.employeeId) ||
 															(okr.teamId && props.tabValue !== 1) ||
 															(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-														okr.okrViewKeyResults &&
 														okr.isMyOkr &&
-														okr.okrViewKeyResults.find(
-															(item: any) => item.krStatusId === 0 || item.krStatusId === 2
-														) ? (
+														okr.krStatusId !== 1 ? (
 															<DatePicker
 																currentCycleEndDate={currentCycleEndDate}
 																durationCycleDetail={null}
