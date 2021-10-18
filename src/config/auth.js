@@ -16,6 +16,9 @@ axios.interceptors.request.use((req) => {
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	req.headers['Authorization'] = 'Bearer ' + tokenId;
 
+	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
+	req.headers['AccessTokenId'] = accessTokenId;
+
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -101,6 +104,7 @@ axios.interceptors.response.use(
 					})
 					.then((response) => {
 						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+						setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
 						originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
 						processQueue(null, response.idToken);
@@ -130,6 +134,7 @@ const refreshToken = () => {
 		})
 		.then((response) => {
 			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+			setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 		})
 		.catch((error) => {
 			console.log(error);
