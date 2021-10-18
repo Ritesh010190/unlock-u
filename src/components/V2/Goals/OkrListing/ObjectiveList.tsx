@@ -34,6 +34,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { VirtualAlignment } from '../../../Common/VirtualAlignment';
 import _ from 'lodash';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
+import DatePicker from '../../../Common/DatePicker';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -67,6 +68,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		highlightGoalId,
 		listOkrResult,
 		virtualAlignment,
+		currentCycleEndDate,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -585,7 +587,27 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
-									<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+									<Box className='calender-date'>
+										{
+											<DatePicker
+												currentCycleEndDate={currentCycleEndDate}
+												durationCycleDetail={null}
+												value={okr.dueDate}
+												handleDateChange={(date: any) => {}}
+												name={''}
+												showLabel={false}
+												minDate={okr?.startDate}
+												maxDate={new Date(currentCycleEndDate)}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												handleKeyboardButtonClick={() => {}}
+												disableToolbar={false}
+												handleEndOfMonthDateSelection={null}
+											/>
+											//getMonthDate(okr.dueDate)
+										}
+									</Box>
 									<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 								</Box>
 							</ListItem>
