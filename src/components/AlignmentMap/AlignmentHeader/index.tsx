@@ -36,7 +36,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<string>('compact');
+	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const defaultModalProps = {
 		open: false,
@@ -717,7 +717,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			setTabFilter(activeTabName[1] || 'compact');
 			if (tabValueIndex === 0 && activeTabName[0] === 'people') {
 				setTabButtonFilter('peopleView');
-				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplerelaxed');
 			}
 		} else if (currentUser && activeTabName.length === 2) {
 			addAlignmentFilter([]);
