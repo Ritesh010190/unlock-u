@@ -43,6 +43,7 @@ interface ContributorDetailsProps {
 	teamName?: string;
 	backGroundColorCode?: string;
 	colorCode?: string;
+	targetValue?: string;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -222,165 +223,74 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					)}
-					{props.showTarget ? (
-						<MenuList className={`contributor-details-list contributorsList contributor-details-targetlist`}>
+
+					{popupView === 0 && (
+						<MenuList
+							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
+								props.showTarget ? 'showTarget' : ''
+							}`}
+						>
 							{loginUserAvatar && (
 								<MenuItem>
-									<Box className='contributor-details-col-1'>
-										<Box className='contributordetails-left ' onClick={() => onSelectedUser(loginUserAvatar)}>
-											<ListItemAvatar
-												className={
-													loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
-												}
-											>
-												{loginUserAvatar.imagePath || loginUserAvatar.image ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-														src={loginUserAvatar.imagePath || loginUserAvatar.image}
-													/>
-												) : (
-													<Avatar
-														className='avatar-default'
-														style={{
-															backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
-															color: getRandomColor(loginUserAvatar.colorCode),
-														}}
-													>
-														{getUserName({
-															firstName: loginUserAvatar.firstName || '',
-															lastName: loginUserAvatar.lastName || '',
-															fullName: loginUserAvatar.fullName || '',
-														})}
-													</Avatar>
-												)}
-											</ListItemAvatar>
-											<Box className='contributor-info'>
-												<ListItemText
-													className='contributor-name'
-													primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-													secondary={
-														Boolean(loginUserAvatar.userType) ||
-														loginUserAvatar?.userType === '' ||
-														loginUserAvatar?.userType === null ? (
-															loginUserAvatar.userType === null ? (
-																''
-															) : (
-																loginUserAvatar.userType
-															)
-														) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
-															'Owner'
-														) : (
-															<Fragment>
-																<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
-															</Fragment>
-														)
-													}
+									<Box className='contributordetails-left ' onClick={() => onSelectedUser(loginUserAvatar)}>
+										<ListItemAvatar
+											className={
+												loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
+											}
+										>
+											{loginUserAvatar.imagePath || loginUserAvatar.image ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+													src={loginUserAvatar.imagePath || loginUserAvatar.image}
 												/>
-												{props.viewType === 'okrList' ? (
-													okrOwnerInfo && okrOwnerInfo.length > 25 ? (
-														<Tooltip title={okrOwnerInfo} arrow>
-															<Typography variant='body2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
-														</Tooltip>
+											) : (
+												<Avatar
+													className='avatar-default'
+													style={{
+														backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
+														color: getRandomColor(loginUserAvatar.colorCode),
+													}}
+												>
+													{getUserName({
+														firstName: loginUserAvatar.firstName || '',
+														lastName: loginUserAvatar.lastName || '',
+														fullName: loginUserAvatar.fullName || '',
+													})}
+												</Avatar>
+											)}
+										</ListItemAvatar>
+										<Box className='contributor-info'>
+											<ListItemText
+												className='contributor-name'
+												primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+												secondary={
+													Boolean(loginUserAvatar.userType) ||
+													loginUserAvatar?.userType === '' ||
+													loginUserAvatar?.userType === null ? (
+														loginUserAvatar.userType === null ? (
+															''
+														) : (
+															loginUserAvatar.userType
+														)
+													) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
+														'Owner'
 													) : (
-														<Typography variant='body2'>{okrOwnerInfo}</Typography>
+														<Fragment>
+															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+														</Fragment>
 													)
-												) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
-													<Tooltip title={loginUserAvatar.designation} arrow>
-														<Typography variant='body2'>
-															{loginUserAvatar.designation.substring(0, 25) + '...'}
-														</Typography>
+												}
+											/>
+											{props.viewType === 'okrList' ? (
+												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
+													<Tooltip title={okrOwnerInfo} arrow>
+														<Typography variant='body2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
 													</Tooltip>
 												) : (
-													<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
-												)}
-											</Box>
-										</Box>
-									</Box>
-									<Box className='contributor-details-col-2'>
-										<Typography variant='body2'>$0.47m</Typography>
-									</Box>
-									<Box className='contributor-details-col-3'>{getScoreDetails(loginUserAvatar)}</Box>
-								</MenuItem>
-							)}
-						</MenuList>
-					) : (
-						<>
-							{popupView === 0 && (
-								<MenuList
-									className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''}`}
-								>
-									{loginUserAvatar && (
-										<MenuItem>
-											<Box className='contributordetails-left ' onClick={() => onSelectedUser(loginUserAvatar)}>
-												<ListItemAvatar
-													className={
-														loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
-													}
-												>
-													{loginUserAvatar.imagePath || loginUserAvatar.image ? (
-														<Avatar
-															className='avatar-default'
-															alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-															src={loginUserAvatar.imagePath || loginUserAvatar.image}
-														/>
-													) : (
-														<Avatar
-															className='avatar-default'
-															style={{
-																backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
-																color: getRandomColor(loginUserAvatar.colorCode),
-															}}
-														>
-															{getUserName({
-																firstName: loginUserAvatar.firstName || '',
-																lastName: loginUserAvatar.lastName || '',
-																fullName: loginUserAvatar.fullName || '',
-															})}
-														</Avatar>
-													)}
-												</ListItemAvatar>
-												<Box className='contributor-info'>
-													<ListItemText
-														className='contributor-name'
-														primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-														secondary={
-															Boolean(loginUserAvatar.userType) ||
-															loginUserAvatar?.userType === '' ||
-															loginUserAvatar?.userType === null ? (
-																loginUserAvatar.userType === null ? (
-																	''
-																) : (
-																	loginUserAvatar.userType
-																)
-															) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
-																'Owner'
-															) : (
-																<Fragment>
-																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
-																</Fragment>
-															)
-														}
-													/>
-													{props.viewType === 'okrList' ? (
-														okrOwnerInfo && okrOwnerInfo.length > 25 ? (
-															<Tooltip title={okrOwnerInfo} arrow>
-																<Typography variant='body2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='body2'>{okrOwnerInfo}</Typography>
-														)
-													) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
-														<Tooltip title={loginUserAvatar.designation} arrow>
-															<Typography variant='body2'>
-																{loginUserAvatar.designation.substring(0, 25) + '...'}
-															</Typography>
-														</Tooltip>
-													) : (
-														<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
-													)}
-
-													{/* {loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
+													<Typography variant='body2'>{okrOwnerInfo}</Typography>
+												)
+											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 												<Tooltip title={loginUserAvatar.designation} arrow>
 													<Typography variant='body2'>
 														{loginUserAvatar.designation.substring(0, 25) + '...'}
@@ -388,191 +298,194 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												</Tooltip>
 											) : (
 												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
-											)} */}
-													{/* {loginUserAvatar.designation ? loginUserAvatar.designation : ''} */}
-												</Box>
-											</Box>
-											{getScoreDetails(loginUserAvatar)}
-										</MenuItem>
+											)}
+										</Box>
+									</Box>
+									{props.showTarget && (
+										<Box className='contributor-details-col-2'>
+											<Typography variant='body2'>{loginUserAvatar?.targetValue}</Typography>
+										</Box>
 									)}
-									{contributorDetails ? (
-										contributorDetails.map(
-											(item: ContributorDetailsProps) =>
-												item &&
-												item.employeeId && (
-													<MenuItem key={`cd${item.employeeId}`}>
-														<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-															<ListItemAvatar
-																className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}
+									{getScoreDetails(loginUserAvatar)}
+								</MenuItem>
+							)}
+							{contributorDetails ? (
+								contributorDetails.map(
+									(item: ContributorDetailsProps) =>
+										item &&
+										item.employeeId && (
+											<MenuItem key={`cd${item.employeeId}`}>
+												<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
+													<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
+														{item.imagePath || item.image ? (
+															<Avatar
+																className='avatar-default'
+																alt={`${item.firstName} ${item.lastName}`}
+																src={item.imagePath || item.image}
+															/>
+														) : (
+															<Avatar
+																className='avatar-default'
+																// style={{
+																// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+																// 	color: getRandomColor(item.colorCode),
+																// }}
 															>
-																{item.imagePath || item.image ? (
-																	<Avatar
-																		className='avatar-default'
-																		alt={`${item.firstName} ${item.lastName}`}
-																		src={item.imagePath || item.image}
-																	/>
-																) : (
-																	<Avatar
-																		className='avatar-default'
-																		// style={{
-																		// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-																		// 	color: getRandomColor(item.colorCode),
-																		// }}
-																	>
-																		{getUserName({
-																			firstName: item.firstName || '',
-																			lastName: item.lastName || '',
-																			fullName: item.fullName || '',
-																		})}
-																	</Avatar>
-																)}
-															</ListItemAvatar>
-															<Box className='contributor-info'>
-																<ListItemText
-																	className='contributor-name'
-																	primary={`${item.firstName} ${item.lastName}`}
-																	secondary={`${
-																		Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																			? item.userType === null
-																				? ''
-																				: item.userType
-																			: item.employeeId === loggedInUserDetail.employeeId
-																			? 'Owner'
-																			: ''
-																	}`}
-																/>
-																{item?.designation && item?.designation.length > 25 ? (
-																	<Tooltip title={item.designation} arrow>
-																		<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+																{getUserName({
+																	firstName: item.firstName || '',
+																	lastName: item.lastName || '',
+																	fullName: item.fullName || '',
+																})}
+															</Avatar>
+														)}
+													</ListItemAvatar>
+													<Box className='contributor-info'>
+														<ListItemText
+															className='contributor-name'
+															primary={`${item.firstName} ${item.lastName}`}
+															secondary={`${
+																Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																	? item.userType === null
+																		? ''
+																		: item.userType
+																	: item.employeeId === loggedInUserDetail.employeeId
+																	? 'Owner'
+																	: ''
+															}`}
+														/>
+														{item?.designation && item?.designation.length > 25 ? (
+															<Tooltip title={item.designation} arrow>
+																<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='body2'>{item?.designation}</Typography>
+														)}
+														{showTeamDetails && item.teamName && (
+															<Box className='teams-chips'>
+																{item?.isExternal && (
+																	<Tooltip title={t('externalContributorTooltip')} arrow>
+																		<span className='external-link'>
+																			{' '}
+																			<ExternalContributorIcon />{' '}
+																		</span>
 																	</Tooltip>
-																) : (
-																	<Typography variant='body2'>{item?.designation}</Typography>
 																)}
-																{showTeamDetails && item.teamName && (
-																	<Box className='teams-chips'>
-																		{item?.isExternal && (
-																			<Tooltip title={t('externalContributorTooltip')} arrow>
-																				<span className='external-link'>
-																					{' '}
-																					<ExternalContributorIcon />{' '}
-																				</span>
-																			</Tooltip>
-																		)}
-																		<Tooltip title={item.teamName} arrow>
-																			<Chip
-																				className='chip'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																					color: getRandomColor(item?.colorCode),
-																				}}
-																				label={item.teamName}
-																			/>
-																		</Tooltip>
-																	</Box>
-																)}
+																<Tooltip title={item.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																		label={item.teamName}
+																	/>
+																</Tooltip>
+															</Box>
+														)}
+													</Box>
+												</Box>
+												{props.showTarget && (
+													<Box className='contributor-details-col-2'>
+														<Typography variant='body2'>{item.targetValue}</Typography>
+													</Box>
+												)}
+												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
+											</MenuItem>
+										)
+								)
+							) : (
+								<Typography></Typography>
+							)}
+						</MenuList>
+					)}
+					{popupView === 1 && (
+						<MenuList className='contributor-details-list virtualAlignment'>
+							<Box className='virtualAlignments'>
+								{virtualAlignmentListPopUp && virtualAlignmentListPopUp.length ? (
+									virtualAlignmentListPopUp.map(
+										(item: any) =>
+											item && (
+												<MenuItem>
+													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
+														<ListItemAvatar>
+															{item.imagePath || item.image ? (
+																<Avatar
+																	className='avatar-default'
+																	alt={`${item.firstName} ${item.lastName}`}
+																	src={item.imagePath || item.image}
+																/>
+															) : (
+																<Avatar
+																	className='avatar-default'
+																	// style={{
+																	// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+																	// 	color: getRandomColor(item.colorCode),
+																	// }}
+																>
+																	{getUserName({
+																		firstName: item.firstName || '',
+																		lastName: item.lastName || '',
+																		fullName: item.fullName || '',
+																	})}
+																</Avatar>
+															)}
+														</ListItemAvatar>
+														<Box className='contributor-info'>
+															<ListItemText
+																className='contributor-name'
+																primary={`${item.firstName} ${item.lastName}`}
+																secondary={`${
+																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																		? item.userType === null
+																			? ''
+																			: item.userType
+																		: ''
+																}`}
+															/>
+															{item?.designation && item?.designation.length > 25 ? (
+																<Tooltip title={item.designation} arrow>
+																	<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='body2'>{item?.designation}</Typography>
+															)}
+															<Box className='teams-chips'>
+																<Tooltip title={item.teamName} arrow>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomColor(item?.colorCode),
+																		}}
+																		label={item.teamName}
+																	/>
+																</Tooltip>
 															</Box>
 														</Box>
-														{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
-													</MenuItem>
-												)
-										)
-									) : (
-										<Typography></Typography>
-									)}
-								</MenuList>
-							)}
-							{popupView === 1 && (
-								<MenuList className='contributor-details-list virtualAlignment'>
-									<Box className='virtualAlignments'>
-										{virtualAlignmentListPopUp && virtualAlignmentListPopUp.length ? (
-											virtualAlignmentListPopUp.map(
-												(item: any) =>
-													item && (
-														<MenuItem>
-															<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-																<ListItemAvatar>
-																	{item.imagePath || item.image ? (
-																		<Avatar
-																			className='avatar-default'
-																			alt={`${item.firstName} ${item.lastName}`}
-																			src={item.imagePath || item.image}
-																		/>
-																	) : (
-																		<Avatar
-																			className='avatar-default'
-																			// style={{
-																			// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-																			// 	color: getRandomColor(item.colorCode),
-																			// }}
-																		>
-																			{getUserName({
-																				firstName: item.firstName || '',
-																				lastName: item.lastName || '',
-																				fullName: item.fullName || '',
-																			})}
-																		</Avatar>
-																	)}
-																</ListItemAvatar>
-																<Box className='contributor-info'>
-																	<ListItemText
-																		className='contributor-name'
-																		primary={`${item.firstName} ${item.lastName}`}
-																		secondary={`${
-																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																				? item.userType === null
-																					? ''
-																					: item.userType
-																				: ''
-																		}`}
-																	/>
-																	{item?.designation && item?.designation.length > 25 ? (
-																		<Tooltip title={item.designation} arrow>
-																			<Typography variant='body2'>
-																				{item.designation.substring(0, 25) + '...'}
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='body2'>{item?.designation}</Typography>
-																	)}
-																	<Box className='teams-chips'>
-																		<Tooltip title={item.teamName} arrow>
-																			<Chip
-																				className='chip'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																					color: getRandomColor(item?.colorCode),
-																				}}
-																				label={item.teamName}
-																			/>
-																		</Tooltip>
-																	</Box>
-																</Box>
-															</Box>
-															{props.viewType !== 'okrList' && getScoreDetails(item)}
-														</MenuItem>
-													)
+													</Box>
+													{props.viewType !== 'okrList' && getScoreDetails(item)}
+												</MenuItem>
 											)
-										) : (
-											<Typography></Typography>
-										)}
-									</Box>
-								</MenuList>
-							)}
+									)
+								) : (
+									<Typography></Typography>
+								)}
+							</Box>
+						</MenuList>
+					)}
 
-							{popupView === 1 && props.viewType && virtualAlignmentListPopUp && virtualAlignmentListPopUp.length > 0 && (
-								<Box className='virtual-contributor-actions'>
-									<OKRButton
-										handleClick={(e) => {
-											handleTabChange(e, 0);
-											handleViewAllVirtualAlignments();
-											handleClose();
-										}}
-										className='button-blue-text'
-										text={t('viewAll')}
-									/>
-								</Box>
-							)}
-						</>
+					{popupView === 1 && props.viewType && virtualAlignmentListPopUp && virtualAlignmentListPopUp.length > 0 && (
+						<Box className='virtual-contributor-actions'>
+							<OKRButton
+								handleClick={(e) => {
+									handleTabChange(e, 0);
+									handleViewAllVirtualAlignments();
+									handleClose();
+								}}
+								className='button-blue-text'
+								text={t('viewAll')}
+							/>
+						</Box>
 					)}
 				</Box>
 			</ClickAwayListener>
