@@ -44,6 +44,7 @@ interface UserAvatarGroupProps {
 	doNotAllowUserSelection?: boolean;
 	showTeamDetails?: boolean;
 	t?: (event: any) => void;
+	showTarget?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -72,6 +73,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		doNotAllowUserSelection,
 		showTeamDetails,
 		t,
+		showTarget,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -112,8 +114,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				className='contributors-avatar-group'
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
-				onMouseOver={isOnHoverVisible && handleOpen}
-				onMouseLeave={isOnHoverVisible && handleClose}
+				onClick={isOnHoverVisible && handleOpen}
+				//onMouseLeave={isOnHoverVisible && handleClose}
 			>
 				{Boolean(loginUserAvatar) &&
 					loginUserAvatar &&
@@ -191,6 +193,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						hideLinks={hideLinks}
 						doNotAllowUserSelection={doNotAllowUserSelection}
 						showTeamDetails={showTeamDetails}
+						showTarget={showTarget ? true : false}
 					/>
 				)}
 			</Box>
