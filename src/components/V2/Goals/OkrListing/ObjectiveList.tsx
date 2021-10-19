@@ -713,7 +713,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any) => (
 								<Box
-									className={highlightKR === kr.goalKeyId ? 'show-highlighted my-obj-listing-content kr-listing-content orphen-kr-content' : 'my-obj-listing-content kr-listing-content orphen-kr-content'}
+									className={
+										highlightKR === kr.goalKeyId
+											? 'show-highlighted my-obj-listing-content kr-listing-content orphen-kr-content'
+											: 'my-obj-listing-content kr-listing-content orphen-kr-content'
+									}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 								>
