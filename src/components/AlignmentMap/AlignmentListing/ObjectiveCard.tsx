@@ -33,7 +33,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const {
 		t,
 		currentUser,
-		data,
+		data, 
+		tabFilter,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		// setOpenDrawer,
@@ -358,11 +359,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Box className={'bg'}>
-				{(props.tabFilter === 'compact' || props.tabFilter === 'relaxed') &&
+				{(tabFilter === 'compact' || tabFilter === 'relaxed') &&
 					<Box>
-						<Box className={`alignment-card ${props.tabFilter === 'compact' && okr?.activeNode !== true
+						<Box className={`alignment-card ${tabFilter === 'compact' && okr?.activeNode !== true
 							? 'compact-view no-active'
-							: props.tabFilter === 'compact' && okr?.activeNode === true
+							: tabFilter === 'compact' && okr?.activeNode === true
 								? 'relaxed-card relaxed-card-active'
 								: 'relaxed-card'
 							}`}
@@ -379,7 +380,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 													objName={okr?.name || ''}
 													description={okr?.objectiveDescription || ''}
 													alignmentMapDescription={true}
-													characterCount={props.tabFilter === 'compact' && okr?.activeNode !== true ? 68 : 86}
+													characterCount={tabFilter === 'compact' && okr?.activeNode !== true ? 68 : 86}
 													titleClassName={'cardTitle'}
 													currentUser={currentUser}
 													diagramInstance={props.diagramInstance}
@@ -388,7 +389,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										</Box>
 
 										<Box className='cardHeader-col2'>
-											{props.tabFilter === 'compact' && (
+											{tabFilter === 'compact' && (
 												<Box
 													className={`progressChart ${okr.okrViewKeyResults &&
 														okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
@@ -424,7 +425,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												)}
 										</Box>
 									</Box>
-									{props.tabFilter === 'compact' && (
+									{tabFilter === 'compact' && (
 										<Box className='card-toggle card-toggle-compact'>
 											<List className='card-key-result'>
 												<ListItem>
@@ -635,7 +636,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									setGoalDetail={setdataUpdated}
 								/>
 							</Box>
-							{props.tabFilter === 'relaxed' &&
+							{tabFilter === 'relaxed' &&
 								okr && okr.okrViewKeyResults && okr.okrViewKeyResults.length > 0 &&
 								<Box className='kr-list'>
 									{okr.okrViewKeyResults.map((krItem: any) => (
@@ -649,7 +650,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							}
 						</Box>
 					</Box>}
-				{props.tabFilter === 'ultracompact' &&
+				{tabFilter === 'ultracompact' &&
 					<UltraCompactObjectiveCard
 						{...props}
 					/>

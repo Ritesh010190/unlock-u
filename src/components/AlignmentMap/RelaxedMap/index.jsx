@@ -386,6 +386,8 @@ export default class RelaxedMap extends SampleBase {
 	diagramTemplate(node) {
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
+				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
+				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
@@ -400,7 +402,7 @@ export default class RelaxedMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
-						tabFilter={this.props.tabFilter}
+						tabFilter={tabFilter}
 					/>
 				);
 			}
