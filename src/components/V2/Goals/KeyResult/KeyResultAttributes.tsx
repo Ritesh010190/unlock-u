@@ -1029,7 +1029,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<Typography ref={inputRefAssign} id='inputRefAssignContributor'>
+								<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
 									<AssignContributors
 										updatePage={props.updatePage}
 										getOwnerTeamsData={props.getOwnerTeamsData}
