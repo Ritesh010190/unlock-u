@@ -255,6 +255,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 			props.showGuidedTour(false);
 			props.userClosedGuidedTour(true);
 			setCurrentIndex(0); //resetting step to 0 once closed
+			return;
 		}
 		setNavChangeSelect(false);
 		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status)) {
