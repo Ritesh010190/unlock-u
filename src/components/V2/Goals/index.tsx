@@ -196,12 +196,14 @@ export const Goals: React.FC<any> = (props) => {
 						setTimeout(() => {
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
+							removeLocalStorageItem('highlightGoalKey');
 						}, 20000);
 					} else {
 						setTimeout(() => {
 							setHighlightGoalId(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
+							removeLocalStorageItem('highlightGoalKey');
 						}, 7000);
 					}
 				}

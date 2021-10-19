@@ -1100,6 +1100,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		currentUser={currentUser}
 																		highlightGoalId={props.highlightGoalId}
 																		setHighlightGoalId={setHighlightGoalId}
+																		currentCycleEndDate={currentCycleEndDate}
 																	/>
 																) : (
 																	<ObjectiveList
@@ -1133,6 +1134,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																		showArchiveList={showArchiveList}
 																		ObjectiveList={ObjectiveList}
+																		currentCycleEndDate={currentCycleEndDate}
 																		{...props}
 																	/>
 																)}
@@ -1181,6 +1183,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		handleClickInputAway={handleClickInputAway}
 																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																		currentUser={currentUser}
+																		currentCycleEndDate={currentCycleEndDate}
 																	/>
 																) : (
 																	<ObjectiveList
@@ -1217,6 +1220,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		setGoalDetail={setGoalDetail}
 																		showApiMsgs={showApiMsgs}
 																		currentUser={currentUser}
+																		currentCycleEndDate={currentCycleEndDate}
 																		{...props}
 																		lastProgressUpdate={lastProgressUpdate}
 																	/>
