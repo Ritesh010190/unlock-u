@@ -638,7 +638,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												okr?.createdBy === userDetail?.employeeId)) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
-												durationCycleDetail={null}
+												durationCycleDetail={props.durationCycleDetail}
 												value={okr.dueDate}
 												handleDateChange={(date: any) => {
 													setModalPropsOKR({
@@ -799,7 +799,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
-													) : kr.isContributor ? (
+													) : kr.isContributor &&
+													  userDetail &&
+													  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 														<Fragment>
 															<OKRButton
 																className='button-transparent-border'
