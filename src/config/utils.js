@@ -3,6 +3,70 @@ import moment from 'moment';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import _ from 'lodash';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
+import CryptoJS from 'crypto-js'; //imports
+
+export const userIdentity = () => {
+	const userDetailsString = getLocalStorageItem('userDetail');
+	if (userDetailsString) {
+		var userDetail = JSON.parse(userDetailsString);
+		var userModel = {
+			EmployeeId: userDetail.employeeId,
+			FirstName: userDetail.firstName,
+			LastName: userDetail.lastName,
+			EmailId: userDetail.emailId,
+			RoleId: userDetail.roleId,
+			EmployeeCode: userDetail.employeeCode,
+			OrganisationId: userDetail.organisationId,
+			LastLoginDateTime: userDetail.lastLoginTime,
+			RolePermissions: userDetail.rolePermissions,
+		};
+		var stringifyJson = JSON.stringify(userModel);
+		var encryptData = getEncryptString(stringifyJson);
+		return encryptData;
+	} else {
+		return userDetailsString;
+	}
+};
+
+export const currentCycle = () => {
+	const currentCycleString = getLocalStorageItem('currentCycle');
+	if (currentCycleString) {
+		var cycleDetail = JSON.parse(currentCycleString);
+		var cycleModel = {
+			OrganisationCycleId: cycleDetail.organisationCycleId,
+			Symbol: cycleDetail.symbol,
+			CycleYear: cycleDetail.cycleYear,
+			CycleStartDate: cycleDetail.cycleStartDate,
+			CycleEndDate: cycleDetail.cycleEndDate,
+		};
+		var stringifyJson = JSON.stringify(cycleModel);
+		var encryptData = getEncryptString(stringifyJson);
+		return encryptData;
+	} else {
+		return currentCycleString;
+	}
+};
+
+export const getEncryptString = (plainText) => {
+	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
+	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
+	var encryptedToken = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(plainText), key, {
+		keySize: 128 / 8,
+		iv: iv,
+		mode: CryptoJS.mode.CBC,
+		padding: CryptoJS.pad.Pkcs7,
+	});
+	var result = CryptoJS.enc.Base64.stringify(encryptedToken.ciphertext);
+	return result;
+};
+
+export const getDecryptString = (ciphertextB64) => {
+	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
+	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
+
+	var decrypted = CryptoJS.AES.decrypt(ciphertextB64, key, { iv: iv });
+	return decrypted.toString(CryptoJS.enc.Utf8);
+};
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -586,4 +650,15 @@ export const formatNumberWithCommas = (num) => {
 export const getTeamFilterQueryString = (filterArray) => {
 	let filters = filterArray && filterArray.length ? filterArray.map((item) => `teamId=${item.teamId}`).join('&') : '';
 	return (filters = filters ? `&${filters}` : '');
+};
+
+export const getReadTimer = (text) => {
+	const textLength = text.length;
+	return (textLength / 15) * 1000;
+};
+export const dateDifferenceInDays = (startDate, endDate) => {
+	const sDate = new Date(startDate);
+	const eDate = new Date(endDate);
+	const diff = (eDate - sDate) / (1000 * 60 * 60 * 24);
+	return diff;
 };

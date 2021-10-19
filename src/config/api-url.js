@@ -6,6 +6,8 @@ import {
 	FEEDBACK_BASE_URL,
 	AlignmentMap,
 	Tenant,
+	GuideTour,
+	Onboarding,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -14,6 +16,7 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
+export const ORG_CURRENT_CYCLE = `${UserManagement}/Organisation/GetCurrentCycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
@@ -156,3 +159,10 @@ export const VIRTUAL_ALIGNMENT = `${OkrManagement}/Dashboard/VirtualAlignment`;
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+
+/**Guided Tour */
+export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
+
+export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
+export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;
+export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;

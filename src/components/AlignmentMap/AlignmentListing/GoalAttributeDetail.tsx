@@ -295,6 +295,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								open={showTeamsOkr}
 								setOpen={setShowTeamsOkr}
 								editEnabled={false}
+								setCallOut={() => {}}
+								setAnchorElCallouts={() => {}}
 							></TeamsOkr>
 						)}
 					</Box>

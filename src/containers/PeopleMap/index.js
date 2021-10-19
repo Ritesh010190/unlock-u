@@ -61,6 +61,7 @@ import {
 	commentFeedback,
 } from '../../action/feedback';
 import { fetchNotification } from '../../action/notification';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 
 const mapStateToProps = (state) => {
 	return {
@@ -90,6 +91,11 @@ const mapStateToProps = (state) => {
 		organisationFilterData: state.alignReducer.organisationFilterData,
 
 		peopleAlignmentMap: true,
+
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
+		onboardingCount: state.onboardingReducer.onboardingCount,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
 
@@ -152,6 +158,10 @@ const mapDispatchToProps = (dispatch) =>
 			fetchNotification,
 			setAlignmentMapAction,
 			unlockRequest,
+			getOnboarding,
+			updateOnboarding,
+			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);

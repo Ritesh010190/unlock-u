@@ -34,6 +34,7 @@ export default function SsoLogin(props) {
 				setLocalStorageItem('signInStatus', resp.data.status);
 				setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
 				setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.tokenId));
+				setLocalStorageItem('accessTokenId', JSON.stringify(resp.accessToken));
 				setLocalStorageItem('isAbleToDesign', false);
 
 				let redirectUrl = getLocalStorageItem('redirectUrl');

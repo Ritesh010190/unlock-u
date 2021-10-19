@@ -42,8 +42,8 @@ interface UserAvatarGroupProps {
 	hideScore?: boolean;
 	hideLinks?: boolean;
 	doNotAllowUserSelection?: boolean;
-	teamDetails?: any;
 	showTeamDetails?: boolean;
+	t?: (event: any) => void;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -70,8 +70,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		hideLinks,
 		hideScore,
 		doNotAllowUserSelection,
-		teamDetails,
 		showTeamDetails,
+		t,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -172,6 +172,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				{contributorDetailsType && (
 					<ContributorsListPopover
 						{...props}
+						t={t}
 						open={open}
 						setOpen={setOpen}
 						anchorEl={anchorEl}
@@ -189,7 +190,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						hideScore={hideScore}
 						hideLinks={hideLinks}
 						doNotAllowUserSelection={doNotAllowUserSelection}
-						teamDetails={teamDetails}
 						showTeamDetails={showTeamDetails}
 					/>
 				)}

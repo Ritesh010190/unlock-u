@@ -7,6 +7,7 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
+import { userIdentity, currentCycle } from '../config/utils';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
@@ -14,6 +15,9 @@ axios.interceptors.request.use((req) => {
 	//set token in header
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	req.headers['Authorization'] = 'Bearer ' + tokenId;
+
+	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
+	req.headers['AccessTokenId'] = accessTokenId;
 
 	const token = jwtDecode(getLocalStorageItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
@@ -84,7 +88,7 @@ axios.interceptors.response.use(
 						return axios(originalRequest);
 					})
 					.catch((err) => {
-						logoutUser();
+						//logoutUser();
 						return Promise.reject(err);
 					});
 			}
@@ -100,6 +104,7 @@ axios.interceptors.response.use(
 					})
 					.then((response) => {
 						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+						setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
 						originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
 						processQueue(null, response.idToken);
@@ -108,7 +113,7 @@ axios.interceptors.response.use(
 					.catch((err) => {
 						processQueue(err, null);
 						reject(err);
-						logoutUser();
+						//logoutUser();
 					})
 					.finally(() => {
 						isRefreshing = false;
@@ -129,6 +134,7 @@ const refreshToken = () => {
 		})
 		.then((response) => {
 			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+			setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 		})
 		.catch((error) => {
 			console.log(error);
@@ -174,6 +180,8 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
+			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -182,6 +190,8 @@ export const request = async (path, data, method) => {
 			'Content-Type': 'application/json',
 			OriginHost: originHost,
 			TenantId: tenantId,
+			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
 			'Access-Control-Allow-Origin': '*',
 			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 		};
@@ -204,12 +214,15 @@ export const putRequest = (path, data) => request(path, data, 'PUT');
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');
+
 	let headers = {};
 	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 	headers = {
 		'Content-Type': 'multipart/form-data',
 		Origin: originHost,
 		TenantId: tenantId,
+		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};

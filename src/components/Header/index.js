@@ -32,12 +32,27 @@ import { ClientLogo } from '../Common/ClientLogo';
 export default function Header(props) {
 	const msalInstance = new PublicClientApplication(msalConfig);
 	const { enqueueSnackbar } = useSnackbar();
-	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback } = props;
+	const {
+		loaderStatus,
+		listOkrResult,
+		giveFeedbackStatus,
+		askFeedbackStatus,
+		resetFeedback,
+		showGuidedTour,
+		guideTourVisible,
+		listOkrSuccess,
+	} = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		if (listOkrSuccess === 'success' && listOkrResult.toShowGuidedTour) {
+			showGuidedTour(true);
+		}
+	}, [listOkrResult]);
 
 	if (!userDetail) {
 		//==== if clearing storage then
@@ -55,6 +70,22 @@ export default function Header(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 
+	useEffect(() => {
+		if (guideTourVisible) {
+			setOpen(false);
+		} else if (!guideTourVisible && props.isClosedByUser) {
+			setOpen(true);
+			props.userClosedGuidedTour(false);
+		}
+	}, [guideTourVisible]);
+	useEffect(() => {
+		if (open) {
+			document.body.classList.add('guide-me-check');
+		} else {
+			document.body.classList.remove('guide-me-check');
+		}
+	}, [open]);
+
 	const handleToggle = (flag) => {
 		if (flag === 1) {
 			setOpen((prevOpen) => !prevOpen);
@@ -62,6 +93,13 @@ export default function Header(props) {
 			setOpen(false);
 		}
 	};
+
+	const openGuidedMenu = (e) => {
+		e.preventDefault();
+		setOpen(false);
+		showGuidedTour(true);
+	};
+
 	const handleDrawerClose = () => {
 		setOpen(false);
 	};
@@ -197,7 +235,7 @@ export default function Header(props) {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle} />
+						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>
 				</Fragment>
 			)}

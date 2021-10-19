@@ -1,4 +1,4 @@
-import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI, orgCurrentCycleAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
 import { useSnackbar } from 'notistack';
@@ -60,6 +60,12 @@ export const azureSignInAction = (data) => {
 					dispatch(showLoader(false));
 				})
 		);
+	};
+};
+
+export const orgCurrentCycleAction = (data) => {
+	return () => {
+		return orgCurrentCycleAPI(data);
 	};
 };
 

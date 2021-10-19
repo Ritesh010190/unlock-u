@@ -36,7 +36,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
-	const [tabFilter, setTabFilter] = useState<string>('compact');
+	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const defaultModalProps = {
 		open: false,
@@ -205,11 +205,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setLocalStorageItem(
 			'activeTab',
 			newValue === 2
-				? 'directReport_compact'
+				? 'directReport_relaxed'
 				: newValue === 1
-				? 'teamsOkr_compact'
+				? 'teamsOkr_relaxed'
 				: newValue === 0
-				? 'okr_compact'
+				? 'okr_relaxed'
 				: ''
 		);
 	};
@@ -332,7 +332,26 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (type === 'close') {
+		if (type === 'requestOneOnOne') {
+			const { contributors } = openDrawer.kr;
+			let sourceData = [];
+			if (contributors) {
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			} else {
+				const { contributors } = openDrawer.okr;
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			}
+			setFeedback({
+				open: true,
+				reqType: 4,
+				okr: openDrawer.okr,
+				kr: openDrawer.kr,
+				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
+				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				sourceContributor: sourceData,
+				declineMessage: '',
+			});
+		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
 				setModalProps({
 					open: true,
@@ -367,7 +386,19 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
+				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
+				IsSelf: true,
+				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
+				GoalTypeId: orphanKRData?.GoalTypeId
+					? orphanKRData?.GoalTypeId
+					: orphanKRData.goalTypeId
+					? orphanKRData.goalTypeId
+					: 2,
 			};
+			if (orphanKRData?.GoalTypeId === 1) {
+				apiRequest.IsSelf = false;
+			}
+			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
 			const response = await acceptKr(apiRequest);
@@ -686,7 +717,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			setTabFilter(activeTabName[1] || 'compact');
 			if (tabValueIndex === 0 && activeTabName[0] === 'people') {
 				setTabButtonFilter('peopleView');
-				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplerelaxed');
 			}
 		} else if (currentUser && activeTabName.length === 2) {
 			addAlignmentFilter([]);

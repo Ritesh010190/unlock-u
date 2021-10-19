@@ -48,19 +48,24 @@ export default function Login(props) {
 				})
 				.then((response) => {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 					if (!signInStatus) {
 						setLocalStorageItem('signInStatus', 200);
 						props
 							.tenantAction({ subDomain: origin, emailId: accounts[0] && accounts[0].username })
 							.then((resp) => {
 								//avoid multiple calls
-								if (resp.data.status == 200) {
+								if (resp.data.status === 200) {
 									setFormData({ ...formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 									setTimeout(() => {
 										props.azureSignInAction({});
 									}, 3000);
 								} else {
-									setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
+									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+										setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
+									} else {
+										setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
+									}
 									setTimeout(() => {
 										logoutUser();
 									}, 5000);
@@ -103,6 +108,7 @@ export default function Login(props) {
 				.then((res) => {
 					setLocalStorageItem('signInStatus', 200);
 					setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(res.accessToken));
 					props.azureSignInAction({});
 				})
 				.catch((e) => {
@@ -140,6 +146,22 @@ export default function Login(props) {
 			setLocalStorageItem('signInStatus', props.signInStatus);
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
 			setLocalStorageItem('isAbleToDesign', false);
+
+			//bind current cycle data
+			if (props.entity.organisationId) {
+				props.orgCurrentCycleAction(`organisationId=${props.entity.organisationId}`).then((response) => {
+					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
+				});
+			}
+
+			//== update onboarding count and call onboarding API if applicable
+			props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readyCount });
+			if (
+				!props.entity.lastLoginTime ||
+				(props.entity && parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
+			) {
+				props.getOnboarding();
+			}
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');
 			if (Boolean(redirectUrl)) {

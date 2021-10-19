@@ -38,6 +38,7 @@ import { useSnackbar } from 'notistack';
 import PersonalFeedbackDrawer from '../PersonalFeedback/PersonalFeedbackDrawer';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { AddContributorDetail } from '../V2/Goals/KeyResult/AddContributorDetail';
+import { BecomeContributor } from '../Common/assignment/BecomeContributor';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -62,6 +63,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		handleKebabClick,
 		directReports,
 		openSettingsDrawer,
+		tabValue,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -429,7 +431,19 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
 				objectiveName: contributorDetail.objectiveName,
+				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
+				IsSelf: true,
+				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
+				GoalTypeId: contributorDetail?.GoalTypeId
+					? contributorDetail?.GoalTypeId
+					: contributorDetail.goalTypeId
+					? contributorDetail.goalTypeId
+					: 2,
 			};
+			if (contributorDetail?.GoalTypeId === 1) {
+				krDetails.IsSelf = false;
+			}
+			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -712,7 +726,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											goalType === 'kr' &&
 												!kr.isVirtualLink &&
 												!kr.isParentVirtualLink &&
-												(kr.teamName === '' || kr.isCollaborator) &&
+												// (kr.teamName === '' || kr.isCollaborator) &&  // discussed with Pragya
 												!kr.isContributor && (
 													<MenuItem
 														key={'become-a-contributor'}
@@ -737,7 +751,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												goalType === 'okr' &&
 												!currentUser &&
 												okr.objectiveType === 1 &&
-												((okr.teamId && okr.owner === userDetail.employeeId) ||
+												((okr.teamId &&
+													tabValue === 1 &&
+													okr.owner === userDetail.employeeId &&
+													okr.owner === okr.employeeId) ||
+													(okr.teamId && tabValue !== 1) ||
 													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
@@ -788,8 +806,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												!isLocked &&
 												!kr?.isLastStatusDraft &&
 												!currentUser &&
-												((kr?.teamId && kr?.owner === userDetail.employeeId) ||
-													(!kr?.teamId && userDetail.employeeId === kr?.employeeId)) &&
+												((kr.teamId &&
+													tabValue === 1 &&
+													kr.owner === userDetail.employeeId &&
+													kr.owner === kr.employeeId) ||
+													(kr.teamId && tabValue !== 1) ||
+													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'req-feedback-okr2'}
@@ -1171,31 +1193,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<Fragment>
-						<AddContributorDetail
-							{...props}
-							type={3}
-							krContributorDetailDashboard={krContributorDetailDashboard}
-							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-							defaultKRDashboardDateError={krAttrDateError}
-							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-							onSaveContributorDetailClick={onSaveContributorDetailClick}
-							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-							selectedContributorDetails={selectedContributorDetails}
-							getCurrencyIcon={getCurrencyIcon}
-							objectiveDetail={objectiveKRDetails.okrDetails}
-							keyAttribute={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-							keyData={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-						/>
-					</Fragment>
+					<BecomeContributor
+						{...props}
+						type={3}
+						becomeAContributor={openAddContributorDrawer}
+						myGoalList={props.myGoalList}
+						krContributorDetailDashboard={krContributorDetailDashboard}
+						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+						krAttrDateError={krAttrDateError}
+						handleAddContributor={handleAddContributor}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+						getCurrencyIcon={getCurrencyIcon}
+						selectedContributorDetails={selectedContributorDetails}
+						objectiveKRDetails={objectiveKRDetails}
+						t={t}
+						setKRAttrDateError={setKRAttrDateError}
+						defaultKRDateError={defaultKRDateError}
+						okrMasterData={props.okrMasterData}
+					/>
 				</OKRDrawer>
 			)}
 		</Fragment>

@@ -94,6 +94,16 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 
 		if (currentORK) {
 			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
+			let isContributor = false;
+			if (getKR && getKR.length > 0 && getKR[0].contributors && getKR[0].contributors.length > 0) {
+				getKR[0].contributors.forEach((item: any) => {
+					if (item.employeeId === userDetail?.employeeId) {
+						isContributor = true;
+					}
+				});
+			}
+			getKR[0].isContributorOnly =
+				currentORK[0].owner != userDetail?.employeeId && currentORK[0].goalTypeId == 1 && isContributor;
 			let obj = {
 				kr: getKR[0],
 				okr: currentORK[0],

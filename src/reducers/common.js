@@ -11,6 +11,10 @@ const INITIAL_STATE = {
 	listMasterDataResult: {},
 	showNotifier: false,
 	okrType: 'goal',
+	guideTourVisible: null,
+	guidedTour: [],
+	dashboardCurrentTab: 0,
+	isClosedByUser: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -23,6 +27,12 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, prevRoute: action.payload };
 		case actionTypes.UPDATE_PAGE:
 			return { ...state, globalSearchPage: action.payload };
+		case actionTypes.SHOW_GUIDED_TOUR:
+			return { ...state, guideTourVisible: action.guideTourVisible };
+		case actionTypes.USER_CLOSED_GUIDED_TOUR:
+			return { ...state, isClosedByUser: action.isClosedByUser };
+		case actionTypes.CURRENT_DASHBOARD_TAB:
+			return { ...state, dashboardCurrentTab: action.currentTab };
 		case actionTypes.FETCH_MASTER_DATA_PENDING:
 			return {
 				...state,
@@ -47,6 +57,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, showNotifier: action.payload };
 		case actionTypes.UPDATE_GOAT_TYPE:
 			return { ...state, okrType: action.payload };
+		case actionTypes.FETCH_GUIDED_DATA_SUCCESS:
+			return {
+				...state,
+				guidedTour: action.payload,
+			};
 		default:
 			return { ...state };
 	}

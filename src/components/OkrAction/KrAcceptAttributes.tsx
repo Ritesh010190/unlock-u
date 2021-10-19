@@ -4,21 +4,34 @@ import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 import './../V2/Goals/OkrListing/style.scss';
 import { Enums } from '../../config/enums';
+import { getUserDetails } from '../../config/utils';
+import AlertDialog from '../Common/Dialog';
+import { OKRButton } from '../Common/OKRButton';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
-	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
+	const [orphanKRData, setOrphanKRData] = useState<any>({});
+	const loggedInUserDetail = getUserDetails();
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 		type: '',
 	});
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		data: null,
+		message: '',
+	});
 	useEffect(() => {
 		const objectiveData = clone(okr);
 		const myObj =
 			KRType === 'WithParent'
-				? { objectiveName: objectiveData?.objectiveName || '', goalObjectiveId: objectiveData?.goalObjectiveId }
+				? {
+						objectiveName: objectiveData?.objectiveName || '',
+						goalObjectiveId: objectiveData?.goalObjectiveId,
+						goalTypeId: okr.goalTypeId,
+				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -57,20 +70,18 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-		if (formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
+		if (formData.GoalTypeId === 1 && !formData.TeamId) {
+			setKRAttrDateError({
+				error: t('errorTeamRequired'),
+				helperText: t('errorTeamRequired'),
+				type: 'assignment_error',
+			});
+			return false;
 		}
 		return true;
 	};
 	const handleDrawerCloseClick = (event: any, type: any) => {
-		if (type === 'close') {
+		if (type === 'close' || type === 'requestOneOnOne') {
 			setKRAttrDateError({
 				error: '',
 				helperText: '',
@@ -78,19 +89,40 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			handleDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
+			let contributorsList = [];
+			if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+				contributorsList = okr.myGoalsDetails.filter((kr: any) => {
+					let hasContributor = kr.contributors.filter(
+						(items: any) =>
+							items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+					);
+					return hasContributor.length > 0;
+				});
+			}
 			setKRAttrDateError({
 				error: '',
 				helperText: '',
 				type: '',
 			});
-			handleDrawerClose(event, type, orphanKRData);
+			if (contributorsList.length > 0) {
+				setModalProps({ open: true, data: '', message: t('alertMyKr') });
+			} else {
+				handleDrawerClose(event, type, orphanKRData);
+			}
 		}
+	};
+	const handleCloseModal = (e: any, action: any) => {
+		if (action === 1) {
+			handleDrawerClose(e, 'save', orphanKRData);
+		}
+		setModalProps({ open: false, data: '', type: '' });
 	};
 
 	return (
 		<Fragment>
 			<OKRDrawer
 				open={open}
+				drawerClassName={'accept-drawer okr-right-panel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Accepting a Key Result'}
 				children={
@@ -105,6 +137,14 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={false}
+				showBackButton={true}
+				backButton={
+					<OKRButton
+						className={'request-btn request11Btn'}
+						text={t('Request11')}
+						handleClick={(event) => handleDrawerCloseClick(event, 'requestOneOnOne')}
+					/>
+				}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
@@ -113,6 +153,16 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				isSaveButtonDisabled={false}
 				saveButtonText={'Accept'}
 			/>
+
+			{modalProps.open && (
+				<AlertDialog
+					module={'accept'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+					isCancel={false}
+				/>
+			)}
 		</Fragment>
 	);
 };
