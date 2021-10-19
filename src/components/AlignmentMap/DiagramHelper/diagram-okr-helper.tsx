@@ -459,7 +459,7 @@ export class DiagramOkrHelper {
 	UpdateKrResultNodeOffsets(node: any, diagramIns: any) {
 		let okrData = node.data;
 		let krFullHeight = 0;
-		let krMarginLeft = 0;
+		let krMarginLeft = 1;
 		if (
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
