@@ -634,7 +634,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
-									<Box className='calender-date'>
+									<Box className='calender-date' onClick={handleUserClickOnCard}>
 										{!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
