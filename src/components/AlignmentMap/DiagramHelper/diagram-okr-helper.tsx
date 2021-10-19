@@ -199,7 +199,10 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			if (DiagramHelperUtil.MapType === MapTypes.Relax || DiagramHelperUtil.MapType === MapTypes.CompactViewOkr || DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
+			if (DiagramHelperUtil.MapType === MapTypes.Relax
+				|| DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
+				|| DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr
+				|| DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 				this.CreateKrResultItems(node, diagramIns);
 			}
 		}
@@ -364,7 +367,7 @@ export class DiagramOkrHelper {
 					height: this.krHeight,
 					width: krWidth,
 					shape: {
-						// type: 'HTML',
+						// type: 'HTML'
 					},
 					style: {
 						strokeColor: 'none',
@@ -379,6 +382,7 @@ export class DiagramOkrHelper {
 		}
 		return krNodes;
 	}
+	
 	UpdateChildOffsets(node: any) {
 		if (this.diagramIns) {
 			let margin = this.margin;
@@ -463,7 +467,8 @@ export class DiagramOkrHelper {
 			krMarginLeft = 0; //-10;
 		}
 		if (okrData && okrData.okrViewKeyResults && okrData.okrViewKeyResults.length > 0) {
-			let startY = node.offsetY - node.height / 2 + this.margin.top + this.firstRowHeight + this.krSpace + 18;
+			let margin = this.margin;
+			let startY = node.offsetY - node.height / 2 + this.margin.top + this.firstRowHeight + this.krSpace + 23;
 			for (let i = 0; i < okrData.okrViewKeyResults.length; i++) {
 				let kr = okrData.okrViewKeyResults[i];
 				let krId = kr[DiagramJsonHelper.bindProps.krId];
@@ -473,6 +478,11 @@ export class DiagramOkrHelper {
 					krItemNode.offsetY = startY;
 					startY += krItemNode.height + this.krSpace;
 					krFullHeight += krItemNode.height + this.krSpace;
+
+					let krWidth = node.width - margin.right - margin.left;
+					// krItemNode.height = this.krHeight
+					krItemNode.width = krWidth;
+
 					DiagramHelperUtil.dataBind(krItemNode);
 				}
 			}

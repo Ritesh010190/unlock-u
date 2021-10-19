@@ -483,7 +483,7 @@ export class DiagramSelectionHelper {
 		let connectedNode = this.diagramIns.nodes.find((n: any) => n.id === con[edgeNodePropName]);
 
 		if (!isVirtual && !connectedNode.data[virtualPropName]) {
-			this.ToggleNodeVisibilityFalse(connectedNode, false, isParent, isVirtual);			
+			this.ToggleNodeVisibilityFalse(connectedNode, false, isParent, isVirtual);
 			this.SetConVisibility(con, false);
 		} else if (
 			(isVirtual && !connectedNode.data[virtualPropName]) ||
@@ -493,11 +493,11 @@ export class DiagramSelectionHelper {
 			//this.laterVisibleObj.push(con);
 			this.SetConVisibility(con, false);
 		} else if (isVirtual && connectedNode.data[virtualPropName]) {
-			
-				this.SetNodeVisibility(connectedNode, false);
-				//this.laterVisibleObj.push(con);
 
-			} 
+			this.SetNodeVisibility(connectedNode, false);
+			//this.laterVisibleObj.push(con);
+
+		}
 	}
 	SetConVisibility(con: any, visibility: boolean) {
 		this.SetElementVisibility(con, visibility);
@@ -533,8 +533,12 @@ export class DiagramSelectionHelper {
 			} else {
 				parentKrNode = this.GetKrNodeById(krData[this.bindProps.krParent]);
 			}
-			if (parentKrNode && parentKrNode.data && parentKrNode.visible) {
-				parentNode = parentKrNode;
+			if (parentKrNode && parentKrNode.data) {
+				let parentOkrNode = this.GetNode(parentKrNode.data.diagramParentNodeId);
+				if (this.IsVisible(parentOkrNode))
+					parentNode = parentKrNode;
+				else
+					isParentKrFound = false;
 			} else {
 				isParentKrFound = false;
 			}
@@ -613,7 +617,7 @@ export class DiagramSelectionHelper {
 		if (krId) {
 			krId = krId.toString();
 			if (krId.indexOf(staIdPrefix + ':') >= 0) {
-				return staIdPrefix + '-' + krId.substring(4, krId.length) + '_okrItem';
+				return staIdPrefix + '-' + krId.substring(4, krId.length);
 			}
 			return krResIdPrefix + '_' + krId;
 		}
@@ -624,7 +628,7 @@ export class DiagramSelectionHelper {
 		if (krId) {
 			krId = krId.toString();
 			if (krId.indexOf(staIdPrefix + ':') >= 0) {
-				let eleId = staIdPrefix + '-' + krId.substring(4, krId.length) + '_okrItem_content_html_element';
+				let eleId = staIdPrefix + '-' + krId.substring(4, krId.length) + '_content_html_element';
 				return document.querySelector('#' + eleId + ' .orphan-card')!;
 			} else {
 				return document.getElementById((elementId = 'kr_' + krId))!;
@@ -638,18 +642,19 @@ export class DiagramSelectionHelper {
 		let srcKrNode = this.GetKrNodeById(srcKrId);
 		let srcHelperNode = null;
 		if (this.CanHighlight(srcKrNode)) {
+			srcKrId = 'src'
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
 					if (srcHelperNode === null)
-						srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrId, 'source', srcKrNode, krData);
+						srcHelperNode = this.GetOrCreateHelperNode(krResIdPrefix + '_' + srcKrNode.id, 'source', srcKrNode, krData);
 					let targetKrData = this.GetKrData(targetKrNode);
 					if (targetKrData && targetKrData.childOkrs) {
 						this.SelectKrResult(targetKrNode, e, targetKrNode);
 					}
 
 					let targetHelperNode = this.GetOrCreateHelperNode(
-						krResIdPrefix + '_' + targetElementIds[i],
+						krResIdPrefix + '_' + targetKrNode.id + '_' + [i],
 						'target',
 						targetKrNode,
 						targetKrData

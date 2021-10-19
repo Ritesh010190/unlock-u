@@ -179,10 +179,12 @@ export default class RelaxedMap extends SampleBase {
 
 	shouldComponentUpdate(nextProps, nextState) {
 		if (nextProps.tabFilter !== this.props.tabFilter) {
-			let diagramEl = document.getElementById('diagram')
-			let display = diagramEl.style.display;
 			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 			this.setMapType(nextProps.tabFilter);
+			if (this.props.tabFilter == 'relaxed') {
+				diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+				diagramSelectionHelper.RemoveAllSelection();
+			}
 			DiagramHelperUtil.TimerStart('new bind');
 			for (let i = 0; i < nodes.length; i++) {
 				let n = nodes[i];
@@ -209,12 +211,6 @@ export default class RelaxedMap extends SampleBase {
 			// diagramInstance.dataBind();
 			DiagramHelperUtil.TimerEnd('new bind dia ins  end');
 
-			// diagramEl.style.display = 'inline';
-			// diagramEl.style.visibility = 'hidden';
-			// setTimeout(() => {
-			// 	// diagramEl.style.visibility = 'visible';
-			// 	document.getElementById('diagram').style.display = display;
-			// }, 0);
 			return false;
 		}
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
@@ -696,7 +692,7 @@ export default class RelaxedMap extends SampleBase {
 }
 
 function updateSizeOnTabSwitch(obj) {
-	obj.height = diagramOkrHelper.GetOkrHeight(obj);	
+	obj.height = diagramOkrHelper.GetOkrHeight(obj);
 	obj.width = 500;
 	if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
 		obj.width = 300;
