@@ -227,7 +227,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					{popupView === 0 && (
 						<MenuList
 							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
-								props.showTarget ? 'showTarget' : ''
+								props.showTarget ? 'show-target' : ''
 							}`}
 						>
 							{loginUserAvatar && (
@@ -302,7 +302,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 									{props.showTarget && (
-										<Box className='contributor-details-col-2'>
+										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>{loginUserAvatar?.targetValue}</Typography>
 										</Box>
 									)}
@@ -385,7 +385,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												{props.showTarget && (
-													<Box className='contributor-details-col-2'>
+													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>{item.targetValue}</Typography>
 													</Box>
 												)}

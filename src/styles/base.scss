@@ -2442,18 +2442,18 @@ body {
 			}
 		}
 	}
-	.contributor-details-targetlist {
+	.show-target {
 		li {
 			align-items: flex-start;
 		}
-		.contributor-details-col-1 {
+		.contributordetails-left {
 			width: 56%;
 			padding-right: 0.3125em;
 		}
-		.contributor-details-col-2 {
+		.contributordetails-middle {
 			width: 20%;
 		}
-		.contributor-details-col-3 {
+		.contributordetails-right {
 			width: 20%;
 			padding-left: 0.3125em;
 		}
