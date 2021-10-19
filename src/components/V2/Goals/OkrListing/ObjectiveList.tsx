@@ -71,6 +71,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		listOkrResult,
 		virtualAlignment,
 		currentCycleEndDate,
+		highlightKR,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -633,7 +634,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
-									<Box className='calender-date'>
+									<Box className='calender-date' onClick={handleUserClickOnCard}>
 										{!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
@@ -712,7 +713,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any) => (
 								<Box
-									className='my-obj-listing-content kr-listing-content orphen-kr-content'
+									className={
+										highlightKR === kr.goalKeyId
+											? 'show-highlighted my-obj-listing-content kr-listing-content orphen-kr-content'
+											: 'my-obj-listing-content kr-listing-content orphen-kr-content'
+									}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 								>
