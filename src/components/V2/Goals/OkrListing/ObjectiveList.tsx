@@ -252,9 +252,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}, 5000);
 				return true;
 			}
-		} else if ( //checking if request 1:1
-			parseInt(hightLghtKr) === okr.goalObjectiveId 
-			|| goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
+		} else if (
+			//checking if request 1:1
+			parseInt(hightLghtKr) === okr.goalObjectiveId ||
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
 		) {
 			expandKeyResult(null, goal, 'expand');
 			return true;
@@ -574,7 +575,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											? okr.contributors
 													.slice(1, okr.contributors.length)
 													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? okr.contributors : []
+											: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT
+											? okr.contributors
+											: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn'
@@ -823,11 +826,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
-															kr.contributors && kr.contributors.length && kr.goalStatusId !== Enums.GOAL_STATUS_DRAFT 
+															kr.contributors && kr.contributors.length && kr.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 																? kr.contributors.filter(
 																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
 																  )
-																: kr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? kr.contributors :  []
+																: kr.goalStatusId === Enums.GOAL_STATUS_DRAFT
+																? kr.contributors
+																: []
 														}
 														addButtonClassName='add-btn'
 														avatarClassName=''
@@ -841,11 +846,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
 														loginUserAvatar={
-															kr.goalStatusId !== Enums.GOAL_STATUS_DRAFT ? kr.contributors && kr.contributors.length
-																? kr.contributors.find((itemKR: any) => itemKR.isSource)
+															kr.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+																? kr.contributors && kr.contributors.length
 																	? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																		? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																		: okr
 																	: okr
-																: okr : false
+																: false
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
