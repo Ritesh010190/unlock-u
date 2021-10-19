@@ -320,7 +320,7 @@ export default function Notification(props) {
 
 				setLocalStorageItem('highlightGoal', krId);
 				setLocalStorageItem('highlightGoalKey', objId);
-				setLocalStorageItem('goalType', objId > 0 ? 1 : 2);
+				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
 				history.push(HOME);
 			} else if (item.url && item.url.includes('unlockaccount')) {
