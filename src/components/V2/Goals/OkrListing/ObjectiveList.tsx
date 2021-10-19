@@ -638,7 +638,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												okr?.createdBy === userDetail?.employeeId)) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
-												durationCycleDetail={null}
+												durationCycleDetail={props.durationCycleDetail}
 												value={okr.dueDate}
 												handleDateChange={(date: any) => {
 													setModalPropsOKR({

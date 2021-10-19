@@ -575,7 +575,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
-												durationCycleDetail={null}
+												durationCycleDetail={props.durationCycleDetail}
 												value={okr.dueDate}
 												handleDateChange={(date: any) => {
 													setModalPropsKR({

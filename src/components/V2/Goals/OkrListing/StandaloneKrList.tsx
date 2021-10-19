@@ -299,6 +299,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
+									{console.log(okr)}
 									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
 									!isLocked &&
 									!currentUser &&
@@ -307,13 +308,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									okr?.employeeId === userDetail?.employeeId ? (
 										<DatePicker
 											currentCycleEndDate={currentCycleEndDate}
-											durationCycleDetail={null}
+											durationCycleDetail={props.durationCycleDetail}
 											value={okr.dueDate}
 											handleDateChange={(date: any) => {
 												setModalPropsOKR({
 													open: true,
 													type: 'updateDateForOKR',
-													message: t('updateObjectiveAttribute'),
+													message: t('updateKRAttribute'),
 													module: 'user',
 													data: { date: date, okr: okr },
 												});
@@ -327,7 +328,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											format='MMM d'
 											handleKeyboardButtonClick={() => {}}
 											disableToolbar={false}
-											handleEndOfMonthDateSelection={null}
 										/>
 									) : (
 										getMonthDate(okr.dueDate)
