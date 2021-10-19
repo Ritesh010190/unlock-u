@@ -74,6 +74,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
 	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
+	const [highlightKR, setHighlightKR] = useState<Number>(0);
 	const [isTeamTabVisible, setIsTeamTabVisible] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
@@ -181,7 +182,12 @@ export const Goals: React.FC<any> = (props) => {
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
+				let highlightKR: any = getLocalStorageItem('goalType');
 				if (getLocalStorageItem('highlightGoal')) {
+					if (getLocalStorageItem('goalType')) {
+						highlightKR = parseInt(highlightKR);
+						setHighlightKR(highlightKR);
+					}
 					highlightGoalId = parseInt(highlightGoalId);
 					setHighlightGoalId(highlightGoalId);
 
@@ -201,6 +207,7 @@ export const Goals: React.FC<any> = (props) => {
 					} else {
 						setTimeout(() => {
 							setHighlightGoalId(0);
+							setHighlightKR(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
@@ -832,6 +839,7 @@ export const Goals: React.FC<any> = (props) => {
 						maxObjectiveId={maxObjectiveId}
 						highlightGoalId={highlightGoalId}
 						setHighlightGoalId={setHighlightGoalId}
+						highlightKR={highlightKR}
 						setIsGoalCreated={setIsGoalCreated}
 						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 						setFormSubmit={setFormSubmit}
