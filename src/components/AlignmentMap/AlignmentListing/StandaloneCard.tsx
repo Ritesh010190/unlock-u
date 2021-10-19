@@ -109,7 +109,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		};
 		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
-			okr.fetchOkr();
+			props.fetchOkr();
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
@@ -638,13 +638,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 														okr.krStatusId !== 1 ? (
 															<DatePicker
 																currentCycleEndDate={currentCycleEndDate}
-																durationCycleDetail={null}
+																durationCycleDetail={props.durationCycleDetail}
 																value={okr.dueDate}
 																handleDateChange={(date: any) => {
 																	setmodalPropsKR({
 																		open: true,
 																		type: 'updateDateForOKR',
-																		message: t('updateObjectiveAttribute'),
+																		message: t('updateKRAttribute'),
 																		module: 'user',
 																		data: { date: date, okr: okr },
 																	});

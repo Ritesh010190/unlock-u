@@ -314,7 +314,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 												setModalPropsOKR({
 													open: true,
 													type: 'updateDateForOKR',
-													message: t('updateObjectiveAttribute'),
+													message: t('updateKRAttribute'),
 													module: 'user',
 													data: { date: date, okr: okr },
 												});
@@ -328,13 +328,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											format='MMM d'
 											handleKeyboardButtonClick={() => {}}
 											disableToolbar={false}
-											handleEndOfMonthDateSelection={(detail: any) => {
-												if (okr && okr.showAttributeDrawer && okr.actionType === 'editGoal') {
-													props.updateGoalDueDate(detail.endOfMonthDate, true);
-												} else {
-													props.updateGoalDueDate(detail.endOfMonthDate, false);
-												}
-											}}
 										/>
 									) : (
 										getMonthDate(okr.dueDate)
