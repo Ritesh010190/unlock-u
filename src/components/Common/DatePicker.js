@@ -88,6 +88,10 @@ export default function DatePicker(props) {
 				helperText={helperText}
 				TextFieldComponent={TextFieldComponent}
 				ToolbarComponent={ToolbarComponent}
+				onClick={(e) => {
+					e.preventDefault();
+					e.stopPropagation();
+				}}
 			/>
 		</MuiPickersUtilsProvider>
 	);

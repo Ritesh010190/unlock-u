@@ -19,6 +19,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserName,
+	formatDate,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -34,6 +35,8 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { VirtualAlignment } from '../../../Common/VirtualAlignment';
 import _ from 'lodash';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
+import DatePicker from '../../../Common/DatePicker';
+import { useSnackbar } from 'notistack';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -67,6 +70,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		highlightGoalId,
 		listOkrResult,
 		virtualAlignment,
+		currentCycleEndDate,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -82,6 +86,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => setKrFocus(true);
 	const handleKRBlur = () => setKrFocus(false);
+
+	const { enqueueSnackbar } = useSnackbar();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -230,12 +237,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expendKeyResult = (goal: any) => {
+		let hightLghtKr: any = getLocalStorageItem('highlightGoalKey') || 0;
+
 		if (
 			getLocalStorageItem('goalType') &&
-			getLocalStorageItem('goalType') === '2' &&
+			getLocalStorageItem('goalType') === '1' &&
 			goal.myGoalsDetails.length > 0 &&
-			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
 		) {
+			expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
 			expandKeyResult(null, goal, 'expand');
@@ -249,6 +259,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}, 5000);
 				return true;
 			}
+		} else if (
+			//checking if request 1:1
+			parseInt(hightLghtKr) === okr.goalObjectiveId ||
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
+		) {
+			expandKeyResult(null, goal, 'expand');
+			return true;
 		} else {
 			return false;
 		}
@@ -426,6 +443,35 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isColaborator;
 	};
 
+	const handleCloseModal = async (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForOKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr);
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
+	};
+
+	const updateDashboardDueDate = async (dueDate: any, okr: any) => {
+		const data = {
+			goalType: 1,
+			goalId: okr.goalObjectiveId,
+			endDate: formatDate(dueDate),
+			startDate: formatDate(okr.startDate),
+		};
+		const response = await props.updateObjetciveDueDate(data);
+		if (response && response.data && response.data.status === 200) {
+			//fetch OKR
+			props.fetchOkr();
+		} else if (response && response.data && response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -561,10 +607,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
-										okr.contributors && okr.contributors.length
+										okr.contributors && okr.contributors.length && okr.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 											? okr.contributors
 													.slice(1, okr.contributors.length)
 													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+											: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT
+											? okr.contributors
 											: []
 									}
 									okr={okr}
@@ -572,7 +620,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									avatarClassName=''
 									isButtonVisible={false}
 									max={3}
-									loginUserAvatar={okr}
+									loginUserAvatar={okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ? false : okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									isOnHoverVisible={!currentUser && !props.teamsOkr}
@@ -585,7 +633,47 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
-									<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+									<Box className='calender-date'>
+										{!showArchiveList &&
+										!isLocked &&
+										!currentUser &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+												okr.teamId !== Enums.ZERO &&
+												okr?.createdBy === userDetail?.employeeId)) ? (
+											<DatePicker
+												currentCycleEndDate={currentCycleEndDate}
+												durationCycleDetail={props.durationCycleDetail}
+												value={okr.dueDate}
+												handleDateChange={(date: any) => {
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: t('updateObjectiveAttribute'),
+														module: 'user',
+														data: { date: date, okr: okr },
+													});
+												}}
+												name={''}
+												showLabel={false}
+												minDate={okr?.startDate}
+												maxDate={new Date(currentCycleEndDate)}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												handleKeyboardButtonClick={() => {}}
+												disableToolbar={false}
+												handleEndOfMonthDateSelection={null}
+											/>
+										) : (
+											getMonthDate(okr.dueDate)
+										)}
+									</Box>
 									<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 								</Box>
 							</ListItem>
@@ -721,7 +809,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 															/>
 														</Fragment>
-													) : kr.isContributor ? (
+													) : kr.isContributor &&
+													  userDetail &&
+													  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 														<Fragment>
 															<OKRButton
 																className='button-transparent-border'
@@ -814,10 +904,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
-															kr.contributors && kr.contributors.length
+															kr.contributors && kr.contributors.length && kr.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 																? kr.contributors.filter(
 																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
 																  )
+																: kr.goalStatusId === Enums.GOAL_STATUS_DRAFT
+																? kr.contributors
 																: []
 														}
 														addButtonClassName='add-btn'
@@ -832,11 +924,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
 														loginUserAvatar={
-															kr.contributors && kr.contributors.length
-																? kr.contributors.find((itemKR: any) => itemKR.isSource)
+															kr.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+																? kr.contributors && kr.contributors.length
 																	? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																		? kr.contributors.find((itemKR: any) => itemKR.isSource)
+																		: okr
 																	: okr
-																: okr
+																: false
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
@@ -1165,6 +1259,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				hideDefaultButton={true}
 				// isSaveButtonDisabled={isGoalAttributeUpdated()}
 			/>
+			{modalPropsOKR.open && (
+				<AlertDialog
+					module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+					message={modalPropsOKR.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalPropsOKR.open}
+				/>
+			)}
 		</Fragment>
 	);
 };

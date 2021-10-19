@@ -48,6 +48,7 @@ export default function Login(props) {
 				})
 				.then((response) => {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 					if (!signInStatus) {
 						setLocalStorageItem('signInStatus', 200);
 						props
@@ -107,6 +108,7 @@ export default function Login(props) {
 				.then((res) => {
 					setLocalStorageItem('signInStatus', 200);
 					setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(res.accessToken));
 					props.azureSignInAction({});
 				})
 				.catch((e) => {
