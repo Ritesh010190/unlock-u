@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import {
 	DragIndicator,
@@ -9,7 +9,13 @@ import {
 } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../../config/utils';
+import {
+	formatDate,
+	getMonthDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+} from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -18,6 +24,9 @@ import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import DeltaKrPopper from '../../../Common/DeltaKrPopper';
+import DatePicker from '../../../Common/DatePicker';
+import AlertDialog from '../../../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -43,11 +52,43 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		currentCycleEndDate,
 	} = props;
-	const userDetail: any = getUserDetails();
 
+	const userDetail: any = getUserDetails();
+	const { enqueueSnackbar } = useSnackbar();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 	const handleAcceptDeclineClick = (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		setOpenDrawer({ open, okr, kr, type, KRType });
+	};
+
+	const handleCloseModal = async (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForOKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr);
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
+	};
+
+	const updateDashboardDueDate = async (dueDate: any, okr: any) => {
+		const data = {
+			goalType: 2,
+			goalId: okr.goalKeyId,
+			endDate: formatDate(dueDate),
+			startDate: formatDate(okr.startDate),
+		};
+		const response = await props.updateObjetciveDueDate(data);
+		if (response && response.data && response.data.status === 200) {
+			//fetch OKR
+			props.fetchOkr();
+		} else if (response && response.data && response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		}
 	};
 
 	const getClass = (goalKeyId: any) => {
@@ -57,6 +98,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 			return 'my-obj-listing';
 		}
 	};
+
 	return (
 		<Box
 			ref={provided.innerRef}
@@ -256,7 +298,41 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
-								<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+								<Box className='calender-date'>
+									{console.log(okr)}
+									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									!isLocked &&
+									!currentUser &&
+									okr?.goalStatusId !== Enums.THREE &&
+									okr.teamId === Enums.ZERO &&
+									okr?.employeeId === userDetail?.employeeId ? (
+										<DatePicker
+											currentCycleEndDate={currentCycleEndDate}
+											durationCycleDetail={props.durationCycleDetail}
+											value={okr.dueDate}
+											handleDateChange={(date: any) => {
+												setModalPropsOKR({
+													open: true,
+													type: 'updateDateForOKR',
+													message: t('updateKRAttribute'),
+													module: 'user',
+													data: { date: date, okr: okr },
+												});
+											}}
+											name={''}
+											showLabel={false}
+											minDate={okr?.startDate}
+											maxDate={new Date(currentCycleEndDate)}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											handleKeyboardButtonClick={() => {}}
+											disableToolbar={false}
+										/>
+									) : (
+										getMonthDate(okr.dueDate)
+									)}
+								</Box>
 								<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
@@ -298,6 +374,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					</List>
 				</Box>
 			</Box>
+			{modalPropsOKR.open && (
+				<AlertDialog
+					module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+					message={modalPropsOKR.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalPropsOKR.open}
+				/>
+			)}
 		</Box>
 	);
 };
