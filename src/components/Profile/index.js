@@ -62,18 +62,18 @@ export default function Profile(props) {
 		setIsImageEditor(open);
 	};
 
-	const isChangePasswordEnable = () =>{
+	const isChangePasswordEnable = () => {
 		const userDetailsString = getLocalStorageItem('userDetail');
 		if (userDetailsString) {
 			var userDetail = JSON.parse(userDetailsString);
-			var domain =  userDetail.emailId.substring(userDetail.emailId.lastIndexOf("@") +1);
-			AZURE_Created_domains.filter(string => {
-				if (string.toLowerCase().includes(domain)){
+			var domain = userDetail.emailId.substring(userDetail.emailId.lastIndexOf('@') + 1);
+			AZURE_Created_domains.filter((string) => {
+				if (string.toLowerCase().includes(domain)) {
 					setChangePwdVisible(true);
 				}
-			})
+			});
 		}
-	}
+	};
 
 	return (
 		<Fragment>
@@ -114,7 +114,7 @@ export default function Profile(props) {
 									centered
 								>
 									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
-									{isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible &&(
+									{isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible && (
 										<Tab key={'ChangePassword'} label={t('changePassword')} />
 									)}
 								</Tabs>

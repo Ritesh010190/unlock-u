@@ -121,7 +121,6 @@ export default function ChangePassword(props) {
 				clearLocalStorage();
 				sessionStorage.clear();
 				window.location.href = AZURE_LOGOUTURI;
-
 			} else {
 				props.setLoader(false);
 				const responseAPI = resp.data.messageList;

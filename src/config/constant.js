@@ -77,4 +77,4 @@ export const AZURE_LOGOUTURI =
 	'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' +
 	window.location.origin +
 	'/logout';
-export const AZURE_Created_domains=['msdnincsysinc.onmicrosoft.com','unlockokr.online'];
+export const AZURE_Created_domains = ['msdnincsysinc.onmicrosoft.com', 'unlockokr.online'];
