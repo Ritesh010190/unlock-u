@@ -410,6 +410,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 										'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
 									}
 									showTarget={true}
+									popoverNoModifiers={true}
 								/>
 								<OkrProgressBar
 									parentOkr={okr}
