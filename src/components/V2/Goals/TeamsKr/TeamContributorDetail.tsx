@@ -176,13 +176,16 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 						{krAssignmentTypes && krAssignmentTypes.length ? (
 							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 								{krAssignmentTypes.map((item: any) => (
-									<OKRButton
-										key={`assignmentType-${item.assignmentTypeId}`}
-										className={item.activeButton ? item.activeButton : 2 === item.assignmentTypeId ? 'active' : ''}
-										disabled={true}
-										text={item.description}
-										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
-									/>
+									krContributorDetail?.goalTypeId == 1 && item.assignmentTypeId == 1 ?
+										(<></>) 
+									:
+										(<OKRButton
+											key={`assignmentType-${item.assignmentTypeId}`}
+											className={item.activeButton ? item.activeButton : 2 === item.assignmentTypeId ? 'active' : ''}
+											disabled={true}
+											text={item.description}
+											handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+										/>)
 								))}
 							</ButtonGroup>
 						) : (

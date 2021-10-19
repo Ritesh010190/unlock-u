@@ -498,19 +498,22 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								color='primary'
 							>
 								{krAssignmentTypes.map((item: any) => (
-									<OKRButton
-										key={`assignmentType-${item.assignmentTypeId}`}
-										className={
-											item.activeButton
-												? item.activeButton
-												: krContributorDetail.assignmentTypeId === item.assignmentTypeId
-												? 'active'
-												: ''
-										}
-										disabled={isAssignmentObjectiveDisabled(item)}
-										text={item.description}
-										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
-									/>
+									krContributorDetail?.goalTypeId == 1 && item.assignmentTypeId == 1 ?
+										(<></>) 
+									:
+										(<OKRButton
+											key={`assignmentType-${item.assignmentTypeId}`}
+											className={
+												item.activeButton
+													? item.activeButton
+													: krContributorDetail.assignmentTypeId === item.assignmentTypeId
+													? 'active'
+													: ''
+											}
+											disabled={isAssignmentObjectiveDisabled(item)}
+											text={item.description}
+											handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+										/>)
 								))}
 							</ButtonGroup>
 						) : (
