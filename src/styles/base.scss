@@ -2423,7 +2423,7 @@ body {
 		background: unset;
 	}
 	//kr contributer head
-	.contributors-details-krhead {
+	.contributors-details-targethead {
 		padding-top: 0.625em;
 		.col-1 {
 			width: 56%;
@@ -2442,7 +2442,7 @@ body {
 			}
 		}
 	}
-	.contributor-details-krlist {
+	.contributor-details-targetlist {
 		li {
 			align-items: flex-start;
 		}

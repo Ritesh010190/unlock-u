@@ -204,7 +204,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{props.showTarget && (
-						<Box className='contributors-details-head contributors-details-krhead'>
+						<Box className='contributors-details-head contributors-details-targethead'>
 							<Box className='col-1'>
 								<Box className='contributor-label'>
 									<Typography variant='body2'>{t('contributorsLabel')}</Typography>
@@ -223,7 +223,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{props.showTarget ? (
-						<MenuList className={`contributor-details-list contributorsList contributor-details-krlist`}>
+						<MenuList className={`contributor-details-list contributorsList contributor-details-targetlist`}>
 							{loginUserAvatar && (
 								<MenuItem>
 									<Box className='contributor-details-col-1'>
