@@ -116,7 +116,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false, owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId }]);
+		setNewKeyList([
+			...newKeyList,
+			{
+				...keyDetailObject,
+				id: createUUID(),
+				dueDate: okr.dueDate,
+				isNewKey: false,
+				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+			},
+		]);
 	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
@@ -1067,34 +1076,33 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<ListItem className='okr-col2 contributors newKrList'>
 															<Box className='okr-col2'>
 																<Box className='contributors-avatar-group'>
-																	{
-																		okr.isCoach === true ? 
-																			<Avatar
-																				className='contributor-owner'
-																				key={`user-icon`}
-																				alt={`${okr.ownerFirstName} ${okr.ownerLastName}`}
-																				src={okr.ownerImagePath || ''}
-																			>
-																				{getUserName({
-																					firstName: okr.ownerFirstName || '',
-																					lastName: okr.ownerLastName || '',
-																					fullName: `${okr.ownerFirstName} ${okr.ownerLastName}` || '',
-																				})}
-																			</Avatar>
-																		:
-																			<Avatar
-																				className='contributor-owner'
-																				key={`user-icon`}
-																				alt={`${okr.firstName} ${okr.lastName}`}
-																				src={okr.imagePath || ''}
-																			>
-																				{getUserName({
-																					firstName: okr.firstName || '',
-																					lastName: okr.lastName || '',
-																					fullName: okr.fullName || '',
-																				})}
-																			</Avatar>
-																	}
+																	{okr.isCoach === true ? (
+																		<Avatar
+																			className='contributor-owner'
+																			key={`user-icon`}
+																			alt={`${okr.ownerFirstName} ${okr.ownerLastName}`}
+																			src={okr.ownerImagePath || ''}
+																		>
+																			{getUserName({
+																				firstName: okr.ownerFirstName || '',
+																				lastName: okr.ownerLastName || '',
+																				fullName: `${okr.ownerFirstName} ${okr.ownerLastName}` || '',
+																			})}
+																		</Avatar>
+																	) : (
+																		<Avatar
+																			className='contributor-owner'
+																			key={`user-icon`}
+																			alt={`${okr.firstName} ${okr.lastName}`}
+																			src={okr.imagePath || ''}
+																		>
+																			{getUserName({
+																				firstName: okr.firstName || '',
+																				lastName: okr.lastName || '',
+																				fullName: okr.fullName || '',
+																			})}
+																		</Avatar>
+																	)}
 
 																	<AvatarGroup max={3} className='contributor-list'>
 																		<Skeleton variant='circle' animation={false}>
