@@ -252,6 +252,7 @@ export default function Notification(props) {
 							}
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
+							setLocalStorageItem('highlightGoalKey', id);
 							handleNotificationClose();
 							props.resetOkr();
 							history.push(USER_VIEW);
@@ -339,6 +340,7 @@ export default function Notification(props) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem('goalType', goalType);
 				setLocalStorageItem('highlightGoal', id);
+				setLocalStorageItem('highlightGoalKey', id);
 				handleNotificationClose();
 				history.push(HOME);
 				props.updateRoute(HOME);

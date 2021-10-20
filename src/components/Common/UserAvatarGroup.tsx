@@ -44,6 +44,8 @@ interface UserAvatarGroupProps {
 	doNotAllowUserSelection?: boolean;
 	showTeamDetails?: boolean;
 	t?: (event: any) => void;
+	showTarget?: any;
+	popoverNoModifiers?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -72,6 +74,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		doNotAllowUserSelection,
 		showTeamDetails,
 		t,
+		showTarget,
+		popoverNoModifiers,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -191,6 +195,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						hideLinks={hideLinks}
 						doNotAllowUserSelection={doNotAllowUserSelection}
 						showTeamDetails={showTeamDetails}
+						showTarget={showTarget ? true : false}
+						popoverNoModifiers={popoverNoModifiers ? true : false}
 					/>
 				)}
 			</Box>
