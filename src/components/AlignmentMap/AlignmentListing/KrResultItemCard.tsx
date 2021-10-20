@@ -102,7 +102,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				});
 			}
 			getKR[0].isContributorOnly =
-				currentORK[0].owner != userDetail?.employeeId && currentORK[0].goalTypeId == 1 && isContributor;
+				currentORK[0].owner !== userDetail?.employeeId && currentORK[0].goalTypeId === 1 && isContributor;
 			let obj = {
 				kr: getKR[0],
 				okr: currentORK[0],
@@ -385,13 +385,33 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									objName={krItem?.krName || ''}
 									description={krItem?.keyNotes || ''}
 									alignmentMapDescription={true}
-									characterCount={37}
+									characterCount={30}
 									titleClassName={'kr-details'}
 									currentUser={currentUser}
 									diagramInstance={props.diagramInstance}
 								/>
 							</Box>
 							<Box className='kr-item-col2'>
+								<UserAvatarGroup
+									{...props}
+									contributorDetails={
+										krItem.okrViewKeyContributors &&
+										krItem.okrViewKeyContributors.filter((item: any, idx: any) => idx !== 0)
+									}
+									addButtonClassName='add-btn'
+									avatarClassName=''
+									isButtonVisible={false}
+									max={2}
+									loginUserAvatar={krItem.okrViewKeyContributors && krItem.okrViewKeyContributors[0]}
+									currentUser={currentUser}
+									contributorDetailsType={true}
+									alignmentMapTab={true}
+									contributorClassName={
+										'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
+									}
+									showTarget={true}
+									popoverNoModifiers={true}
+								/>
 								<OkrProgressBar
 									parentOkr={okr}
 									okr={krItem}

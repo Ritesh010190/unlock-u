@@ -464,7 +464,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												objName={okr?.name || ''}
 												description={okr?.keyNotes || ''}
 												alignmentMapDescription={true}
-												characterCount={92}
+												characterCount={tabFilter === 'compact' ? 78 : 92}
 												titleClassName={'cardTitle'}
 												diagramInstance={props.diagramInstance}
 											/>
@@ -601,11 +601,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										<Box className='usersAligned'>
 											<UserAvatarGroup
 												{...props}
-												loginUserAvatar={okr && okr.okrViewContributors && okr.okrViewContributors[0]}
+												loginUserAvatar={
+													okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors[0]
+												}
 												contributorDetails={
 													okr &&
-													okr.okrViewContributors &&
-													okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
+													okr.okrViewStandAloneContributors &&
+													okr.okrViewStandAloneContributors.filter((item: any, idx: any) => idx !== 0)
 												}
 												addButtonClassName='add-btn'
 												avatarClassName=''
@@ -615,9 +617,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												currentUser={currentUser}
 												contributorDetailsType={true}
 												poperContainer={false}
-												contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
+												contributorClassName={
+													'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
+												}
 												diagramInstance={props.diagramInstance}
 												alignmentMapTab={true}
+												showTarget={true}
+												popoverNoModifiers={true}
 											/>
 										</Box>
 
