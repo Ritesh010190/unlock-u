@@ -356,6 +356,7 @@ export const AddUser = (props) => {
 												onChange={(e, newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}
+												value={formData.designation}
 												renderInput={(params) => (
 													<TextField
 														{...params}
