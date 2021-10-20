@@ -681,7 +681,7 @@ export const getSignByType = (metricId, currencyId, okrMasterData) => {
 					metricDataMaster &&
 					metricDataMaster.length > 0 &&
 					metricDataMaster.find((item) => item.dataId === currencyId);
-				return currencyDetail?.name || defaultName;
+				return getCurrencyIcon(currencyDetail?.name || defaultName);
 			}
 			return getCurrencyIcon(defaultName);
 		}
