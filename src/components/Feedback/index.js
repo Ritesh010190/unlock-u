@@ -344,10 +344,10 @@ export default function Feedback(props) {
 			requestedTo = [feedbackDetail.employeeId];
 		}
 
-		if (type === 1) {
+		if (type === 1 || type === 2) {
 			const data = {
 				requestId: feedbackDetail.id,
-				requestType: feedbackDetail.typeId,
+				requestType: type === 2 ? type : feedbackDetail.typeId,
 				requestedTo,
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('thankyouFeedback'),
@@ -559,6 +559,7 @@ export default function Feedback(props) {
 					message={t('requestOnToOneMsg')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
+					objective={objective}
 				/>
 			)}
 			{modalWaringOpen && (
