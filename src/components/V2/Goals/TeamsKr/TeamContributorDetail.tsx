@@ -171,28 +171,30 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					<Box className='kr-field-row kr-assign-type'>
-						{/* <FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel> */}
-						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-								{krAssignmentTypes.map((item: any) =>
-									krContributorDetail?.goalTypeId == 1 && item.assignmentTypeId == 1 ? (
-										<></>
-									) : (
-										<OKRButton
-											key={`assignmentType-${item.assignmentTypeId}`}
-											className={item.activeButton ? item.activeButton : 2 === item.assignmentTypeId ? 'active' : ''}
-											disabled={true}
-											text={item.description}
-											handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
-										/>
-									)
-								)}
-							</ButtonGroup>
-						) : (
-							<></>
-						)}
-					</Box>
+					{krContributorDetail?.goalTypeId != 1 && (
+						<Box className='kr-field-row kr-assign-type'>
+							{/* <FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel> */}
+							{krAssignmentTypes && krAssignmentTypes.length ? (
+								<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+									{krAssignmentTypes.map((item: any) =>
+										krContributorDetail?.goalTypeId == 1 && item.assignmentTypeId == 1 ? (
+											<></>
+										) : (
+											<OKRButton
+												key={`assignmentType-${item.assignmentTypeId}`}
+												className={item.activeButton ? item.activeButton : 2 === item.assignmentTypeId ? 'active' : ''}
+												disabled={true}
+												text={item.description}
+												handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+											/>
+										)
+									)}
+								</ButtonGroup>
+							) : (
+								<></>
+							)}
+						</Box>
+					)}
 					<Box className='kr-field-row kr-no-edit-field'>
 						<TextField
 							className='kr-text-field'

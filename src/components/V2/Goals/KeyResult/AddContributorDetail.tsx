@@ -488,19 +488,17 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					<Box className='kr-field-row kr-assign-type'>
-						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
-						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup
-								className='kr-btn-group assignment-btns'
-								disableElevation
-								variant='contained'
-								color='primary'
-							>
-								{krAssignmentTypes.map((item: any) =>
-									krContributorDetail?.goalTypeId == 1 && item.assignmentTypeId == 1 ? (
-										<></>
-									) : (
+					{krContributorDetail?.goalTypeId != 1 && (
+						<Box className='kr-field-row kr-assign-type'>
+							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+							{krAssignmentTypes && krAssignmentTypes.length ? (
+								<ButtonGroup
+									className='kr-btn-group assignment-btns'
+									disableElevation
+									variant='contained'
+									color='primary'
+								>
+									{krAssignmentTypes.map((item: any) => (
 										<OKRButton
 											key={`assignmentType-${item.assignmentTypeId}`}
 											className={
@@ -514,13 +512,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											text={item.description}
 											handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 										/>
-									)
-								)}
-							</ButtonGroup>
-						) : (
-							<></>
-						)}
-					</Box>
+									))}
+								</ButtonGroup>
+							) : (
+								<></>
+							)}
+						</Box>
+					)}
 					{isWithParentObjective && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField
