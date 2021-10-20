@@ -576,7 +576,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const calloutForTitle = () => {
 		//Callout for KR Title Fiel
-		if (inputRefKrTitle) {
+		if (inputRefKrTitle && inputRefKrTitle.current) {
 			inputRefKrTitle.current.focus();
 		}
 		setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);

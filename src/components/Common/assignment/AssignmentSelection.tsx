@@ -62,6 +62,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					keyAttribute={{ ...kr, teamId: selectedTeams.length > 0 ? selectedTeams[0].id : 0 }}
 					objectiveDetail={okr}
 					year={props.year}
+					parentGoalTypeId={okr.goalTypeId}
 					goalTypeId={currentGoalId}
 					isContributorOnly={false}
 					actionType={'editKR'}
