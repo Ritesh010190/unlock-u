@@ -1886,28 +1886,28 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 
 			{openAddContributorDrawer && (
-					<BecomeContributor
-						{...props}
-						type={becomeAContributor ? 3 : 1}
-						becomeAContributor={becomeAContributor}
-						myGoalList={myGoalList}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						krAttrDateError={krAttrDateError}
-						handleAddContributor={handleAddContributor}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-						getCurrencyIcon={getCurrencyIcon}
-						selectedContributorDetails={selectedContributorDetails}
-						objectiveKRDetails={objectiveKRDetails}
-						setAssignmentTypeId={setAssignmentTypeId}
-						t={t}
-						setKRAttrDateError={setKRAttrDateError}
-						defaultKRDateError={defaultKRDateError}
-						okrMasterData={props.okrMasterData}
-						openDrawer={openAddContributorDrawer}
-						loader={loader}
-					/>
+				<BecomeContributor
+					{...props}
+					type={becomeAContributor ? 3 : 1}
+					becomeAContributor={becomeAContributor}
+					myGoalList={myGoalList}
+					krContributorDetailDashboard={krContributorDetailDashboard}
+					setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+					krAttrDateError={krAttrDateError}
+					handleAddContributor={handleAddContributor}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedContributorDetails={selectedContributorDetails}
+					objectiveKRDetails={objectiveKRDetails}
+					setAssignmentTypeId={setAssignmentTypeId}
+					t={t}
+					setKRAttrDateError={setKRAttrDateError}
+					defaultKRDateError={defaultKRDateError}
+					okrMasterData={props.okrMasterData}
+					openDrawer={openAddContributorDrawer}
+					loader={loader}
+				/>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
 			<Box

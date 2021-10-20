@@ -33,7 +33,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		durationCycleDetail,
 		type,
 		openDrawer,
-		loader
+		loader,
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [parentData, setParentData] = useState<any>({});
@@ -198,10 +198,11 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			moreButton={<></>}
 			handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
 			handleSaveClick={(event: any) => {
-				if(!becomeAContributor){
-					const datesDifferenceInDays = moment(
-						new Date(krContributorDetailDashboard.startDate || new Date())
-					).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+				if (!becomeAContributor) {
+					const datesDifferenceInDays = moment(new Date(krContributorDetailDashboard.startDate || new Date())).isAfter(
+						new Date(krContributorDetailDashboard.dueDate || new Date()),
+						'days'
+					);
 					if (Boolean(datesDifferenceInDays)) {
 						setKRAttrDateError({
 							error: t('startDateDueDateError'),
@@ -215,9 +216,10 @@ export const BecomeContributor: React.FC<any> = (props) => {
 						}
 					}
 				} else {
-					const datesDifferenceInDays = moment(
-						new Date(krContributorDetailDashboard.startDate || new Date())
-					).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
+					const datesDifferenceInDays = moment(new Date(krContributorDetailDashboard.startDate || new Date())).isAfter(
+						new Date(krContributorDetailDashboard.dueDate || new Date()),
+						'days'
+					);
 					if (Boolean(datesDifferenceInDays)) {
 						setKRAttrDateError({
 							error: t('startDateDueDateError'),
