@@ -11,7 +11,7 @@ import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { WithoutHttpDefaultOrigin } from '../../../config/constant';
+import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
 
 export default function Login(props) {
 	const staticData = {
@@ -85,19 +85,22 @@ export default function Login(props) {
 	};
 
 	const logoutUser = () => {
-		const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-		if (msalAccounts) {
-			instance.logoutRedirect({
-				account: msalAccounts,
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			});
-		} else {
-			instance.logoutRedirect({
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			});
-		}
-		//props.logoutAction();
+		// const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+		// if (msalAccounts) {
+		// 	instance.logoutRedirect({
+		// 		account: msalAccounts,
+		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+		// 	});
+		// } else {
+		// 	instance.logoutRedirect({
+		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
+		// 	});
+		// }
+		// //props.logoutAction();
+		// clearLocalStorage();
 		clearLocalStorage();
+		sessionStorage.clear();
+		window.location.href = AZURE_LOGOUTURI;
 	};
 
 	//AAD login

@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import {
 	Avatar,
 	Box,
@@ -16,6 +16,7 @@ import {
 	getOkrProgressDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getSignByType,
 	getTime,
 	getUserDetails,
 	getUserName,
@@ -25,6 +26,7 @@ import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { Enums } from '../../config/enums';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -41,8 +43,12 @@ interface ContributorDetailsProps {
 	alignmentMapPopover?: any;
 	isExternal?: boolean;
 	teamName?: string;
-	backGroundColorCode?: string;
-	colorCode?: string;
+	backGroundColorCode?: any;
+	colorCode?: any;
+	targetValue?: string;
+	metricId?: any;
+	currencyId?: any;
+	popoverNoModifiers?: any;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -68,6 +74,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		hideScore,
 		doNotAllowUserSelection,
 		showTeamDetails,
+		popoverNoModifiers,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -124,6 +131,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
+
+	const getTargetValueFormated = (targetValue: any, metricId: any, currencyId: any) => {
+		return (
+			<>
+				{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : targetValue}
+				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+			</>
+		);
+	};
 	return (
 		<Popper
 			className={
@@ -139,8 +156,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			placement='bottom-start'
 			modifiers={{
 				preventOverflow: {
-					enabled: alignmentMapPopover ? false : true,
-					boundariesElement: alignmentMapPopover ? 'window' : 'scrollParent',
+					enabled: popoverNoModifiers && alignmentMapPopover ? true : alignmentMapPopover ? false : true,
+					boundariesElement:
+						popoverNoModifiers && alignmentMapPopover
+							? 'scrollParent'
+							: alignmentMapPopover
+							? 'window'
+							: 'scrollParent',
 				},
 			}}
 			container={poperContainer === true ? anchorEl : document.body}
@@ -176,6 +198,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
+
 					{props.showEditHeader && (
 						<Box className='contributors-details-head'>
 							<Typography>{'Your all Contributor(s)'}</Typography>
@@ -190,13 +213,35 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						</Box>
 					)}
 
+					{props.showTarget && (
+						<Box className='contributors-details-head contributors-details-targethead'>
+							<Box className='col-1'>
+								<Box className='contributor-label'>
+									<Typography variant='body2'>{t('contributorsLabel')}</Typography>
+								</Box>
+							</Box>
+							<Box className='col-2'>
+								<Box className='contributor-label'>
+									<Typography variant='body2'>{t('target')}</Typography>
+								</Box>
+							</Box>
+							<Box className='col-3'>
+								<Box className='contributor-label'>
+									<Typography variant='body2'>{t('progress')}</Typography>
+								</Box>
+							</Box>
+						</Box>
+					)}
+
 					{popupView === 0 && (
 						<MenuList
-							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''}`}
+							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
+								props.showTarget ? 'show-target' : ''
+							}`}
 						>
 							{loginUserAvatar && (
 								<MenuItem>
-									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
+									<Box className='contributordetails-left ' onClick={() => onSelectedUser(loginUserAvatar)}>
 										<ListItemAvatar
 											className={
 												loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
@@ -263,19 +308,19 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											) : (
 												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
 											)}
-
-											{/* {loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
-												<Tooltip title={loginUserAvatar.designation} arrow>
-													<Typography variant='body2'>
-														{loginUserAvatar.designation.substring(0, 25) + '...'}
-													</Typography>
-												</Tooltip>
-											) : (
-												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
-											)} */}
-											{/* {loginUserAvatar.designation ? loginUserAvatar.designation : ''} */}
 										</Box>
 									</Box>
+									{props.showTarget && (
+										<Box className='contributordetails-middle'>
+											<Typography variant='body2'>
+												{getTargetValueFormated(
+													loginUserAvatar?.targetValue,
+													loginUserAvatar?.metricId,
+													loginUserAvatar?.currencyId
+												)}
+											</Typography>
+										</Box>
+									)}
 									{getScoreDetails(loginUserAvatar)}
 								</MenuItem>
 							)}
@@ -294,13 +339,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																src={item.imagePath || item.image}
 															/>
 														) : (
-															<Avatar
-																className='avatar-default'
-																// style={{
-																// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-																// 	color: getRandomColor(item.colorCode),
-																// }}
-															>
+															<Avatar className='avatar-default'>
 																{getUserName({
 																	firstName: item.firstName || '',
 																	lastName: item.lastName || '',
@@ -354,6 +393,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
+												{props.showTarget && (
+													<Box className='contributordetails-middle'>
+														<Typography variant='body2'>
+															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
+														</Typography>
+													</Box>
+												)}
 												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
 											</MenuItem>
 										)
@@ -380,13 +426,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	src={item.imagePath || item.image}
 																/>
 															) : (
-																<Avatar
-																	className='avatar-default'
-																	// style={{
-																	// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-																	// 	color: getRandomColor(item.colorCode),
-																	// }}
-																>
+																<Avatar className='avatar-default'>
 																	{getUserName({
 																		firstName: item.firstName || '',
 																		lastName: item.lastName || '',

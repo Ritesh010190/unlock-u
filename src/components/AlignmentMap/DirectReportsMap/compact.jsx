@@ -82,8 +82,6 @@ export default class DirectReportsMapCompact extends SampleBase {
 	}
 
 	diagramTemplate(node) {
-		// console.log('node-----', this.props, node.data);
-
 		if (Number(node.data.employeeId) === Number(this.props.userDetail.employeeId)) {
 			return <PeopleRootNode {...this.props} data={node} userDetail={this.props.userDetail} />;
 		}
