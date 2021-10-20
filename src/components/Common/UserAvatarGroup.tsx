@@ -136,7 +136,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						</Avatar>
 					))}
 				{Boolean(isCoach) &&
-					contributorDetails && contributorDetails.length &&
+					contributorDetails &&
+					contributorDetails.length &&
 					(contributorDetails[0].imagePath || contributorDetails[0].image ? (
 						<Avatar
 							className='contributor-owner'
@@ -153,7 +154,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							})}
 						</Avatar>
 					))}
-				{!isCoach && 
+				{!isCoach && (
 					<Fragment>
 						{contributorDetails && contributorDetails.length ? (
 							<AvatarGroup max={max || 10} className='contributor-list'>
@@ -192,7 +193,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							)
 						)}
 					</Fragment>
-				}
+				)}
 				{contributorDetailsType && (
 					<ContributorsListPopover
 						{...props}

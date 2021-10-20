@@ -612,7 +612,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											? okr.contributors
 													.slice(1, okr.contributors.length)
 													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											: okr.isCoach ? okr.contributors : []
+											: okr.isCoach
+											? okr.contributors
+											: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn'
@@ -912,10 +914,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																? kr.contributors.filter(
 																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
 																  )
-																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE 
-																? kr.contributors.filter(
-																	(itemKR: any) => !itemKR.isSource
-															  	)
+																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
 														addButtonClassName='add-btn'
