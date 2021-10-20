@@ -1886,18 +1886,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 
 			{openAddContributorDrawer && (
-				<OKRDrawer
-					drawerClassName={'okr-right-panel add-contributor-panel'}
-					open={openAddContributorDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={becomeAContributor ? t('becomeAContributor') : t('addAContributor')}
-					moreButton={<></>}
-					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
-					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
-					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-					hideDefaultButton={true}
-					loader={loader}
-				>
 					<BecomeContributor
 						{...props}
 						type={becomeAContributor ? 3 : 1}
@@ -1917,8 +1905,9 @@ export const OkrListing: React.FC<any> = (props) => {
 						setKRAttrDateError={setKRAttrDateError}
 						defaultKRDateError={defaultKRDateError}
 						okrMasterData={props.okrMasterData}
+						openDrawer={openAddContributorDrawer}
+						loader={loader}
 					/>
-				</OKRDrawer>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
 			<Box
