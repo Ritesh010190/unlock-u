@@ -460,18 +460,18 @@ export class DiagramSelectionHelper {
 	ToggleNodeVisibilityFalse(node: any, isStartNode: boolean,
 		isParent: boolean, isVirtual: boolean) {
 		let skipEdges = false;
-		if (!isStartNode && !node.data.isExpanded) {
-			skipEdges = true;
+		// if (!isStartNode && !node.data.isExpanded) {
+		// 	skipEdges = true;
+		// }
+		// if (!skipEdges) {
+		// if (isStartNode) {
+		let edgePropName = isParent ? 'inEdges' : 'outEdges';
+		let edges = node[edgePropName];
+		for (let i = 0; edges && i < edges.length; i++) {
+			this.ToggleEdges(edges[i], isParent, isVirtual);
 		}
-		if (!skipEdges) {
-			if (isStartNode) {
-				let edgePropName = isParent ? 'inEdges' : 'outEdges';
-				let edges = node[edgePropName];
-				for (let i = 0; edges && i < edges.length; i++) {
-					this.ToggleEdges(edges[i], isParent, isVirtual);
-				}
-			}
-		}
+		// }
+		// }
 		if (!isStartNode) {
 			this.SetNodeVisibility(node, false);
 		}
