@@ -208,7 +208,7 @@ export default class RelaxedMap extends SampleBase {
 			DiagramHelperUtil.TimerEnd('new bind layout end');
 
 			DiagramHelperUtil.TimerStart('new bind dia ins start');
-			// diagramInstance.dataBind();
+			diagramInstance.dataBind();
 			DiagramHelperUtil.TimerEnd('new bind dia ins  end');
 
 			return false;
