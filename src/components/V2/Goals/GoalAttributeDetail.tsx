@@ -117,15 +117,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
-			setObjDesc(true);
-			setAnchorElCallouts(inputRefOkrTitle.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('okrTitleGuidedText')),
-				text: `${t('okrTitleGuidedText')}`,
-				placement: 'left-start',
-				classname: '',
-			});
+			if (getLocalStorageItem('showCallouts')) {
+				setObjDesc(true);
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('okrTitleGuidedText')),
+					text: `${t('okrTitleGuidedText')}`,
+					placement: 'left-start',
+					classname: '',
+				});
+			}
 		}, 1000);
 		return () => {
 			clearTimeout(timeout);
@@ -188,7 +190,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 		setTimeout(() => {
 			var element = document.getElementById('inputRefAVirtualLink');
-			if (element) {
+			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
 			setAnchorElCallouts(inputRefOkrDate.current);

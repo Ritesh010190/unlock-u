@@ -47,6 +47,7 @@ import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -559,14 +560,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let teamData = getTeamData();
-		setKrDesc(true);
-		if (teamData === '') {
-			const timeout = setTimeout(() => {
-				calloutForTitle();
-			}, 1000);
-			return () => {
-				clearTimeout(timeout);
-			};
+		if (getLocalStorageItem('showCallouts')) {
+			setKrDesc(true);
+
+			if (teamData === '') {
+				const timeout = setTimeout(() => {
+					calloutForTitle();
+				}, 1000);
+				return () => {
+					clearTimeout(timeout);
+				};
+			}
 		}
 	}, [inputRefKrTitle]);
 
@@ -601,7 +605,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		//Callout for Progress Measure
 		setTimeout(() => {
 			var element = document.getElementById('inputRefAssignContributor');
-			if (element) {
+			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
 			if (porgressMeasureRef.current) {
