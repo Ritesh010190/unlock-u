@@ -64,7 +64,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
-		// console.log('type', type, goalAttributeModalProps);
 		// if (type === 1) {
 		// 	updateDueDate(goalAttributeModalProps.date);
 		// }

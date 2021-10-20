@@ -255,7 +255,6 @@ export class DiagramSelectionHelper {
 			this.SwapLeftPort(node, iconType);
 		}
 		this.ToggleExpand(node, iconType);
-		console.log(iconType + ' clicked!');
 	}
 	SwapRightPort(iconNode: any, iconType: string) {
 		let topNode = this.diagramIns.getNodeObject(iconNode.data.diagramParentId);
