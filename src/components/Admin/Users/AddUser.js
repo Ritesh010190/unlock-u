@@ -127,7 +127,7 @@ export const AddUser = (props) => {
 							handleDrawerClose('', 'success');
 						} else if (type === 1) {
 							//this for to show success message imediately
-							handleDrawerClose('', 'success', 1);
+							// handleDrawerClose('', 'success', 1);
 						}
 						if (props.isOrganization) {
 							props.fetchOrganization();
@@ -356,6 +356,7 @@ export const AddUser = (props) => {
 												onChange={(e, newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}
+												value={formData.designation}
 												renderInput={(params) => (
 													<TextField
 														{...params}
