@@ -58,7 +58,10 @@ const GlobalSearch = (props) => {
 				}
 			});
 			setUpdateValue && setUpdateValue(false);
-		}
+		} else if (!defaultValue) {
+            // to clear Global saerch component when default value is 0/null/blank
+            ref.current.clear();
+        }
 	}, [defaultValue]);
 
 	useEffect(() => {
