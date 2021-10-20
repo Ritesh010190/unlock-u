@@ -16,6 +16,7 @@ import {
 	getOkrProgressDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getSignByType,
 	getTime,
 	getUserDetails,
 	getUserName,
@@ -41,8 +42,8 @@ interface ContributorDetailsProps {
 	alignmentMapPopover?: any;
 	isExternal?: boolean;
 	teamName?: string;
-	backGroundColorCode?: string;
-	colorCode?: string;
+	backGroundColorCode?: any;
+	colorCode?: any;
 	targetValue?: string;
 	popoverNoModifiers?: any;
 }
@@ -310,7 +311,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									</Box>
 									{props.showTarget && (
 										<Box className='contributordetails-middle'>
-											<Typography variant='body2'>{loginUserAvatar?.targetValue}</Typography>
+											<Typography variant='body2'>
+												{getSignByType(loginUserAvatar?.metricId, loginUserAvatar?.currencyId, props.okrMasterData)}
+												{loginUserAvatar?.targetValue}
+											</Typography>
 										</Box>
 									)}
 									{getScoreDetails(loginUserAvatar)}
@@ -331,13 +335,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																src={item.imagePath || item.image}
 															/>
 														) : (
-															<Avatar
-																className='avatar-default'
-																// style={{
-																// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-																// 	color: getRandomColor(item.colorCode),
-																// }}
-															>
+															<Avatar className='avatar-default'>
 																{getUserName({
 																	firstName: item.firstName || '',
 																	lastName: item.lastName || '',
@@ -422,13 +420,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	src={item.imagePath || item.image}
 																/>
 															) : (
-																<Avatar
-																	className='avatar-default'
-																	// style={{
-																	// 	backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-																	// 	color: getRandomColor(item.colorCode),
-																	// }}
-																>
+																<Avatar className='avatar-default'>
 																	{getUserName({
 																		firstName: item.firstName || '',
 																		lastName: item.lastName || '',

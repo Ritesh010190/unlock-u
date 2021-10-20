@@ -2,8 +2,9 @@ import React from 'react';
 import moment from 'moment';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import _ from 'lodash';
-import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
+import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
 import CryptoJS from 'crypto-js'; //imports
+import { Enums } from './enums';
 
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
@@ -661,4 +662,44 @@ export const dateDifferenceInDays = (startDate, endDate) => {
 	const eDate = new Date(endDate);
 	const diff = (eDate - sDate) / (1000 * 60 * 60 * 24);
 	return diff;
+};
+
+export const getSignByType = (metricId, currencyId, okrMasterData) => {
+	if (metricId === Enums.ONE) {
+		//metric Type Percentage
+		return <PercentageIcon />;
+	} else if (metricId === Enums.TWO) {
+		//metric Type Currency
+		const defaultName = 'Dollar';
+		if (metricId === Enums.TWO && okrMasterData && okrMasterData?.metricMasters) {
+			const { metricMasters } = okrMasterData;
+			const currencyData =
+				metricMasters && metricMasters.length > 0 && metricMasters.find((item) => item.metricId === metricId);
+			if (currencyData) {
+				const { metricDataMaster } = currencyData;
+				const currencyDetail =
+					metricDataMaster &&
+					metricDataMaster.length > 0 &&
+					metricDataMaster.find((item) => item.dataId === currencyId);
+				return currencyDetail?.name || defaultName;
+			}
+			return getCurrencyIcon(defaultName);
+		}
+		return getCurrencyIcon(defaultName);
+	} else if (metricId === Enums.THREE) {
+		//metric Type Number
+		return <NumbersIcon />;
+	} else {
+		return '';
+	}
+};
+export const getMetricData = (okrMasterData, metricId) => {
+	const { metricMasters } = okrMasterData;
+	return metricMasters && metricMasters.length ? metricMasters.find((item) => item.metricId === metricId) : null;
+};
+export const getCurrencyData = (selectedMetric, currencyId) => {
+	const { metricDataMaster } = selectedMetric;
+	return metricDataMaster && metricDataMaster.length
+		? metricDataMaster.find((item) => item.dataId === currencyId)
+		: null;
 };
