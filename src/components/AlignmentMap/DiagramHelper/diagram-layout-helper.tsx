@@ -152,12 +152,13 @@ export class DiagramLayoutHelper {
 		if (!ismyOKR) {
 			currentNode.offsetY += diffY;
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
+			currentNode.dataBind();
 		}
 
-		currentNode.style.color = 'none';
-		setTimeout(() => {
-			DiagramHelperUtil.dataBind(currentNode);
-		}, 0);
+		//currentNode.style.color = 'none';
+		// setTimeout(() => {
+		// 	DiagramHelperUtil.dataBind(currentNode);
+		// }, 10);
 	}
 
 	PositionNodes(

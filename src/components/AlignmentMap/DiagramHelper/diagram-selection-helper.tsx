@@ -790,7 +790,7 @@ export class DiagramSelectionHelper {
 					+ '</div>'
 					+ '<svg width="60" height="22" fill="white" xmlns="http://www.w3.org/2000/svg">'
 					+ '<g>'
-					+ '<path d="M0,10 L15,0 L60,0 L60,20 L15,20 Z " visibility="visible" opacity="1" aria-label="0" stroke="rgba(57,158,247,255)" stroke-width="1" stroke-dasharray="none" fill="white"></path>'
+					+ '<path d="M0,10 L15,1 L60,1 L60,20 L15,20 Z " visibility="visible" opacity="1" aria-label="0" stroke="rgba(57,158,247,255)" stroke-width="1" stroke-dasharray="none" fill="white"></path>'
 					+ '</g>'
 					+ '</svg> '
 					+ '</div> '
