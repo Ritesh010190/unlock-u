@@ -26,6 +26,7 @@ import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { Enums } from '../../config/enums';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -312,8 +313,19 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									{props.showTarget && (
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
-												{getSignByType(loginUserAvatar?.metricId, loginUserAvatar?.currencyId, props.okrMasterData)}
-												{loginUserAvatar?.targetValue}
+												{loginUserAvatar?.metricId !== Enums.ONE
+													? getSignByType(loginUserAvatar?.metricId, loginUserAvatar?.currencyId, props.okrMasterData)
+													: ''}
+												{loginUserAvatar?.metricId === Enums.FIVE
+													? 'No Unit'
+													: loginUserAvatar?.metricId === Enums.FOUR && loginUserAvatar?.targetValue
+													? 'Yes'
+													: loginUserAvatar?.metricId === 4 && !loginUserAvatar?.targetValue
+													? 'No'
+													: loginUserAvatar?.targetValue}
+												{loginUserAvatar?.metricId === Enums.ONE
+													? getSignByType(loginUserAvatar?.metricId, loginUserAvatar?.currencyId, props.okrMasterData)
+													: ''}
 											</Typography>
 										</Box>
 									)}
