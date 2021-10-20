@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import {
 	Avatar,
 	Box,
@@ -46,6 +46,8 @@ interface ContributorDetailsProps {
 	backGroundColorCode?: any;
 	colorCode?: any;
 	targetValue?: string;
+	metricId?: any;
+	currencyId?: any;
 	popoverNoModifiers?: any;
 }
 
@@ -129,6 +131,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
+
+	const getTargetValueFormated = (targetValue: any, metricId: any, currencyId: any) => {
+		return (
+			<>
+				{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : targetValue}
+				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+			</>
+		);
+	};
 	return (
 		<Popper
 			className={
@@ -200,19 +212,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					{props.showEditHeader && (
-						<Box className='contributors-details-head'>
-							<Typography>{'Your all Contributor(s)'}</Typography>
-							<OKRButton
-								className='button-blue-text'
-								text={'Edit'}
-								icon={<EditIcon />}
-								handleClick={() => {
-									props.onEditHeaderclick && props.onEditHeaderclick();
-								}}
-							/>
-						</Box>
-					)}
+
 					{props.showTarget && (
 						<Box className='contributors-details-head contributors-details-targethead'>
 							<Box className='col-1'>
@@ -313,19 +313,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									{props.showTarget && (
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
-												{loginUserAvatar?.metricId !== Enums.ONE
-													? getSignByType(loginUserAvatar?.metricId, loginUserAvatar?.currencyId, props.okrMasterData)
-													: ''}
-												{loginUserAvatar?.metricId === Enums.FIVE
-													? 'No Unit'
-													: loginUserAvatar?.metricId === Enums.FOUR && loginUserAvatar?.targetValue
-													? 'Yes'
-													: loginUserAvatar?.metricId === 4 && !loginUserAvatar?.targetValue
-													? 'No'
-													: loginUserAvatar?.targetValue}
-												{loginUserAvatar?.metricId === Enums.ONE
-													? getSignByType(loginUserAvatar?.metricId, loginUserAvatar?.currencyId, props.okrMasterData)
-													: ''}
+												{getTargetValueFormated(
+													loginUserAvatar?.targetValue,
+													loginUserAvatar?.metricId,
+													loginUserAvatar?.currencyId
+												)}
 											</Typography>
 										</Box>
 									)}
@@ -403,7 +395,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												</Box>
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
-														<Typography variant='body2'>{item.targetValue}</Typography>
+														<Typography variant='body2'>
+															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
+														</Typography>
 													</Box>
 												)}
 												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
