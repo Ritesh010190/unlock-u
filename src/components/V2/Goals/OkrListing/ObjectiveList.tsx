@@ -1072,7 +1072,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 												{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
 													<Fragment>
-														{console.log('okr', okr)}
 														<ListItem className='okr-col2 contributors newKrList'>
 															<Box className='okr-col2'>
 																<Box className='contributors-avatar-group'>
