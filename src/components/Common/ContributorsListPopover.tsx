@@ -136,13 +136,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		return (
 			<>
 				{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
-				{metricId === Enums.FIVE
-					? 'No Unit'
-					: metricId === Enums.FOUR && targetValue
-					? 'Yes'
-					: metricId === 4 && !targetValue
-					? 'No'
-					: targetValue}
+				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : targetValue}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
 			</>
 		);
