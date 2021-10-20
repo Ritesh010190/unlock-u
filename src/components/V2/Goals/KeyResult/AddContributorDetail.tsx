@@ -469,7 +469,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					{type === 2 && (
+					{(type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName) && (
 						<Box className='kr-contributor-people'>
 							<UserAvatarGroup
 								contributorDetails={contributorDetail}
