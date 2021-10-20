@@ -205,9 +205,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * Method to stop event bubbling
 	 * @param e HTMLEvent
 	 */
-	const handleUserClickOnCard = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
+	const handleUserClickOnCard = (e: any, okr: any = null) => {
+		if ((okr && okr.edit) || !okr) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
@@ -448,7 +450,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-objective'>
+								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
