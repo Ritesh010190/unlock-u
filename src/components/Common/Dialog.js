@@ -56,7 +56,11 @@ export default function AlertDialog(props) {
 						<Button className='button-blue-text' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
 							{getButtonText(1)}
 						</Button>
-						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, props.objective.assignmentTypeId === 1 ? 2 : 1 )} color='primary'>
+						<Button
+							className='button-blue-filled'
+							onClick={(e) => handleCloseModal(e, props.objective.assignmentTypeId === 1 ? 2 : 1)}
+							color='primary'
+						>
 							{getButtonText(2)}
 						</Button>
 					</Fragment>

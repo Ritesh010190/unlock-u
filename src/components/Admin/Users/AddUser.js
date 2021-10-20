@@ -128,7 +128,6 @@ export const AddUser = (props) => {
 						} else if (type === 1) {
 							//this for to show success message imediately
 							// handleDrawerClose('', 'success', 1);
-							
 						}
 						if (props.isOrganization) {
 							props.fetchOrganization();
