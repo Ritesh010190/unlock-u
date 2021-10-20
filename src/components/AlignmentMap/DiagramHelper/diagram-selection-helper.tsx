@@ -270,18 +270,19 @@ export class DiagramSelectionHelper {
 				let link = this.GetConnector(oEdges[i]);
 				if (iconType === 'virtualcontributor') {
 					link.sourcePortID = topNode.ports[3].id;
+					link.dataBind();
 					if (i == 0 && topNode.data.isContributorExist) {
 						link.targetPortID = this.GetNode(link.targetID).ports[2].id;
+						link.dataBind();
 					}
 				} else {
 					link.sourcePortID = topNode.ports[1].id;
+					link.dataBind();
 					if (i == 0) {
 						link.targetPortID = this.GetNode(link.targetID).ports[0].id;
+						link.dataBind();
 					}
 				}
-				// setTimeout(() => {
-				// 	link.dataBind();
-				// }, -1);
 			}
 		}
 	}
@@ -396,16 +397,21 @@ export class DiagramSelectionHelper {
 	OnExpandOrCollapse(node: any, isStartNode: boolean, toggleVisibility: boolean,
 		isParent: boolean, isVirtual: boolean) {
 		if (toggleVisibility) {
-			this.ToggleVisibilityTrue(node, isParent, isVirtual);
+			this.ToggleVisibilityTrue(node, isStartNode, isParent, isVirtual);
 		}
 		else {
 			this.ToggleNodeVisibilityFalse(node, isStartNode, isParent, isVirtual);
 		}
 	}
 
-	ToggleVisibilityTrue(node: any, isParent: boolean, isVirtual: boolean) {
+	ToggleVisibilityTrue(node: any, isStartNode: boolean, isParent: boolean, isVirtual: boolean) {
 		let edgePropName = isParent ? 'inEdges' : 'outEdges';
 		let edges = node[edgePropName];
+		if (isVirtual) {
+			this.ToggleNodeVisibilityFalse(node, isStartNode, isParent, false);
+		} else {
+			this.ToggleNodeVisibilityFalse(node, isStartNode, isParent, true);
+		}
 		for (let i = 0; edges && i < edges.length; i++) {
 			var cId = edges[i];
 			let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
@@ -496,6 +502,7 @@ export class DiagramSelectionHelper {
 
 			this.SetNodeVisibility(connectedNode, false);
 			//this.laterVisibleObj.push(con);
+			this.SetConVisibility(con, false);
 
 		}
 	}

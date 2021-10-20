@@ -1655,6 +1655,11 @@
 		&.orphan-card {
 			.objective-section {
 				min-height: 171px;
+				border-radius: 6px;
+				background-color: #f1f3f4;
+				//border-radius: 6px;
+				border: 1px solid #cde4ef;
+				
 				.alignment-card-top {
 					.connect-icon {
 						display: none;
@@ -1676,16 +1681,16 @@
 			}
 		}
 	}
-	.orphan-card {
-		border-radius: 6px;
-		background-color: #f1f3f4;
-		//border-radius: 6px;
-		border: 1px solid #cde4ef;
-		.objective-section {
-			border: 0px;
-			background: none;
-		}
-	}
+	// .orphan-card {
+	// 	border-radius: 6px;
+	// 	background-color: #f1f3f4;
+	// 	//border-radius: 6px;
+	// 	border: 1px solid #cde4ef;
+	// 	.objective-section {
+	// 		border: 0px;
+	// 		background: none;
+	// 	}
+	// }
 	.MuiIconButton-root.connect-icon {
 		top: auto !important;
 		right: auto !important;
