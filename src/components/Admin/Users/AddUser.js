@@ -155,8 +155,9 @@ export const AddUser = (props) => {
 	};
 
 	const resetData = () => {
+		let formDataAddAdInviteUser = formData.addAdInviteUser; // saving selected value
 		setIsFormSubmit(false);
-		setFormData(staticData);
+		setFormData({ ...staticData, addAdInviteUser: formDataAddAdInviteUser });
 	};
 
 	useEffect(() => {

@@ -300,7 +300,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{console.log(okr)}
 									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
 									!isLocked &&
 									!currentUser &&

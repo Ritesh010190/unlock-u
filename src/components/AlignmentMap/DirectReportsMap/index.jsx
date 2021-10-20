@@ -70,9 +70,6 @@ export default class DirectReportsMap extends SampleBase {
 
 	render() {
 		const { directReportResult, organisationFilterData } = this.props;
-		//const { t } = useTranslation();
-		// console.log('directReportResult', directReportResult);
-		// console.log('org filter', organisationFilterData);
 		let alignmentData = [];
 		if (directReportResult.length <= 0) {
 			return (
