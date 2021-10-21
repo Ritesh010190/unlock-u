@@ -231,24 +231,26 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year){
+				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year) {
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
-					let saveCycleObject = {index: 0, quarter: {}};
-					let currentCycle = cycleDetail.cycleDetails.filter((x) => x.quarterDetails.reverse().some((y, index) => {
-						if(y.organisationCycleId === parseInt(cycleId)){
-							saveCycleObject = {
-								quarter: y,
-								index: `${index+1}${year}`
+					let saveCycleObject = { index: 0, quarter: {} };
+					let currentCycle = cycleDetail.cycleDetails.filter((x) =>
+						x.quarterDetails.reverse().some((y, index) => {
+							if (y.organisationCycleId === parseInt(cycleId)) {
+								saveCycleObject = {
+									quarter: y,
+									index: `${index + 1}${year}`,
+								};
 							}
-						}
-					}));
+						})
+					);
 					let cycleObj = {
 						cycleId: cycleId,
 						quarterData: saveCycleObject.quarter,
 						id: saveCycleObject.index,
 						year: year,
-						currentCycle: currentCycle
-					}
+						currentCycle: currentCycle,
+					};
 					store.dispatch(changeCycleId(cycleObj));
 				}
 				setRedirectDetails(redirectUrl, empId);

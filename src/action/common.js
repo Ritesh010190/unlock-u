@@ -176,7 +176,7 @@ export const getGuidedTourActivity = (data) => {
 	return () => {
 		return getGuidedTourActivityDataApi(data);
 	};
-}
+};
 
 //change cycle based on notification
 

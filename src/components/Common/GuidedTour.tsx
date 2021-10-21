@@ -198,7 +198,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		if (guideTourVisible) {
 			//GET Guided tour data via API
 			getGuidedTourData();
-			if(listOkrResult.toShowGuidedTour){
+			if (listOkrResult.toShowGuidedTour) {
 				props.getGuidedTourActivity(`isAnyActivity=${true}`);
 			}
 			//Stop body scroll if show Guided Tour
