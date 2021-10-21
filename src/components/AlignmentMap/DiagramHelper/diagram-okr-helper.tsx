@@ -90,9 +90,9 @@ export class DiagramOkrHelper {
 		} else {
 			style = !style
 				? {
-					strokeColor: 'none',
-					fill: 'none',
-				}
+						strokeColor: 'none',
+						fill: 'none',
+				  }
 				: style;
 			//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 			port = {
@@ -111,8 +111,7 @@ export class DiagramOkrHelper {
 		return port;
 	}
 	getPortFromNode(node: any, portId: string) {
-		if (node.ports && node.ports.length > 0)
-			return node.ports.find((p: any) => p.id == portId);
+		if (node.ports && node.ports.length > 0) return node.ports.find((p: any) => p.id == portId);
 		return null;
 	}
 	getPortPoints(node: any, type: string) {
@@ -215,10 +214,12 @@ export class DiagramOkrHelper {
 	CreateOkrNode(node: any, diagramIns: any) {
 		if (node.data) {
 			this.CreateOkrTopItem(node, diagramIns);
-			if (DiagramHelperUtil.MapType === MapTypes.Relax
-				|| DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
-				|| DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr
-				|| DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
+			if (
+				DiagramHelperUtil.MapType === MapTypes.Relax ||
+				DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.RelaxTeam
+			) {
 				this.CreateKrResultItems(node, diagramIns);
 			}
 		}
@@ -263,7 +264,7 @@ export class DiagramOkrHelper {
 					isContributorExist: data.isContributorExist,
 					isVirtualLink: data.isVirtualLink,
 					isParentOkr: data.isParentOkr,
-					expanded: false
+					expanded: false,
 				},
 				style: {
 					strokeColor: 'none',
@@ -291,7 +292,7 @@ export class DiagramOkrHelper {
 					isobjectiveType: data.objectiveType,
 					isactionLevel: data.actionLevel,
 					diagramParentId: node.id,
-					expanded: false
+					expanded: false,
 				},
 				style: {
 					strokeColor: 'none',
@@ -318,7 +319,7 @@ export class DiagramOkrHelper {
 					isContributorExist: data.isContributorExist,
 					isVirtualLink: data.isVirtualLink,
 					isMyOkr: data.isMyOkr,
-					expanded: false
+					expanded: false,
 				},
 				style: {
 					strokeColor: 'none',
@@ -349,7 +350,7 @@ export class DiagramOkrHelper {
 					isParentVirtualIcon: data.isParentVirtualIcon,
 					isParentVirtualLink: data.isParentVirtualLink,
 					isMyOkr: data.isMyOkr,
-					expanded: false
+					expanded: false,
 				},
 				style: {
 					strokeColor: 'none',
@@ -391,7 +392,7 @@ export class DiagramOkrHelper {
 					},
 					style: {
 						strokeColor: 'none',
-						fill: 'none'
+						fill: 'none',
 					},
 					//margin: { left: margin.left, top: startY, right: 0, bottom: 0 },
 					excludeFromLayout: true,
@@ -432,7 +433,11 @@ export class DiagramOkrHelper {
 	UpdateVirtualContributorIconOffsets(node: any, margin: any) {
 		let vContributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon_virtual');
 		if (vContributorIcon) {
-			if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+			if (
+				DiagramHelperUtil.MapType === MapTypes.Relax ||
+				DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr
+			) {
 				vContributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
 				// if (
 				// 	DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
@@ -601,7 +606,7 @@ export class DiagramOkrHelper {
 				},
 				annotations: [
 					{
-						content: text
+						content: text,
 					},
 				],
 				excludeFromLayout: true,
@@ -626,16 +631,14 @@ export class DiagramOkrHelper {
 				topdiaObj.offsetY = srcOkrNode.offsetY + srcOkrNode.height / 2 + 30;
 				DiagramHelperUtil.SetVisibility(topdiaObj, true);
 				DiagramHelperUtil.RefreshUI(topdiaObj);
-			}
-			else {
+			} else {
 				diagramIns.add(topInfoNode);
 			}
 			if (bottomdiaObj) {
 				bottomdiaObj.offsetY = targetOkrNode.offsetY - targetOkrNode.height / 2 - 30;
 				DiagramHelperUtil.SetVisibility(bottomdiaObj, true);
 				DiagramHelperUtil.RefreshUI(bottomdiaObj);
-			}
-			else {
+			} else {
 				diagramIns.add(btmInfoNode);
 			}
 
@@ -654,8 +657,7 @@ export class DiagramOkrHelper {
 			if (linkdiaObj) {
 				DiagramHelperUtil.SetVisibility(linkdiaObj, true);
 				DiagramHelperUtil.RefreshUI(linkdiaObj);
-			}
-			else {
+			} else {
 				diagramIns.add(linkObj);
 			}
 			let bottomLine = this.GetInfoLabelsObj(diagramIns, bottomLineId, 'connectors');
@@ -681,12 +683,10 @@ export class DiagramOkrHelper {
 				bottomLine.targetPoint = bottomLineObj.targetPoint;
 				DiagramHelperUtil.SetVisibility(bottomLine, true);
 				DiagramHelperUtil.RefreshUI(bottomLine);
-			}
-			else {
+			} else {
 				diagramIns.add(bottomLineObj);
 			}
-		}
-		else {
+		} else {
 			this.HideInfoLabelsObj(diagramIns, topNodeId, 'nodes');
 			this.HideInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
 			this.HideInfoLabelsObj(diagramIns, linkId, 'connectors');
@@ -725,8 +725,7 @@ export class DiagramOkrHelper {
 			node.width = w;
 			isUpdate = true;
 			DiagramHelperUtil.RefreshUI(node);
-		}
-		else {
+		} else {
 			node = {
 				id: id,
 				height: 20,
@@ -762,16 +761,15 @@ export class DiagramOkrHelper {
 			leftLine.sourcePoint = {
 				x: node.offsetX - okrNode.width / 2 - 30,
 				y: node.offsetY,
-			}
+			};
 			DiagramHelperUtil.RefreshUI(leftLine);
 			rightLine = diagramIns.connectors.find((c: any) => c.id === rightLineId);
 			rightLine.targetPoint = {
 				x: node.offsetX + okrNode.width / 2 + 30,
 				y: node.offsetY,
-			}
+			};
 			DiagramHelperUtil.RefreshUI(rightLine);
 		} else {
-
 			leftLine = {
 				id: leftLineId,
 				sourcePoint: {
@@ -786,7 +784,6 @@ export class DiagramOkrHelper {
 					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
 				},
 			};
-
 
 			rightLine = {
 				id: rightLineId,
