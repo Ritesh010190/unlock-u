@@ -90,6 +90,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const loginUserAvatar = getUserDetails();
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -1076,42 +1077,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<ListItem className='okr-col2 contributors newKrList'>
 															<Box className='okr-col2'>
 																<Box className='contributors-avatar-group'>
-																	{okr.isCoach === true ? (
-																		<Avatar
-																			className='contributor-owner'
-																			key={`user-icon`}
-																			alt={`${okr.ownerFirstName} ${okr.ownerLastName}`}
-																			src={okr.ownerImagePath || ''}
-																		>
-																			{getUserName({
-																				firstName: okr.ownerFirstName || '',
-																				lastName: okr.ownerLastName || '',
-																				fullName: `${okr.ownerFirstName} ${okr.ownerLastName}` || '',
-																			})}
-																		</Avatar>
-																	) : (
-																		<Avatar
-																			className='contributor-owner'
-																			key={`user-icon`}
-																			alt={`${okr.firstName} ${okr.lastName}`}
-																			src={okr.imagePath || ''}
-																		>
-																			{getUserName({
-																				firstName: okr.firstName || '',
-																				lastName: okr.lastName || '',
-																				fullName: okr.fullName || '',
-																			})}
-																		</Avatar>
+																	<UserAvatarGroup
+																		{...props}
+																		contributorDetails={item?.contributors}
+																		avatarClassName=''
+																		isButtonVisible={false}
+																		max={3}
+																		handleAddUserClick={() => {}}
+																		loginUserAvatar={
+																			okr?.isCoach === true
+																				? {
+																						firstName: okr?.ownerFirstName,
+																						lastName: okr?.ownerLastName,
+																						imagePath: okr?.ownerImagePath,
+																						employeeId: okr?.employeeId,
+																				  }
+																				: loginUserAvatar
+																		}
+																		currentUser={false}
+																		contributorDetailsType={true}
+																	/>
+																	{item?.contributors.length <= 0 && (
+																		<AvatarGroup max={3} className='contributor-list'>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																		</AvatarGroup>
 																	)}
-
-																	<AvatarGroup max={3} className='contributor-list'>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																	</AvatarGroup>
 																</Box>
 															</Box>
 														</ListItem>
