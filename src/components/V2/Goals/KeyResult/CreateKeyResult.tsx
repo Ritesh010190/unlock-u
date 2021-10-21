@@ -205,7 +205,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
-			if (formData.targetValue == 0 || formData.targetValue.trim() === '') {
+			if (!formData.targetValue || formData.targetValue == 0) {
 				setKRAttrDateError({
 					error: t('targetValueError'),
 					helperText: t('targetValueError'),

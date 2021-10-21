@@ -703,3 +703,8 @@ export const getCurrencyData = (selectedMetric, currencyId) => {
 		? metricDataMaster.find((item) => item.dataId === currencyId)
 		: null;
 };
+
+export const getMinDate = (date) => {
+	const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
+	return datesDifferenceInDays ? date : new Date();
+};
