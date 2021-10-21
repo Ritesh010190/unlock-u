@@ -602,12 +602,16 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 											<UserAvatarGroup
 												{...props}
 												loginUserAvatar={
-													okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors[0]
+													okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
+														? okr.okrViewStandAloneContributors.find((itemKR: any) => itemKR.isSource)
+														: okr
 												}
 												contributorDetails={
-													okr &&
-													okr.okrViewStandAloneContributors &&
-													okr.okrViewStandAloneContributors.filter((item: any, idx: any) => idx !== 0)
+													okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
+														? okr.okrViewStandAloneContributors.filter(
+																(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+														  )
+														: []
 												}
 												addButtonClassName='add-btn'
 												avatarClassName=''
@@ -709,6 +713,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												setdataUpdated={setdataUpdated}
 												// setGoalDetail={setdataUpdated}
 												keyData={dataUpdated.okr}
+												setCallOut={() => {}}
+												setAnchorElCallouts={() => {}}
 											/>
 										)}
 									</Box>
