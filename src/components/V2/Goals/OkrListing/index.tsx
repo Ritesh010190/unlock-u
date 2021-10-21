@@ -1886,39 +1886,28 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 
 			{openAddContributorDrawer && (
-				<OKRDrawer
-					drawerClassName={'okr-right-panel add-contributor-panel'}
-					open={openAddContributorDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={becomeAContributor ? t('becomeAContributor') : t('addAContributor')}
-					moreButton={<></>}
-					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
-					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
-					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-					hideDefaultButton={true}
+				<BecomeContributor
+					{...props}
+					type={becomeAContributor ? 3 : 1}
+					becomeAContributor={becomeAContributor}
+					myGoalList={myGoalList}
+					krContributorDetailDashboard={krContributorDetailDashboard}
+					setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+					krAttrDateError={krAttrDateError}
+					handleAddContributor={handleAddContributor}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedContributorDetails={selectedContributorDetails}
+					objectiveKRDetails={objectiveKRDetails}
+					setAssignmentTypeId={setAssignmentTypeId}
+					t={t}
+					setKRAttrDateError={setKRAttrDateError}
+					defaultKRDateError={defaultKRDateError}
+					okrMasterData={props.okrMasterData}
+					openDrawer={openAddContributorDrawer}
 					loader={loader}
-				>
-					<BecomeContributor
-						{...props}
-						type={becomeAContributor ? 3 : 1}
-						becomeAContributor={becomeAContributor}
-						myGoalList={myGoalList}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						krAttrDateError={krAttrDateError}
-						handleAddContributor={handleAddContributor}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-						getCurrencyIcon={getCurrencyIcon}
-						selectedContributorDetails={selectedContributorDetails}
-						objectiveKRDetails={objectiveKRDetails}
-						setAssignmentTypeId={setAssignmentTypeId}
-						t={t}
-						setKRAttrDateError={setKRAttrDateError}
-						defaultKRDateError={defaultKRDateError}
-						okrMasterData={props.okrMasterData}
-					/>
-				</OKRDrawer>
+				/>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
 			<Box

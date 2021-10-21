@@ -708,9 +708,9 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												dataUpdated={dataUpdated}
 												setdataUpdated={setdataUpdated}
 												// setGoalDetail={setdataUpdated}
-												keyData={dataUpdated.okr}												
-								                setCallOut={() => {}}
-								                setAnchorElCallouts={() => {}}
+												keyData={dataUpdated.okr}
+												setCallOut={() => {}}
+												setAnchorElCallouts={() => {}}
 											/>
 										)}
 									</Box>
