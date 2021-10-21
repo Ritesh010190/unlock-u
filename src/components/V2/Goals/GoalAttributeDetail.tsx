@@ -235,10 +235,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const resetTeam = async () => {
 		let goalAttributeData = Object.assign({}, goalsAttribute);
-		setUpdateModalProps(false);
+		await setUpdateModalProps(false);
 		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
 			kr.contributors = [];
 		});
+		objectiveDetail.teamOkrRequests = [];
+		objectiveDetail.teamId = 0;
+		objectiveDetail.teamName = '';
 		await setGoalsAttribute({
 			...goalsAttribute,
 			isCoach: isCoachValue,
@@ -347,7 +350,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			setGoalsAttribute({ ...goalsAttribute, teamId: 0 });
+			setGoalsAttribute({ ...goalsAttribute, teamId: 0, teamName: '', teamOkrRequests: [] });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -373,6 +376,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalsAttribute.ownerLastName = objectiveDetail.ownerLastName;
 			goalsAttribute.ownerImagePath = objectiveDetail.ownerImagePath;
 			goalsAttribute.ownerEmployeeCode = objectiveDetail.ownerEmployeeCode;
+		}
+
+		if (
+			objectiveDetail.isCoach !== undefined &&
+			goalsAttribute.isCoach === undefined &&
+			objectiveDetail.isCoach !== goalsAttribute.isCoach
+		) {
+			goalsAttribute.isCoach = objectiveDetail.isCoach;
+			setGoalsAttribute({
+				...goalsAttribute,
+				isCoach: objectiveDetail.isCoach,
+			});
 		}
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
@@ -410,17 +425,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					getUserTeams();
 				}
 			}
-		}
-		if (
-			objectiveDetail.isCoach !== undefined &&
-			goalsAttribute.isCoach === undefined &&
-			objectiveDetail.isCoach !== goalsAttribute.isCoach
-		) {
-			//goalsAttribute.isCoach = objectiveDetail.isCoach;
-			setGoalsAttribute({
-				...goalsAttribute,
-				isCoach: objectiveDetail.isCoach,
-			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
@@ -478,19 +482,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			} else if (parseInt(item.goalTypeId) === 1) {
 				setCurrentGoalId(item.goalTypeId);
 				setShowTeamsOkr(true);
-				setGoalsAttribute({
-					...goalsAttribute,
-					contributors: [],
-					score: 0,
-					goalTypeId: item.goalTypeId,
-					owner: loggedInUserDetail.employeeId,
-					ownerDesignation: loggedInUserDetail.designation,
-					ownerEmailId: loggedInUserDetail.employeeId,
-					ownerFirstName: loggedInUserDetail.firstName,
-					ownerLastName: loggedInUserDetail.lastName,
-					ownerImagePath: loggedInUserDetail.imagePath,
-					ownerEmployeeCode: loggedInUserDetail.employeeCode,
-				});
+				if (goalsAttribute.goalTypeId != item.goalTypeId) {
+					setGoalsAttribute({
+						...goalsAttribute,
+						contributors: [],
+						score: 0,
+						goalTypeId: item.goalTypeId,
+						/*owner: loggedInUserDetail.employeeId,
+						ownerDesignation: loggedInUserDetail.designation,
+						ownerEmailId: loggedInUserDetail.employeeId,
+						ownerFirstName: loggedInUserDetail.firstName,
+						ownerLastName: loggedInUserDetail.lastName,
+						ownerImagePath: loggedInUserDetail.imagePath,
+						ownerEmployeeCode: loggedInUserDetail.employeeCode,*/
+					});
+				}
 			} else {
 				assignmentSetter(item);
 			}
@@ -791,6 +797,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (modalProps.callReset === true) {
 				resetCon();
 			}
+			objectiveDetail.teamOkrRequests = [];
+			objectiveDetail.teamId = 0;
+			objectiveDetail.teamName = '';
 			await setGoalsAttribute({
 				...goalsAttribute,
 				isCoach: isCoachValue,
