@@ -236,59 +236,61 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		>
 			<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 				<Box className='okr-drawer-content'>
-					{becomeAContributor && goalTypeId() === Enums.ONE && (
-						<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
-					)}
-					<AddContributorDetail
-						{...props}
-						type={type}
-						goalList={myGoalList}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						defaultKRDashboardDateError={krAttrDateError}
-						onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-						selectedContributorDetails={selectedContributorDetails}
-						getCurrencyIcon={getCurrencyIcon}
-						objectiveDetail={objectiveKRDetails.okrDetails}
-						setAssignmentTypeId={setAssignmentTypeId}
-						keyAttribute={
-							objectiveKRDetails && objectiveKRDetails.krDetails
-								? objectiveKRDetails.krDetails
-								: objectiveKRDetails.okrDetails
-						}
-						keyData={
-							objectiveKRDetails && objectiveKRDetails.krDetails
-								? objectiveKRDetails.krDetails
-								: objectiveKRDetails.okrDetails
-						}
-					/>
-					{becomeAContributor && goalTypeId() === Enums.ONE && (
-						<AssignmentSelection
+					<Box className='okr-drawer-content-inner'>
+						{becomeAContributor && goalTypeId() === Enums.ONE && (
+							<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
+						)}
+						<AddContributorDetail
 							{...props}
+							type={type}
+							goalList={myGoalList}
+							krContributorDetailDashboard={krContributorDetailDashboard}
+							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+							defaultKRDashboardDateError={krAttrDateError}
+							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+							onSaveContributorDetailClick={onSaveContributorDetailClick}
+							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+							selectedContributorDetails={selectedContributorDetails}
+							getCurrencyIcon={getCurrencyIcon}
+							objectiveDetail={objectiveKRDetails.okrDetails}
+							setAssignmentTypeId={setAssignmentTypeId}
+							keyAttribute={
+								objectiveKRDetails && objectiveKRDetails.krDetails
+									? objectiveKRDetails.krDetails
+									: objectiveKRDetails.okrDetails
+							}
 							keyData={
 								objectiveKRDetails && objectiveKRDetails.krDetails
 									? objectiveKRDetails.krDetails
 									: objectiveKRDetails.okrDetails
 							}
-							kr={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-							okr={
-								objectiveKRDetails && objectiveKRDetails.okrDetails
-									? objectiveKRDetails.okrDetails
-									: objectiveKRDetails.krDetails
-							}
-							okrMasterData={okrMasterData}
-							durationCycleDetail={durationCycleDetail}
-							krAttrDateError={krAttrDateError}
-							updateData={updateData}
-							currentUser={props.currentUser}
 						/>
-					)}
+						{becomeAContributor && goalTypeId() === Enums.ONE && (
+							<AssignmentSelection
+								{...props}
+								keyData={
+									objectiveKRDetails && objectiveKRDetails.krDetails
+										? objectiveKRDetails.krDetails
+										: objectiveKRDetails.okrDetails
+								}
+								kr={
+									objectiveKRDetails && objectiveKRDetails.krDetails
+										? objectiveKRDetails.krDetails
+										: objectiveKRDetails.okrDetails
+								}
+								okr={
+									objectiveKRDetails && objectiveKRDetails.okrDetails
+										? objectiveKRDetails.okrDetails
+										: objectiveKRDetails.krDetails
+								}
+								okrMasterData={okrMasterData}
+								durationCycleDetail={durationCycleDetail}
+								krAttrDateError={krAttrDateError}
+								updateData={updateData}
+								currentUser={props.currentUser}
+							/>
+						)}
+					</Box>
 				</Box>
 				{modalProps.open && (
 					<AlertDialog
