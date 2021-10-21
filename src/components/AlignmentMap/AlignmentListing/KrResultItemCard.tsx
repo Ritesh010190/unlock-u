@@ -394,15 +394,22 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							<Box className='kr-item-col2'>
 								<UserAvatarGroup
 									{...props}
+									loginUserAvatar={
+										krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
+											? krItem.okrViewKeyContributors.find((itemKR: any) => itemKR.isSource)
+											: krItem
+									}
 									contributorDetails={
-										krItem.okrViewKeyContributors &&
-										krItem.okrViewKeyContributors.filter((item: any, idx: any) => idx !== 0)
+										krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
+											? krItem.okrViewKeyContributors.filter(
+													(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+											  )
+											: []
 									}
 									addButtonClassName='add-btn'
 									avatarClassName=''
 									isButtonVisible={false}
 									max={2}
-									loginUserAvatar={krItem.okrViewKeyContributors && krItem.okrViewKeyContributors[0]}
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									alignmentMapTab={true}
