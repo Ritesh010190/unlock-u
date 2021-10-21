@@ -66,7 +66,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, getOrganizationObjective } = props;
+	const { getCycleDetails, getOrganizationObjective, cycleDetailsAction } = props;
 	const { t } = useTranslation();
 
 	const history = useHistory();
@@ -267,6 +267,15 @@ export default function TenureNavigation(props) {
 			setStepper(updatedDetail);
 		}
 	};
+
+	const [cycleChanged, setCycleChanged] = useState(false);
+
+	useEffect(() => {
+		if(cycleDetailsAction.cycleId && stepper.length && !cycleChanged){
+			setCycleChanged(true);
+			redirectTo(cycleDetailsAction.id, cycleDetailsAction.quarterData, cycleDetailsAction.year);
+		}
+	}, [cycleDetailsAction, stepper]);
 
 	const handleTenureList = () => {
 		setOpenTenureList(true);

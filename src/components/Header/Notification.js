@@ -341,6 +341,7 @@ export default function Notification(props) {
 				setLocalStorageItem('goalType', goalType);
 				setLocalStorageItem('highlightGoal', id);
 				setLocalStorageItem('highlightGoalKey', id);
+				props.resetOkr();
 				handleNotificationClose();
 				history.push(HOME);
 				props.updateRoute(HOME);

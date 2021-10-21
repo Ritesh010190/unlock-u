@@ -6,6 +6,7 @@ import {
 	getUsersByIdAPI,
 	getOrganizationObjectiveApi,
 	getGuidedTourDataApi,
+	getGuidedTourActivityDataApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -168,5 +169,20 @@ export const getGuidedTourData = () => {
 			.catch((error) => {
 				dispatch(fetchGuidedTourDataFailed(error));
 			});
+	};
+};
+
+export const getGuidedTourActivity = (data) => {
+	return () => {
+		return getGuidedTourActivityDataApi(data);
+	};
+}
+
+//change cycle based on notification
+
+export const changeCycleId = (data) => {
+	return {
+		type: actionTypes.CHANGE_CYCLE,
+		data,
 	};
 };
