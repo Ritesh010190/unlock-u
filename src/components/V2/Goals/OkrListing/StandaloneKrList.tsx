@@ -11,6 +11,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import {
 	formatDate,
+	getMinDate,
 	getMonthDate,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -320,8 +321,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											}}
 											name={''}
 											showLabel={false}
-											minDate={okr?.startDate}
-											maxDate={new Date(currentCycleEndDate)}
+											minDate={getMinDate(
+												okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+											)}
+											maxDate={
+												okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+											}
 											error={''}
 											helperText={''}
 											format='MMM d'

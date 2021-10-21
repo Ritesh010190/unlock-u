@@ -28,6 +28,7 @@ import {
 import { Enums } from '../../../config/enums';
 import {
 	formatDate,
+	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getReadTimer,
@@ -447,10 +448,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
-	const getMinDate = (date: any) => {
-		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
-		return datesDifferenceInDays ? date : new Date();
-	};
 	const handleDescChange = () => {
 		setObjDesc((prev) => !prev);
 	};
@@ -1422,8 +1419,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={''}
 								showLabel={false}
-								minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
-								maxDate={new Date(currentCycleEndDate)}
+								minDate={getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								)}
+								maxDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: new Date(currentCycleEndDate)
+								}
 								error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
 								helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
 								format='MMM d, yyyy'
