@@ -47,7 +47,6 @@ export class DiagramLayoutHelper {
 			diagramInstance.nodes.forEach((n: any) => {
 				n.offsetX = 0;
 				n.offsetY = 0;
-				// n.dataBind();
 			});
 		}
 
@@ -55,6 +54,7 @@ export class DiagramLayoutHelper {
 			startY = startY ? startY : 60;
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, false, true);
+			DiagramHelperUtil.RefreshDiagram(diagramInstance);
 
 			let vSpace: number = 30;
 			if (
@@ -64,7 +64,6 @@ export class DiagramLayoutHelper {
 				vSpace = 15;
 			}
 			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrNodes[i], vSpace);
-			//myOkrNodes[i].dataBind();
 		}
 		if (isInitialLoad) {
 			DiagramHelperUtil.TimerEnd('diagram top label start');
@@ -81,7 +80,7 @@ export class DiagramLayoutHelper {
 		// DiagramHelperUtil.TimerStart('overview update start');
 		// // if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
 		// // 	diagramOkrHelper.ref_overview.current.updateOverview();
-		// //diagramInstance.dataBind();
+		DiagramHelperUtil.RefreshDiagram(diagramInstance);
 		// DiagramHelperUtil.TimerEnd('overview update start');
 	}
 
@@ -138,7 +137,6 @@ export class DiagramLayoutHelper {
 		DiagramHelperUtil.TimerStart('over');
 		// if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
 		// 	diagramOkrHelper.ref_overview.current.updateOverview();
-		//diagramInstance.dataBind();
 		DiagramHelperUtil.TimerEnd('over');
 	}
 
@@ -152,7 +150,7 @@ export class DiagramLayoutHelper {
 		if (!ismyOKR) {
 			currentNode.offsetY += diffY;
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
-			currentNode.dataBind();
+			DiagramHelperUtil.RefreshUI(currentNode);
 		}
 
 		//currentNode.style.color = 'none';
@@ -179,8 +177,8 @@ export class DiagramLayoutHelper {
 			if (DiagramHelperUtil) {
 				var con = DiagramHelperUtil.connectorCollections[currentNode.id];
 				if (con) {
-					con.visible = true;
-					con.dataBind();
+					DiagramHelperUtil.SetVisibility(con, true);
+					DiagramHelperUtil.RefreshUI(con);
 				}
 			}
 
@@ -340,7 +338,7 @@ export class DiagramLayoutHelper {
 			diagramInstance.scrollSettings = {
 				verticalOffset: myOkrData.length < len ? 80 : 0,
 			};
-			diagramInstance.dataBind();
+			DiagramHelperUtil.RefreshUI(diagramInstance);
 		}
 	}
 	//#endregion

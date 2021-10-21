@@ -184,6 +184,7 @@ export default class RelaxedMap extends SampleBase {
 			if (this.props.tabFilter == 'relaxed') {
 				diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 				diagramSelectionHelper.RemoveAllSelection();
+				diagramSelectionHelper.RemoveVirualLink();
 			}
 			DiagramHelperUtil.TimerStart('new bind');
 			for (let i = 0; i < nodes.length; i++) {
@@ -208,9 +209,9 @@ export default class RelaxedMap extends SampleBase {
 			DiagramHelperUtil.TimerEnd('new bind layout end');
 
 			DiagramHelperUtil.TimerStart('new bind dia ins start');
-			diagramInstance.dataBind();
+			DiagramHelperUtil.RefreshDiagram(diagramInstance);
 			DiagramHelperUtil.TimerEnd('new bind dia ins  end');
-
+			this.updateOverview();
 			return false;
 		}
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
@@ -351,13 +352,13 @@ export default class RelaxedMap extends SampleBase {
 				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
-					helperNode.dataBind();
+					DiagramHelperUtil.RefreshUI(helperNode);
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
-					helperNode.dataBind();
+					DiagramHelperUtil.RefreshUI(helperNode);
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 			}
@@ -498,29 +499,17 @@ export default class RelaxedMap extends SampleBase {
 		if (diagramInstance && diagramInstance.nodes) {
 			diagramInstance.layout.type = "None";
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
-			diagramOkrHelper.CreateOkrNodes(diagramInstance);
+			diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramSelectionHelper);
 			this.layoutDiagram();
-			// let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-			// for (let i = 0; i < nodes.length; i++) {
-			// 	let n = nodes[i];
-			// 	n.style.strokeColor = '#9CD3FF';
-			// 	n.style.fill = 'white';
-			// 	n.dataBind();
-			// }
-			// diagramInstance.reset();
-			// diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-			// //setScaleValuePopper(diagramInstance);
-			// //diagramInstance.dataBind();
-			// scaleValue = diagramInstance.scrollSettings.currentZoom;
-			// //console.log('Dynamic creation done');
+			DiagramHelperUtil.RefreshDiagram(diagramInstance);
 		}
 	}
 	layoutDiagram() {
 		if (diagramInstance) {
 			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			diagramOkrHelper['ref_overview'] = ref_overview;
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, true);
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			//this.updateOverview();
 		}
 	}
@@ -547,7 +536,6 @@ export default class RelaxedMap extends SampleBase {
 				break;
 		}
 		diagramOkrHelper.Reset();
-
 	}
 	render() {
 		this.setMapType()
@@ -673,6 +661,7 @@ export default class RelaxedMap extends SampleBase {
 								background: {
 									color: 'none',
 								},
+								scrollLimit: 'Infinity'
 							}}
 							scrollChange={() => {
 								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
@@ -697,13 +686,19 @@ function updateSizeOnTabSwitch(obj) {
 	if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
 		obj.width = 300;
 	}
-	obj.ports = [
-		diagramOkrHelper.getLeftPort(obj),
-		diagramOkrHelper.getRightPort(obj),
-		diagramOkrHelper.getVLeftPort(obj),
-		diagramOkrHelper.getVRightPort(obj),
-	];
-	// obj.dataBind();
+	if (!obj.ports || obj.ports.length == 0) {
+		obj.ports = [
+			diagramOkrHelper.getLeftPort(obj),
+			diagramOkrHelper.getRightPort(obj),
+			diagramOkrHelper.getVLeftPort(obj),
+			diagramOkrHelper.getVRightPort(obj),
+		];
+	} else {
+		let portTyes = ['left', 'right', 'v-left', 'v-right'];
+		for (let i = 0; i < obj.ports.length; i++) {
+			diagramOkrHelper.getPort(obj, portTyes[i]);
+		}
+	}
 }
 //sets default value for Node.
 function nodeDefaults(obj, diagram) {

@@ -1881,6 +1881,7 @@
 	border: 1px solid $backgroundColor13;
 	@include border-radius(6px);
 	box-shadow: 0px 10px 30px $color9Light2;
+	overflow: hidden;
 }
 
 .overview-dragger {

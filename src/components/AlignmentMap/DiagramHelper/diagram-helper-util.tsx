@@ -7,7 +7,7 @@ export enum MapTypes {
 	UltraCompactViewTeam = 5,
 }
 export class DiagramHelperUtil {
-	
+
 	constructor() { }
 	static MapType: MapTypes;
 	static nodeSelectedStyle = {
@@ -74,7 +74,17 @@ export class DiagramHelperUtil {
 				obj.id.indexOf('krResItem_') >= 0)
 		);
 	}
-
+	static GetNode(nodeId: string, diagramIns: any) {
+		let nodeModel;
+		if (diagramIns) {
+			nodeModel = diagramIns.nodes.find((n: any) => n.id === nodeId);
+		}
+		return nodeModel;
+	}
+	static GetConnector(connectorId: string, diagramIns: any) {
+		let connModel = diagramIns.connectors.find((c: any) => c.id === connectorId);
+		return connModel;
+	}
 	static datetime: any;
 
 	static TimerStart(message: any) {
@@ -89,20 +99,35 @@ export class DiagramHelperUtil {
 		console.log(message + "   " + timeSpent);
 	}
 
-	static dataBind(obj: any) {
+	static RefreshDiagram(diagramins: any) {
+		if (diagramins && diagramins.dataBind) {
+			//DiagramHelperUtil.TimerStart('databind start - :' + obj.id);
+			diagramins.dataBind();
+			//DiagramHelperUtil.TimerEnd('databind end - :' + obj.id);
+		}
+	}
+	static RefreshUI(obj: any) {
 		if (obj && obj.dataBind) {
 			//DiagramHelperUtil.TimerStart('databind start - :' + obj.id);
-			obj.dataBind();
+			//obj.dataBind();
 			//DiagramHelperUtil.TimerEnd('databind end - :' + obj.id);
 		}
 	}
 
 	static connectorCollections: any[] = [];
-	
+
 	static SetVisibility(n: any, visibility: boolean) {
 		if (n) {
-			n.visible = visibility;			
-			n.dataBind();
+			n.visible = visibility;
+			if (n.data) n.data.visible = visibility;
+			//this.RefreshUI(n);
+			// setTimeout(() => {
+			// 	let el = document.getElementById(n.id + "_content_html_element");
+			// 	if (el) {
+			// 		let visibleAttr = visibility ? 'visible' : 'hidden';
+			// 		el.style.visibility = visibleAttr;
+			// 	}
+			// }, 0);
 		}
 	}
 }
