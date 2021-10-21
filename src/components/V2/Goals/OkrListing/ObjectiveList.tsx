@@ -914,7 +914,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-														showTarget={true}
 													/>
 												) : (
 													<UserAvatarGroup
