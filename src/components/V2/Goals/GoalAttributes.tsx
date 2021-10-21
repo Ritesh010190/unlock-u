@@ -47,11 +47,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	});
 	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
 	const [isCoachValue, setIsCoachValue] = useState<boolean>(
-		goalDetail.actionType === 'editGoal' && goalsAttribute && goalsAttribute.isCoach ? 
-			goalsAttribute.isCoach : 
-			goalDetail.actionType !== 'editGoal' && objectiveDetail?.isCoach ?
-			objectiveDetail.isCoach : 
-			false
+		goalDetail.actionType === 'editGoal' && goalsAttribute && goalsAttribute.isCoach
+			? goalsAttribute.isCoach
+			: goalDetail.actionType !== 'editGoal' && objectiveDetail?.isCoach
+			? objectiveDetail.isCoach
+			: false
 	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {

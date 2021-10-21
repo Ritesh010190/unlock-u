@@ -538,9 +538,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
 								}
 								helperText={
-									(defaultKRDashboardDateError.type === 'objectiveName' &&
-												defaultKRDashboardDateError?.helperText) ||
-										  ''
+									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText) ||
+									''
 								}
 								rows={2}
 								label={t('objective')}
@@ -563,9 +562,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								});
 							}}
 							multiline
-							error={
-								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''
-							}
+							error={(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
 								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
 							}
@@ -592,9 +589,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
 							maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
-							error={
-								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''
-							}
+							error={(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
 								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
 							}
@@ -689,13 +684,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
-												(defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) || ''
 											}
 											helperText={
 												(defaultKRDashboardDateError.type === 'startValue' &&
-															defaultKRDashboardDateError?.helperText) ||
-													  ''
+													defaultKRDashboardDateError?.helperText) ||
+												''
 											}
 											onChange={(event: any) => {
 												// event.preventDefault();
@@ -740,14 +734,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
-												(defaultKRDashboardDateError.type === 'targetValue' &&
-															defaultKRDashboardDateError?.error) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.error) || ''
 											}
 											helperText={
 												(defaultKRDashboardDateError.type === 'targetValue' &&
-															defaultKRDashboardDateError?.helperText) ||
-													  ''
+													defaultKRDashboardDateError?.helperText) ||
+												''
 											}
 											onChange={(event: any) => {
 												// event.preventDefault();

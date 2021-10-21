@@ -350,7 +350,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			setGoalsAttribute({ ...goalsAttribute, teamId: 0, teamName:'',teamOkrRequests: [] });
+			setGoalsAttribute({ ...goalsAttribute, teamId: 0, teamName: '', teamOkrRequests: [] });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -377,7 +377,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalsAttribute.ownerImagePath = objectiveDetail.ownerImagePath;
 			goalsAttribute.ownerEmployeeCode = objectiveDetail.ownerEmployeeCode;
 		}
-		
+
 		if (
 			objectiveDetail.isCoach !== undefined &&
 			goalsAttribute.isCoach === undefined &&
@@ -482,7 +482,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			} else if (parseInt(item.goalTypeId) === 1) {
 				setCurrentGoalId(item.goalTypeId);
 				setShowTeamsOkr(true);
-				if(goalsAttribute.goalTypeId != item.goalTypeId) {
+				if (goalsAttribute.goalTypeId != item.goalTypeId) {
 					setGoalsAttribute({
 						...goalsAttribute,
 						contributors: [],
