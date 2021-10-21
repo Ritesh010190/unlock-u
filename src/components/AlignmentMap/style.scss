@@ -1407,7 +1407,7 @@
 		}
 	}
 }
-.alignment-teams-card {
+/*.alignment-teams-card {
 	.MuiIconButton-root {
 		&.connect-icon {
 			&.connect-icon-first.connect-icon-arrow {
@@ -1467,7 +1467,7 @@
 			}
 		}
 	}
-}
+}*/
 .alignment-create-card {
 	padding-left: 4%;
 	padding-right: 4%;
@@ -1632,15 +1632,16 @@
 			left: 0px;
 		}
 	}
-	//.alignment-card,
-	.okr-tabpanel-card {
-		border: 0;
-		border-radius: 0px;
+	.alignment-card
+	//.okr-tabpanel-card
+	{
+		//border: 0;
+		//border-radius: 0px;
 		// box-shadow: none;
-		padding: 0px;
-		min-width: 30em;
-		cursor: default;
-		border: 1px solid $backgroundColor13;
+		//padding: 0px;
+		//min-width: 30em;
+		//cursor: default;
+		//border: 1px solid $backgroundColor13;
 		&:hover {
 			//@include box-shadow(0px 10px 30px $color3Light3);
 		}
