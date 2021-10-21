@@ -22,6 +22,7 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/S
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -396,7 +397,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<Fragment>
 										<Box className='okr-col2 contributors'>
 											<Box className='contributors-avatar-group'>
-												<Avatar
+												{/* <Avatar
 													className='contributor-owner'
 													key={`user-icon-${loginUserAvatar.employeeId}`}
 													alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
@@ -415,7 +416,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													<Skeleton variant='circle' animation={false}>
 														<Avatar />
 													</Skeleton>
-												</AvatarGroup>
+												</AvatarGroup> */}
+												<UserAvatarGroup
+													{...props}
+													contributorDetails={keyData?.contributors}
+													avatarClassName=''
+													isButtonVisible={false}
+													max={3}
+													handleAddUserClick={() => {}}
+													loginUserAvatar={loginUserAvatar}
+													currentUser={false}
+													contributorDetailsType={true}
+												/>
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
