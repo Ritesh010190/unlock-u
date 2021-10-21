@@ -11,6 +11,7 @@ import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -167,7 +168,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							<Fragment>
 								<Box className='okr-col2 contributors'>
 									<Box className='contributors-avatar-group'>
-										<Avatar
+										{/* <Avatar
 											className='contributor-owner'
 											key={`user-icon-${loginUserAvatar.employeeId}`}
 											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
@@ -186,7 +187,28 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											<Skeleton variant='circle' animation={false}>
 												<Avatar />
 											</Skeleton>
-										</AvatarGroup>
+										</AvatarGroup> */}
+										<UserAvatarGroup
+											{...props}
+											contributorDetails={objectiveDetail?.contributors}
+											avatarClassName=''
+											isButtonVisible={false}
+											max={3}
+											handleAddUserClick={() => {}}
+											loginUserAvatar={
+												objectiveDetail?.isCoach === true
+													? {
+															firstName: objectiveDetail?.firstName,
+															lastName: objectiveDetail?.lastName,
+															imagePath: objectiveDetail?.ownerImagePath,
+															employeeId: objectiveDetail?.employeeId,
+													  }
+													: loginUserAvatar
+											}
+											currentUser={false}
+											contributorDetailsType={true}
+											showTarget={false}
+										/>
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
