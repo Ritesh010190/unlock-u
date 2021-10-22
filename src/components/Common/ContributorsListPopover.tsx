@@ -13,6 +13,7 @@ import {
 	Typography,
 } from '@material-ui/core';
 import {
+	abbreviateNumber,
 	getOkrProgressDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -136,7 +137,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		return (
 			<>
 				{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
-				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : targetValue}
+				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue)}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
 			</>
 		);
