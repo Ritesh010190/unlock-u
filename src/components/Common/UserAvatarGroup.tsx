@@ -118,8 +118,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				className='contributors-avatar-group'
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
-				onMouseOver={isOnHoverVisible && handleOpen}
-				onMouseLeave={isOnHoverVisible && handleClose}
+				onClick={isOnHoverVisible && handleOpen}
+				//onMouseLeave={isOnHoverVisible && handleClose}
 			>
 				{Boolean(loginUserAvatar) &&
 					loginUserAvatar &&

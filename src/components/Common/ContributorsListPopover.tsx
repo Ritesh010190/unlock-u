@@ -29,8 +29,8 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
-	firstName?: String;
-	lastName?: String;
+	firstName?: any;
+	lastName?: any;
 	imagePath?: string;
 	image?: string;
 	fullName?: String;
@@ -272,7 +272,20 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributor-info'>
 											<ListItemText
 												className='contributor-name'
-												primary={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+												primary={
+													props.showTarget &&
+													loginUserAvatar?.firstName &&
+													loginUserAvatar?.lastName &&
+													(loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
+														<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+															<Typography className='tooltip-text' component='span' variant='inherit'>
+																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
+															</Typography>
+														</Tooltip>
+													) : (
+														`${loginUserAvatar?.firstName} ${loginUserAvatar?.lastName}`
+													)
+												}
 												secondary={
 													Boolean(loginUserAvatar.userType) ||
 													loginUserAvatar?.userType === '' ||
@@ -351,7 +364,20 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<Box className='contributor-info'>
 														<ListItemText
 															className='contributor-name'
-															primary={`${item.firstName} ${item.lastName}`}
+															primary={
+																props.showTarget &&
+																item?.firstName &&
+																item?.lastName &&
+																(item?.firstName + item?.lastName).length > 15 ? (
+																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																		<Typography className='tooltip-text' component='span' variant='inherit'>
+																			{item?.firstName + ' ' + item?.lastName}
+																		</Typography>
+																	</Tooltip>
+																) : (
+																	`${item?.firstName} ${item?.lastName}`
+																)
+															}
 															secondary={`${
 																Boolean(item?.userType) || item?.userType === '' || item?.userType === null
 																	? item.userType === null
