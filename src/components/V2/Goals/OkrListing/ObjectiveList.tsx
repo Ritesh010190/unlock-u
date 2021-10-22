@@ -669,7 +669,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setModalPropsOKR({
 														open: true,
 														type: 'updateDateForOKR',
-														message: t('updateObjectiveAttribute'),
+														message:
+															okr?.contributors.length > 1
+																? t('updateObjAttrNoContributor')
+																: t('updateObjectiveAttribute'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});
@@ -956,7 +959,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-														showTarget={true}
 													/>
 												)}
 											</ListItem>
