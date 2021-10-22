@@ -168,26 +168,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							<Fragment>
 								<Box className='okr-col2 contributors'>
 									<Box className='contributors-avatar-group'>
-										{/* <Avatar
-											className='contributor-owner'
-											key={`user-icon-${loginUserAvatar.employeeId}`}
-											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-											src={loginUserAvatar.imagePath || ''}
-										>
-											{getUserName({
-												firstName: loginUserAvatar.firstName || '',
-												lastName: loginUserAvatar.lastName || '',
-												fullName: loginUserAvatar.fullName || '',
-											})}
-										</Avatar>
-										<AvatarGroup max={3} className='contributor-list'>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-										</AvatarGroup> */}
 										<UserAvatarGroup
 											{...props}
 											contributorDetails={objectiveDetail?.contributors}
@@ -198,8 +178,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											loginUserAvatar={
 												objectiveDetail?.isCoach === true
 													? {
-															firstName: objectiveDetail?.firstName,
-															lastName: objectiveDetail?.lastName,
+															firstName: objectiveDetail?.ownerFirstName,
+															lastName: objectiveDetail?.ownerLastName,
 															imagePath: objectiveDetail?.ownerImagePath,
 															employeeId: objectiveDetail?.employeeId,
 													  }

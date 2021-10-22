@@ -6,6 +6,7 @@ import {
 	GET_USER_BY_ID,
 	GET_ORGANIZATION_OBJECTIVE,
 	GUIDED_TOUR,
+	GUIDED_TOUR_ANY_ACTIVITY,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -17,3 +18,4 @@ export const getOrganizationObjectiveApi = (data) => getRequest(`${GET_ORGANIZAT
 
 /**Guided tour */
 export const getGuidedTourDataApi = (data) => getRequest(`${GUIDED_TOUR}`, data);
+export const getGuidedTourActivityDataApi = (data) => getRequest(`${GUIDED_TOUR_ANY_ACTIVITY}?${data}`, data);
