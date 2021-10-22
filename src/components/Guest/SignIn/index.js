@@ -12,7 +12,7 @@ import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthentic
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
-import {callLoginPostAPI} from '../../../config/graph';
+import { callLoginPostAPI } from '../../../config/graph';
 export default function Login(props) {
 	const staticData = {
 		loadingMessage: 'Loading..',
@@ -142,58 +142,64 @@ export default function Login(props) {
 	useEffect(() => {
 		let queryString = props.location.search.split('?code=');
 		let id = queryString[1] ? queryString[1] : '';
-	
+
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		if (id !== '') {
-	     callLoginPostAPI(id).then(response =>{
-		   if(response && response.entity)
-		   {
-			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+			callLoginPostAPI(id).then((response) => {
+				if(response.status==401)
+		 {
+		  clearLocalStorage();
+		   sessionStorage.clear();
+		   window.location.href = LOGOUT_INITIATOR_URL;
+		 }
+		 else{
+				if (response && response.entity) {
+					const origin =
+						window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 
-			setLocalStorageItem('tokenId', JSON.stringify(response.entity.id_token));
-			setLocalStorageItem('accessTokenId', JSON.stringify(response.entity.access_token));
-			setLocalStorageItem('signInStatus', 200);
-			props.tenantAction({ subDomain: origin, emailId: response.entity.email_id })
-							.then((resp) => {
-								setLocalStorageItem(
-									'TenantId',
-									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
-								);
-								//avoid multiple calls
-								if (resp.data.status === 200) {
-									setFormData({ ...formData, loadingMessage: 'Welcome ' + response.entity.email_id + '...' });
-									setTimeout(() => {
-										props.azureSignInAction({});
-									}, 3000);
+					setLocalStorageItem('tokenId', JSON.stringify(response.entity.id_token));
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.entity.access_token));
+					setLocalStorageItem('signInStatus', 200);
+					props
+						.tenantAction({ subDomain: origin, emailId: response.entity.email_id })
+						.then((resp) => {
+							setLocalStorageItem(
+								'TenantId',
+								resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+							);
+							//avoid multiple calls
+							if (resp.data.status === 200) {
+								setFormData({ ...formData, loadingMessage: 'Welcome ' + response.entity.email_id + '...' });
+								setTimeout(() => {
+									props.azureSignInAction({});
+								}, 3000);
+							} else {
+								if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+									setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
 								} else {
-									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-										setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
-									} else {
-										setFormData({ ...formData, loadingMessage: 'messages' });
-									}
-									setTimeout(() => {
-										logoutUser();
-									}, 5000);
+									setFormData({ ...formData, loadingMessage: 'messages' });
 								}
-								setLocalStorageItem(
-									'TenantId',
-									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
-								);
-							})
-							.catch((e) => {
-								console.log(e);
-							});
-		   }
-	
-	  });
-	    
+								setTimeout(() => {
+									logoutUser();
+								}, 5000);
+							}
+							setLocalStorageItem(
+								'TenantId',
+								resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+							);
+						})
+						.catch((e) => {
+							console.log(e);
+						});
+				}
+			}
+			});
 
-		
-		}
-		else{
-		if (!isAuthenticated) {
-			handleLogin('redirect');
-		}
+
+		} else {
+			if (!isAuthenticated) {
+				handleLogin('redirect');
+			}
 		}
 
 		if (props.signInStatus === 200) {

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { graphConfig } from './azureAuthConfig';
 import CryptoJS from 'crypto-js'; //imports
-import {OkrTrial} from './url';
+import { OkrTrial } from './url';
 /**
  * Attaches a given access token to a MS Graph API call. Returns information about the user
  * @param accessToken
@@ -64,26 +64,22 @@ export const getDecryptString = (ciphertextB64) => {
 	return decrypted.toString(CryptoJS.enc.Utf8);
 };
 
-
-
 export async function callLoginPostAPI(id) {
 	debugger;
-const headers = new Headers();
+	const headers = new Headers();
 	headers.append('Content-Type', 'application/json');
 	headers.append('Access-Control-Allow-Origin', '*');
 	headers.append('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,PATCH,OPTIONS');
 	headers.append('Ocp-Apim-Subscription-Key', '706cf5900802472ba15960497eafe712');
-    headers.append('token', getEncryptString(new Date().toUTCString()));
-    var decode="";
-	try{
-		decode=	getDecryptString(id);
-	}
-	catch{}
+	headers.append('token', getEncryptString(new Date().toUTCString()));
+	var decode = '';
+	try {
+		decode = getDecryptString(id);
+	} catch {}
 
 	var body = {
-		
-		emailId: decode==""?"": ((decode.split('emailid='))[1]).split('&')[0],
-		password:decode==""?"": ((decode.split('password='))[1]),
+		emailId: decode == '' ? '' : decode.split('emailid=')[1].split('&')[0],
+		password: decode == '' ? '' : decode.split('password=')[1],
 	};
 	const options = {
 		method: 'POST',
@@ -92,12 +88,21 @@ const headers = new Headers();
 	};
 
 	return fetch(`${OkrTrial}/AuthToken`, options)
-		.then((response) =>
-	
-		 response.json()
-		 
-		 )
+		.then((response) => response.json()
+		)
 		.catch((error) => console.log(error));
-
-		
+	
+//   return  fetch(`${OkrTrial}/AuthToken`,options).then(response =>{
+// 		return response.json().then(responseData => {
+// 			debugger;
+			
+// 		 // this.setState({reply:responseData});
+// 		  console.log("RESPONSE----"+JSON.stringify(responseData));
+// 		  console.log(responseData.title);
+// 		})
+	
+// 	}).catch((e)=>
+// 	    console.log('eeeeeeeeee'+e)
+// 	);
+  
 }

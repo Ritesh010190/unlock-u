@@ -1139,7 +1139,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					keyAttribute={keyAttribute}
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
-					objectiveDetail={okr}																
+					objectiveDetail={okr}
 					setCallOut={() => {}}
 					setAnchorElCallouts={() => {}}
 				/>
