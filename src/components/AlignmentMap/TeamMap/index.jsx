@@ -84,8 +84,8 @@ export default class TeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -420,10 +420,10 @@ export default class TeamMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -458,10 +458,10 @@ export default class TeamMap extends SampleBase {
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
+					// showApiMsgs={showApiMsgs}
+					// isTabChanged={isTabChanged}
+					// setIsTabChanged={setIsTabChanged}
+					// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -485,12 +485,15 @@ export default class TeamMap extends SampleBase {
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
 			diagramOkrHelper.CreateOkrNodes(diagramInstance);
 			this.layoutDiagram();
+
 			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 			for (let i = 0; i < nodes.length; i++) {
 				let n = nodes[i];
 				n.style.strokeColor = '#9CD3FF';
 				n.style.fill = 'white';
 			}
+			diagramInstance.dataBind();
+
 			diagramInstance.reset();
 			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			//setScaleValuePopper(diagramInstance);
@@ -504,7 +507,7 @@ export default class TeamMap extends SampleBase {
 			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
 			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			diagramOkrHelper['ref_overview'] = ref_overview;
-			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, true);
 			//this.updateOverview();
 		}
 	}
@@ -533,6 +536,7 @@ export default class TeamMap extends SampleBase {
 				}
 				return item;
 			});
+		alignmentData = [alignmentData[0]];
 		DiagramJsonHelper.UpdateHelperProperties(alignmentData);
 		this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 

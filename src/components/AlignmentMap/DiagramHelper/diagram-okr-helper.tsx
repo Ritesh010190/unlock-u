@@ -229,25 +229,27 @@ export class DiagramOkrHelper {
 		let margin = this.margin;
 		let data = nodeModel.data;
 		data.diagramParentNodeId = nodeModel.id;
-		// let okrTopItem = {
-		// 	id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
-		// 	data: data,
-		// 	height: this.firstRowHeight,
-		// 	width: nodeModel.width - margin.right - margin.left,
-		// 	shape: {
-		// 		type: 'HTML',
-		// 	},
-		// 	style: {
-		// 		fill: 'green',
-		// 	},
-		// 	excludeFromLayout: true,
-		// };
+		if (DiagramHelperUtil.IsTeamViewMap()) {
+			let okrTopItem = {
+				id: nodeModel.id + '_okrItem', // + data[DiagramJsonHelper.bindProps.okrId],
+				data: data,
+				height: this.firstRowHeight,
+				width: nodeModel.width - margin.right - margin.left,
+				shape: {
+					type: 'HTML',
+				},
+				style: {
+					fill: 'green',
+				},
+				excludeFromLayout: true,
+			};
 
-		// this.AddChildren(nodeModel, okrTopItem, diagramIns);
-		// if (DiagramHelperUtil.MapType === MapTypes.Relax) {
-		this.CreateVirtualContributorIcon(nodeModel, diagramIns);
-		this.CreateVirtuaSourceIcon(nodeModel, diagramIns);
-		// }
+			this.AddChildren(nodeModel, okrTopItem, diagramIns);
+		}
+		if (DiagramHelperUtil.IsRelaxViewMap()) {
+			this.CreateVirtualContributorIcon(nodeModel, diagramIns);
+			this.CreateVirtuaSourceIcon(nodeModel, diagramIns);
+		}
 		this.CreateSourceIcon(nodeModel, diagramIns);
 		this.CreateContributorIcon(nodeModel, diagramIns);
 	}
@@ -406,6 +408,13 @@ export class DiagramOkrHelper {
 	UpdateChildOffsets(node: any) {
 		if (this.diagramIns) {
 			let margin = this.margin;
+			if (DiagramHelperUtil.IsTeamViewMap()) {
+				let okrFirstRow = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_okrItem');
+				if (okrFirstRow) {
+					okrFirstRow.offsetX = node.offsetX;
+					okrFirstRow.offsetY = node.offsetY - node.height / 2 + okrFirstRow.height / 2 + margin.top;
+				}
+			}
 			this.UpdateKrResultNodeOffsets(node, this.diagramIns);
 			this.UpdateContributorIconOffsets(node, margin);
 			this.UpdateVirtualContributorIconOffsets(node, margin);

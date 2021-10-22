@@ -365,16 +365,16 @@ export class DiagramSelectionHelper {
 				actualNode.outEdges &&
 				actualNode.outEdges.length > 0
 			) {
-				//let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', false);
-				this.OnExpandOrCollapse(actualNode, true, !iconNode.data.expanded, false, false);
-				this.RefreshLayout(actualNode, true);
 				iconNode.data.expanded = !iconNode.data.expanded;
 				if (iconNode.data.expanded) {
 					let conIconNode = this.GetNode(actualNode.id + '_contributorIcon_virtual');
 					if (conIconNode && conIconNode.data) {
 						conIconNode.data.expanded = false;
+						this.ToggleNodeVisibility(actualNode, true, false, false, true);
 					}
 				}
+				this.OnExpandOrCollapse(actualNode, true, iconNode.data.expanded, false, false);
+				this.RefreshLayout(actualNode, true);
 				return;
 			}
 			if (
@@ -383,42 +383,43 @@ export class DiagramSelectionHelper {
 				actualNode.inEdges &&
 				actualNode.inEdges.length > 0
 			) {
-				//let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', false);
-				this.OnExpandOrCollapse(actualNode, true, !iconNode.data.expanded, true, false);
-				this.RefreshLayout(actualNode, false);
 				iconNode.data.expanded = !iconNode.data.expanded;
 				if (iconNode.data.expanded) {
 					let conIconNode = this.GetNode(actualNode.id + '_sourceIcon_virtual');
 					if (conIconNode && conIconNode.data) {
 						conIconNode.data.expanded = false;
+						this.ToggleNodeVisibility(actualNode, true, false, true, true);
 					}
 				}
+				this.OnExpandOrCollapse(actualNode, true, iconNode.data.expanded, true, false);
+				this.RefreshLayout(actualNode, false);
+				
 				return;
 			}
-			if (type === 'virtualcontributor' && actualNode.data.isMyOkr) {
-				//let toggle = this.GetToggleValue(this.diagramIns, actualNode.outEdges, 'targetID', true);
-				this.OnExpandOrCollapse(actualNode, true, !iconNode.data.expanded, false, true);
-				this.RefreshLayout(actualNode, true);
+			if (type === 'virtualcontributor' && actualNode.data.isMyOkr) {				
 				iconNode.data.expanded = !iconNode.data.expanded;
 				if (iconNode.data.expanded) {
 					let conIconNode = this.GetNode(actualNode.id + '_contributorIcon');
 					if (conIconNode && conIconNode.data) {
 						conIconNode.data.expanded = false;
+						this.ToggleNodeVisibility(actualNode, true, false, false, false);
 					}
 				}
+				this.OnExpandOrCollapse(actualNode, true, iconNode.data.expanded, false, true);
+				this.RefreshLayout(actualNode, true);
 				return;
 			}
 			if (type === 'virtualparent' && actualNode.data.isMyOkr) {
-				//let toggle = this.GetToggleValue(this.diagramIns, actualNode.inEdges, 'sourceID', true);
-				this.OnExpandOrCollapse(actualNode, true, !iconNode.data.expanded, true, true);
-				this.RefreshLayout(actualNode, true);
 				iconNode.data.expanded = !iconNode.data.expanded;
 				if (iconNode.data.expanded) {
 					let conIconNode = this.GetNode(actualNode.id + '_sourceIcon');
 					if (conIconNode && conIconNode.data) {
 						conIconNode.data.expanded = false;
+						this.ToggleNodeVisibility(actualNode, true, false, true, false);
 					}
 				}
+				this.OnExpandOrCollapse(actualNode, true, iconNode.data.expanded, true, true);
+				this.RefreshLayout(actualNode, false);
 				return;
 			}
 		}
@@ -461,13 +462,7 @@ export class DiagramSelectionHelper {
 
 	ToggleVisibilityTrue(node: any, isStartNode: boolean, isParent: boolean, isVirtual: boolean) {
 		let edgePropName = isParent ? 'inEdges' : 'outEdges';
-		let edges = node[edgePropName];
-		if (isVirtual) {
-			this.ToggleNodeVisibility(node, isStartNode, false, isParent, false);
-		}
-		else {
-			this.ToggleNodeVisibility(node, isStartNode, false, isParent, true);
-		}
+		let edges = node[edgePropName];		
 		for (let i = 0; edges && i < edges.length; i++) {
 			var cId = edges[i];
 			let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
@@ -532,6 +527,18 @@ export class DiagramSelectionHelper {
 		}
 		// }
 		if (!isStartNode) {
+			if(isVirtual)
+			{
+				var VIconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon_virtual',this.diagramIns);
+				if(VIconNode && VIconNode.data)
+					VIconNode.data.expanded = false;				
+			}
+			else
+			{
+				var IconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon',this.diagramIns);
+				if(IconNode && IconNode.data)
+					IconNode.data.expanded = false;
+			}
 			this.SetNodeVisibility(node, visibility);
 		}
 	}

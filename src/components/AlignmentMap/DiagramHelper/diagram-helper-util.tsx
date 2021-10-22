@@ -74,6 +74,18 @@ export class DiagramHelperUtil {
 				obj.id.indexOf('krResItem_') >= 0)
 		);
 	}
+	static IsRelaxViewMap() {
+		let mapType = this.MapType;
+		return mapType === MapTypes.Relax
+			|| mapType === MapTypes.CompactViewOkr
+			|| mapType === MapTypes.UltraCompactViewOkr
+	}
+	static IsTeamViewMap() {
+		let mapType = this.MapType;
+		return mapType === MapTypes.RelaxTeam
+			|| mapType === MapTypes.CompactViewTeam
+			|| mapType === MapTypes.UltraCompactViewTeam
+	}
 	static GetNode(nodeId: string, diagramIns: any) {
 		let nodeModel;
 		if (diagramIns) {
