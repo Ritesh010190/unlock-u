@@ -652,7 +652,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 																durationCycleDetail={props.durationCycleDetail}
 																value={okr.dueDate}
 																handleDateChange={(date: any) => {
-																	if (okr.contributorCount > 0) {
+																	if (okr?.contributorCount > 0) {
 																		setModalPropsKR({
 																			open: true,
 																			type: 'updateDateForOKR',
