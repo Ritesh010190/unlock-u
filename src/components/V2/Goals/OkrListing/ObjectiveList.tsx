@@ -20,6 +20,7 @@ import {
 	getRandomColor,
 	getUserName,
 	formatDate,
+	getMinDate,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -90,6 +91,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const loginUserAvatar = getUserDetails();
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -116,7 +118,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
+		setNewKeyList([
+			...newKeyList,
+			{
+				...keyDetailObject,
+				id: createUUID(),
+				dueDate: okr.dueDate,
+				isNewKey: false,
+				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+			},
+		]);
 	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
@@ -218,9 +229,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * Method to stop event bubbling
 	 * @param e HTMLEvent
 	 */
-	const handleUserClickOnCard = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
+	const handleUserClickOnCard = (e: any, okr: any = null) => {
+		if ((okr && okr.edit) || !okr) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
@@ -496,7 +509,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-objective'>
+								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
@@ -656,15 +669,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setModalPropsOKR({
 														open: true,
 														type: 'updateDateForOKR',
-														message: t('updateObjectiveAttribute'),
+														message:
+															okr?.contributors.length > 1
+																? t('updateObjAttrNoContributor')
+																: t('updateObjectiveAttribute'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});
 												}}
 												name={''}
 												showLabel={false}
-												minDate={okr?.startDate}
-												maxDate={new Date(currentCycleEndDate)}
+												minDate={getMinDate(
+													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+												)}
+												maxDate={
+													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+												}
 												error={''}
 												helperText={''}
 												format='MMM d'
@@ -905,7 +925,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-														showTarget={true}
 													/>
 												) : (
 													<UserAvatarGroup
@@ -940,7 +959,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-														showTarget={true}
 													/>
 												)}
 											</ListItem>
@@ -1068,26 +1086,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<ListItem className='okr-col2 contributors newKrList'>
 															<Box className='okr-col2'>
 																<Box className='contributors-avatar-group'>
-																	<Avatar
-																		className='contributor-owner'
-																		key={`user-icon`}
-																		alt={`${okr.firstName} ${okr.lastName}`}
-																		src={okr.imagePath || ''}
-																	>
-																		{getUserName({
-																			firstName: okr.firstName || '',
-																			lastName: okr.lastName || '',
-																			fullName: okr.fullName || '',
-																		})}
-																	</Avatar>
-																	<AvatarGroup max={3} className='contributor-list'>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																	</AvatarGroup>
+																	<UserAvatarGroup
+																		{...props}
+																		contributorDetails={item?.contributors}
+																		avatarClassName=''
+																		isButtonVisible={false}
+																		max={3}
+																		handleAddUserClick={() => {}}
+																		loginUserAvatar={
+																			okr?.isCoach === true
+																				? {
+																						firstName: okr?.ownerFirstName,
+																						lastName: okr?.ownerLastName,
+																						imagePath: okr?.ownerImagePath,
+																						employeeId: okr?.employeeId,
+																				  }
+																				: loginUserAvatar
+																		}
+																		currentUser={false}
+																		contributorDetailsType={true}
+																	/>
+																	{item?.contributors.length <= 0 && (
+																		<AvatarGroup max={3} className='contributor-list'>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																		</AvatarGroup>
+																	)}
 																</Box>
 															</Box>
 														</ListItem>

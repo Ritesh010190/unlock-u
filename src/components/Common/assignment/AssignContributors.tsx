@@ -43,6 +43,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		contributorDetails,
 		setContributorDetails,
 		checkAlignStatus,
+		parentGoalTypeId,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -870,7 +871,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					onDeleteContributor={onDeleteContributor}
 					t={t}
 					teamData={getTeamData()}
-					goalTypeId={goalTypeId}
+					goalTypeId={parentGoalTypeId ? parentGoalTypeId : goalTypeId}
 					open={isListEnabled}
 					setOpen={setIsListEnabled}
 					durationCycleDetail={durationCycleDetail}

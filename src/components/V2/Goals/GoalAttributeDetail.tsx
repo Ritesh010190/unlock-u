@@ -28,6 +28,7 @@ import {
 import { Enums } from '../../../config/enums';
 import {
 	formatDate,
+	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getReadTimer,
@@ -117,15 +118,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
-			setObjDesc(true);
-			setAnchorElCallouts(inputRefOkrTitle.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('okrTitleGuidedText')),
-				text: `${t('okrTitleGuidedText')}`,
-				placement: 'left-start',
-				classname: '',
-			});
+			if (getLocalStorageItem('showCallouts')) {
+				setObjDesc(true);
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('okrTitleGuidedText')),
+					text: `${t('okrTitleGuidedText')}`,
+					placement: 'left-start',
+					classname: '',
+				});
+			}
 		}, 1000);
 		return () => {
 			clearTimeout(timeout);
@@ -188,7 +191,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 		setTimeout(() => {
 			var element = document.getElementById('inputRefAVirtualLink');
-			if (element) {
+			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
 			setAnchorElCallouts(inputRefOkrDate.current);
@@ -232,10 +235,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const resetTeam = async () => {
 		let goalAttributeData = Object.assign({}, goalsAttribute);
-		setUpdateModalProps(false);
+		await setUpdateModalProps(false);
 		goalAttributeData?.myGoalsDetails?.forEach((kr: any) => {
 			kr.contributors = [];
 		});
+		objectiveDetail.teamOkrRequests = [];
+		objectiveDetail.teamId = 0;
+		objectiveDetail.teamName = '';
 		await setGoalsAttribute({
 			...goalsAttribute,
 			isCoach: isCoachValue,
@@ -344,7 +350,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			setGoalsAttribute({ ...goalsAttribute, teamId: 0 });
+			setGoalsAttribute({ ...goalsAttribute, teamId: 0, teamName: '', teamOkrRequests: [] });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -370,6 +376,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalsAttribute.ownerLastName = objectiveDetail.ownerLastName;
 			goalsAttribute.ownerImagePath = objectiveDetail.ownerImagePath;
 			goalsAttribute.ownerEmployeeCode = objectiveDetail.ownerEmployeeCode;
+		}
+
+		if (
+			objectiveDetail.isCoach !== undefined &&
+			goalsAttribute.isCoach === undefined &&
+			objectiveDetail.isCoach !== goalsAttribute.isCoach
+		) {
+			goalsAttribute.isCoach = objectiveDetail.isCoach;
+			setGoalsAttribute({
+				...goalsAttribute,
+				isCoach: objectiveDetail.isCoach,
+			});
 		}
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
@@ -408,17 +426,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		}
-		if (
-			objectiveDetail.isCoach !== undefined &&
-			goalsAttribute.isCoach === undefined &&
-			objectiveDetail.isCoach !== goalsAttribute.isCoach
-		) {
-			//goalsAttribute.isCoach = objectiveDetail.isCoach;
-			setGoalsAttribute({
-				...goalsAttribute,
-				isCoach: objectiveDetail.isCoach,
-			});
-		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
 
@@ -445,10 +452,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
-	const getMinDate = (date: any) => {
-		const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
-		return datesDifferenceInDays ? date : new Date();
-	};
 	const handleDescChange = () => {
 		setObjDesc((prev) => !prev);
 	};
@@ -479,19 +482,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			} else if (parseInt(item.goalTypeId) === 1) {
 				setCurrentGoalId(item.goalTypeId);
 				setShowTeamsOkr(true);
-				setGoalsAttribute({
-					...goalsAttribute,
-					contributors: [],
-					score: 0,
-					goalTypeId: item.goalTypeId,
-					owner: loggedInUserDetail.employeeId,
-					ownerDesignation: loggedInUserDetail.designation,
-					ownerEmailId: loggedInUserDetail.employeeId,
-					ownerFirstName: loggedInUserDetail.firstName,
-					ownerLastName: loggedInUserDetail.lastName,
-					ownerImagePath: loggedInUserDetail.imagePath,
-					ownerEmployeeCode: loggedInUserDetail.employeeCode,
-				});
+				if (goalsAttribute.goalTypeId != item.goalTypeId) {
+					setGoalsAttribute({
+						...goalsAttribute,
+						contributors: [],
+						score: 0,
+						goalTypeId: item.goalTypeId,
+						/*owner: loggedInUserDetail.employeeId,
+						ownerDesignation: loggedInUserDetail.designation,
+						ownerEmailId: loggedInUserDetail.employeeId,
+						ownerFirstName: loggedInUserDetail.firstName,
+						ownerLastName: loggedInUserDetail.lastName,
+						ownerImagePath: loggedInUserDetail.imagePath,
+						ownerEmployeeCode: loggedInUserDetail.employeeCode,*/
+					});
+				}
 			} else {
 				assignmentSetter(item);
 			}
@@ -792,6 +797,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (modalProps.callReset === true) {
 				resetCon();
 			}
+			objectiveDetail.teamOkrRequests = [];
+			objectiveDetail.teamId = 0;
+			objectiveDetail.teamName = '';
 			await setGoalsAttribute({
 				...goalsAttribute,
 				isCoach: isCoachValue,
@@ -1409,7 +1417,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
+											message:
+												goalDetail?.contributors.length > 1
+													? t('updateObjAttrNoContributor')
+													: t('updateObjectiveAttribute'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
@@ -1420,8 +1431,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={''}
 								showLabel={false}
-								minDate={getMinDate(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate)}
-								maxDate={new Date(currentCycleEndDate)}
+								minDate={getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								)}
+								maxDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: new Date(currentCycleEndDate)
+								}
 								error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
 								helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
 								format='MMM d, yyyy'
@@ -1447,7 +1468,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
+											message:
+												goalDetail?.contributors.length > 1
+													? t('updateObjAttrNoContributor')
+													: t('updateObjectiveAttribute'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
@@ -1474,110 +1498,112 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 							/>
 						</Typography>
-						<Box className='link-objective pos-rel'>
-							<Typography
-								component='div'
-								className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'
-								id='inputRefAVirtualLink'
-								ref={virtualLinkRef}
-							>
-								<Box className='kr-field-row assigned-btn'>
-									{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
-										<ul className='objective-ul assigned-link'>
-											<li className={`objective-li `}>
+						{!goalsAttribute.isPrivate && (
+							<Box className='link-objective pos-rel'>
+								<Typography
+									component='div'
+									className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'
+									id='inputRefAVirtualLink'
+									ref={virtualLinkRef}
+								>
+									<Box className='kr-field-row assigned-btn'>
+										{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
+											<ul className='objective-ul assigned-link'>
+												<li className={`objective-li `}>
+													<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
+														<Box className='link-objective-label'>
+															<VirtualLinkContributorIcon />
+															{t('linkObjeativeTitle')}
+														</Box>
+														<Typography className='objective-label'>
+															{goalsAttribute.linkedObjective.objectiveName}
+														</Typography>
+														<Typography className='objective-chips'>
+															{goalsAttribute.linkedObjective.dueCycle != '' && (
+																<span
+																	className='objective-chip quarter-chip'
+																	// title={goalsAttribute.linkedObjective.dueCycle}
+																>
+																	{' '}
+																	{goalsAttribute.linkedObjective.dueCycle}
+																</span>
+															)}
+															{goalsAttribute.linkedObjective.teamName != '' && (
+																<Tooltip arrow title={goalsAttribute.linkedObjective.teamName}>
+																	<span
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(
+																				goalsAttribute.linkedObjective?.backGroundColorCode
+																			),
+																			color: getRandomColor(goalsAttribute.linkedObjective?.colorCode),
+																		}}
+																		className='objective-chip performance-chip'
+																	>
+																		{' '}
+																		{goalsAttribute.linkedObjective.teamName}
+																	</span>
+																</Tooltip>
+															)}
+															{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
+														</Typography>
+													</Box>
+													<Box className='right-content'>
+														{(goalDetail.actionType !== 'editGoal' ||
+															(goalDetail.actionType === 'editGoal' &&
+																(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
+																	goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
+															<span
+																className='virtualdeleteicon'
+																onClick={(e) => {
+																	linkSelected({ objectiveId: 0 });
+																}}
+															>
+																<VirtualDeleteIcon />
+															</span>
+														)}
+													</Box>
+												</li>
+											</ul>
+										) : (
+											(goalDetail.actionType !== 'editGoal' ||
+												(goalDetail.actionType === 'editGoal' &&
+													(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
+														goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
 												<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 													<Box className='link-objective-label'>
 														<VirtualLinkContributorIcon />
 														{t('linkObjeativeTitle')}
 													</Box>
-													<Typography className='objective-label'>
-														{goalsAttribute.linkedObjective.objectiveName}
-													</Typography>
-													<Typography className='objective-chips'>
-														{goalsAttribute.linkedObjective.dueCycle != '' && (
-															<span
-																className='objective-chip quarter-chip'
-																// title={goalsAttribute.linkedObjective.dueCycle}
-															>
-																{' '}
-																{goalsAttribute.linkedObjective.dueCycle}
-															</span>
-														)}
-														{goalsAttribute.linkedObjective.teamName != '' && (
-															<Tooltip arrow title={goalsAttribute.linkedObjective.teamName}>
-																<span
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(
-																			goalsAttribute.linkedObjective?.backGroundColorCode
-																		),
-																		color: getRandomColor(goalsAttribute.linkedObjective?.colorCode),
-																	}}
-																	className='objective-chip performance-chip'
-																>
-																	{' '}
-																	{goalsAttribute.linkedObjective.teamName}
-																</span>
-															</Tooltip>
-														)}
-														{/*<span className='objective-chip management-chip'>	{goalsAttribute.linkedObjective.performance}</span>*/}
-													</Typography>
+													<FormLabel component='legend' className='link_objective_desc'>
+														{t('linkObjeativeDescription')}
+													</FormLabel>
 												</Box>
-												<Box className='right-content'>
-													{(goalDetail.actionType !== 'editGoal' ||
-														(goalDetail.actionType === 'editGoal' &&
-															(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
-																goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
-														<span
-															className='virtualdeleteicon'
-															onClick={(e) => {
-																linkSelected({ objectiveId: 0 });
-															}}
-														>
-															<VirtualDeleteIcon />
-														</span>
-													)}
-												</Box>
-											</li>
-										</ul>
-									) : (
-										(goalDetail.actionType !== 'editGoal' ||
-											(goalDetail.actionType === 'editGoal' &&
-												(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
-													goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
-											<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
-												<Box className='link-objective-label'>
-													<VirtualLinkContributorIcon />
-													{t('linkObjeativeTitle')}
-												</Box>
-												<FormLabel component='legend' className='link_objective_desc'>
-													{t('linkObjeativeDescription')}
-												</FormLabel>
-											</Box>
-										)
-									)}
-								</Box>
-							</Typography>
-							<LinkObjectivePopover
-								{...props}
-								popperAddClassName={'link-objective-popover'}
-								linkObjectiveOpen={linkObjectiveOpen}
-								linkObjectiveData={linkedObjectiveData}
-								setLinkObjectiveOpen={setLinkObjectiveOpen}
-								linkSelected={linkSelected}
-								selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
-								t={t}
-								linkObjectiveLoading={linkObjectiveLoading}
-								linkObjectiveUserOpen={linkObjectiveUserOpen}
-								setLinkObjectiveUserOpen={setLinkObjectiveUserOpen}
-								linkObjectiveUserAnchorEl={linkObjectiveUserAnchorEl}
-								setLinkObjectiveUserAnchorEl={setLinkObjectiveUserAnchorEl}
-								fetchUserObjectiveList={fetchUserObjectiveList}
-								scrollTo={scrollTo}
-								loggedInUserDetail={loggedInUserDetail}
-								isLinkObjectiveInitiated={isLinkObjectiveInitiated}
-								setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
-							></LinkObjectivePopover>
-						</Box>
+											)
+										)}
+									</Box>
+								</Typography>
+								<LinkObjectivePopover
+									{...props}
+									popperAddClassName={'link-objective-popover'}
+									linkObjectiveOpen={linkObjectiveOpen}
+									linkObjectiveData={linkedObjectiveData}
+									setLinkObjectiveOpen={setLinkObjectiveOpen}
+									linkSelected={linkSelected}
+									selectedLink={goalsAttribute.linkedObjective ? goalsAttribute.linkedObjective.objectiveId : ''}
+									t={t}
+									linkObjectiveLoading={linkObjectiveLoading}
+									linkObjectiveUserOpen={linkObjectiveUserOpen}
+									setLinkObjectiveUserOpen={setLinkObjectiveUserOpen}
+									linkObjectiveUserAnchorEl={linkObjectiveUserAnchorEl}
+									setLinkObjectiveUserAnchorEl={setLinkObjectiveUserAnchorEl}
+									fetchUserObjectiveList={fetchUserObjectiveList}
+									scrollTo={scrollTo}
+									loggedInUserDetail={loggedInUserDetail}
+									isLinkObjectiveInitiated={isLinkObjectiveInitiated}
+									setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
+								></LinkObjectivePopover>
+							</Box>
+						)}
 					</form>
 					{modalProps && modalProps.open && (
 						<AlertDialog
