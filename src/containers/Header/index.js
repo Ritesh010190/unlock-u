@@ -23,6 +23,7 @@ import {
 	showGuidedTour,
 	userClosedGuidedTour,
 	changeCycleId,
+	getGuidedTourActivity,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -161,6 +162,7 @@ const mapDispatchToProps = (dispatch) =>
 			showGuidedTour,
 			userClosedGuidedTour,
 			changeCycleId,
+			getGuidedTourActivity,
 		},
 		dispatch
 	);
