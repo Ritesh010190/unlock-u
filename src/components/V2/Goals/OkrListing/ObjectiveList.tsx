@@ -670,7 +670,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														open: true,
 														type: 'updateDateForOKR',
 														message:
-															okr?.contributors.length > 1
+															okr?.contributors?.length > 1
 																? t('updateObjAttrNoContributor')
 																: t('updateObjectiveAttribute'),
 														module: 'user',
