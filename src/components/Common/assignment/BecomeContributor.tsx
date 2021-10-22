@@ -233,7 +233,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			}}
 			handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
 			loader={loader}
-			{... (!becomeAContributor && {saveButtonText : t('send')})}
+			{...(!becomeAContributor && { saveButtonText: t('send') })}
 		>
 			<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 				<Box className='okr-drawer-content'>
@@ -303,6 +303,6 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					/>
 				)}
 			</Box>
-		</OKRDrawer> 
+		</OKRDrawer>
 	);
 };
