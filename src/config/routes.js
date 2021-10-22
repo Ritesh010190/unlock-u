@@ -33,7 +33,7 @@ import {
 	ROLES,
 	INSIGHT,
 } from './app-url';
-import { updateRoute } from '../action/common';
+import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
@@ -212,6 +212,8 @@ export default function AppRoutes(props) {
 			const windowUrl = window.location.href;
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
 			const empId = getParameterByName('empId', windowUrl);
+			const cycleId = getParameterByName('cycleId', windowUrl);
+			const year = getParameterByName('year', windowUrl);
 
 			const urlItem = redirectUrl.split('/');
 			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
@@ -229,6 +231,29 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
+				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year) {
+					//check if cycle id or year is different than current
+					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
+					let saveCycleObject = { index: 0, quarter: {} };
+					let currentCycle = cycleDetail.cycleDetails.filter((item) =>
+						item.quarterDetails.reverse().some((quarter, index) => {
+							if (quarter.organisationCycleId === parseInt(cycleId)) {
+								saveCycleObject = {
+									quarter: quarter,
+									index: `${index + 1}${year}`,
+								};
+							}
+						})
+					);
+					let cycleObj = {
+						cycleId: cycleId,
+						quarterData: saveCycleObject.quarter,
+						id: saveCycleObject.index,
+						year: year,
+						currentCycle: currentCycle,
+					};
+					store.dispatch(changeCycleId(cycleObj));
+				}
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
 				setRedirectDetails(redirectUrl, empId);
