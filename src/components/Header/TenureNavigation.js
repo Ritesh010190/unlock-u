@@ -276,7 +276,7 @@ export default function TenureNavigation(props) {
 			redirectTo(cycleDetailsAction.id, cycleDetailsAction.quarterData, cycleDetailsAction.year);
 			let cycleObj = {
 				cycleChangedStatus: true,
-			}
+			};
 			props.changeCycleId(cycleObj);
 		}
 	}, [cycleDetailsAction, stepper]);
