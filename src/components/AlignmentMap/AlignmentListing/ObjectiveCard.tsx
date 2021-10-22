@@ -583,7 +583,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 														open: true,
 														type: 'updateDateForOKR',
 														message:
-															okr.contributorCount > 0
+															okr?.contributorCount > 0
 																? t('updateObjAttrNoContributor')
 																: t('updateObjectiveAttribute'),
 														module: 'user',

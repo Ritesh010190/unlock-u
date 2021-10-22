@@ -1418,7 +1418,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											open: true,
 											type: 'updateDateForKR',
 											message:
-												goalDetail?.contributors.length > 1
+												goalDetail?.contributors?.length > 1
 													? t('updateObjAttrNoContributor')
 													: t('updateObjectiveAttribute'),
 											module: 'user',
@@ -1469,7 +1469,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											open: true,
 											type: 'updateDateForKR',
 											message:
-												goalDetail?.contributors.length > 1
+												goalDetail?.contributors?.length > 1
 													? t('updateObjAttrNoContributor')
 													: t('updateObjectiveAttribute'),
 											module: 'user',

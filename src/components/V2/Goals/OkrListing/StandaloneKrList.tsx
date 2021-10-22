@@ -311,7 +311,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											durationCycleDetail={props.durationCycleDetail}
 											value={okr.dueDate}
 											handleDateChange={(date: any) => {
-												if (okr?.contributors.length > 1) {
+												if (okr?.contributors?.length > 1) {
 													setModalPropsOKR({
 														open: true,
 														type: 'updateDateForOKR',
