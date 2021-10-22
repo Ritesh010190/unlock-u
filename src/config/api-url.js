@@ -162,6 +162,7 @@ export const TENANT_DATA = `${Tenant}/Tenant`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
+export const GUIDED_TOUR_ANY_ACTIVITY = `${GuideTour}/GuidedTourAnyActivity`;
 
 export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
 export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;
