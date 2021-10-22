@@ -271,9 +271,13 @@ export default function TenureNavigation(props) {
 	const [cycleChanged, setCycleChanged] = useState(false);
 
 	useEffect(() => {
-		if (cycleDetailsAction.cycleId && stepper.length && !cycleChanged) {
+		if (cycleDetailsAction.id && stepper.length && !cycleChanged) {
 			setCycleChanged(true);
 			redirectTo(cycleDetailsAction.id, cycleDetailsAction.quarterData, cycleDetailsAction.year);
+			let cycleObj = {
+				cycleChangedStatus: true,
+			}
+			props.changeCycleId(cycleObj);
 		}
 	}, [cycleDetailsAction, stepper]);
 

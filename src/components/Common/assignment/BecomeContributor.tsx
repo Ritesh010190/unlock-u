@@ -253,7 +253,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					<OKRButton
 						disabled={false}
 						className='button-blue-filled'
-						text={t('send')}
+						text={t('saveBtn')}
 						handleClick={(event: any) => {
 							const datesDifferenceInDays = moment(
 								new Date(krContributorDetailDashboard.startDate || new Date())
