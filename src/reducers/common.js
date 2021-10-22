@@ -15,7 +15,9 @@ const INITIAL_STATE = {
 	guidedTour: [],
 	dashboardCurrentTab: 0,
 	isClosedByUser: false,
-	cycleObj: {},
+	cycleObj: {
+		cycleChangedStatus: true,
+	},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {

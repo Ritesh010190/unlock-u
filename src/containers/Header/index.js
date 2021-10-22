@@ -22,6 +22,7 @@ import {
 	getUserById,
 	showGuidedTour,
 	userClosedGuidedTour,
+	changeCycleId,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -159,6 +160,7 @@ const mapDispatchToProps = (dispatch) =>
 			setAlignmentMapAction,
 			showGuidedTour,
 			userClosedGuidedTour,
+			changeCycleId,
 		},
 		dispatch
 	);

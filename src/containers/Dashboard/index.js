@@ -143,6 +143,7 @@ const mapStateToProps = (state) => {
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		cycleDetailsAction: state.commonReducer.cycleObj,
 	};
 };
 
