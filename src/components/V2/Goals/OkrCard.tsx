@@ -37,6 +37,7 @@ import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import clone from 'clone';
+import _ from 'lodash';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -149,7 +150,7 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	// handle card click and filter okrs
 	useEffect(() => {
-		if (originalGoalList && originalGoalList.myGoalOkrResponses && originalGoalList.myGoalOkrResponses.length) {
+		if (!_.isEmpty(cardDashboard) && originalGoalList && originalGoalList.myGoalOkrResponses && originalGoalList.myGoalOkrResponses.length) {
 			let isFilter = 0;
 			const filteredArray = originalGoalList?.myGoalOkrResponses.filter((item: any) => {
 				const filterObj = cardDashboard;
