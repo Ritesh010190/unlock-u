@@ -27,7 +27,7 @@ import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helpe
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper, TemplateType } from '../DiagramHelper/diagram-json-helper';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
-import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
+import { DiagramHelperUtil, MapTypes, MapViews } from '../DiagramHelper/diagram-helper-util';
 import { getUserDetails } from '../../../config/utils';
 
 let diagramInstance;
@@ -43,6 +43,7 @@ let scaleValue;
 let userDetail;
 let setStateList = [];
 let previouseActiveNode = null;
+let mapView = MapViews.Team;
 
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
@@ -89,8 +90,8 @@ export default class CompactViewTeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -572,17 +573,7 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 	setMapType(tabFilter) {
 		tabFilter = tabFilter ? tabFilter : this.props.tabFilter;
-		switch (tabFilter) {
-			case 'relaxed':
-				DiagramHelperUtil.MapType = MapTypes.Relax;
-				break;
-			case 'compact':
-				DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
-				break;
-			case 'ultracompact':
-				DiagramHelperUtil.MapType = MapTypes.UltraCompactViewOkr;
-				break;
-		}
+		DiagramHelperUtil.SetMapType(tabFilter, mapView);
 		diagramOkrHelper.Reset();
 	}
 	render() {

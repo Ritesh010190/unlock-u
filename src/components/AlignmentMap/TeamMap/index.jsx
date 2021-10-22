@@ -27,7 +27,7 @@ import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helpe
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper, TemplateType } from '../DiagramHelper/diagram-json-helper';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
-import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
+import { DiagramHelperUtil, MapTypes, MapViews } from '../DiagramHelper/diagram-helper-util';
 import { getUserDetails } from '../../../config/utils';
 
 let diagramInstance;
@@ -42,7 +42,7 @@ let diagramRendered = false;
 let scaleValue;
 let userDetail;
 let setStateList = [];
-
+let mapView = MapViews.Team;
 export default class TeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
@@ -52,7 +52,7 @@ export default class TeamMap extends SampleBase {
 		};
 		userDetail = getUserDetails();
 		template = this.diagramTemplate.bind(this);
-		DiagramHelperUtil.MapType = MapTypes.TeamMap;
+		DiagramHelperUtil.MapType = MapTypes.RelaxTeam;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper(userDetail);
@@ -517,17 +517,7 @@ export default class TeamMap extends SampleBase {
 	}
 	setMapType(tabFilter) {
 		tabFilter = tabFilter ? tabFilter : this.props.tabFilter;
-		switch (tabFilter) {
-			case 'relaxed':
-				DiagramHelperUtil.MapType = MapTypes.Relax;
-				break;
-			case 'compact':
-				DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
-				break;
-			case 'ultracompact':
-				DiagramHelperUtil.MapType = MapTypes.UltraCompactViewOkr;
-				break;
-		}
+		DiagramHelperUtil.SetMapType(tabFilter, mapView);
 		diagramOkrHelper.Reset();
 	}
 	render() {

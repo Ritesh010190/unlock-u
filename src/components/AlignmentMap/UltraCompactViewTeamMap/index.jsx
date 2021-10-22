@@ -27,7 +27,7 @@ import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helpe
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper, TemplateType } from '../DiagramHelper/diagram-json-helper';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
-import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
+import { DiagramHelperUtil, MapTypes, MapViews } from '../DiagramHelper/diagram-helper-util';
 import { getUserDetails } from '../../../config/utils';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -47,6 +47,7 @@ let diagramRendered = false;
 let scaleValue;
 let userDetail;
 let setStateList = [];
+let mapView = MapViews.Team;
 
 export default class UltraCompactViewTeamMap extends SampleBase {
 	constructor(props) {
@@ -57,7 +58,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 		};
 		userDetail = getUserDetails();
 		template = this.diagramTemplate.bind(this);
-		DiagramHelperUtil.MapType = MapTypes.UltraCompactViewTeamMap;
+		DiagramHelperUtil.MapType = MapTypes.UltraCompactViewTeam;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
 		diagramOkrHelper = new DiagramOkrHelper(userDetail);
@@ -96,8 +97,8 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
@@ -492,17 +493,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 	}
 	setMapType(tabFilter) {
 		tabFilter = tabFilter ? tabFilter : this.props.tabFilter;
-		switch (tabFilter) {
-			case 'relaxed':
-				DiagramHelperUtil.MapType = MapTypes.Relax;
-				break;
-			case 'compact':
-				DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
-				break;
-			case 'ultracompact':
-				DiagramHelperUtil.MapType = MapTypes.UltraCompactViewOkr;
-				break;
-		}
+		DiagramHelperUtil.SetMapType(tabFilter, mapView);
 		diagramOkrHelper.Reset();
 	}
 	render() {
@@ -683,7 +674,8 @@ function nodeDefaults(obj, diagram) {
 			cornerRadius: 6,
 		};
 		obj.width = 500;
-		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr
+			|| DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
 			obj.width = 300;
 		}
 		obj.data.width = obj.width;

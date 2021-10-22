@@ -6,10 +6,39 @@ export enum MapTypes {
 	UltraCompactViewOkr = 4,
 	UltraCompactViewTeam = 5,
 }
+export enum MapViews {
+	Okr = 0,
+	Team = 1
+}
 export class DiagramHelperUtil {
 
 	constructor() { }
 	static MapType: MapTypes;
+	static SetMapType(tabFilter: string, mapView: MapViews) {
+		switch (tabFilter) {
+			case 'relaxed':
+				if (mapView == MapViews.Team) {
+					this.MapType = MapTypes.RelaxTeam;
+				} else {
+					this.MapType = MapTypes.Relax;
+				}
+				break;
+			case 'compact':
+				if (mapView == MapViews.Team) {
+					this.MapType = MapTypes.CompactViewTeam;
+				} else {
+					this.MapType = MapTypes.CompactViewOkr;
+				}
+				break;
+			case 'ultracompact':
+				if (mapView == MapViews.Team) {
+					this.MapType = MapTypes.UltraCompactViewTeam;
+				} else {
+					this.MapType = MapTypes.UltraCompactViewOkr;
+				}
+				break;
+		}
+	}
 	static nodeSelectedStyle = {
 		strokeColor: 'rgba(57,158,247,255)',
 		fill: 'white',
