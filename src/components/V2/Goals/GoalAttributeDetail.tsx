@@ -1417,7 +1417,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
+											message:
+												goalDetail?.contributors.length > 1
+													? t('updateObjAttrNoContributor')
+													: t('updateObjectiveAttribute'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
@@ -1465,7 +1468,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
-											message: t('updateObjectiveAttribute'),
+											message:
+												goalDetail?.contributors.length > 1
+													? t('updateObjAttrNoContributor')
+													: t('updateObjectiveAttribute'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
