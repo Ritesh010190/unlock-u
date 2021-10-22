@@ -65,6 +65,7 @@ import {
 	getUserById,
 	showGuidedTour,
 	getGuidedTourData,
+	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
 } from '../../action/common';
@@ -224,6 +225,7 @@ const mapDispatchToProps = (dispatch) =>
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
+			getGuidedTourActivity,
 			currentDashboardTab,
 			userClosedGuidedTour,
 			getOnboarding,
