@@ -45,9 +45,8 @@ let diagramRendered = false;
 let scaleValue;
 let userDetail;
 let setStateList = [];
-
+let overviewTimer;
 export default class RelaxedMap extends SampleBase {
-	isUpdateOverviewCalled = false;
 	constructor(props) {
 		super(props);
 		diagramRendered = false;
@@ -519,6 +518,16 @@ export default class RelaxedMap extends SampleBase {
 			diagramRendered = true;
 		}, 10);
 	}
+	setOverviewTimer(isUpdateContent) {
+		if (overviewTimer) {
+			clearTimeout(overviewTimer);
+		}
+		let ins = this;
+		overviewTimer = setTimeout(() => {
+			// console.log('overviewTimer Called: ' + overviewTimer.toString());
+			this.updateOverview(isUpdateContent);
+		}, 200);
+	}
 	onAfterDiagramCreated() {
 		if (diagramInstance && diagramInstance.nodes) {
 			diagramInstance.layout.type = "None";
@@ -695,17 +704,8 @@ export default class RelaxedMap extends SampleBase {
 								scrollLimit: 'Infinity'
 							}}
 							scrollChange={() => {
-								if (!this.isUpdateOverviewCalled) {
-									if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
-										if (this.isOverviewVisible()) {
-											let ins = this;
-											ins.isUpdateOverviewCalled = true;
-											setTimeout(() => {
-												ins.updateOverview(false);
-												ins.isUpdateOverviewCalled = false;
-											}, 2000);
-										}
-									}
+								if (this.isOverviewVisible() && !ref_overview.current.state.dragging) {
+									this.setOverviewTimer();
 								}
 							}
 							}
