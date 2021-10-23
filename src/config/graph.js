@@ -65,44 +65,20 @@ export const getDecryptString = (ciphertextB64) => {
 };
 
 export async function callLoginPostAPI(id) {
-	debugger;
 	const headers = new Headers();
 	headers.append('Content-Type', 'application/json');
 	headers.append('Access-Control-Allow-Origin', '*');
 	headers.append('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,PATCH,OPTIONS');
-	headers.append('Ocp-Apim-Subscription-Key', '706cf5900802472ba15960497eafe712');
+	headers.append('Ocp-Apim-Subscription-Key', process.env.REACT_APP_AZURE_SUBSCRIPTIONKEY);
 	headers.append('token', getEncryptString(new Date().toUTCString()));
-	var decode = '';
-	try {
-		decode = getDecryptString(id);
-	} catch {}
-
-	var body = {
-		emailId: decode == '' ? '' : decode.split('emailid=')[1].split('&')[0],
-		password: decode == '' ? '' : decode.split('password=')[1],
-	};
+	var body = {code: id};
 	const options = {
 		method: 'POST',
 		headers: headers,
 		body: JSON.stringify(body),
 	};
 
-	return fetch(`${OkrTrial}/AuthToken`, options)
-		.then((response) => response.json()
-		)
+	return fetch(`${OkrTrial}/oAuthToken`, options)
+		.then((response) => response.json())
 		.catch((error) => console.log(error));
-	
-//   return  fetch(`${OkrTrial}/AuthToken`,options).then(response =>{
-// 		return response.json().then(responseData => {
-// 			debugger;
-			
-// 		 // this.setState({reply:responseData});
-// 		  console.log("RESPONSE----"+JSON.stringify(responseData));
-// 		  console.log(responseData.title);
-// 		})
-	
-// 	}).catch((e)=>
-// 	    console.log('eeeeeeeeee'+e)
-// 	);
-  
 }

@@ -146,56 +146,52 @@ export default function Login(props) {
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
-				if(response.status==401)
-		 {
-		  clearLocalStorage();
-		   sessionStorage.clear();
-		   window.location.href = LOGOUT_INITIATOR_URL;
-		 }
-		 else{
-				if (response && response.entity) {
-					const origin =
-						window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+				if (response.status == 401) {
+					clearLocalStorage();
+					sessionStorage.clear();
+					window.location.href = LOGOUT_INITIATOR_URL;
+				} else {
+					if (response && response.entity) {
+						const origin =
+							window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 
-					setLocalStorageItem('tokenId', JSON.stringify(response.entity.id_token));
-					setLocalStorageItem('accessTokenId', JSON.stringify(response.entity.access_token));
-					setLocalStorageItem('signInStatus', 200);
-					props
-						.tenantAction({ subDomain: origin, emailId: response.entity.email_id })
-						.then((resp) => {
-							setLocalStorageItem(
-								'TenantId',
-								resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
-							);
-							//avoid multiple calls
-							if (resp.data.status === 200) {
-								setFormData({ ...formData, loadingMessage: 'Welcome ' + response.entity.email_id + '...' });
-								setTimeout(() => {
-									props.azureSignInAction({});
-								}, 3000);
-							} else {
-								if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-									setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
+						setLocalStorageItem('tokenId', JSON.stringify(response.entity.id_token));
+						setLocalStorageItem('accessTokenId', JSON.stringify(response.entity.access_token));
+						setLocalStorageItem('signInStatus', 200);
+						props
+							.tenantAction({ subDomain: origin, emailId: response.entity.email_id })
+							.then((resp) => {
+								setLocalStorageItem(
+									'TenantId',
+									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+								);
+								//avoid multiple calls
+								if (resp.data.status === 200) {
+									setFormData({ ...formData, loadingMessage: 'Welcome ' + response.entity.email_id + '...' });
+									setTimeout(() => {
+										props.azureSignInAction({});
+									}, 3000);
 								} else {
-									setFormData({ ...formData, loadingMessage: 'messages' });
+									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+										setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
+									} else {
+										setFormData({ ...formData, loadingMessage: 'messages' });
+									}
+									setTimeout(() => {
+										logoutUser();
+									}, 5000);
 								}
-								setTimeout(() => {
-									logoutUser();
-								}, 5000);
-							}
-							setLocalStorageItem(
-								'TenantId',
-								resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
-							);
-						})
-						.catch((e) => {
-							console.log(e);
-						});
+								setLocalStorageItem(
+									'TenantId',
+									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+								);
+							})
+							.catch((e) => {
+								console.log(e);
+							});
+					}
 				}
-			}
 			});
-
-
 		} else {
 			if (!isAuthenticated) {
 				handleLogin('redirect');
