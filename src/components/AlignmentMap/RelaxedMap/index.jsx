@@ -47,6 +47,7 @@ let userDetail;
 let setStateList = [];
 
 export default class RelaxedMap extends SampleBase {
+	isUpdateOverviewCalled = false;
 	constructor(props) {
 		super(props);
 		diagramRendered = false;
@@ -286,12 +287,31 @@ export default class RelaxedMap extends SampleBase {
 				expandAll();
 				break;
 			case 'Map':
-				ToggleButton();
+				this.ToggleOverview();
 				break;
 			default:
 				break;
 		}
 	}
+	ToggleOverview() {
+		let element = document.querySelectorAll("[aria-label^='Map']");
+		let x = document.getElementById('overview-panel');
+		if (x.style.visibility === 'hidden') {
+			x.style.visibility = 'visible';
+			x.style.opacity = 1;
+			element.forEach(function (tile) {
+				tile.classList.add('active');
+			});
+			this.updateOverview();
+		} else {
+			x.style.visibility = 'hidden';
+			x.style.opacity = 0;
+			element.forEach(function (tile) {
+				tile.classList.remove('active');
+			});
+		}
+	}
+
 	componentWillUnmount() {
 		let diagramContainer = document.getElementById('diagram-container');
 		if (diagramContainer) {
@@ -517,8 +537,15 @@ export default class RelaxedMap extends SampleBase {
 			//this.updateOverview();
 		}
 	}
-	updateOverview() {
-		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview();
+	updateOverview(isUpdateContent) {
+		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview(isUpdateContent);
+	}
+	isOverviewVisible() {
+		if (ref_overview && ref_overview.current && ref_overview.current.ref_parent && ref_overview.current.ref_parent.current) {
+			let overviewContainer = ref_overview.current.ref_parent.current;
+			return overviewContainer.style.visibility === 'visible';
+		}
+		return false;
 	}
 	toggleDiagramLoading(isShow) {
 		let wText = document.querySelector('.control-section .welcome-content');
@@ -668,14 +695,24 @@ export default class RelaxedMap extends SampleBase {
 								scrollLimit: 'Infinity'
 							}}
 							scrollChange={() => {
-								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
-									this.updateOverview();
+								if (!this.isUpdateOverviewCalled) {
+									if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
+										if (this.isOverviewVisible()) {
+											let ins = this;
+											ins.isUpdateOverviewCalled = true;
+											setTimeout(() => {
+												ins.updateOverview(false);
+												ins.isUpdateOverviewCalled = false;
+											}, 2000);
+										}
+									}
 								}
-							}}
-							scrollSettings = {
+							}
+							}
+							scrollSettings={
 								{
 									//Sets the scroll padding
-								  padding: { right: 50, bottom: 50 }
+									padding: { right: 50, bottom: 50 }
 								}
 							}
 						>
@@ -784,21 +821,4 @@ function expandAll(isOnLoad = false) {
 		);
 	}
 	// }
-}
-function ToggleButton() {
-	let element = document.querySelectorAll("[aria-label^='Map']");
-	let x = document.getElementById('overview-panel');
-	if (x.style.visibility === 'hidden') {
-		x.style.visibility = 'visible';
-		x.style.opacity = 1;
-		element.forEach(function (tile) {
-			tile.classList.add('active');
-		});
-	} else {
-		x.style.visibility = 'hidden';
-		x.style.opacity = 0;
-		element.forEach(function (tile) {
-			tile.classList.remove('active');
-		});
-	}
 }
