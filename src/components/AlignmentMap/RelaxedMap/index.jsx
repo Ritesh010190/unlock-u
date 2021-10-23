@@ -206,6 +206,10 @@ export default class RelaxedMap extends SampleBase {
 
 			DiagramHelperUtil.TimerStart('new bind layout');
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false);
+			diagramInstance.scrollSettings = {
+				verticalOffset: 0,
+				padding: { right: 50, bottom: 50 }
+			};
 			DiagramHelperUtil.TimerEnd('new bind layout end');
 
 			DiagramHelperUtil.TimerStart('new bind dia ins start');
@@ -668,6 +672,12 @@ export default class RelaxedMap extends SampleBase {
 									this.updateOverview();
 								}
 							}}
+							scrollSettings = {
+								{
+									//Sets the scroll padding
+								  padding: { right: 50, bottom: 50 }
+								}
+							}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>

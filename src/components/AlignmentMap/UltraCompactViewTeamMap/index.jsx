@@ -674,9 +674,10 @@ function nodeDefaults(obj, diagram) {
 			cornerRadius: 6,
 		};
 		obj.width = 500;
-		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr
-			|| DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
+		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
 			obj.width = 300;
+		} else if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
+			obj.width = 290;
 		}
 		obj.data.width = obj.width;
 		if (obj.data.objectiveType === 2) {

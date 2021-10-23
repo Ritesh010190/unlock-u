@@ -118,10 +118,8 @@ export class DiagramLayoutHelper {
 
 		for (let i = 0; i < myOkrData.length; i++) {
 			startY = startY ? startY : 60;
-			if (isContributor)
-				this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false, false);
-			else
-				this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true, false);
+				this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, false, false);			
+				this.PositionNodes(diagramInstance, myOkrData[i], startX, startY, myOkrData[i].height, true, true);
 			DiagramHelperUtil.RefreshDiagram(diagramInstance);
 
 			let vSpace: number = 30;
@@ -417,15 +415,23 @@ export class DiagramLayoutHelper {
 
 			let totalWidth = myOkrData[0].width * okrCount + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
-
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
-			let zoomDiff = currentZoom - intialZoom;
-			let zoomDiffPercentage = zoomDiff / intialZoom;
-			let zoomOutOptions = { type: 'ZoomOut', zoomFactor: zoomDiffPercentage };
-			diagramInstance.zoomTo(zoomOutOptions);
-
+			
+			if(currentZoom < intialZoom ){
+				let zoomDiff =  intialZoom - currentZoom;
+				let zoomDiffPercentage = Math.abs(zoomDiff) / intialZoom;
+				let zoom = { type: 'ZoomIn', zoomFactor: Math.abs(zoomDiffPercentage) };
+				diagramInstance.zoomTo(zoom);
+			}
+			else{
+				let zoomDiff = currentZoom - intialZoom;
+				let zoomDiffPercentage = Math.abs(zoomDiff) / intialZoom;
+				let zoom = { type: 'ZoomOut', zoomFactor: Math.abs(zoomDiffPercentage) };
+				diagramInstance.zoomTo(zoom);
+			}
 			diagramInstance.scrollSettings = {
 				verticalOffset: myOkrData.length < len ? 80 : 0,
+				padding: { right: 50, bottom: 50 }
 			};
 			DiagramHelperUtil.RefreshUI(diagramInstance);
 		}
