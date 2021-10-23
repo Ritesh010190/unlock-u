@@ -94,7 +94,8 @@ export class DiagramLayoutHelper {
 
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
-		var selectedMyOKR = this.GetMyOkrNode(diagramInstance, selectednode, isContributor);
+		
+		//var selectedMyOKR = this.GetMyOkrNode(diagramInstance, selectednode, isContributor);
 
 		DiagramHelperUtil.TimerStart('diagram layout');
 		let nodeList = this.GetJsonNodes(diagramInstance);
@@ -133,7 +134,7 @@ export class DiagramLayoutHelper {
 		}
 
 
-
+		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData, 0);
 
 		// if (isContributor)
 		// 	this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, false, true);
