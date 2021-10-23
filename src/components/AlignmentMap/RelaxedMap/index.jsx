@@ -176,36 +176,24 @@ export default class RelaxedMap extends SampleBase {
 			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 	}
-
-	shouldComponentUpdate(nextProps, nextState) {
+	updateBeforeSwitchMap(nextProps) {
+		if (this.props.tabFilter == 'relaxed') {
+			diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+			diagramSelectionHelper.RemoveAllSelection();
+			diagramSelectionHelper.RemoveVirualLink();
+		}
+	}
+	switchMap(nextProps, nextState) {
 		if (nextProps.tabFilter !== this.props.tabFilter) {
-			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 			this.setMapType(nextProps.tabFilter);
-			if (this.props.tabFilter == 'relaxed') {
-				diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
-				diagramSelectionHelper.RemoveAllSelection();
-				diagramSelectionHelper.RemoveVirualLink();
+			this.updateBeforeSwitchMap(nextProps);
+			this.executeNodeState(nextProps);
+			let isUpdateTopLabels = false;
+			if (this.props.tabFilter === 'ultracompact' || nextProps.tabFilter === 'ultracompact') {
+				isUpdateTopLabels = true;
 			}
-			DiagramHelperUtil.TimerStart('new bind');
-			for (let i = 0; i < nodes.length; i++) {
-				let n = nodes[i];
-				updateSizeOnTabSwitch(n, diagramInstance);
-				let nodeSetState = setStateList.pop();
-				if (nodeSetState) {
-					nodeSetState(nextProps.tabFilter);
-				}
-			}
-			while (setStateList && setStateList.length > 0) {
-				let nodeSetState = setStateList.pop();
-				if (nodeSetState) {
-					nodeSetState(nextProps.tabFilter);
-				}
-			}
-
-			DiagramHelperUtil.TimerEnd('new bind');
-
 			DiagramHelperUtil.TimerStart('new bind layout');
-			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false);
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false, isUpdateTopLabels);
 			diagramInstance.scrollSettings = {
 				verticalOffset: 0,
 				padding: { right: 50, bottom: 50 }
@@ -218,6 +206,28 @@ export default class RelaxedMap extends SampleBase {
 			this.updateOverview();
 			return false;
 		}
+	}
+	executeNodeState(nextProps) {
+		DiagramHelperUtil.TimerStart('new bind');
+		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		for (let i = 0; i < nodes.length; i++) {
+			let n = nodes[i];
+			updateSizeOnTabSwitch(n, diagramInstance);
+			let nodeSetState = setStateList.pop();
+			if (nodeSetState) {
+				nodeSetState(nextProps.tabFilter);
+			}
+		}
+		while (setStateList && setStateList.length > 0) {
+			let nodeSetState = setStateList.pop();
+			if (nodeSetState) {
+				nodeSetState(nextProps.tabFilter);
+			}
+		}
+		DiagramHelperUtil.TimerEnd('new bind');
+	}
+	shouldComponentUpdate(nextProps, nextState) {
+		this.switchMap(nextProps, nextState);
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
 			diagramInstance &&
