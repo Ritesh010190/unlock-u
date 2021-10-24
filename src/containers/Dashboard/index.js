@@ -65,6 +65,7 @@ import {
 	getUserById,
 	showGuidedTour,
 	getGuidedTourData,
+	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
 } from '../../action/common';
@@ -142,6 +143,7 @@ const mapStateToProps = (state) => {
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		cycleDetailsAction: state.commonReducer.cycleObj,
 	};
 };
 
@@ -224,6 +226,7 @@ const mapDispatchToProps = (dispatch) =>
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
+			getGuidedTourActivity,
 			currentDashboardTab,
 			userClosedGuidedTour,
 			getOnboarding,

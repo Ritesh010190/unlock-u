@@ -134,26 +134,29 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
-		props.getOnboardingCount();
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
-		props.getOkrMasterData();
-		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-		fetchOkr(true);
+		if (props.cycleDetailsAction && props.cycleDetailsAction.cycleChangedStatus) {
+			props.getOnboardingCount();
+			props.getOkrMasterData();
+			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+			fetchOkr(true);
+		}
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
 			setGoalDetail({});
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cycleId, selectedYear, props.location]);
+	}, [cycleId, selectedYear, props.location, props.cycleDetailsAction]);
 
 	useEffect(() => {
+		const goalListUpdated = updateExpandOption(false);
+		setMyGoalList(goalListUpdated);
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
-				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);

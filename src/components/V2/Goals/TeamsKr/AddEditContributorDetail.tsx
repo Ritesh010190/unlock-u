@@ -82,6 +82,14 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				});
 				return false;
 			}
+			if (!formData.targetValue || formData.targetValue == 0) {
+				setKRAttrDateError({
+					error: t('targetValueError'),
+					helperText: t('targetValueError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
 		}
 		return true;
 	};
@@ -101,7 +109,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						durationCycleDetail={durationCycleDetail}
 						objectiveStartDate={objectiveStartDate}
 						objectiveEndDate={objectiveEndDate}
-						defaultKRDateError={krAttrDateError}
+						defaultKRDashboardDateError={krAttrDateError}
 						krContributorDetailDashboard={krContributorDetailDashboard}
 						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
 						selectedContributorDetails={selectedContributorDetailsD}
