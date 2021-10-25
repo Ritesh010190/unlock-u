@@ -11,6 +11,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import {
 	formatDate,
+	getMinDate,
 	getMonthDate,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -299,7 +300,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{console.log(okr)}
 									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
 									!isLocked &&
 									!currentUser &&
@@ -311,18 +311,24 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											durationCycleDetail={props.durationCycleDetail}
 											value={okr.dueDate}
 											handleDateChange={(date: any) => {
-												setModalPropsOKR({
-													open: true,
-													type: 'updateDateForOKR',
-													message: t('updateKRAttribute'),
-													module: 'user',
-													data: { date: date, okr: okr },
-												});
+												if (okr?.contributors?.length > 1) {
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: t('updateKRAttribute'),
+														module: 'user',
+														data: { date: date, okr: okr },
+													});
+												}
 											}}
 											name={''}
 											showLabel={false}
-											minDate={okr?.startDate}
-											maxDate={new Date(currentCycleEndDate)}
+											minDate={getMinDate(
+												okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+											)}
+											maxDate={
+												okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+											}
 											error={''}
 											helperText={''}
 											format='MMM d'

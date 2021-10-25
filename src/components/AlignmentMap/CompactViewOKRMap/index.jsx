@@ -133,7 +133,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		// console.log('updated .........', alignmentData);
 
 		nodeToUpdate.forEach((item) => {
-			console.log('...update happens here...', item);
+			// console.log('...update happens here...', item);
 			setTimeout(() => {
 				this.refreshNodeData(item);
 			}, 0);
@@ -332,7 +332,7 @@ export default class CompactViewOKRMap extends SampleBase {
 				let okrProps = nodeToUpdate.reactProps.setOkrData.map((x) => x);
 				nodeToUpdate.data = data;
 				okrProps.forEach((f) => {
-					console.log('react props');
+					// console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});

@@ -469,7 +469,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					{type === 2 && (
+					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
 						<Box className='kr-contributor-people'>
 							<UserAvatarGroup
 								contributorDetails={contributorDetail}
@@ -488,35 +488,37 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					<Box className='kr-field-row kr-assign-type'>
-						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
-						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup
-								className='kr-btn-group assignment-btns'
-								disableElevation
-								variant='contained'
-								color='primary'
-							>
-								{krAssignmentTypes.map((item: any) => (
-									<OKRButton
-										key={`assignmentType-${item.assignmentTypeId}`}
-										className={
-											item.activeButton
-												? item.activeButton
-												: krContributorDetail.assignmentTypeId === item.assignmentTypeId
-												? 'active'
-												: ''
-										}
-										disabled={isAssignmentObjectiveDisabled(item)}
-										text={item.description}
-										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
-									/>
-								))}
-							</ButtonGroup>
-						) : (
-							<></>
-						)}
-					</Box>
+					{krContributorDetail?.goalTypeId != 1 && (
+						<Box className='kr-field-row kr-assign-type'>
+							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+							{krAssignmentTypes && krAssignmentTypes.length ? (
+								<ButtonGroup
+									className='kr-btn-group assignment-btns'
+									disableElevation
+									variant='contained'
+									color='primary'
+								>
+									{krAssignmentTypes.map((item: any) => (
+										<OKRButton
+											key={`assignmentType-${item.assignmentTypeId}`}
+											className={
+												item.activeButton
+													? item.activeButton
+													: krContributorDetail.assignmentTypeId === item.assignmentTypeId
+													? 'active'
+													: ''
+											}
+											disabled={isAssignmentObjectiveDisabled(item)}
+											text={item.description}
+											handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+										/>
+									))}
+								</ButtonGroup>
+							) : (
+								<></>
+							)}
+						</Box>
+					)}
 					{isWithParentObjective && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField
@@ -533,16 +535,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								}}
 								multiline
 								error={
-									type === 2
-										? krAttrDateError.type === 'objectiveName' && krAttrDateError?.error
-										: (defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
+									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
 								}
 								helperText={
-									type === 2
-										? krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText
-										: (defaultKRDashboardDateError.type === 'objectiveName' &&
-												defaultKRDashboardDateError?.helperText) ||
-										  ''
+									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText) ||
+									''
 								}
 								rows={2}
 								label={t('objective')}
@@ -565,15 +562,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								});
 							}}
 							multiline
-							error={
-								type === 2
-									? krAttrDateError.type === 'keyResult' && krAttrDateError?.error
-									: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''
-							}
+							error={(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
-								type === 2
-									? krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText
-									: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
+								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
 							}
 							rows={2}
 							label={t('keyResult')}
@@ -598,15 +589,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
 							maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
-							error={
-								type === 2
-									? krAttrDateError.type === 'Date' && krAttrDateError?.error
-									: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''
-							}
+							error={(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
-								type === 2
-									? krAttrDateError.type === 'Date' && krAttrDateError?.helperText
-									: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
+								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
 							}
 							format='MMM d, yyyy'
 							open={openCalender}
@@ -699,17 +684,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
-												type === 2
-													? krAttrDateError.type === 'startValue' && krAttrDateError?.error
-													: (defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) || ''
 											}
 											helperText={
-												type === 2
-													? krAttrDateError.type === 'startValue' && krAttrDateError?.helperText
-													: (defaultKRDashboardDateError.type === 'startValue' &&
-															defaultKRDashboardDateError?.helperText) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'startValue' &&
+													defaultKRDashboardDateError?.helperText) ||
+												''
 											}
 											onChange={(event: any) => {
 												// event.preventDefault();
@@ -754,18 +734,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
-												type === 2
-													? krAttrDateError.type === 'targetValue' && krAttrDateError?.error
-													: (defaultKRDashboardDateError.type === 'targetValue' &&
-															defaultKRDashboardDateError?.error) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.error) || ''
 											}
 											helperText={
-												type === 2
-													? krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText
-													: (defaultKRDashboardDateError.type === 'targetValue' &&
-															defaultKRDashboardDateError?.helperText) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'targetValue' &&
+													defaultKRDashboardDateError?.helperText) ||
+												''
 											}
 											onChange={(event: any) => {
 												// event.preventDefault();

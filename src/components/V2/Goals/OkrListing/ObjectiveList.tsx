@@ -20,6 +20,7 @@ import {
 	getRandomColor,
 	getUserName,
 	formatDate,
+	getMinDate,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -71,6 +72,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		listOkrResult,
 		virtualAlignment,
 		currentCycleEndDate,
+		highlightKR,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -89,6 +91,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const loginUserAvatar = getUserDetails();
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -115,7 +118,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
+		setNewKeyList([
+			...newKeyList,
+			{
+				...keyDetailObject,
+				id: createUUID(),
+				dueDate: okr.dueDate,
+				isNewKey: false,
+				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+			},
+		]);
 	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
@@ -217,9 +229,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * Method to stop event bubbling
 	 * @param e HTMLEvent
 	 */
-	const handleUserClickOnCard = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
+	const handleUserClickOnCard = (e: any, okr: any = null) => {
+		if ((okr && okr.edit) || !okr) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
@@ -245,6 +259,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			goal.myGoalsDetails.length > 0 &&
 			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
 		) {
+			expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
 			expandKeyResult(null, goal, 'expand');
@@ -258,6 +273,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}, 5000);
 				return true;
 			}
+		} else if (
+			//checking if request 1:1
+			parseInt(hightLghtKr) === okr.goalObjectiveId ||
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
+		) {
+			expandKeyResult(null, goal, 'expand');
+			return true;
 		} else {
 			return false;
 		}
@@ -487,7 +509,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-objective'>
+								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
@@ -599,18 +621,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
-										okr.contributors && okr.contributors.length
+										okr.contributors && okr.contributors.length && !okr.isCoach
 											? okr.contributors
 													.slice(1, okr.contributors.length)
 													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+											: okr.isCoach
+											? okr.contributors
 											: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn'
 									avatarClassName=''
+									isCoach={okr.isCoach}
 									isButtonVisible={false}
 									max={3}
-									loginUserAvatar={okr}
+									loginUserAvatar={okr.isCoach ? false : okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									isOnHoverVisible={!currentUser && !props.teamsOkr}
@@ -623,7 +648,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
-									<Box className='calender-date'>
+									<Box className='calender-date' onClick={handleUserClickOnCard}>
 										{!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
@@ -644,15 +669,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setModalPropsOKR({
 														open: true,
 														type: 'updateDateForOKR',
-														message: t('updateObjectiveAttribute'),
+														message:
+															okr?.contributors?.length > 1
+																? t('updateObjAttrNoContributor')
+																: t('updateObjectiveAttribute'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});
 												}}
 												name={''}
 												showLabel={false}
-												minDate={okr?.startDate}
-												maxDate={new Date(currentCycleEndDate)}
+												minDate={getMinDate(
+													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+												)}
+												maxDate={
+													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+												}
 												error={''}
 												helperText={''}
 												format='MMM d'
@@ -702,7 +734,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any) => (
 								<Box
-									className='my-obj-listing-content kr-listing-content orphen-kr-content'
+									className={
+										highlightKR === kr.goalKeyId
+											? 'show-highlighted my-obj-listing-content kr-listing-content orphen-kr-content'
+											: 'my-obj-listing-content kr-listing-content orphen-kr-content'
+									}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 								>
@@ -894,10 +930,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
-															kr.contributors && kr.contributors.length
+															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
 																? kr.contributors.filter(
 																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
 																  )
+																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
 														addButtonClassName='add-btn'
@@ -1047,26 +1086,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<ListItem className='okr-col2 contributors newKrList'>
 															<Box className='okr-col2'>
 																<Box className='contributors-avatar-group'>
-																	<Avatar
-																		className='contributor-owner'
-																		key={`user-icon`}
-																		alt={`${okr.firstName} ${okr.lastName}`}
-																		src={okr.imagePath || ''}
-																	>
-																		{getUserName({
-																			firstName: okr.firstName || '',
-																			lastName: okr.lastName || '',
-																			fullName: okr.fullName || '',
-																		})}
-																	</Avatar>
-																	<AvatarGroup max={3} className='contributor-list'>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																	</AvatarGroup>
+																	<UserAvatarGroup
+																		{...props}
+																		contributorDetails={item?.contributors}
+																		avatarClassName=''
+																		isButtonVisible={false}
+																		max={3}
+																		handleAddUserClick={() => {}}
+																		loginUserAvatar={
+																			okr?.isCoach === true
+																				? {
+																						firstName: okr?.ownerFirstName,
+																						lastName: okr?.ownerLastName,
+																						imagePath: okr?.ownerImagePath,
+																						employeeId: okr?.employeeId,
+																				  }
+																				: loginUserAvatar
+																		}
+																		currentUser={false}
+																		contributorDetailsType={true}
+																	/>
+																	{item?.contributors.length <= 0 && (
+																		<AvatarGroup max={3} className='contributor-list'>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																		</AvatarGroup>
+																	)}
 																</Box>
 															</Box>
 														</ListItem>

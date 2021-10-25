@@ -376,25 +376,22 @@ export default class CompactViewTeamMap extends SampleBase {
 		if (diagramInstance && objectiveUniqueId) {
 			let templateNodes = diagramInstance.nodes.filter((n) => n.reactProps);
 			let nodeToUpdate = templateNodes.find((n) => n.data && n.data.objectiveUniqueId === objectiveUniqueId);
-			this.refreshNode(nodeToUpdate, data);
-		}
-	}
-	refreshNode(nodeToUpdate, data) {
-		if (nodeToUpdate) {
-			nodeToUpdate.data = data;
-			let reactProps = nodeToUpdate.reactProps;
-			reactProps.setOkrData.forEach((f) => {
-				console.log('react props');
-				f({ data: {} });
-				f(nodeToUpdate);
-			});
-			// if (reactProps.setKrData) {
-			// 	reactProps.setKrData.forEach((f) => {
-			// 		f({ data: {} });
-			// 		f(nodeToUpdate);
-			// 	});
-			// }
-			this.refreshKrHelpers(nodeToUpdate.data);
+			if (nodeToUpdate) {
+				nodeToUpdate.data = data;
+				let reactProps = nodeToUpdate.reactProps;
+				reactProps.setOkrData.forEach((f) => {
+					// console.log('react props');
+					f({ data: {} });
+					f(nodeToUpdate);
+				});
+				if (reactProps.setKrData) {
+					reactProps.setKrData.forEach((f) => {
+						f({ data: {} });
+						f(nodeToUpdate);
+					});
+				}
+				this.refreshKrHelpers(nodeToUpdate.data);
+			}
 		}
 	}
 	refreshKrHelpers(data) {

@@ -47,7 +47,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		showArchiveList,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
-	// console.log('pgggs',type, okr, parentOkr);
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
 	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
@@ -58,9 +57,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
 	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
-	// const [progressValue, setProgressValue] = useState<number | number[]>(0);
 	let { currentYear } = getQuarterStartEnd();
-	// let currentYear = getLocalStorageItem('currentYear');
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
 		assignmentTypeId: 0,
@@ -142,13 +139,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		// console.log(event, event.currentTarget);
-		// let ele = event.currentTarget.querySelector('.cursor');
-		// console.log('element', ele);
-		// setAnchorEl(null);
 		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
-		// handleClose('');
 	};
 
 	const handleSwitchChange = (event: any) => {
@@ -1044,8 +1036,20 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				</Fragment>
 			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr ? (
 				<Box className='obj-progress'>
-					<Typography>{t('notSubmitted')}</Typography>
-					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
+					<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Typography>{t('notSubmitted')}</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							style={{ color }}
+							value={okr.score}
+							valueLabelDisplay='off'
+							marks={false}
+							step={10}
+							disabled
+						/>
+						{getKrSettingValue()}
+					</Box>
+					{/* <Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled /> */}
 				</Box>
 			) : type === 'okr' ? (
 				<Box className='obj-progress'>

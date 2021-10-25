@@ -261,7 +261,6 @@ export class DiagramSelectionHelper {
 			this.SwapLeftPort(node, iconType);
 		}
 		this.ToggleExpand(node, iconType);
-		console.log(iconType + ' clicked!');
 	}
 	SwapRightPort(iconNode: any, iconType: string) {
 		let topNode = this.GetNode(iconNode.data.diagramParentId);
@@ -393,10 +392,10 @@ export class DiagramSelectionHelper {
 				}
 				this.OnExpandOrCollapse(actualNode, true, iconNode.data.expanded, true, false);
 				this.RefreshLayout(actualNode, false);
-				
+
 				return;
 			}
-			if (type === 'virtualcontributor' && actualNode.data.isMyOkr) {				
+			if (type === 'virtualcontributor' && actualNode.data.isMyOkr) {
 				iconNode.data.expanded = !iconNode.data.expanded;
 				if (iconNode.data.expanded) {
 					let conIconNode = this.GetNode(actualNode.id + '_contributorIcon');
@@ -462,7 +461,7 @@ export class DiagramSelectionHelper {
 
 	ToggleVisibilityTrue(node: any, isStartNode: boolean, isParent: boolean, isVirtual: boolean) {
 		let edgePropName = isParent ? 'inEdges' : 'outEdges';
-		let edges = node[edgePropName];		
+		let edges = node[edgePropName];
 		for (let i = 0; edges && i < edges.length; i++) {
 			var cId = edges[i];
 			let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
@@ -527,16 +526,14 @@ export class DiagramSelectionHelper {
 		}
 		// }
 		if (!isStartNode) {
-			if(isVirtual)
-			{
-				var VIconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon_virtual',this.diagramIns);
-				if(VIconNode && VIconNode.data)
-					VIconNode.data.expanded = false;				
+			if (isVirtual) {
+				var VIconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon_virtual', this.diagramIns);
+				if (VIconNode && VIconNode.data)
+					VIconNode.data.expanded = false;
 			}
-			else
-			{
-				var IconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon',this.diagramIns);
-				if(IconNode && IconNode.data)
+			else {
+				var IconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon', this.diagramIns);
+				if (IconNode && IconNode.data)
 					IconNode.data.expanded = false;
 			}
 			this.SetNodeVisibility(node, visibility);
@@ -1001,7 +998,12 @@ export class DiagramSelectionHelper {
 					}
 					return false;
 				});
-			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon') || e.target.closest('.progressChart')) {
+			if (e.target.closest('.kr-percentage') ||
+				e.target.closest('.kebab-icon') ||
+				e.target.closest('.progressChart') ||
+				e.target.closest('.contributors') ||
+				e.target.closest('.cycleProgress')
+			) {
 			} /* else if (pendingAction) {
 			}*/ else {
 				this.AddSelectionStyleToKr(krData);

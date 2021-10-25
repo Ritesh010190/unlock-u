@@ -252,6 +252,7 @@ export default function Notification(props) {
 							}
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
+							setLocalStorageItem('highlightGoalKey', id);
 							handleNotificationClose();
 							props.resetOkr();
 							history.push(USER_VIEW);
@@ -316,10 +317,10 @@ export default function Notification(props) {
 				const itemArray = item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id
 				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0; // this is kr id
-
+				props.resetOkr();
 				setLocalStorageItem('highlightGoal', krId);
 				setLocalStorageItem('highlightGoalKey', objId);
-				setLocalStorageItem('goalType', objId > 0 ? 1 : 2);
+				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
 				history.push(HOME);
 			} else if (item.url && item.url.includes('unlockaccount')) {
@@ -339,6 +340,8 @@ export default function Notification(props) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem('goalType', goalType);
 				setLocalStorageItem('highlightGoal', id);
+				setLocalStorageItem('highlightGoalKey', id);
+				props.resetOkr();
 				handleNotificationClose();
 				history.push(HOME);
 				props.updateRoute(HOME);
