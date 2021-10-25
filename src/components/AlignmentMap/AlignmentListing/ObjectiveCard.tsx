@@ -582,7 +582,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 													setModalPropsKR({
 														open: true,
 														type: 'updateDateForOKR',
-														message: t('updateObjectiveAttribute'),
+														message:
+															okr?.contributorCount > 0
+																? t('updateObjAttrNoContributor')
+																: t('updateObjectiveAttribute'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});

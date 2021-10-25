@@ -367,7 +367,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
 	};
-
 	return (
 		<React.Fragment>
 			<Box className={`alignment-kr-card relaxed-card ${props.tabFilter === 'compact' ? 'compact-kr-view' : ''}`}>
@@ -392,33 +391,36 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='kr-item-col2'>
-								<UserAvatarGroup
-									{...props}
-									loginUserAvatar={
-										krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
-											? krItem.okrViewKeyContributors.find((itemKR: any) => itemKR.isSource)
-											: krItem
-									}
-									contributorDetails={
-										krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
-											? krItem.okrViewKeyContributors.filter(
-													(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-											  )
-											: []
-									}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={false}
-									max={2}
-									currentUser={currentUser}
-									contributorDetailsType={true}
-									alignmentMapTab={true}
-									contributorClassName={
-										'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
-									}
-									showTarget={true}
-									popoverNoModifiers={true}
-								/>
+								{!krItem.isVirtualLink && !krItem.isParentVirtualLink && (
+									<UserAvatarGroup
+										{...props}
+										loginUserAvatar={
+											krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
+												? krItem.okrViewKeyContributors.find((itemKR: any) => itemKR.isSource)
+												: krItem
+										}
+										contributorDetails={
+											krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
+												? krItem.okrViewKeyContributors.filter(
+														(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+												  )
+												: []
+										}
+										addButtonClassName='add-btn'
+										avatarClassName=''
+										isButtonVisible={false}
+										max={2}
+										currentUser={currentUser}
+										contributorDetailsType={true}
+										alignmentMapTab={true}
+										contributorClassName={
+											'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
+										}
+										showTarget={true}
+										popoverNoModifiers={true}
+										actionLevel={krItem?.actionLevel}
+									/>
+								)}
 								<OkrProgressBar
 									parentOkr={okr}
 									okr={krItem}
