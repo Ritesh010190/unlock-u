@@ -1034,7 +1034,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
-			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr ? (
+			) : (okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList) && !props.createKr ? (
 				<Box className='obj-progress'>
 					<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 						<Typography>{t('notSubmitted')}</Typography>
@@ -1051,7 +1051,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 					{/* <Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled /> */}
 				</Box>
-			) : type === 'okr' ? (
+			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.createKr ? ( 
+				<Box className='obj-progress'>
+					<Typography>{t('notSubmitted')}</Typography>
+					<Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled />
+				</Box>
+			): type === 'okr' ? (
 				<Box className='obj-progress'>
 					<Typography>{okr.score}%</Typography>
 					<Slider
