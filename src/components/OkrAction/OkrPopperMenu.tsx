@@ -1058,7 +1058,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestOnetoOne')} />
 													</MenuItem>
 												),
-												!isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
+												!isLocked && okr.teamId < 1 && (
+													<MenuItem
+														key={'delete-okr'}
+														onClick={(e: any) => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															handleDeleteOkr(e, okr, kr, type);
+														}}
+													>
+														<ListItemIcon>
+															<DeleteIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('delete')} />
+													</MenuItem>
+												),
+												!isLocked && okr.teamId > 0 && (props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
