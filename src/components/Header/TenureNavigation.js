@@ -277,7 +277,15 @@ export default function TenureNavigation(props) {
 	let cycleList = JSON.parse(getLocalStorageItem('cycleDetail')) || {};
 
 	useEffect(() => {
-		if (cycleId && cycleYear && stepper.length && !cycleChanged && cycleList && cycleList.cycleDetails && cycleList.cycleDetails.length) {
+		if (
+			cycleId &&
+			cycleYear &&
+			stepper.length &&
+			!cycleChanged &&
+			cycleList &&
+			cycleList.cycleDetails &&
+			cycleList.cycleDetails.length
+		) {
 			let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
 			let saveCycleObject = { index: 0, quarter: {} };
 			let currentCycleObj = cycleDetail.cycleDetails.filter((item) =>

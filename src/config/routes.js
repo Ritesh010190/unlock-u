@@ -225,14 +225,15 @@ export default function AppRoutes(props) {
 			) {
 				//=== in case of admin redirection to organization
 				setRedirectDetails(redirectUrl, empId);
-			}
-			else if ( // if user already logged in
+			} else if (
+				// if user already logged in
 				Boolean(redirectUrl) &&
 				Boolean(empId) &&
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year) { //in case other cycleId or year
+				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year) {
+					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
 					let saveCycleObject = { index: 0, quarter: {} };
@@ -260,7 +261,7 @@ export default function AppRoutes(props) {
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
 				setRedirectDetails(redirectUrl, empId);
 				if (Boolean(cycleId) && Boolean(year)) {
-					setLocalStorageItem('otherCycleObjective', JSON.stringify({cycleId: cycleId, year: year}));
+					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 			} else if (
 				Boolean(redirectUrl) &&
