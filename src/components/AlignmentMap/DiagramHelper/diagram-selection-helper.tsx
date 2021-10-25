@@ -866,13 +866,7 @@ export class DiagramSelectionHelper {
 					}
 					return false;
 				});
-			if (
-				e.target.closest('.kr-percentage') ||
-				e.target.closest('.kebab-icon') ||
-				e.target.closest('.progressChart') ||
-				e.target.closest('.contributors') ||
-				e.traget.closest('.cycleProgress')
-			) {
+			if (e.target.closest('.kr-percentage') || e.target.closest('.kebab-icon') || e.target.closest('.progressChart')) {
 			} /* else if (pendingAction) {
 			}*/ else {
 				this.AddSelectionStyleToKr(krData);
