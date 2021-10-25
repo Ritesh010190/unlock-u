@@ -3,10 +3,10 @@ import { DiagramOkrHelper } from './diagram-okr-helper';
 let diagramIns: any;
 let diagramOkrHelper: DiagramOkrHelper;
 let layoutNodes;
-let nodeExpandedStr = "IsNodeExpanded";
-let nodeVirtualExpandedStr = "IsNodeVirtualExpanded";
+let nodeExpandedStr = 'IsNodeExpanded';
+let nodeVirtualExpandedStr = 'IsNodeVirtualExpanded';
 export class DiagramLayoutHelper {
-	constructor(diagramInstance: any) { }
+	constructor(diagramInstance: any) {}
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -29,7 +29,12 @@ export class DiagramLayoutHelper {
 	IsHelperNode(obj: any) {
 		return DiagramHelperUtil.IsHelperNode(obj);
 	}
-	DoCustomOkrLayout(diagramInstance: any, diagramOkrHelper: any, isInitialLoad: boolean = false, isCreateTopLabels: boolean = true) {
+	DoCustomOkrLayout(
+		diagramInstance: any,
+		diagramOkrHelper: any,
+		isInitialLoad: boolean = false,
+		isCreateTopLabels: boolean = true
+	) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
 		let startX = diagramInstance.scrollSettings.viewPortWidth / 2;
 		let startY = 0;
@@ -38,7 +43,7 @@ export class DiagramLayoutHelper {
 
 		for (let i = 0; i < jsonnodeList.length; i++) {
 			var node = jsonnodeList[i];
-			node.data["LayoutDone"] = false;
+			node.data['LayoutDone'] = false;
 		}
 		let nodeList = this.GetLayoutNodes(diagramInstance);
 		let ins = this;
@@ -82,7 +87,6 @@ export class DiagramLayoutHelper {
 			DiagramHelperUtil.TimerStart('diagram top label end');
 
 			DiagramHelperUtil.RefreshDiagram(diagramInstance);
-
 		}
 
 		// DiagramHelperUtil.TimerEnd('diagram layout end');
@@ -98,7 +102,7 @@ export class DiagramLayoutHelper {
 
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
-		
+
 		//var selectedMyOKR = this.GetMyOkrNode(diagramInstance, selectednode, isContributor);
 
 		DiagramHelperUtil.TimerStart('diagram layout');
@@ -106,7 +110,7 @@ export class DiagramLayoutHelper {
 
 		for (let i = 0; i < nodeList.length; i++) {
 			var node = nodeList[i];
-			node.data["LayoutDone"] = false;
+			node.data['LayoutDone'] = false;
 		}
 
 		let ins = this;
@@ -119,7 +123,6 @@ export class DiagramLayoutHelper {
 
 		let startX = myOkrData[0].offsetX;
 		let startY = myOkrData[0].offsetY - myOkrData[0].height / 2;
-
 
 		for (let i = 0; i < myOkrData.length; i++) {
 			startY = startY ? startY : 60;
@@ -136,7 +139,6 @@ export class DiagramLayoutHelper {
 			}
 			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrData[i], vSpace);
 		}
-
 
 		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData, 0);
 
@@ -210,7 +212,7 @@ export class DiagramLayoutHelper {
 		if (!myOkrRendered) {
 			currentNode.offsetX = startX;
 			currentNode.offsetY = startY + currentNode.height / 2;
-			currentNode.data["LayoutDone"] = true;
+			currentNode.data['LayoutDone'] = true;
 			DiagramHelperUtil.SetVisibility(currentNode, true);
 			diagramOkrHelper.UpdateChildOffsets(currentNode);
 
@@ -308,7 +310,7 @@ export class DiagramLayoutHelper {
 
 	IsValidForLayout(currentnode: any, expendedType: any) {
 		if (currentnode && currentnode.data) {
-			var donelayout = currentnode.data["LayoutDone"];
+			var donelayout = currentnode.data['LayoutDone'];
 			if (donelayout) {
 				return false;
 			}
@@ -327,8 +329,7 @@ export class DiagramLayoutHelper {
 		var VIconNode = DiagramHelperUtil.GetNode(currentnode.id + '_sourceIcon_virtual', diagramInstance);
 		if (IconNode && IconNode.data && IconNode.data.expanded) {
 			return nodeExpandedStr;
-		}
-		else if (VIconNode && VIconNode.data && VIconNode.data.expanded) {
+		} else if (VIconNode && VIconNode.data && VIconNode.data.expanded) {
 			return nodeVirtualExpandedStr;
 		}
 		return false;
@@ -336,10 +337,8 @@ export class DiagramLayoutHelper {
 
 	IsVisible(obj: any) {
 		if (obj) {
-			if (obj.visible)
-				return true;
-			if (obj.data && obj.data.visible)
-				return true
+			if (obj.visible) return true;
+			if (obj.data && obj.data.visible) return true;
 		}
 		return false;
 	}
@@ -425,8 +424,7 @@ export class DiagramLayoutHelper {
 				let zoomDiffPercentage = Math.abs(zoomDiff) / intialZoom;
 				let zoom = { type: 'ZoomIn', zoomFactor: Math.abs(zoomDiffPercentage) };
 				diagramInstance.zoomTo(zoom);
-			}
-			else {
+			} else {
 				let zoomDiff = currentZoom - intialZoom;
 				let zoomDiffPercentage = Math.abs(zoomDiff) / intialZoom;
 				let zoom = { type: 'ZoomOut', zoomFactor: Math.abs(zoomDiffPercentage) };
@@ -434,7 +432,7 @@ export class DiagramLayoutHelper {
 			}
 			diagramInstance.scrollSettings = {
 				verticalOffset: myOkrData.length < len ? 80 : 0,
-				padding: { right: 50, bottom: 50 }
+				padding: { right: 50, bottom: 50 },
 			};
 			DiagramHelperUtil.RefreshUI(diagramInstance);
 		}

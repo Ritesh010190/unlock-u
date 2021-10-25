@@ -30,7 +30,7 @@ const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
 	const {
@@ -236,8 +236,9 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${userDetail && userDetail.employeeId
-									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 							/* 
@@ -369,7 +370,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	};
 	return (
 		<React.Fragment>
-
 			{krItem && (
 				<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
 					{/* {okr?.parent !== '' && (
@@ -400,8 +400,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							contributorDetails={
 								krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
 									? krItem.okrViewKeyContributors.filter(
-										(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-									)
+											(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+									  )
 									: []
 							}
 							addButtonClassName='add-btn'
@@ -503,7 +503,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					modalOpen={modalPropsKR.open}
 				/>
 			)} */}
-		</React.Fragment >
+		</React.Fragment>
 	);
 };
 

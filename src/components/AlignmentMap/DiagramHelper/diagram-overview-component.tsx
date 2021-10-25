@@ -103,8 +103,7 @@ export default class DiagramOverview extends SampleBase {
 
 			this.setState({ pos: { x: x, y: y }, width: w, height: h });
 		}
-		if (isUpdateContent)
-			this.cloneDiagramHtml();
+		if (isUpdateContent) this.cloneDiagramHtml();
 	}
 	onMouseDown(e: any) {
 		if (e.button !== 0) return;

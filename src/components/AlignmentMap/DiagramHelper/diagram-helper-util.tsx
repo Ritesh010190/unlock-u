@@ -8,11 +8,10 @@ export enum MapTypes {
 }
 export enum MapViews {
 	Okr = 0,
-	Team = 1
+	Team = 1,
 }
 export class DiagramHelperUtil {
-
-	constructor() { }
+	constructor() {}
 	static MapType: MapTypes;
 	static SetMapType(tabFilter: string, mapView: MapViews) {
 		switch (tabFilter) {
@@ -100,19 +99,21 @@ export class DiagramHelperUtil {
 		// 	helperList.push('_okrItem');
 		// }
 
-		return helperList.filter((item: string) => (obj.id.indexOf(item) >= 0)).length > 0;
+		return helperList.filter((item: string) => obj.id.indexOf(item) >= 0).length > 0;
 	}
 	static IsRelaxViewMap() {
 		let mapType = this.MapType;
-		return mapType === MapTypes.Relax
-			|| mapType === MapTypes.CompactViewOkr
-			|| mapType === MapTypes.UltraCompactViewOkr
+		return (
+			mapType === MapTypes.Relax || mapType === MapTypes.CompactViewOkr || mapType === MapTypes.UltraCompactViewOkr
+		);
 	}
 	static IsTeamViewMap() {
 		let mapType = this.MapType;
-		return mapType === MapTypes.RelaxTeam
-			|| mapType === MapTypes.CompactViewTeam
-			|| mapType === MapTypes.UltraCompactViewTeam
+		return (
+			mapType === MapTypes.RelaxTeam ||
+			mapType === MapTypes.CompactViewTeam ||
+			mapType === MapTypes.UltraCompactViewTeam
+		);
 	}
 	static GetNode(nodeId: string, diagramIns: any) {
 		let nodeModel;
@@ -136,7 +137,7 @@ export class DiagramHelperUtil {
 		var end: any;
 		end = Date.now();
 		var timeSpent = (end - this.datetime) / 1000 + 'secs';
-		console.log(message + "   " + timeSpent);
+		console.log(message + '   ' + timeSpent);
 	}
 
 	static RefreshDiagram(diagramins: any) {

@@ -34,7 +34,6 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlignmentImage from '../../../images/alignment-bg.svg';
 import noRecordFound from '../../../images/search-placeholder.svg';
 
-
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -97,8 +96,8 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
@@ -466,7 +465,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 	}
 	onAfterDiagramCreated() {
 		if (diagramInstance && diagramInstance.nodes) {
-			diagramInstance.layout.type = "None";
+			diagramInstance.layout.type = 'None';
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
 			diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramSelectionHelper);
 			this.layoutDiagram();

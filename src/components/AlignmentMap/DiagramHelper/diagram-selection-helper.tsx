@@ -424,12 +424,16 @@ export class DiagramSelectionHelper {
 		}
 	}
 
-	OnExpandOrCollapse(node: any, isStartNode: boolean, toggleVisibility: boolean,
-		isParent: boolean, isVirtual: boolean) {
+	OnExpandOrCollapse(
+		node: any,
+		isStartNode: boolean,
+		toggleVisibility: boolean,
+		isParent: boolean,
+		isVirtual: boolean
+	) {
 		if (toggleVisibility) {
 			this.ToggleVisibilityTrue(node, isStartNode, isParent, isVirtual);
-		}
-		else {
+		} else {
 			this.ToggleNodeVisibility(node, isStartNode, toggleVisibility, isParent, isVirtual);
 		}
 	}
@@ -444,13 +448,10 @@ export class DiagramSelectionHelper {
 			let iconNode;
 			if (myOkrNodes[i] && myOkrNodes[i].data && myOkrNodes[i].data.isVirtualLink) {
 				iconNode = this.GetNode(myOkrNodes[i].id + '_contributorIcon_virtual');
-				if (iconNode.data.expanded)
-					this.ToggleNodeVisibility(myOkrNodes[i], true, false, false, true);
-			}
-			else if (myOkrNodes[i] && myOkrNodes[i].data && myOkrNodes[i].data.isParentVirtualLink) {
+				if (iconNode.data.expanded) this.ToggleNodeVisibility(myOkrNodes[i], true, false, false, true);
+			} else if (myOkrNodes[i] && myOkrNodes[i].data && myOkrNodes[i].data.isParentVirtualLink) {
 				iconNode = this.GetNode(myOkrNodes[i].id + '_sourceIcon_virtual');
-				if (iconNode.data.expanded)
-					this.ToggleNodeVisibility(myOkrNodes[i], true, false, true, true);
+				if (iconNode.data.expanded) this.ToggleNodeVisibility(myOkrNodes[i], true, false, true, true);
 			}
 			if (iconNode && iconNode.data) {
 				iconNode.visible = false;
@@ -474,8 +475,7 @@ export class DiagramSelectionHelper {
 				con.style = { strokeColor: '#5B708B', strokeWidth: 3, strokeDashArray: '10,10' };
 				con.sourceDecorator.shape = 'None';
 				con.targetDecorator.shape = 'None';
-			}
-			else if (!isVirtual && !connectedNode.data[virtualPropName]) {
+			} else if (!isVirtual && !connectedNode.data[virtualPropName]) {
 				DiagramHelperUtil.SetVisibility(connectedNode, true);
 				DiagramHelperUtil.connectorCollections[connectedNode.id] = con;
 			}
@@ -483,7 +483,7 @@ export class DiagramSelectionHelper {
 		DiagramHelperUtil.RefreshDiagram(this.diagramIns);
 	}
 
-	SwapVirtualAndContributor() { }
+	SwapVirtualAndContributor() {}
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
@@ -510,8 +510,7 @@ export class DiagramSelectionHelper {
 		}
 		DiagramHelperUtil.RefreshUI(node);
 	}
-	ToggleNodeVisibility(node: any, isStartNode: boolean, visibility: boolean,
-		isParent: boolean, isVirtual: boolean) {
+	ToggleNodeVisibility(node: any, isStartNode: boolean, visibility: boolean, isParent: boolean, isVirtual: boolean) {
 		// let skipEdges = false;
 		// if (!isStartNode && !node.data.isExpanded) {
 		// 	skipEdges = true;
@@ -528,13 +527,10 @@ export class DiagramSelectionHelper {
 		if (!isStartNode) {
 			if (isVirtual) {
 				var VIconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon_virtual', this.diagramIns);
-				if (VIconNode && VIconNode.data)
-					VIconNode.data.expanded = false;
-			}
-			else {
+				if (VIconNode && VIconNode.data) VIconNode.data.expanded = false;
+			} else {
 				var IconNode = DiagramHelperUtil.GetNode(node.id + '_sourceIcon', this.diagramIns);
-				if (IconNode && IconNode.data)
-					IconNode.data.expanded = false;
+				if (IconNode && IconNode.data) IconNode.data.expanded = false;
 			}
 			this.SetNodeVisibility(node, visibility);
 		}
@@ -556,11 +552,9 @@ export class DiagramSelectionHelper {
 			//this.laterVisibleObj.push(con);
 			this.SetConVisibility(con, visibility);
 		} else if (isVirtual && connectedNode.data[virtualPropName]) {
-
 			this.SetNodeVisibility(connectedNode, visibility);
 			//this.laterVisibleObj.push(con);
 			this.SetConVisibility(con, visibility);
-
 		}
 	}
 	SetConVisibility(con: any, visibility: boolean) {
@@ -599,10 +593,8 @@ export class DiagramSelectionHelper {
 			}
 			if (parentKrNode && parentKrNode.data) {
 				let parentOkrNode = this.GetNode(parentKrNode.data.diagramParentNodeId);
-				if (this.IsVisible(parentOkrNode))
-					parentNode = parentKrNode;
-				else
-					isParentKrFound = false;
+				if (this.IsVisible(parentOkrNode)) parentNode = parentKrNode;
+				else isParentKrFound = false;
 			} else {
 				isParentKrFound = false;
 			}
@@ -648,10 +640,8 @@ export class DiagramSelectionHelper {
 	}
 	IsVisible(obj: any) {
 		if (obj) {
-			if (obj.visible)
-				return true;
-			if (obj.data && obj.data.visible)
-				return true
+			if (obj.visible) return true;
+			if (obj.data && obj.data.visible) return true;
 		}
 		return false;
 	}
@@ -706,7 +696,7 @@ export class DiagramSelectionHelper {
 		let srcKrNode = this.GetKrNodeById(srcKrId);
 		let srcHelperNode = null;
 		if (this.CanHighlight(srcKrNode)) {
-			srcKrId = 'src'
+			srcKrId = 'src';
 			for (let i = 0; i < targetElementIds.length; i++) {
 				let targetKrNode = this.GetKrNodeById(targetElementIds[i]);
 				if (this.CanHighlight(targetKrNode)) {
@@ -782,12 +772,15 @@ export class DiagramSelectionHelper {
 			],
 			shape: {
 				type: 'HTML',
-				content: '<div class="source-helper" style="'
-					+ 'background:' + nodeSelectedStyle.strokeColor
-					+ ';border:1px solid ' + nodeSelectedStyle.strokeColor
-					+ '">'
-					+ krInText
-					+ '</div>'
+				content:
+					'<div class="source-helper" style="' +
+					'background:' +
+					nodeSelectedStyle.strokeColor +
+					';border:1px solid ' +
+					nodeSelectedStyle.strokeColor +
+					'">' +
+					krInText +
+					'</div>',
 			},
 			// pivot: { x: 0, y: 0 },
 			ports: [
@@ -848,16 +841,16 @@ export class DiagramSelectionHelper {
 			shape: {
 				type: 'HTML',
 				content:
-					'<div class="target-helper">'
-					+ '<div class="text-div">'
-					+ krOutText
-					+ '</div>'
-					+ '<svg width="60" height="22" fill="white" xmlns="http://www.w3.org/2000/svg">'
-					+ '<g>'
-					+ '<path d="M0,10 L15,1 L60,1 L60,20 L15,20 Z " visibility="visible" opacity="1" aria-label="0" stroke="rgba(57,158,247,255)" stroke-width="1" stroke-dasharray="none" fill="white"></path>'
-					+ '</g>'
-					+ '</svg> '
-					+ '</div> '
+					'<div class="target-helper">' +
+					'<div class="text-div">' +
+					krOutText +
+					'</div>' +
+					'<svg width="60" height="22" fill="white" xmlns="http://www.w3.org/2000/svg">' +
+					'<g>' +
+					'<path d="M0,10 L15,1 L60,1 L60,20 L15,20 Z " visibility="visible" opacity="1" aria-label="0" stroke="rgba(57,158,247,255)" stroke-width="1" stroke-dasharray="none" fill="white"></path>' +
+					'</g>' +
+					'</svg> ' +
+					'</div> ',
 			},
 			style: {
 				strokeColor: nodeSelectedStyle.strokeColor,
@@ -866,7 +859,6 @@ export class DiagramSelectionHelper {
 			},
 			annotations: [
 				{
-
 					constraints: AnnotationConstraints.ReadOnly,
 					style: {
 						color: nodeSelectedStyle.strokeColor,
@@ -998,7 +990,8 @@ export class DiagramSelectionHelper {
 					}
 					return false;
 				});
-			if (e.target.closest('.kr-percentage') ||
+			if (
+				e.target.closest('.kr-percentage') ||
 				e.target.closest('.kebab-icon') ||
 				e.target.closest('.progressChart') ||
 				e.target.closest('.contributors') ||
