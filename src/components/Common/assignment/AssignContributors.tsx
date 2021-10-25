@@ -95,6 +95,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [totalCount, setTotalCount] = useState<number>(0);
 	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
+	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -141,8 +142,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const getUserTeams = async (event: any, scrollerId = '') => {
 		scrollTo('custom-scroll');
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
+		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
+		let sourceId = kr?.source ? kr.source : goalKeyId;
 		if (completeOrgData.length === 0) {
-			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId);
+			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId='+ goalKeyId);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
@@ -231,6 +234,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			ownerId = objectiveDetail.owner;
 		}
 		let tCount = 0;
+		let disabledNodesList: any[] = [];
 		data.forEach((orgData: any) => {
 			let teamObj = {
 				id: orgData.organisationId,
@@ -297,9 +301,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamName: orgData.organisationName,
 						teambackGroundColorCode: orgData.backGroundColorCode,
 						teamcolorCode: orgData.colorCode,
+						isAlreadyAligned: childData.isAlreadyAligned
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
+					}
+					if(childData.isAlreadyAligned === true) {
+						selVal.push(childKey);
+						disabledNodesList.push(childKey);
 					}
 					if (nodesData[childKey]) {
 						childObj = Object.assign(childObj, {
@@ -328,6 +337,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
+		setDisabledNodes(disabledNodesList);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
@@ -792,6 +802,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 			<TeamsKr
 				{...props}
+				disabledNodes={disabledNodes}
 				selectedValues={selectedValues}
 				setSelectedValues={setSelectedValues}
 				treeNodesData={treeNodesData}
