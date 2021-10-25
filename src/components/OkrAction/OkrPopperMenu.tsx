@@ -1058,7 +1058,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestOnetoOne')} />
 													</MenuItem>
 												),
-												!isLocked && (
+												!isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
