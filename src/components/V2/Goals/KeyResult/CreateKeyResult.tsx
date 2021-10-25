@@ -205,14 +205,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
-			if (!formData.targetValue || formData.targetValue == 0) {
+			/*if (!formData.targetValue || formData.targetValue == 0) {
 				setKRAttrDateError({
 					error: t('targetValueError'),
 					helperText: t('targetValueError'),
 					type: 'targetValue',
 				});
 				return false;
-			}
+			}*/
 		}
 		if (formData.keyDescription === '') {
 			setKRAttrDateError({
