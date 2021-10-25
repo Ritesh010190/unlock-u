@@ -71,6 +71,7 @@ export class DiagramLayoutHelper {
 			) {
 				vSpace = 25;
 			}
+
 			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrNodes[i], vSpace);
 		}
 		if (isCreateTopLabels) {
@@ -79,11 +80,14 @@ export class DiagramLayoutHelper {
 			diagramOkrHelper.CreateTopLabels(diagramInstance, myOkrNodes);
 			//DiagramHelperUtil.Timerend("okr");
 			DiagramHelperUtil.TimerStart('diagram top label end');
+
+			DiagramHelperUtil.RefreshDiagram(diagramInstance);
+
 		}
 
 		// DiagramHelperUtil.TimerEnd('diagram layout end');
 		// //DiagramHelperUtil.TimerStartt("okr");
-		// //diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrNodes);
+		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrNodes, 0);
 		// //DiagramHelperUtil.Timerend("okr");
 		// DiagramHelperUtil.TimerStart('overview update start');
 		// // if (diagramOkrHelper.ref_overview && diagramOkrHelper.ref_overview.current)
