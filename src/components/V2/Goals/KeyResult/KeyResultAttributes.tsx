@@ -803,7 +803,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
 									handleDateChange={(date: any) => {
-										if (goalDetail.actionType === 'editKR' || (keyAttribute.contributors && keyAttribute.contributors.length>0)) {
+										if (
+											goalDetail.actionType === 'editKR' ||
+											(keyAttribute.contributors && keyAttribute.contributors.length > 0)
+										) {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',
@@ -845,7 +848,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
-										if (goalDetail.actionType === 'editKR' || (keyAttribute.contributors && keyAttribute.contributors.length>0)) {
+										if (
+											goalDetail.actionType === 'editKR' ||
+											(keyAttribute.contributors && keyAttribute.contributors.length > 0)
+										) {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',

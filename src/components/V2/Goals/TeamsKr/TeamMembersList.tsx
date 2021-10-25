@@ -267,12 +267,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																	child.isExternal === true ? (
 																		<></>
 																	) : (
-																		<ListItem id={`custom-scroll-id-${child.id}`} button 
-																				className={
-																					`${child.isAlreadyAligned === true ? 
-																					'already-aligned-child' : 
-																						''}`}
-																					>
+																		<ListItem
+																			id={`custom-scroll-id-${child.id}`}
+																			button
+																			className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																		>
 																			<ListItemIcon>
 																				<Checkbox
 																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -367,7 +366,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				hideDefaultButton={false}
 				isSaveButtonDisabled={
 					!(
-						completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0 && 
+						completeOrgData &&
+						completeOrgData.length > 0 &&
+						selectedTeamIds.length > 0 &&
 						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
 					)
 				}

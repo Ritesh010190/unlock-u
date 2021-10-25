@@ -104,7 +104,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData[0].children.forEach((child: any) => {
-				if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1  && child.isAlreadyAligned !== true) {
+				if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 					selectedTeamsData.push(child);
 				}
 			});
@@ -176,7 +176,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 		let selectedTeamsData: any[] = [];
 		treeNodesData[0].children.forEach((child: any) => {
-			if (selectedT.indexOf(child.id.toString()) !== -1  && child.isAlreadyAligned !== true) {
+			if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 				selectedTeamsData.push(child);
 			}
 		});

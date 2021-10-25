@@ -145,7 +145,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
 		if (completeOrgData.length === 0) {
-			const apiRes = await props.getOwnerTeamsData('?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId='+ goalKeyId);
+			const apiRes = await props.getOwnerTeamsData(
+				'?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId=' + goalKeyId
+			);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
@@ -301,12 +303,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamName: orgData.organisationName,
 						teambackGroundColorCode: orgData.backGroundColorCode,
 						teamcolorCode: orgData.colorCode,
-						isAlreadyAligned: childData.isAlreadyAligned
+						isAlreadyAligned: childData.isAlreadyAligned,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
 					}
-					if(childData.isAlreadyAligned === true) {
+					if (childData.isAlreadyAligned === true) {
 						selVal.push(childKey);
 						disabledNodesList.push(childKey);
 					}
