@@ -14,7 +14,7 @@ import {
 	MenuItem,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -44,6 +44,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onEditContributor,
 		goalTypeId,
 		dueCycle,
+		sortContributorsList,
+		sortingColumn,
+		sortOrder,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -282,18 +285,38 @@ export const KrContributorList: React.FC<any> = (props) => {
 					<Box className='kr-contributor-list-head'>
 						<List component='ul' disablePadding>
 							<ListItem className='user-col1'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('nameLabel')}</span>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'firstName')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('startTarget')}</span>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'targetValue' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'targetValue')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('startTarget')}</span>
+										<SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col3'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('commonDueDate')}</span>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'dueDate' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'dueDate')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('commonDueDate')}</span>
+										<SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
