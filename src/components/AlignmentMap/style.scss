@@ -1836,6 +1836,16 @@
 			min-width: 470px !important;
 			max-width: 627px !important;
 		}
+		&[x-placement='bottom-end'] {
+			.contributor-details-inner {
+				transform-origin: top right;
+			}
+		}
+		&[x-placement='top-end'] {
+			.contributor-details-inner {
+				transform-origin: bottom right;
+			}
+		}
 	}
 	&.alignment-direct-contributor {
 		background: none !important;
@@ -1916,7 +1926,7 @@
 	}
 }
 body.alignment-body-class {
-	overflow: hidden;
+	overflow: hidden !important;
 	.okr-tabs {
 		.MuiTab-root {
 			.MuiBadge-anchorOriginTopRightRectangle {
