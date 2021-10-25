@@ -442,7 +442,11 @@ export class DiagramOkrHelper {
 	UpdateVirtualContributorIconOffsets(node: any, margin: any) {
 		let vContributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon_virtual');
 		if (vContributorIcon) {
-			if (DiagramHelperUtil.MapType === MapTypes.Relax) {
+			if (
+				DiagramHelperUtil.MapType === MapTypes.Relax ||
+				DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr
+			) {
 				vContributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
 				// if (
 				// 	DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
