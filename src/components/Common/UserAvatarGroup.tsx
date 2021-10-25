@@ -47,6 +47,7 @@ interface UserAvatarGroupProps {
 	t?: (event: any) => void;
 	showTarget?: any;
 	popoverNoModifiers?: any;
+	actionLevel?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -78,6 +79,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		isCoach,
 		showTarget,
 		popoverNoModifiers,
+		actionLevel,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -110,7 +112,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 			onEditHeaderclick(e);
 		}
 	};
-
 	return (
 		<Box className='contributors'>
 			<Box
@@ -222,6 +223,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						showTeamDetails={showTeamDetails}
 						showTarget={showTarget ? true : false}
 						popoverNoModifiers={popoverNoModifiers ? true : false}
+						actionLevel={actionLevel}
 					/>
 				)}
 			</Box>

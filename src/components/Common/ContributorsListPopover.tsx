@@ -28,6 +28,7 @@ import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
+import { start } from 'repl';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: any;
@@ -50,6 +51,7 @@ interface ContributorDetailsProps {
 	metricId?: any;
 	currencyId?: any;
 	popoverNoModifiers?: any;
+	actionLevel?: any;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -76,6 +78,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		doNotAllowUserSelection,
 		showTeamDetails,
 		popoverNoModifiers,
+		actionLevel,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -154,7 +157,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			open={open}
 			anchorEl={anchorEl}
 			transition
-			placement='bottom-start'
+			placement={
+				popoverNoModifiers && alignmentMapPopover && actionLevel < 0 && scaleValue > 1.08
+					? 'bottom-start'
+					: popoverNoModifiers && alignmentMapPopover
+					? 'bottom-end'
+					: 'bottom-start'
+			}
 			modifiers={{
 				preventOverflow: {
 					enabled: popoverNoModifiers && alignmentMapPopover ? true : alignmentMapPopover ? false : true,
