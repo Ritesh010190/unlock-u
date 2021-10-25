@@ -251,6 +251,7 @@ export default function AppRoutes(props) {
 						id: saveCycleObject.index,
 						year: year,
 						currentCycle: currentCycle,
+						cycleChangedStatus: false,
 					};
 					store.dispatch(changeCycleId(cycleObj));
 				}

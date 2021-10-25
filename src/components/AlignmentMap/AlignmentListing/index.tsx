@@ -162,9 +162,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
-				.filter((item: any) => item.isChecked)
-				.map((item: any) => `searchTexts=${item.code}`)
-				.join('&')
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
 			: '';
 		return (filters = filters ? `&${filters}` : '');
 	};
@@ -196,8 +196,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
 			if (teamFilter !== '') {
-				const data = `empId=${userDetail && userDetail.employeeId
-					}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
+				const data = `empId=${
+					userDetail && userDetail.employeeId
+				}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
 				props.fetchTeamsAlignmentMap(data);
 			}
 		}
@@ -207,8 +208,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		if (tabValue === 2) {
 			const filters = makeFilter();
 			const sortBy = directReportSortBy ? `&sortBy=${directReportSortBy}` : '';
-			const data = `empId=${userDetail && userDetail.employeeId
-				}&cycle=${cycleId}&year=${selectedYear}${filters}${sortBy}`;
+			const data = `empId=${
+				userDetail && userDetail.employeeId
+			}&cycle=${cycleId}&year=${selectedYear}${filters}${sortBy}`;
 			props.fetchDirectsReportsMap(data);
 		}
 	};
@@ -297,9 +299,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
-					setGoalStatusId(type, contributor);
-					return contributor;
-				});
+						setGoalStatusId(type, contributor);
+						return contributor;
+				  });
 
 			return item;
 		});
@@ -361,15 +363,15 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const setDataUpdated = () => { };
-	const setIsSaveDisabled = () => { };
+	const setDataUpdated = () => {};
+	const setIsSaveDisabled = () => {};
 
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
 				{tabValue === 0 ? (
 					<Fragment>
-						{(tabFilter === 'relaxed' || tabFilter === 'compact' ||  tabFilter == 'ultracompact') ? (
+						{tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter == 'ultracompact' ? (
 							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<RelaxedMap
@@ -445,120 +447,67 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-						)
-							 
-							// : tabFilter === 'ultracompact' ? (
-							// 	<Box className='relaxed-tab'>
-							// 		{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-							// 			<UltraCompactViewOKRMap
-							// 				{...props}
-							// 				userDetail={userDetail}
-							// 				tabValue={tabValue}
-							// 				tabFilter={tabFilter}
-							// 				handleDeleteOkr={handleDeleteOkr}
-							// 				updateProgress={updateProgress}
-							// 				showEditLoader={showEditLoader}
-							// 				setGoalDetail={setGoalDetail}
-							// 				goalDetail={goalDetail}
-							// 				setDataUpdated={setDataUpdated}
-							// 				goalDetailObject={goalDetailObject}
-							// 			/>
-							// 		) : alignStatus === 'pending' ? (
-							// 			<Box className='welcome-content'>
-							// 				<Box textAlign='center'>
-							// 					<Typography>{t('loading')}</Typography>
-							// 				</Box>
-							// 			</Box>
-							// 		) : alignStatus === 'success' ? (
-							// 			<Fragment>
-							// 				{alignmentFilterData.length > 0 ? (
-							// 					<Box display='flex' justifyContent='center'>
-							// 						<Box className='no-record-message' textAlign='center'>
-							// 							<Typography variant='h2' component='h2'>
-							// 								{t('CommonOOPS')}
-							// 							</Typography>
-							// 							<Typography variant='h3'>{t('allDone')}</Typography>
-							// 							<Typography>{t('noOkr')}</Typography>
-							// 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-							// 						</Box>
-							// 					</Box>
-							// 				) : (
-							// 					<Box className='welcome-content'>
-							// 						<Box textAlign='center'>
-							// 							<AnimatedIcon
-							// 								className=''
-							// 								width='519'
-							// 								type='image/svg+xml'
-							// 								alt='WelcomeImage'
-							// 								imagePath={AlignmentImage}
-							// 							/>
-							// 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-							// 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
-							// 						</Box>
-							// 					</Box>
-							// 				)}
-							// 			</Fragment>
-							// 		) : (
-							// 			<></>
-							// 		)}
-							// 	</Box>
-							// ) 
-							
-							: tabFilter === 'peoplerelaxed' ? (
-								<Box className='people-relexed-tab'>
-									{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-										<>
-											<PeopleMap
-												{...props}
-												userDetail={userDetail}
-												tabValue={tabValue}
-												tabFilter={tabFilter}
-												updateProgress={updateProgress}
-												showEditLoader={showEditLoader}
-											/>
-										</>
-									) : peopleStatus === 'pending' ? (
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<Typography>{t('loading')}</Typography>
-											</Box>
-										</Box>
-									) : peopleStatus === 'success' ? (
-										<Fragment>
-											{alignmentFilterData.length > 0 ? (
-												<Box display='flex' justifyContent='center'>
-													<Box className='no-record-message' textAlign='center'>
-														<Typography variant='h2' component='h2'>
-															{t('CommonOOPS')}
-														</Typography>
-														<Typography variant='h3'>{t('allDone')}</Typography>
-														<Typography>{t('noOkr')}</Typography>
-														<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-													</Box>
-												</Box>
-											) : (
-												<Box className='welcome-content'>
-													<Box textAlign='center'>
-														<AnimatedIcon
-															className=''
-															width='519'
-															type='image/svg+xml'
-															alt='WelcomeImage'
-															imagePath={AlignmentImage}
-														/>
-														<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-														<Typography>{t('myGoalNoDataMsg2')}</Typography>
-													</Box>
-												</Box>
-											)}
-										</Fragment>
-									) : (
-										<></>
-									)}
-								</Box>
-							) : tabFilter === 'peoplecompact' ? (
-								<Box className='people-compact-tab'>
-									{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+						) : // : tabFilter === 'ultracompact' ? (
+						// 	<Box className='relaxed-tab'>
+						// 		{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
+						// 			<UltraCompactViewOKRMap
+						// 				{...props}
+						// 				userDetail={userDetail}
+						// 				tabValue={tabValue}
+						// 				tabFilter={tabFilter}
+						// 				handleDeleteOkr={handleDeleteOkr}
+						// 				updateProgress={updateProgress}
+						// 				showEditLoader={showEditLoader}
+						// 				setGoalDetail={setGoalDetail}
+						// 				goalDetail={goalDetail}
+						// 				setDataUpdated={setDataUpdated}
+						// 				goalDetailObject={goalDetailObject}
+						// 			/>
+						// 		) : alignStatus === 'pending' ? (
+						// 			<Box className='welcome-content'>
+						// 				<Box textAlign='center'>
+						// 					<Typography>{t('loading')}</Typography>
+						// 				</Box>
+						// 			</Box>
+						// 		) : alignStatus === 'success' ? (
+						// 			<Fragment>
+						// 				{alignmentFilterData.length > 0 ? (
+						// 					<Box display='flex' justifyContent='center'>
+						// 						<Box className='no-record-message' textAlign='center'>
+						// 							<Typography variant='h2' component='h2'>
+						// 								{t('CommonOOPS')}
+						// 							</Typography>
+						// 							<Typography variant='h3'>{t('allDone')}</Typography>
+						// 							<Typography>{t('noOkr')}</Typography>
+						// 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						// 						</Box>
+						// 					</Box>
+						// 				) : (
+						// 					<Box className='welcome-content'>
+						// 						<Box textAlign='center'>
+						// 							<AnimatedIcon
+						// 								className=''
+						// 								width='519'
+						// 								type='image/svg+xml'
+						// 								alt='WelcomeImage'
+						// 								imagePath={AlignmentImage}
+						// 							/>
+						// 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+						// 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						// 						</Box>
+						// 					</Box>
+						// 				)}
+						// 			</Fragment>
+						// 		) : (
+						// 			<></>
+						// 		)}
+						// 	</Box>
+						// )
+
+						tabFilter === 'peoplerelaxed' ? (
+							<Box className='people-relexed-tab'>
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+									<>
 										<PeopleMap
 											{...props}
 											userDetail={userDetail}
@@ -567,98 +516,149 @@ export const AlignmentListing: React.FC<any> = (props) => {
 											updateProgress={updateProgress}
 											showEditLoader={showEditLoader}
 										/>
-									) : peopleStatus === 'pending' ? (
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<Typography>{t('loading')}</Typography>
-											</Box>
+									</>
+								) : peopleStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>{t('loading')}</Typography>
 										</Box>
-									) : peopleStatus === 'success' ? (
-										<Fragment>
-											{alignmentFilterData.length > 0 ? (
-												<Box display='flex' justifyContent='center'>
-													<Box className='no-record-message' textAlign='center'>
-														<Typography variant='h2' component='h2'>
-															{t('CommonOOPS')}
-														</Typography>
-														<Typography variant='h3'>{t('allDone')}</Typography>
-														<Typography>{t('noOkr')}</Typography>
-														<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-													</Box>
+									</Box>
+								) : peopleStatus === 'success' ? (
+									<Fragment>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
-											) : (
-												<Box className='welcome-content'>
-													<Box textAlign='center'>
-														<AnimatedIcon
-															className=''
-															width='519'
-															type='image/svg+xml'
-															alt='WelcomeImage'
-															imagePath={AlignmentImage}
-														/>
-														<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-														<Typography>{t('myGoalNoDataMsg2')}</Typography>
-													</Box>
-												</Box>
-											)}
-										</Fragment>
-									) : (
-										<></>
-									)}
-								</Box>
-							) : tabFilter === 'peopleultracompact' ? (
-								<Box className='people-ultracompact-tab'>
-									{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
-										<PeopleMap
-											{...props}
-											userDetail={userDetail}
-											tabValue={tabValue}
-											tabFilter={tabFilter}
-											updateProgress={updateProgress}
-											showEditLoader={showEditLoader}
-										/>
-									) : peopleStatus === 'pending' ? (
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<Typography>{t('loading')}</Typography>
 											</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : tabFilter === 'peoplecompact' ? (
+							<Box className='people-compact-tab'>
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+									<PeopleMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : peopleStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>{t('loading')}</Typography>
 										</Box>
-									) : peopleStatus === 'success' ? (
-										<Fragment>
-											{alignmentFilterData.length > 0 ? (
-												<Box display='flex' justifyContent='center'>
-													<Box className='no-record-message' textAlign='center'>
-														<Typography variant='h2' component='h2'>
-															{t('CommonOOPS')}
-														</Typography>
-														<Typography variant='h3'>{t('allDone')}</Typography>
-														<Typography>{t('noOkr')}</Typography>
-														<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-													</Box>
+									</Box>
+								) : peopleStatus === 'success' ? (
+									<Fragment>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
-											) : (
-												<Box className='welcome-content'>
-													<Box textAlign='center'>
-														<AnimatedIcon
-															className=''
-															width='519'
-															type='image/svg+xml'
-															alt='WelcomeImage'
-															imagePath={AlignmentImage}
-														/>
-														<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-														<Typography>{t('myGoalNoDataMsg2')}</Typography>
-													</Box>
+											</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
 												</Box>
-											)}
-										</Fragment>
-									) : (
-										<></>
-									)}
-								</Box>
-							) : (
-								<></>
-							)}
+											</Box>
+										)}
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : tabFilter === 'peopleultracompact' ? (
+							<Box className='people-ultracompact-tab'>
+								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
+									<PeopleMap
+										{...props}
+										userDetail={userDetail}
+										tabValue={tabValue}
+										tabFilter={tabFilter}
+										updateProgress={updateProgress}
+										showEditLoader={showEditLoader}
+									/>
+								) : peopleStatus === 'pending' ? (
+									<Box className='welcome-content'>
+										<Box textAlign='center'>
+											<Typography>{t('loading')}</Typography>
+										</Box>
+									</Box>
+								) : peopleStatus === 'success' ? (
+									<Fragment>
+										{alignmentFilterData.length > 0 ? (
+											<Box display='flex' justifyContent='center'>
+												<Box className='no-record-message' textAlign='center'>
+													<Typography variant='h2' component='h2'>
+														{t('CommonOOPS')}
+													</Typography>
+													<Typography variant='h3'>{t('allDone')}</Typography>
+													<Typography>{t('noOkr')}</Typography>
+													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+												</Box>
+											</Box>
+										) : (
+											<Box className='welcome-content'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
+									</Fragment>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : (
+							<></>
+						)}
 					</Fragment>
 				) : tabValue === 1 ? (
 					<Fragment>

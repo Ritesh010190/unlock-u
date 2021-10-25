@@ -50,7 +50,11 @@ export default function Header(props) {
 
 	useEffect(() => {
 		if (listOkrSuccess === 'success' && listOkrResult.toShowGuidedTour) {
-			showGuidedTour(true);
+			props.getGuidedTourActivity(`isAnyActivity=${true}`).then((res) => {
+				if (res.data.entity.toShowGuidedTour) {
+					showGuidedTour(true);
+				}
+			});
 		}
 	}, [listOkrResult]);
 

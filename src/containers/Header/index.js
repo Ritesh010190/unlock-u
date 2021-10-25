@@ -22,6 +22,8 @@ import {
 	getUserById,
 	showGuidedTour,
 	userClosedGuidedTour,
+	changeCycleId,
+	getGuidedTourActivity,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -159,6 +161,8 @@ const mapDispatchToProps = (dispatch) =>
 			setAlignmentMapAction,
 			showGuidedTour,
 			userClosedGuidedTour,
+			changeCycleId,
+			getGuidedTourActivity,
 		},
 		dispatch
 	);

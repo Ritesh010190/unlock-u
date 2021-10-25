@@ -90,8 +90,8 @@ export default class CompactViewTeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -543,7 +543,7 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 	onAfterDiagramCreated() {
 		if (diagramInstance && diagramInstance.nodes) {
-			diagramInstance.layout.type = "None";
+			diagramInstance.layout.type = 'None';
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
 			diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramSelectionHelper);
 			this.layoutDiagram();
