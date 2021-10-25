@@ -148,7 +148,7 @@ export const Goals: React.FC<any> = (props) => {
 			setGoalDetail({});
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cycleId, selectedYear, props.location, props.cycleDetailsAction]);
+	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
 		const goalListUpdated = updateExpandOption(false);
