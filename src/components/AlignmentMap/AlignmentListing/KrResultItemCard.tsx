@@ -367,7 +367,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
 	};
-
 	return (
 		<React.Fragment>
 			<Box className={`alignment-kr-card relaxed-card ${props.tabFilter === 'compact' ? 'compact-kr-view' : ''}`}>
@@ -418,6 +417,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 									}
 									showTarget={true}
 									popoverNoModifiers={true}
+									actionLevel={krItem?.actionLevel}
 								/>
 								<OkrProgressBar
 									parentOkr={okr}
