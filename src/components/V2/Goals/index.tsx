@@ -138,12 +138,10 @@ export const Goals: React.FC<any> = (props) => {
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
-		if (props.cycleDetailsAction && props.cycleDetailsAction.cycleChangedStatus) {
-			props.getOnboardingCount();
-			props.getOkrMasterData();
-			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-			fetchOkr(true);
-		}
+		props.getOnboardingCount();
+		props.getOkrMasterData();
+		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+		fetchOkr(true);
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
