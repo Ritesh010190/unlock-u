@@ -12,6 +12,7 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getTeamFilterQueryString,
+	getMinDate,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -591,15 +592,24 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 																setModalPropsKR({
 																	open: true,
 																	type: 'updateDateForOKR',
-																	message: t('updateObjectiveAttribute'),
+																	message:
+																		okr?.contributorCount > 0
+																			? t('updateObjAttrNoContributor')
+																			: t('updateObjectiveAttribute'),
 																	module: 'user',
 																	data: { date: date, okr: okr },
 																});
 															}}
 															name={''}
 															showLabel={false}
-															minDate={okr?.startDate}
-															maxDate={new Date(currentCycleEndDate)}
+															minDate={getMinDate(
+																okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+															)}
+															maxDate={
+																okr?.importedId > 0 && okr.parentDueDate
+																	? okr.parentDueDate
+																	: new Date(currentCycleEndDate)
+															}
 															error={''}
 															helperText={''}
 															format='MMM d'
