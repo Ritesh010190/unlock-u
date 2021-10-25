@@ -1,4 +1,4 @@
-import { getRequest } from '../config/auth';
+import { getRequest, putRequest } from '../config/auth';
 import {
 	CYCLE_DETAILS,
 	IMPORT_CYCLE_DETAILS,
@@ -18,4 +18,4 @@ export const getOrganizationObjectiveApi = (data) => getRequest(`${GET_ORGANIZAT
 
 /**Guided tour */
 export const getGuidedTourDataApi = (data) => getRequest(`${GUIDED_TOUR}`, data);
-export const getGuidedTourActivityDataApi = (data) => getRequest(`${GUIDED_TOUR_ANY_ACTIVITY}?${data}`, data);
+export const getGuidedTourActivityDataApi = (data) => putRequest(`${GUIDED_TOUR_ANY_ACTIVITY}`);
