@@ -600,37 +600,39 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								<>
 									<Box className='alignedRow'>
 										<Box className='usersAligned'>
-											<UserAvatarGroup
-												{...props}
-												loginUserAvatar={
-													okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
-														? okr.okrViewStandAloneContributors.find((itemKR: any) => itemKR.isSource)
-														: okr
-												}
-												contributorDetails={
-													okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
-														? okr.okrViewStandAloneContributors.filter(
-																(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-														  )
-														: []
-												}
-												addButtonClassName='add-btn'
-												avatarClassName=''
-												isButtonVisible={false}
-												handleAddUserClick={() => {}}
-												max={3}
-												currentUser={currentUser}
-												contributorDetailsType={true}
-												poperContainer={false}
-												contributorClassName={
-													'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
-												}
-												diagramInstance={props.diagramInstance}
-												alignmentMapTab={true}
-												showTarget={true}
-												popoverNoModifiers={true}
-												actionLevel={okr?.actionLevel}
-											/>
+											{!okr.isVirtualLink && !okr.isParentVirtualLink && (
+												<UserAvatarGroup
+													{...props}
+													loginUserAvatar={
+														okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
+															? okr.okrViewStandAloneContributors.find((itemKR: any) => itemKR.isSource)
+															: okr
+													}
+													contributorDetails={
+														okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
+															? okr.okrViewStandAloneContributors.filter(
+																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+															  )
+															: []
+													}
+													addButtonClassName='add-btn'
+													avatarClassName=''
+													isButtonVisible={false}
+													handleAddUserClick={() => {}}
+													max={3}
+													currentUser={currentUser}
+													contributorDetailsType={true}
+													poperContainer={false}
+													contributorClassName={
+														'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
+													}
+													diagramInstance={props.diagramInstance}
+													alignmentMapTab={true}
+													showTarget={true}
+													popoverNoModifiers={true}
+													actionLevel={okr?.actionLevel}
+												/>
+											)}
 										</Box>
 
 										<Box className='cycleProgress'>
