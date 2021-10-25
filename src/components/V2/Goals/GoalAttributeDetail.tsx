@@ -1435,8 +1435,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
@@ -1486,8 +1486,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
