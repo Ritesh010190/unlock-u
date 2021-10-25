@@ -629,6 +629,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												alignmentMapTab={true}
 												showTarget={true}
 												popoverNoModifiers={true}
+												actionLevel={okr?.actionLevel}
 											/>
 										</Box>
 
