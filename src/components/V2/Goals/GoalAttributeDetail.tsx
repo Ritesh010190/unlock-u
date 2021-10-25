@@ -1261,12 +1261,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				/>
 																			) : (
 																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(
-																							goalsAttribute.backGroundColorCode
-																						),
-																						color: getRandomColor(goalsAttribute.colorCode),
-																					}}
+																				// style={{
+																				// 	backgroundColor: getRandomBackgroundColor(
+																				// 		goalsAttribute.backGroundColorCode
+																				// 	),
+																				// 	color: getRandomColor(goalsAttribute.colorCode),
+																				// }}
 																				>
 																					{getUserName({
 																						firstName: goalsAttribute.ownerFirstName,
