@@ -27,13 +27,13 @@ import { useSnackbar } from 'notistack';
 import KrResultItemCard from './KrResultItemCard';
 import UltraCompactObjectiveCard from './UltraCompactObjectiveCard';
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const ObjectiveCard: React.FC<any> = (props: any) => {
 	const {
 		t,
 		currentUser,
-		data, 
+		data,
 		tabFilter,
 		currentCycleEndDate,
 		handleDeleteOkr,
@@ -123,8 +123,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${userDetail && userDetail.employeeId
-									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 						} else if (response && response.data && response.data.status === 400) {
@@ -153,8 +154,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-										? objectiveDetail.isPrivate
-										: goalsAttribute.isPrivate,
+									? objectiveDetail.isPrivate
+									: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -359,13 +360,15 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Box className={'bg'}>
-				{(tabFilter === 'compact' || tabFilter === 'relaxed') &&
+				{(tabFilter === 'compact' || tabFilter === 'relaxed') && (
 					<Box>
-						<Box className={`alignment-card ${tabFilter === 'compact' && okr?.activeNode !== true
-							? 'compact-view no-active'
-							: tabFilter === 'compact' && okr?.activeNode === true
-								? 'relaxed-card relaxed-card-active'
-								: 'relaxed-card'
+						<Box
+							className={`alignment-card ${
+								tabFilter === 'compact' && okr?.activeNode !== true
+									? 'compact-view no-active'
+									: tabFilter === 'compact' && okr?.activeNode === true
+									? 'relaxed-card relaxed-card-active'
+									: 'relaxed-card'
 							}`}
 						>
 							<Box className='objective-section'>
@@ -391,11 +394,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										<Box className='cardHeader-col2'>
 											{tabFilter === 'compact' && (
 												<Box
-													className={`progressChart ${okr.okrViewKeyResults &&
+													className={`progressChart ${
+														okr.okrViewKeyResults &&
 														okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2)
-														? ' '
-														: 'no-kabab'
-														}`}
+															? ' '
+															: 'no-kabab'
+													}`}
 												>
 													<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 												</Box>
@@ -429,9 +433,9 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										<Box className='card-toggle card-toggle-compact'>
 											<List className='card-key-result'>
 												<ListItem>
-													<Typography variant='body2'>{`${(okr.okrViewKeyResults && okr.okrViewKeyResults.length) || 0} ${t(
-														'keyResults'
-													)}`}</Typography>
+													<Typography variant='body2'>{`${
+														(okr.okrViewKeyResults && okr.okrViewKeyResults.length) || 0
+													} ${t('keyResults')}`}</Typography>
 												</ListItem>
 												<ListItem>
 													<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
@@ -458,7 +462,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 															color: getRandomColor(okr.colorCode),
 														}}
 														label={okr.teamName}
-													//title={okr.teamName}
+														//title={okr.teamName}
 													/>
 												</Tooltip>
 												{okr.parentTeamDetails && okr.parentTeamDetails.teamName && (
@@ -497,7 +501,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 																</svg>
 															}
 															label={okr.parentTeamDetails.teamName}
-														//title={okr.parentTeamDetails.teamName}
+															//title={okr.parentTeamDetails.teamName}
 														/>
 													</Tooltip>
 												)}
@@ -505,7 +509,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										) : (
 											<Fragment>
 												{okr?.isPrivate === false ? (
-													<OKRButton className='button-gray-kr ' text={t('individualLabel')} icon={<IndividualSmallIcon />} />
+													<OKRButton
+														className='button-gray-kr '
+														text={t('individualLabel')}
+														icon={<IndividualSmallIcon />}
+													/>
 												) : (
 													<OKRButton className='button-gray-kr ' text={t('privateLabel')} icon={<PrivateIcon />} />
 												)}
@@ -565,16 +573,16 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											<Box className='date-settings alignment-date-settings'>
 												<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
 													{!isLocked &&
-														!currentUser &&
-														((okr.teamId &&
-															props.tabValue === 1 &&
-															okr.owner === userDetail.employeeId &&
-															okr.owner === okr.employeeId) ||
-															(okr.teamId && props.tabValue !== 1) ||
-															(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-														okr.okrViewKeyResults &&
-														okr.isMyOkr &&
-														okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) ? (
+													!currentUser &&
+													((okr.teamId &&
+														props.tabValue === 1 &&
+														okr.owner === userDetail.employeeId &&
+														okr.owner === okr.employeeId) ||
+														(okr.teamId && props.tabValue !== 1) ||
+														(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
+													okr.okrViewKeyResults &&
+													okr.isMyOkr &&
+													okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) ? (
 														<DatePicker
 															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={props.durationCycleDetail}
@@ -595,7 +603,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 															error={''}
 															helperText={''}
 															format='MMM d'
-															handleKeyboardButtonClick={() => { }}
+															handleKeyboardButtonClick={() => {}}
 															disableToolbar={false}
 															handleEndOfMonthDateSelection={null}
 														/>
@@ -636,25 +644,17 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									setGoalDetail={setdataUpdated}
 								/>
 							</Box>
-							{tabFilter === 'relaxed' &&
-								okr && okr.okrViewKeyResults && okr.okrViewKeyResults.length > 0 &&
+							{tabFilter === 'relaxed' && okr && okr.okrViewKeyResults && okr.okrViewKeyResults.length > 0 && (
 								<Box className='kr-list'>
 									{okr.okrViewKeyResults.map((krItem: any) => (
-										<KrResultItemCard
-											{...props}
-											krItem={krItem}
-										/>
-									))
-									}
+										<KrResultItemCard {...props} krItem={krItem} />
+									))}
 								</Box>
-							}
+							)}
 						</Box>
-					</Box>}
-				{tabFilter === 'ultracompact' &&
-					<UltraCompactObjectiveCard
-						{...props}
-					/>
-				}
+					</Box>
+				)}
+				{tabFilter === 'ultracompact' && <UltraCompactObjectiveCard {...props} />}
 				{modalPropsKR.open && (
 					<AlertDialog
 						module={modalPropsKR.module ? modalPropsKR.module : 'user'}
