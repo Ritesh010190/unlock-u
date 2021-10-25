@@ -192,17 +192,10 @@ export default class RelaxedMap extends SampleBase {
 			if (this.props.tabFilter === 'ultracompact' || nextProps.tabFilter === 'ultracompact') {
 				isUpdateTopLabels = true;
 			}
-			DiagramHelperUtil.TimerStart('new bind layout');
+			DiagramHelperUtil.TimerStart('DoCustomOkrLayout');
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false, isUpdateTopLabels);
-			diagramInstance.scrollSettings = {
-				verticalOffset: 0,
-				padding: { right: 50, bottom: 50 }
-			};
-			DiagramHelperUtil.TimerEnd('new bind layout end');
+			DiagramHelperUtil.TimerEnd('DoCustomOkrLayout');
 
-			DiagramHelperUtil.TimerStart('new bind dia ins start');
-			DiagramHelperUtil.RefreshDiagram(diagramInstance);
-			DiagramHelperUtil.TimerEnd('new bind dia ins  end');
 			this.updateOverview();
 			return false;
 		}
