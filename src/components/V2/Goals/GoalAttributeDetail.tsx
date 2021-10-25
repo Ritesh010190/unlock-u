@@ -242,6 +242,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		objectiveDetail.teamOkrRequests = [];
 		objectiveDetail.teamId = 0;
 		objectiveDetail.teamName = '';
+		objectiveDetail.isPrivate = false;
 		await setGoalsAttribute({
 			...goalsAttribute,
 			isCoach: isCoachValue,
@@ -350,7 +351,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			setGoalsAttribute({ ...goalsAttribute, teamId: 0, teamName: '', teamOkrRequests: [] });
+			setGoalsAttribute({
+				...goalsAttribute,
+				teamId: 0,
+				teamName: '',
+				teamOkrRequests: [],
+				owner: loggedInUserDetail.employeeId,
+				ownerDesignation: loggedInUserDetail.designation,
+				ownerEmailId: loggedInUserDetail.employeeId,
+				ownerFirstName: loggedInUserDetail.firstName,
+				ownerLastName: loggedInUserDetail.lastName,
+				ownerImagePath: loggedInUserDetail.imagePath,
+				ownerEmployeeCode: loggedInUserDetail.employeeCode,
+			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -800,10 +813,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			objectiveDetail.teamOkrRequests = [];
 			objectiveDetail.teamId = 0;
 			objectiveDetail.teamName = '';
+			objectiveDetail.isPrivate = false;
 			await setGoalsAttribute({
 				...goalsAttribute,
 				isCoach: isCoachValue,
 				goalTypeId: isCoachValue === true ? 1 : 2,
+				isPrivate: false,
 				owner: loggedInUserDetail.employeeId,
 				ownerDesignation: loggedInUserDetail.designation,
 				ownerEmailId: loggedInUserDetail.employeeId,
@@ -827,6 +842,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					);
 				}
 				await setCurrentGoalId(2);
+				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
+				objectiveDetail.isPrivate = modalProps.data;
 				await setGoalsAttribute({
 					...goalsAttribute,
 					isPrivate: modalProps.data,
@@ -848,9 +867,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 				setShowChips(false);
 				await setSelectedTeams([]);
-				objectiveDetail.teamOkrRequests = [];
-				objectiveDetail.teamId = 0;
-				objectiveDetail.teamName = '';
 			} else {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
@@ -881,6 +897,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				objectiveDetail.teamOkrRequests = [];
 				objectiveDetail.teamId = 0;
 				objectiveDetail.teamName = '';
+				objectiveDetail.isPrivate = modalProps.data;
 			}
 		}
 		setModalProps({ open: false, data: '', type: '' });
@@ -1087,7 +1104,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
-										{goalsAttribute.type}
 										<Grid item>
 											<Switch
 												name='checkedB'
@@ -1261,12 +1277,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				/>
 																			) : (
 																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(
-																							goalsAttribute.backGroundColorCode
-																						),
-																						color: getRandomColor(goalsAttribute.colorCode),
-																					}}
+																				// style={{
+																				// 	backgroundColor: getRandomBackgroundColor(
+																				// 		goalsAttribute.backGroundColorCode
+																				// 	),
+																				// 	color: getRandomColor(goalsAttribute.colorCode),
+																				// }}
 																				>
 																					{getUserName({
 																						firstName: goalsAttribute.ownerFirstName,

@@ -108,7 +108,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		}
 		let contributorsList =
 			keyData && keyData.contributors && keyData.contributors.length
-				? keyData.contributors.slice(0, 1).filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+				? keyData.contributors.slice(0, 1).filter((items: any) => items.krStatusId === Enums.KR_STATUS_ACCEPTED)
 				: [];
 		if (contributorsList.length > 0) {
 			setParentData(contributorsList[0]);

@@ -139,7 +139,7 @@ export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycl
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_USER_TEAMS = `${UserManagement}/Organisation/TeamDetails`;
-export const GET_OWNER_TEAMS = `${UserManagement}/Organisation/TeamDetailsById`;
+export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */
 export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;

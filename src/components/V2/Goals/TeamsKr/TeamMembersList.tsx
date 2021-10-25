@@ -38,6 +38,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		keyAttribute,
 		keyData,
 		userAligned,
+		disabledNodes,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
@@ -90,6 +91,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		if (isChecked === true) {
 			item.children.forEach((child: any) => {
 				selectedIdsL.push(child.id);
+			});
+		} else {
+			item.children.forEach((child: any) => {
+				if (child.isAlreadyAligned === true) {
+					selectedIdsL.push(child.id);
+				}
 			});
 		}
 		setSelectedTeamIds(selectedIdsL);
@@ -260,7 +267,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																	child.isExternal === true ? (
 																		<></>
 																	) : (
-																		<ListItem id={`custom-scroll-id-${child.id}`} button>
+																		<ListItem
+																			id={`custom-scroll-id-${child.id}`}
+																			button
+																			className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																		>
 																			<ListItemIcon>
 																				<Checkbox
 																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -268,6 +279,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																					onChange={(e) => {
 																						childSelected(child, e);
 																					}}
+																					disabled={child.isAlreadyAligned === true ? true : false}
 																				/>
 																			</ListItemIcon>
 																			<ListItemText>
@@ -352,7 +364,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				}}
 				handleCancelClick={handleCancel}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
+				isSaveButtonDisabled={
+					!(
+						completeOrgData &&
+						completeOrgData.length > 0 &&
+						selectedTeamIds.length > 0 &&
+						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+					)
+				}
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
