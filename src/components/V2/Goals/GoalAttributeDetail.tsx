@@ -1498,8 +1498,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={''}
 								showLabel={true}
-								minDate={objectiveDetail.startDate}
-								maxDate={currentCycleEndDate}
+								minDate={getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								)}
+								maxDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: new Date(currentCycleEndDate)
+								}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
