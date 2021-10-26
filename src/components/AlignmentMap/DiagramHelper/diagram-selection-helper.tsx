@@ -894,7 +894,7 @@ export class DiagramSelectionHelper {
 		let helperNodeDiv = krData && krData.krStatusId !== 1 ? 2 : 6;
 		helperNode.offsetX = krNode.offsetX - krNode.width / 2 - this.helperNodeModel.width / helperNodeDiv;
 		helperNode.offsetY = krNode.offsetY;
-		helperNode.offsetX += 1;
+		// helperNode.offsetX += 1;
 		if (
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||

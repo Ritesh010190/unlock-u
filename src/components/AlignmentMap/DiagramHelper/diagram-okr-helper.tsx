@@ -90,9 +90,9 @@ export class DiagramOkrHelper {
 		} else {
 			style = !style
 				? {
-						strokeColor: 'none',
-						fill: 'none',
-				  }
+					strokeColor: 'none',
+					fill: 'none',
+				}
 				: style;
 			//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 			port = {
@@ -388,10 +388,11 @@ export class DiagramOkrHelper {
 					id: 'krResItem_' + krId,
 					data: okrData,
 					height: this.krHeight,
-					width: krWidth,
-					shape: {
-						// type: 'HTML'
-					},
+					width: krWidth - 4,
+					// shape: {
+					// 	type: 'HTML',
+					// 	content: '<div style="width:100%;height:100%;background:transparent"></div>'
+					// },
 					style: {
 						strokeColor: 'none',
 						fill: 'none',
@@ -490,7 +491,7 @@ export class DiagramOkrHelper {
 	UpdateKrResultNodeOffsets(node: any, diagramIns: any) {
 		let okrData = node.data;
 		let krFullHeight = 0;
-		let krMarginLeft = 1;
+		let krMarginLeft = 0;
 		if (
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
@@ -510,7 +511,7 @@ export class DiagramOkrHelper {
 					startY += krItemNode.height + this.krSpace;
 					krFullHeight += krItemNode.height + this.krSpace;
 
-					let krWidth = node.width - margin.right - margin.left;
+					let krWidth = node.width - margin.right - margin.left - 4;
 					// krItemNode.height = this.krHeight
 					krItemNode.width = krWidth;
 
