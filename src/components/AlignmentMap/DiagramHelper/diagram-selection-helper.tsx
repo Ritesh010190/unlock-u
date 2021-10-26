@@ -483,7 +483,7 @@ export class DiagramSelectionHelper {
 		DiagramHelperUtil.RefreshDiagram(this.diagramIns);
 	}
 
-	SwapVirtualAndContributor() {}
+	SwapVirtualAndContributor() { }
 
 	SetObjVisibility(node: any, visibility: boolean) {
 		//if (node.data) {
@@ -751,7 +751,7 @@ export class DiagramSelectionHelper {
 		let parentNodeId = krNode.data.diagramParentNodeId;
 		//let parentNode = this.GetNode(parentNodeId);
 		let krInText: string = this.GetKrSelectionText(krData, 'source');
-		let helperNode: NodeModel = {
+		let helperNode: any = {
 			id: nodeId,
 			width: this.helperNodeModel.width,
 			height: this.helperNodeModel.height,
@@ -810,7 +810,7 @@ export class DiagramSelectionHelper {
 			helperNode.offsetY! += 1;
 		}
 		if (krData.objectiveType && krData.objectiveType === 2) {
-			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+			helperNode.offsetY = helperNode.offsetY - krNode.height / 2 + helperNode.height + helperNode.height / 2 - 1;
 			var krsourceid = 'sta-' + krNode.data.krUniqueId + '_contributorIcon';
 			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krsourceid);
 			if (srcNode) {
@@ -827,7 +827,7 @@ export class DiagramSelectionHelper {
 	}
 	CreateTargetHelperNode(nodeId: string, krNode: any, krData: any) {
 		let krOutText: string = this.GetKrSelectionText(krData, 'target');
-		let helperNode: NodeModel = {
+		let helperNode: any = {
 			id: nodeId,
 			width: krData && krData.krStatusId !== 1 ? this.helperNodeModel.width : this.helperNodeModel.width - 60,
 			height: this.helperNodeModel.height,
@@ -901,10 +901,10 @@ export class DiagramSelectionHelper {
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
 		) {
-			helperNode.offsetY! += 1;
+			helperNode.offsetY += 1;
 		}
 		if (krData.objectiveType && krData.objectiveType === 2) {
-			helperNode.offsetY! = helperNode.offsetY! - krNode.height / 2 + helperNode.height! / 2 + helperNode.height! / 4;
+			helperNode.offsetY = helperNode.offsetY - krNode.height / 2 + helperNode.height + helperNode.height / 2 - 1;
 			var krcontributorid = 'sta-' + krNode.data.krUniqueId + '_sourceIcon';
 			let srcNode = this.diagramIns.nodes.find((n: any) => n.id === krcontributorid);
 			if (srcNode) {
