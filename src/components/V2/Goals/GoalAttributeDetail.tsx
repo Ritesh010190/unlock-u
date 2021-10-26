@@ -356,13 +356,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				teamId: 0,
 				teamName: '',
 				teamOkrRequests: [],
-				owner: loggedInUserDetail.employeeId,
-				ownerDesignation: loggedInUserDetail.designation,
-				ownerEmailId: loggedInUserDetail.employeeId,
-				ownerFirstName: loggedInUserDetail.firstName,
-				ownerLastName: loggedInUserDetail.lastName,
-				ownerImagePath: loggedInUserDetail.imagePath,
-				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -661,8 +654,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const setDeletedNodes = (nodes: any) => {
-		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
+		setGoalsAttribute({
+			...goalsAttribute,
+			teamOkrRequests: nodes,
+			owner: loggedInUserDetail.employeeId,
+			ownerDesignation: loggedInUserDetail.designation,
+			ownerEmailId: loggedInUserDetail.employeeId,
+			ownerFirstName: loggedInUserDetail.firstName,
+			ownerLastName: loggedInUserDetail.lastName,
+			ownerImagePath: loggedInUserDetail.imagePath,
+			ownerEmployeeCode: loggedInUserDetail.employeeCode,
+		});
 		objectiveDetail.teamOkrRequests = nodes;
+		objectiveDetail.owner = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerDesignation = loggedInUserDetail.designation;
+		objectiveDetail.ownerEmailId = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerFirstName = loggedInUserDetail.firstName;
+		objectiveDetail.ownerLastName = loggedInUserDetail.lastName;
+		objectiveDetail.ownerImagePath = loggedInUserDetail.imagePath;
+		objectiveDetail.ownerEmployeeCode = loggedInUserDetail.employeeCode;
 		setSelectedTeams(nodes);
 	};
 
