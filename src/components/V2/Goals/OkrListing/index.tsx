@@ -497,6 +497,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'DeclineKR') {
 				setOpenDrawer({ open: false });
 			} else if (modalProps.type === 'AcceptKR') {
+				setModalProps({ open: false, type: '', message: '', module: '' });
 				setOpenDrawer({ open: false });
 				setIsAcceptKRFormUpdated(false);
 			} else if (modalProps.type === 'myGoal') {
