@@ -640,6 +640,17 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							pageSettings={{
+								// Sets the PageOrientation for the diagram to page
+								orientation: 'Landscape',
+								// Sets the Page Break for diagram
+								showPageBreaks: false,
+								// Defines the background color and image  of diagram
+								background: {
+									color: 'none',
+								},
+								scrollLimit: 'Infinity'
+							}}
 							scrollChange={() => {
 								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
 									this.updateOverview();

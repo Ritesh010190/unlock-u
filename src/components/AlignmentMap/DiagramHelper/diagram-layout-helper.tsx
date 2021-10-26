@@ -6,7 +6,8 @@ let layoutNodes;
 let nodeExpandedStr = 'IsNodeExpanded';
 let nodeVirtualExpandedStr = 'IsNodeVirtualExpanded';
 export class DiagramLayoutHelper {
-	constructor(diagramInstance: any) {}
+	startY: any;
+	constructor(diagramInstance: any) { }
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -33,7 +34,8 @@ export class DiagramLayoutHelper {
 		diagramInstance: any,
 		diagramOkrHelper: any,
 		isInitialLoad: boolean = false,
-		isCreateTopLabels: boolean = true
+		isCreateTopLabels: boolean = true,
+		isSwitch: boolean = false
 	) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
 		let startX = diagramInstance.scrollSettings.viewPortWidth / 2;
@@ -55,6 +57,7 @@ export class DiagramLayoutHelper {
 		});
 		if (!isInitialLoad && myOkrNodes && myOkrNodes.length > 0) {
 			startX = myOkrNodes[0].offsetX;
+			// startY = myOkrNodes[0].offsetY - myOkrNodes[0].height / 2;
 		}
 		if (isInitialLoad) {
 			diagramInstance.nodes.forEach((n: any) => {
@@ -64,7 +67,7 @@ export class DiagramLayoutHelper {
 		}
 
 		for (let i = 0; i < myOkrNodes.length; i++) {
-			startY = startY ? startY : 60;
+			startY = startY ? startY : this.GetStartY(diagramInstance, myOkrNodes[i]);
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, false, true);
 			DiagramHelperUtil.RefreshDiagram(diagramInstance);
@@ -99,7 +102,11 @@ export class DiagramLayoutHelper {
 		DiagramHelperUtil.RefreshDiagram(diagramInstance);
 		// DiagramHelperUtil.TimerEnd('overview update start');
 	}
-
+	GetStartY(di: any, node: any) {
+		if (!this.startY)
+			this.startY = -(di.scroller.transform.ty + 450);
+		return this.startY;
+	}
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
 
@@ -412,10 +419,12 @@ export class DiagramLayoutHelper {
 				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
 			) {
 				len = 8;
-				okrCount = 5;
+				layoutHSpace = 120;
+				// vSpace = 15;
+				// okrCount = 5;
 			}
 
-			let totalWidth = myOkrData[0].width * okrCount + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
+			let totalWidth = 500 * okrCount + 2 * layoutHSpace + extraLeftRightSpace; // layout spacing;
 			let intialZoom = diagramInstance.scrollSettings.viewPortWidth / totalWidth;
 			let currentZoom = diagramInstance.scrollSettings.currentZoom;
 
@@ -424,17 +433,21 @@ export class DiagramLayoutHelper {
 				let zoomDiffPercentage = Math.abs(zoomDiff) / intialZoom;
 				let zoom = { type: 'ZoomIn', zoomFactor: Math.abs(zoomDiffPercentage) };
 				diagramInstance.zoomTo(zoom);
+				DiagramHelperUtil.RefreshUI(diagramInstance);
 			} else {
 				let zoomDiff = currentZoom - intialZoom;
 				let zoomDiffPercentage = Math.abs(zoomDiff) / intialZoom;
 				let zoom = { type: 'ZoomOut', zoomFactor: Math.abs(zoomDiffPercentage) };
 				diagramInstance.zoomTo(zoom);
+				DiagramHelperUtil.RefreshUI(diagramInstance);
 			}
+			//if (DiagramHelperUtil.MapType !== MapTypes.UltraCompactViewOkr) {
 			diagramInstance.scrollSettings = {
-				verticalOffset: myOkrData.length < len ? 80 : 0,
+				verticalOffset: (this.startY),
 				padding: { right: 50, bottom: 50 },
 			};
 			DiagramHelperUtil.RefreshUI(diagramInstance);
+			//}
 		}
 	}
 	//#endregion
