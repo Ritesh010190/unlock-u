@@ -1041,7 +1041,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
-							value={okr.score}
+							value={props.newKr ? 0 : okr.score}
 							valueLabelDisplay='off'
 							marks={false}
 							step={10}
