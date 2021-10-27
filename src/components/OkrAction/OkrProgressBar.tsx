@@ -57,7 +57,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
 	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
-	let { currentYear } = getQuarterStartEnd();
+	//let { currentYear } = getQuarterStartEnd();
+	let currentYear = getLocalStorageItem('currentYear');
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
 		assignmentTypeId: 0,
