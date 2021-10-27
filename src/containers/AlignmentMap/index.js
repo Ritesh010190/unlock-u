@@ -48,8 +48,11 @@ import {
 	getLinkObjectiveData,
 	changeOwnerData,
 	updateProgress,
+	unlockRequest,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
+
 import {
 	requestOneToOnePersonalFeedback,
 	askDetailsPersonalFeedback,
@@ -100,6 +103,10 @@ const mapStateToProps = (state) => {
 		peopleAlignmentMap: false,
 
 		alignmentMapAction: state.alignReducer.alignmentMapAction,
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
+		onboardingCount: state.onboardingReducer.onboardingCount,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
 
@@ -169,6 +176,11 @@ const mapDispatchToProps = (dispatch) =>
 			addDirectReportSortBy,
 			fetchNotification,
 			updateObjetciveDueDate,
+			unlockRequest,
+			getOnboarding,
+			updateOnboarding,
+			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);

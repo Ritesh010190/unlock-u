@@ -1,7 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 @import '../styles/reset.scss';
 @import '../styles/globalVariable.scss';
-
+@font-face {
+	font-family: 'indie_flowerregular';
+	src: url('../fonts/indieflower-webfont.woff2') format('woff2'),
+		url('../fonts/indieflower-webfont.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+}
 .wrapper-container {
 	padding: 0 3% 3em;
 }
@@ -1178,6 +1184,9 @@ body {
 				width: 30px;
 				height: 30px;
 			}
+			&.MuiSkeleton-root{
+				background: $color10;
+			}
 		}
 	}
 	.contributors-avatar-group {
@@ -2168,48 +2177,49 @@ body {
 	}
 }
 
-.virtualAlignment{
-	.objectiveName{
-		.objectiveDetails{
+.virtualAlignment {
+	.objectiveName {
+		.objectiveDetails {
 			display: flex;
 			align-items: center;
-			img{
+			img {
 				margin-right: 0.5em;
 			}
 		}
 		margin-bottom: 1em;
-		.tags{
+		.tags {
 			margin-top: 0.5em;
-			margin-left: 1.750em;
-			button{
+			margin-left: 1.75em;
+			button {
 				margin-right: 0.625em;
 			}
 		}
 	}
 }
 
-.alignmentListWrapper{
+.alignmentListWrapper {
 	margin-left: 1.8em;
-	.teams-chips{
-		margin-top: 0.250em;
+	.teams-chips {
+		margin-top: 0.25em;
 	}
-	.user-listing-head, .user-listing-content{
+	.user-listing-head,
+	.user-listing-content {
 		padding-left: 0;
 		padding-right: 0;
-		.user-col1{
+		.user-col1 {
 			width: 35%;
-			padding:0;
+			padding: 0;
 		}
-		.user-col2{
+		.user-col2 {
 			width: 50%;
-			padding:0;
+			padding: 0;
 		}
-		.user-col3{
+		.user-col3 {
 			width: 15%;
-			padding:0;
+			padding: 0;
 		}
 	}
-	.user-listing-content ul{
+	.user-listing-content ul {
 		align-items: flex-start;
 	}
 }
@@ -2224,7 +2234,7 @@ body {
 	overflow-y: auto;
 	max-width: 627px;
 	@include custom-scrollbar;
-	&.objectiveContributors{
+	&.objectiveContributors {
 		max-width: 627px;
 	}
 	&.createdPopover {
@@ -2233,64 +2243,64 @@ body {
 	&.teamPopover {
 		width: 400px;
 	}
-	&.virtual-contributors-list{
+	&.virtual-contributors-list {
 		min-height: 280px;
 		max-height: 280px;
 	}
 	.contributors-details-head,
-	.virtual-contributor-actions{
+	.virtual-contributor-actions {
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
 		padding: 0.625em 0.875em 0 0.875em;
-		.contributor-label{
-			.MuiTypography-body2{
+		.contributor-label {
+			.MuiTypography-body2 {
 				text-transform: uppercase;
-				color:$color9Light1;
+				color: $color9Light1;
 			}
 		}
-		.back-btn{
-			padding:0;
+		.back-btn {
+			padding: 0;
 			font-size: $textSize2;
 			font-weight: $fontWeightMed;
 			color: $color1;
-			svg{
+			svg {
 				margin-right: 0.375em;
 			}
-			&:hover{
+			&:hover {
 				background: none;
 			}
 		}
-		.button-blue-text{
-			margin:0;
+		.button-blue-text {
+			margin: 0;
 			font-size: $textSize2;
 			font-weight: $fontWeightMed;
 			height: auto;
 			line-height: $lineHeightSmall;
-			svg{
+			svg {
 				width: 14px;
 				height: 14px;
 				margin-right: 0.375em;
-				circle{
+				circle {
 					stroke: $color1;
 				}
-				path{
+				path {
 					fill: $color1;
 				}
 			}
-			&:hover{
+			&:hover {
 				text-decoration: none;
 			}
 		}
-		.virtual-link-btn{
-			&.active{
-				.button-blue-text{
+		.virtual-link-btn {
+			&.active {
+				.button-blue-text {
 					color: $color9;
-					svg{
-						circle{
+					svg {
+						circle {
 							stroke: $color9;
 						}
-						path{
+						path {
 							fill: $color9;
 						}
 					}
@@ -2298,7 +2308,7 @@ body {
 			}
 		}
 	}
-	.virtual-contributor-actions{
+	.virtual-contributor-actions {
 		padding: 0.625em 0.875em;
 	}
 	ul.contributor-details-list {
@@ -2315,16 +2325,17 @@ body {
 			left: 34px;
 			top: 30px;
 		}
-		&.contributorsList{
+		&.contributorsList {
 			overflow-y: auto;
 			@include custom-scrollbar;
-			border-radius:0;
+			border-radius: 0;
 		}
-		&.virtualAlignment{
+		&.virtualAlignment {
 			max-height: 205px;
+			min-height: calc(280px - 70px);
 			overflow-y: auto;
 			@include custom-scrollbar;
-			border-radius:0;
+			border-radius: 0;
 			&:before {
 				display: none;
 			}
@@ -2402,8 +2413,8 @@ body {
 				@include flex;
 				justify-content: center;
 				flex-direction: column;
-				.teams-chips{
-					margin-top:0.25em;
+				.teams-chips {
+					margin-top: 0.25em;
 				}
 			}
 		}
@@ -2533,3 +2544,111 @@ body {
 		align-items: center;
 	}
 }
+
+.org-not-found {
+	object {
+		margin-top: 2em;
+	}
+}
+/*Guided Tour CSS*/
+body{
+	#react-joyride-step-0{
+		.__floater{
+			left: 50px!important;
+			top: auto!important;
+			bottom: 40px;
+			transform: none!important;
+		}
+	}
+	.__floater{
+		padding:0!important;
+		margin: 0 -10px;
+		.__floater__arrow{
+			display:none;
+		}
+		.react-joyride__tooltip{
+			padding: 0 10px!important;
+			@include flex; 
+			.guided-tour{
+				text-align: left;
+				.guided-step-text{
+					padding-bottom: 1.25em;
+				}
+				.guided-menu{
+					max-width: calc(100% - 80px);
+					border-radius: unset;
+					padding: 0;
+					svg{
+						position: absolute;
+						right: 5px;
+						z-index:0;
+						cursor: pointer;
+					}
+					.MuiSelect-select{
+						padding: 0.5em 1em 0.5em 0;
+						color: $color10;
+						z-index: 1;
+					}
+					fieldset{
+						border:none;
+						&:hover{
+							border:none;
+						}
+						&:focus{
+							outline:none;
+						}
+					}
+				}
+			}
+		}
+		.MuiTypography-body1{
+			color: $backgroundColor1;
+		}
+		.MuiTypography-h4{
+			color: $backgroundColor1;
+			padding-bottom: 0.625em;
+		}
+		button[aria-label='Next'],
+		button[aria-label='Got it!']{
+			position: absolute;
+			right: 10px;
+			bottom: 20px;
+			min-width: 5em;
+			text-align: center;
+			padding: 0!important;
+			@include border-radius(20px!important);
+			.MuiTypography-body1{
+				padding: 0.625em;	
+			}
+		}
+		button[aria-label='Close']{
+			svg{
+				path{
+					fill: $backgroundColor1;
+					stroke: $backgroundColor1;
+				}
+			}
+		}
+	}
+	.guided-tour-popper{
+		background-color: $color9;
+		box-shadow: 0px 30px 30px $color3Light5;
+		.MuiList-root{
+			padding: 0;
+			li[data-value='0']{
+				display:none;
+			}
+			.MuiMenuItem-root{
+				color: $color10;
+				padding-top: 0.75em;
+				padding-bottom: 0.75em;
+				border-bottom: 1.4px solid $color10Light1;
+				&:last-child{
+					border-bottom: none;
+				}
+			}
+		}
+	}
+}
+
+

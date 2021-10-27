@@ -48,6 +48,7 @@ const OKRChart = (props) => {
 	const [hoverDetail, setHoverDetail] = useState({});
 	const [contributorDetail, setContributorDetail] = useState([]);
 	const [responseDetail, setResponseDetail] = useState([]);
+	const [showActive, setShowActive] = useState(true);
 
 	useEffect(() => {
 		getOkrReportDetail();
@@ -64,7 +65,7 @@ const OKRChart = (props) => {
 
 	const getReportDetail = async (type) => {
 		const data = getUserDetails('bubble');
-
+		setShowActive(false);
 		setShowDetails(false);
 		if (type === 'okr') {
 			setSelectedButton(0);
@@ -94,6 +95,9 @@ const OKRChart = (props) => {
 	const getDetailOnMouseHover = (detail) => {
 		if (detail.objectiveDetails && (detail.objectiveDetails.goalObjectiveId || detail.objectiveDetails.goalKeyId)) {
 			setHoverDetail(detail.objectiveDetails);
+		}
+		if (detail.isInside) {
+			setShowActive(false);
 		}
 	};
 
@@ -155,6 +159,8 @@ const OKRChart = (props) => {
 						getDetailOnMouseHover={getDetailOnMouseHover}
 						storeDataBeforeHover={storeDataBeforeHover}
 						contributorDetail={contributorDetail}
+						showActive={showActive}
+						selectedButton={selectedButton}
 					/>
 					<div class='help-text'>
 						<Typography variant='body2'>{t('InsightsChartDragText')}</Typography>

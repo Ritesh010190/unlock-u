@@ -536,7 +536,7 @@ export default class RelaxedMap extends SampleBase {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{this.props.t('loading')}</Typography>
 					</Box>
 				</Box>
 			);
@@ -603,7 +603,7 @@ export default class RelaxedMap extends SampleBase {
 				<Box className='control-section'>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography>Loading...</Typography>
+							<Typography>{this.props.t('loading')}</Typography>
 						</Box>
 					</Box>
 					<Box id='diagram-container' className='content-wrapper'>

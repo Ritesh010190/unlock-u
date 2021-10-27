@@ -2,9 +2,16 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { sigInAction, updateStatus, azureSignInAction, tenantAction } from '../../../action/signin';
+import {
+	sigInAction,
+	updateStatus,
+	azureSignInAction,
+	tenantAction,
+	orgCurrentCycleAction,
+} from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../../action/common';
+import { getOnboarding, updateOnboardingCount } from '../../../action/onboarding';
 
 const mapStateToProps = (state) => {
 	return {
@@ -19,6 +26,7 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			azureSignInAction,
+			orgCurrentCycleAction,
 			tenantAction,
 			sigInAction,
 			updateRoute,
@@ -26,6 +34,8 @@ const mapDispatchToProps = (dispatch) =>
 			updatePage,
 			updateStatus,
 			getCycleDetails,
+			getOnboarding,
+			updateOnboardingCount,
 		},
 		dispatch
 	);

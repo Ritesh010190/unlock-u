@@ -1,5 +1,6 @@
 import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
@@ -9,10 +10,11 @@ import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { PeopleHeader } from './PeopleHeader';
 import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import './style.scss';
+import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess } = props;
+	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute } = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -49,6 +51,14 @@ export const PageHeader: React.FC<any> = (props) => {
 	/**
 	 *
 	 */
+
+	const history = useHistory();
+	useEffect(() => {
+		document.body.classList.add('guideme-home');
+		return () => {
+			document.body.classList.remove('guideme-home');
+		};
+	}, [history.location]);
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
@@ -110,56 +120,58 @@ export const PageHeader: React.FC<any> = (props) => {
 				alignItems='center'
 				justifyContent='space-between'
 				id='goal-header'
+				style={{ visibility: listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
 			>
-				{listOkrSuccess === 'success' && (
-					<Box className='content-header-wrap'>
-						<Box className='content-header-left'>
-							{!currentUser && (
-								<Fragment>
-									<Box className='header-title'>
-										<Typography variant='h2' className='my-name'>
-											Hi, {userDetail.firstName}
-										</Typography>
-										<Typography>
-											{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
-										</Typography>
-									</Box>
-								</Fragment>
-							)}
-							{listOkrResult && currentUser && (
-								<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-							)}
-						</Box>
-						<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
-							{listOkrResult && listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='download-btn lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							)}
-							{listOkrResult && !currentUser ? (
-								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							) : (
-								<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							)}
-							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} />
-
-							{modalProps.open && (
-								<AlertDialog
-									module='myGoal'
-									message={modalProps.message}
-									handleCloseModal={handleCloseModal}
-									modalOpen={modalProps.open}
-								/>
-							)}
-						</Box>
+				{/* {listOkrSuccess === 'success' && ( */}
+				<Box className='content-header-wrap'>
+					<Box className='content-header-left'>
+						{!currentUser && (
+							<Fragment>
+								<Box className='header-title'>
+									<Typography variant='h2' className='my-name'>
+										Hi, {userDetail.firstName}
+									</Typography>
+									<Typography>
+										{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+									</Typography>
+								</Box>
+							</Fragment>
+						)}
+						{listOkrResult && currentUser && (
+							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+						)}
 					</Box>
-				)}
+					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+						{listOkrResult && listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
+						{listOkrResult && !currentUser ? (
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						) : (
+							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						)}
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} />
+
+						{modalProps.open && (
+							<AlertDialog
+								module='myGoal'
+								message={modalProps.message}
+								handleCloseModal={handleCloseModal}
+								modalOpen={modalProps.open}
+							/>
+						)}
+					</Box>
+				</Box>
+				{/* )} */}
 			</Box>
 			{/* )} */}
+			<OnBoardingPopup showAddGoalForm={showAddGoalForm} currentRoute={currentRoute} {...props} />
 		</Fragment>
 	);
 };

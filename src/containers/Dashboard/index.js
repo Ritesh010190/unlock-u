@@ -51,6 +51,7 @@ import {
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter } from '../../action/alignment';
+import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -62,6 +63,10 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
+	showGuidedTour,
+	getGuidedTourData,
+	currentDashboardTab,
+	userClosedGuidedTour,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -130,6 +135,13 @@ const mapStateToProps = (state) => {
 		deltaScoreData: state.okrReducer.deltaScoreResult,
 		recentContributorData: state.okrReducer.recentContributorResult,
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
+		guidedTourData: state.commonReducer.guidedTour,
+		guideTourVisible: state.commonReducer.guideTourVisible,
+
+		onboardingStatus: state.onboardingReducer.onboardingStatus,
+		onboardingResult: state.onboardingReducer.onboardingResult,
+		onboardingCount: state.onboardingReducer.onboardingCount,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
 
@@ -210,6 +222,14 @@ const mapDispatchToProps = (dispatch) =>
 			getRecentContributordDetail,
 			fetchNotification,
 			virtualAlignment,
+			showGuidedTour,
+			getGuidedTourData,
+			currentDashboardTab,
+			userClosedGuidedTour,
+			getOnboarding,
+			updateOnboarding,
+			updateOnboardingCount,
+			getOnboardingCount,
 		},
 		dispatch
 	);

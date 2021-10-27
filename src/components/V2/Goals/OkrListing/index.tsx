@@ -37,6 +37,7 @@ import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
 import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
+import { BecomeContributor } from '../../../Common/assignment/BecomeContributor';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -72,9 +73,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		isTeamTabVisible,
 		addAlignmentFilter,
 		listOkrResult,
-		carddashboard,
+		cardDashboard,
 		handleCardClick,
-		setcarddashboard,
+		setCardDashboard,
+		currentDashboardTab,
+		currentRoute,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -150,7 +153,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
-
+	const [lastProgressUpdate, setLastProgressUpdate] = useState<any>({});
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -181,6 +184,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			setIsListOkrResult(true);
 		}
 	}, [listOkrResult]);
+
+	//close progress if route not 'unlock-me'
+	useEffect(() => {
+		if (currentRoute !== 'unlock-me') {
+			setLastProgressUpdate({});
+			removeLocalStorageItem('lastSavedGoal');
+		}
+	}, [currentRoute]);
 
 	//Reset filter on unmount
 	// useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
@@ -293,7 +304,26 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (type === 'close') {
+		if (type === 'requestOneOnOne') {
+			const { contributors } = openDrawer.kr;
+			let sourceData = [];
+			if (contributors) {
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			} else {
+				const { contributors } = openDrawer.okr;
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			}
+			setFeedback({
+				open: true,
+				reqType: 4,
+				okr: openDrawer.okr,
+				kr: openDrawer.kr,
+				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
+				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				sourceContributor: sourceData,
+				declineMessage: '',
+			});
+		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
 				setModalProps({
 					open: true,
@@ -328,7 +358,19 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: orphanKRData?.currencyId || 0,
 				currencyCode: orphanKRData?.currencyCode || '',
 				goalStatusId: Enums.TWO,
+				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
+				IsSelf: true,
+				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
+				GoalTypeId: orphanKRData?.GoalTypeId
+					? orphanKRData?.GoalTypeId
+					: orphanKRData.goalTypeId
+					? orphanKRData.goalTypeId
+					: 2,
 			};
+			if (orphanKRData?.GoalTypeId === 1) {
+				apiRequest.IsSelf = false;
+			}
+			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
 			const response = await acceptKr(apiRequest);
@@ -694,6 +736,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			if (okr?.expand) {
 				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+				setLastProgressUpdate(okr);
 			}
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
@@ -827,8 +870,17 @@ export const OkrListing: React.FC<any> = (props) => {
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
 									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
+											}
 											return {
 												...item,
+												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -849,8 +901,17 @@ export const OkrListing: React.FC<any> = (props) => {
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
 									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
+											}
 											return {
 												...item,
+												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -859,10 +920,20 @@ export const OkrListing: React.FC<any> = (props) => {
 									: [],
 					  }
 					: okr;
+
+			let isContributor = false;
+			if (kr && kr.contributors && kr.contributors.length > 0) {
+				kr.contributors.forEach((item: any) => {
+					if (item.employeeId === userDetail?.employeeId) {
+						isContributor = true;
+					}
+				});
+			}
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
+							isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),
@@ -981,7 +1052,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
-							: props.listOkrSuccess === 'success'
+							: props.listOkrSuccess === 'success' || props.listOkrSuccess === 'pending'
 							? getListHeader()
 							: ''}
 						<DragDropContext onDragEnd={onDragEnd}>
@@ -1070,7 +1141,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													</Draggable>
 												))
 											) : (
-												<Fragment>{showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+												<Fragment>{showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
 											{!showArchiveList && myGoalList && myGoalList.length > 0 ? (
 												myGoalList.map((okr: any, index: number) => (
@@ -1147,6 +1218,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		showApiMsgs={showApiMsgs}
 																		currentUser={currentUser}
 																		{...props}
+																		lastProgressUpdate={lastProgressUpdate}
 																	/>
 																)}
 															</Fragment>
@@ -1154,7 +1226,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													</Draggable>
 												))
 											) : (
-												<Fragment>{!showArchiveList && <NoListFound t={t} showSkeleton={false} />}</Fragment>
+												<Fragment>{!showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
 										</Box>
 									</div>
@@ -1167,7 +1239,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						{showAddGoal ? (
 							<Fragment>
 								<OkrListingHead showAddGoal={showAddGoal} />
-								<NoListFound t={t} showSkeleton={true} />
+								<NoListFound showSkeleton={true} />
 							</Fragment>
 						) : currentUser ? (
 							<Box textAlign='center'>
@@ -1362,7 +1434,19 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: currentCycleId,
 				objectiveName: contributorDetail.objectiveName,
+				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
+				IsSelf: true,
+				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
+				GoalTypeId: contributorDetail?.GoalTypeId
+					? contributorDetail?.GoalTypeId
+					: contributorDetail.goalTypeId
+					? contributorDetail.goalTypeId
+					: 2,
 			};
+			if (contributorDetail.GoalTypeId === 1) {
+				krDetails.IsSelf = false;
+			}
+			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -1578,6 +1662,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleOkrTypeChange = (event: any) => {
 		setTabValue(0);
 		setOkrType(event.target.value);
+		currentDashboardTab(event.target.value);
 	};
 
 	const handleOkrTypeClose = () => {
@@ -1609,7 +1694,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter
-						setcarddashboard={setcarddashboard}
+						setCardDashboard={setCardDashboard}
 						viewPage={'okrDashboard'}
 						viewName={tabButtonFilter}
 						{...props}
@@ -1737,14 +1822,23 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	useEffect(() => {
+		if (currentDashboardTab) {
+			currentDashboardTab(tabValue);
+		}
+	}, [tabValue]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
+		setLastProgressUpdate({});
+		removeLocalStorageItem('lastSavedGoal');
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
-		setcarddashboard({});
+		setCardDashboard({});
 		if (newValue === 0) {
 			fetchOkr();
 			props.updateGoalType('goal');
@@ -1800,73 +1894,33 @@ export const OkrListing: React.FC<any> = (props) => {
 					hideDefaultButton={true}
 					loader={loader}
 				>
-					<Fragment>
-						<AddContributorDetail
-							{...props}
-							type={becomeAContributor ? 3 : 1}
-							goalList={myGoalList}
-							krContributorDetailDashboard={krContributorDetailDashboard}
-							setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-							defaultKRDashboardDateError={krAttrDateError}
-							onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-							onSaveContributorDetailClick={onSaveContributorDetailClick}
-							onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-							selectedContributorDetails={selectedContributorDetails}
-							getCurrencyIcon={getCurrencyIcon}
-							objectiveDetail={objectiveKRDetails.okrDetails}
-							setAssignmentTypeId={setAssignmentTypeId}
-							keyAttribute={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-							keyData={
-								objectiveKRDetails && objectiveKRDetails.krDetails
-									? objectiveKRDetails.krDetails
-									: objectiveKRDetails.okrDetails
-							}
-						/>
-
-						{!becomeAContributor && (
-							<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-								<OKRButton
-									className='button-blue-text'
-									text={t('cancelBtn')}
-									handleClick={(event: any) => handleAddContributor(event, 'close')}
-								/>
-								<OKRButton
-									disabled={false}
-									className='button-blue-filled'
-									text={t('send')}
-									handleClick={(event: any) => {
-										const datesDifferenceInDays = moment(
-											new Date(krContributorDetailDashboard.startDate || new Date())
-										).isAfter(new Date(krContributorDetailDashboard.dueDate || new Date()), 'days');
-										if (Boolean(datesDifferenceInDays)) {
-											setKRAttrDateError({
-												error: t('startDateDueDateError'),
-												helperText: t('startDateDueDateError'),
-												type: 'Date',
-											});
-										} else {
-											if (validateAddContributorForm(krContributorDetailDashboard)) {
-												setKRAttrDateError(defaultKRDateError);
-												onSaveContributorDetailClick &&
-													onSaveContributorDetailClick(event, krContributorDetailDashboard);
-											}
-										}
-									}}
-								/>
-							</Box>
-						)}
-					</Fragment>
+					<BecomeContributor
+						{...props}
+						type={becomeAContributor ? 3 : 1}
+						becomeAContributor={becomeAContributor}
+						myGoalList={myGoalList}
+						krContributorDetailDashboard={krContributorDetailDashboard}
+						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+						krAttrDateError={krAttrDateError}
+						handleAddContributor={handleAddContributor}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+						getCurrencyIcon={getCurrencyIcon}
+						selectedContributorDetails={selectedContributorDetails}
+						objectiveKRDetails={objectiveKRDetails}
+						setAssignmentTypeId={setAssignmentTypeId}
+						t={t}
+						setKRAttrDateError={setKRAttrDateError}
+						defaultKRDateError={defaultKRDateError}
+						okrMasterData={props.okrMasterData}
+					/>
 				</OKRDrawer>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ display: !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none' }}
+				style={{ visibility: !currentUser && props.listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
@@ -1951,7 +2005,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
-				tabValue === 0 && <Dashboard carddashboard={carddashboard} handleCardClick={handleCardClick} {...props} />}
+				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
 
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
 				<Fragment>
@@ -2039,7 +2093,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
-								carddashboard={carddashboard}
+								cardDashboard={cardDashboard}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

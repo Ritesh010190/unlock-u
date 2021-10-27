@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, TextField, Typography, Tooltip, Avatar } from '@material-ui/core';
 import {
 	DragIndicator,
 	DeleteIcon,
@@ -18,6 +18,7 @@ import {
 	getUserDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getUserName,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -32,6 +33,7 @@ import DeltaKrPopper from '../../../Common/DeltaKrPopper';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { VirtualAlignment } from '../../../Common/VirtualAlignment';
 import _ from 'lodash';
+import { AvatarGroup, Skeleton } from '@material-ui/lab';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -77,6 +79,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		id: 0,
 	});
 	const userDetail: any = getUserDetails();
+	const [krFocus, setKrFocus] = useState(false);
+	const handleKRFocus = () => setKrFocus(true);
+	const handleKRBlur = () => setKrFocus(false);
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -217,8 +222,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			e.preventDefault();
 			e.stopPropagation();
 		}
-		setNewKeyList([]);
-		setIsAddClicked(false);
+		if (newKeyList && newKeyList.length > 0) {
+			let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
+			setNewKeyList(newKeyListFiltered);
+		}
+		// setNewKeyList([]);
+		// setIsAddClicked(false);
 		showActionButton(e, okr, expand);
 	};
 
@@ -229,6 +238,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			goal.myGoalsDetails.length > 0 &&
 			goal.myGoalsDetails.find((item: any) => item.goalKeyId === highlightGoalId)
 		) {
+			return true;
+		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
+			expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (localStorage.getItem('lastSavedGoal') !== null) {
 			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
@@ -316,11 +328,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const checkCanAddKr = (objective: any, kr: any) => {
+	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
 		if (objective.teamId > 0) {
 			if (
-				objective.importedId === 0 &&
-				(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
+				(objective.importedId === 0 &&
+					(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)) ||
+				(addbtn === false && !props.teamsOkr && isKrContributor(objective, kr)) ||
+				(addbtn === true && objective.owner === userDetail.employeeId)
 			) {
 				return hasPendingKr(objective, kr);
 			}
@@ -449,8 +463,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
-							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
+							<ListItem className='okr-col1 okr-drag-wrap' onClick={(e) => handleUserClickOnCard(e, okr)}>
+								<Box className='okr-objective'>
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
@@ -476,6 +490,59 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 										handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 									/>
+									{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
+										<Box className='teams-chips'>
+											<Tooltip title={okr.teamName} arrow>
+												<Chip
+													style={{
+														backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+														color: getRandomColor(okr?.colorCode),
+													}}
+													label={okr.teamName}
+												/>
+											</Tooltip>
+											{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
+												<Tooltip title={okr.parentTeamDetail.teamName} arrow>
+													<Chip
+														style={{
+															backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
+															color: getRandomColor(okr.parentTeamDetail.colorCode),
+														}}
+														icon={
+															<svg
+																width='11'
+																height='11'
+																viewBox='0 0 11 11'
+																fill='none'
+																xmlns='http://www.w3.org/2000/svg'
+															>
+																<path
+																	d='M6.71854 6.18852L4.52411 3.9941C4.35506 3.82488 4.08076 3.82488 3.91168 3.9941C3.74249 4.16315 3.74249 4.43745 3.91168 4.60652L6.10611 6.80094C6.19072 6.88555 6.30144 6.92784 6.41233 6.92784C6.52321 6.92784 6.63393 6.88555 6.71854 6.80094C6.88773 6.63187 6.88773 6.35757 6.71854 6.18852Z'
+																	fill='#626262'
+																	stroke='#626262'
+																	strokeWidth='0.5'
+																/>
+																<path
+																	d='M9.30956 5.10748L8.50042 4.2982C8.33967 4.13758 8.07932 4.13758 7.91856 4.2982C7.75779 4.45895 7.75779 4.71958 7.91856 4.8802L8.72769 5.68948C9.58252 6.54444 9.5817 7.94559 8.72769 8.81111C7.873 9.6658 6.47184 9.66512 5.60605 8.81111L4.79676 8.00198C4.63614 7.84123 4.37552 7.84123 4.21475 8.00198C4.05398 8.16275 4.05398 8.42321 4.21475 8.58385L5.02595 9.39504C5.61947 9.9806 6.39611 10.2736 7.1711 10.2736C7.94773 10.2736 8.72301 9.97936 9.31158 9.39106C10.4841 8.20251 10.4833 6.28108 9.30956 5.10748Z'
+																	fill='#626262'
+																	stroke='#626262'
+																	strokeWidth='0.5'
+																/>
+																<path
+																	d='M6.41524 2.2132L5.60405 1.40185C4.41579 0.229494 2.49423 0.230447 1.31857 1.40583C0.146083 2.59424 0.147035 4.51566 1.32063 5.68925L2.12992 6.49854C2.21017 6.57892 2.3155 6.6191 2.42085 6.6191C2.52605 6.6191 2.6314 6.57892 2.71178 6.4984C2.87253 6.33779 2.87253 6.07717 2.71178 5.91654L1.9025 5.10725C1.04768 4.25243 1.04849 2.85128 1.9025 1.98576C2.75745 1.13107 4.1586 1.13191 5.02413 1.98576L5.83341 2.79504C5.99418 2.95581 6.25451 2.95581 6.41528 2.79504C6.57601 2.63443 6.57601 2.37381 6.41524 2.2132Z'
+																	fill='#626262'
+																	stroke='#626262'
+																	strokeWidth='0.5'
+																/>
+															</svg>
+														}
+														label={okr.parentTeamDetail.teamName}
+														//title={okr.parentTeamDetail.teamName}
+													/>
+												</Tooltip>
+											)}
+										</Box>
+									)}
 									{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 										getActionRequiredOkr()
 									) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
@@ -505,15 +572,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
-										okr.goalTypeId === 1 &&
-										canEditDescription(okr, null) && (
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+												okr.teamId !== Enums.ZERO &&
+												okr?.createdBy === userDetail?.employeeId)) && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
 												showEditLoader={showEditLoader}
 												okr={okr}
 												type={1}
-												isOnlyEdit={true}
 											/>
 										)
 									)}
@@ -618,7 +691,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														icon={kr?.importedId ? <LinkIcon /> : ''}
 														text={'Key Result'}
 													/>
-													{kr.teamName && kr.teamName.length > 0 ? (
+													{kr.teamName && kr.teamName.length > 0 && (
 														<Box className='teams-chips'>
 															<Tooltip title={kr.teamName} arrow>
 																<Chip
@@ -629,9 +702,49 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	label={kr.teamName}
 																/>
 															</Tooltip>
+															{kr.parentTeamDetail && kr.parentTeamDetail.teamName && (
+																<Tooltip title={kr.parentTeamDetail.teamName} arrow>
+																	<Chip
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(
+																				kr.parentTeamDetail.backGroundColorCode
+																			),
+																			color: getRandomColor(kr.parentTeamDetail.colorCode),
+																		}}
+																		icon={
+																			<svg
+																				width='11'
+																				height='11'
+																				viewBox='0 0 11 11'
+																				fill='none'
+																				xmlns='http://www.w3.org/2000/svg'
+																			>
+																				<path
+																					d='M6.71854 6.18852L4.52411 3.9941C4.35506 3.82488 4.08076 3.82488 3.91168 3.9941C3.74249 4.16315 3.74249 4.43745 3.91168 4.60652L6.10611 6.80094C6.19072 6.88555 6.30144 6.92784 6.41233 6.92784C6.52321 6.92784 6.63393 6.88555 6.71854 6.80094C6.88773 6.63187 6.88773 6.35757 6.71854 6.18852Z'
+																					fill='#626262'
+																					stroke='#626262'
+																					strokeWidth='0.5'
+																				/>
+																				<path
+																					d='M9.30956 5.10748L8.50042 4.2982C8.33967 4.13758 8.07932 4.13758 7.91856 4.2982C7.75779 4.45895 7.75779 4.71958 7.91856 4.8802L8.72769 5.68948C9.58252 6.54444 9.5817 7.94559 8.72769 8.81111C7.873 9.6658 6.47184 9.66512 5.60605 8.81111L4.79676 8.00198C4.63614 7.84123 4.37552 7.84123 4.21475 8.00198C4.05398 8.16275 4.05398 8.42321 4.21475 8.58385L5.02595 9.39504C5.61947 9.9806 6.39611 10.2736 7.1711 10.2736C7.94773 10.2736 8.72301 9.97936 9.31158 9.39106C10.4841 8.20251 10.4833 6.28108 9.30956 5.10748Z'
+																					fill='#626262'
+																					stroke='#626262'
+																					strokeWidth='0.5'
+																				/>
+																				<path
+																					d='M6.41524 2.2132L5.60405 1.40185C4.41579 0.229494 2.49423 0.230447 1.31857 1.40583C0.146083 2.59424 0.147035 4.51566 1.32063 5.68925L2.12992 6.49854C2.21017 6.57892 2.3155 6.6191 2.42085 6.6191C2.52605 6.6191 2.6314 6.57892 2.71178 6.4984C2.87253 6.33779 2.87253 6.07717 2.71178 5.91654L1.9025 5.10725C1.04768 4.25243 1.04849 2.85128 1.9025 1.98576C2.75745 1.13107 4.1586 1.13191 5.02413 1.98576L5.83341 2.79504C5.99418 2.95581 6.25451 2.95581 6.41528 2.79504C6.57601 2.63443 6.57601 2.37381 6.41524 2.2132Z'
+																					fill='#626262'
+																					stroke='#626262'
+																					strokeWidth='0.5'
+																				/>
+																			</svg>
+																		}
+																		label={kr.parentTeamDetail.teamName}
+																		//title={okr.parentTeamDetail.teamName}
+																	/>
+																</Tooltip>
+															)}
 														</Box>
-													) : (
-														<></>
 													)}
 													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
 														<Fragment>
@@ -681,29 +794,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															</Box>
 														</Box>
-													) : !isLocked &&
-													  !showArchiveList &&
-													  !currentUser &&
-													  // kr.teamId !== Enums.ZERO &&
-													  (kr?.owner === userDetail?.employeeId ||
+													) : (
+														!isLocked &&
+														!showArchiveList &&
+														!currentUser &&
+														// kr.teamId !== Enums.ZERO &&
+														(kr?.owner === userDetail?.employeeId ||
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																okr.teamId !== Enums.ZERO &&
 																okr?.createdBy === userDetail?.employeeId) ||
-															(okr.goalTypeId !== 1 && checkCanAddKr(okr, kr))) ? (
-														<OkrFieldActions
-															handleListAction={handleListAction}
-															showGoalAndKrAttribute={showGoalAndKrAttribute}
-															showEditLoader={showEditLoader}
-															okr={okr}
-															kr={kr}
-															type={2}
-														/>
-													) : (
-														!showArchiveList &&
-														!isLocked &&
-														!currentUser &&
-														okr.goalTypeId === 1 &&
-														canEditDescription(okr, kr) && (
+															checkCanAddKr(okr, kr)) && (
 															<OkrFieldActions
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -711,7 +811,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																okr={okr}
 																kr={kr}
 																type={2}
-																isOnlyEdit={true}
 															/>
 														)
 													)}
@@ -765,7 +864,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															!showArchiveList &&
 															!okr.isPrivate &&
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
-															checkIfTeam(kr)
+															isKrContributor(okr, kr)
 														}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
@@ -849,48 +948,164 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{newKeyList &&
 							newKeyList.length > 0 &&
 							newKeyList.map((item: any) => (
-								<Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
-									<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-										<TextField
-											value={item.keyDescription}
-											className='add-kr'
-											multiline
-											rows={1}
-											placeholder='Add Key Result'
-											InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-											onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
-											error={isAddClicked && !Boolean(item.keyDescription)}
-											autoFocus
-										/>
-										<OKRButton
-											handleClick={() => deleteNewKeyResult(okr, item)}
-											className='delete-btn'
-											icon={<DeleteIcon />}
-										/>
-									</Box>
-									{item.keyDescription && item.keyDescription.trim() !== '' && (
-										<Box className='okr-field-actions'>
-											<OKRButton
-												title={t('KrAttributeText')}
-												className='settings-btn'
-												handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
-												icon={<SettingsIcon />}
-											/>
+								<Box className=''>
+									<Box
+										className='my-obj-listing-content kr-listing-content orphen-kr-content'
+										key={`newly_added_key_${item.id}`}
+										onClick={(e) => handleUserClickOnCard(e)}
+									>
+										<Box className='my-obj-listing-inner'>
+											<List component='ul'>
+												<ListItem className='okr-col1'>
+													<Box
+														className='add-kr-textfield'
+														key={`newly_added_key_${item.id}`}
+														onClick={handleUserClickOnCard}
+													>
+														<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+															<TextField
+																value={item.keyDescription}
+																className='add-kr'
+																multiline
+																rows={1}
+																placeholder='Add Key Result'
+																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+																onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+																error={isAddClicked && !Boolean(item.keyDescription)}
+																autoFocus
+																onFocus={handleKRFocus}
+																onBlur={handleKRBlur}
+															/>
+														</Box>
+														{item.keyDescription && item.keyDescription.trim() !== '' && (
+															<Box className='okr-field-actions'>
+																<OKRButton
+																	title={t('KrAttributeText')}
+																	className='settings-btn'
+																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+																	icon={<SettingsIcon />}
+																	//text={t('attributesLabel')}
+																/>
+
+																<OKRButton
+																	title={t('delete')}
+																	handleClick={() => deleteNewKeyResult(okr, item)}
+																	className='delete-btn'
+																	icon={<DeleteIcon />}
+																	//text={t('delete')}
+																/>
+															</Box>
+														)}
+													</Box>
+												</ListItem>
+
+												{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
+													<Fragment>
+														<ListItem className='okr-col2 contributors newKrList'>
+															<Box className='okr-col2'>
+																<Box className='contributors-avatar-group'>
+																	<Avatar
+																		className='contributor-owner'
+																		key={`user-icon`}
+																		alt={`${okr.firstName} ${okr.lastName}`}
+																		src={okr.imagePath || ''}
+																	>
+																		{getUserName({
+																			firstName: okr.firstName || '',
+																			lastName: okr.lastName || '',
+																			fullName: okr.fullName || '',
+																		})}
+																	</Avatar>
+																	<AvatarGroup max={3} className='contributor-list'>
+																		<Skeleton variant='circle' animation={false}>
+																			<Avatar />
+																		</Skeleton>
+																		<Skeleton variant='circle' animation={false}>
+																			<Avatar />
+																		</Skeleton>
+																	</AvatarGroup>
+																</Box>
+															</Box>
+														</ListItem>
+
+														<ListItem className='okr-col3 newKrList'>
+															<Box className='date-settings'>
+																<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+																<Typography variant='body2'>
+																	{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
+																</Typography>
+															</Box>
+														</ListItem>
+														<ListItem className='okr-col4 newKrList'>
+															<OkrProgressBar
+																parentOkr={okr}
+																okr={okr}
+																type={'kr'}
+																t={t}
+																updateProgress={updateProgress}
+																showEditLoader={showEditLoader}
+																currentUser={currentUser}
+																okrMasterData={okrMasterData}
+																teamsOkr={props.teamsOkr}
+																showArchiveList={showArchiveList}
+																newKr={true}
+															/>
+														</ListItem>
+													</Fragment>
+												) : (
+													''
+												)}
+											</List>
 										</Box>
-									)}
+									</Box>
 								</Box>
+
+								// <Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
+								// 	<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+								// 		<TextField
+								// 			value={item.keyDescription}
+								// 			className='add-kr'
+								// 			multiline
+								// 			rows={1}
+								// 			placeholder='Add Key Result'
+								// 			InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+								// 			onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+								// 			error={isAddClicked && !Boolean(item.keyDescription)}
+								// 			autoFocus
+								// 		/>
+								// 		<OKRButton
+								// 			handleClick={() => deleteNewKeyResult(okr, item)}
+								// 			className='delete-btn'
+								// 			icon={<DeleteIcon />}
+								// 		/>
+								// 	</Box>
+								// 	{item.keyDescription && item.keyDescription.trim() !== '' && (
+								// 		<Box className='okr-field-actions'>
+								// 			<OKRButton
+								// 				title={t('KrAttributeText')}
+								// 				className='settings-btn'
+								// 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+								// 				icon={<SettingsIcon />}
+								// 			/>
+								// 		</Box>
+								// 	)}
+								// </Box>
 							))}
 						<Box className='key-result-action'>
-							{!showArchiveList && !isLocked && !currentUser && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null) && (
-								<Fragment>
-									<OKRButton
-										className='add-key-btn'
-										handleClick={(e: any) => addNewKeyResult(e, okr)}
-										icon={<AddIconSvg />}
-										text={'Add Key Result'}
-									/>
-								</Fragment>
-							)}
+							{!showArchiveList &&
+								!isLocked &&
+								!currentUser &&
+								!isCollaboratorOkr(okr) &&
+								checkCanAddKr(okr, null, true) && (
+									<Fragment>
+										<OKRButton
+											className='add-key-btn'
+											handleClick={(e: any) => addNewKeyResult(e, okr)}
+											icon={<AddIconSvg />}
+											text={'Add Key Result'}
+										/>
+									</Fragment>
+								)}
 						</Box>
 					</Collapse>
 					{okr.expand && (

@@ -56,8 +56,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		isListOkrResult,
 		alignmentFilterData,
 		tabValue,
-		carddashboard,
-		setcarddashboard,
+		cardDashboard,
+		setCardDashboard,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -152,7 +152,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (originalGoalList && originalGoalList.myGoalOkrResponses && originalGoalList.myGoalOkrResponses.length) {
 			let isFilter = 0;
 			const filteredArray = originalGoalList?.myGoalOkrResponses.filter((item: any) => {
-				const filterObj = carddashboard;
+				const filterObj = cardDashboard;
 				for (const property in filterObj) {
 					isFilter += filterObj[property] ? 1 : 0;
 					if (filterObj[property] && property === item.okrProgress) {
@@ -166,7 +166,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					: { ...originalGoalList, myGoalOkrResponses: filteredArray }
 			);
 		}
-	}, [carddashboard]);
+	}, [cardDashboard]);
 
 	const getSelectedTeam = (data: any) => {
 		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
@@ -403,7 +403,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 	};
 	const viewSelectedTeamsOkr = (event: any, selectedTeamDetails: any, teamName: string) => {
-		setcarddashboard({});
+		setCardDashboard({});
 		if (event) {
 			event.preventDefault();
 			event.stopPropagation();

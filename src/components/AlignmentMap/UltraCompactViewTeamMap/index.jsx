@@ -26,8 +26,8 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-
-import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
+// import UltraCompactStandaloneCard from '../AlignmentListing/UltraCompactStandaloneCard';
 import UltraCompactObjectiveCard from '../AlignmentListing/UltraCompactObjectiveCard';
 import okrJsonData from '../DiagramHelper/okr_data';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
@@ -290,7 +290,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<UltraCompactStandaloneCard
+					<StandaloneCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -493,7 +493,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{this.props.t('loading')}</Typography>
 					</Box>
 				</Box>
 			);
@@ -560,7 +560,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 				<Box className='control-section'>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography>Loading...</Typography>
+							<Typography>{this.props.t('loading')}</Typography>
 						</Box>
 					</Box>
 					<Box id='diagram-container' className='content-wrapper'>

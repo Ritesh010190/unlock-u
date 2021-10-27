@@ -30,6 +30,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		objectiveStartDate,
 		objectiveEndDate,
 		keyData,
+		setCompleteOrgData,
+		dueCycle,
+		userAligned,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -53,6 +56,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (
 			selectedMetricDetail &&
+			selectedMetricDetail.selectedMetric &&
 			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
@@ -206,7 +210,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				};
 			}
 			setContributorObj({
-				...contributorObj,
+				...selectedContributorDetails,
 				isAddedNew: true,
 				goalTypeId: 1,
 				assignmentTypeId: 2,
@@ -268,6 +272,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}
 							targetValue={targetValue}
+							dueCycle={dueCycle}
 						/>
 					) : (
 						<TeamMembersList
@@ -280,6 +285,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 							isParentChecked={isParentChecked}
 							setIsParentChecked={setIsParentChecked}
 							prepareContributorList={prepareContributorList}
+							setCompleteOrgData={setCompleteOrgData}
+							keyAttribute={keyAttribute}
+							keyData={keyData}
+							userAligned={userAligned}
 						/>
 					)}
 				</Box>

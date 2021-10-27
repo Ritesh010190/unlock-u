@@ -1,11 +1,13 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { Avatar, Box, Typography, Chip, Menu, Tooltip } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor, getReadTimer } from '../../../config/utils';
 import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import AlertDialog from '../../Common/Dialog';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {
@@ -22,6 +24,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		callTreeNodes,
 		setDeletedNodes,
 		teamDetails,
+		setCallOut,
+		setAnchorElCallouts,
 	} = props;
 
 	const [modalProps, setModalProps] = useState<any>({
@@ -70,13 +74,48 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		}
 		setModalProps({ modalOpen: false, deleteNodeId: 0, anchorEl: null });
 	};
-
+	//callout popup
+	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	useEffect(() => {
+		if (getLocalStorageItem('showCallouts')) {
+			setShowCallouts(true);
+		}
+	}, [props.onboardingCount]);
+	const inputRefOkrDescription: any = useRef();
+	useEffect(() => {
+		if (open) {
+			//Callout for OKR Title Field
+			setAnchorElCallouts && setAnchorElCallouts(inputRefOkrDescription.current);
+			setCallOut &&
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('teamListGuidedText')),
+					text: `${t('teamListGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md',
+				});
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut &&
+				setCallOut({
+					open: false,
+					timer: 0,
+					text: '',
+					placement: '',
+					classname: '',
+				});
+		}
+	}, [open]);
 	return (
 		<Fragment>
 			{open ? (
 				<Box className=' teamPopover'>
 					<ClickAwayListener onClickAway={handleClose}>
-						<Box className='contributors contibutor-score teams-data'>
+						<Typography
+							component='div'
+							ref={inputRefOkrDescription}
+							className='contributors contibutor-score teams-data'
+						>
 							<Box className='tree-view-popover contributor-details-popover'>
 								{treeNodesData != null && treeNodesData.length > 0 ? (
 									<Box>
@@ -112,7 +151,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											<Typography variant='h3' component='h3'>
 												{t('allDone')}
 											</Typography>
-											<img alt={t('NoRecord')} src={noRecordFound} />
+											<AnimatedIcon
+												className='no-record-img'
+												width='250'
+												type='image/svg+xml'
+												alt={t('globalSearchNoRecord')}
+												imagePath={noRecordFound}
+											/>
 										</Box>
 									</Box>
 								) : (
@@ -129,7 +174,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									</Box>
 								)}
 							</Box>
-						</Box>
+						</Typography>
 					</ClickAwayListener>
 				</Box>
 			) : (
@@ -141,7 +186,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					<Box className='teams-chips'>
 						{selectedTeams.map((element: any, index: any) => {
 							if (index < 4) {
-								if (!editEnabled) {
+								if (editEnabled) {
 									return (
 										<>
 											<Tooltip title={element.fullname} arrow>
@@ -233,8 +278,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													<span className='text-name'>{element.fullname}</span>
 												</span>
 												{editEnabled ? (
-													<span></span>
-												) : (
 													<span
 														className='delete-icon'
 														onClick={() => {
@@ -244,6 +287,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 														{' '}
 														<CrossIconSvg />
 													</span>
+												) : (
+													<span></span>
 												)}
 											</div>
 										);
@@ -252,9 +297,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 								})}
 							</Menu>
 						}
-						{editEnabled ? (
-							<span></span>
-						) : selectedTeams.length > 0 ? (
+						{editEnabled && selectedTeams.length > 0 ? (
 							<Tooltip arrow title={'Edit'}>
 								<span className='edit-tree' onClick={callTreeNodes}>
 									<EditTreeIcon />

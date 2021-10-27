@@ -13,6 +13,7 @@ import {
 	ListItem,
 	Menu,
 	Avatar,
+	ButtonGroup,
 } from '@material-ui/core';
 import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
@@ -29,6 +30,8 @@ import {
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
+import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
+import { UserAvatar } from '../Common/UserAvatar';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -50,6 +53,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
 	const [sourceContributor, setSourceContributor] = useState<any>();
+	const [parentData, setParentData] = useState<any>({});
 	const filterGoal =
 		goalList &&
 		clone(goalList).filter(
@@ -102,6 +106,13 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 			const sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
 			setSourceContributor(sourceData);
 		}
+		let contributorsList =
+			keyData && keyData.contributors && keyData.contributors.length
+				? keyData.contributors.slice(0, 1).filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+				: [];
+		if (contributorsList.length > 0) {
+			setParentData(contributorsList[0]);
+		}
 	}, [okr, kr]);
 
 	const checkNumber = (value: any) => {
@@ -146,10 +157,29 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+	const updateData = (data: any) => {
+		let teamId = 0;
+		if (data.selectedTeams && data.selectedTeams.length > 0) {
+			teamId = data.selectedTeams[0].id;
+		}
+		setKRAttrDateError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
+		setOrphanKRData({
+			...orphanKRData,
+			GoalTypeId: data.currentGoalId,
+			IsSelf: data.currentGoalId === 2,
+			TeamId: teamId,
+			Contributors: data.contributors ? data.contributors : [],
+		});
+	};
 
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
+				{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
 				<form className='okr-attributes-form kr-accept-attributes-form' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
 						<Box className='kr-field-row'>
@@ -535,6 +565,18 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 					) : (
 						<></>
+					)}
+					{okr.goalTypeId === Enums.ONE && (
+						<AssignmentSelection
+							{...props}
+							keyData={orphanKRData}
+							kr={kr}
+							okr={okr}
+							okrMasterData={okrMasterData}
+							durationCycleDetail={durationCycleDetail}
+							krAttrDateError={krAttrDateError}
+							updateData={updateData}
+						/>
 					)}
 				</form>
 			</Box>

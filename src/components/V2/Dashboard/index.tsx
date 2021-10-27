@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import './style.scss';
@@ -9,7 +9,7 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult, deltaScoreData, handleCardClick, carddashboard } = props;
+	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard } = props;
 	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = listOkrResult;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -17,8 +17,6 @@ export const Dashboard: React.FC<any> = (props) => {
 	const [popupView, setPopupView] = useState<number>(0);
 
 	const contributorDetails = deltaScoreData.contributorsLastSevenDaysProgress;
-	const userDetail = getUserDetails();
-
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
 		if (progress) {
@@ -52,7 +50,7 @@ export const Dashboard: React.FC<any> = (props) => {
 
 		return (
 			<Box
-				className={carddashboard[cardType] ? 'progress-card active' : 'progress-card'}
+				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
@@ -103,57 +101,59 @@ export const Dashboard: React.FC<any> = (props) => {
 
 	return (
 		<Box className='progress-cards' id='dashboard'>
-			<Box className='progress-main-card'>
-				<Box className='progress-card-top'>
-					<Box className='progress-card-title'>
-						<Typography variant='h2'>{t('myProgressLabel')}</Typography>
-						<Typography variant='h2'>{avgScore}%</Typography>
+			<Box className='progress-cards-dashboard'>
+				<Box className='progress-main-card'>
+					<Box className='progress-card-top'>
+						<Box className='progress-card-title'>
+							<Typography variant='h2'>{t('myProgressLabel')}</Typography>
+							<Typography variant='h2'>{avgScore}%</Typography>
+						</Box>
+						<Box className='progress-bar'>
+							<Slider
+								className={getCardColor(progressCode)}
+								aria-label=''
+								value={avgScore || 0}
+								valueLabelDisplay='off'
+								marks={false}
+								disabled
+							/>
+						</Box>
 					</Box>
-					<Box className='progress-bar'>
-						<Slider
-							className={getCardColor(progressCode)}
-							aria-label=''
-							value={avgScore || 0}
-							valueLabelDisplay='off'
-							marks={false}
-							disabled
-						/>
-					</Box>
-				</Box>
-				<Box className='progress-card-bottom'>
-					<Box className='user-progress-text'>
-						{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
-							listOkrResult?.isDeltaVisible &&
-							(deltaScoreData?.lastSevenDaysProgress > 0 ? (
-								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
-									<ProgressUpArrow />
-									{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% Progress in last 7 Days
-								</Typography>
+					<Box className='progress-card-bottom'>
+						<Box className='user-progress-text'>
+							{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
+								listOkrResult?.isDeltaVisible &&
+								(deltaScoreData?.lastSevenDaysProgress > 0 ? (
+									<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
+										<ProgressUpArrow />
+										{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% Progress in last 7 Days
+									</Typography>
+								) : (
+									<Typography variant='body2' className='progress-not-started'>
+										0% Progress in last 7 Days
+									</Typography>
+								))
 							) : (
-								<Typography variant='body2' className='progress-not-started'>
-									0% Progress in last 7 Days
-								</Typography>
-							))
-						) : (
-							<Typography variant='body2'>{`OKRs not yet created`}</Typography>
-						)}
-					</Box>
-					<Box className='tabpanel-okr-counts'>
-						<Box className='okr-counts-text'>
-							<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
-							<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+								<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+							)}
 						</Box>
-						<Box className='user-count-txt'>
-							<ProfileIcon />
-							<Typography variant='body2'>{listOkrResult?.contributorsCount || 0}</Typography>
+						<Box className='tabpanel-okr-counts'>
+							<Box className='okr-counts-text'>
+								<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
+								<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+							</Box>
+							<Box className='user-count-txt'>
+								<ProfileIcon />
+								<Typography variant='body2'>{listOkrResult?.contributorsCount || 0}</Typography>
+							</Box>
 						</Box>
 					</Box>
 				</Box>
+				<ProgressCard cardName={'On Track'} cardData={onTrack} cardType={'onTrack'} cardClassName={'green'} />
+				<ProgressCard cardName={'Lagging'} cardData={lagging} cardType={'lagging'} cardClassName={'yellow'} />
+				<ProgressCard cardName={'At Risk'} cardData={atRisk} cardType={'atRisk'} cardClassName={'red'} />
+				<ProgressCard cardName={'Not Started'} cardData={notStarted} cardType={'notStarted'} cardClassName={'grey'} />
 			</Box>
-			<ProgressCard cardName={'On Track'} cardData={onTrack} cardType={'onTrack'} cardClassName={'green'} />
-			<ProgressCard cardName={'Lagging'} cardData={lagging} cardType={'lagging'} cardClassName={'yellow'} />
-			<ProgressCard cardName={'At Risk'} cardData={atRisk} cardType={'atRisk'} cardClassName={'red'} />
-			<ProgressCard cardName={'Not Started'} cardData={notStarted} cardType={'notStarted'} cardClassName={'grey'} />
 			{open && (
 				<ContributorsListPopover
 					{...props}

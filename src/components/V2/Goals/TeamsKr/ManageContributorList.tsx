@@ -16,13 +16,14 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		objectiveEndDate,
 		getCurrencyIcon,
 		onDeleteContributor,
-		goalDetail,
+		goalTypeId,
 		durationCycleDetail,
 		objectiveStartDate,
 		setContributorDetails,
 		updateKeyAttrDetail,
 		setIsContributorUpdated,
 		teamData,
+		dueCycle,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -58,6 +59,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	};
 
 	const onEditContributor = (e: any, item: any, action: string) => {
+		item.goalTypeId = goalTypeId;
 		setSelectedContibutorD(item);
 		setCurrentScreen(1);
 	};
@@ -114,9 +116,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 								onEditContributor={onEditContributor}
 								teamDetails={teamDetails}
 								t={props.t}
-								goalTypeId={
-									goalDetail && goalDetail?.okr?.goalTypeId ? goalDetail.okr.goalTypeId : objectiveDetail.goalTypeId
-								}
+								goalTypeId={goalTypeId}
+								dueCycle={dueCycle}
 							/>
 						</Box>
 					}

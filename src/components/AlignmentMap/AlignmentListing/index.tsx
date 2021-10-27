@@ -195,12 +195,12 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 			let filters = makeFilter();
 			let teamFilter = teamOkrFilter();
-			// if (teamFilter !== '') {
-			const data = `empId=${
-				userDetail && userDetail.employeeId
-			}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
-			props.fetchTeamsAlignmentMap(data);
-			// }
+			if (teamFilter !== '') {
+				const data = `empId=${
+					userDetail && userDetail.employeeId
+				}&cycle=${cycleId}&year=${selectedYear}${filters}${teamFilter}`;
+				props.fetchTeamsAlignmentMap(data);
+			}
 		}
 	};
 
@@ -411,7 +411,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : alignStatus === 'success' ? (
@@ -466,7 +466,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : alignStatus === 'success' ? (
@@ -521,7 +521,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : alignStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : alignStatus === 'success' ? (
@@ -573,7 +573,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : peopleStatus === 'success' ? (
@@ -623,7 +623,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : peopleStatus === 'success' ? (
@@ -673,7 +673,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 								) : peopleStatus === 'pending' ? (
 									<Box className='welcome-content'>
 										<Box textAlign='center'>
-											<Typography>Loading...</Typography>
+											<Typography>{t('loading')}</Typography>
 										</Box>
 									</Box>
 								) : peopleStatus === 'success' ? (
@@ -776,9 +776,33 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							</Box>
 						) : teamStatus === 'pending' || !teamStatus ? (
 							<Box className='welcome-content'>
-								<Box textAlign='center'>
-									<Typography>Loading...</Typography>
-								</Box>
+								{!teamStatus ? (
+									<Box textAlign='center'>
+										<Typography>{t('loading')}</Typography>
+									</Box>
+								) : (
+									<>
+										{teamOkrFilterData && teamOkrFilterData.length ? (
+											<Box textAlign='center'>
+												<Typography>{t('loading')}</Typography>
+											</Box>
+										) : (
+											<Box display='flex' justifyContent='center'>
+												<Box textAlign='center'>
+													<AnimatedIcon
+														className=''
+														width='519'
+														type='image/svg+xml'
+														alt='WelcomeImage'
+														imagePath={AlignmentImage}
+													/>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</Box>
+											</Box>
+										)}
+									</>
+								)}
 							</Box>
 						) : (
 							<Fragment>

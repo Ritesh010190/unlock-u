@@ -26,7 +26,8 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+// import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -407,7 +408,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
-					<CompactStandaloneCard
+					<StandaloneCard
 						{...this.props}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
@@ -579,7 +580,7 @@ export default class CompactViewTeamMap extends SampleBase {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography>Loading...</Typography>
+						<Typography>{this.props.t('loading')}</Typography>
 					</Box>
 				</Box>
 			);
@@ -646,7 +647,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				<Box className='control-section'>
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography>Loading...</Typography>
+							<Typography>{this.props.t('loading')}</Typography>
 						</Box>
 					</Box>
 					<Box id='diagram-container' className='content-wrapper'>

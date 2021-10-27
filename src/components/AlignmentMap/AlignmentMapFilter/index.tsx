@@ -32,7 +32,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		viewPage,
 		addDirectReportSortBy,
 		directReportResultStatus,
-		setcarddashboard,
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -75,9 +74,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		const { name, value, id, checked } = e.target;
 		let newItem = [...selectArrayId];
 		let item = newItem.indexOf(obj.id);
-		if (setcarddashboard) {
-			setcarddashboard({});
-		}
 		if (newItem.includes(obj.id)) {
 			newItem.splice(item, 1);
 			setSelectArrayId(newItem);
@@ -264,7 +260,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 								</ListItem>
 							)}
 							<ListItem className='clear-all'>
-								<Link onClick={clearFilter}>Clear All</Link>
+								<Link onClick={clearFilter}>{t('clearAll')}</Link>
 							</ListItem>
 						</>
 					)}
@@ -293,24 +289,24 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 									{/*fShow these option for direct report*/}
 									{viewName === 'directReport' ? (
 										<Box className='okr-sortby-filter'>
-											<Typography variant='body2'>Sort by:</Typography>
+											<Typography variant='body2'>{t('sortBy')}:</Typography>
 											<RadioGroup aria-label='progress' name='progress' value={sortValue} onChange={handleSortChange}>
 												<List>
 													<ListItem key={`Chk`}>
 														<FormControlLabel
 															value='mostprogress'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
-															label='Most Progress'
+															label={t('mostProgress')}
 														/>
 													</ListItem>
 													<ListItem key={`Chk1`}>
 														<FormControlLabel
 															value='leastprogress'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
-															label='Least Progress'
+															label={t('leastProgress')}
 														/>
 														<Box className='since-days-radio'>
-															<Typography variant='body2'>Since days...</Typography>
+															<Typography variant='body2'>{t('sinceDays')}</Typography>
 															<RadioGroup
 																aria-label='sincedays'
 																name='sincedays'
@@ -347,14 +343,14 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 														<FormControlLabel
 															value='mostcontribution'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
-															label='Most Contribution'
+															label={t('mostContribution')}
 														/>
 													</ListItem>
 													<ListItem key={`Chk6`}>
 														<FormControlLabel
 															value='leastcontribution'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
-															label='Least Contribution'
+															label={t('leastContribution')}
 														/>
 													</ListItem>
 												</List>
@@ -367,7 +363,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 									{viewName && viewName === 'okrView' && (
 										<>
 											<Box className='okr-type-filter'>
-												<Typography variant='body2'>By Type:</Typography>
+												<Typography variant='body2'>{t('byType')}:</Typography>
 												<List>
 													{byTypes &&
 														byTypes.length > 0 &&
@@ -395,7 +391,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 									)}
 									{/* <Box className='okr-type-filter'> */}
 									<Box className='okr-progress-filter'>
-										<Typography variant='body2'>By Progress:</Typography>
+										<Typography variant='body2'>{t('byProgress')}:</Typography>
 										<List>
 											{openFilter &&
 												filterObjs &&

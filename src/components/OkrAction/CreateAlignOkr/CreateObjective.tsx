@@ -16,7 +16,7 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
 import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../V2/Goals/CommonMessages';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -436,6 +436,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setGoalsAttribute({});
 							setGoalDetail({});
 							fetchOkr();
+						} else if (response && response.data && response.data.status === 400) {
+							setLoader(false);
+							const responseAPIMessage = response.data.messageList;
+							const keys = Object.keys(responseAPIMessage);
+							const messages = keys.map((item) => responseAPIMessage[item]);
+							setSnackbarProps({ show: true, message: messages, variant: 'error' });
 						}
 					}
 				} else {
@@ -540,6 +546,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
 		}
+		removeLocalStorageItem('showCallouts');
 		setIsTabChanged(false);
 	};
 
@@ -618,7 +625,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKR',
-				message: t('unSavedItemAlert'),
+				message: t('deleteKrAlert'),
 				module: 'user',
 				details: item,
 			});
@@ -724,6 +731,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setIsAutoSaving(true);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
+				if (type !== 4) {
+					removeLocalStorageItem('showCallouts');
+				}
+
 				setShowKr(false);
 				setAutoSaveData({});
 				setIsAutoSaving(null);
@@ -844,27 +855,27 @@ export const CreateObjective: React.FC<any> = (props) => {
 				isDataSaved={isDataSaved}
 				setIsDataSaved={setIsDataSaved}
 			/>
-			{/* {openDrawer && ( */}
-			<GoalAttributes
-				durationCycleDetail={durationCycleDetail}
-				currentCycleEndDate={currentCycleEndDate}
-				open={openDrawer}
-				handleDrawerClose={handleDrawerClose}
-				objectiveDetail={objectiveDetail}
-				t={t}
-				{...props}
-				isGoalAttributeUpdated={isGoalAttributeUpdated}
-				goalAttrDateError={goalAttrDateError}
-				setIsSaveDisabled={setIsSaveDisabled}
-				setGoalsAttribute={setGoalsAttribute}
-				goalsAttribute={goalsAttribute}
-				setGaolAttrDateError={setGaolAttrDateError}
-				loader={loader}
-				updateFormDetail={updateFormDetail}
-				keyData={goalDetail.kr}
-				parentKeyAttribute={parentKeyAttribute}
-			/>
-			{/* )} */}
+			{openDrawer && (
+				<GoalAttributes
+					durationCycleDetail={durationCycleDetail}
+					currentCycleEndDate={currentCycleEndDate}
+					open={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					objectiveDetail={objectiveDetail}
+					t={t}
+					{...props}
+					isGoalAttributeUpdated={isGoalAttributeUpdated}
+					goalAttrDateError={goalAttrDateError}
+					setIsSaveDisabled={setIsSaveDisabled}
+					setGoalsAttribute={setGoalsAttribute}
+					goalsAttribute={goalsAttribute}
+					setGaolAttrDateError={setGaolAttrDateError}
+					loader={loader}
+					updateFormDetail={updateFormDetail}
+					keyData={goalDetail.kr}
+					parentKeyAttribute={parentKeyAttribute}
+				/>
+			)}
 			{showKr && (
 				<CreateKeyResult
 					currentCycleEndDate={currentCycleEndDate}
@@ -887,6 +898,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					isAutoSaving={isAutoSaving}
 					quarterSymbol={quarterSymbol}
 					setParentKeyAttribute={setParentKeyAttribute}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 					{...props}
 				/>
 			)}

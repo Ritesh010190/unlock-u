@@ -139,12 +139,12 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 														)}
 													</>
 												))}
-											&nbsp;& you are connected through
+											&nbsp;& {t('youconnectedThrough')}
 										</Typography>
 									) : data?.data.actionLevel > 0 ? (
 										<>
 											<Typography variant='body2'>
-												You
+												{t('youLabel')}
 												{data?.data.nameList.length > 0 &&
 													data?.data.nameList.map((item: any, index: any) => (
 														<>
@@ -159,7 +159,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 															)}
 														</>
 													))}
-												&nbsp;are connected through
+												&nbsp;{t('connectedThrough')}
 											</Typography>
 										</>
 									) : (
@@ -176,10 +176,10 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 							>
 								<List className='card-key-result'>
 									<ListItem>
-										<Typography variant='body2'>{`${data?.data.objectiveCount || 0} Objective(s)`}</Typography>
+										<Typography variant='body2'>{`${data?.data.objectiveCount || 0} ${t('objectives')}`}</Typography>
 									</ListItem>
 									<ListItem>
-										<Typography variant='body2'>{`${data?.data.keyResultCount || 0} Key Result(s)`}</Typography>
+										<Typography variant='body2'>{`${data?.data.keyResultCount || 0} ${t('keyResults')}`}</Typography>
 									</ListItem>
 								</List>
 
