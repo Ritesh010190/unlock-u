@@ -40,7 +40,7 @@ export class DiagramLayoutHelper {
 		this.SetDiagramInstance(diagramInstance, diagramOkrHelper);
 		let startX = diagramInstance.scrollSettings.viewPortWidth / 2;
 		let startY = 0;
-		DiagramHelperUtil.TimerStart('diagram layout');
+		//DiagramHelperUtil.TimerStart('diagram layout');
 		let jsonnodeList = this.GetJsonNodes(diagramInstance);
 
 		for (let i = 0; i < jsonnodeList.length; i++) {
@@ -65,7 +65,8 @@ export class DiagramLayoutHelper {
 				n.offsetY = 0;
 			});
 		}
-
+		DiagramHelperUtil.TimerStart('diagram layout');
+		
 		for (let i = 0; i < myOkrNodes.length; i++) {
 			startY = startY ? startY : this.GetStartY(diagramInstance, myOkrNodes[i]);
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
@@ -82,12 +83,13 @@ export class DiagramLayoutHelper {
 
 			startY = this.GetMaxHeightOFOKR(diagramInstance, myOkrNodes[i], vSpace);
 		}
+		DiagramHelperUtil.TimerEnd('diagram layout end');
 		if (isCreateTopLabels) {
-			DiagramHelperUtil.TimerEnd('diagram top label start');
+			DiagramHelperUtil.TimerStart('diagram top label start');
 			//DiagramHelperUtil.TimerStartt("okr");
 			diagramOkrHelper.CreateTopLabels(diagramInstance, myOkrNodes);
 			//DiagramHelperUtil.Timerend("okr");
-			DiagramHelperUtil.TimerStart('diagram top label end');
+			DiagramHelperUtil.TimerEnd('diagram top label end');
 
 			DiagramHelperUtil.RefreshDiagram(diagramInstance);
 		}
@@ -148,38 +150,6 @@ export class DiagramLayoutHelper {
 		}
 
 		diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData, 0);
-
-		// if (isContributor)
-		// 	this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, false, true);
-		// else
-		// 	this.PositionNodes(diagramInstance, selectedMyOKR, startX, startY, selectedMyOKR.height, true, true);
-
-		// let vSpace: number = 30;
-		// if (
-		// 	DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
-		// 	DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
-		// ) {
-		// 	vSpace = 15;
-		// }
-
-		// var nextOkr = myOkrData.find((n: any) => n.data.sIndex === startIndex + 1);
-		// if (nextOkr != null && nextOkr != undefined) {
-		// 	var nextokrY = nextOkr.offsetY - nextOkr.height / 2;
-		// 	var nextStartY = this.GetMaxHeightOFOKR(diagramInstance, selectedMyOKR, vSpace);
-		// 	var diffY = nextStartY - nextokrY;
-		// 	for (let i = startIndex + 1; i < myOkrData.length; i++) {
-		// 		var okrnode = myOkrData[i];
-		// 		okrnode.offsetY += diffY;
-		// 		DiagramHelperUtil.SetVisibility(okrnode, true);
-		// 		diagramOkrHelper.UpdateChildOffsets(okrnode);
-		// 		this.positionNodesForExp(diagramInstance, okrnode, diffY, true, true);
-		// 		this.positionNodesForExp(diagramInstance, okrnode, diffY, false, true);
-		// 	}
-		// 	var remainLength = myOkrData.length - startIndex - 1;
-		// 	DiagramHelperUtil.TimerEnd('diagram layout end');
-		// 	//DiagramHelperUtil.TimerStartt("okr");
-		// 	diagramOkrHelper.CreateInfoLabels(diagramInstance, myOkrData, startIndex);
-		// }
 		DiagramHelperUtil.connectorCollections = [];
 		//DiagramHelperUtil.Timerend("okr");
 		DiagramHelperUtil.TimerStart('over');
