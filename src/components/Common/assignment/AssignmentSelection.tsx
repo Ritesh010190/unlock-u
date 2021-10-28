@@ -23,10 +23,9 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					: null;
 			setSelectedMetric({ selectedMetric: selectedMetricData });
 		}
-		if(loggedInUserDetail.isTeamLeader === false){
-			setCurrentGoalId(2)
+		if (loggedInUserDetail.isTeamLeader === false) {
+			setCurrentGoalId(2);
 		}
-
 	}, []);
 
 	useEffect(() => {
@@ -35,25 +34,26 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 
 	return (
 		<Box className='okr-assign-btn-grp kr-assign-contributor-attr kr-accept-contributor-attr'>
-			{( loggedInUserDetail.isTeamLeader === true) && <Box className='kr-field-row assigned-btn'>
-				<TeamSelection
-					{...props}
-					keyData={keyData}
-					kr={kr}
-					okr={okr}
-					currentGoalId={currentGoalId}
-					setCurrentGoalId={setCurrentGoalId}
-					contributors={contributors}
-					setContributors={setContributors}
-					selectedTeams={selectedTeams}
-					setSelectedTeams={setSelectedTeams}
-				/>
-				<span className='error-txt-validation-message'>
-					{' '}
-					{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
-				</span>
-			</Box>
-}
+			{loggedInUserDetail.isTeamLeader === true && (
+				<Box className='kr-field-row assigned-btn'>
+					<TeamSelection
+						{...props}
+						keyData={keyData}
+						kr={kr}
+						okr={okr}
+						currentGoalId={currentGoalId}
+						setCurrentGoalId={setCurrentGoalId}
+						contributors={contributors}
+						setContributors={setContributors}
+						selectedTeams={selectedTeams}
+						setSelectedTeams={setSelectedTeams}
+					/>
+					<span className='error-txt-validation-message'>
+						{' '}
+						{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
+					</span>
+				</Box>
+			)}
 			{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
 				<AssignContributors
 					updatePage={props.updatePage}
