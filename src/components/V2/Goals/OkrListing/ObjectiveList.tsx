@@ -964,7 +964,43 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
-													<Box className='calender-date'>{getMonthDate(kr.dueDate)}</Box>
+													<Box className='calender-date'>
+														{!isLocked &&
+														!showArchiveList &&
+														!currentUser &&
+														// kr.teamId !== Enums.ZERO &&
+														(kr?.owner === userDetail?.employeeId ||
+															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+																okr.teamId !== Enums.ZERO &&
+																okr?.createdBy === userDetail?.employeeId) ||
+															checkCanAddKr(okr, kr)) ? (
+															<DatePicker
+																id={'kr-due-date'}
+																value={kr.dueDate}
+																handleDateChange={(date: any) => {
+																	setModalPropsOKR({
+																		open: true,
+																		type: 'updateDateForKR',
+																		message: t('updateKRAttribute'),
+																		module: 'user',
+																		data: { date: date, okr: kr },
+																	});
+																}}
+																name={''}
+																showLabel={true}
+																minDate={new Date(kr.startDate || new Date())}
+																maxDate={new Date(kr.dueDate || new Date())}
+																error={''}
+																helperText={''}
+																format='MMM d, yyyy'
+																disableToolbar={false}
+																durationCycleDetail={props.durationCycleDetail}
+																handleEndOfMonthDateSelection={(details: any) => {}}
+															/>
+														) : (
+															getMonthDate(kr.dueDate)
+														)}
+													</Box>
 													<Typography variant='body2'>
 														{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
 													</Typography>
