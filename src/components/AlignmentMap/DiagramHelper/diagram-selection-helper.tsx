@@ -485,14 +485,17 @@ export class DiagramSelectionHelper {
 
 	SwapVirtualAndContributor() { }
 
-	SetObjVisibility(node: any, visibility: boolean) {
+	SetChildsVisibility(node: any, visibility: boolean, isClearExpandProp: boolean = false) {
 		//if (node.data) {
-		let childs = ['', '_contributorIcon', '_sourceIcon'];
+		let childs = ['_contributorIcon', '_sourceIcon', '_contributorIcon_virtual', '_sourceIcon_virtual'];
 		for (let i = 0; i < childs.length; i++) {
 			let n1 = this.diagramIns.nodes.find((n: any) => n.id === node.id + childs[i]);
 			if (n1) {
 				this.SetElementVisibility(n1, visibility);
 				DiagramHelperUtil.RefreshUI(n1);
+				if (isClearExpandProp || (!visibility && n1.data && n1.data.expanded)) {
+					n1.data.expanded = false;
+				}
 			}
 		}
 	}
@@ -501,13 +504,8 @@ export class DiagramSelectionHelper {
 	}
 	SetNodeVisibility(node: any, visibility: boolean) {
 		DiagramHelperUtil.SetVisibility(node, visibility);
+		this.SetChildsVisibility(node, visibility);
 
-		if (!visibility) {
-			this.SetObjVisibility(node, visibility);
-		} else {
-			//this.laterVisibleObj.push(node);
-			this.SetObjVisibility(node, visibility);
-		}
 		DiagramHelperUtil.RefreshUI(node);
 	}
 	ToggleNodeVisibility(node: any, isStartNode: boolean, visibility: boolean, isParent: boolean, isVirtual: boolean) {
@@ -563,16 +561,21 @@ export class DiagramSelectionHelper {
 	}
 	HideExceptMyOkrs(diagramInstance: any) {
 		this.SetHelpers(diagramInstance);
-		let nodesToHide = diagramInstance.nodes.filter((j: any) => {
-			if (j.data && !DiagramHelperUtil.IsHelperNode(j) && !j.data.isMyOkr && j.data.jsonNode) return true;
+		let ins = this;
+		diagramInstance.nodes.forEach((n: any) => {
+			if (n.data && !DiagramHelperUtil.IsHelperNode(n) && n.data.jsonNode) {
+				let visible = n.data.isMyOkr;
+				DiagramHelperUtil.SetVisibility(n, visible);
+				ins.SetChildsVisibility(n, visible, true);
+			}
 		});
-		for (let i = 0; i < nodesToHide.length; i++) {
-			let n = nodesToHide[i];
-			this.SetNodeVisibility(n, false);
-		}
-		for (let i = 0; i < diagramInstance.connectors.length; i++) {
-			this.SetElementVisibility(diagramInstance.connectors[i], false);
-		}
+
+		diagramInstance.connectors.forEach((c: any) => {
+			if (c.id.indexOf('_lbl_link_helper') < 0) {
+				ins.SetElementVisibility(c, false);
+			}
+		});
+
 	}
 
 	GetRootKrNode(krItemNode: any) {

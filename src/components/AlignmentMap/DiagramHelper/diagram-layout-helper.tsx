@@ -66,7 +66,7 @@ export class DiagramLayoutHelper {
 			});
 		}
 		DiagramHelperUtil.TimerStart('diagram layout');
-		
+
 		for (let i = 0; i < myOkrNodes.length; i++) {
 			startY = startY ? startY : this.GetStartY(diagramInstance, myOkrNodes[i]);
 			this.PositionNodes(diagramInstance, myOkrNodes[i], startX, startY, myOkrNodes[i].height, true, false);
@@ -255,8 +255,9 @@ export class DiagramLayoutHelper {
 			return [];
 		}
 		var ps = currentnode.data.parent;
+		let ins = this;
 		for (let i = 0; i < ps.length; i++) {
-			var node = this.GetJsonNodes(diagramInstance).find(
+			var node = this.GetLayoutNodes(diagramInstance).find(
 				(n: any) => n.data && !n.data.isMyOkr && n.data.objectiveUniqueId === ps[i].toString()
 			);
 			if (this.IsValidForLayout(node, expendedType)) {
@@ -411,13 +412,14 @@ export class DiagramLayoutHelper {
 				diagramInstance.zoomTo(zoom);
 				DiagramHelperUtil.RefreshUI(diagramInstance);
 			}
-			//if (DiagramHelperUtil.MapType !== MapTypes.UltraCompactViewOkr) {
-			diagramInstance.scrollSettings = {
-				verticalOffset: (this.startY),
-				padding: { right: 50, bottom: 50 },
-			};
-			DiagramHelperUtil.RefreshUI(diagramInstance);
-			//}
+			diagramInstance.pan(0, 5000);
+			////if (DiagramHelperUtil.MapType !== MapTypes.UltraCompactViewOkr) {
+			// diagramInstance.scrollSettings = {
+			// 	verticalOffset: (this.startY),
+			// 	padding: { right: 50, bottom: 50 },
+			// };
+			// DiagramHelperUtil.RefreshUI(diagramInstance);
+			// //}
 		}
 	}
 	//#endregion

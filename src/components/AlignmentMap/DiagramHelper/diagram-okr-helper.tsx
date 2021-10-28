@@ -600,8 +600,8 @@ export class DiagramOkrHelper {
 	CreateDistanceInfoNode(diagramIns: any, srcOkrNode: any, targetOkrNode: any, text: string) {
 		let topNodeId = 'topDistNode_' + srcOkrNode.id;
 		let btmNodeId = 'btmDistNode_' + srcOkrNode.id;
-		let linkId = topNodeId + '_link_helper';
-		let bottomLineId = topNodeId + '_link_helper' + '_btm_line';
+		let linkId = topNodeId + '_dist_link_helper';
+		let bottomLineId = topNodeId + '_dist_link_helper' + '_btm_line';
 
 		if (targetOkrNode.offsetY - targetOkrNode.height / 2 - (srcOkrNode.offsetY + srcOkrNode.height / 2) >= 150) {
 			let topInfoNode = {
@@ -763,8 +763,8 @@ export class DiagramOkrHelper {
 				color: '#626262',
 			};
 		}
-		let leftLineId = node.id + '_link_helper' + '_left _line';
-		let rightLineId = node.id + '_link_helper' + '_right _line';
+		let leftLineId = node.id + '_lbl_link_helper' + '_left';
+		let rightLineId = node.id + '_lbl_link_helper' + '_right';
 		let leftLine, rightLine;
 		if (isUpdate) {
 			leftLine = diagramIns.connectors.find((c: any) => c.id === leftLineId);

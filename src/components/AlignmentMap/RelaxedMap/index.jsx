@@ -196,7 +196,7 @@ export default class RelaxedMap extends SampleBase {
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false, isUpdateTopLabels);
 			DiagramHelperUtil.TimerEnd('DoCustomOkrLayout End');
 			this.updateOverview();
-			
+
 			return false;
 		}
 	}
@@ -281,9 +281,7 @@ export default class RelaxedMap extends SampleBase {
 				scaleValue = diagramInstance.scrollSettings.currentZoom;
 				break;
 			case 'Reset':
-				diagramInstance.reset();
-				diagramSelectionHelper.RemoveAllSelection();
-				this.layoutDiagram();
+				this.Reset();
 				break;
 			case 'ToggleExpand':
 				expandAll();
@@ -294,6 +292,11 @@ export default class RelaxedMap extends SampleBase {
 			default:
 				break;
 		}
+	}
+	Reset() {
+		diagramInstance.reset();
+		diagramSelectionHelper.RemoveAllSelection();
+		this.layoutDiagram();
 	}
 	ToggleOverview() {
 		let element = document.querySelectorAll("[aria-label^='Map']");
@@ -544,7 +547,7 @@ export default class RelaxedMap extends SampleBase {
 		if (diagramInstance) {
 			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
 			diagramOkrHelper['ref_overview'] = ref_overview;
-			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, true);
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, true, true);
 			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			//this.updateOverview();
 		}
@@ -712,7 +715,7 @@ export default class RelaxedMap extends SampleBase {
 								}
 							}
 							}
-							
+
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
