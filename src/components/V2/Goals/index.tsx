@@ -394,7 +394,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if(showArchiveList){
+		if (showArchiveList) {
 			if (props.archiveListStatus !== 'success') {
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				props.getArchiveDetail(data);
@@ -403,8 +403,8 @@ export const Goals: React.FC<any> = (props) => {
 	}, [showArchiveList]);
 
 	useEffect(() => {
-		if(props.archiveList?.myGoalOkrResponses?.length){
-			setArchiveMyGoalList(getUpdatedMainList(props.archiveList.myGoalOkrResponses, null, false));	
+		if (props.archiveList?.myGoalOkrResponses?.length) {
+			setArchiveMyGoalList(getUpdatedMainList(props.archiveList.myGoalOkrResponses, null, false));
 		}
 	}, [props.archiveList]);
 

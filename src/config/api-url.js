@@ -168,6 +168,6 @@ export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
 export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;
 export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;
 
-// Archive 
+// Archive
 
 export const ARCHIVE_LIST = `${OkrManagement}/Dashboard/Archive`;

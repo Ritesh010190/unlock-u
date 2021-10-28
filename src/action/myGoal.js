@@ -619,7 +619,6 @@ export const virtualAlignment = (data) => {
 	};
 };
 
-
 //Archive list actions
 
 const fetchArchivePending = () => ({
@@ -636,7 +635,7 @@ const fetchArchiveFailed = (error) => ({
 
 /**
  * Get Archive api call
- * @param {Object} data 
+ * @param {Object} data
  * @returns promise
  */
 export const getArchiveDetail = (data) => {
@@ -659,5 +658,3 @@ export const getArchiveDetail = (data) => {
 			});
 	};
 };
-
-
