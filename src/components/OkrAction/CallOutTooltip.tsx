@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ClickAwayListener, Grow, Popper, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Grow, Popper, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
@@ -53,9 +53,11 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 								{iconForText && <WavingHandIcon />}
 								{props.text}
 							</Typography>
-							{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
-							{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
-							{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
+							<Box className='callout-btn'>
+								{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
+								{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
+								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
+							</Box>
 						</>
 					</ClickAwayListener>
 				</Grow>
