@@ -1012,7 +1012,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										  okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
-													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
+													(goalType === 'kr' && !kr?.isLastStatusDraft)) && 
+													((goalType === 'kr' && !kr?.isCollaborator) || 
+													(goalType === 'okr' && !okr?.isCollaborator)) && (
 													<MenuItem
 														key={'req-feedback-okr'}
 														onClick={() => {
