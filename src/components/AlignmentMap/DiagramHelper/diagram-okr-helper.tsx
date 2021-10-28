@@ -585,6 +585,7 @@ export class DiagramOkrHelper {
 	CreateInfoLabels(diagramIns: any, myOkrDataList: any, startIndex: any) {
 		DiagramHelperUtil.TimerStart('info label distance node');
 		this.CreateOkrDistanceNodes(diagramIns, myOkrDataList, startIndex);
+		DiagramHelperUtil.RefreshDiagram(diagramIns);
 		DiagramHelperUtil.TimerEnd('info label distance node done');
 	}
 
@@ -604,96 +605,100 @@ export class DiagramOkrHelper {
 		let bottomLineId = topNodeId + '_dist_link_helper' + '_btm_line';
 
 		if (targetOkrNode.offsetY - targetOkrNode.height / 2 - (srcOkrNode.offsetY + srcOkrNode.height / 2) >= 150) {
-			let topInfoNode = {
-				id: topNodeId,
-				offsetX: srcOkrNode.offsetX,
-				offsetY: srcOkrNode.offsetY + srcOkrNode.height / 2 + 30,
-				width: 100,
-				height: 30,
-				style: {
-					fill: 'none',
-					strokeColor: 'none',
-				},
-				annotations: [
-					{
-						content: text,
-					},
-				],
-				excludeFromLayout: true,
-			};
-			let btmInfoNode = {
-				id: btmNodeId,
-				offsetX: srcOkrNode.offsetX,
-				offsetY: targetOkrNode.offsetY - targetOkrNode.height / 2 - 30,
-				width: srcOkrNode.width,
-				height: 30,
-				style: {
-					fill: 'none',
-					strokeColor: 'none',
-				},
-				excludeFromLayout: true,
-			};
 
-			let topdiaObj = this.GetInfoLabelsObj(diagramIns, topNodeId, 'nodes');
-			let bottomdiaObj = this.GetInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
+			let topInfoNode = this.GetInfoLabelsObj(diagramIns, topNodeId, 'nodes');
+			let btmInfoNode = this.GetInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
 
-			if (topdiaObj) {
-				topdiaObj.offsetY = srcOkrNode.offsetY + srcOkrNode.height / 2 + 30;
-				DiagramHelperUtil.SetVisibility(topdiaObj, true);
-				DiagramHelperUtil.RefreshUI(topdiaObj);
+			if (topInfoNode) {
+				topInfoNode.offsetX = srcOkrNode.offsetX;
+				topInfoNode.offsetY = srcOkrNode.offsetY + srcOkrNode.height / 2 + 30;
+				DiagramHelperUtil.SetVisibility(topInfoNode, true);
+				DiagramHelperUtil.RefreshUI(topInfoNode);
 			} else {
+				topInfoNode = {
+					id: topNodeId,
+					offsetX: srcOkrNode.offsetX,
+					offsetY: srcOkrNode.offsetY + srcOkrNode.height / 2 + 30,
+					width: 100,
+					height: 30,
+					style: {
+						fill: 'none',
+						strokeColor: 'none',
+					},
+					annotations: [
+						{
+							content: text,
+						},
+					],
+					excludeFromLayout: true,
+				};
 				diagramIns.add(topInfoNode);
 			}
-			if (bottomdiaObj) {
-				bottomdiaObj.offsetY = targetOkrNode.offsetY - targetOkrNode.height / 2 - 30;
-				DiagramHelperUtil.SetVisibility(bottomdiaObj, true);
-				DiagramHelperUtil.RefreshUI(bottomdiaObj);
+			if (btmInfoNode) {
+				btmInfoNode.offsetX = targetOkrNode.offsetX;
+				btmInfoNode.offsetY = targetOkrNode.offsetY - targetOkrNode.height / 2 - 30;
+				DiagramHelperUtil.SetVisibility(btmInfoNode, true);
+				DiagramHelperUtil.RefreshUI(btmInfoNode);
 			} else {
+				btmInfoNode = {
+					id: btmNodeId,
+					offsetX: srcOkrNode.offsetX,
+					offsetY: targetOkrNode.offsetY - targetOkrNode.height / 2 - 30,
+					width: srcOkrNode.width,
+					height: 30,
+					style: {
+						fill: 'none',
+						strokeColor: 'none',
+					},
+					excludeFromLayout: true,
+				};
 				diagramIns.add(btmInfoNode);
 			}
 
-			let linkdiaObj = this.GetInfoLabelsObj(diagramIns, linkId, 'connectors');
-			let linkObj = {
-				id: linkId,
-				sourceID: topInfoNode.id,
-				targetID: btmInfoNode.id,
-				sourceDecorator: { shape: 'None' },
-				targetDecorator: { shape: 'None' },
-				style: {
-					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
-					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-				},
-			};
-			if (linkdiaObj) {
-				DiagramHelperUtil.SetVisibility(linkdiaObj, true);
-				DiagramHelperUtil.RefreshUI(linkdiaObj);
+			let linkObj = this.GetInfoLabelsObj(diagramIns, linkId, 'connectors');
+
+			if (linkObj) {
+				DiagramHelperUtil.SetVisibility(linkObj, true);
+				DiagramHelperUtil.RefreshUI(linkObj);
 			} else {
+				linkObj = {
+					id: linkId,
+					sourceID: topInfoNode.id,
+					targetID: btmInfoNode.id,
+					sourceDecorator: { shape: 'None' },
+					targetDecorator: { shape: 'None' },
+					style: {
+						strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+						strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+					},
+				};
 				diagramIns.add(linkObj);
 			}
-			let bottomLine = this.GetInfoLabelsObj(diagramIns, bottomLineId, 'connectors');
-			let bottomLineObj = {
-				id: bottomLineId,
-				sourcePoint: {
-					x: topInfoNode.offsetX - topInfoNode.width / 2,
-					y: topInfoNode.offsetY + topInfoNode.height / 2,
-				},
-				targetPoint: {
-					x: topInfoNode.offsetX + topInfoNode.width / 2,
-					y: topInfoNode.offsetY + topInfoNode.height / 2,
-				},
-				sourceDecorator: { shape: 'None' },
-				targetDecorator: { shape: 'None' },
-				style: {
-					strokeColor: this.distInfoLineDefaultStyle.strokeColor,
-					strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
-				},
-			};
-			if (bottomLine) {
-				bottomLine.sourcePoint = bottomLineObj.sourcePoint;
-				bottomLine.targetPoint = bottomLineObj.targetPoint;
-				DiagramHelperUtil.SetVisibility(bottomLine, true);
-				DiagramHelperUtil.RefreshUI(bottomLine);
+
+			let bottomLineObj = this.GetInfoLabelsObj(diagramIns, bottomLineId, 'connectors');
+			if (bottomLineObj) {
+				bottomLineObj.sourcePoint = bottomLineObj.sourcePoint;
+				bottomLineObj.targetPoint = bottomLineObj.targetPoint;
+				DiagramHelperUtil.SetVisibility(bottomLineObj, true);
+				DiagramHelperUtil.RefreshUI(bottomLineObj);
 			} else {
+				bottomLineObj = {
+					id: bottomLineId,
+					sourcePoint: {
+						x: topInfoNode.offsetX - topInfoNode.width / 2,
+						y: topInfoNode.offsetY + topInfoNode.height / 2,
+					},
+					targetPoint: {
+						x: topInfoNode.offsetX + topInfoNode.width / 2,
+						y: topInfoNode.offsetY + topInfoNode.height / 2,
+					},
+					sourceDecorator: { shape: 'None' },
+					targetDecorator: { shape: 'None' },
+					style: {
+						strokeColor: this.distInfoLineDefaultStyle.strokeColor,
+						strokeWidth: this.distInfoLineDefaultStyle.strokeWidth,
+					},
+				};
 				diagramIns.add(bottomLineObj);
 			}
 		} else {
