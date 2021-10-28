@@ -392,12 +392,28 @@ export const Goals: React.FC<any> = (props) => {
 			return item;
 		});
 	};
+
+	useEffect(() => {
+		if(showArchiveList){
+			if (props.archiveListStatus !== 'success') {
+				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+				props.getArchiveDetail(data);
+			}
+		}
+	}, [showArchiveList]);
+
+	useEffect(() => {
+		if(props.archiveList?.myGoalOkrResponses?.length){
+			setArchiveMyGoalList(getUpdatedMainList(props.archiveList.myGoalOkrResponses, null, false));	
+		}
+	}, [props.archiveList]);
+
 	const updateExpandOption = (isExpand: boolean) => {
 		const objective = getLocalStorageItem('currentKey');
 		removeLocalStorageItem('currentKey');
 		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
-		const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
-		setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
+		// const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
+		// setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
 		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
 		let goalList = getUpdatedMainList(allObjectiveData, objective, isExpand);
 		setOriginalGoalList(goalList);

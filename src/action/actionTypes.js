@@ -236,3 +236,10 @@ export const ONBOARDING_COUNT_FAILED = 'ONBOARDING_COUNT_FAILED';
 
 /** Change cycle id */
 export const CHANGE_CYCLE = 'CHANGE_CYCLE';
+
+/** Archive data */
+export const ARCHIVE_OKR_PENDING = 'ARCHIVE_OKR_PENDING';
+export const ARCHIVE_OKR_SUCCESS = 'ARCHIVE_OKR_SUCCESS';
+export const ARCHIVE_OKR_FAILED = 'ARCHIVE_OKR_FAILED';
+
+

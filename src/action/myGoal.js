@@ -42,6 +42,7 @@ import {
 	getMyDeltaScoreAPI,
 	recentContributorAPI,
 	virtualAlignmentAPI,
+	archieveAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -611,9 +612,52 @@ export const updateProgress = (data) => {
 	};
 };
 
-//
+// virtualAlignment
 export const virtualAlignment = (data) => {
 	return () => {
 		return virtualAlignmentAPI(data);
 	};
 };
+
+
+//Archive list actions
+
+const fetchArchivePending = () => ({
+	type: actionTypes.ARCHIVE_OKR_PENDING,
+});
+const fetchArchiveCompleted = (payload) => ({
+	type: actionTypes.ARCHIVE_OKR_SUCCESS,
+	payload,
+});
+const fetchArchiveFailed = (error) => ({
+	type: actionTypes.ARCHIVE_OKR_FAILED,
+	error,
+});
+
+/**
+ * Get Archive api call
+ * @param {Object} data 
+ * @returns promise
+ */
+export const getArchiveDetail = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchArchivePending());
+		return archieveAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchArchiveCompleted(response.data));
+				} else {
+					dispatch(fetchArchiveFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchArchiveFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+
