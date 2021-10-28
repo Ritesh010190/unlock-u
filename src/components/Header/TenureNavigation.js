@@ -269,11 +269,50 @@ export default function TenureNavigation(props) {
 	};
 
 	const [cycleChanged, setCycleChanged] = useState(false);
+	const [currentCycle, setCurrentCycle] = useState(false);
+
+	let cycleDetails = JSON.parse(getLocalStorageItem('otherCycleObjective')) || {};
+	let cycleId = cycleDetails.cycleId;
+	let cycleYear = cycleDetails.year;
+	let cycleList = JSON.parse(getLocalStorageItem('cycleDetail')) || {};
 
 	useEffect(() => {
-		if (cycleDetailsAction.cycleId && stepper.length && !cycleChanged) {
+		if (
+			cycleId &&
+			cycleYear &&
+			stepper.length &&
+			!cycleChanged &&
+			cycleList &&
+			cycleList.cycleDetails &&
+			cycleList.cycleDetails.length
+		) {
+			let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
+			let saveCycleObject = { index: 0, quarter: {} };
+			let currentCycleObj = cycleDetail.cycleDetails.filter((item) =>
+				item.quarterDetails.reverse().some((quarter, index) => {
+					if (quarter.organisationCycleId === parseInt(cycleId)) {
+						saveCycleObject = {
+							quarter: quarter,
+							index: `${index + 1}${cycleYear}`,
+						};
+					}
+				})
+			);
+			redirectTo(saveCycleObject.index, saveCycleObject.quarter, cycleYear);
+			setCycleChanged(true);
+			setCurrentCycle(currentCycleObj);
+			removeLocalStorageItem('otherCycleObjective');
+		}
+	}, [cycleDetails, stepper]);
+
+	useEffect(() => {
+		if (cycleDetailsAction.id && stepper.length && !cycleChanged) {
 			setCycleChanged(true);
 			redirectTo(cycleDetailsAction.id, cycleDetailsAction.quarterData, cycleDetailsAction.year);
+			let cycleObj = {
+				cycleChangedStatus: true,
+			};
+			props.changeCycleId(cycleObj);
 		}
 	}, [cycleDetailsAction, stepper]);
 

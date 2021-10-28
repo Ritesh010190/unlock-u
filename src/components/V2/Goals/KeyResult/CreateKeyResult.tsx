@@ -197,7 +197,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const validateAddKRForm = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -205,14 +207,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
-			if (!formData.targetValue || formData.targetValue == 0) {
+			/*if (!formData.targetValue || formData.targetValue == 0) {
 				setKRAttrDateError({
 					error: t('targetValueError'),
 					helperText: t('targetValueError'),
 					type: 'targetValue',
 				});
 				return false;
-			}
+			}*/
 		}
 		if (formData.keyDescription === '') {
 			setKRAttrDateError({

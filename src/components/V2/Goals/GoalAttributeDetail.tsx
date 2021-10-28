@@ -242,6 +242,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		objectiveDetail.teamOkrRequests = [];
 		objectiveDetail.teamId = 0;
 		objectiveDetail.teamName = '';
+		objectiveDetail.isPrivate = false;
 		await setGoalsAttribute({
 			...goalsAttribute,
 			isCoach: isCoachValue,
@@ -350,7 +351,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			setGoalsAttribute({ ...goalsAttribute, teamId: 0, teamName: '', teamOkrRequests: [] });
+			setGoalsAttribute({
+				...goalsAttribute,
+				teamId: 0,
+				teamName: '',
+				teamOkrRequests: [],
+			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTeams]);
@@ -648,8 +654,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const setDeletedNodes = (nodes: any) => {
-		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
+		setGoalsAttribute({
+			...goalsAttribute,
+			teamOkrRequests: nodes,
+			owner: loggedInUserDetail.employeeId,
+			ownerDesignation: loggedInUserDetail.designation,
+			ownerEmailId: loggedInUserDetail.employeeId,
+			ownerFirstName: loggedInUserDetail.firstName,
+			ownerLastName: loggedInUserDetail.lastName,
+			ownerImagePath: loggedInUserDetail.imagePath,
+			ownerEmployeeCode: loggedInUserDetail.employeeCode,
+		});
 		objectiveDetail.teamOkrRequests = nodes;
+		objectiveDetail.owner = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerDesignation = loggedInUserDetail.designation;
+		objectiveDetail.ownerEmailId = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerFirstName = loggedInUserDetail.firstName;
+		objectiveDetail.ownerLastName = loggedInUserDetail.lastName;
+		objectiveDetail.ownerImagePath = loggedInUserDetail.imagePath;
+		objectiveDetail.ownerEmployeeCode = loggedInUserDetail.employeeCode;
 		setSelectedTeams(nodes);
 	};
 
@@ -800,10 +823,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			objectiveDetail.teamOkrRequests = [];
 			objectiveDetail.teamId = 0;
 			objectiveDetail.teamName = '';
+			objectiveDetail.isPrivate = false;
 			await setGoalsAttribute({
 				...goalsAttribute,
 				isCoach: isCoachValue,
 				goalTypeId: isCoachValue === true ? 1 : 2,
+				isPrivate: false,
 				owner: loggedInUserDetail.employeeId,
 				ownerDesignation: loggedInUserDetail.designation,
 				ownerEmailId: loggedInUserDetail.employeeId,
@@ -827,6 +852,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					);
 				}
 				await setCurrentGoalId(2);
+				objectiveDetail.teamOkrRequests = [];
+				objectiveDetail.teamId = 0;
+				objectiveDetail.teamName = '';
+				objectiveDetail.isPrivate = modalProps.data;
 				await setGoalsAttribute({
 					...goalsAttribute,
 					isPrivate: modalProps.data,
@@ -848,9 +877,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 				setShowChips(false);
 				await setSelectedTeams([]);
-				objectiveDetail.teamOkrRequests = [];
-				objectiveDetail.teamId = 0;
-				objectiveDetail.teamName = '';
 			} else {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
@@ -881,6 +907,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				objectiveDetail.teamOkrRequests = [];
 				objectiveDetail.teamId = 0;
 				objectiveDetail.teamName = '';
+				objectiveDetail.isPrivate = modalProps.data;
 			}
 		}
 		setModalProps({ open: false, data: '', type: '' });
@@ -1087,7 +1114,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography component='div'>
 									<Grid component='label' container alignItems='center' spacing={1}>
 										<Grid item>{t('publicLabel')}</Grid>
-										{goalsAttribute.type}
 										<Grid item>
 											<Switch
 												name='checkedB'
@@ -1261,12 +1287,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				/>
 																			) : (
 																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(
-																							goalsAttribute.backGroundColorCode
-																						),
-																						color: getRandomColor(goalsAttribute.colorCode),
-																					}}
+																				// style={{
+																				// 	backgroundColor: getRandomBackgroundColor(
+																				// 		goalsAttribute.backGroundColorCode
+																				// 	),
+																				// 	color: getRandomColor(goalsAttribute.colorCode),
+																				// }}
 																				>
 																					{getUserName({
 																						firstName: goalsAttribute.ownerFirstName,
@@ -1419,8 +1445,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
@@ -1470,8 +1496,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
@@ -1482,8 +1508,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={''}
 								showLabel={true}
-								minDate={objectiveDetail.startDate}
-								maxDate={currentCycleEndDate}
+								minDate={getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								)}
+								maxDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: new Date(currentCycleEndDate)
+								}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'

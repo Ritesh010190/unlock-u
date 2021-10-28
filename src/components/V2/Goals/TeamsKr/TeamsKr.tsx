@@ -33,6 +33,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setCompleteOrgData,
 		dueCycle,
 		userAligned,
+		disabledNodes,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -103,7 +104,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData[0].children.forEach((child: any) => {
-				if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1) {
+				if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 					selectedTeamsData.push(child);
 				}
 			});
@@ -158,7 +159,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData[0].children.forEach((child: any) => {
-				if (selectedT.indexOf(child.id.toString()) !== -1) {
+				if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 					selectedTeamsData.push(child);
 				}
 			});
@@ -175,7 +176,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 		let selectedTeamsData: any[] = [];
 		treeNodesData[0].children.forEach((child: any) => {
-			if (selectedT.indexOf(child.id.toString()) !== -1) {
+			if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 				selectedTeamsData.push(child);
 			}
 		});
@@ -289,6 +290,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							keyAttribute={keyAttribute}
 							keyData={keyData}
 							userAligned={userAligned}
+							disabledNodes={disabledNodes}
 						/>
 					)}
 				</Box>

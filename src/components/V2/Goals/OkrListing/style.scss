@@ -3421,6 +3421,9 @@ span.text-name {
 					.MuiListItem-root{
 						padding: 0.75em 2em;
 					}
+					.already-aligned-child { 
+						opacity: 0.5;
+					}
 				}
 				.MuiListItem-button{
 					cursor: default;
@@ -3668,6 +3671,9 @@ span.text-name {
 					display:none;
 				}
 			}
+		}
+		.matrics-field-seprator{
+			margin: 0 1em;
 		}
 	}
 }

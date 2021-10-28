@@ -105,7 +105,9 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -226,13 +228,14 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							helperText: t('startDateDueDateError'),
 							type: 'Date',
 						});
-					} else {
+					} else if (validateAddContributorForm(krContributorDetailDashboard)) {
 						handleDrawerCloseClick(event);
 					}
 				}
 			}}
 			handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
 			loader={loader}
+			{...(!becomeAContributor && { saveButtonText: t('send') })}
 		>
 			<Box className='kr-accept-contributor-attr become-contributor-assignment'>
 				<Box className='okr-drawer-content'>

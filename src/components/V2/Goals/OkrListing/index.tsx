@@ -516,6 +516,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'DeclineKR') {
 				setOpenDrawer({ open: false });
 			} else if (modalProps.type === 'AcceptKR') {
+				setModalProps({ open: false, type: '', message: '', module: '' });
 				setOpenDrawer({ open: false });
 				setIsAcceptKRFormUpdated(false);
 			} else if (modalProps.type === 'myGoal') {
@@ -1851,7 +1852,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),

@@ -1,17 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Box,
-	Slide,
-	Dialog,
-	DialogContent,
-	DialogContentText,
-	Typography,
-	Select,
-	MenuItem,
-	FormControl,
-	InputLabel,
-	OutlinedInput,
-} from '@material-ui/core';
+import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -31,8 +19,6 @@ import { Enums } from '../../../config/enums';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
-import Joyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
-import ReactJoyride from 'react-joyride';
 import GuidedTour from '../../Common/GuidedTour';
 
 export const Goals: React.FC<any> = (props) => {
@@ -148,11 +134,11 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
-		props.getOnboardingCount();
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
+		props.getOnboardingCount();
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
@@ -165,9 +151,10 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
+		const goalListUpdated = updateExpandOption(false);
+		setMyGoalList(goalListUpdated);
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
-				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
