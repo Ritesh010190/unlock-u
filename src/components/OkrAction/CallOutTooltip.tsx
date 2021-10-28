@@ -19,15 +19,15 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
 	};
-	useEffect(() => {
-		if (open) {
-			setTimeout(() => {
-				props.setAnchorEl(null);
-				props.setCallOut({ open: false, text: '', timer: 0 });
-			}, timer);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [open, timer]);
+	// useEffect(() => {
+	// 	if (open) {
+	// 		setTimeout(() => {
+	// 			props.setAnchorEl(null);
+	// 			props.setCallOut({ open: false, text: '', timer: 0 });
+	// 		}, timer);
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [open, timer]);
 	const modifiers = iconForText
 		? {
 				applyStyle: {
@@ -55,7 +55,7 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 							</Typography>
 							{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
 							{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
-							{showDone && <OKRButton className='done-btn' text={`Next`} handleClick={handleClose} />}
+							{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
 						</>
 					</ClickAwayListener>
 				</Grow>

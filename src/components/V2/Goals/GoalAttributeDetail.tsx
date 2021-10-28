@@ -98,6 +98,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
 
+	const [currentValue, setCurrentValue] = useState(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -105,7 +106,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
-	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '', currentCallout: '' };
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -119,7 +120,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
 			if (getLocalStorageItem('showCallouts')) {
-				setObjDesc(true);
 				setAnchorElCallouts(inputRefOkrTitle.current);
 				setCallOut({
 					open: true,
@@ -127,6 +127,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					text: `${t('okrTitleGuidedText')}`,
 					placement: 'left-start',
 					classname: '',
+					currentCallout: 'okrTitle',
 				});
 			}
 		}, 1000);
@@ -135,26 +136,44 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		};
 	}, [inputRefOkrTitle]);
 
-	const blurTitle = () => {
-		if (objDesc) {
-			//Callout for OKR Title Field
-			setAnchorElCallouts(inputRefOkrDescription.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('desGuidedText')),
-				text: `${t('desGuidedText')}`,
-				placement: 'left-start',
-				classname: 'desGuided',
-			});
+	const nextCallout = (currentCallout: string) => {
+		if (currentCallout === 'okrTitle') {
+			setObjDesc(true);
+			setTimeout(() => {
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrDescription.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('desGuidedText')),
+					text: `${t('desGuidedText')}`,
+					placement: 'left-start',
+					classname: 'desGuided',
+					currentCallout: 'okrDesc',
+				});
+			}, 100);
+		} else if (currentCallout === 'okrDesc') {
+			if (loggedInUserDetail.isTeamLeader) {
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('teamAlignGuidedText')),
+					text: `${t('teamAlignGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-5',
+					currentCallout: 'teamAlign',
+				});
+			} else {
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('individualAlignGuidedText')),
+					text: `${t('individualAlignGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-5',
+					currentCallout: 'individualAlign',
+				});
+			}
 		} else {
 			setAnchorElCallouts(null);
-			setCallOut({
-				open: false,
-				timer: 0,
-				text: '',
-				placement: '',
-				classname: '',
-			});
+			setCallOut(initialCallout);
 		}
 	};
 
@@ -167,6 +186,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('teamAlignGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',
+				currentCallout: 'teamAlign',
 			});
 		} else {
 			setCallOut({
@@ -175,6 +195,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('individualAlignGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',
+				currentCallout: 'individualAlign',
 			});
 		}
 
@@ -186,6 +207,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md',
+				currentCallout: 'okrOwner',
 			});
 		}, 9000);
 
@@ -201,6 +223,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('dateGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
+				currentCallout: 'okrDate',
 			});
 		}, 18000);
 		setTimeout(() => {
@@ -211,6 +234,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('virtuaLinkGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
+				currentCallout: 'virtualLink',
 			});
 		}, 26000);
 	};
@@ -1102,7 +1126,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 								inputRef={inputRefOkrTitle}
-								onBlur={blurTitle}
 							/>
 						</Box>
 						<Box className='desc-action'>
@@ -1662,7 +1685,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					placement={callOut.placement}
 					classname={callOut.classname}
 					handlePrev={() => {}}
-					handleNext={() => {}}
+					handleNext={() => nextCallout(callOut.currentCallout)}
 					showNext={true}
 					showPrevious={true}
 				/>
