@@ -160,6 +160,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		type: null,
 		updatedDescription: null,
 	});
+	const [nextObjectToEdit, setNextEditedObjective] = useState<any>({
+		okr: null,
+		kr: null,
+		type: null,
+	});
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -250,7 +255,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+	const enableEdit = (goal: any, keyData: any, type: any) => {
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
 				item.edit = false;
@@ -294,6 +299,20 @@ export const OkrListing: React.FC<any> = (props) => {
 			});
 			setMyGoalList(updatedList);
 		}
+	};
+
+	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+		let editMode = myGoalList.filter((okr: any) => okr.edit || okr.myGoalsDetails.some((kr: any) => kr.edit));
+		if (editMode.length) {
+			setNextEditedObjective({
+				okr: goal,
+				kr: keyData,
+				type,
+			});
+			return false;
+		}
+
+		enableEdit(goal, keyData, type);
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
@@ -527,6 +546,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 				}
 			} else if (modalProps.type === 'unsavedGoalDescription') {
+				// call here
+				if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
+					enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
+				}
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else if (type === 2) {
@@ -887,6 +910,15 @@ export const OkrListing: React.FC<any> = (props) => {
 				message: t('unSavedItemAlert'),
 				module: 'user',
 			});
+			setNextEditedObjective({
+				okr: null,
+				kr: null,
+				type: null,
+			});
+		}
+		if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
+			enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
+			// return;
 		}
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
