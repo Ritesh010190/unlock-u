@@ -121,7 +121,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								<Grid item>
 									<Switch
 										name='checkedToggle'
-										checked={toggleValue}
+										checked={toggleValue == true}
 										onChange={(event) => {
 											toggleClicked && toggleClicked(event);
 										}}
@@ -136,33 +136,33 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				<Box className='drawer-content'>
 					{/* Need to render children */}
 					{children}
-					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						{Boolean(showBackButton) && backButton}
-						{/* Two button will be default */}
-						{!Boolean(hideDefaultButton) ? (
-							<Typography component='div' ref={saveButtonRef}>
-								<OKRButton
-									icon={cancelBtnIcon}
-									disabled={isCancelButtonDisabled || false}
-									className={cancelBtnClass || 'button-blue-text'}
-									text={cancelBtnText || 'Cancel'}
-									handleClick={handleCancelClick}
-								/>
-								<OKRButton
-									disabled={isSaveButtonDisabled || false}
-									className='button-blue-filled'
-									text={saveButtonText || 'Save'}
-									handleClick={handleSaveClick}
-									handleOver={callOutSaveButton}
-									//handleLeave={callOutClose}
-								/>
-							</Typography>
-						) : (
-							<></>
-						)}
-						{/* Add more button */}
-						{moreButton}
-					</Box>
+				</Box>
+				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+					{Boolean(showBackButton) && backButton}
+					{/* Two button will be default */}
+					{!Boolean(hideDefaultButton) ? (
+						<Typography component='div' ref={saveButtonRef}>
+							<OKRButton
+								icon={cancelBtnIcon}
+								disabled={isCancelButtonDisabled || false}
+								className={cancelBtnClass || 'button-blue-text'}
+								text={cancelBtnText || 'Cancel'}
+								handleClick={handleCancelClick}
+							/>
+							<OKRButton
+								disabled={isSaveButtonDisabled || false}
+								className='button-blue-filled'
+								text={saveButtonText || 'Save'}
+								handleClick={handleSaveClick}
+								handleOver={callOutSaveButton}
+								//handleLeave={callOutClose}
+							/>
+						</Typography>
+					) : (
+						<></>
+					)}
+					{/* Add more button */}
+					{moreButton}
 				</Box>
 			</Box>
 			<CallOutTooltip

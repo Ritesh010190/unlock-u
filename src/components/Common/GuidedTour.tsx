@@ -198,6 +198,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		if (guideTourVisible) {
 			//GET Guided tour data via API
 			getGuidedTourData();
+
 			//Stop body scroll if show Guided Tour
 			document.body.style.overflow = 'hidden';
 			window.scrollTo(0, 0);
@@ -254,6 +255,8 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		if (action === 'close') {
 			props.showGuidedTour(false);
 			props.userClosedGuidedTour(true);
+			setCurrentIndex(0); //resetting step to 0 once closed
+			return;
 		}
 		setNavChangeSelect(false);
 		if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status)) {

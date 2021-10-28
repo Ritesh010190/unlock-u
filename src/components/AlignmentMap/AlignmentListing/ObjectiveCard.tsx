@@ -12,6 +12,7 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getTeamFilterQueryString,
+	getMinDate,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -49,7 +50,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const okr = data.data;
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	// const [showKr, setShowKr] = useState(false);
-	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
+	const [modalPropsKR, setModalPropsKR] = useState<any>({ open: false, type: '', message: '' });
 	const [modalDate, setmodalDate] = useState<any>({ open: false, type: '', message: '' });
 
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
@@ -316,14 +317,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
 			if (modalPropsKR.type === 'updateDateForOKR') {
-				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				setModalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
 				updateAlignmentDueDate(modalPropsKR.data.date, modalPropsKR.data.okr);
 			} else {
-				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				setModalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
 				setKeyRes(false);
 			}
 		}
-		setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+		setModalPropsKR({ open: false, type: '', message: '', module: '' });
 		setmodalDate({ open: false, type: '', message: '', module: '' });
 	};
 
@@ -575,21 +576,28 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 										okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
-												durationCycleDetail={null}
+												durationCycleDetail={props.durationCycleDetail}
 												value={okr.dueDate}
 												handleDateChange={(date: any) => {
-													setmodalPropsKR({
+													setModalPropsKR({
 														open: true,
 														type: 'updateDateForOKR',
-														message: t('updateObjectiveAttribute'),
+														message:
+															okr?.contributorCount > 0
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});
 												}}
 												name={''}
 												showLabel={false}
-												minDate={okr?.startDate}
-												maxDate={new Date(currentCycleEndDate)}
+												minDate={getMinDate(
+													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+												)}
+												maxDate={
+													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+												}
 												error={''}
 												helperText={''}
 												format='MMM d'

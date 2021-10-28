@@ -22,6 +22,8 @@ import {
 	getUserById,
 	showGuidedTour,
 	userClosedGuidedTour,
+	changeCycleId,
+	getGuidedTourActivity,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -98,6 +100,7 @@ const mapStateToProps = (state) => {
 		guideTourVisible: state.commonReducer.guideTourVisible,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 		isClosedByUser: state.commonReducer.isClosedByUser,
+		cycleDetailsAction: state.commonReducer.cycleObj,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 	};
 };
@@ -158,6 +161,8 @@ const mapDispatchToProps = (dispatch) =>
 			setAlignmentMapAction,
 			showGuidedTour,
 			userClosedGuidedTour,
+			changeCycleId,
+			getGuidedTourActivity,
 		},
 		dispatch
 	);

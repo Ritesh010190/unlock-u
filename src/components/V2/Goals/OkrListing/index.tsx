@@ -154,6 +154,13 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
 	const [lastProgressUpdate, setLastProgressUpdate] = useState<any>({});
+	const [currentEditedObjective, setCurrentEditedObjective] = useState<any>({
+		okr: null,
+		kr: null,
+		type: null,
+		updatedDescription: null,
+	});
+
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -264,7 +271,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						keys.edit = false;
 						keys.expand = false;
 						if (keys.goalKeyId === keyData.goalKeyId) {
-							setDataBeforeEdit(keys);
+							setDataBeforeEdit(clone(keyData));
 							keys.edit = true;
 							keys.expand = true;
 						}
@@ -490,6 +497,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'DeclineKR') {
 				setOpenDrawer({ open: false });
 			} else if (modalProps.type === 'AcceptKR') {
+				setModalProps({ open: false, type: '', message: '', module: '' });
 				setOpenDrawer({ open: false });
 				setIsAcceptKRFormUpdated(false);
 			} else if (modalProps.type === 'myGoal') {
@@ -519,9 +527,15 @@ export const OkrListing: React.FC<any> = (props) => {
 						autoHideDuration: 5000,
 					});
 				}
+			} else if (modalProps.type === 'unsavedGoalDescription') {
+				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
+		} else if (type === 2) {
+			openInEditMode();
+			setModalProps({ open: false, type: '', message: '', module: '' });
+		} else {
+			setModalProps({ open: false, type: '', message: '', module: '' });
 		}
-		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
 	const handleDrawerObjClose = (event: any, type: String, keyData: any) => {
@@ -820,7 +834,61 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {
+	const openInEditMode = (closeMode: boolean = false) => {
+		let okr = currentEditedObjective.okr;
+		let kr = currentEditedObjective.kr;
+		let objType = currentEditedObjective.type;
+		let updatedDescription = currentEditedObjective.updatedDescription;
+		if (objType === 1) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+					item.objectiveName = (!closeMode && updatedDescription) || dataBeforeEdit.objectiveName;
+					item.edit = true;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (objType === 2) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (okr && item.goalObjectiveId === okr.goalObjectiveId) {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === kr.goalKeyId) {
+							keys.keyDescription = updatedDescription || dataBeforeEdit.keyDescription;
+							keys.edit = true;
+						}
+						// setDataBeforeEdit({ ...keys });
+						return keys;
+					});
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (objType === 3) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalKeyId === dataBeforeEdit.goalKeyId) {
+					item.keyDescription = (!closeMode && updatedDescription) || dataBeforeEdit.keyDescription;
+					item.edit = true;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		}
+	};
+
+	const handleClickInputAway = (e: any, okr: any, type: number, kr: any, textValue: any, showAlert: boolean = true) => {
+		if (
+			showAlert &&
+			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
+				(type === 2 && textValue !== dataBeforeEdit.keyDescription))
+		) {
+			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
+			setModalProps({
+				open: true,
+				type: 'unsavedGoalDescription',
+				message: t('unSavedItemAlert'),
+				module: 'user',
+			});
+		}
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
 				if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
@@ -1100,6 +1168,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		currentUser={currentUser}
 																		highlightGoalId={props.highlightGoalId}
 																		setHighlightGoalId={setHighlightGoalId}
+																		currentCycleEndDate={currentCycleEndDate}
 																	/>
 																) : (
 																	<ObjectiveList
@@ -1133,6 +1202,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																		showArchiveList={showArchiveList}
 																		ObjectiveList={ObjectiveList}
+																		currentCycleEndDate={currentCycleEndDate}
 																		{...props}
 																	/>
 																)}
@@ -1181,6 +1251,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		handleClickInputAway={handleClickInputAway}
 																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																		currentUser={currentUser}
+																		currentCycleEndDate={currentCycleEndDate}
 																	/>
 																) : (
 																	<ObjectiveList
@@ -1217,6 +1288,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		setGoalDetail={setGoalDetail}
 																		showApiMsgs={showApiMsgs}
 																		currentUser={currentUser}
+																		currentCycleEndDate={currentCycleEndDate}
 																		{...props}
 																		lastProgressUpdate={lastProgressUpdate}
 																	/>
@@ -1748,7 +1820,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -1882,39 +1956,28 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 
 			{openAddContributorDrawer && (
-				<OKRDrawer
-					drawerClassName={'okr-right-panel add-contributor-panel'}
-					open={openAddContributorDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={becomeAContributor ? t('becomeAContributor') : t('addAContributor')}
-					moreButton={<></>}
-					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
-					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
-					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-					hideDefaultButton={true}
+				<BecomeContributor
+					{...props}
+					type={becomeAContributor ? 3 : 1}
+					becomeAContributor={becomeAContributor}
+					myGoalList={myGoalList}
+					krContributorDetailDashboard={krContributorDetailDashboard}
+					setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+					krAttrDateError={krAttrDateError}
+					handleAddContributor={handleAddContributor}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedContributorDetails={selectedContributorDetails}
+					objectiveKRDetails={objectiveKRDetails}
+					setAssignmentTypeId={setAssignmentTypeId}
+					t={t}
+					setKRAttrDateError={setKRAttrDateError}
+					defaultKRDateError={defaultKRDateError}
+					okrMasterData={props.okrMasterData}
+					openDrawer={openAddContributorDrawer}
 					loader={loader}
-				>
-					<BecomeContributor
-						{...props}
-						type={becomeAContributor ? 3 : 1}
-						becomeAContributor={becomeAContributor}
-						myGoalList={myGoalList}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						krAttrDateError={krAttrDateError}
-						handleAddContributor={handleAddContributor}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-						getCurrencyIcon={getCurrencyIcon}
-						selectedContributorDetails={selectedContributorDetails}
-						objectiveKRDetails={objectiveKRDetails}
-						setAssignmentTypeId={setAssignmentTypeId}
-						t={t}
-						setKRAttrDateError={setKRAttrDateError}
-						defaultKRDateError={defaultKRDateError}
-						okrMasterData={props.okrMasterData}
-					/>
-				</OKRDrawer>
+				/>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
 			<Box

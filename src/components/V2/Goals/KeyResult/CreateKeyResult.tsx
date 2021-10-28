@@ -22,6 +22,7 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/S
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -196,7 +197,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const validateAddKRForm = (formData: any) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -204,6 +207,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
+			/*if (!formData.targetValue || formData.targetValue == 0) {
+				setKRAttrDateError({
+					error: t('targetValueError'),
+					helperText: t('targetValueError'),
+					type: 'targetValue',
+				});
+				return false;
+			}*/
 		}
 		if (formData.keyDescription === '') {
 			setKRAttrDateError({
@@ -396,26 +407,36 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<Fragment>
 										<Box className='okr-col2 contributors'>
 											<Box className='contributors-avatar-group'>
-												<Avatar
-													className='contributor-owner'
-													key={`user-icon-${loginUserAvatar.employeeId}`}
-													alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-													src={loginUserAvatar.imagePath || ''}
-												>
-													{getUserName({
-														firstName: loginUserAvatar.firstName || '',
-														lastName: loginUserAvatar.lastName || '',
-														fullName: loginUserAvatar.fullName || '',
-													})}
-												</Avatar>
-												<AvatarGroup max={3} className='contributor-list'>
-													<Skeleton variant='circle' animation={false}>
-														<Avatar />
-													</Skeleton>
-													<Skeleton variant='circle' animation={false}>
-														<Avatar />
-													</Skeleton>
-												</AvatarGroup>
+												<UserAvatarGroup
+													{...props}
+													contributorDetails={keyData?.contributors}
+													avatarClassName=''
+													isButtonVisible={false}
+													max={3}
+													handleAddUserClick={() => {}}
+													loginUserAvatar={
+														objectiveDetail?.isCoach === true
+															? {
+																	firstName: objectiveDetail?.ownerFirstName,
+																	lastName: objectiveDetail?.ownerLastName,
+																	imagePath: objectiveDetail?.ownerImagePath,
+																	employeeId: objectiveDetail?.employeeId,
+															  }
+															: loginUserAvatar
+													}
+													currentUser={false}
+													contributorDetailsType={true}
+												/>
+												{keyData?.contributors.length <= 0 && (
+													<AvatarGroup max={3} className='contributor-list'>
+														<Skeleton variant='circle' animation={false}>
+															<Avatar />
+														</Skeleton>
+														<Skeleton variant='circle' animation={false}>
+															<Avatar />
+														</Skeleton>
+													</AvatarGroup>
+												)}
 											</Box>
 										</Box>
 										<Box className='okr-col3'>

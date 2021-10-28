@@ -74,7 +74,9 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -101,7 +103,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						durationCycleDetail={durationCycleDetail}
 						objectiveStartDate={objectiveStartDate}
 						objectiveEndDate={objectiveEndDate}
-						defaultKRDateError={krAttrDateError}
+						defaultKRDashboardDateError={krAttrDateError}
 						krContributorDetailDashboard={krContributorDetailDashboard}
 						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
 						selectedContributorDetails={selectedContributorDetailsD}

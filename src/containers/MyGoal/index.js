@@ -49,7 +49,7 @@ import {
 	getRecentContributordDetail,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-import { addAlignmentFilter } from '../../action/alignment';
+import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -212,6 +212,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateObjetciveDueDate,
 		},
 		dispatch
 	);

@@ -139,7 +139,7 @@ export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycl
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_USER_TEAMS = `${UserManagement}/Organisation/TeamDetails`;
-export const GET_OWNER_TEAMS = `${UserManagement}/Organisation/TeamDetailsById`;
+export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */
 export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;
@@ -162,6 +162,7 @@ export const TENANT_DATA = `${Tenant}/Tenant`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
+export const GUIDED_TOUR_ANY_ACTIVITY = `${GuideTour}/GuidedTourAnyActivity`;
 
 export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
 export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;

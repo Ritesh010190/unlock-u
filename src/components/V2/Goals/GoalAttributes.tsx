@@ -47,7 +47,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	});
 	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
 	const [isCoachValue, setIsCoachValue] = useState<boolean>(
-		goalsAttribute && goalsAttribute.isCoach ? goalsAttribute.isCoach : false
+		goalDetail.actionType === 'editGoal' && goalsAttribute && goalsAttribute.isCoach
+			? goalsAttribute.isCoach
+			: goalDetail.actionType !== 'editGoal' && objectiveDetail?.isCoach
+			? objectiveDetail.isCoach
+			: false
 	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
@@ -64,7 +68,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
-		// console.log('type', type, goalAttributeModalProps);
 		// if (type === 1) {
 		// 	updateDueDate(goalAttributeModalProps.date);
 		// }
@@ -267,8 +270,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const toggleClicked = (event: any) => {
-		setUpdateModalProps(true);
 		setIsCoachValue(event.target.checked);
+		setUpdateModalProps(true);
 	};
 
 	return (

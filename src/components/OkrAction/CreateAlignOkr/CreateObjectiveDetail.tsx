@@ -11,6 +11,7 @@ import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -167,26 +168,27 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							<Fragment>
 								<Box className='okr-col2 contributors'>
 									<Box className='contributors-avatar-group'>
-										<Avatar
-											className='contributor-owner'
-											key={`user-icon-${loginUserAvatar.employeeId}`}
-											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-											src={loginUserAvatar.imagePath || ''}
-										>
-											{getUserName({
-												firstName: loginUserAvatar.firstName || '',
-												lastName: loginUserAvatar.lastName || '',
-												fullName: loginUserAvatar.fullName || '',
-											})}
-										</Avatar>
-										<AvatarGroup max={3} className='contributor-list'>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-										</AvatarGroup>
+										<UserAvatarGroup
+											{...props}
+											contributorDetails={objectiveDetail?.contributors}
+											avatarClassName=''
+											isButtonVisible={false}
+											max={3}
+											handleAddUserClick={() => {}}
+											loginUserAvatar={
+												objectiveDetail?.isCoach === true
+													? {
+															firstName: objectiveDetail?.ownerFirstName,
+															lastName: objectiveDetail?.ownerLastName,
+															imagePath: objectiveDetail?.ownerImagePath,
+															employeeId: objectiveDetail?.employeeId,
+													  }
+													: loginUserAvatar
+											}
+											currentUser={false}
+											contributorDetailsType={true}
+											showTarget={false}
+										/>
 									</Box>
 								</Box>
 								<Box className='okr-col3'>

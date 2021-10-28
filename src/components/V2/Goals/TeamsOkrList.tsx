@@ -2,7 +2,6 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
-import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { DurationCycleDetailProps } from './dataTypes';
 import { ObjectiveList } from './OkrListing/ObjectiveList';
@@ -13,9 +12,7 @@ import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
 import { SearchUserPopover } from './SearchUserPopover';
-import { AddContributorDetail } from './KeyResult/AddContributorDetail';
 import { OKRDrawer } from '../../Common/OKRDrawer';
-import { OKRButton } from '../../Common/OKRButton';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 
@@ -30,7 +27,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		currentCycleId,
 		saveAndEditObjectiveAndKr,
 		showArchiveList,
-		showAddGoal,
 		getMyTeamOKR,
 		teamsOKR,
 		deleteContributor,
@@ -59,6 +55,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		objectiveName: '',
 	};
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const [myArchiveGoalList, setArchiveMyGoalList] = useState<any>([]);
@@ -842,7 +839,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -1062,6 +1061,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																currentUser={currentUser}
 																teamsOkr={true}
+																currentCycleEndDate={currentCycleEndDate}
 															/>
 														) : (
 															<ObjectiveList
@@ -1096,6 +1096,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																showArchiveList={showArchiveList}
 																ObjectiveList={ObjectiveList}
 																teamsOkr={true}
+																currentCycleEndDate={currentCycleEndDate}
 																{...props}
 															/>
 														)}
@@ -1136,39 +1137,28 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				<></>
 			)}
 			{openAddContributorDrawer ? (
-				<OKRDrawer
-					drawerClassName={'okr-right-panel add-contributor-panel'}
-					open={openAddContributorDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={becomeAContributor ? t('becomeAContributor') : t('addAContributor')}
-					moreButton={<></>}
-					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
-					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
-					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-					hideDefaultButton={true}
+				<BecomeContributor
+					{...props}
+					type={becomeAContributor ? 3 : 1}
+					becomeAContributor={becomeAContributor}
+					myGoalList={myGoalList}
+					krContributorDetailDashboard={krContributorDetailDashboard}
+					setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+					krAttrDateError={krAttrDateError}
+					handleAddContributor={handleAddContributor}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedContributorDetails={selectedContributorDetails}
+					objectiveKRDetails={objectiveKRDetails}
+					setAssignmentTypeId={setAssignmentTypeId}
+					t={t}
+					setKRAttrDateError={setKRAttrDateError}
+					defaultKRDateError={defaultKRDateError}
+					okrMasterData={props.okrMasterData}
+					openDrawer={openAddContributorDrawer}
 					loader={loader}
-				>
-					<BecomeContributor
-						{...props}
-						type={becomeAContributor ? 3 : 1}
-						becomeAContributor={becomeAContributor}
-						myGoalList={myGoalList}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						krAttrDateError={krAttrDateError}
-						handleAddContributor={handleAddContributor}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-						getCurrencyIcon={getCurrencyIcon}
-						selectedContributorDetails={selectedContributorDetails}
-						objectiveKRDetails={objectiveKRDetails}
-						setAssignmentTypeId={setAssignmentTypeId}
-						t={t}
-						setKRAttrDateError={setKRAttrDateError}
-						defaultKRDateError={defaultKRDateError}
-						okrMasterData={props.okrMasterData}
-					/>
-				</OKRDrawer>
+				/>
 			) : (
 				<></>
 			)}

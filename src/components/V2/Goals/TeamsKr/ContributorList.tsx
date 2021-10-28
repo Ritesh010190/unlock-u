@@ -197,7 +197,8 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			selectedUsersData.forEach((userData: any) => {
-				if (userData.targetValue === 0 || userData.targetValue === '') {
+				//if (userData.targetValue === 0 || userData.targetValue === '') {
+				if (userData.targetValue === userData.startValue) {
 					isError = true;
 				}
 			});
@@ -568,174 +569,10 @@ export const DueDateInput = (props: any) => {
 			handleDateChange={(date: any) => {
 				valueChanged(date, 'dueDate', 'date');
 			}}
+			minDate={new Date(props.data['startDate'] || new Date())}
+			maxDate={new Date(props.data['dueDate'] || new Date())}
 			error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
 			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 		/>
-	);
-};
-
-export const PageFormSection = (props: any) => {
-	const [startDate, setStartDate] = useState('');
-	const [endDate, setEndDate] = useState('');
-	const valueChanged = (value: any, field: any, type: any) => {
-		if (field === 'startDate') {
-			setStartDate(formatDate(value));
-			props.valueChanged(field, type, value, props.data);
-		} else if (field === 'dueDate') {
-			setEndDate(formatDate(value));
-			props.valueChanged(field, type, value, props.data);
-		} else {
-			props.valueChanged(field, type, value, props.data);
-		}
-	};
-	const resetForm = () => {
-		props.resetForm(props.data);
-	};
-	return (
-		<div className='team-expanded-form'>
-			<Box display='flex' justifyContent='space-between'>
-				{props.data.isParent === true ? (
-					<UserAvatarGroup
-						contributorDetails={props.data.children}
-						avatarClassName='contributor-people-img'
-						avatarGroupClassName='contributor-user-avatar'
-					/>
-				) : (
-					<span className='avatar-box'></span>
-				)}
-
-				<span className='disp-flex reset' onClick={resetForm}>
-					Reset
-				</span>
-			</Box>
-
-			<div className='assign-target-title disp-flex'>
-				{props.selectedMetricDetail.selectedMetric.metricId &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-					<span className='assign-title disp-flex'>Assign a Target</span>
-				) : (
-					<span className='assign-title disp-flex'></span>
-				)}
-			</div>
-			<Box className='date-settings'>
-				<DatePicker
-					id={'kr-start-date'}
-					name={''}
-					showLabel={false}
-					value={props.data['startDate'] ? props.data['startDate'] : startDate ? startDate : ''}
-					format='MMM d, yyyy'
-					open={true}
-					disableToolbar={false}
-					module='key-attribute'
-					handleDateChange={(date: any) => {
-						valueChanged(date, 'startDate', 'date');
-					}}
-					error={props.data['invalid'] && props.data['invalid']['startDate'] ? true : false}
-					helperText={
-						props.data['invalid'] && props.data['invalid']['startDate'] ? props.data['invalid']['startDate'] : ''
-					}
-				/>
-				<DatePicker
-					id={'kr-due-date'}
-					name={''}
-					showLabel={true}
-					format='MMM d, yyyy'
-					open={true}
-					disableToolbar={false}
-					value={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
-					handleDateChange={(date: any) => {
-						valueChanged(date, 'dueDate', 'date');
-					}}
-					error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
-					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
-				/>
-			</Box>
-			{props.selectedMetricDetail.selectedMetric.metricId &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-				<Box className='kr-metrics-fileds'>
-					<Box display='flex'>
-						<TextField
-							className='current-value'
-							label={'Current'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							value={props.data['startValue']}
-							fullWidth
-							onChange={(e) => {
-								valueChanged(e.target.value, 'startValue', 'text');
-							}}
-							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-							InputProps={{
-								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-									inputComponent: NumberFormatComponent,
-								}),
-								startAdornment: (
-									<InputAdornment position='start'>
-										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-											<PercentageIcon />
-										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-											<NumbersIcon />
-										) : (
-											props.getCurrencyIcon(
-												props.selectedMetricDetail.selectedCurrencyDetail?.name
-													? props.selectedMetricDetail.selectedCurrencyDetail.name
-													: 'Dollar'
-											)
-										)}
-									</InputAdornment>
-								),
-							}}
-							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
-							helperText={
-								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
-							}
-						/>
-						<Box className='matrics-field-seprator' component='span'>
-							{'/'}
-						</Box>
-						<TextField
-							className='target-value'
-							label={'Target'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							value={props.data['targetValue']}
-							fullWidth
-							onChange={(e) => {
-								valueChanged(e.target.value, 'targetValue', 'text');
-							}}
-							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-							InputProps={{
-								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-									inputComponent: NumberFormatComponent,
-								}),
-								startAdornment: (
-									<InputAdornment position='start'>
-										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-											<PercentageIcon />
-										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-											<NumbersIcon />
-										) : (
-											props.getCurrencyIcon(
-												props.selectedMetricDetail.selectedCurrencyDetail?.name
-													? props.selectedMetricDetail.selectedCurrencyDetail.name
-													: 'Dollar'
-											)
-										)}
-									</InputAdornment>
-								),
-							}}
-							error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
-							helperText={
-								props.data['invalid'] && props.data['invalid']['targetValue']
-									? props.data['invalid']['targetValue']
-									: ''
-							}
-						/>
-					</Box>
-				</Box>
-			) : (
-				''
-			)}
-		</div>
 	);
 };

@@ -12,6 +12,7 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getTeamFilterQueryString,
+	getMinDate,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
@@ -76,7 +77,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	const [keyData, setKeyData] = useState<any>(okr);
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [showKr, setShowKr] = useState(false);
-	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
+	const [modalPropsKR, setModalPropsKR] = useState<any>({ open: false, type: '', message: '' });
 
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
@@ -109,7 +110,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		};
 		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
-			okr.fetchOkr();
+			props.fetchOkr();
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
@@ -217,7 +218,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 			}
 		} else if (type === 'close') {
 			if (!isKRAttributeUpdated()) {
-				setmodalPropsKR({
+				setModalPropsKR({
 					open: true,
 					type: 'editKR',
 					message: t('unSavedItemAlert'),
@@ -331,14 +332,14 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
 			if (modalPropsKR.type === 'updateDateForOKR') {
-				setmodalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
+				setModalPropsKR({ open: false, type: '', message: '', module: '', data: {} });
 				updateAlignmentDueDate(modalPropsKR.data.date, modalPropsKR.data.okr);
 			} else {
-				setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+				setModalPropsKR({ open: false, type: '', message: '', module: '' });
 				setKeyRes(false);
 			}
 		} else {
-			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
+			setModalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
 	};
 
@@ -464,7 +465,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												objName={okr?.name || ''}
 												description={okr?.keyNotes || ''}
 												alignmentMapDescription={true}
-												characterCount={92}
+												characterCount={tabFilter === 'compact' ? 78 : 92}
 												titleClassName={'cardTitle'}
 												diagramInstance={props.diagramInstance}
 											/>
@@ -599,26 +600,39 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								<>
 									<Box className='alignedRow'>
 										<Box className='usersAligned'>
-											<UserAvatarGroup
-												{...props}
-												loginUserAvatar={okr && okr.okrViewContributors && okr.okrViewContributors[0]}
-												contributorDetails={
-													okr &&
-													okr.okrViewContributors &&
-													okr.okrViewContributors.filter((item: any, idx: any) => idx !== 0)
-												}
-												addButtonClassName='add-btn'
-												avatarClassName=''
-												isButtonVisible={false}
-												handleAddUserClick={() => {}}
-												max={3}
-												currentUser={currentUser}
-												contributorDetailsType={true}
-												poperContainer={false}
-												contributorClassName={'contributor-details-popover alignmentmap-contributorPopup'}
-												diagramInstance={props.diagramInstance}
-												alignmentMapTab={true}
-											/>
+											{!okr.isVirtualLink && !okr.isParentVirtualLink && (
+												<UserAvatarGroup
+													{...props}
+													loginUserAvatar={
+														okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
+															? okr.okrViewStandAloneContributors.find((itemKR: any) => itemKR.isSource)
+															: okr
+													}
+													contributorDetails={
+														okr && okr.okrViewStandAloneContributors && okr.okrViewStandAloneContributors.length
+															? okr.okrViewStandAloneContributors.filter(
+																	(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+															  )
+															: []
+													}
+													addButtonClassName='add-btn'
+													avatarClassName=''
+													isButtonVisible={false}
+													handleAddUserClick={() => {}}
+													max={3}
+													currentUser={currentUser}
+													contributorDetailsType={true}
+													poperContainer={false}
+													contributorClassName={
+														'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
+													}
+													diagramInstance={props.diagramInstance}
+													alignmentMapTab={true}
+													showTarget={true}
+													popoverNoModifiers={true}
+													actionLevel={okr?.actionLevel}
+												/>
+											)}
 										</Box>
 
 										<Box className='cycleProgress'>
@@ -626,6 +640,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												<Box className='date-settings alignment-date-settings'>
 													<Box className='calender-date'>
 														{!isLocked &&
+														tabFilter === 'relaxed' &&
 														!currentUser &&
 														((okr.teamId &&
 															props.tabValue === 1 &&
@@ -633,28 +648,35 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 															okr.owner === okr.employeeId) ||
 															(okr.teamId && props.tabValue !== 1) ||
 															(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-														okr.okrViewKeyResults &&
 														okr.isMyOkr &&
-														okr.okrViewKeyResults.find(
-															(item: any) => item.krStatusId === 0 || item.krStatusId === 2
-														) ? (
+														okr.krStatusId !== 1 ? (
 															<DatePicker
 																currentCycleEndDate={currentCycleEndDate}
-																durationCycleDetail={null}
+																durationCycleDetail={props.durationCycleDetail}
 																value={okr.dueDate}
 																handleDateChange={(date: any) => {
-																	setmodalPropsKR({
-																		open: true,
-																		type: 'updateDateForOKR',
-																		message: t('updateObjectiveAttribute'),
-																		module: 'user',
-																		data: { date: date, okr: okr },
-																	});
+																	if (okr?.contributorCount > 0) {
+																		setModalPropsKR({
+																			open: true,
+																			type: 'updateDateForOKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: date, okr: okr },
+																		});
+																	} else {
+																		updateAlignmentDueDate(date, okr);
+																	}
 																}}
 																name={''}
 																showLabel={false}
-																minDate={okr?.startDate}
-																maxDate={new Date(currentCycleEndDate)}
+																minDate={getMinDate(
+																	okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+																)}
+																maxDate={
+																	okr?.importedId > 0 && okr.parentDueDate
+																		? okr.parentDueDate
+																		: new Date(currentCycleEndDate)
+																}
 																error={''}
 																helperText={''}
 																format='MMM d'
@@ -705,6 +727,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												setdataUpdated={setdataUpdated}
 												// setGoalDetail={setdataUpdated}
 												keyData={dataUpdated.okr}
+												setCallOut={() => {}}
+												setAnchorElCallouts={() => {}}
 											/>
 										)}
 									</Box>

@@ -429,6 +429,15 @@
 					}
 				}
 			}
+			&.show-highlighted{
+				.my-obj-listing-inner,
+				ul {
+					background-color: #fff5ef !important;
+				}
+				ul {
+					box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2)!important;
+				}
+			}
 		}
 		&.orphen-kr-content {
 			.my-obj-listing-inner {
@@ -3412,6 +3421,9 @@ span.text-name {
 					.MuiListItem-root{
 						padding: 0.75em 2em;
 					}
+					.already-aligned-child { 
+						opacity: 0.5;
+					}
 				}
 				.MuiListItem-button{
 					cursor: default;
@@ -3659,6 +3671,9 @@ span.text-name {
 					display:none;
 				}
 			}
+		}
+		.matrics-field-seprator{
+			margin: 0 1em;
 		}
 	}
 }

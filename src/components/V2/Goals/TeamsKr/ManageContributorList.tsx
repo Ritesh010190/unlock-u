@@ -3,6 +3,7 @@ import { Box } from '@material-ui/core';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
 import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
+import _ from 'lodash';
 
 export const ManageContributorList: React.FC<any> = (props) => {
 	const {
@@ -29,6 +30,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedContibutorD, setSelectedContibutorD] = useState<any>({});
 	const [teamDetails, setTeamDetails] = useState<any>({});
+	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortingColumn, setSortingColumn] = useState('');
 
 	useEffect(() => {
 		if (teamData && teamData !== '') {
@@ -77,6 +80,16 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setIsContributorUpdated(true);
 		handleBack(0);
 	};
+	const sortContributorsList = (e: any, column: any) => {
+		let sortClass: any = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+		let list = _.orderBy(contributorDetails, column, sortClass);
+		setContributorDetails(list);
+		setSortOrder(sortClass);
+		setSortingColumn(column);
+	};
 
 	return (
 		<Fragment>
@@ -118,6 +131,9 @@ export const ManageContributorList: React.FC<any> = (props) => {
 								t={props.t}
 								goalTypeId={goalTypeId}
 								dueCycle={dueCycle}
+								sortContributorsList={sortContributorsList}
+								sortOrder={sortOrder}
+								sortingColumn={sortingColumn}
 							/>
 						</Box>
 					}

@@ -50,7 +50,7 @@ import {
 	virtualAlignment,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-import { addAlignmentFilter } from '../../action/alignment';
+import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
 import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
@@ -65,6 +65,7 @@ import {
 	getUserById,
 	showGuidedTour,
 	getGuidedTourData,
+	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
 } from '../../action/common';
@@ -142,6 +143,7 @@ const mapStateToProps = (state) => {
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		cycleDetailsAction: state.commonReducer.cycleObj,
 	};
 };
 
@@ -224,12 +226,14 @@ const mapDispatchToProps = (dispatch) =>
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
+			getGuidedTourActivity,
 			currentDashboardTab,
 			userClosedGuidedTour,
 			getOnboarding,
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateObjetciveDueDate,
 		},
 		dispatch
 	);
