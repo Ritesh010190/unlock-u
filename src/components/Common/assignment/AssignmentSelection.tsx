@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormLabel, ButtonGroup } from '@material-ui/core';
 import { TeamSelection } from './TeamSelection';
 import { AssignContributors } from './AssignContributors';
+import { getUserDetails } from '../../../config/utils';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
 	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError } = props;
@@ -9,6 +10,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
+	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		const { metricId } = keyData;
@@ -21,6 +23,10 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					: null;
 			setSelectedMetric({ selectedMetric: selectedMetricData });
 		}
+		if(loggedInUserDetail.isTeamLeader === false){
+			setCurrentGoalId(2)
+		}
+
 	}, []);
 
 	useEffect(() => {
@@ -29,7 +35,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 
 	return (
 		<Box className='okr-assign-btn-grp kr-assign-contributor-attr kr-accept-contributor-attr'>
-			<Box className='kr-field-row assigned-btn'>
+			{( loggedInUserDetail.isTeamLeader === true) && <Box className='kr-field-row assigned-btn'>
 				<TeamSelection
 					{...props}
 					keyData={keyData}
@@ -47,6 +53,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
 				</span>
 			</Box>
+}
 			{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
 				<AssignContributors
 					updatePage={props.updatePage}
