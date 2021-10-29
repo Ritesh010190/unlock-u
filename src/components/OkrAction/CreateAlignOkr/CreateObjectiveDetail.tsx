@@ -114,6 +114,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		currentCallout: '',
 		prev: false,
 		next: false,
+		done: false,
 	};
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
@@ -136,6 +137,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				currentCallout: 'okrSetting',
 				prev: true,
 				next: true,
+				done: false,
 			});
 		} else if (currentCallout === 'okrSetting') {
 			setShowKrCallouts(true);
@@ -163,6 +165,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					currentCallout: 'okrTitle',
 					prev: false,
 					next: true,
+					done: false,
 				});
 			}, 500);
 			return () => {
@@ -327,6 +330,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							initialCallout={initialCallout}
 							showKrCallouts={showKrCallouts}
 							showKrSettingCallouts={showKrSettingCallouts}
+							setShowKrSettingCallouts={setShowKrSettingCallouts}
+							setShowKrCallouts={setShowKrCallouts}
+							index={index}
 							{...props}
 						/>
 					))
@@ -395,6 +401,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						handleNext={() => nextCallout(callOut.currentCallout)}
 						showNext={callOut.next}
 						showPrevious={callOut.prev}
+						showDone={callOut.done}
 					/>
 				)}
 			</Box>

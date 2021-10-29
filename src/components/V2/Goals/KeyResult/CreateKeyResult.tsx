@@ -65,6 +65,9 @@ interface CreateKeyResultProps {
 	initialCallout?: any;
 	showKrCallouts?: any;
 	showKrSettingCallouts?: any;
+	setShowKrSettingCallouts?: (item: any) => void;
+	setShowKrCallouts?: (item: any) => void;
+	index?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -91,6 +94,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		initialCallout,
 		showKrCallouts,
 		showKrSettingCallouts,
+		setShowKrSettingCallouts,
+		setShowKrCallouts,
+		index,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -351,7 +357,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			calloutsKrSetting();
 		}
 	}, [showKrSettingCallouts]);
-
+	useEffect(() => {
+		if (keyData?.isTyped && isAutoSaving === true) {
+			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+			setShowKrCallouts && setShowKrCallouts(false);
+		}
+	}, [isAutoSaving, keyData.isTyped]);
 	const calloutsKrSetting = () => {
 		setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
 		setCallOut &&
@@ -386,6 +397,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				currentCallout: 'krTitle',
 				prev: true,
 				next: true,
+				done: false,
 			});
 	};
 
@@ -544,15 +556,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									)}
 								</Typography>
 							) : (
-								//This is non clickable button to show callouts
-								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
-									<OKRButton
-										className='settings-btn settings-btn-disable'
-										handleClick={(e) => {}}
-										icon={<SettingsIcon />}
-										text={t('attributesLabel')}
-									/>
-								</Typography>
+								<>
+									{/* This is non clickable button to show callouts */}
+									{index === 0 && (
+										<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
+											<OKRButton
+												className='settings-btn settings-btn-disable'
+												handleClick={(e) => {}}
+												icon={<SettingsIcon />}
+												text={t('attributesLabel')}
+											/>
+										</Typography>
+									)}
+								</>
 							)}
 						</Box>
 					)}
