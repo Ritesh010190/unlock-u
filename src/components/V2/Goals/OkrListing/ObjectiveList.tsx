@@ -357,24 +357,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const isKrContributor = (objective: any, kr: any) => {
-		let isContributor = false;
-		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
-			objective.myGoalsDetails.forEach((objectiveKr: any) => {
-				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
-					objectiveKr.contributors.forEach((contributor: any) => {
-						if (
-							contributor.employeeId === userDetail.employeeId &&
-							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
-						) {
-							isContributor = true;
-						}
-					});
-				}
-			});
-		}
-		return isContributor;
-	};
 	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
 		if (objective.teamId > 0) {
 			if (
@@ -457,6 +439,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isColaborator;
 	};
 
+	const isKrContributor = (objective: any, kr: any) => {
+		let isContributor = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
+					objectiveKr.contributors.forEach((contributor: any) => {
+						if (
+							contributor.employeeId === userDetail.employeeId &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
+						) {
+							isContributor = true;
+						}
+					});
+				}
+			});
+		}
+		return isContributor;
+	};
+	const canEditDescription = (objective: any, kr: any) => {
+		if (objective.teamId > 0) {
+			if (
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId ||
+				isKrContributor(objective, kr)
+			) {
+				return hasPendingKr(objective, kr);
+			}
+		}
+		return false;
+	};
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
@@ -596,6 +608,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<></>
 									)}
 									{!showArchiveList &&
+									!isLocked &&
+									!currentUser &&
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+										(okr.myGoalsDetails &&
+											okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+									((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+										(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+											okr.teamId !== Enums.ZERO &&
+											okr?.createdBy === userDetail?.employeeId)) ? (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={1}
+										/>
+									) : (
+										!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -614,7 +645,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												okr={okr}
 												type={1}
 											/>
-										)}
+										)
+									)}
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
@@ -671,8 +703,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														type: 'updateDateForOKR',
 														message:
 															okr?.contributors?.length > 1
-																? t('updateObjAttrNoContributor')
-																: t('updateObjectiveAttribute'),
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});
