@@ -53,7 +53,9 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 								{iconForText && <WavingHandIcon />}
 								{props.text}
 							</Typography>
-							<Box className='callout-btn'>
+							<Box
+								className={`callout-btn ${showNext && showPrevious ? ' ' : showNext ? 'callout-btn-onlynext' : ' '}`}
+							>
 								{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
 								{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
 								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}

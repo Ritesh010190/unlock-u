@@ -547,7 +547,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								//This is non clickable button to show callouts
 								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
 									<OKRButton
-										className='settings-btn'
+										className='settings-btn settings-btn-disable'
 										handleClick={(e) => {}}
 										icon={<SettingsIcon />}
 										text={t('attributesLabel')}

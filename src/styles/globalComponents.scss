@@ -1995,6 +1995,9 @@
 				background: none;
 			}
 		}
+		&.callout-btn-onlynext {
+			justify-content: flex-end;
+		}
 	}
 }
 
@@ -2168,5 +2171,20 @@
 		transform: scale(1.05);
 		transition: 1s;
 		@include animation(pulse 0.8s infinite);
+	}
+}
+
+//callout setting btn disable
+.create-okr-card {
+	.okr-field-actions {
+		.MuiButton-text.settings-btn-disable {
+			color: $color2;
+			cursor: default;
+			svg {
+				path {
+					fill: $color2;
+				}
+			}
+		}
 	}
 }

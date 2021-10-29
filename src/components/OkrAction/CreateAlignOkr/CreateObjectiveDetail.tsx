@@ -292,7 +292,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						//This is non clickable button to show callouts
 						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
-								className='settings-btn'
+								className='settings-btn settings-btn-disable'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {}}
 								text={t('attributesLabel')}
