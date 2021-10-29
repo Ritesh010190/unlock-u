@@ -105,23 +105,64 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, []);
-	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+	const initialCallout = {
+		open: false,
+		text: '',
+		timer: 0,
+		placement: '',
+		classname: '',
+		currentCallout: '',
+		prev: false,
+		next: false,
+	};
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
+	const [showKrCallouts, setShowKrCallouts] = useState(false);
+	const [showKrSettingCallouts, setShowKrSettingCallouts] = useState(false);
+
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
+	const nextCallout = (currentCallout: string) => {
+		setShowKrCallouts(false);
+		setShowKrSettingCallouts(false);
+		if (currentCallout === 'okrTitle') {
+			setAnchorElCallouts(inputRefOkrSetting.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('settingGuidedText')),
+				text: `${t('settingGuidedText')}`,
+				placement: '',
+				classname: '',
+				currentCallout: 'okrSetting',
+				prev: true,
+				next: true,
+			});
+		} else if (currentCallout === 'okrSetting') {
+			setShowKrCallouts(true);
+		} else if (currentCallout === 'krTitle') {
+			setShowKrSettingCallouts(true);
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
+
 	useEffect(() => {
 		if (showAddGoal) {
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field
 				setAnchorElCallouts(inputRefOkrTitle.current);
+
 				setCallOut({
 					open: true,
 					timer: getReadTimer(t('createokrTitleGuidedText')),
 					text: `${t('createokrTitleGuidedText')}`,
 					placement: '',
 					classname: '',
+					currentCallout: 'okrTitle',
+					prev: false,
+					next: true,
 				});
 			}, 500);
 			return () => {
@@ -130,7 +171,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	}, [inputRefOkrTitle]);
 
-	useEffect(() => {
+	/*useEffect(() => {
 		//Callout for Setting OKR Icon
 		if (objectiveDetail?.isTyped && isAutoSaving === false) {
 			setAnchorElCallouts(inputRefOkrSetting.current);
@@ -142,7 +183,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				classname: '',
 			});
 		}
-	}, [objectiveDetail, isAutoSaving]);
+	}, [objectiveDetail, isAutoSaving]);*/
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -248,7 +289,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							)}
 						</Typography>
 					) : (
-						<></>
+						//This is non clickable button to show callouts
+						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
+							<OKRButton
+								className='settings-btn'
+								icon={<SettingsIcon />}
+								handleClick={(e) => {}}
+								text={t('attributesLabel')}
+							/>
+						</Typography>
 					)}
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
@@ -276,6 +325,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
+							showKrCallouts={showKrCallouts}
+							showKrSettingCallouts={showKrSettingCallouts}
 							{...props}
 						/>
 					))
@@ -340,6 +391,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						timer={callOut.timer}
 						placement={callOut.placement}
 						classname={callOut.classname}
+						handlePrev={() => {}}
+						handleNext={() => nextCallout(callOut.currentCallout)}
+						showNext={callOut.next}
+						showPrevious={callOut.prev}
 					/>
 				)}
 			</Box>
