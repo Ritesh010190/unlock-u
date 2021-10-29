@@ -1,3 +1,4 @@
+import { Diagram } from '@syncfusion/ej2-diagrams';
 import { DiagramHelperUtil, DiagramHelperUtil as Util, MapTypes } from './diagram-helper-util';
 import { DiagramOkrHelper } from './diagram-okr-helper';
 let diagramIns: any;
@@ -105,8 +106,15 @@ export class DiagramLayoutHelper {
 		// DiagramHelperUtil.TimerEnd('overview update start');
 	}
 	GetStartY(di: any, node: any) {
-		if (!this.startY)
-			this.startY = -(di.scroller.transform.ty + 450);
+		if (!this.startY) {
+			this.startY = -10;//-(di.scroller.transform.ty + 450);
+			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+				this.startY = -8;
+			}
+			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
+				this.startY = 10;
+			}
+		}
 		return this.startY;
 	}
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {
@@ -356,7 +364,7 @@ export class DiagramLayoutHelper {
 		return selectednode;
 	}
 
-	GetMaxHeightOFOKR(diagramInstance: any, myokr: any, vSpace: any) {
+	GetMaxHeightOFOKR(diagramInstance: Diagram, myokr: any, vSpace: any) {
 		var childs = this.GetChildNodes(diagramInstance, myokr);
 		var parents = this.GetParentNodesForGetMaxHeight(diagramInstance, myokr);
 		childs = childs.concat(parents);
@@ -412,7 +420,8 @@ export class DiagramLayoutHelper {
 				diagramInstance.zoomTo(zoom);
 				DiagramHelperUtil.RefreshUI(diagramInstance);
 			}
-			diagramInstance.pan(0, 5000);
+
+			//diagramInstance.pan(0, 5000);
 			////if (DiagramHelperUtil.MapType !== MapTypes.UltraCompactViewOkr) {
 			// diagramInstance.scrollSettings = {
 			// 	verticalOffset: (this.startY),
