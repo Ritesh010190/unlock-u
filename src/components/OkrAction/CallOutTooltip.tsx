@@ -5,7 +5,16 @@ import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
-	const { open, timer, iconForText } = props;
+	const {
+		open,
+		timer,
+		iconForText,
+		handlePrev,
+		handleNext,
+		showPrevious = false,
+		showNext = false,
+		showDone = false,
+	} = props;
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
@@ -44,6 +53,9 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 								{iconForText && <WavingHandIcon />}
 								{props.text}
 							</Typography>
+							{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
+							{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
+							{showDone && <OKRButton className='done-btn' text={`Next`} handleClick={handleClose} />}
 						</>
 					</ClickAwayListener>
 				</Grow>

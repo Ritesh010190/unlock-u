@@ -1661,6 +1661,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					timer={callOut.timer}
 					placement={callOut.placement}
 					classname={callOut.classname}
+					handlePrev={() => {}}
+					handleNext={() => {}}
+					showNext={true}
+					showPrevious={true}
 				/>
 			)}
 		</Fragment>

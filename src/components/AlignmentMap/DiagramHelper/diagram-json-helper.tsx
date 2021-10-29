@@ -1,3 +1,6 @@
+export enum TemplateType {
+	Okr = 1,
+}
 export class DiagramJsonHelper {
 	static bindProps = {
 		okrId: 'objectiveUniqueId',
