@@ -57,7 +57,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
 	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
-	let { currentYear } = getQuarterStartEnd();
+	//let { currentYear } = getQuarterStartEnd();
+	let currentYear = getLocalStorageItem('currentYear');
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
 		assignmentTypeId: 0,
@@ -1034,14 +1035,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
-			) : (okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList) && !props.createKr ? (
+			) : (okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr) && !props.createKr ? (
 				<Box className='obj-progress'>
 					<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 						<Typography>{t('notSubmitted')}</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
-							value={okr.score}
+							value={props.newKr ? 0 : okr.score}
 							valueLabelDisplay='off'
 							marks={false}
 							step={10}

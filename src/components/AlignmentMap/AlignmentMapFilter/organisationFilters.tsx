@@ -28,7 +28,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
 			const copy = JSON.parse(JSON.stringify(directReportResult));
-
+			// copy.shift();
 			let filters = copy
 				.filter((item: any) => item.employeeId !== userDetail.employeeId)
 				.map((item: any) => ({
@@ -37,7 +37,6 @@ const OrganisationFilters: React.FC<any> = (props) => {
 					backGroundColorCode: item.backGroundColorCode,
 					colorCode: item.colorCode,
 				}));
-
 			filters = uniqBy(filters, 'organisationId');
 			setOrganisations(filters);
 		}

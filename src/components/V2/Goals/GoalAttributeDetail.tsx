@@ -356,13 +356,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				teamId: 0,
 				teamName: '',
 				teamOkrRequests: [],
-				owner: loggedInUserDetail.employeeId,
-				ownerDesignation: loggedInUserDetail.designation,
-				ownerEmailId: loggedInUserDetail.employeeId,
-				ownerFirstName: loggedInUserDetail.firstName,
-				ownerLastName: loggedInUserDetail.lastName,
-				ownerImagePath: loggedInUserDetail.imagePath,
-				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -661,8 +654,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const setDeletedNodes = (nodes: any) => {
-		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
+		setGoalsAttribute({
+			...goalsAttribute,
+			teamOkrRequests: nodes,
+			owner: loggedInUserDetail.employeeId,
+			ownerDesignation: loggedInUserDetail.designation,
+			ownerEmailId: loggedInUserDetail.employeeId,
+			ownerFirstName: loggedInUserDetail.firstName,
+			ownerLastName: loggedInUserDetail.lastName,
+			ownerImagePath: loggedInUserDetail.imagePath,
+			ownerEmployeeCode: loggedInUserDetail.employeeCode,
+		});
 		objectiveDetail.teamOkrRequests = nodes;
+		objectiveDetail.owner = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerDesignation = loggedInUserDetail.designation;
+		objectiveDetail.ownerEmailId = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerFirstName = loggedInUserDetail.firstName;
+		objectiveDetail.ownerLastName = loggedInUserDetail.lastName;
+		objectiveDetail.ownerImagePath = loggedInUserDetail.imagePath;
+		objectiveDetail.ownerEmployeeCode = loggedInUserDetail.employeeCode;
 		setSelectedTeams(nodes);
 	};
 
@@ -1435,8 +1445,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
@@ -1486,8 +1496,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
@@ -1498,8 +1508,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={''}
 								showLabel={true}
-								minDate={objectiveDetail.startDate}
-								maxDate={currentCycleEndDate}
+								minDate={getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								)}
+								maxDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: new Date(currentCycleEndDate)
+								}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
@@ -1641,6 +1661,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					timer={callOut.timer}
 					placement={callOut.placement}
 					classname={callOut.classname}
+					handlePrev={() => {}}
+					handleNext={() => {}}
+					showNext={true}
+					showPrevious={true}
 				/>
 			)}
 		</Fragment>

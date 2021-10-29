@@ -254,6 +254,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 											: 'contributor-details-popover'
 									}
 									alignmentMapPopover={alignmentmapTab ? true : false}
+									popupView={0}
 								/>
 							)}
 						</Box>
