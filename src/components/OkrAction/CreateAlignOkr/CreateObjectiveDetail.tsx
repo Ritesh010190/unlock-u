@@ -120,22 +120,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [showKrCallouts, setShowKrCallouts] = useState(false);
 	const [showKrSettingCallouts, setShowKrSettingCallouts] = useState(false);
-	const [showKrDrawerTeam, setshowKrDrawerTeam] = useState(false);
-	const [showKrDrawerTitle, setshowKrDrawerTitle] = useState(false);
-	const [showKrDrawerDueDate, setshowKrDrawerDuedate] = useState(false);
-	const [showKrmeasurement, setshowKrmeasurement] = useState(false);
-	const [showKrcontributors, setshowKrcontributors] = useState(false);
 
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
 	const nextCallout = (currentCallout: string) => {
 		setShowKrCallouts(false);
 		setShowKrSettingCallouts(false);
-		setshowKrDrawerTeam(false);
-		setshowKrDrawerTitle(false);
-		setshowKrDrawerDuedate(false);
-		setshowKrmeasurement(false);
-		setshowKrcontributors(false);
+
 		if (currentCallout === 'okrTitle') {
 			setAnchorElCallouts(inputRefOkrSetting.current);
 			setCallOut({
@@ -153,14 +144,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setShowKrCallouts(true);
 		} else if (currentCallout === 'krTitle') {
 			setShowKrSettingCallouts(true);
-		} else if (currentCallout === 'krTeamText') {
-			setshowKrDrawerTitle(true);
-		} else if (currentCallout === 'KrTitleText') {
-			setshowKrDrawerDuedate(true);
-		} else if (currentCallout === 'KrDueDate') {
-			setshowKrmeasurement(true);
-		} else if (currentCallout === 'Krmeasurement') {
-			setshowKrcontributors(true);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
@@ -350,16 +333,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							showKrSettingCallouts={showKrSettingCallouts}
 							setShowKrSettingCallouts={setShowKrSettingCallouts}
 							setShowKrCallouts={setShowKrCallouts}
-							setshowKrDrawerTeam={setshowKrDrawerTeam}
-							setshowKrDrawerTitle={setshowKrDrawerTitle}
-							showKrDrawerTeam={showKrDrawerTeam}
-							showKrDrawerTitle={showKrDrawerTitle}
-							showKrDrawerDueDate={showKrDrawerDueDate}
-							setshowKrDrawerDuedate={setshowKrDrawerDuedate}
-							setshowKrcontributors={setshowKrcontributors}
-							setshowKrmeasurement={setshowKrmeasurement}
-							showKrcontributors={showKrcontributors}
-							showKrmeasurement={showKrmeasurement}
 							index={index}
 							{...props}
 						/>

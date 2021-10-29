@@ -68,11 +68,6 @@ interface CreateKeyResultProps {
 	setShowKrSettingCallouts?: (item: any) => void;
 	setShowKrCallouts?: (item: any) => void;
 	index?: any;
-	showKrDrawerTitle?: any;
-	showKrDrawerTeam?: any;
-	showKrDrawerDueDate?: any;
-	showKrcontributors?: any;
-	showKrmeasurement?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -102,11 +97,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKrSettingCallouts,
 		setShowKrCallouts,
 		index,
-		showKrDrawerTitle,
-		showKrDrawerTeam,
-		showKrDrawerDueDate,
-		showKrcontributors,
-		showKrmeasurement,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -596,11 +586,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
-							showKrDrawerTeam={showKrDrawerTeam}
-							showKrDrawerTitle={showKrDrawerTitle}
-							showKrDrawerDueDate={showKrDrawerDueDate}
-							showKrcontributors={showKrcontributors}
-							showKrmeasurement={showKrmeasurement}
 							{...props}
 						/>
 					)}
