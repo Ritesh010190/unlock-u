@@ -130,14 +130,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		]);
 	};
 
-	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
-		const { value } = e.target;
-		setNewKeyList((prevList: any) => {
-			const list = [...prevList];
-			const index = list.findIndex((ele: any) => ele.id === item.id);
-			list[index] = { ...list[index], keyDescription: value };
-			return list;
-		});
+	const handleNewKeyResultChange = useCallback((value: any, key: any, item: any) => {
+		console.log(value, key);
+		if (key.trim()) {
+			setNewKeyList((prevList: any) => {
+				const list = [...prevList];
+				const index = list.findIndex((ele: any) => ele.id === item.id);
+				list[index][key] = value;
+				return list;
+			});
+		}
 	}, []);
 
 	const deleteNewKeyResult = (okr: any, item: any) => {
@@ -465,6 +467,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			} else if (modalPropsOKR.type === 'updateDateForKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
 				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 2);
+			} else if (modalPropsOKR.type === 'updateDateForKRNew') {
+				handleNewKeyResultChange(modalPropsOKR.data.date, 'dueDate', modalPropsOKR.data.okr);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -971,6 +975,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{!isLocked &&
 														!showArchiveList &&
 														!currentUser &&
+														kr.keyDescription &&
+														kr.keyDescription.trim() !== '' &&
 														// kr.teamId !== Enums.ZERO &&
 														(kr?.owner === userDetail?.employeeId ||
 															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
@@ -1095,7 +1101,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																rows={1}
 																placeholder='Add Key Result'
 																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-																onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+																onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
 																error={isAddClicked && !Boolean(item.keyDescription)}
 																autoFocus
 																onFocus={handleKRFocus}
@@ -1169,6 +1175,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	{!isLocked &&
 																	!showArchiveList &&
 																	!currentUser &&
+																	item.keyDescription &&
+																	item.keyDescription.trim() !== '' &&
 																	(item?.owner === userDetail?.employeeId ||
 																		(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 																			okr.teamId !== Enums.ZERO &&
@@ -1178,16 +1186,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			id={'kr-due-date'}
 																			value={item.dueDate}
 																			handleDateChange={(date: any) => {
-																				if (item.contributors.length > 1) {
+																				if (item.contributors.length > 0) {
 																					setModalPropsOKR({
 																						open: true,
-																						type: 'updateDateForKR',
+																						type: 'updateDateForKRNew',
 																						message: t('updateKRAttribute'),
 																						module: 'user',
 																						data: { date: date, okr: item },
 																					});
 																				} else {
-																					updateDashboardDueDate(date, item, 2);
+																					handleNewKeyResultChange(date, 'dueDate', item);
 																				}
 																			}}
 																			name={''}

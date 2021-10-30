@@ -10,6 +10,7 @@ import {
 	formatDate,
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
+	getMonthDate,
 	getReadTimer,
 	getUserDetails,
 	getUserName,
@@ -150,16 +151,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	// 	setOpenCalender(false);
 	// 	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
 	// };
-	const handleDateCloseModal = (date: Date, type: Number) => {
+	const handleDateCloseModal = (event: any, type: Number) => {
 		if (type === 1) {
-			if (modalPropsOKR.type === 'updateDateForOKR') {
-				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-				setOpenCalender(false);
-			} else if (modalPropsOKR.type === 'updateDateForKR') {
+			if (modalPropsOKR.type === 'updateDateForKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
 				setOpenCalender(false);
-				updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+				updateFormDetail(modalPropsOKR.data.okr, 'dueDate', formatDate(new Date(modalPropsOKR.data.date)), false, {});
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -457,36 +454,40 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>
-													<DatePicker
-														value={keyData.dueDate}
-														handleDateChange={(date: any) => {
-															if (keyData?.contributors.length >= 1) {
-																setModalPropsOKR({
-																	open: true,
-																	type: 'updateDateForKR',
-																	message: t('updateKRAttribute'),
-																	module: 'user',
-																	data: { date: date, okr: keyData },
-																});
-															} else {
-																setOpenCalender(false);
-																updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-															}
-														}}
-														name={''}
-														showLabel={false}
-														minDate={new Date(objectiveStartDate || new Date())}
-														maxDate={new Date(objectiveEndDate || new Date())}
-														error={''}
-														helperText={''}
-														format='MMM d'
-														disableToolbar={false}
-														open={openCalender}
-														handleKeyboardButtonClick={handleKeyboardButtonClick}
-														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-														module='add-key'
-													/>
+													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
+														<DatePicker
+															value={keyData.dueDate}
+															handleDateChange={(date: any) => {
+																if (keyData?.contributors.length >= 1) {
+																	setModalPropsOKR({
+																		open: true,
+																		type: 'updateDateForKR',
+																		message: t('updateKRAttribute'),
+																		module: 'user',
+																		data: { date: date, okr: keyData },
+																	});
+																} else {
+																	setOpenCalender(false);
+																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+																}
+															}}
+															name={''}
+															showLabel={false}
+															minDate={new Date(objectiveStartDate || new Date())}
+															maxDate={new Date(objectiveEndDate || new Date())}
+															error={''}
+															helperText={''}
+															format='MMM d'
+															disableToolbar={false}
+															open={openCalender}
+															handleKeyboardButtonClick={handleKeyboardButtonClick}
+															durationCycleDetail={durationCycleDetail}
+															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+															module='add-key'
+														/>
+													) : (
+														getMonthDate(keyData.dueDate)
+													)}
 												</Box>
 												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 											</Box>
