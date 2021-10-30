@@ -101,6 +101,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const year = getLocalStorageItem('currentYear');
 	const currentUser: any = getCurrentUserDetails();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
@@ -145,9 +146,21 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
 	}, [keyAttribute]);
 
-	const handleKRDateChange = (date: Date, _name: String) => {
-		setOpenCalender(false);
-		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+	// const handleKRDateChange = (date: Date, _name: String) => {
+	// 	setOpenCalender(false);
+	// 	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+	// };
+	const handleDateCloseModal = (date: Date, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForOKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+			} else if (modalPropsOKR.type === 'updateDateForKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
@@ -444,7 +457,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												<Box className='calender-date'>
 													<DatePicker
 														value={keyData.dueDate}
-														handleDateChange={handleKRDateChange}
+														handleDateChange={(date: any) => {
+															if (keyData?.contributors.length >= 1) {
+																setModalPropsOKR({
+																	open: true,
+																	type: 'updateDateForKR',
+																	message: t('updateKRAttribute'),
+																	module: 'user',
+																	data: { date: date, okr: keyData },
+																});
+															} else {
+																//updateFormDetail(date, item);
+															}
+														}}
 														name={''}
 														showLabel={false}
 														minDate={new Date(objectiveStartDate || new Date())}
@@ -549,6 +574,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							message={modalProps.message}
 							handleCloseModal={handleCloseModal}
 							modalOpen={modalProps.open}
+						/>
+					)}
+					{modalPropsOKR.open && (
+						<AlertDialog
+							module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+							message={modalPropsOKR.message}
+							handleCloseModal={handleDateCloseModal}
+							modalOpen={modalPropsOKR.open}
 						/>
 					)}
 				</Fragment>

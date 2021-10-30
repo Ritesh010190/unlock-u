@@ -461,16 +461,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr);
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 1);
+			} else if (modalPropsOKR.type === 'updateDateForKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 2);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
 
-	const updateDashboardDueDate = async (dueDate: any, okr: any) => {
+	const updateDashboardDueDate = async (dueDate: any, okr: any, type: Number) => {
 		const data = {
-			goalType: 1,
-			goalId: okr.goalObjectiveId,
+			goalType: type,
+			goalId: okr.goalObjectiveId || okr.goalKeyId || 0,
 			endDate: formatDate(dueDate),
 			startDate: formatDate(okr.startDate),
 		};
@@ -978,13 +981,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																id={'kr-due-date'}
 																value={kr.dueDate}
 																handleDateChange={(date: any) => {
-																	setModalPropsOKR({
-																		open: true,
-																		type: 'updateDateForKR',
-																		message: t('updateKRAttribute'),
-																		module: 'user',
-																		data: { date: date, okr: kr },
-																	});
+																	if (kr.contributors.length > 1) {
+																		setModalPropsOKR({
+																			open: true,
+																			type: 'updateDateForKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: date, okr: kr },
+																		});
+																	} else {
+																		updateDashboardDueDate(date, kr, 2);
+																	}
 																}}
 																name={''}
 																showLabel={true}
@@ -992,7 +999,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																maxDate={new Date(kr.dueDate || new Date())}
 																error={''}
 																helperText={''}
-																format='MMM d, yyyy'
+																format='MMM d'
 																disableToolbar={false}
 																durationCycleDetail={props.durationCycleDetail}
 																handleEndOfMonthDateSelection={(details: any) => {}}
@@ -1158,7 +1165,46 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 														<ListItem className='okr-col3 newKrList'>
 															<Box className='date-settings'>
-																<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+																<Box className='calender-date'>
+																	{!isLocked &&
+																	!showArchiveList &&
+																	!currentUser &&
+																	(item?.owner === userDetail?.employeeId ||
+																		(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+																			okr.teamId !== Enums.ZERO &&
+																			okr?.createdBy === userDetail?.employeeId) ||
+																		checkCanAddKr(okr, item)) ? (
+																		<DatePicker
+																			id={'kr-due-date'}
+																			value={item.dueDate}
+																			handleDateChange={(date: any) => {
+																				if (item.contributors.length > 1) {
+																					setModalPropsOKR({
+																						open: true,
+																						type: 'updateDateForKR',
+																						message: t('updateKRAttribute'),
+																						module: 'user',
+																						data: { date: date, okr: item },
+																					});
+																				} else {
+																					updateDashboardDueDate(date, item, 2);
+																				}
+																			}}
+																			name={''}
+																			showLabel={true}
+																			minDate={new Date(item.startDate || new Date())}
+																			maxDate={new Date(item.dueDate || new Date())}
+																			error={''}
+																			helperText={''}
+																			format='MMM d'
+																			disableToolbar={false}
+																			durationCycleDetail={props.durationCycleDetail}
+																			handleEndOfMonthDateSelection={(details: any) => {}}
+																		/>
+																	) : (
+																		getMonthDate(item.dueDate)
+																	)}
+																</Box>
 																<Typography variant='body2'>
 																	{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
 																</Typography>
