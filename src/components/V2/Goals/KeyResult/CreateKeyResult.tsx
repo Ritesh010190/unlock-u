@@ -155,8 +155,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
 				updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+				setOpenCalender(false);
 			} else if (modalPropsOKR.type === 'updateDateForKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				setOpenCalender(false);
 				updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
 			}
 		}
@@ -467,7 +469,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																	data: { date: date, okr: keyData },
 																});
 															} else {
-																//updateFormDetail(date, item);
+																setOpenCalender(false);
+																updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
 															}
 														}}
 														name={''}
