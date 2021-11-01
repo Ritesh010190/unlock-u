@@ -44,7 +44,7 @@ const mapStateToProps = (state) => {
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
 
-		licenseDetails: state.usersReducer.licenseDetails
+		licenseDetails: state.usersReducer.licenseDetails,
 	};
 };
 
