@@ -306,39 +306,41 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
 															label={t('leastProgress')}
 														/>
-														<Box className='since-days-radio'>
-															<Typography variant='body2'>{t('sinceDays')}</Typography>
-															<RadioGroup
-																aria-label='sincedays'
-																name='sincedays'
-																value={sortValue}
-																onChange={handleSortChange}
-															>
-																<List>
-																	<ListItem key={`Chk2`}>
-																		<FormControlLabel
-																			value='leastprogress7days'
-																			control={<Radio disabled={directReportResultStatus === 'pending'} />}
-																			label='07'
-																		/>
-																	</ListItem>
-																	<ListItem key={`Chk3`}>
-																		<FormControlLabel
-																			value='leastprogress15days'
-																			control={<Radio disabled={directReportResultStatus === 'pending'} />}
-																			label='15'
-																		/>
-																	</ListItem>
-																	<ListItem key={`Chk4`}>
-																		<FormControlLabel
-																			value='leastprogress30days'
-																			control={<Radio disabled={directReportResultStatus === 'pending'} />}
-																			label='30'
-																		/>
-																	</ListItem>
-																</List>
-															</RadioGroup>
-														</Box>
+														{viewPage !== 'okrDashboard' &&
+															<Box className='since-days-radio'>
+																<Typography variant='body2'>{t('sinceDays')}</Typography>
+																<RadioGroup
+																	aria-label='sincedays'
+																	name='sincedays'
+																	value={sortValue}
+																	onChange={handleSortChange}
+																>
+																	<List>
+																		<ListItem key={`Chk2`}>
+																			<FormControlLabel
+																				value='leastprogress7days'
+																				control={<Radio disabled={directReportResultStatus === 'pending'} />}
+																				label='07'
+																			/>
+																		</ListItem>
+																		<ListItem key={`Chk3`}>
+																			<FormControlLabel
+																				value='leastprogress15days'
+																				control={<Radio disabled={directReportResultStatus === 'pending'} />}
+																				label='15'
+																			/>
+																		</ListItem>
+																		<ListItem key={`Chk4`}>
+																			<FormControlLabel
+																				value='leastprogress30days'
+																				control={<Radio disabled={directReportResultStatus === 'pending'} />}
+																				label='30'
+																			/>
+																		</ListItem>
+																	</List>
+																</RadioGroup>
+															</Box>
+														}
 													</ListItem>
 													<ListItem key={`Chk5`}>
 														<FormControlLabel

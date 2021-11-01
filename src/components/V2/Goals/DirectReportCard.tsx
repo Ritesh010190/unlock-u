@@ -7,9 +7,10 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { getUserDetails } from '../../../config/utils';
 import { HOME, USER_VIEW } from '../../../config/app-url';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const DirectReportCard: React.FC<any> = (props) => {
-	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t } = props;
+	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t, alignmentFilterData, directReportFilter } = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);
 	const [allSelected, setAllSelected] = useState<boolean>(true);
@@ -18,42 +19,117 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [feedbackData, setFeedbackData] = useState([]);
 	const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
 	const [attentionCount, setAttentionCount] = useState<Number>(0);
+	const [isFilterApplied, setIsFilterApplied] = useState<boolean>(false);
+	const [currentFilter, setCurrentFilter] = useState<any>({});
 
 	useEffect(() => {
-		if (directReportResult && directReportResult.length > 1) {
+		if (directReportResult && directReportResult.length > 0) {
 			let cloneReports = JSON.parse(JSON.stringify(directReportResult));
-			// removed first item as it is not required for this page
-			let removeFirstItem = cloneReports.slice(1, cloneReports.length);
-			let sortData = removeFirstItem.sort(
-				(a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName)
-			);
-			let getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
-			setAttentionCount(getAttentionData.length);
+			// removed loggedIn user from the list
+			let filterItem = cloneReports.filter((item:any) => item.employeeId !== userDetail.employeeId);
+			let sortData = filterItem;
+			let setFilters = filterItem;
+			if(!isFilterApplied){
+				sortData = filterItem.sort(
+					(a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName)
+				);
+				setFilters = createFilters(sortData);
+				setCopyOriginalData(sortData);
+				setOrganizations(sortData);
+				setfilters(setFilters);
+				let getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
+				setAttentionCount(getAttentionData.length);
+			}else{
+				let filterSelected = createFilters(sortData);
+				let activeSelectedFilter = currentFilter?.organizationName ? filterSelected.map((item:any) => {
+					if(item.organizationName === currentFilter.organizationName){
+						return {
+							...item,
+							isActive: true,
+						}
+					}
+					return {
+						...item,
+						isActive: false,
+					};
+				}) : filterSelected;
 
-			setCopyOriginalData(sortData);
-			let flags: any = {};
-			let newPlaces = sortData.filter((item: any) => {
-				if (flags[item?.organizationName]) {
-					return false;
+				setFilters = activeSelectedFilter.sort((a:any, b:any) => b.isActive - a.isActive);
+				setfilters(setFilters);
+				
+				setCopyOriginalData(sortData);
+				//filter
+				let getAttentionData;
+				if(currentFilter?.organizationName){
+					let filteredCardsData = sortData.filter((list: any) => list.organisationId === setFilters[0].organisationId);
+					getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
+					setOrganizations(filteredCardsData);
+					setAttentionCount(getAttentionData.length);
+				}else{
+					getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
+					setAttentionCount(getAttentionData.length);
+					setOrganizations(sortData);
 				}
-				flags[item?.organizationName] = true;
-				return true;
-			});
-			setOrganizations(sortData);
-			setfilters(newPlaces);
+			}
 		}
 	}, [directReportResult]);
+
+	/**
+	 * 
+	 * @param data Array list of reports data
+	 * @returns Array
+	 */
+	const createFilters = (data:any) => {
+		let flags: any = {};
+		let newFilters = data.filter((item: any) => {
+			if (flags[item?.organizationName]) {
+				return false;
+			}
+			flags[item?.organizationName] = true;
+			return true;
+		});
+		return newFilters;
+	}
 
 	/**
 	 * fetch Directs Reports one time
 	 */
 	useEffect(() => {
 		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
-		if (fetchDirectsReportsMap) {
+		if (fetchDirectsReportsMap && !alignmentFilterData.length && !directReportFilter) {
 			fetchDirectsReportsMap(data);
+			setCurrentFilter({});
+			setIsFilterApplied(false);
 			removeLocalStorageItem('backUrl');
 		}
-	}, []);
+	}, [alignmentFilterData]);
+
+	/**
+	 * return request data based on filters selected
+	 * @returns String
+	 */
+	const makeFilter = () => {
+		let filters = alignmentFilterData.length
+			? alignmentFilterData
+					.filter((item: any) => item.isChecked)
+					.map((item: any) => `searchTexts=${item.code}`)
+					.join('&')
+			: '';
+		return (filters = filters ? `&${filters}` : '');
+	};
+
+	/**
+	 * get filter sort by filter value
+	 */
+	useEffect(() => {
+		if(alignmentFilterData.length || directReportFilter){
+			const filters = makeFilter();
+			const sortBy = directReportFilter ? `&sortBy=${directReportFilter}` : '';
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}${filters}${sortBy}`;
+			fetchDirectsReportsMap(data);
+			setIsFilterApplied(true);
+		}
+	}, [directReportFilter, alignmentFilterData]);
 
 	/**
 	 * Method for handling filters click
@@ -66,9 +142,12 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		if (type === 'all') {
 			let filterdata = [...filters];
 			filterdata.map((item: any) => (item.isActive = false));
+			let getAttentionData = copyOriginalData.filter((item: any) => item.progress === 1 || item.progress === 2);
+			setAttentionCount(getAttentionData.length);
 			setAllSelected(true);
 			setOrganizations(copyOriginalData);
 			setfilters(filterdata);
+			setCurrentFilter({});
 			return;
 		}
 		let filterdata = [...filters];
@@ -77,6 +156,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		filterdata.map((orgs: any) => {
 			if (orgs.organisationId === orgId) {
 				orgs.isActive = true;
+				setCurrentFilter(orgs);
 			}
 		});
 
@@ -104,20 +184,6 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setAttentionCount(0);
 	};
 
-	// const scrollListHeader = (e: any) => {
-	// 	let listobjelement = document.getElementById('direct-report-list-header');
-	// 	let listtopPos = listobjelement?.offsetTop;
-	// 	listtopPos = listtopPos ? listtopPos - 200 : 0;
-	// 	if (window.pageYOffset > listtopPos) {
-	// 		listobjelement?.classList.add('okr-listing-top-wrap');
-	// 	} else {
-	// 		listobjelement?.classList.remove('okr-listing-top-wrap');
-	// 	}
-	// };
-	// React.useEffect(() => {
-	// 	window.addEventListener('scroll', scrollListHeader);
-	// });
-
 	return (
 		<Fragment>
 			{/* Filters */}
@@ -141,20 +207,33 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			</Box>
 
 			{/* Cards listing */}
-			<Box className='okr-card-main okr-directReport'>
-				{organizations &&
-					organizations.length > 0 &&
-					organizations.map((item: any, index: any) => (
-						<OKRTabPanelCard
-							handleGiveFeedBack={handleGiveFeedBack}
-							panelUsed={HOME}
-							{...props}
-							data={item}
-							userDetail={userDetail}
-							t={t}
-						/>
-					))}
-			</Box>
+			{directReportResultStatus && directReportResultStatus === 'success' && (
+				organizations && organizations.length > 0 ? 
+				<Box className='okr-card-main okr-directReport'>
+					{organizations.map((item: any, index: any) => (
+							<OKRTabPanelCard
+								handleGiveFeedBack={handleGiveFeedBack}
+								panelUsed={HOME}
+								{...props}
+								data={item}
+								userDetail={userDetail}
+								t={t}
+							/>
+						)) 
+					}
+				</Box> :
+				<Box display='flex' justifyContent='center'>
+					<Box className='no-record-message' textAlign='center'>
+						<Typography variant='h2' component='h2'>
+							{t('CommonOOPS')}
+						</Typography>
+						<Typography variant='h3'>{t('allDone')}</Typography>
+						<Typography>{t('noOkr')}</Typography>
+						<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					</Box>
+				</Box>
+			)
+			}
 		</Fragment>
 	);
 };
