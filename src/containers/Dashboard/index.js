@@ -48,6 +48,7 @@ import {
 	changeOwnerData,
 	getRecentContributordDetail,
 	virtualAlignment,
+	getArchiveDetail,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -144,6 +145,8 @@ const mapStateToProps = (state) => {
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 		cycleDetailsAction: state.commonReducer.cycleObj,
+		archiveList: state.okrReducer.archiveList,
+		archiveListStatus: state.okrReducer.archiveListStatus,
 	};
 };
 
@@ -234,6 +237,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboardingCount,
 			getOnboardingCount,
 			updateObjetciveDueDate,
+			getArchiveDetail,
 		},
 		dispatch
 	);

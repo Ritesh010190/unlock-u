@@ -64,6 +64,11 @@ interface CreateKeyResultProps {
 	setCallOut?: (item: any) => void;
 	setAnchorElCallouts?: (item: any) => void;
 	initialCallout?: any;
+	showKrCallouts?: any;
+	showKrSettingCallouts?: any;
+	setShowKrSettingCallouts?: (item: any) => void;
+	setShowKrCallouts?: (item: any) => void;
+	index?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -88,6 +93,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setCallOut,
 		setAnchorElCallouts,
 		initialCallout,
+		showKrCallouts,
+		showKrSettingCallouts,
+		setShowKrSettingCallouts,
+		setShowKrCallouts,
+		index,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -337,9 +347,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => {
 		setKrFocus(true);
-		if (keyData.keyDescription.length === 0) {
-			callOutkrTypes();
-		}
+		// if (keyData.keyDescription.length === 0) {
+		// 	callOutkrTypes();
+		// }
 	};
 	const handleKRBlur = () => setKrFocus(false);
 
@@ -347,19 +357,39 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const inputRefKrType: any = useRef();
 	const inputRefkrSetting: any = useRef();
 	useEffect(() => {
-		//Callout for Setting KR Icon
-		if (inputRefkrSetting && keyData?.isTyped && isAutoSaving === false && keyData.keyDescription.length !== 0) {
-			setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
-			setCallOut &&
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('settingKrGuidedText')),
-					text: `${t('settingKrGuidedText')}`,
-					placement: '',
-					classname: 'setting-kr-guidedtext',
-				});
+		if (showKrCallouts) {
+			callOutkrTypes();
 		}
-	}, [keyData, isAutoSaving]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showKrCallouts]);
+
+	useEffect(() => {
+		//Callout for Setting KR Icon
+		if (showKrSettingCallouts) {
+			calloutsKrSetting();
+		}
+	}, [showKrSettingCallouts]);
+	useEffect(() => {
+		if (keyData?.isTyped && isAutoSaving === true) {
+			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+			setShowKrCallouts && setShowKrCallouts(false);
+		}
+	}, [isAutoSaving, keyData.isTyped]);
+	const calloutsKrSetting = () => {
+		setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
+		setCallOut &&
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('settingKrGuidedText')),
+				text: `${t('settingKrGuidedText')}`,
+				placement: '',
+				classname: 'setting-kr-guidedtext',
+				currentCallout: 'krSetting',
+				prev: true,
+				done: true,
+			});
+	};
+
 	const callOutkrTypes = () => {
 		setAnchorElCallouts && setAnchorElCallouts(inputRefKrType.current);
 		setCallOut &&
@@ -376,6 +406,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}`,
 				placement: '',
 				classname: 'create-title-guidedtext',
+				currentCallout: 'krTitle',
+				prev: true,
+				next: true,
+				done: false,
 			});
 	};
 
@@ -551,7 +585,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									)}
 								</Typography>
 							) : (
-								<></>
+								<>
+									{/* This is non clickable button to show callouts */}
+									{index === 0 && (
+										<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
+											<OKRButton
+												className='settings-btn settings-btn-disable'
+												handleClick={(e) => {}}
+												icon={<SettingsIcon />}
+												text={t('attributesLabel')}
+											/>
+										</Typography>
+									)}
+								</>
 							)}
 						</Box>
 					)}

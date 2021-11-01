@@ -82,9 +82,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		}
 	}, [props.onboardingCount]);
 	const inputRefOkrDescription: any = useRef();
-	useEffect(() => {
+	/*useEffect(() => {
 		if (open) {
-			//Callout for OKR Title Field
 			setAnchorElCallouts && setAnchorElCallouts(inputRefOkrDescription.current);
 			setCallOut &&
 				setCallOut({
@@ -105,7 +104,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 					classname: '',
 				});
 		}
-	}, [open]);
+	}, [open]);*/
 	return (
 		<Fragment>
 			{open ? (
