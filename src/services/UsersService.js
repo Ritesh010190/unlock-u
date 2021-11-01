@@ -18,6 +18,7 @@ import {
 	UPDATE_PROFILE_PIC,
 	UPDATE_PROFILE_PASSWORD,
 	DELETE_PROFILE_PIC,
+	LICENSE_DETAILS,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
@@ -33,6 +34,7 @@ export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZ
 export const downloadUserSampleAPI = (data) => getRequest(`${DOWNLOAD_USER_SAMPLE}`, data);
 export const uploadUserAPI = (data) => postRequest(`${UPLOAD_BULK_USER}`, data);
 export const getDesignationAPI = (data) => getRequest(`${GET_DESIGNATION}?${data}`, data);
+export const getLicenseAPI = (data) => getRequest(`${LICENSE_DETAILS}?${data}`, data);
 
 export const getProfileAPI = (data) => getRequest(`${GET_PROFILE}?${data}`, data);
 export const updateProfileAPI = (data) => putRequest(`${UPDATE_PROFILE}`, data);

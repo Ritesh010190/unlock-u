@@ -43,6 +43,8 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
+
+		licenseDetails: state.usersReducer.licenseDetails
 	};
 };
 
