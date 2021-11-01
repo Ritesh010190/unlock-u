@@ -217,10 +217,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 							{treeNodesData != null && treeNodesData.length > 0 ? (
 								<Fragment>
 									<ListItem className='teams-kr-tag' id={`custom-scroll-id-${treeNodesData[0].id}`}>
-															<ListItemText>
-																<UserInfo userInfo={treeNodesData[0]} chartProps={props} />
-															</ListItemText>
-														</ListItem>
+										<ListItemText>
+											<UserInfo userInfo={treeNodesData[0]} chartProps={props} />
+										</ListItemText>
+									</ListItem>
 									<Box className='contributor-search'>
 										<GlobalSearch
 											{...props}
@@ -262,9 +262,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																	}
 																/>
 															</ListItemIcon>
-															<ListItemText className='teams-select-all'>
-																Select All
-															</ListItemText>
+															<ListItemText className='teams-select-all'>Select All</ListItemText>
 														</ListItem>
 														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 															<List component='div' disablePadding>

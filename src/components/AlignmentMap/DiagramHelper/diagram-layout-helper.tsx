@@ -7,7 +7,7 @@ let nodeExpandedStr = 'IsNodeExpanded';
 let nodeVirtualExpandedStr = 'IsNodeVirtualExpanded';
 export class DiagramLayoutHelper {
 	startY: any;
-	constructor(diagramInstance: any) { }
+	constructor(diagramInstance: any) {}
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
@@ -105,8 +105,7 @@ export class DiagramLayoutHelper {
 		// DiagramHelperUtil.TimerEnd('overview update start');
 	}
 	GetStartY(di: any, node: any) {
-		if (!this.startY)
-			this.startY = -(di.scroller.transform.ty + 450);
+		if (!this.startY) this.startY = -(di.scroller.transform.ty + 450);
 		return this.startY;
 	}
 	LayoutOnExpOrCOl(diagramInstance: any, diagramOkrHelper: any, selectednode: any, isContributor: any) {

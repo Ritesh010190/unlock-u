@@ -429,7 +429,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											(!objectiveDetail?.objectiveName &&
 												objectiveDetail?.objectiveName?.length === 0 &&
 												!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
-											(isAutoSaving) ||
+											isAutoSaving ||
 											objectiveDetail?.objectiveName?.trim() === ''
 										}
 										inputRef={inputRefKrType}
