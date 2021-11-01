@@ -10,6 +10,7 @@ import {
 	Checkbox,
 	TablePagination,
 	Tooltip,
+	Box,
 } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import UserImage from '../../../images/my-user-bg.svg';
@@ -618,15 +619,28 @@ export default function Users(props) {
 									</List>
 								</div>
 							))}
-						<TablePagination
-							component='div'
-							className='user-list-pagination'
-							count={props.listUsersResult.totalRecords}
-							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
-							rowsPerPage={pageSize}
-							onChangeRowsPerPage={handleChangeRowsPerPage}
-						/>
+						<Box class='user-list-details'>
+							<Box class='licenses-details'>
+								<Typography>
+									Licenses Purchased: <strong>1000</strong>
+								</Typography>
+								<Typography>
+									Active User(s): <strong>743</strong>
+								</Typography>
+								<Typography>
+									Available License(s): <strong>257</strong>
+								</Typography>
+							</Box>
+							<TablePagination
+								component='div'
+								className='user-list-pagination'
+								count={props.listUsersResult.totalRecords}
+								page={pageIndex > 1 ? pageIndex - 1 : 0}
+								onChangePage={handleChangePage}
+								rowsPerPage={pageSize}
+								onChangeRowsPerPage={handleChangeRowsPerPage}
+							/>
+						</Box>
 					</div>
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>
