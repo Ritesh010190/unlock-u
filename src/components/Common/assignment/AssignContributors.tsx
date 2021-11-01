@@ -68,7 +68,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		krAssignerMessage: '',
 		metricName: '',
 		currencyName: '',
-		objectiveName: objectiveDetail?.objectiveName,
+		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
 		year,
 	};
