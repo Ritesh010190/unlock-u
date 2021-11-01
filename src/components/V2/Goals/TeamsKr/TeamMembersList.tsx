@@ -216,6 +216,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						<Box className='assign-contributor-panel'>
 							{treeNodesData != null && treeNodesData.length > 0 ? (
 								<Fragment>
+									<ListItem className='teams-kr-tag' id={`custom-scroll-id-${treeNodesData[0].id}`}>
+															<ListItemText>
+																<UserInfo userInfo={treeNodesData[0]} chartProps={props} />
+															</ListItemText>
+														</ListItem>
 									<Box className='contributor-search'>
 										<GlobalSearch
 											{...props}
@@ -257,8 +262,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																	}
 																/>
 															</ListItemIcon>
-															<ListItemText>
-																<UserInfo userInfo={item} chartProps={props} />
+															<ListItemText className='teams-select-all'>
+																Select All
 															</ListItemText>
 														</ListItem>
 														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
@@ -385,7 +390,7 @@ export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
 		<Box className='assigned-team-info'>
-			<Box className='MuiListItemAvatar-root'>
+			<Box className='MuiListItemAvatar-root team-avatar'>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
