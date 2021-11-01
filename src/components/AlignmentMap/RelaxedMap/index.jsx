@@ -91,8 +91,8 @@ export default class RelaxedMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -536,7 +536,7 @@ export default class RelaxedMap extends SampleBase {
 	}
 	onAfterDiagramCreated() {
 		if (diagramInstance && diagramInstance.nodes) {
-			diagramInstance.layout.type = "None";
+			diagramInstance.layout.type = 'None';
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
 			diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramSelectionHelper);
 			this.layoutDiagram();
@@ -556,7 +556,12 @@ export default class RelaxedMap extends SampleBase {
 		if (ref_overview && ref_overview.current) ref_overview.current.updateOverview(isUpdateContent);
 	}
 	isOverviewVisible() {
-		if (ref_overview && ref_overview.current && ref_overview.current.ref_parent && ref_overview.current.ref_parent.current) {
+		if (
+			ref_overview &&
+			ref_overview.current &&
+			ref_overview.current.ref_parent &&
+			ref_overview.current.ref_parent.current
+		) {
 			let overviewContainer = ref_overview.current.ref_parent.current;
 			return overviewContainer.style.visibility === 'visible';
 		}
@@ -584,7 +589,7 @@ export default class RelaxedMap extends SampleBase {
 		diagramOkrHelper.Reset();
 	}
 	render() {
-		this.setMapType()
+		this.setMapType();
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
 		if (alignResult.length <= 0) {
@@ -596,7 +601,7 @@ export default class RelaxedMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult;//okrJsonData; //!alignmentData.length ? alignResult : alignmentData;
+			alignmentData = alignResult; //okrJsonData; //!alignmentData.length ? alignResult : alignmentData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&
@@ -707,15 +712,13 @@ export default class RelaxedMap extends SampleBase {
 								background: {
 									color: 'none',
 								},
-								scrollLimit: 'Infinity'
+								scrollLimit: 'Infinity',
 							}}
 							scrollChange={() => {
 								if (this.isOverviewVisible() && !ref_overview.current.state.dragging) {
 									this.setOverviewTimer();
 								}
-							}
-							}
-
+							}}
 						>
 							<Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
 						</DiagramComponent>
