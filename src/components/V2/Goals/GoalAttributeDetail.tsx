@@ -98,6 +98,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
 
+	const [currentValue, setCurrentValue] = useState(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -105,7 +106,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
-	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+	const initialCallout = {
+		open: false,
+		text: '',
+		timer: 0,
+		placement: '',
+		classname: '',
+		currentCallout: '',
+		prev: false,
+		next: false,
+	};
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -119,7 +129,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
 			if (getLocalStorageItem('showCallouts')) {
-				setObjDesc(true);
 				setAnchorElCallouts(inputRefOkrTitle.current);
 				setCallOut({
 					open: true,
@@ -127,6 +136,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					text: `${t('okrTitleGuidedText')}`,
 					placement: 'left-start',
 					classname: '',
+					currentCallout: 'okrTitle',
+					prev: false,
+					next: true,
 				});
 			}
 		}, 1000);
@@ -135,30 +147,96 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		};
 	}, [inputRefOkrTitle]);
 
-	const blurTitle = () => {
-		if (objDesc) {
-			//Callout for OKR Title Field
-			setAnchorElCallouts(inputRefOkrDescription.current);
+	const nextCallout = (currentCallout: string) => {
+		if (currentCallout === 'okrTitle') {
+			setObjDesc(true);
+			setTimeout(() => {
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrDescription.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('desGuidedText')),
+					text: `${t('desGuidedText')}`,
+					placement: 'left-start',
+					classname: 'desGuided',
+					currentCallout: 'okrDesc',
+					prev: true,
+					next: true,
+				});
+			}, 100);
+		} else if (currentCallout === 'okrDesc') {
+			if (loggedInUserDetail.isTeamLeader) {
+				setAnchorElCallouts(inputRefOkrGoalType.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('teamAlignGuidedText')),
+					text: `${t('teamAlignGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-5',
+					currentCallout: 'teamAlign',
+					prev: true,
+					next: true,
+				});
+			} else {
+				setAnchorElCallouts(inputRefOkrGoalType.current);
+				setCallOut({
+					open: true,
+					timer: getReadTimer(t('individualAlignGuidedText')),
+					text: `${t('individualAlignGuidedText')}`,
+					placement: 'left-start',
+					classname: 'middle-md-5',
+					currentCallout: 'individualAlign',
+					prev: true,
+					next: true,
+				});
+			}
+		} else if (currentCallout === 'teamAlign' || currentCallout === 'individualAlign') {
+			setAnchorElCallouts(inputRefOkrOwner.current);
 			setCallOut({
 				open: true,
-				timer: getReadTimer(t('desGuidedText')),
-				text: `${t('desGuidedText')}`,
+				timer: getReadTimer(t('ownerGuidedText')),
+				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
-				classname: 'desGuided',
+				classname: 'middle-md',
+				currentCallout: 'okrOwner',
+				prev: true,
+				next: true,
+			});
+		} else if (currentCallout === 'okrOwner') {
+			var element = document.getElementById('inputRefAVirtualLink');
+			if (element && getLocalStorageItem('showCallouts')) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+			setAnchorElCallouts(inputRefOkrDate.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('dateGuidedText')),
+				text: `${t('dateGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-10',
+				currentCallout: 'okrDate',
+				prev: true,
+				next: true,
+			});
+		} else if (currentCallout === 'okrDate') {
+			setAnchorElCallouts(virtualLinkRef.current);
+			setCallOut({
+				open: true,
+				timer: getReadTimer(t('virtuaLinkGuidedText')),
+				text: `${t('virtuaLinkGuidedText')}`,
+				placement: 'left-start',
+				classname: 'middle-md-10',
+				currentCallout: 'virtualLink',
+				prev: true,
+				next: true,
 			});
 		} else {
 			setAnchorElCallouts(null);
-			setCallOut({
-				open: false,
-				timer: 0,
-				text: '',
-				placement: '',
-				classname: '',
-			});
+			setCallOut(initialCallout);
 		}
 	};
 
-	const blurDesc = () => {
+	/*const blurDesc = () => {
 		setAnchorElCallouts(inputRefOkrGoalType.current);
 		if (loggedInUserDetail.isTeamLeader) {
 			setCallOut({
@@ -167,6 +245,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('teamAlignGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',
+				currentCallout: 'teamAlign',
 			});
 		} else {
 			setCallOut({
@@ -175,6 +254,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('individualAlignGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-5',
+				currentCallout: 'individualAlign',
 			});
 		}
 
@@ -186,6 +266,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('ownerGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md',
+				currentCallout: 'okrOwner',
 			});
 		}, 9000);
 
@@ -201,6 +282,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('dateGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
+				currentCallout: 'okrDate',
 			});
 		}, 18000);
 		setTimeout(() => {
@@ -211,9 +293,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				text: `${t('virtuaLinkGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
+				currentCallout: 'virtualLink',
 			});
 		}, 26000);
-	};
+	};*/
 
 	useEffect(() => {
 		if (updateModalProps === true) {
@@ -356,13 +439,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				teamId: 0,
 				teamName: '',
 				teamOkrRequests: [],
-				owner: loggedInUserDetail.employeeId,
-				ownerDesignation: loggedInUserDetail.designation,
-				ownerEmailId: loggedInUserDetail.employeeId,
-				ownerFirstName: loggedInUserDetail.firstName,
-				ownerLastName: loggedInUserDetail.lastName,
-				ownerImagePath: loggedInUserDetail.imagePath,
-				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -661,8 +737,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const setDeletedNodes = (nodes: any) => {
-		setGoalsAttribute({ ...goalsAttribute, teamOkrRequests: nodes });
+		setGoalsAttribute({
+			...goalsAttribute,
+			teamOkrRequests: nodes,
+			owner: loggedInUserDetail.employeeId,
+			ownerDesignation: loggedInUserDetail.designation,
+			ownerEmailId: loggedInUserDetail.employeeId,
+			ownerFirstName: loggedInUserDetail.firstName,
+			ownerLastName: loggedInUserDetail.lastName,
+			ownerImagePath: loggedInUserDetail.imagePath,
+			ownerEmployeeCode: loggedInUserDetail.employeeCode,
+		});
 		objectiveDetail.teamOkrRequests = nodes;
+		objectiveDetail.owner = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerDesignation = loggedInUserDetail.designation;
+		objectiveDetail.ownerEmailId = loggedInUserDetail.employeeId;
+		objectiveDetail.ownerFirstName = loggedInUserDetail.firstName;
+		objectiveDetail.ownerLastName = loggedInUserDetail.lastName;
+		objectiveDetail.ownerImagePath = loggedInUserDetail.imagePath;
+		objectiveDetail.ownerEmployeeCode = loggedInUserDetail.employeeCode;
 		setSelectedTeams(nodes);
 	};
 
@@ -1092,7 +1185,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 								inputRef={inputRefOkrTitle}
-								onBlur={blurTitle}
 							/>
 						</Box>
 						<Box className='desc-action'>
@@ -1149,7 +1241,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
 										});
 									}}
-									onBlurDesc={blurDesc}
+									//onBlurDesc={blurDesc}
 								/>
 							</Typography>
 						</Collapse>
@@ -1435,8 +1527,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
@@ -1486,8 +1578,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											type: 'updateDateForKR',
 											message:
 												goalDetail?.contributors?.length > 1
-													? t('updateObjAttrNoContributor')
-													: t('updateObjectiveAttribute'),
+													? t('updateObjectiveAttribute')
+													: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
@@ -1498,8 +1590,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={''}
 								showLabel={true}
-								minDate={objectiveDetail.startDate}
-								maxDate={currentCycleEndDate}
+								minDate={getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								)}
+								maxDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: new Date(currentCycleEndDate)
+								}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
@@ -1641,6 +1743,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					timer={callOut.timer}
 					placement={callOut.placement}
 					classname={callOut.classname}
+					handlePrev={() => {}}
+					handleNext={() => nextCallout(callOut.currentCallout)}
+					showNext={callOut.next}
+					showPrevious={callOut.prev}
 				/>
 			)}
 		</Fragment>

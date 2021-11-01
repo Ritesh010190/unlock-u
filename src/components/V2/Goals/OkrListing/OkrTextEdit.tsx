@@ -11,9 +11,16 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 	const [textValue, setTextValue] = useState<String>(description);
 
 	return (
-		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData)}>
+		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData, textValue)}>
 			<Box className='edit-okr-field'>
-				<TextField rows={2} multiline value={textValue} fullWidth onChange={(e) => setTextValue(e.target.value)} />
+				<TextField
+					rows={2}
+					multiline
+					value={textValue}
+					autoFocus
+					fullWidth
+					onChange={(e) => setTextValue(e.target.value)}
+				/>
 				<Box className='edit-okr-actions'>
 					<OKRButton
 						className='edit-okr-cancel'
@@ -21,7 +28,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 						handleClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
-							handleClickInputAway(e, okr, goalType, keyData);
+							handleClickInputAway(e, okr, goalType, keyData, '', false);
 						}}
 					/>
 					<OKRButton
