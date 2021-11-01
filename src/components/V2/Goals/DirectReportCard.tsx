@@ -10,7 +10,17 @@ import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/S
 import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const DirectReportCard: React.FC<any> = (props) => {
-	const { directReportResult, directReportResultStatus, fetchDirectsReportsMap, userDetail, cycleId, year, t, alignmentFilterData, directReportFilter } = props;
+	const {
+		directReportResult,
+		directReportResultStatus,
+		fetchDirectsReportsMap,
+		userDetail,
+		cycleId,
+		year,
+		t,
+		alignmentFilterData,
+		directReportFilter,
+	} = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);
 	const [allSelected, setAllSelected] = useState<boolean>(true);
@@ -26,10 +36,10 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		if (directReportResult && directReportResult.length > 0) {
 			let cloneReports = JSON.parse(JSON.stringify(directReportResult));
 			// removed loggedIn user from the list
-			let filterItem = cloneReports.filter((item:any) => item.employeeId !== userDetail.employeeId);
+			let filterItem = cloneReports.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			let sortData = filterItem;
 			let setFilters = filterItem;
-			if(!isFilterApplied){
+			if (!isFilterApplied) {
 				sortData = filterItem.sort(
 					(a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName)
 				);
@@ -39,33 +49,35 @@ export const DirectReportCard: React.FC<any> = (props) => {
 				setfilters(setFilters);
 				let getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
 				setAttentionCount(getAttentionData.length);
-			}else{
+			} else {
 				let filterSelected = createFilters(sortData);
-				let activeSelectedFilter = currentFilter?.organizationName ? filterSelected.map((item:any) => {
-					if(item.organizationName === currentFilter.organizationName){
-						return {
-							...item,
-							isActive: true,
-						}
-					}
-					return {
-						...item,
-						isActive: false,
-					};
-				}) : filterSelected;
+				let activeSelectedFilter = currentFilter?.organizationName
+					? filterSelected.map((item: any) => {
+							if (item.organizationName === currentFilter.organizationName) {
+								return {
+									...item,
+									isActive: true,
+								};
+							}
+							return {
+								...item,
+								isActive: false,
+							};
+					  })
+					: filterSelected;
 
-				setFilters = activeSelectedFilter.sort((a:any, b:any) => b.isActive - a.isActive);
+				setFilters = activeSelectedFilter.sort((a: any, b: any) => b.isActive - a.isActive);
 				setfilters(setFilters);
-				
+
 				setCopyOriginalData(sortData);
 				//filter
 				let getAttentionData;
-				if(currentFilter?.organizationName){
+				if (currentFilter?.organizationName) {
 					let filteredCardsData = sortData.filter((list: any) => list.organisationId === setFilters[0].organisationId);
 					getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
 					setOrganizations(filteredCardsData);
 					setAttentionCount(getAttentionData.length);
-				}else{
+				} else {
 					getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
 					setAttentionCount(getAttentionData.length);
 					setOrganizations(sortData);
@@ -75,11 +87,11 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	}, [directReportResult]);
 
 	/**
-	 * 
+	 *
 	 * @param data Array list of reports data
 	 * @returns Array
 	 */
-	const createFilters = (data:any) => {
+	const createFilters = (data: any) => {
 		let flags: any = {};
 		let newFilters = data.filter((item: any) => {
 			if (flags[item?.organizationName]) {
@@ -89,7 +101,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			return true;
 		});
 		return newFilters;
-	}
+	};
 
 	/**
 	 * fetch Directs Reports one time
@@ -122,7 +134,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	 * get filter sort by filter value
 	 */
 	useEffect(() => {
-		if(alignmentFilterData.length || directReportFilter){
+		if (alignmentFilterData.length || directReportFilter) {
 			const filters = makeFilter();
 			const sortBy = directReportFilter ? `&sortBy=${directReportFilter}` : '';
 			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}${filters}${sortBy}`;
@@ -207,10 +219,11 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			</Box>
 
 			{/* Cards listing */}
-			{directReportResultStatus && directReportResultStatus === 'success' && (
-				organizations && organizations.length > 0 ? 
-				<Box className='okr-card-main okr-directReport'>
-					{organizations.map((item: any, index: any) => (
+			{directReportResultStatus &&
+				directReportResultStatus === 'success' &&
+				(organizations && organizations.length > 0 ? (
+					<Box className='okr-card-main okr-directReport'>
+						{organizations.map((item: any, index: any) => (
 							<OKRTabPanelCard
 								handleGiveFeedBack={handleGiveFeedBack}
 								panelUsed={HOME}
@@ -219,21 +232,20 @@ export const DirectReportCard: React.FC<any> = (props) => {
 								userDetail={userDetail}
 								t={t}
 							/>
-						)) 
-					}
-				</Box> :
-				<Box display='flex' justifyContent='center'>
-					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h2' component='h2'>
-							{t('CommonOOPS')}
-						</Typography>
-						<Typography variant='h3'>{t('allDone')}</Typography>
-						<Typography>{t('noOkr')}</Typography>
-						<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						))}
 					</Box>
-				</Box>
-			)
-			}
+				) : (
+					<Box display='flex' justifyContent='center'>
+						<Box className='no-record-message' textAlign='center'>
+							<Typography variant='h2' component='h2'>
+								{t('CommonOOPS')}
+							</Typography>
+							<Typography variant='h3'>{t('allDone')}</Typography>
+							<Typography>{t('noOkr')}</Typography>
+							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						</Box>
+					</Box>
+				))}
 		</Fragment>
 	);
 };

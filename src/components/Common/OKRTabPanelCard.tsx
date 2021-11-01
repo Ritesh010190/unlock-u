@@ -100,9 +100,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									src={directData?.imagePath}
 								/>
 							) : (
-								<Avatar
-									className='avatar-default'
-								>
+								<Avatar className='avatar-default'>
 									{getUserName({
 										firstName: directData?.firstName,
 										lastName: directData?.lastName,

@@ -306,7 +306,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
 															label={t('leastProgress')}
 														/>
-														{viewPage !== 'okrDashboard' &&
+														{viewPage !== 'okrDashboard' && (
 															<Box className='since-days-radio'>
 																<Typography variant='body2'>{t('sinceDays')}</Typography>
 																<RadioGroup
@@ -340,7 +340,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 																	</List>
 																</RadioGroup>
 															</Box>
-														}
+														)}
 													</ListItem>
 													<ListItem key={`Chk5`}>
 														<FormControlLabel
