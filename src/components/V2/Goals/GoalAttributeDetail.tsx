@@ -230,74 +230,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				prev: true,
 				next: true,
 			});
+		} else if (currentCallout === 'virtualLink') {
+			props.setshowSubmitCallouts(true);
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
 		}
 	};
-
-	/*const blurDesc = () => {
-		setAnchorElCallouts(inputRefOkrGoalType.current);
-		if (loggedInUserDetail.isTeamLeader) {
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('teamAlignGuidedText')),
-				text: `${t('teamAlignGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-5',
-				currentCallout: 'teamAlign',
-			});
-		} else {
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('individualAlignGuidedText')),
-				text: `${t('individualAlignGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-5',
-				currentCallout: 'individualAlign',
-			});
-		}
-
-		setTimeout(() => {
-			setAnchorElCallouts(inputRefOkrOwner.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('ownerGuidedText')),
-				text: `${t('ownerGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md',
-				currentCallout: 'okrOwner',
-			});
-		}, 9000);
-
-		setTimeout(() => {
-			var element = document.getElementById('inputRefAVirtualLink');
-			if (element && getLocalStorageItem('showCallouts')) {
-				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-			}
-			setAnchorElCallouts(inputRefOkrDate.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('dateGuidedText')),
-				text: `${t('dateGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-				currentCallout: 'okrDate',
-			});
-		}, 18000);
-		setTimeout(() => {
-			setAnchorElCallouts(virtualLinkRef.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('virtuaLinkGuidedText')),
-				text: `${t('virtuaLinkGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-				currentCallout: 'virtualLink',
-			});
-		}, 26000);
-	};*/
-
 	useEffect(() => {
 		if (updateModalProps === true) {
 			let callReset = resetObjectiveContributor();
