@@ -163,6 +163,28 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			next: true,
 			done: false,
 		},
+		{
+			open: true,
+			text: `${t('dateGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'okrDate',
+			currentCalloutIndex: 4,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('virtuaLinkGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'virtualLink',
+			currentCalloutIndex: 5,
+			prev: true,
+			next: true,
+			done: false,
+		},
 	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
@@ -213,41 +235,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		} else if (currentCalloutIndex === 2) {
 			setAnchorElCallouts(inputRefOkrOwner.current);
 			setCallOut(calloutsData[3]);
-		} else {
-			setAnchorElCallouts(null);
-			setCallOut(initialCallout);
-		}
-		/*else if (currentCallout === 'okrOwner') {
+		} else if (currentCalloutIndex === 3) {
 			var element = document.getElementById('inputRefAVirtualLink');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
 			setAnchorElCallouts(inputRefOkrDate.current);
-			setCallOut({
-				open: true,
-				text: `${t('dateGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-				currentCallout: 'okrDate',
-				prev: true,
-				next: true,
-			});
-		} else if (currentCallout === 'okrDate') {
+			setCallOut(calloutsData[4]);
+		} else if (currentCalloutIndex === 4) {
 			setAnchorElCallouts(virtualLinkRef.current);
-			setCallOut({
-				open: true,
-				text: `${t('virtuaLinkGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-				currentCallout: 'virtualLink',
-				prev: true,
-				next: true,
-			});
-		} else if (currentCallout === 'virtualLink') {
+			setCallOut(calloutsData[5]);
+		} else if (currentCalloutIndex === 5) {
 			props.setshowSubmitCallouts(true);
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
-		}*/
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
 	};
 
 	const prevCallout = (currentCalloutIndex: Number) => {
@@ -259,6 +264,30 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts(inputRefOkrDescription.current);
 			setCallOut(calloutsData[1]);
 		} else if (currentCalloutIndex === 3) {
+			if (loggedInUserDetail.isTeamLeader) {
+				setAnchorElCallouts(inputRefOkrGoalType.current);
+				setCallOut({
+					...calloutsData[2],
+					text: `${t('teamAlignGuidedText')}`,
+					currentCallout: 'teamAlign',
+				});
+			} else {
+				setAnchorElCallouts(inputRefOkrGoalType.current);
+				setCallOut({
+					...calloutsData[2],
+					text: `${t('individualAlignGuidedText')}`,
+					currentCallout: 'individualAlign',
+				});
+			}
+		} else if (currentCalloutIndex === 4) {
+			setAnchorElCallouts(inputRefOkrOwner.current);
+			setCallOut(calloutsData[3]);
+		} else if (currentCalloutIndex === 5) {
+			setAnchorElCallouts(inputRefOkrDate.current);
+			setCallOut(calloutsData[4]);
+		} else if (currentCalloutIndex === 6) {
+			setAnchorElCallouts(virtualLinkRef.current);
+			setCallOut(calloutsData[5]);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
