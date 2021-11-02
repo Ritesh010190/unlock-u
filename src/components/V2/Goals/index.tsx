@@ -761,7 +761,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let isFilter = 0;
-		if (Object.keys(cardDashboard).length && props.listOkrSuccess === 'success') {
+		if (Object.keys(cardDashboard).length) {
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const filterObj = cardDashboard;
 				for (const property in filterObj) {
@@ -771,11 +771,9 @@ export const Goals: React.FC<any> = (props) => {
 					}
 				}
 			});
-			setTimeout(() => {
-				setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
-			}, 0);
+			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
 		}
-	}, [cardDashboard, props.listOkrSuccess]);
+	}, [cardDashboard, originalGoalList]);
 
 	return (
 		<Fragment>
