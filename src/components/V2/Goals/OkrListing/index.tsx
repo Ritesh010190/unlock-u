@@ -166,6 +166,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		type: null,
 	});
 
+	const [directReportFilter, setDirectReportFilter] = useState<any>({});
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -1760,6 +1761,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			module: 'myGoal',
 		});
 	};
+	
+	useEffect(() => {
+		if (showArchiveList) {
+			setOkrType('0');
+		} else {
+			setOkrType('1');
+		}
+	}, [showArchiveList])
 
 	const handleOkrTypeChange = (event: any) => {
 		setTabValue(0);
@@ -1778,10 +1787,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (tabValue === 0) {
 			setTabButtonFilter('okrView');
-		} else {
-			setTabButtonFilter('');
+		} else if (tabValue === 1) {
+			setTabButtonFilter('teamView');
+		}else {
+			setTabButtonFilter('directReport');
 		}
 	}, [tabValue]);
+
+	const addDirectReportSortBy = (value: any) => {
+		setDirectReportFilter(value)
+	}
 
 	const getFilter = () => {
 		// <GoalOkrFilter
@@ -1800,6 +1815,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						viewPage={'okrDashboard'}
 						viewName={tabButtonFilter}
 						{...props}
+						addDirectReportSortBy={addDirectReportSortBy}
 					/>
 				</Box>
 			);
@@ -2190,7 +2206,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
-							<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
+							<DirectReportCard directReportFilter={directReportFilter} userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
 						</OkrTabPanel>
 					</>
 				)}

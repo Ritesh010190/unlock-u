@@ -394,6 +394,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const fetchArchiveList = () => {
+		setArchiveMyGoalList([]);
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props.getArchiveDetail(data);
 	};

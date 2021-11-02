@@ -41,6 +41,7 @@ export const AddUser = (props) => {
 		designationList,
 		open,
 		currentItem,
+		licenseDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -251,6 +252,13 @@ export const AddUser = (props) => {
 
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
+							{props.addUserType === 'users' && licenseDetails.availableLicense < 5 &&
+								<div className='okr-form-notes'>
+									<Typography>
+										<strong>{`${t('RoleEditNote')}:`}</strong> {t('availableLicenses', { availableLicenses: licenseDetails.availableLicense })}
+									</Typography>
+								</div>
+							}
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>
