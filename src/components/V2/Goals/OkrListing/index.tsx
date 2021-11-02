@@ -154,6 +154,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
 	const [lastProgressUpdate, setLastProgressUpdate] = useState<any>({});
+	const [directReportFilter, setDirectReportFilter] = useState<any>('');
 	const [currentEditedObjective, setCurrentEditedObjective] = useState<any>({
 		okr: null,
 		kr: null,
