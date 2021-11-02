@@ -396,7 +396,7 @@ export const Goals: React.FC<any> = (props) => {
 	const fetchArchiveList = () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props.getArchiveDetail(data);
-	}
+	};
 
 	useEffect(() => {
 		if (showArchiveList && props.listOkrSuccess === 'success') {

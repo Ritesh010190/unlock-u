@@ -1146,8 +1146,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const getListing = () => {
 		return (
 			<>
-				{props.listOkrResult &&
-				props.listOkrSuccess === 'success' ? (
+				{props.listOkrResult && props.listOkrSuccess === 'success' ? (
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
