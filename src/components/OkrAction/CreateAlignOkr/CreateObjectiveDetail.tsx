@@ -1,13 +1,12 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getReadTimer, getUserDetails, getUserName } from '../../../config/utils';
-import { AvatarGroup, Skeleton } from '@material-ui/lab';
+import { getReadTimer, getUserDetails } from '../../../config/utils';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -105,6 +104,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, []);
+
 	const initialCallout = {
 		open: false,
 		text: '',
@@ -112,10 +112,62 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		placement: '',
 		classname: '',
 		currentCallout: '',
+		currentCalloutIndex: 0,
 		prev: false,
 		next: false,
 		done: false,
 	};
+
+	const calloutsData = [
+		{
+			open: true,
+			timer: getReadTimer(t('createokrTitleGuidedText')),
+			text: `${t('createokrTitleGuidedText')}`,
+			placement: '',
+			classname: '',
+			currentCallout: 'okrTitle',
+			currentCalloutIndex: 0,
+			prev: false,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			timer: getReadTimer(t('settingGuidedText')),
+			text: `${t('settingGuidedText')}`,
+			placement: '',
+			classname: '',
+			currentCallout: 'okrSetting',
+			currentCalloutIndex: 1,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			timer: 0,
+			text: '',
+			placement: '',
+			classname: 'create-title-guidedtext',
+			currentCallout: 'krTitle',
+			currentCalloutIndex: 2,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			timer: getReadTimer(t('settingKrGuidedText')),
+			text: `${t('settingKrGuidedText')}`,
+			placement: '',
+			classname: 'setting-kr-guidedtext',
+			currentCallout: 'krSetting',
+			currentCalloutIndex: 3,
+			prev: true,
+			next: false,
+			done: true,
+		},
+	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [showKrCallouts, setShowKrCallouts] = useState(false);
@@ -123,27 +175,37 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
-	const nextCallout = (currentCallout: string) => {
+	const nextCallout = (currentCalloutIndex: Number) => {
 		setShowKrCallouts(false);
 		setShowKrSettingCallouts(false);
 
-		if (currentCallout === 'okrTitle') {
+		if (currentCalloutIndex === 0) {
 			setAnchorElCallouts(inputRefOkrSetting.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('settingGuidedText')),
-				text: `${t('settingGuidedText')}`,
-				placement: '',
-				classname: '',
-				currentCallout: 'okrSetting',
-				prev: true,
-				next: true,
-				done: false,
-			});
-		} else if (currentCallout === 'okrSetting') {
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 1) {
 			setShowKrCallouts(true);
-		} else if (currentCallout === 'krTitle') {
+		} else if (currentCalloutIndex === 2) {
 			setShowKrSettingCallouts(true);
+			setCallOut(calloutsData[3]);
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
+	const prevCallout = (currentCalloutIndex: Number) => {
+		setShowKrCallouts(false);
+		setShowKrSettingCallouts(false);
+
+		if (currentCalloutIndex === 3) {
+			setShowKrCallouts(true);
+		} else if (currentCalloutIndex === 2) {
+			setAnchorElCallouts(inputRefOkrSetting.current);
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 1) {
+			inputRefOkrTitle.current.focus();
+			//Callout for OKR Title Field
+			setAnchorElCallouts(inputRefOkrTitle.current);
+			setCallOut(calloutsData[0]);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
@@ -156,38 +218,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field
 				setAnchorElCallouts(inputRefOkrTitle.current);
-
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('createokrTitleGuidedText')),
-					text: `${t('createokrTitleGuidedText')}`,
-					placement: '',
-					classname: '',
-					currentCallout: 'okrTitle',
-					prev: false,
-					next: true,
-					done: false,
-				});
+				setCallOut(calloutsData[0]);
 			}, 500);
 			return () => {
 				clearTimeout(timeout);
 			};
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
-
-	/*useEffect(() => {
-		//Callout for Setting OKR Icon
-		if (objectiveDetail?.isTyped && isAutoSaving === false) {
-			setAnchorElCallouts(inputRefOkrSetting.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('settingGuidedText')),
-				text: `${t('settingGuidedText')}`,
-				placement: '',
-				classname: '',
-			});
-		}
-	}, [objectiveDetail, isAutoSaving]);*/
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -334,6 +372,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							setShowKrSettingCallouts={setShowKrSettingCallouts}
 							setShowKrCallouts={setShowKrCallouts}
 							index={index}
+							calloutsData={calloutsData}
 							{...props}
 						/>
 					))
@@ -398,8 +437,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						timer={callOut.timer}
 						placement={callOut.placement}
 						classname={callOut.classname}
-						handlePrev={() => {}}
-						handleNext={() => nextCallout(callOut.currentCallout)}
+						handlePrev={() => prevCallout(callOut.currentCalloutIndex)}
+						handleNext={() => nextCallout(callOut.currentCalloutIndex)}
 						showNext={callOut.next}
 						showPrevious={callOut.prev}
 						showDone={callOut.done}
