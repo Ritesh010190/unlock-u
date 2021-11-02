@@ -9,6 +9,7 @@ import {
 	OKR_STATUS,
 	EMPLOYEE_VIEW,
 	DASHBOARD_LIST,
+	ARCHIVE_LIST,
 	ALIGNMENT_LIST,
 	ALIGNMENT_DETAIL_LIST,
 	ALIGNMENT_PARENT_DETAIL,
@@ -109,3 +110,7 @@ export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${d
 export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
 export const recentContributorAPI = (data) => getRequest(`${RECENT_CONTRIBUTION_LIST}?${data}`, data);
 export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${data}`, data);
+
+// Archve details
+
+export const archieveAPI = (data) => getRequest(`${ARCHIVE_LIST}?${data}`, data);
