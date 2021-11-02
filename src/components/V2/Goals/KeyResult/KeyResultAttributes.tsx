@@ -537,6 +537,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		currentCallout: '',
 		prev: false,
 		next: false,
+		done: false,
 	};
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
@@ -548,6 +549,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const porgressMeasureRef: any = useRef();
 	const metricsFieldRef: any = useRef();
 	const inputRefAssign: any = useRef();
+	const [showAssignKrTargetCallouts, setShowAssignKrTargetCallouts] = useState(false);
+	const [showAssignKrDateCallouts, setShowAssignKrDateCallouts] = useState(false);
 
 	useEffect(() => {
 		let teamData = getTeamData();
@@ -565,6 +568,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					currentCallout: 'krTeamText',
 					prev: false,
 					next: true,
+					done: false,
 				});
 				// setTimeout(() => {
 				// 	calloutForTitle();
@@ -596,6 +600,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						currentCallout: 'KrDueDate',
 						prev: true,
 						next: true,
+						done: false,
 					});
 			}
 		} else if (currentCallout === 'KrDueDate') {
@@ -612,6 +617,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						currentCallout: 'Krmeasurement',
 						prev: true,
 						next: true,
+						done: false,
 					});
 			}
 		} else if (currentCallout === 'Krmeasurement') {
@@ -627,9 +633,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						classname: '',
 						currentCallout: 'Krcontributors',
 						prev: true,
-						next: true,
+						next: false,
+						done: true,
 					});
 			}
+		} else if (currentCallout === 'assignTargetTitle') {
+			console.log(keyData, selectedMetricDetail.selectedMetric.metricId);
+			if (selectedMetricDetail.selectedMetric.metricId === 4 || selectedMetricDetail.selectedMetric.metricId === 5) {
+				setShowAssignKrDateCallouts(true);
+			} else {
+				setShowAssignKrTargetCallouts(true);
+			}
+		} else if (currentCallout === 'assignKrTarget') {
+			setShowAssignKrDateCallouts(true);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
@@ -666,6 +682,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			currentCallout: 'KrTitleText',
 			prev: true,
 			next: true,
+			done: false,
 		});
 	};
 
@@ -1084,6 +1101,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										showAttributeDrawer={goalDetail.showAttributeDrawer}
 										contributorDetails={contributorDetails}
 										setContributorDetails={setContributorDetails}
+										setCallOut={setCallOut}
+										setAnchorElCallouts={setAnchorElCallouts}
+										initialCallout={initialCallout}
+										setshowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+										showAssignKrDateCallouts={showAssignKrDateCallouts}
+										setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+										showAssignKrTargetCallouts={showAssignKrTargetCallouts}
 									/>
 								</Typography>
 							)}
@@ -1114,6 +1138,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleNext={() => nextCallout(callOut.currentCallout)}
 					showNext={callOut.next}
 					showPrevious={callOut.prev}
+					showDone={callOut.done}
 				/>
 			)}
 		</Fragment>

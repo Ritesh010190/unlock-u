@@ -12,7 +12,6 @@ import {
 	getDifferenceBetweenDates,
 	getReadTimer,
 	getUserDetails,
-	getUserName,
 } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
@@ -21,7 +20,6 @@ import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
-import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 interface keyResultFormDataProps {
@@ -63,6 +61,7 @@ interface CreateKeyResultProps {
 	setCallOut?: (item: any) => void;
 	setAnchorElCallouts?: (item: any) => void;
 	initialCallout?: any;
+	calloutsData?: any;
 	showKrCallouts?: any;
 	showKrSettingCallouts?: any;
 	setShowKrSettingCallouts?: (item: any) => void;
@@ -97,6 +96,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKrSettingCallouts,
 		setShowKrCallouts,
 		index,
+		calloutsData,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -153,6 +153,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	useEffect(() => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
@@ -173,9 +174,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		const { value } = event.target;
 		updateFormDetail(keyData, 'owner', loginUserAvatar?.employeeId || Enums.ZERO, false, {});
 		updateFormDetail(keyData, 'keyDescription', value, false, {});
-		// if (value.length >= defaultTypeChar) {
-		// 	addNewKR(keyData);
-		// }
 	};
 
 	const handleDrawerOpen = (event: any) => {
@@ -209,7 +207,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue == formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -217,14 +215,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
-			/*if (!formData.targetValue || formData.targetValue == 0) {
-				setKRAttrDateError({
-					error: t('targetValueError'),
-					helperText: t('targetValueError'),
-					type: 'targetValue',
-				});
-				return false;
-			}*/
 		}
 		if (formData.keyDescription === '') {
 			setKRAttrDateError({
@@ -322,7 +312,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (type === 1) {
 			if (modalProps.type === 'KRAttr') {
 				setOpenDrawer(false);
-				//resetKeyAttributeById(keyData);
 				setIsUpdated(false);
 				setKeyAttribute({});
 				setShowKr(false);
@@ -335,9 +324,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => {
 		setKrFocus(true);
-		// if (keyData.keyDescription.length === 0) {
-		// 	callOutkrTypes();
-		// }
 	};
 	const handleKRBlur = () => setKrFocus(false);
 
@@ -356,48 +342,30 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (showKrSettingCallouts) {
 			calloutsKrSetting();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
 		if (keyData?.isTyped && isAutoSaving === true) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isAutoSaving, keyData.isTyped]);
+
 	const calloutsKrSetting = () => {
 		setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
-		setCallOut &&
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('settingKrGuidedText')),
-				text: `${t('settingKrGuidedText')}`,
-				placement: '',
-				classname: 'setting-kr-guidedtext',
-				currentCallout: 'krSetting',
-				prev: true,
-				done: true,
-			});
 	};
 
 	const callOutkrTypes = () => {
 		setAnchorElCallouts && setAnchorElCallouts(inputRefKrType.current);
 		setCallOut &&
 			setCallOut({
-				open: true,
-				timer:
-					placeHolderTxt === 'Add a key result'
-						? getReadTimer(t('createkrTitleGuidedText'))
-						: getReadTimer(t('createkrTitleAnotherGuidedText')),
+				...calloutsData[2],
 				text: `${
 					placeHolderTxt === 'Add a key result'
 						? `${t('createkrTitleGuidedText')}`
 						: `${t('createkrTitleAnotherGuidedText')}`
 				}`,
-				placement: '',
-				classname: 'create-title-guidedtext',
-				currentCallout: 'krTitle',
-				prev: true,
-				next: true,
-				done: false,
 			});
 	};
 
@@ -555,7 +523,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 									)}
 								</Typography>
-							) : (
+							) : getLocalStorageItem('showCallouts') ? (
 								<>
 									{/* This is non clickable button to show callouts */}
 									{index === 0 && (
@@ -569,6 +537,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Typography>
 									)}
 								</>
+							) : (
+								<> </>
 							)}
 						</Box>
 					)}

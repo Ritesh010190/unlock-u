@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
 import noRecordFound from '../../../../images/search-placeholder.svg';
 import {
 	Avatar,
@@ -18,6 +18,7 @@ import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -39,6 +40,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		keyData,
 		userAligned,
 		disabledNodes,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
@@ -204,7 +208,42 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
-
+	//callouts
+	const letsAssignContributorTitle: any = useRef();
+	useEffect(() => {
+		if (
+			treeNodesData != null &&
+			treeNodesData.length > 0 &&
+			getLocalStorageItem('showCallouts') &&
+			letsAssignContributorTitle
+		) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: '',
+						text: `${t('letsAssignContributorGuidedText')}`,
+						placement: 'left-start',
+						classname: 'middle-md-10',
+						currentCallout: '',
+						prev: false,
+						next: false,
+						done: true,
+					});
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut &&
+				setCallOut({
+					open: false,
+					timer: 0,
+					text: '',
+					placement: '',
+					classname: '',
+				});
+		}
+	}, [treeNodesData]);
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -213,7 +252,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='okr-drawer-content'>
-						<Box className='assign-contributor-panel'>
+						<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
 							{treeNodesData != null && treeNodesData.length > 0 ? (
 								<Fragment>
 									<ListItem className='teams-kr-tag' id={`custom-scroll-id-${treeNodesData[0].id}`}>
