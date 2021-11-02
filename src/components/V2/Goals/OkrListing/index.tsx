@@ -167,7 +167,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		type: null,
 	});
 
-	const [directReportFilter, setDirectReportFilter] = useState<any>({});
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -1813,7 +1812,6 @@ export const OkrListing: React.FC<any> = (props) => {
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter
 						setCardDashboard={setCardDashboard}
-						viewPage={'okrDashboard'}
 						viewName={tabButtonFilter}
 						{...props}
 						addDirectReportSortBy={addDirectReportSortBy}
