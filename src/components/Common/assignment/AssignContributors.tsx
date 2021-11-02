@@ -51,6 +51,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 		showAssignKrDateCallouts,
 		setShowAssignKrTargetCallouts,
 		showAssignKrTargetCallouts,
+		setShowAssignKrTitleCallouts,
+		showAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -849,6 +852,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 				setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
 				setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
 				showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+				showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+				setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+				calloutsData={calloutsData}
 			/>
 
 			{addContributorOpen ? (
@@ -908,6 +914,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					updateKeyAttrDetail={updateKeyAttrDetail}
 					setIsContributorUpdated={() => {}}
 					dueCycle={okr?.dueCycle}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
 				/>
 			)}
 

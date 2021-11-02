@@ -794,7 +794,8 @@
 	"letsAssignContributorGuidedText":"Pick contributors you think can add value. You can select all or pick a few individuals and assign them targets.Hit Next when done.",
 	"assignTargetGuidedText":"Let's add some tangible targets/Date for selected contributors.",
 	"assignKrDueDateGuidedText":"Assign a due date for this contributor... but not beyond your current cycle.",
-	"assignKrTargetGuidedText":"Let's start with the first one. Assign a target by clicking on “+ Target”"
+	"assignKrTargetGuidedText":"Let's start with the first one. Assign a target by clicking on “+ Target”",
+	"showContributors":"Manage all your contributors in this tab here."
 	
 	
 }

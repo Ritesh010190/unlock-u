@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import {
 	Box,
 	List,
@@ -29,6 +29,7 @@ import {
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { OKRPopper } from '../../../Common/OKRPopper';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -47,6 +48,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 		sortContributorsList,
 		sortingColumn,
 		sortOrder,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -277,9 +282,26 @@ export const KrContributorList: React.FC<any> = (props) => {
 		}
 		setFilteredConList(getFilteredList);
 	};
-
+	//callouts
+	const refcontributorList: any = useRef();
+	useEffect(() => {
+		if (
+			filteredConList &&
+			filteredConList.length &&
+			getLocalStorageItem('showCallouts') &&
+			refcontributorList.current
+		) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(refcontributorList.current);
+				setCallOut && setCallOut(calloutsData[9]);
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [filteredConList]);
 	return (
-		<Box className='contributors-list-panel'>
+		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 			{filteredConList && filteredConList.length ? (
 				<Box className='kr-contributor-listing' onClick={() => {}}>
 					<Box className='kr-contributor-list-head'>

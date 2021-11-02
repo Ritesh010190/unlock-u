@@ -43,6 +43,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setCallOut,
 		setAnchorElCallouts,
 		initialCallout,
+		calloutsData,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
@@ -219,29 +220,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
-				setCallOut &&
-					setCallOut({
-						open: true,
-						timer: '',
-						text: `${t('letsAssignContributorGuidedText')}`,
-						placement: 'left-start',
-						classname: 'middle-md-10',
-						currentCallout: '',
-						prev: false,
-						next: false,
-						done: true,
-					});
+				setCallOut && setCallOut(calloutsData[5]);
 			}, 800);
 		} else {
 			setAnchorElCallouts && setAnchorElCallouts(null);
-			setCallOut &&
-				setCallOut({
-					open: false,
-					timer: 0,
-					text: '',
-					placement: '',
-					classname: '',
-				});
+			setCallOut && setCallOut(initialCallout);
 		}
 	}, [treeNodesData]);
 	return (
