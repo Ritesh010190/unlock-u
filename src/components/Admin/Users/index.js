@@ -10,6 +10,7 @@ import {
 	Checkbox,
 	TablePagination,
 	Tooltip,
+	Box,
 } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import UserImage from '../../../images/my-user-bg.svg';
@@ -26,6 +27,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Users(props) {
+	const { licenseDetails } = props;
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -65,6 +67,7 @@ export default function Users(props) {
 		props.getMasterData();
 		fetchOrganization();
 		fetchUsers(searchTextArray, pageIndex, pageSize);
+		props.getLicenseDetails();
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
@@ -618,15 +621,28 @@ export default function Users(props) {
 									</List>
 								</div>
 							))}
-						<TablePagination
-							component='div'
-							className='user-list-pagination'
-							count={props.listUsersResult.totalRecords}
-							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
-							rowsPerPage={pageSize}
-							onChangeRowsPerPage={handleChangeRowsPerPage}
-						/>
+						<Box class='user-list-details'>
+							<Box class='licenses-details'>
+								<Typography>
+									Licenses Purchased: <strong>{licenseDetails.purchaseLicense}</strong>
+								</Typography>
+								<Typography>
+									Active User(s): <strong>{licenseDetails.activeUser}</strong>
+								</Typography>
+								<Typography>
+									Available License(s): <strong>{licenseDetails.availableLicense}</strong>
+								</Typography>
+							</Box>
+							<TablePagination
+								component='div'
+								className='user-list-pagination'
+								count={props.listUsersResult.totalRecords}
+								page={pageIndex > 1 ? pageIndex - 1 : 0}
+								onChangePage={handleChangePage}
+								rowsPerPage={pageSize}
+								onChangeRowsPerPage={handleChangeRowsPerPage}
+							/>
+						</Box>
 					</div>
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>

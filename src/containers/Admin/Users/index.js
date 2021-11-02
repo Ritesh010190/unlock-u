@@ -15,6 +15,7 @@ import {
 	changeUsersOrganization,
 	uploadUser,
 	downloadUserSample,
+	getLicenseDetails,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -43,6 +44,8 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
+
+		licenseDetails: state.usersReducer.licenseDetails,
 	};
 };
 
@@ -69,6 +72,7 @@ const mapDispatchToProps = (dispatch) =>
 			uploadUser,
 			getDesignation,
 			downloadUserSample,
+			getLicenseDetails,
 		},
 		dispatch
 	);
