@@ -1917,6 +1917,12 @@
 		background: $color1;
 		transform: rotate(45deg);
 	}
+	&.assignkr-date-guidedtext {
+		&::before {
+			left: 50%;
+			margin-left: 20px;
+		}
+	}
 	&[x-placement='top-start'] {
 		&::before {
 			bottom: -0.1em;

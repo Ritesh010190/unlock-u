@@ -87,6 +87,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					showAttributeDrawer={true}
 					contributorDetails={contributors}
 					setContributorDetails={setContributors}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 				/>
 			)}
 		</Box>
