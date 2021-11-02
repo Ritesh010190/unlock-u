@@ -34,7 +34,7 @@ export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZ
 export const downloadUserSampleAPI = (data) => getRequest(`${DOWNLOAD_USER_SAMPLE}`, data);
 export const uploadUserAPI = (data) => postRequest(`${UPLOAD_BULK_USER}`, data);
 export const getDesignationAPI = (data) => getRequest(`${GET_DESIGNATION}?${data}`, data);
-export const getLicenseAPI = (data) => getRequest(`${LICENSE_DETAILS}?${data}`, data);
+export const getLicenseAPI = (data) => getRequest(`${LICENSE_DETAILS}`, data);
 
 export const getProfileAPI = (data) => getRequest(`${GET_PROFILE}?${data}`, data);
 export const updateProfileAPI = (data) => putRequest(`${UPDATE_PROFILE}`, data);

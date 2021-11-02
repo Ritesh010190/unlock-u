@@ -15,6 +15,7 @@ import {
 	changeUsersOrganization,
 	uploadUser,
 	downloadUserSample,
+	getLicenseDetails,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -71,6 +72,7 @@ const mapDispatchToProps = (dispatch) =>
 			uploadUser,
 			getDesignation,
 			downloadUserSample,
+			getLicenseDetails,
 		},
 		dispatch
 	);

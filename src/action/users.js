@@ -225,11 +225,11 @@ const fetchLicenseFailed = (error) => ({
 	error,
 });
 
-export const getLicenseDetails = (data, queryString) => {
+export const getLicenseDetails = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchLicensePending());
-		return getLicenseAPI(data, queryString)
+		return getLicenseAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchLicenseCompleted(response.data));

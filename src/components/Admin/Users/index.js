@@ -27,6 +27,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Users(props) {
+	const { licenseDetails } = props;
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -66,6 +67,7 @@ export default function Users(props) {
 		props.getMasterData();
 		fetchOrganization();
 		fetchUsers(searchTextArray, pageIndex, pageSize);
+		props.getLicenseDetails();
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
@@ -622,13 +624,13 @@ export default function Users(props) {
 						<Box class='user-list-details'>
 							<Box class='licenses-details'>
 								<Typography>
-									Licenses Purchased: <strong>1000</strong>
+									Licenses Purchased: <strong>{licenseDetails.purchaseLicense}</strong>
 								</Typography>
 								<Typography>
-									Active User(s): <strong>743</strong>
+									Active User(s): <strong>{licenseDetails.activeUser}</strong>
 								</Typography>
 								<Typography>
-									Available License(s): <strong>257</strong>
+									Available License(s): <strong>{licenseDetails.availableLicense}</strong>
 								</Typography>
 							</Box>
 							<TablePagination
