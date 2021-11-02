@@ -255,8 +255,7 @@ export const AddUser = (props) => {
 							{props.addUserType === 'users' && (
 								<div className='okr-form-notes'>
 									<Typography>
-										<strong>{`${t('RoleEditNote')}:`}</strong>{' '}
-										{licenseDetails.note}
+										<strong>{`${t('RoleEditNote')}:`}</strong> {licenseDetails.note}
 									</Typography>
 								</div>
 							)}

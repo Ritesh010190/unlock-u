@@ -139,12 +139,17 @@ export default function MyUserHead(props) {
 	}
 
 	const handleAddNewUser = (e) => {
-		if(props.licenseDetails && props.licenseDetails.isAddUserAllow){
+		if (props.licenseDetails && props.licenseDetails.isAddUserAllow) {
 			openDrawer(e, 'createUser');
-		}else{
-			setModalProps({ open: true, type:'addUser', isCancel: true, message: props.licenseDetails && props.licenseDetails.note });
+		} else {
+			setModalProps({
+				open: true,
+				type: 'addUser',
+				isCancel: true,
+				message: props.licenseDetails && props.licenseDetails.note,
+			});
 		}
-	}
+	};
 
 	return (
 		<div className={x.join(' ')}>
