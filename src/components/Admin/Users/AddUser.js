@@ -252,11 +252,11 @@ export const AddUser = (props) => {
 
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
-							{props.addUserType === 'users' && licenseDetails.availableLicense < 5 && (
+							{props.addUserType === 'users' && (
 								<div className='okr-form-notes'>
 									<Typography>
 										<strong>{`${t('RoleEditNote')}:`}</strong>{' '}
-										{t('availableLicenses', { availableLicenses: licenseDetails.availableLicense })}
+										{licenseDetails.note}
 									</Typography>
 								</div>
 							)}
