@@ -34,6 +34,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 		dueCycle,
 		userAligned,
 		disabledNodes,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		showAssignKrDateCallouts,
+		setShowAssignKrDateCallouts,
+		setShowAssignKrTargetCallouts,
+		showAssignKrTargetCallouts,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -274,6 +281,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 							teamDetails={teamDetails}
 							targetValue={targetValue}
 							dueCycle={dueCycle}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							showAssignKrDateCallouts={showAssignKrDateCallouts}
+							setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+							setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+							showAssignKrTargetCallouts={showAssignKrTargetCallouts}
 						/>
 					) : (
 						<TeamMembersList
@@ -291,6 +305,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 							keyData={keyData}
 							userAligned={userAligned}
 							disabledNodes={disabledNodes}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
 						/>
 					)}
 				</Box>

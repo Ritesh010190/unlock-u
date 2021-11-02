@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Drawer, Button, Box, Typography, Grid, Switch } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
@@ -38,6 +38,7 @@ interface OKRDrawerProps {
 	backButton?: any;
 	headerPostFix?: any;
 	hideCloseIcon?: boolean;
+	showSubmitCallouts?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -67,25 +68,43 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		backButton,
 		headerPostFix,
 		hideCloseIcon,
+		showSubmitCallouts,
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0, placement: '', classname: '' });
+	const initialCallout = {
+		open: false,
+		text: '',
+		timer: 0,
+		placement: '',
+		classname: '',
+		currentCallout: '',
+		prev: false,
+		next: false,
+		done: false,
+	};
+	const [callOut, setCallOut] = useState(initialCallout);
+	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const saveButtonRef: any = useRef();
-	const [anchorElCallout, setAnchorElCallout] = useState(null);
-	const callOutSaveButton = () => {
-		//Callout for Save Button
-		if (props.headerTitle === 'Objective Attributes' && getLocalStorageItem('showCallouts')) {
-			setAnchorElCallout(saveButtonRef.current);
+	useEffect(() => {
+		if (props.headerTitle === 'Objective Attributes' && getLocalStorageItem('showCallouts') && showSubmitCallouts) {
+			setAnchorElCallouts(saveButtonRef.current);
 			setCallOut({
 				open: true,
 				timer: 5000,
 				text: `${t('submitGuidedText')}`,
 				placement: 'top-start',
 				classname: 'submitGuidedText',
+				currentCallout: 'okrSubmit',
+				prev: true,
+				next: false,
+				done: true,
 			});
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
 		}
-	};
+	}, [showSubmitCallouts]);
 
 	return (
 		<Drawer
@@ -154,7 +173,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								className='button-blue-filled'
 								text={saveButtonText || 'Save'}
 								handleClick={handleSaveClick}
-								handleOver={callOutSaveButton}
+								//handleOver={callOutSaveButton}
 								//handleLeave={callOutClose}
 							/>
 						</Typography>
@@ -165,15 +184,21 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{moreButton}
 				</Box>
 			</Box>
+
 			<CallOutTooltip
 				open={callOut.open}
-				anchorEl={anchorElCallout}
-				setAnchorEl={setAnchorElCallout}
+				anchorEl={anchorElCallouts}
+				setAnchorEl={setAnchorElCallouts}
 				setCallOut={setCallOut}
 				text={callOut.text}
 				timer={callOut.timer}
 				placement={callOut.placement}
 				classname={callOut.classname}
+				handlePrev={() => {}}
+				handleNext={() => {}}
+				showNext={callOut.next}
+				showPrevious={callOut.prev}
+				showDone={callOut.done}
 			/>
 		</Drawer>
 	);

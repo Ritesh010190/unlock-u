@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import {
 	Avatar,
 	Box,
@@ -33,6 +33,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -49,6 +50,11 @@ export const ContributorList: React.FC<any> = (props) => {
 		teamDetails,
 		targetValue,
 		dueCycle,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		showAssignKrDateCallouts,
+		showAssignKrTargetCallouts,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -205,6 +211,80 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		setHasError(isError);
 	};
+	//callouts
+	const assignTarget: any = useRef();
+	const inputRefcommonDueDate: any = useRef();
+	const inputRefstartTarget: any = useRef();
+
+	useEffect(() => {
+		if (selectedUsersData && selectedUsersData.length > 0 && getLocalStorageItem('showCallouts') && assignTarget) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
+				setCallOut &&
+					setCallOut({
+						open: true,
+						timer: '',
+						text: `${t('assignTargetGuidedText')}`,
+						placement: 'left-start',
+						classname: 'middle-md-10',
+						currentCallout: 'assignTargetTitle',
+						prev: false,
+						next: true,
+					});
+			}, 700);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut &&
+				setCallOut({
+					open: false,
+					timer: 0,
+					text: '',
+					placement: '',
+					classname: '',
+				});
+		}
+	}, [selectedUsersData]);
+	useEffect(() => {
+		//Callout for Assign Due Date
+		if (showAssignKrDateCallouts && inputRefcommonDueDate) {
+			calloutsKrAssignDueDate();
+		}
+	}, [showAssignKrDateCallouts]);
+	useEffect(() => {
+		//Callout for Assign Due Date
+		if (showAssignKrTargetCallouts && inputRefstartTarget) {
+			calloutsKrAssignTarget();
+		}
+	}, [showAssignKrTargetCallouts]);
+
+	const calloutsKrAssignDueDate = () => {
+		setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
+		setCallOut &&
+			setCallOut({
+				open: true,
+				timer: 0,
+				text: `${t('assignKrDueDateGuidedText')}`,
+				placement: 'top-start',
+				classname: 'assignkr-date-guidedtext',
+				currentCallout: 'assignKrCommonDueDate',
+				prev: true,
+				done: true,
+			});
+	};
+	const calloutsKrAssignTarget = () => {
+		setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
+		setCallOut &&
+			setCallOut({
+				open: true,
+				timer: 0,
+				text: `${t('assignKrTargetGuidedText')}`,
+				placement: 'top-start',
+				classname: 'assignkr-target-guidedtext',
+				currentCallout: 'assignKrTarget',
+				prev: true,
+				next: true,
+			});
+	};
 	return (
 		<Fragment>
 			{open ? (
@@ -220,7 +300,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
 							<Box className='okr-drawer-content'>
-								<Box className='assign-target-panel'>
+								<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
 									<Box className='kr-contributor-listing' onClick={() => {}}>
 										<Box className='kr-contributor-list-head'>
 											<List component='ul'>
@@ -228,10 +308,14 @@ export const ContributorList: React.FC<any> = (props) => {
 													<Typography variant='body2'>{t('nameLabel')}</Typography>
 												</ListItem>
 												<ListItem className='user-col2'>
-													<Typography variant='body2'>{t('startTarget')}</Typography>
+													<Typography variant='body2' ref={inputRefstartTarget}>
+														{t('startTarget')}
+													</Typography>
 												</ListItem>
 												<ListItem className='user-col3'>
-													<Typography variant='body2'>{t('commonDueDate')}</Typography>
+													<Typography variant='body2' ref={inputRefcommonDueDate}>
+														{t('commonDueDate')}
+													</Typography>
 												</ListItem>
 											</List>
 										</Box>
@@ -454,6 +538,8 @@ export const ContributorList: React.FC<any> = (props) => {
 								className='backBtn'
 								onClick={() => {
 									handleBack(0);
+									setAnchorElCallouts(null);
+									setCallOut(initialCallout);
 								}}
 							>
 								{<KeyboardBackspaceIcon />}
