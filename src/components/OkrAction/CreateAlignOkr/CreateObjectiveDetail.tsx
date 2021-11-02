@@ -330,7 +330,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
 						</Typography>
-					) : (
+					) : getLocalStorageItem('showCallouts') ? (
 						//This is non clickable button to show callouts
 						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
@@ -340,6 +340,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								text={t('attributesLabel')}
 							/>
 						</Typography>
+					) : (
+						<></>
 					)}
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
