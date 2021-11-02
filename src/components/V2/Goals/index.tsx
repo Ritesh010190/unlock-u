@@ -394,6 +394,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const fetchArchiveList = () => {
+		setArchiveMyGoalList([]);
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props.getArchiveDetail(data);
 	};
@@ -760,7 +761,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let isFilter = 0;
-		if (Object.keys(cardDashboard).length) {
+		if (Object.keys(cardDashboard).length && props.listOkrSuccess === 'success') {
 			const filteredArray = originalGoalList.filter((item: any) => {
 				const filterObj = cardDashboard;
 				for (const property in filterObj) {
@@ -770,9 +771,11 @@ export const Goals: React.FC<any> = (props) => {
 					}
 				}
 			});
-			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+			setTimeout(() => {
+				setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+			}, 0);
 		}
-	}, [cardDashboard]);
+	}, [cardDashboard, props.listOkrSuccess]);
 
 	return (
 		<Fragment>
