@@ -18,6 +18,7 @@ import {
 	updateProfilePicAPI,
 	updateProfilePasswordAPI,
 	deleteProfilePicAPI,
+	getLicenseAPI,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -207,5 +208,39 @@ export const updateProfilePassword = (data) => {
 export const deleteProfilePic = (data) => {
 	return () => {
 		return deleteProfilePicAPI(data);
+	};
+};
+
+/** Get License details */
+
+const fetchLicensePending = () => ({
+	type: actionTypes.FETCH_LICENCE_DETAIL_PENDING,
+});
+const fetchLicenseCompleted = (payload) => ({
+	type: actionTypes.FETCH_LICENCE_DETAIL_SUCCESS,
+	payload,
+});
+const fetchLicenseFailed = (error) => ({
+	type: actionTypes.FETCH_LICENCE_DETAIL_FAILED,
+	error,
+});
+
+export const getLicenseDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchLicensePending());
+		return getLicenseAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchLicenseCompleted(response.data));
+				} else {
+					dispatch(fetchLicenseFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchLicenseFailed(error));
+				dispatch(showLoader(false));
+			});
 	};
 };
