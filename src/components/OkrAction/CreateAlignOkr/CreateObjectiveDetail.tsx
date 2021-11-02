@@ -6,7 +6,7 @@ import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getReadTimer, getUserDetails } from '../../../config/utils';
+import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -108,7 +108,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const initialCallout = {
 		open: false,
 		text: '',
-		timer: 0,
 		placement: '',
 		classname: '',
 		currentCallout: '',
@@ -121,7 +120,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const calloutsData = [
 		{
 			open: true,
-			timer: getReadTimer(t('createokrTitleGuidedText')),
 			text: `${t('createokrTitleGuidedText')}`,
 			placement: '',
 			classname: '',
@@ -133,7 +131,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		},
 		{
 			open: true,
-			timer: getReadTimer(t('settingGuidedText')),
 			text: `${t('settingGuidedText')}`,
 			placement: '',
 			classname: '',
@@ -145,7 +142,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		},
 		{
 			open: true,
-			timer: 0,
 			text: '',
 			placement: '',
 			classname: 'create-title-guidedtext',
@@ -157,7 +153,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		},
 		{
 			open: true,
-			timer: getReadTimer(t('settingKrGuidedText')),
 			text: `${t('settingKrGuidedText')}`,
 			placement: '',
 			classname: 'setting-kr-guidedtext',
@@ -436,7 +431,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						setAnchorEl={setAnchorElCallouts}
 						setCallOut={setCallOut}
 						text={callOut.text}
-						timer={callOut.timer}
 						placement={callOut.placement}
 						classname={callOut.classname}
 						handlePrev={() => prevCallout(callOut.currentCalloutIndex)}

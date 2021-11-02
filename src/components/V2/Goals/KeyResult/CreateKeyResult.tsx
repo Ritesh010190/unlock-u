@@ -361,10 +361,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setCallOut &&
 			setCallOut({
 				...calloutsData[2],
-				timer:
-					placeHolderTxt === 'Add a key result'
-						? getReadTimer(t('createkrTitleGuidedText'))
-						: getReadTimer(t('createkrTitleAnotherGuidedText')),
 				text: `${
 					placeHolderTxt === 'Add a key result'
 						? `${t('createkrTitleGuidedText')}`
