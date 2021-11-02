@@ -527,7 +527,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 									)}
 								</Typography>
-							) : (
+							) : getLocalStorageItem('showCallouts') ? (
 								<>
 									{/* This is non clickable button to show callouts */}
 									{index === 0 && (
@@ -541,6 +541,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Typography>
 									)}
 								</>
+							) : (
+								<> </>
 							)}
 						</Box>
 					)}
